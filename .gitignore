@@ -37,3 +37,11 @@ Thumbs.db
 # Logs
 *.log
 npm-debug.log*
+
+# Research downloads (large, re-fetchable)
+research/instagram/images/
+research/design/shots/
+
+# Component test screenshots
+.screenshots/
+__screenshots__/

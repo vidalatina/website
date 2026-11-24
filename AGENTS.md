@@ -5,7 +5,13 @@ This is an EmDash site -- a CMS built on Astro with a full admin UI.
 ```bash
 bun dev              # Start the Astro dev server
 npx emdash types      # Regenerate TypeScript types from a running site
+bun run test          # Run component tests once, headless, in Chromium
+bun run test:watch    # Open the Vitest browser UI and re-run tests on save
 ```
+
+Interactive pieces are React components built with ui-sdk (`@ui-sdk/react`); follow the `ui-sdk` skill and read `node_modules/@ui-sdk/react/docs/llms.txt` before using it. Component tests are `src/**/*.test.tsx` and run in a real browser through Vitest browser mode, apart from the Astro dev server. `src/test/setup.ts` loads `tokens.css`, `theme.css`, and the two webfonts, so a component renders with the site's look. The shared classes defined in `Base.astro` (`.btn`, `.section`, `.card`) are not loaded in tests.
+
+shadcn/ui is set up (`components.json`, Base UI primitives, Tailwind v4). Add components with `bunx --bun shadcn@latest add <name>`; they land in `src/components/ui/` and import through the `@/` alias for `src/`. Tailwind and the shadcn theme variables live in `src/styles/global.css`. Tailwind only scans `.tsx` files (`source(none)` plus one `@source` line), because the template's `.container` class is also a Tailwind utility; add an `@source` line there before using Tailwind classes in `.astro` files.
 
 The admin UI is at `http://localhost:4321/_emdash/admin`.
 
