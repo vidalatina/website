@@ -23,9 +23,11 @@ interface Props {
 	/** Share image: a site path such as "/photos/floor.jpg", or an absolute URL. */
 	image?: string;
 	booking?: { label: string; href: string; secondaryLabel?: string; secondaryHref?: string };
+	/** Keeps the page out of search engines: for pages meant for the studio, not for visitors. */
+	noindex?: boolean;
 }
 
-const { lang, path, title, description, image, booking } = Astro.props;
+const { lang, path, title, description, image, booking, noindex } = Astro.props;
 const otherLang: Lang = lang === "ja" ? "en" : "ja";
 const origin = Astro.url.origin;
 
@@ -93,7 +95,7 @@ const editableJson = editing
 		<meta name="color-scheme" content="dark" />
 		<title>{fullTitle}</title>
 		{/* Preview deployments on workers.dev stay out of search results. */}
-		{Astro.url.hostname.endsWith(".workers.dev") ? <meta name="robots" content="noindex, nofollow" /> : null}
+		{noindex || Astro.url.hostname.endsWith(".workers.dev") ? <meta name="robots" content="noindex, nofollow" /> : null}
 		<link rel="preload" as="font" type="font/woff2" href={serifLatin} crossorigin />
 		<link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />

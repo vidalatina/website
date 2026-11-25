@@ -79,11 +79,13 @@ async function patiently<T>(what: string, run: () => Promise<T>): Promise<T> {
 		} catch (error) {
 			// A refused request will be refused again; only a failing site is worth another try.
 			const refused = error instanceof Error && /invalid|validation|not found|forbidden|unauthor/i.test(error.message);
-			if (refused || attempt >= 6) throw new Error(`${what} failed after ${attempt} tries: ${error instanceof Error ? error.message : error}`);
-			await new Promise((resolve) => setTimeout(resolve, attempt * 1500));
+			if (refused || attempt >= 10) throw new Error(`${what} failed after ${attempt} tries: ${error instanceof Error ? error.message : error}`);
+			await new Promise((resolve) => setTimeout(resolve, Math.min(attempt * 2000, 10_000)));
 		}
 	}
 }
+
+const unpublished = new Set<string>();
 
 /** The entries a list already holds in one language: slug to id. */
 async function existing(collection: string, locale: string) {
@@ -91,7 +93,11 @@ async function existing(collection: string, locale: string) {
 	let cursor: string | undefined;
 	do {
 		const page = await patiently(`list ${collection}`, () => api.list(collection, { locale, limit: 100, cursor }));
-		for (const item of page.items) if (item.slug) found.set(item.slug, item.id);
+		for (const item of page.items) {
+			if (!item.slug) continue;
+			found.set(item.slug, item.id);
+			if (item.status === "draft") unpublished.add(item.id);
+		}
 		cursor = page.nextCursor;
 	} while (cursor);
 	return found;
@@ -99,6 +105,7 @@ async function existing(collection: string, locale: string) {
 
 const have = new Set((await patiently("list forms", () => api.collections())).map((collection) => collection.slug));
 let added = 0;
+const failed: string[] = [];
 
 for (const slug of ours) {
 	const form = seed.collections.find((collection) => collection.slug === slug);
@@ -154,19 +161,38 @@ for (const slug of ours) {
 		const already = present[entry.locale]?.get(entry.slug);
 		if (already) {
 			ids.set(entry.id, already);
+			// An entry of ours that was never published is one an earlier run was cut off on.
+			if (keyed.includes(slug) && unpublished.has(already)) {
+				try {
+					await patiently(`publish ${slug}/${entry.slug}`, () => api.publish(slug, already));
+					console.log(`published ${slug}: ${entry.slug} (${entry.locale})`);
+				} catch (error) {
+					failed.push(String(error instanceof Error ? error.message : error));
+				}
+			}
 			continue;
 		}
 		const translationOf = entry.translationOf ? ids.get(entry.translationOf) : undefined;
 		if (entry.translationOf && !translationOf) continue;
-		const item = await patiently(`add ${slug}/${entry.slug}`, () =>
-			api.create(slug, { data: entry.data, slug: entry.slug, locale: entry.locale, ...(translationOf ? { translationOf } : {}) }),
-		);
-		// A new entry starts as a draft.
-		if (entry.status !== "draft") await patiently(`publish ${slug}/${entry.slug}`, () => api.publish(slug, item.id));
-		ids.set(entry.id, item.id);
+		try {
+			const item = await patiently(`add ${slug}/${entry.slug}`, () =>
+				api.create(slug, { data: entry.data, slug: entry.slug, locale: entry.locale, ...(translationOf ? { translationOf } : {}) }),
+			);
+			ids.set(entry.id, item.id);
+			// A new entry starts as a draft.
+			if (entry.status !== "draft") await patiently(`publish ${slug}/${entry.slug}`, () => api.publish(slug, item.id));
+		} catch (error) {
+			// One entry the site keeps refusing should not stop the rest; the next run picks it up.
+			failed.push(String(error instanceof Error ? error.message : error));
+			continue;
+		}
 		added++;
 		console.log(`added ${slug}: ${entry.slug} (${entry.locale})`);
 	}
 }
 
+if (failed.length) {
+	console.log(`Added ${added} entries. ${failed.length} did not go through; run the script again:\n  ${failed.slice(0, 5).join("\n  ")}`);
+	process.exit(1);
+}
 console.log(added ? `Added ${added} entries.` : "Nothing to add: the dashboard already has every form and entry.");

@@ -1,0 +1,294 @@
+---
+import { PageIntro } from "@/components/vl/content/PageIntro";
+import type { Lang } from "@/data/types";
+import Site from "@/layouts/Site.astro";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+interface Section {
+	id: string;
+	title: string;
+	lead?: string;
+	steps?: string[];
+	notes?: string[];
+}
+
+// A help page for the people who run the site. It is not linked from the menus and is hidden from search engines.
+const guide: Record<Lang, { title: string; lead: string; dashboard: string; sections: Section[] }> = {
+	ja: {
+		title: "サイトの更新ガイド",
+		lead: "Vida Latina のサイトは、管理画面からご自身で更新できます。よく使う作業を順番にまとめました。",
+		dashboard: "管理画面を開く",
+		sections: [
+			{
+				id: "start",
+				title: "はじめに",
+				steps: [
+					"管理画面(/_emdash/admin)を開き、指紋や顔認証でサインインします。パスワードはありません。",
+					"画面の言語は、サインイン画面か Settings で日本語に切りかえられます。",
+					"左のメニューに、更新できるものが並んでいます:Events、Weekly schedule、Calendar changes、Prices、FAQ、Page texts、Contact details。",
+				],
+				notes: ["「Save」は下書きの保存です。「Publish」を押すまで、お客さまには見えません。"],
+			},
+			{
+				id: "on-page",
+				title: "ページの上で直接なおす",
+				lead: "いちばん簡単な方法です。文章のまちがいや言い回しの変更に向いています。",
+				steps: [
+					"サインインしたままサイトを開き、画面下のバーで「Edit mode」をオンにします。",
+					"なおしたい文をクリックして書きかえ、Enter を押します。",
+					"バーの「Publish」を押すと公開されます。",
+				],
+				notes: [
+					"日付、時間、料金をクリックすると、その項目の入力画面が別のタブで開きます。",
+					"リンクやボタンの文字は、Edit mode のあいだはクリックすると編集になります。ふつうに見てまわるときはオフにしてください。",
+					"上のメニューと一番下のフッターは、ページ上では編集できません。Page texts で検索してなおします。",
+				],
+			},
+			{
+				id: "events",
+				title: "イベントを載せる",
+				steps: [
+					"Events を開き、「Add New」を押します。",
+					"タイトル、開催日、会場、種類、紹介文を日本語で入力します。フライヤーの画像もここで選べます。",
+					"「Times」に開場やレッスンの時刻を、「Prices」に料金を1行ずつ追加します。",
+					"右側の「Slug」は、ページのアドレスになります。短い英数字(例:salsa-night-2027-01)に書きかえてください。",
+					"「Publish」を押します。英語ページには、英語版ができるまで日本語が表示されます。",
+					"英語版は、右側の「Translations」で EN の「Translate」を押して作ります。文章を英語に書きかえて公開します。",
+				],
+				notes: [
+					"日付、会場、時間、料金は日本語版と英語版で共通です。どちらかでなおせば両方に反映されます。",
+					"似たイベントは、一覧の「…」から「Duplicate」で複製すると早くできます。",
+					"終わったイベントは、自動的に一覧から消えます。",
+				],
+			},
+			{
+				id: "weekly",
+				title: "毎週のスケジュールを変える",
+				lead: "Weekly schedule には、毎週くり返すレッスンとパーティーが曜日ごとに入っています。",
+				steps: [
+					"変えたい曜日の項目を開きます。",
+					"「Times」で時刻やレッスン名を、「Dance styles」でダンスの種類をなおします。",
+					"「Weeks」は第何週に開催するかです。空欄なら毎週になります。",
+					"「Prices」で、その夜に使う料金のグループを選びます。金額そのものは Prices でなおします。",
+				],
+				notes: ["項目のない曜日は、カレンダーでは定休日になります。"],
+			},
+			{
+				id: "changes",
+				title: "いつもと違う日を登録する",
+				lead: "臨時休業、貸切、ホテル開催日の移動などは Calendar changes に登録します。",
+				steps: [
+					"「Add New」を押し、日付と「What changes」を選びます。",
+					"closed = お休み、private = 貸切、usual = いつもどおり(お知らせだけ表示)、studio = ホテルの金曜日をスタジオで開催、w-osaka / moxy = その日をホテルで開催。",
+					"カレンダーに表示するお知らせを書いて公開します。",
+				],
+				notes: ["同じ日にイベントがある場合は、イベントが優先されます。"],
+			},
+			{
+				id: "prices",
+				title: "料金を変える",
+				steps: [
+					"Prices を開き、変えたい料金を選びます。",
+					"「Amount」の数字をなおして公開します。同じ料金を使うすべてのページに反映されます。",
+				],
+				notes: ["文章の中に書かれた金額(FAQ の答えなど)は自動では変わりません。Page texts と FAQ で、金額を検索してなおしてください。"],
+			},
+			{
+				id: "faq",
+				title: "よくある質問を変える",
+				steps: [
+					"FAQ で質問を選んでなおすか、「Add New」で追加します。",
+					"「Section」で表示するページが決まります:first-visit、classes、events、venue-hire。",
+					"「Order」の数字が小さいものから順に並びます。",
+				],
+			},
+			{
+				id: "texts",
+				title: "ページの文章と連絡先",
+				steps: [
+					"Page texts の検索欄に、なおしたい文の一部を入力します。",
+					"項目を開いて書きかえ、公開します。「Where it shows」に表示場所が書いてあります。",
+					"英語の文章は、一覧の上の言語を EN に切りかえてから同じようにします。",
+					"電話番号、メール、Instagram などは Contact details でなおします。",
+				],
+				notes: ["「ID」の欄は変えないでください。サイトがその文章を見つけるための目印です。"],
+			},
+			{
+				id: "good-to-know",
+				title: "知っておくと安心なこと",
+				notes: [
+					"公開した内容は、30秒ほどでお客さまの画面に反映されます。",
+					"項目を消したり非公開にしたりすると、もとの文章に戻ります。ページが空になることはありません。",
+					"まちがえて公開しても、右側の「Revisions」から前の内容に戻せます。",
+					"写真の入れかえ、ページの追加、デザインの変更は、ティボーに連絡してください。",
+				],
+			},
+		],
+	},
+	en: {
+		title: "How to update the site",
+		lead: "You can update the Vida Latina site yourselves from the dashboard. Here are the common jobs, step by step.",
+		dashboard: "Open the dashboard",
+		sections: [
+			{
+				id: "start",
+				title: "Getting started",
+				steps: [
+					"Open the dashboard (/_emdash/admin) and sign in with your fingerprint or face. There is no password.",
+					"You can switch the dashboard to Japanese on the sign-in page or under Settings.",
+					"The left menu lists what you can change: Events, Weekly schedule, Calendar changes, Prices, FAQ, Page texts and Contact details.",
+				],
+				notes: ["Save keeps a draft. Visitors see nothing until you press Publish."],
+			},
+			{
+				id: "on-page",
+				title: "Edit directly on the page",
+				lead: "The easiest way, and the right one for fixing a typo or rewording a sentence.",
+				steps: [
+					"Open the site while signed in and turn on Edit mode in the bar at the bottom.",
+					"Click the sentence you want to change, type, and press Enter.",
+					"Press Publish in the bar.",
+				],
+				notes: [
+					"Clicking a date, a time or a price opens its form in another tab.",
+					"While Edit mode is on, clicking a link or a button edits its label. Turn it off to browse normally.",
+					"The top menu and the footer cannot be edited on the page. Search for their words under Page texts.",
+				],
+			},
+			{
+				id: "events",
+				title: "Post an event",
+				steps: [
+					"Open Events and press Add New.",
+					"Enter the title, date, venue, type and description in Japanese. You can choose the flyer image here too.",
+					"Under Times add a row for doors and each class; under Prices add a row for each price.",
+					"The Slug on the right becomes the page address. Replace it with a short one in plain letters, such as salsa-night-2027-01.",
+					"Press Publish. The English page shows the Japanese text until an English version exists.",
+					"For the English version, press Translate next to EN under Translations on the right, rewrite the texts and publish.",
+				],
+				notes: [
+					"The date, venue, times and prices are shared by both languages. Change them in either one.",
+					"For a similar event, use Duplicate in the list's ⋯ menu.",
+					"Past events drop off the lists by themselves.",
+				],
+			},
+			{
+				id: "weekly",
+				title: "Change the weekly schedule",
+				lead: "Weekly schedule holds the classes and parties that come back every week, one entry per night.",
+				steps: [
+					"Open the entry for the night you want to change.",
+					"Change the times and class names under Times, and the styles under Dance styles.",
+					"Weeks says which weeks of the month it runs on. Leave it empty for every week.",
+					"Prices picks which group of prices applies that night. The amounts themselves are under Prices.",
+				],
+				notes: ["A weekday with no entry shows as closed on the calendar."],
+			},
+			{
+				id: "changes",
+				title: "Mark a day that is different",
+				lead: "A day off, a private booking or a hotel night on another date goes under Calendar changes.",
+				steps: [
+					"Press Add New, then pick the date and What changes.",
+					"closed = closed, private = private booking, usual = the usual night with a note, studio = a studio night on a hotel Friday, w-osaka / moxy = a hotel night on that date.",
+					"Write the note the calendar should show, and publish.",
+				],
+				notes: ["If an event is on the same date, the event wins."],
+			},
+			{
+				id: "prices",
+				title: "Change a price",
+				steps: [
+					"Open Prices and pick the price.",
+					"Change the Amount and publish. Every page that uses that price follows.",
+				],
+				notes: ["Amounts written inside sentences, such as FAQ answers, do not follow. Search for the amount under Page texts and FAQ and change it there."],
+			},
+			{
+				id: "faq",
+				title: "Change the questions and answers",
+				steps: [
+					"Under FAQ, open a question to change it, or press Add New.",
+					"Section decides where it shows: first-visit, classes, events or venue-hire.",
+					"Questions are listed by Order, smallest number first.",
+				],
+			},
+			{
+				id: "texts",
+				title: "Page texts and contact details",
+				steps: [
+					"Under Page texts, type part of the sentence into the search box.",
+					"Open the entry, rewrite it and publish. Where it shows tells you where the text appears.",
+					"For English, switch the language at the top of the list to EN and do the same.",
+					"Phone, email and Instagram are under Contact details.",
+				],
+				notes: ["Leave the ID field as it is. The site uses it to find the text."],
+			},
+			{
+				id: "good-to-know",
+				title: "Good to know",
+				notes: [
+					"Visitors see a published change within about 30 seconds.",
+					"If you delete or unpublish an entry, the original wording comes back. A page never ends up empty.",
+					"If you publish a mistake, Revisions on the right brings back an earlier version.",
+					"For new photos, new pages or design changes, ask Thibaut.",
+				],
+			},
+		],
+	},
+};
+
+const g = guide[lang];
+---
+
+<Site lang={lang} path="/guide" title={g.title} description={g.lead} noindex>
+	<PageIntro lang={lang} title={g.title} lead={g.lead} />
+
+	<div class="shell pb-20 sm:pb-28">
+		<a
+			href="/_emdash/admin"
+			class="border-cream/40 hover:border-cream hover:bg-cream hover:text-background focus-visible:ring-ring/50 inline-flex min-h-11 items-center rounded-full border px-5 text-sm font-medium transition-colors focus-visible:ring-[3px] focus-visible:outline-none"
+		>
+			{g.dashboard}
+		</a>
+
+		<div class="mt-14 flex flex-col gap-14 sm:mt-20 sm:gap-20">
+			{
+				g.sections.map((section) => (
+					<section aria-labelledby={`guide-${section.id}`} class="grid gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+						<div>
+							<h2 id={`guide-${section.id}`} class="font-display text-3xl leading-tight text-balance sm:text-4xl">
+								{section.title}
+							</h2>
+							{section.lead ? <p class="text-muted-foreground mt-3 text-base text-pretty">{section.lead}</p> : null}
+						</div>
+						<div class="flex max-w-[42rem] flex-col gap-6">
+							{section.steps ? (
+								<ol class="flex flex-col gap-3">
+									{section.steps.map((step, index) => (
+										<li class="grid grid-cols-[2rem_1fr] items-baseline gap-x-3 text-lg text-pretty">
+											<span class="font-display text-cream/60 text-2xl tabular-nums">{index + 1}</span>
+											<span>{step}</span>
+										</li>
+									))}
+								</ol>
+							) : null}
+							{section.notes ? (
+								<ul role="list" class="bg-wine-deep flex flex-col gap-2.5 rounded-2xl p-6">
+									{section.notes.map((note) => (
+										<li class="text-foreground/90 text-base text-pretty">{note}</li>
+									))}
+								</ul>
+							) : null}
+						</div>
+					</section>
+				))
+			}
+		</div>
+	</div>
+</Site>
