@@ -14,6 +14,8 @@ export interface HireRate {
 	/** Shows the amount as a starting price ("from ¥24,000"). */
 	from?: boolean;
 	note?: L10n;
+	/** The dashboard entry of this price ("collection:slug"). */
+	edit?: string;
 }
 
 export interface HireRatesProps {
@@ -41,6 +43,7 @@ export function HireRates({ lang, rates, note, className }: HireRatesProps) {
 								amount={rate.amount}
 								lang={lang}
 								from={rate.from}
+								edit={rate.edit}
 								className="text-5xl leading-none sm:text-6xl"
 							/>
 							{rate.note ? (

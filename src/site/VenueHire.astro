@@ -12,7 +12,7 @@ import { viewTexts } from "@/data/view-texts";
 import { faq } from "@/data/faq";
 import { getPhoto, photoRoles } from "@/data/photos";
 import { hireEquipment, hireRates, hireSpecs, hireUses, partyPackage } from "@/data/prices";
-import type { L10n, Lang } from "@/data/types";
+import type { L10n, Lang, PriceTier } from "@/data/types";
 import Site from "@/layouts/Site.astro";
 import { t } from "@/lib/format";
 import { HireEnquiry } from "./islands/HireEnquiry";
@@ -57,6 +57,7 @@ const rates: HireRate[] = hireRates.tiers.map((tier) => ({
 	amount: tier.amount,
 	from: tier.id === "2h",
 	note: tier.note,
+	edit: (tier as PriceTier).edit,
 }));
 const ratesNote: L10n = {
 	ja: hireRates.notes.map((n) => n.ja).join(""),

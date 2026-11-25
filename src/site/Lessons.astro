@@ -71,7 +71,7 @@ const studioRows = allRows.filter((row) => !row.hotel);
 const hotelRows = allRows.filter((row) => row.hotel);
 
 const lessonPrices: PrivateLessonPrice[] = [
-	...privateLessonPrices.map((tier) => ({ people: Number(tier.id), amount: tier.amount })),
+	...privateLessonPrices.map((tier) => ({ people: Number(tier.id), amount: tier.amount, edit: tier.edit })),
 	{ people: 5, orMore: true },
 ];
 

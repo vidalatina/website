@@ -11,6 +11,8 @@ export interface PrivateLessonPrice {
 	people: number;
 	/** Yen per person for one hour. Leave out for "ask us". */
 	amount?: number;
+	/** The dashboard entry of this price ("collection:slug"). */
+	edit?: string;
 	/** Marks the row as "N or more". */
 	orMore?: boolean;
 }
@@ -69,7 +71,7 @@ export function PrivateLessons({
 								</th>
 								<td className="py-3 text-right">
 									{row.amount !== undefined ? (
-										<Price amount={row.amount} lang={lang} className="text-4xl leading-none sm:text-5xl" />
+										<Price amount={row.amount} lang={lang} edit={row.edit} className="text-4xl leading-none sm:text-5xl" />
 									) : (
 										<span className="text-lg">{str.ask}</span>
 									)}
