@@ -4,7 +4,9 @@
  * - a form (collection) the site does not have yet is created, and an empty list gets its starting entries;
  * - page texts, prices and contact details that have no entry yet get one.
  *
- * Existing forms, fields and entries are never changed or deleted. A seed only fills a new database,
+ * - the names and help texts of our forms and fields follow the code, since editors do not change those.
+ *
+ * Existing entries are never changed, and nothing is deleted. A seed only fills a new database,
  * so run this after adding a form or a text to a site that is already set up:
  *
  *   bun scripts/seed-content.ts
@@ -116,6 +118,29 @@ for (const slug of ours) {
 			);
 		}
 		console.log(`created the form: ${form.label}`);
+	} else {
+		// Wording and list layout of a form we own.
+		const { fields, titleField: _title, dateField: _date, slug: _slug, supports: _supports, urlPattern: _url, ...wording } = form;
+		const current = await patiently(`read ${slug}`, () => api.collection(slug));
+		const differs = Object.entries(wording).some(
+			([key, value]) => JSON.stringify((current as unknown as Record<string, unknown>)[key] ?? null) !== JSON.stringify(value ?? null),
+		);
+		if (differs) {
+			await patiently(`update ${slug}`, () => request("PUT", `/schema/collections/${slug}`, wording));
+			console.log(`updated the form: ${form.label}`);
+		}
+		for (const field of fields) {
+			const existing = current.fields.find((f) => f.slug === field.slug);
+			if (!existing) {
+				await patiently(`add ${slug}.${field.slug}`, () => api.createField(slug, field as Parameters<typeof api.createField>[1]));
+				console.log(`added the field: ${slug}.${field.slug}`);
+			} else if (existing.label !== field.label) {
+				await patiently(`rename ${slug}.${field.slug}`, () =>
+					request("PUT", `/schema/collections/${slug}/fields/${field.slug}`, { label: field.label }),
+				);
+				console.log(`renamed the field: ${slug}.${field.slug}`);
+			}
+		}
 	}
 	const present: Record<string, Map<string, string>> = {
 		ja: isNew ? new Map() : await existing(slug, "ja"),

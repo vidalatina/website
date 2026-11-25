@@ -1089,7 +1089,7 @@
 				},
 				{
 					"slug": "weeks",
-					"label": "第何週(空欄 = 毎週) / Weeks of the month (empty = every week)",
+					"label": "第何週(空欄=毎週) / Weeks (blank = all)",
 					"type": "multiSelect",
 					"translatable": false,
 					"validation": {
@@ -1199,7 +1199,7 @@
 				},
 				{
 					"slug": "price_group",
-					"label": "料金(Prices の一覧から) / Prices (from the Prices list)",
+					"label": "料金 / Prices (from the Prices list)",
 					"type": "select",
 					"required": true,
 					"defaultValue": "one-class",
@@ -1329,7 +1329,7 @@
 				},
 				{
 					"slug": "amount",
-					"label": "金額(円・税込) / Amount in yen, tax included",
+					"label": "金額(税込) / Amount (¥)",
 					"type": "integer",
 					"required": true,
 					"translatable": false,
@@ -1431,7 +1431,7 @@
 				},
 				{
 					"slug": "order",
-					"label": "並び順(小さい数字が先) / Order (small numbers first)",
+					"label": "並び順 / Order (small first)",
 					"type": "integer",
 					"translatable": false,
 					"indexed": true

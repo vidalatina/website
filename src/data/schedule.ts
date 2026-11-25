@@ -193,6 +193,7 @@ const fromEvent = (event: VLEvent): Night => {
 		prices: event.prices,
 		booking: event.booking,
 		eventSlug: event.slug,
+		edit: `events:${event.slug}`,
 		...(note ? { note } : {}),
 	};
 };
@@ -309,6 +310,8 @@ export interface RegularNight {
 	prices?: PriceGroup;
 	booking: Night["booking"];
 	note?: L10n;
+	/** The slug of its dashboard entry. */
+	slug?: string;
 }
 
 const runsOn = (night: RegularNight, date: string) =>
@@ -330,6 +333,7 @@ const fromRegular = (night: RegularNight, date: string, note?: L10n): Night => (
 	prices: night.prices ? tiers[night.prices] : [],
 	booking: night.booking,
 	...((note ?? night.note) ? { note: note ?? night.note } : {}),
+	...(night.slug ? { edit: `regular_nights:${night.slug}` } : {}),
 });
 
 /**
@@ -372,6 +376,8 @@ export interface CalendarChange {
 	note?: L10n;
 	/** The "Vol." number of a hotel night. */
 	volume?: number;
+	/** The slug of its dashboard entry. */
+	slug?: string;
 }
 
 const changed = (change: CalendarChange, usual: (date: string) => Night, regular: RegularNight[]): Night => {
@@ -440,7 +446,9 @@ export const createSchedule = (
 		const event = byDate.get(date);
 		if (event) return fromEvent(event);
 		const change = byChange.get(date);
-		return change ? changed(change, usual, regular) : usual(date);
+		if (!change) return usual(date);
+		// In edit mode a changed day opens its calendar change, not the regular night it replaces.
+		return { ...changed(change, usual, regular), ...(change.slug ? { edit: `calendar_changes:${change.slug}` } : {}) };
 	};
 	const getNights = (from: string, days: number) => Array.from({ length: days }, (_, i) => getNight(addDays(from, i)));
 	const getMonth = (year: number, month: number) => {

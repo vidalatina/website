@@ -90,6 +90,7 @@ export function Price({
 	from = false,
 	padFrom = false,
 	className,
+	edit,
 }: {
 	amount: number;
 	lang: Lang;
@@ -97,9 +98,14 @@ export function Price({
 	/** In a right-aligned column, keep room for the Japanese "〜" on exact prices too, so the figures line up. */
 	padFrom?: boolean;
 	className?: string;
+	/** The dashboard entry of this price ("collection:slug"), so edit mode can open it. */
+	edit?: string;
 }) {
 	return (
-		<span className={cn("font-display tabular-nums", padFrom && !from && lang === "ja" && "pe-[1em]", className)}>
+		<span
+			data-vl-edit={edit ? `${edit}:amount` : undefined}
+			className={cn("font-display tabular-nums", padFrom && !from && lang === "ja" && "pe-[1em]", className)}
+		>
 			{from && lang === "en" ? "from " : ""}
 			{formatYen(amount)}
 			{from && lang === "ja" ? "〜" : ""}

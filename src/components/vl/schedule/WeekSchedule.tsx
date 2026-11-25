@@ -68,7 +68,7 @@ function DayColumn({
 
 			{open ? (
 				<>
-					<ul className="flex flex-col gap-2">
+					<ul data-vl-edit={night.edit ? `${night.edit}:slots` : undefined} className="flex flex-col gap-2">
 						{night.slots.map((slot) => (
 							<li key={`${slot.start}-${slot.kind}`} className="grid grid-cols-[0.5rem_1fr] gap-x-2 text-sm">
 								{slot.style ? <StyleDot style={slot.style} className="mt-1.5" /> : <span aria-hidden="true" />}

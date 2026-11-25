@@ -53,6 +53,7 @@ interface Tier {
 	label: L10n;
 	amount: number;
 	note?: L10n;
+	edit?: string;
 }
 
 export interface PriceLeaf extends Leaf {
@@ -72,6 +73,13 @@ export interface Registry {
 	prices: PriceLeaf[];
 	details: DetailLeaf[];
 }
+
+/** The slug of the dashboard entry for a key: "copy.home.firstNight" becomes "copy-home-first-night". */
+export const slugOf = (key: string) =>
+	key
+		.replace(/([a-z])([A-Z])/g, "$1-$2")
+		.replace(/[^A-Za-z0-9]+/g, "-")
+		.toLowerCase();
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
 	value !== null && typeof value === "object" && !Array.isArray(value);
@@ -144,6 +152,8 @@ function build(): Registry {
 			if (value.note) value.note = { ...value.note };
 			if (value.note) seen.add(value.note);
 			seen.add(value.label);
+			// Lets edit mode open this price's entry from wherever the amount shows.
+			value.edit = `prices:${slugOf(path.join("."))}`;
 			priceLeaves.push({
 				key: path.join("."),
 				page,

@@ -52,12 +52,14 @@ export function EventDetail({
 						<ChevronLeft aria-hidden="true" className="size-4" />
 						{str.back}
 					</a>
-					<DateMark
-						date={event.date}
-						lang={lang}
-						size="xl"
-						className="-ml-[0.04em] [&>span:first-child]:leading-[0.85]"
-					/>
+					<span data-vl-edit={`events:${event.slug}:date`}>
+						<DateMark
+							date={event.date}
+							lang={lang}
+							size="xl"
+							className="-ml-[0.04em] [&>span:first-child]:leading-[0.85]"
+						/>
+					</span>
 					<h1 className="font-display max-w-4xl text-5xl leading-[1.02] text-balance sm:text-7xl">
 						{t(event.title, lang)}
 					</h1>
@@ -86,7 +88,10 @@ export function EventDetail({
 				</aside>
 
 				<div className="flex max-w-[38rem] flex-col gap-12 lg:col-start-1">
-					<div className="text-cream/90 flex flex-col gap-5 text-base leading-relaxed text-pretty sm:text-lg">
+					<div
+						data-vl-edit={`events:${event.slug}:body`}
+						className="text-cream/90 flex flex-col gap-5 text-base leading-relaxed text-pretty sm:text-lg"
+					>
 						{paragraphs(t(event.body, lang)).map((p) => (
 							<p key={p.slice(0, 40)}>{p}</p>
 						))}
@@ -94,7 +99,7 @@ export function EventDetail({
 
 					{slots.length ? (
 						<Block title={str.programme}>
-							<ol className="flex flex-col">
+							<ol data-vl-edit={`events:${event.slug}:slots`} className="flex flex-col">
 								{slots.map((slot) => (
 									<li
 										key={`${slot.start}-${slot.kind}`}

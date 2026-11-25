@@ -79,7 +79,7 @@ export function GroupPrices({ lang, rows, note, caption, className }: GroupPrice
 									) : null}
 								</th>
 								<td className="py-3 text-right whitespace-nowrap">
-									<Price amount={tier.amount} lang={lang} className="text-3xl leading-none" />
+									<Price amount={tier.amount} lang={lang} edit={tier.edit} className="text-3xl leading-none" />
 								</td>
 							</tr>
 						))}

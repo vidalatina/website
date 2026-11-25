@@ -96,7 +96,7 @@ export function HotelNights({ items, lang, className }: HotelNightsProps) {
 										<div key={tier.id} className="flex items-baseline justify-between gap-3">
 											<dt className="text-sm">{t(tier.label, lang)}</dt>
 											<dd>
-												<Price amount={tier.amount} lang={lang} className="text-2xl" />
+												<Price amount={tier.amount} lang={lang} edit={tier.edit} className="text-2xl" />
 											</dd>
 										</div>
 									))}

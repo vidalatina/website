@@ -146,6 +146,25 @@ let labels: Record<string, [string, string]> = {};
 /** Component labels changed in the dashboard, for the browser (see src/content/ui.ts). */
 export const getChangedLabels = () => labels;
 
+type EntryIds = Record<string, Record<string, string>>;
+let entryIds: Record<Lang, EntryIds> = { ja: {}, en: {} };
+/** Collection and slug to entry id, in one language: what a `data-vl-edit` mark on the page resolves to. */
+export const getEntryIds = (lang: Lang) => entryIds[lang];
+
+function toEntryIds(lists: Record<string, Row[]>) {
+	const found: Record<Lang, EntryIds> = { ja: {}, en: {} };
+	for (const [collection, list] of Object.entries(lists)) {
+		for (const row of list) {
+			if ((row.locale !== "ja" && row.locale !== "en") || !row.slug || typeof row.id !== "string") continue;
+			(found[row.locale][collection] ??= {})[row.slug] = row.id;
+		}
+	}
+	// A page in a language the entry is not written in still opens the entry.
+	for (const [collection, slugs] of Object.entries(found.ja)) found.en[collection] = { ...slugs, ...found.en[collection] };
+	for (const [collection, slugs] of Object.entries(found.en)) found.ja[collection] = { ...slugs, ...found.ja[collection] };
+	return found;
+}
+
 let calendarChanges: CalendarChange[] = [];
 /** The one-off calendar changes saved in the dashboard, as of the last `syncContent()`. */
 export const getCalendarChanges = () => calendarChanges;
@@ -158,7 +177,7 @@ function toChanges(list: Row[]): CalendarChange[] {
 		if (!main || !kind || !date) return [];
 		const note = either(pair, "note");
 		const volume = typeof main.volume === "number" && main.volume > 0 ? main.volume : undefined;
-		return [{ date: osakaDay(date), kind, ...(note ? { note } : {}), ...(volume ? { volume } : {}) }];
+		return [{ date: osakaDay(date), kind, ...(note ? { note } : {}), ...(volume ? { volume } : {}), ...(main.slug ? { slug: main.slug } : {}) }];
 	});
 }
 
@@ -197,6 +216,7 @@ function toRegularNights(list: Row[]): RegularNight[] {
 				...(prices ? { prices } : {}),
 				booking: oneOf(bookings, main.booking, "walk-in"),
 				...(note ? { note } : {}),
+				...(main.slug ? { slug: main.slug } : {}),
 			},
 		];
 	});
@@ -235,6 +255,7 @@ async function load(drafts: boolean) {
 		changes: toChanges(changes ?? []),
 		regular: toRegularNights(regular ?? []),
 		editable: toEditables({ texts: texts ?? [], prices: prices ?? [], faq: questions ?? [], events: events ?? [] }),
+		ids: toEntryIds({ prices: prices ?? [], events: events ?? [], regular_nights: regular ?? [], calendar_changes: changes ?? [] }),
 	};
 }
 
@@ -253,13 +274,14 @@ let syncedAt = 0;
 export async function syncContent({ fresh = false, drafts = false } = {}) {
 	if (!fresh && !drafts && Date.now() - syncedAt < KEEP_MS) return;
 	try {
-		const { saved, questions, changes, editable, regular } = await load(drafts);
+		const { saved, questions, changes, editable, regular, ids } = await load(drafts);
 		applyContent(saved);
 		applyFaq(questions);
 		labels = changedLabels(saved);
 		calendarChanges = changes;
 		regularNights = regular;
 		editables = editable;
+		entryIds = ids;
 		refreshContact();
 		// Content with drafts in it must not be taken for the published content by the next request.
 		syncedAt = drafts ? 0 : Date.now();

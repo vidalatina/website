@@ -63,7 +63,7 @@ function NightFacts({ night, lang, venues }: { night: Night; lang: Lang; venues:
 			) : null}
 
 			{night.slots.length ? (
-				<ol aria-label={s.times} className="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1.5 sm:gap-x-5 sm:gap-y-3">
+				<ol aria-label={s.times} data-vl-edit={night.edit ? `${night.edit}:slots` : undefined} className="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1.5 sm:gap-x-5 sm:gap-y-3">
 					{night.slots.map((slot) => (
 						<li key={`${slot.start}-${slot.kind}`} className="col-span-2 grid grid-cols-subgrid items-baseline">
 							<span className="font-display text-2xl tabular-nums sm:text-4xl">{slotTime(slot)}</span>
@@ -100,7 +100,7 @@ function NightFacts({ night, lang, venues }: { night: Night; lang: Lang; venues:
 									{tier.soldOut ? (
 										<span className="text-lg sm:text-2xl">{s.soldOut}</span>
 									) : (
-										<Price amount={tier.amount} lang={lang} className="text-2xl sm:text-5xl" />
+										<Price amount={tier.amount} lang={lang} edit={tier.edit} className="text-2xl sm:text-5xl" />
 									)}
 								</dd>
 							</div>
@@ -169,7 +169,7 @@ export function TonightCard({
 				</div>
 				<div className="flex flex-col gap-3">
 					<h2 id={titleId} className="font-display text-3xl leading-[1.05] text-balance sm:text-5xl">
-						{open ? t(night.title, lang) : closedHeading}
+						{open ? <span data-vl-edit={night.edit ? `${night.edit}:title` : undefined}>{t(night.title, lang)}</span> : closedHeading}
 					</h2>
 					{open && night.styles.length ? (
 						<ul className="hidden flex-wrap gap-x-4 gap-y-1 sm:flex">

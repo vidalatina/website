@@ -35,6 +35,8 @@ export interface PriceTier {
 	/** Online payment link. When absent, the UI offers to reserve by message instead. */
 	payUrl?: string;
 	soldOut?: boolean;
+	/** The dashboard entry this price comes from, as "collection:slug". Set when it has one. */
+	edit?: string;
 }
 
 export type Booking = "walk-in" | "recommended" | "required";
@@ -53,6 +55,8 @@ export interface Night {
 	note?: L10n;
 	/** Set when the night is a special event with its own page. */
 	eventSlug?: string;
+	/** The dashboard entry this night comes from, as "collection:slug". Set when it has one. */
+	edit?: string;
 }
 
 export interface Photo {

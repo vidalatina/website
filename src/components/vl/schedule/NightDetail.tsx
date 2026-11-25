@@ -41,7 +41,7 @@ export function NightDetail({
 						!open && "text-muted-foreground",
 					)}
 				>
-					{open ? t(night.title, lang) : night.status === "closed" ? s.closedOnDay : s.privateOnDay}
+					{open ? <span data-vl-edit={night.edit ? `${night.edit}:title` : undefined}>{t(night.title, lang)}</span> : night.status === "closed" ? s.closedOnDay : s.privateOnDay}
 				</Heading>
 				{night.status === "private" ? (
 					<p className="text-muted-foreground text-pretty">{s.privateNote}</p>
@@ -61,7 +61,7 @@ export function NightDetail({
 
 					{night.slots.length ? (
 						<section aria-label={s.times}>
-							<ol className="grid grid-cols-[max-content_1fr] gap-x-5 gap-y-2.5">
+							<ol data-vl-edit={night.edit ? `${night.edit}:slots` : undefined} className="grid grid-cols-[max-content_1fr] gap-x-5 gap-y-2.5">
 								{night.slots.map((slot) => (
 									<li
 										key={`${slot.start}-${slot.kind}`}
@@ -94,7 +94,7 @@ export function NightDetail({
 											{tier.soldOut ? (
 												<span className="text-muted-foreground text-sm">{s.soldOut}</span>
 											) : (
-												<Price amount={tier.amount} lang={lang} className="text-2xl" />
+												<Price amount={tier.amount} lang={lang} edit={tier.edit} className="text-2xl" />
 											)}
 										</dd>
 									</div>

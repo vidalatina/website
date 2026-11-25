@@ -31,22 +31,6 @@ export interface Event {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
-export interface CalendarChange {
-  id: string;
-  slug: string | null;
-  status: string;
-  note: string;
-  date: string;
-  change: "closed" | "private" | "usual" | "studio" | "w-osaka" | "moxy";
-  volume?: number;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
 export interface RegularNight {
   id: string;
   slug: string | null;
@@ -60,6 +44,22 @@ export interface RegularNight {
   price_group: "bar-time" | "two-classes" | "one-class" | "w-osaka" | "moxy" | "none";
   booking: "walk-in" | "recommended" | "required";
   note?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface CalendarChange {
+  id: string;
+  slug: string | null;
+  status: string;
+  note: string;
+  date: string;
+  change: "closed" | "private" | "usual" | "studio" | "w-osaka" | "moxy";
+  volume?: number;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -300,8 +300,8 @@ export interface Page {
 declare module "emdash" {
   interface EmDashCollections {
     events: Event;
-    calendar_changes: CalendarChange;
     regular_nights: RegularNight;
+    calendar_changes: CalendarChange;
     prices: Price;
     faq: Faq;
     texts: Text;

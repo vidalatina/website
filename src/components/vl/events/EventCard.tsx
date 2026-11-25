@@ -66,7 +66,7 @@ export function EventCard({
 				className,
 			)}
 		>
-			<span id={`${id}-date`} className="col-start-1 row-start-1 self-start">
+			<span id={`${id}-date`} data-vl-edit={`events:${event.slug}:date`} className="col-start-1 row-start-1 self-start">
 				<DateMark
 					date={event.date}
 					lang={lang}
@@ -97,12 +97,21 @@ export function EventCard({
 					{t(event.title, lang)}
 				</span>
 				<span id={`${id}-meta`} className="text-muted-foreground flex flex-col gap-0.5 text-sm">
-					<span className="text-cream">{t(venue.name, lang)}</span>
-					{times ? <span className="tabular-nums">{times}</span> : null}
+					<span data-vl-edit={`events:${event.slug}:venue`} className="text-cream">
+						{t(venue.name, lang)}
+					</span>
+					{times ? (
+						<span data-vl-edit={`events:${event.slug}:slots`} className="tabular-nums">
+							{times}
+						</span>
+					) : null}
 				</span>
 			</div>
 
-			<div className="col-span-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 sm:col-span-1 sm:col-start-3 sm:row-start-1 sm:flex-col sm:items-end sm:justify-start sm:pt-1 sm:text-right">
+			<div
+				data-vl-edit={`events:${event.slug}:prices`}
+				className="col-span-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 sm:col-span-1 sm:col-start-3 sm:row-start-1 sm:flex-col sm:items-end sm:justify-start sm:pt-1 sm:text-right"
+			>
 				{price !== undefined ? (
 					<Price amount={price} lang={lang} from={several} padFrom className="text-2xl sm:text-3xl" />
 				) : null}

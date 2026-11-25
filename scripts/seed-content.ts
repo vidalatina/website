@@ -5,7 +5,7 @@
  * A seed only applies to a new, empty database; change a live site in the admin under Content Types.
  */
 import { readFileSync, writeFileSync } from "node:fs";
-import { pages, registry } from "../src/content/registry";
+import { pages, registry, slugOf } from "../src/content/registry";
 import { startingEvents as events } from "../src/data/events";
 import { faq } from "../src/data/faq";
 import { changeKinds, priceGroupNames, startingRegularNights, weekdays } from "../src/data/schedule";
@@ -233,7 +233,7 @@ const regularCollection = {
 		},
 		{
 			slug: "weeks",
-			label: "第何週(空欄 = 毎週) / Weeks of the month (empty = every week)",
+			label: "第何週(空欄=毎週) / Weeks (blank = all)",
 			type: "multiSelect",
 			translatable: false,
 			validation: { options: ["1", "2", "3", "4", "5"] },
@@ -251,7 +251,7 @@ const regularCollection = {
 		slotsField,
 		{
 			slug: "price_group",
-			label: "料金(Prices の一覧から) / Prices (from the Prices list)",
+			label: "料金 / Prices (from the Prices list)",
 			type: "select",
 			required: true,
 			defaultValue: "one-class",
@@ -284,7 +284,7 @@ const pricesCollection = {
 	sortOrder: 3,
 	fields: [
 		{ slug: "name", label: "名前 / Name", type: "string", required: true, searchable: true },
-		{ slug: "amount", label: "金額(円・税込) / Amount in yen, tax included", type: "integer", required: true, translatable: false, validation: { min: 0 } },
+		{ slug: "amount", label: "金額(税込) / Amount (¥)", type: "integer", required: true, translatable: false, validation: { min: 0 } },
 		{ slug: "note", label: "補足 / Note", type: "string" },
 		pageField,
 		placeField,
@@ -308,7 +308,7 @@ const faqCollection = {
 		{ slug: "question", label: "質問 / Question", type: "string", required: true, searchable: true },
 		{ slug: "answer", label: "答え / Answer", type: "text", required: true, searchable: true },
 		{ slug: "section", label: "セクション / Section", type: "select", required: true, translatable: false, indexed: true, validation: { options: sections } },
-		{ slug: "order", label: "並び順(小さい数字が先) / Order (small numbers first)", type: "integer", translatable: false, indexed: true },
+		{ slug: "order", label: "並び順 / Order (small first)", type: "integer", translatable: false, indexed: true },
 	],
 };
 
@@ -342,12 +342,6 @@ const detailsCollection = {
 		idField,
 	],
 };
-
-const slugOf = (key: string) =>
-	key
-		.replace(/([a-z])([A-Z])/g, "$1-$2")
-		.replace(/[^A-Za-z0-9]+/g, "-")
-		.toLowerCase();
 
 /** An entry in Japanese, then its English translation, as `translationOf` requires. */
 const inBothLanguages = (prefix: string, key: string, data: (lang: Lang) => Record<string, unknown>) => {

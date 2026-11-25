@@ -1,5 +1,5 @@
 ---
-import { getChangedLabels, getEditables } from "@/content/sync";
+import { getChangedLabels, getEditables, getEntryIds } from "@/content/sync";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import { BookingBar, BookingBarSpacer } from "@/components/vl/shell/BookingBar";
@@ -73,6 +73,7 @@ const pageNames: Record<string, string> = { "": "home", "venue-hire": "rental" }
 const section = path.split("/")[1] ?? "";
 const here = pageNames[section] ?? section;
 const rank = (page?: string) => (page === here ? 0 : page === "site" || !page ? 1 : 2);
+const entriesJson = editing ? JSON.stringify(getEntryIds(lang)).replace(/</g, "\\u003c") : "{}";
 const pendingRefs = editing
 	? [...new Map(getEditables(lang).filter((e) => e.draft).map((e) => [`${e.collection}/${e.id}`, e])).values()].map((e) =>
 			JSON.stringify({ collection: e.collection, id: e.id, status: "published", hasDraft: true }),
@@ -148,6 +149,7 @@ const editableJson = editing
 					{/* An entry with an unpublished edit, so the toolbar offers to publish it after a reload too. */}
 					{pendingRefs.map((ref) => <span hidden data-emdash-ref={ref} />)}
 					<script type="application/json" id="vl-editables" set:html={editableJson} />
+					<script type="application/json" id="vl-entries" set:html={entriesJson} />
 					<script is:inline>
 						// In edit mode, mark each text that comes from the dashboard so a click edits it in place.
 						(function () {
@@ -161,7 +163,19 @@ const editableJson = editing
 								var key = tidy(entry.text);
 								if (key.length > 1 && !known.has(key)) known.set(key, entry);
 							});
+							// Dates, timetables and amounts cannot be typed over, but they carry the entry they come from
+							// (data-vl-edit="collection:slug:field"), so a click opens that entry in the dashboard.
+							var ids = JSON.parse((document.getElementById("vl-entries") || {}).textContent || "{}");
+							function markEntries() {
+								document.body.querySelectorAll("[data-vl-edit]:not([data-emdash-ref])").forEach(function (el) {
+									var part = (el.getAttribute("data-vl-edit") || "").split(":");
+									var id = (ids[part[0]] || {})[part[1]];
+									if (!id || !part[2]) return;
+									el.setAttribute("data-emdash-ref", JSON.stringify({ collection: part[0], id: id, field: part[2] }));
+								});
+							}
 							function mark() {
+								markEntries();
 								document.body.querySelectorAll("*").forEach(function (el) {
 									// Only an element that holds the whole text can be edited in place.
 									if (el.hasAttribute("data-emdash-ref")) return;
