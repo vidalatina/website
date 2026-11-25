@@ -787,6 +787,7 @@
 			"supports": [
 				"drafts",
 				"revisions",
+				"preview",
 				"scheduling",
 				"search"
 			],

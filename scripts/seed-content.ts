@@ -44,7 +44,7 @@ const eventsCollection = {
 	description: "イベント。日本語で作成し、右の「Translations」から英語版を追加します。 / Special events. Write in Japanese, then add English from the Translations panel.",
 	icon: "calendar",
 	urlPattern: "/events/{slug}",
-	supports: ["drafts", "revisions", "scheduling", "search"],
+	supports: ["drafts", "revisions", "preview", "scheduling", "search"],
 	titleField: "title",
 	dateField: "date",
 	admin: { listColumns: ["date", "venue", "kind"] },

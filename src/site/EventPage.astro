@@ -1,8 +1,10 @@
 ---
 import { EventDetail } from "@/components/vl/events";
+import { getEmDashEntry } from "emdash";
 import { findEvent } from "@/data/events";
 import { site, venues } from "@/data/site";
 import type { Lang } from "@/data/types";
+import { type EventRecord, toEvents } from "@/lib/event-records";
 import { loadEvents } from "@/lib/events";
 import { href, t } from "@/lib/format";
 import Site from "@/layouts/Site.astro";
@@ -16,10 +18,26 @@ interface Props {
 
 const { lang, slug } = Astro.props;
 const { events, photoFor } = await loadEvents();
-const event = findEvent(events, slug);
-if (!event) Astro.response.status = 404;
+let event = findEvent(events, slug);
+let photo = event ? photoFor(event) : undefined;
 
-const photo = event ? photoFor(event) : undefined;
+// A preview link from the dashboard shows the entry as it is saved, published or not. EmDash checks the
+// link's signature, and only then does getEmDashEntry() hand over a draft.
+let isPreview = false;
+if (Astro.url.searchParams.has("_preview")) {
+	const { entry, isPreview: valid } = await getEmDashEntry("events", slug, { locale: lang });
+	if (entry && valid) {
+		const draft = toEvents([entry.data as unknown as EventRecord]);
+		const previewed = draft.events[0];
+		if (previewed) {
+			isPreview = true;
+			// Keep the published flyer when the draft does not bring its own.
+			photo = draft.photos[0] ?? (event ? photoFor(event) : undefined);
+			event = previewed;
+		}
+	}
+}
+if (!event) Astro.response.status = 404;
 const sellsOnline = event?.prices.some((tier) => tier.payUrl) ?? false;
 
 const str = {
@@ -50,6 +68,11 @@ const booking =
 			image={photo?.src}
 			booking={booking}
 		>
+			{isPreview ? (
+				<p role="status" class="bg-cream text-background px-5 py-3 text-center text-sm font-medium">
+					{lang === "ja" ? "プレビュー:保存された内容を表示しています。公開されるまで、お客さまには見えません。" : "Preview: this is the saved version. Visitors do not see it until it is published."}
+				</p>
+			) : null}
 			<div class="shell pt-6 pb-20 sm:pt-10 sm:pb-28">
 				<EventDetail
 					client:load

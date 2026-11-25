@@ -127,7 +127,7 @@ for (const slug of ours) {
 		console.log(`created the form: ${form.label}`);
 	} else {
 		// Wording and list layout of a form we own.
-		const { fields, titleField: _title, dateField: _date, slug: _slug, supports: _supports, urlPattern: _url, ...wording } = form;
+		const { fields, titleField: _title, dateField: _date, slug: _slug, urlPattern: _url, ...wording } = form;
 		const current = await patiently(`read ${slug}`, () => api.collection(slug));
 		const differs = Object.entries(wording).some(
 			([key, value]) => JSON.stringify((current as unknown as Record<string, unknown>)[key] ?? null) !== JSON.stringify(value ?? null),
@@ -176,11 +176,16 @@ for (const slug of ours) {
 		if (entry.translationOf && !translationOf) continue;
 		try {
 			const item = await patiently(`add ${slug}/${entry.slug}`, () =>
-				api.create(slug, { data: entry.data, slug: entry.slug, locale: entry.locale, ...(translationOf ? { translationOf } : {}) }),
+				// Created entries are published straight away unless they are marked as drafts.
+				api.create(slug, {
+					data: entry.data,
+					slug: entry.slug,
+					locale: entry.locale,
+					...(entry.status === "draft" ? { status: "draft" } : {}),
+					...(translationOf ? { translationOf } : {}),
+				}),
 			);
 			ids.set(entry.id, item.id);
-			// A new entry starts as a draft.
-			if (entry.status !== "draft") await patiently(`publish ${slug}/${entry.slug}`, () => api.publish(slug, item.id));
 		} catch (error) {
 			// One entry the site keeps refusing should not stop the rest; the next run picks it up.
 			failed.push(String(error instanceof Error ? error.message : error));
