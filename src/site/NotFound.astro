@@ -1,0 +1,79 @@
+---
+import type { Lang } from "@/data/types";
+import { href } from "@/lib/format";
+import Site from "@/layouts/Site.astro";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const h = (path: string) => href(path, lang);
+const other: Lang = lang === "ja" ? "en" : "ja";
+
+const str = {
+	ja: {
+		title: "ページが見つかりません",
+		lead: "お探しのページは移動したか、削除された可能性があります。今夜の営業やイベントは、こちらからどうぞ。",
+		home: "ホームへ",
+		schedule: "スケジュール",
+		events: "イベント",
+		other: "English home page",
+	},
+	en: {
+		title: "Page not found",
+		lead: "The page you were looking for has moved or no longer exists. The schedule and the coming events are a click away.",
+		home: "Home",
+		schedule: "Schedule",
+		events: "Events",
+		other: "日本語のホームページ",
+	},
+}[lang];
+
+const links = [
+	{ label: str.schedule, href: h("/schedule") },
+	{ label: str.events, href: h("/events") },
+];
+---
+
+<Site lang={lang} path="/" title={str.title} booking={false}>
+	<section class="shell pt-16 pb-24 sm:pt-24 sm:pb-36">
+		<p aria-hidden="true" class="font-display text-wine text-[clamp(7rem,26vw,18rem)] leading-[0.8] tabular-nums">
+			404
+		</p>
+		<h1
+			class:list={[
+				"font-display mt-8 text-5xl leading-[1.1] text-balance sm:text-7xl",
+				lang === "en" ? "max-w-[14ch]" : "[word-break:auto-phrase]",
+			]}
+		>{str.title}</h1>
+		<p class="text-foreground/85 mt-6 max-w-[36rem] text-lg text-pretty">{str.lead}</p>
+		<div class="mt-10 flex flex-wrap gap-3">
+			<a
+				href={h("/")}
+				class="bg-cream text-background hover:bg-cream/90 focus-visible:ring-ring/50 inline-flex min-h-12 items-center rounded-full px-6 text-base font-medium transition-colors focus-visible:ring-[3px] focus-visible:outline-none"
+			>
+				{str.home}
+			</a>
+			{
+				links.map((link) => (
+					<a
+						href={link.href}
+						class="border-cream/40 hover:border-cream hover:bg-cream hover:text-background focus-visible:ring-ring/50 inline-flex min-h-12 items-center rounded-full border px-6 text-base font-medium transition-colors focus-visible:ring-[3px] focus-visible:outline-none"
+					>
+						{link.label}
+					</a>
+				))
+			}
+		</div>
+		<p class="mt-10">
+			<a
+				href={href("/", other)}
+				lang={other}
+				class="text-muted-foreground hover:text-cream inline-flex min-h-11 items-center text-sm underline underline-offset-4"
+			>
+				{str.other}
+			</a>
+		</p>
+	</section>
+</Site>

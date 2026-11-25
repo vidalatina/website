@@ -45,3 +45,4 @@ research/design/shots/
 # Component test screenshots
 .screenshots/
 __screenshots__/
+.vitest/

@@ -1,0 +1,153 @@
+---
+import { CallToAction, PageIntro } from "@/components/vl/content";
+import { EventList, HotelNights, type HotelNightItem, RecurringFormats } from "@/components/vl/events";
+import { copy } from "@/data/copy";
+import { recurringFormats, upcomingEvents } from "@/data/events";
+import { flyers, photos } from "@/data/photos";
+import { getNights } from "@/data/schedule";
+import { site, venues } from "@/data/site";
+import type { Lang, VenueId } from "@/data/types";
+import { dayOfMonth, href, parseDay, t, todayInOsaka } from "@/lib/format";
+import Site from "@/layouts/Site.astro";
+import { eventHref } from "@/site/shared";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const h = (path: string) => href(path, lang);
+const today = todayInOsaka();
+const toEvent = eventHref(lang);
+const list = upcomingEvents(today);
+
+// The next night at each hotel, read from the schedule (which knows the dates the hotels move).
+const ahead = getNights(today, 90);
+const ordinal = (n: number) => (["1st", "2nd", "3rd", "4th", "5th"] as const)[n - 1];
+
+function hotelItem(id: string, venue: VenueId, title: HotelNightItem["title"], usualWeek: number, when: HotelNightItem["when"], note?: HotelNightItem["note"]): HotelNightItem | undefined {
+	const next = ahead.find((n) => n.venue === venue && n.status === "open" && parseDay(n.date).getUTCDay() === 5);
+	if (!next) return undefined;
+	const week = Math.ceil(dayOfMonth(next.date) / 7);
+	const month = parseDay(next.date).getUTCMonth() + 1;
+	const monthEn = new Intl.DateTimeFormat("en-GB", { month: "long", timeZone: "UTC" }).format(parseDay(next.date));
+	const moved =
+		week === usualWeek
+			? undefined
+			: {
+					ja: `${month}月は第${week}金曜日、${dayOfMonth(next.date)}日に開催します。`,
+					en: `In ${monthEn} it is on the ${ordinal(week)} Friday, ${dayOfMonth(next.date)} ${monthEn}.`,
+				};
+	const notes = [moved, note].filter((n) => n !== undefined);
+	return {
+		id,
+		title,
+		venue: venues[venue],
+		when,
+		slots: next.slots,
+		prices: next.prices,
+		nextDate: next.date,
+		note: notes.length ? { ja: notes.map((n) => n.ja).join(""), en: notes.map((n) => n.en).join(" ") } : undefined,
+		href: next.eventSlug ? toEvent(next.eventSlug) : undefined,
+	};
+}
+
+const hotelItems = [
+	hotelItem(
+		"w-osaka",
+		"w-osaka",
+		{ ja: "W大阪 サルサ&ラテンダンスナイト", en: "W Osaka Salsa & Latin Dance Night" },
+		1,
+		{ ja: "毎月1回の金曜日(通常は第1金曜日)", en: "One Friday a month, usually the 1st" },
+		{
+			ja: "男性は長ズボンときちんとした靴でお越しください(きれいなスニーカーは可)。",
+			en: "Men should wear long trousers and proper shoes; clean sneakers are fine.",
+		},
+	),
+	hotelItem(
+		"moxy",
+		"moxy-honmachi",
+		{ ja: "モクシー ラテンダンスパーティー", en: "Moxy Latin Dance Party" },
+		3,
+		{ ja: "毎月第3金曜日", en: "3rd Friday of the month" },
+	),
+].filter((item) => item !== undefined);
+
+// Hotel nights have their own section above.
+const formats = recurringFormats.filter((f) => f.id !== "hotel-nights").map((f) => ({ id: f.id, title: f.title, body: f.description }));
+
+const str = {
+	ja: {
+		listTitle: "これからのイベント",
+		hotelTitle: t(copy.events.hotelNights.title, lang),
+		formatsTitle: "くり返し開いているイベント",
+		formatsLead: "決まった日付が出たら、上の一覧とInstagramでお知らせします。",
+		ctaTitle: "この部屋で、あなたのイベントを",
+		ctaBody:
+			"コンサート、発表会、ワークショップ、ショー。外部のアーティストや主催者の方にも、ステージとグランドピアノのあるこの部屋をお貸ししています。",
+		ctaPrimary: "貸し切りについて",
+		ctaSecondary: "Instagramでメッセージ",
+	},
+	en: {
+		listTitle: "Coming up",
+		hotelTitle: t(copy.events.hotelNights.title, lang),
+		formatsTitle: "Nights that come back",
+		formatsLead: "When the next date is set, it appears in the list above and on Instagram first.",
+		ctaTitle: "Put on your own night here",
+		ctaBody:
+			"Concerts, recitals, workshops and shows: outside artists and organisers can hire this room, with its stage and grand piano.",
+		ctaPrimary: "Hiring the room",
+		ctaSecondary: "Message us on Instagram",
+	},
+}[lang];
+---
+
+<Site lang={lang} path="/events" title={t(copy.events.title, lang)} description={t(copy.events.intro, lang)}>
+	<PageIntro
+		lang={lang}
+		title={t(copy.events.title, lang)}
+		lead={t(copy.events.intro, lang)}
+	/>
+
+	<section aria-labelledby="list-title" class="shell pb-16 sm:pb-28">
+		<h2 id="list-title" class="sr-only">{str.listTitle}</h2>
+		<EventList
+			events={list}
+			lang={lang}
+			venues={venues}
+			photos={[...photos, ...Object.values(flyers)]}
+			hrefFor={(event) => toEvent(event.slug)}
+			headingLevel="h3"
+		/>
+	</section>
+
+	<section aria-labelledby="hotel-title" class="bg-wine-deep py-16 sm:py-24">
+		<div class="shell">
+			<div class="max-w-2xl">
+				<h2 id="hotel-title" class="font-display text-4xl leading-[1.05] text-balance sm:text-6xl">
+					{str.hotelTitle}
+				</h2>
+				<p class="text-foreground/85 mt-4 text-lg text-pretty">{t(copy.events.hotelNights.intro, lang)}</p>
+			</div>
+			<HotelNights items={hotelItems} lang={lang} className="mt-10 sm:mt-12" />
+		</div>
+	</section>
+
+	<section aria-labelledby="formats-title" class="shell py-16 sm:py-28">
+		<div class="max-w-2xl">
+			<h2 id="formats-title" class="font-display text-4xl leading-[1.05] text-balance sm:text-6xl">
+				{str.formatsTitle}
+			</h2>
+			<p class="text-muted-foreground mt-4 text-lg text-pretty">{str.formatsLead}</p>
+		</div>
+		<RecurringFormats items={formats} lang={lang} className="mt-10 sm:mt-12" />
+	</section>
+
+	<CallToAction
+		lang={lang}
+		title={str.ctaTitle}
+		body={str.ctaBody}
+		primary={{ label: str.ctaPrimary, href: h("/venue-hire") }}
+		secondary={{ label: str.ctaSecondary, href: site.instagram.dmUrl }}
+	/>
+</Site>

@@ -1,0 +1,181 @@
+---
+import { Story } from "@/components/vl/content/About";
+import { CallToAction } from "@/components/vl/content/CallToAction";
+import { PageIntro } from "@/components/vl/content/PageIntro";
+import { type PressItem, Press } from "@/components/vl/content/Press";
+import { type TeamMember, Team } from "@/components/vl/content/Team";
+import { VideoEmbed } from "@/components/vl/content/VideoEmbed";
+import { SectionHeading } from "@/components/vl/common";
+import { copy } from "@/data/copy";
+import { getPhoto, photoRoles } from "@/data/photos";
+import { site } from "@/data/site";
+import type { Lang } from "@/data/types";
+import Site from "@/layouts/Site.astro";
+import { href, t } from "@/lib/format";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = copy.about;
+
+const text = {
+	ja: {
+		lead: "レニーとミオは20年以上、ふたりでラテンダンスを教え、舞台に立ってきました。ブリスベンから大阪へ、そして阿波座の今の部屋へ。",
+		archive: "鏡張りのスタジオでのレニーとミオ。2009年ごろのアーカイブ写真です。",
+		videosTitle: "レニーとミオのダンス",
+		videosLead: "ふたりが踊る3本の動画です。",
+		salsa: "なんばHatchでのビクター・マヌエルのコンサートで踊ったサルサの即興",
+		zouk: "レニーとミオのズーク",
+		bachata: "レニーとミオのバチャータ",
+		followTitle: "インスタグラム",
+		followLead: "スケジュールやイベントの最新情報は、まずインスタグラムに載せています。",
+		ctaTitle: "阿波座で会いましょう",
+		ctaBody: "火曜から土曜の夜、スタジオは開いています。初めての方もおひとりの方も、予約なしでどうぞ。",
+		ctaPrimary: "スケジュールを見る",
+		ctaSecondary: "アクセス",
+		studio: "スタジオ公式アカウント",
+	},
+	en: {
+		lead: "Lenny and Mio have taught and performed Latin dance together for more than twenty years, from Brisbane to Osaka and then to this room in Awaza.",
+		archive: "Lenny and Mio in a mirrored studio, an archive photo from around 2009.",
+		videosTitle: "Lenny and Mio dancing",
+		videosLead: "Three clips of the two of them dancing.",
+		salsa: "Salsa improvisation at a Victor Manuelle concert at Namba Hatch",
+		zouk: "Lenny and Mio dancing zouk",
+		bachata: "Lenny and Mio dancing bachata",
+		followTitle: "On Instagram",
+		followLead: "The schedule and new events go up on Instagram first.",
+		ctaTitle: "Come and meet us in Awaza",
+		ctaBody: "The studio is open Tuesday to Saturday evenings. Beginners and people coming on their own are welcome, with no booking needed.",
+		ctaPrimary: "See the schedule",
+		ctaSecondary: "How to get here",
+		studio: "The studio",
+	},
+}[lang];
+
+const year = (date: string) => date.slice(0, 4);
+const timeline = site.timeline.map((entry) => ({ year: year(entry.date), text: t(entry.text, lang) }));
+
+const monthsEn = [
+	"January", "February", "March", "April", "May", "June",
+	"July", "August", "September", "October", "November", "December",
+];
+const pressDate = (date?: string) => {
+	if (!date) return "";
+	const [y, m, d] = date.split("-").map(Number);
+	if (lang === "ja") return d ? `${y}年${m}月${d}日` : `${y}年${m}月`;
+	return d ? `${d} ${monthsEn[m - 1]} ${y}` : `${monthsEn[m - 1]} ${y}`;
+};
+const press: PressItem[] = site.press.map((item) => ({
+	outlet: t(item.outlet, lang),
+	date: pressDate(item.date),
+	note: item.note ? t(item.note, lang) : undefined,
+	scans: "scans" in item ? item.scans : undefined,
+	href: "href" in item ? item.href : undefined,
+}));
+
+const teamPhotos: Record<string, string> = { "vida-latina-dancers": "stage-samba-show" };
+const people: TeamMember[] = c.team.members.map((m) => ({
+	name: t(m.name, lang),
+	role: t(m.role, lang),
+	body: t(m.bio, lang),
+	photo: teamPhotos[m.id] ? getPhoto(teamPhotos[m.id]) : undefined,
+}));
+
+const accounts = [
+	{ handle: site.instagram.handle, url: site.instagram.url, label: text.studio },
+	...site.otherInstagram.map((a) => ({ handle: a.handle, url: a.url, label: t(a.label, lang) })),
+];
+
+const [introId, storyId] = photoRoles.about;
+const introPhoto = getPhoto(introId);
+const storyPhotos = [getPhoto(storyId ?? introId), getPhoto("hotel-moxy-dancers")];
+const archivePhoto = getPhoto("lenny-mio-salsa-studio");
+
+const videos = [
+	{ id: "4igywsb5Mqc", title: text.salsa },
+	{ id: "FF2XAY2XTXA", title: text.zouk },
+	{ id: "e1h-Te3dF48", title: text.bachata },
+];
+---
+
+<Site lang={lang} path="/about" title={t(c.title, lang)} description={text.lead} image={introPhoto.src}>
+	<PageIntro lang={lang} title={t(c.title, lang)} lead={text.lead} photo={introPhoto} />
+
+	<Story
+		lang={lang}
+		paragraphs={c.story.map((p) => t(p, lang))}
+		timeline={timeline}
+		photos={storyPhotos}
+		archive={{ photo: archivePhoto, caption: text.archive }}
+		id="story"
+	/>
+
+	<section aria-labelledby="mission-title" class="bg-wine py-20 sm:py-28">
+		<div class="shell grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+			<h2 id="mission-title" class="font-display text-4xl leading-[1.05] text-balance sm:text-5xl">
+				{t(c.mission.title, lang)}
+			</h2>
+			<p class="font-display text-3xl leading-snug text-pretty sm:text-[2.75rem] sm:leading-[1.2]">
+				{t(c.mission.body, lang)}
+			</p>
+		</div>
+	</section>
+
+	<Team lang={lang} people={people} title={t(c.team.title, lang)} id="team" />
+
+	<div class="pt-10 sm:pt-12">
+		<Press client:visible lang={lang} items={press} id="press" />
+	</div>
+
+	<section class="shell py-20 sm:py-28">
+		<SectionHeading title={text.videosTitle} lead={text.videosLead} />
+		<div class="mt-12 grid gap-6 md:grid-cols-2">
+			{
+				videos.map((video, i) => (
+					<VideoEmbed
+						client:visible
+						lang={lang}
+						youtubeId={video.id}
+						title={video.title}
+						className={i === 0 ? "md:col-span-2" : undefined}
+					/>
+				))
+			}
+		</div>
+
+		<div class="mt-20 grid gap-8 sm:mt-24 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+			<div>
+				<h2 class="font-display text-3xl leading-tight sm:text-4xl">{text.followTitle}</h2>
+				<p class="text-muted-foreground mt-3 text-base text-pretty">{text.followLead}</p>
+			</div>
+			<ul role="list" class="grid gap-3 sm:grid-cols-2">
+				{
+					accounts.map((account) => (
+						<li>
+							<a
+								href={account.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="bg-card hover:bg-muted focus-visible:ring-ring/50 flex min-h-11 flex-col rounded-2xl px-5 py-4 transition-colors focus-visible:ring-[3px] focus-visible:outline-none"
+							>
+								<span class="font-display text-2xl leading-tight">{account.handle}</span>
+								<span class="text-muted-foreground mt-1 text-sm">{account.label}</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+
+	<CallToAction
+		lang={lang}
+		title={text.ctaTitle}
+		body={text.ctaBody}
+		primary={{ label: text.ctaPrimary, href: href("/schedule", lang) }}
+		secondary={{ label: text.ctaSecondary, href: href("/access", lang) }}
+	/>
+</Site>

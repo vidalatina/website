@@ -1,0 +1,155 @@
+---
+import { MapPinIcon } from "lucide-react";
+import { ContactChannels } from "@/components/vl/contact/ContactChannels";
+import { AccessMap } from "@/components/vl/content/AccessMap";
+import { PageIntro } from "@/components/vl/content/PageIntro";
+import { copy } from "@/data/copy";
+import { getPhoto } from "@/data/photos";
+import { site, venues } from "@/data/site";
+import type { Lang } from "@/data/types";
+import Site from "@/layouts/Site.astro";
+import { href, t } from "@/lib/format";
+import { AccessMessage } from "./islands/AccessMessage";
+import { contactInfo } from "./shared";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+// Section headings: Japanese runs a size smaller on phones so long katakana words fit on one line.
+const h2 = `font-display text-balance sm:text-6xl ${lang === "ja" ? "text-[2rem] leading-[1.2] [word-break:auto-phrase] sm:leading-[1.1]" : "text-4xl leading-[1.05]"}`;
+const c = copy.access;
+
+const text = {
+	ja: {
+		openTitle: "営業日",
+		openLead: "火曜から土曜の夜に営業しています。日曜と月曜は定休日ですが、祝日は営業することがあります。",
+		closed: "定休日",
+		fridayNote: "月に2回の金曜日はホテルでのイベントのため、スタジオはお休みです。",
+		scheduleLink: "日ごとのスケジュールを見る",
+		days: ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"],
+		contactTitle: "お問い合わせ",
+		contactLead:
+			"いちばん早くお返事できるのはインスタグラムのDMです。メッセージの下書きをこちらで用意することもできます。コピーしてDMに貼るか、そのままメールで送れます。",
+		hotelsTitle: "ホテルでの夜の会場",
+		hotelsLead: "月に2回の金曜日は、こちらのホテルでレッスンとパーティーを開いています。",
+		map: "地図を開く",
+	},
+	en: {
+		openTitle: "Opening days",
+		openLead: "Open Tuesday to Saturday evenings. Closed Sunday and Monday, though some public holidays are open.",
+		closed: "Closed",
+		fridayNote: "On two Fridays a month the night moves to a hotel and the studio is closed.",
+		scheduleLink: "See the schedule night by night",
+		days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+		contactTitle: "Get in touch",
+		contactLead:
+			"Instagram messages get the quickest reply. We can also draft a message for you to copy into Instagram or send by email.",
+		hotelsTitle: "The hotel nights",
+		hotelsLead: "On two Fridays a month the lesson and party happen at one of these hotels.",
+		map: "Open map",
+	},
+}[lang];
+
+// Monday first. Times from the weekly timetable in src/data/prices.ts.
+const hours: (string | null)[] = [null, "19:00–23:00", "19:00–23:00", "19:30–23:00", "19:00–24:00", "19:30–24:00", null];
+const week = text.days.map((day, i) => ({ day, hours: hours[i], friday: i === 4 }));
+
+const hotels = [venues["w-osaka"], venues["moxy-honmachi"]];
+const introPhoto = getPhoto("room-bar-counter");
+---
+
+<Site lang={lang} path="/access" title={t(c.title, lang)} description={t(c.intro, lang)} image={introPhoto.src}>
+	<PageIntro lang={lang} title={t(c.title, lang)} lead={t(c.intro, lang)} photo={introPhoto} />
+
+	<AccessMap
+		lang={lang}
+		address={t(site.address, lang)}
+		access={t(site.access, lang)}
+		mapEmbedUrl={site.mapEmbedUrl}
+		mapUrl={site.mapUrl}
+		directions={c.directions.steps.map((step) => t(step, lang))}
+		title={t(c.directions.title, lang)}
+		id="map"
+	/>
+
+	<section id="hours" aria-labelledby="hours-title" class="shell py-20 sm:py-28">
+		<div class="bg-cream text-background grid gap-10 rounded-[2rem] px-6 py-10 sm:px-12 sm:py-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+			<div>
+				<h2 id="hours-title" class="font-display text-4xl leading-[1.05] text-balance sm:text-5xl">{text.openTitle}</h2>
+				<p class="text-background/80 mt-5 text-lg text-pretty">{text.openLead}</p>
+				<a
+					href={href("/schedule", lang)}
+					class="text-wine focus-visible:ring-wine/50 mt-6 inline-flex min-h-11 items-center rounded-full text-base font-medium underline underline-offset-4 focus-visible:ring-[3px] focus-visible:outline-none"
+				>
+					{text.scheduleLink}
+				</a>
+			</div>
+			<dl class="grid">
+				{
+					week.map((row) => (
+						<div class="border-background/15 grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 border-t py-3 first:border-t-0 first:pt-0">
+							<dt class:list={["text-lg", row.hours ? "font-medium" : "text-background/60"]}>{row.day}</dt>
+							<dd
+								class:list={[
+									"text-right",
+									row.hours ? "font-display text-3xl leading-none tabular-nums sm:text-4xl" : "text-background/60 text-base",
+								]}
+							>
+								{row.hours ?? text.closed}
+							</dd>
+							{row.friday ? <dd class="text-background/75 col-span-2 mt-1 text-sm text-pretty">{text.fridayNote}</dd> : null}
+						</div>
+					))
+				}
+			</dl>
+		</div>
+	</section>
+
+	<section id="contact" aria-labelledby="contact-title" class="bg-card py-20 sm:py-28">
+		<div class="shell">
+			<div class="grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
+				<div>
+					<h2 id="contact-title" class={h2}>{text.contactTitle}</h2>
+					<p class="text-muted-foreground mt-5 max-w-[36rem] text-lg text-pretty">{text.contactLead}</p>
+				</div>
+				<div class="lg:justify-self-end">
+					<AccessMessage client:visible lang={lang} contact={contactInfo} />
+				</div>
+			</div>
+			<ContactChannels lang={lang} contact={contactInfo} className="mt-12" />
+		</div>
+	</section>
+
+	<section id="hotels" aria-labelledby="hotels-title" class="shell py-20 sm:py-28">
+		<div class="grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+			<div>
+				<h2 id="hotels-title" class="font-display text-3xl leading-tight text-balance sm:text-4xl">{text.hotelsTitle}</h2>
+				<p class="text-muted-foreground mt-3 text-base text-pretty">{text.hotelsLead}</p>
+			</div>
+			<ul role="list" class="grid gap-3 sm:grid-cols-2">
+				{
+					hotels.map((venue) => (
+						<li class="bg-wine-deep flex flex-col rounded-2xl p-6">
+							<h3 class="text-xl font-medium">{t(venue.name, lang)}</h3>
+							<p class="text-foreground/80 mt-2 text-base text-pretty">{t(venue.address, lang)}</p>
+							{venue.mapUrl ? (
+								<a
+									href={venue.mapUrl}
+									target="_blank"
+									rel="noreferrer"
+									class="focus-visible:ring-ring/50 mt-auto inline-flex min-h-11 items-center gap-2 self-start rounded-full pt-3 text-sm font-medium underline-offset-4 hover:underline focus-visible:ring-[3px] focus-visible:outline-none"
+								>
+									<MapPinIcon aria-hidden="true" className="size-4" />
+									{text.map}
+									<span class="sr-only">: {t(venue.name, lang)}</span>
+								</a>
+							) : null}
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+</Site>

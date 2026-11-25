@@ -15,6 +15,18 @@ shadcn/ui is set up (`components.json`, Base UI primitives, Tailwind v4). Add co
 
 The admin UI is at `http://localhost:4321/_emdash/admin`.
 
+## Vida Latina site (the redesign)
+
+The Halden marketing template described below is legacy. The Vida Latina site is built beside it and does not use `Base.astro`, the marketing blocks, `tokens.css` or `theme.css`.
+
+- Routes: `src/pages/*.astro` (Japanese at `/`) and `src/pages/en/*.astro` (English). Each is a thin file that renders a view from `src/site/` with a `lang` prop. Pages: home, schedule, lessons, events, events/[slug], venue-hire, about, access, first-time, 404.
+- Layout: `src/layouts/Site.astro` (header, footer, phone booking bar, EmDash head and body wiring).
+- Components: React, in `src/components/vl/{shell,schedule,events,pricing,content,contact}/`, with `common.tsx` for the shared date, price and style pieces. Each takes `lang` and gets its data through props. Tests and screenshots sit next to them.
+- Content: typed modules in `src/data/` (site facts, schedule, events, prices, FAQ, page copy, photos), not yet in the EmDash admin. Types are in `src/data/types.ts`; date and path helpers in `src/lib/format.ts`.
+- Theme: dark only, in `src/styles/global.css` (wine, cream, gold, one colour per dance style). Gold is for "tonight" and booking actions only. Use the `shell` utility for page gutters, never the class `container`.
+- Hydrated components cannot take function props from Astro; wrap them in `src/site/islands/`.
+- Facts come from `docs/content-inventory.md`. Do not invent prices, dates or claims.
+
 ## Key Files
 
 | File                     | Purpose                                                                            |

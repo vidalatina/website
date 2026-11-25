@@ -1,0 +1,104 @@
+import { beforeEach, expect, test } from "vitest";
+import { page, userEvent } from "vitest/browser";
+import { render } from "vitest-browser-react";
+import { PhotoGallery } from "./PhotoGallery";
+import { fullBleed, photos, shoot } from "./test-fixtures";
+
+beforeEach(fullBleed);
+
+const set = [
+	photos.floor,
+	photos.room,
+	photos.dancing,
+	photos.bar,
+	photos.samba,
+	photos.wOsaka,
+	photos.band,
+	photos.mio,
+	photos.curtain,
+];
+
+for (const lang of ["en", "ja"] as const) {
+	test(`PhotoGallery (${lang}) grid`, async () => {
+		const screen = await render(<PhotoGallery lang={lang} photos={set} title={lang === "en" ? "Inside Vida Latina" : "スタジオの様子"} />);
+		const thumbs = screen.getByRole("button").elements();
+		expect(thumbs).toHaveLength(set.length);
+		await expect.element(screen.getByRole("button", { name: set[0].alt[lang] })).toBeVisible();
+		await shoot(`gallery-${lang}`, screen.container);
+	});
+}
+
+const caption = () => document.querySelector("[data-ramka-caption]")?.textContent ?? "";
+
+test("PhotoGallery opens with the keyboard, steps with the arrows, and returns focus to the thumbnail", async () => {
+	const screen = await render(<PhotoGallery morph={false} lang="en" photos={set} />);
+	await expect.element(screen.getByRole("region", { name: "Photos" })).toBeInTheDocument();
+
+	const second = screen.getByRole("button", { name: set[1].alt.en });
+	(second.element() as HTMLElement).focus();
+	await userEvent.keyboard("{Enter}");
+
+	const dialog = page.getByRole("dialog");
+	await expect.element(dialog).toBeVisible();
+	await expect.element(dialog).toHaveAccessibleName("Photos");
+	await expect.element(dialog.getByText("2 of 9", { exact: true })).toBeVisible();
+	await expect.poll(caption).toContain(set[1].alt.en);
+	await expect.poll(() => dialog.element().contains(document.activeElement)).toBe(true);
+
+	await userEvent.keyboard("{ArrowRight}");
+	await expect.poll(caption).toContain(set[2].alt.en);
+	await userEvent.keyboard("{ArrowLeft}");
+	await userEvent.keyboard("{ArrowLeft}");
+	await userEvent.keyboard("{ArrowLeft}");
+	await expect.poll(caption).toContain(set[8].alt.en);
+	await expect.element(dialog.getByText("9 of 9", { exact: true })).toBeVisible();
+
+	await dialog.getByRole("button", { name: "Next photo" }).click();
+	await expect.poll(caption).toContain(set[0].alt.en);
+	await dialog.getByRole("button", { name: "Previous photo" }).click();
+	await expect.poll(caption).toContain(set[8].alt.en);
+
+	await expect.element(dialog.getByRole("button", { name: "Zoom in" })).toBeVisible();
+	await expect.element(dialog.getByRole("button", { name: "Zoom out" })).toBeInTheDocument();
+
+	await userEvent.keyboard("{Escape}");
+	await expect.element(dialog).not.toBeInTheDocument();
+	await expect.element(screen.getByRole("button", { name: set[8].alt.en })).toHaveFocus();
+});
+
+test("PhotoGallery close button returns focus to the thumbnail that was opened", async () => {
+	const screen = await render(<PhotoGallery morph={false} lang="ja" photos={set} />);
+	await screen.getByRole("button", { name: set[3].alt.ja }).click();
+	const dialog = page.getByRole("dialog");
+	await expect.element(dialog.getByText("9枚中4枚目", { exact: true })).toBeVisible();
+	await dialog.getByRole("button", { name: "閉じる" }).click();
+	await expect.element(dialog).not.toBeInTheDocument();
+	await expect.element(screen.getByRole("button", { name: set[3].alt.ja })).toHaveFocus();
+});
+
+for (const [width, height] of [
+	[1280, 800],
+	[390, 844],
+] as const) {
+	test(`PhotoGallery lightbox at ${width}`, async () => {
+		await page.viewport(width, height);
+		const screen = await render(<PhotoGallery morph={false} lang="ja" photos={set.slice(0, 5)} />);
+		await shoot("gallery-five", screen.container);
+		await page.viewport(width, height);
+		await screen.getByRole("button", { name: set[2].alt.ja }).click();
+		await expect.element(page.getByRole("dialog")).toBeVisible();
+		await new Promise((r) => setTimeout(r, 700));
+		await page.screenshot({ path: `../../../../.screenshots/content/gallery-lightbox-${width}.png` });
+		await page.viewport(1280, 800);
+	});
+}
+
+test("PhotoGallery keeps photos past the limit in the viewer, behind a +N on the last tile", async () => {
+	const screen = await render(<PhotoGallery morph={false} lang="en" photos={set} limit={4} />);
+	expect(screen.getByRole("button").elements()).toHaveLength(4);
+	const last = screen.getByRole("button", { name: `${set[3].alt.en} (5 more photos)` });
+	await expect.element(last).toHaveTextContent("+5");
+	await last.click();
+	await expect.element(page.getByRole("dialog").getByText("4 of 9", { exact: true })).toBeVisible();
+	await shoot("gallery-more", screen.container);
+});

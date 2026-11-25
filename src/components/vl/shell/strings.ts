@@ -1,0 +1,97 @@
+import type { L10n, Lang } from "@/data/types";
+
+/** Instagram cannot pre-fill a message, but this opens the DM thread directly. */
+export const MESSAGE_URL = "https://ig.me/m/vidalatinajapan";
+
+export interface SiteContact {
+	phone: string;
+	phoneHref: string;
+	email: string;
+	instagramUrl: string;
+	facebookUrl: string;
+	youtubeUrl: string;
+	address: L10n;
+	access: L10n;
+	mapUrl: string;
+	hours: L10n;
+}
+
+export interface NavItem {
+	path: string;
+	label: L10n;
+}
+
+/** The three ways in: a class, a night out, the room for your own event. */
+export const primaryNav: NavItem[] = [
+	{ path: "/lessons", label: { ja: "レッスン", en: "Take a class" } },
+	{ path: "/events", label: { ja: "イベント", en: "What's on" } },
+	{ path: "/venue-hire", label: { ja: "貸切・レンタル", en: "Hire the venue" } },
+];
+
+export const secondaryNav: NavItem[] = [
+	{ path: "/schedule", label: { ja: "スケジュール", en: "Schedule" } },
+	{ path: "/about", label: { ja: "私たちについて", en: "About" } },
+	{ path: "/access", label: { ja: "アクセス", en: "Access" } },
+];
+
+export const firstTime: NavItem = {
+	path: "/first-time",
+	label: { ja: "はじめての方へ", en: "First time?" },
+};
+
+export const languageNames: Record<Lang, string> = { ja: "日本語", en: "English" };
+
+export const strings = {
+	ja: {
+		home: "Vida Latina ホーム",
+		skip: "本文へ移動",
+		primaryNav: "メインメニュー",
+		tonight: "今夜",
+		tonightLabel: "今夜のスケジュール",
+		menu: "メニュー",
+		openMenu: "メニューを開く",
+		closeMenu: "メニューを閉じる",
+		language: "言語",
+		strip: "大阪・阿波座のラテンダンススタジオ＆バー",
+		contactHeading: "お問い合わせ",
+		message: "Instagramでメッセージ",
+		call: "電話する",
+		email: "メールする",
+		visitHeading: "所在地",
+		map: "地図を開く",
+		hoursHeading: "営業日",
+		followHeading: "フォローする",
+		pagesHeading: "サイトマップ",
+		footerNav: "フッターメニュー",
+		messageUs: "メッセージを送る",
+		callShort: "電話",
+		bookingBar: "予約・お問い合わせ",
+		copyright: "© Vida Latina Dance Co. Est. 2002",
+	},
+	en: {
+		home: "Vida Latina home",
+		skip: "Skip to content",
+		primaryNav: "Main",
+		tonight: "Tonight",
+		tonightLabel: "Tonight's schedule",
+		menu: "Menu",
+		openMenu: "Open menu",
+		closeMenu: "Close menu",
+		language: "Language",
+		strip: "Latin dance, a bar and live music in Awaza, Osaka",
+		contactHeading: "Get in touch",
+		message: "Message us on Instagram",
+		call: "Call",
+		email: "Email",
+		visitHeading: "Find us",
+		map: "Open the map",
+		hoursHeading: "Open",
+		followHeading: "Follow",
+		pagesHeading: "Pages",
+		footerNav: "Footer",
+		messageUs: "Message us",
+		callShort: "Call",
+		bookingBar: "Book or ask",
+		copyright: "© Vida Latina Dance Co. Est. 2002",
+	},
+} satisfies Record<Lang, Record<string, string>>;

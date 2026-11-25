@@ -1,0 +1,184 @@
+import { describe, expect, test } from "vitest";
+import { getEvent } from "@/data/events";
+import { getMonth, getNight, getNights } from "@/data/schedule";
+import type { Night } from "@/data/types";
+
+const lessonStyles = (night: Night) => night.slots.filter((s) => s.kind === "lesson").map((s) => s.style);
+const lessonAt = (night: Night, start: string) =>
+	night.slots.find((s) => s.kind === "lesson" && s.start === start)?.style;
+
+const allDays = [...getMonth(2026, 11), ...getMonth(2026, 12)];
+
+describe("November and December 2026", () => {
+	test("every day has a night", () => {
+		expect(getMonth(2026, 11)).toHaveLength(30);
+		expect(getMonth(2026, 12)).toHaveLength(31);
+		expect(allDays[0].date).toBe("2026-11-01");
+		expect(allDays.at(-1)?.date).toBe("2026-12-31");
+		for (const night of allDays) {
+			expect(night.title.ja).not.toBe("");
+			expect(night.title.en).not.toBe("");
+		}
+	});
+
+	test("Sundays and Mondays are closed except the listed exceptions", () => {
+		const exceptions = new Set(["2026-11-23", "2026-12-20"]);
+		for (const night of allDays) {
+			const day = new Date(`${night.date}T00:00:00Z`).getUTCDay();
+			if ((day === 0 || day === 1) && !exceptions.has(night.date)) {
+				expect(night.status, night.date).toBe("closed");
+				expect(night.title).toEqual({ ja: "定休日", en: "Closed" });
+				expect(night.slots).toEqual([]);
+				expect(night.prices).toEqual([]);
+			}
+		}
+		expect(getNight("2026-11-30").status).toBe("closed");
+		expect(getNight("2026-11-23").status).toBe("open");
+	});
+
+	test("Wednesday second classes alternate as on the flyer", () => {
+		const expected: Record<string, string> = {
+			"2026-11-04": "salsa",
+			"2026-11-11": "bachata",
+			"2026-11-18": "salsa",
+			"2026-11-25": "bachata",
+			"2026-12-02": "salsa",
+			"2026-12-09": "bachata",
+			"2026-12-16": "salsa",
+			"2026-12-23": "bachata",
+			"2026-12-30": "salsa",
+		};
+		for (const [date, style] of Object.entries(expected)) {
+			const night = getNight(date);
+			expect(lessonAt(night, "19:00"), date).toBe("zouk");
+			expect(lessonAt(night, "20:00"), date).toBe(style);
+			expect(night.slots.at(-1)).toMatchObject({ kind: "party", start: "21:00", end: "23:00" });
+			expect(night.booking).toBe("walk-in");
+		}
+	});
+
+	test("Thursday classes", () => {
+		const expected: Record<string, string> = {
+			"2026-11-05": "salsa",
+			"2026-11-12": "bachata",
+			"2026-11-19": "salsa",
+			"2026-11-26": "bachata",
+			"2026-12-03": "salsa",
+			"2026-12-10": "bachata",
+			"2026-12-17": "salsa",
+			"2026-12-24": "bachata",
+		};
+		for (const [date, style] of Object.entries(expected)) {
+			const night = getNight(date);
+			expect(lessonStyles(night), date).toEqual([style]);
+			expect(night.slots[0]).toMatchObject({ start: "19:30", end: "20:30" });
+			expect(night.prices.map((p) => p.amount)).toEqual([3000, 2000]);
+		}
+	});
+
+	test("Saturday classes and events", () => {
+		expect(lessonStyles(getNight("2026-11-07"))).toEqual(["bachata"]);
+		expect(lessonStyles(getNight("2026-11-14"))).toEqual(["salsa"]);
+		expect(getNight("2026-11-14").note?.en).toContain("11:00 to 17:00");
+		expect(lessonStyles(getNight("2026-11-28"))).toEqual(["salsa"]);
+		expect(lessonStyles(getNight("2026-12-05"))).toEqual(["bachata"]);
+		expect(lessonStyles(getNight("2026-12-12"))).toEqual(["salsa"]);
+		expect(getNight("2026-11-28").slots.at(-1)).toMatchObject({ start: "20:30", end: "24:00" });
+		expect(getNight("2026-12-26").eventSlug).toBe("gozalo-latin-flamenco-trio");
+		expect(getNight("2026-12-19").eventSlug).toBe("jazz-book-lounge-vol-1");
+	});
+
+	test("Tuesdays are bar time", () => {
+		for (const date of ["2026-11-10", "2026-11-17", "2026-11-24", "2026-12-01", "2026-12-29"]) {
+			const night = getNight(date);
+			expect(night.status).toBe("open");
+			expect(lessonStyles(night)).toEqual([]);
+			expect(night.prices.map((p) => p.amount)).toEqual([1500]);
+			expect(night.slots[0]).toMatchObject({ start: "19:00", end: "23:00" });
+		}
+	});
+
+	test("Fridays", () => {
+		for (const date of ["2026-11-13", "2026-12-04", "2026-12-25"]) {
+			const night = getNight(date);
+			expect(night.venue, date).toBe("studio");
+			expect(lessonAt(night, "19:00")).toBe("bachata");
+			expect(lessonAt(night, "20:00")).toBe("salsa");
+			expect(night.slots.at(-1)).toMatchObject({ start: "21:00", end: "24:00" });
+		}
+		expect(getNight("2026-11-06")).toMatchObject({ venue: "w-osaka", booking: "recommended" });
+		expect(getNight("2026-11-06").title.en).toContain("Vol.21");
+		expect(getNight("2026-11-20")).toMatchObject({ venue: "moxy-honmachi" });
+		expect(getNight("2026-11-20").title.en).toContain("Vol.6");
+		expect(getNight("2026-11-27").eventSlug).toBe("gabriel-palatchi-solo-piano");
+		expect(getNight("2026-12-11")).toMatchObject({ venue: "w-osaka", eventSlug: "w-osaka-latin-night-vol-22" });
+		expect(getNight("2026-12-18")).toMatchObject({ venue: "moxy-honmachi", eventSlug: "moxy-latin-dance-party-vol-7" });
+	});
+
+	test("holidays and other overrides", () => {
+		const openStage = getNight("2026-11-03");
+		expect(openStage.slots.map((s) => s.start)).toEqual(["15:00", "19:00"]);
+		expect(openStage.title.en).toContain("Open Stage Vol.3");
+
+		const potluck = getNight("2026-11-21");
+		expect(potluck.eventSlug).toBe("latin-potluck-party-2026-11");
+		expect(potluck.slots.map((s) => s.start)).toEqual(["19:00", "19:30", "20:00"]);
+		expect(potluck.prices.map((p) => p.amount)).toEqual([2000]);
+
+		const holiday = getNight("2026-11-23");
+		expect(lessonAt(holiday, "19:00")).toBe("salsa");
+		expect(lessonAt(holiday, "20:00")).toBe("bachata");
+
+		expect(getNight("2026-12-20").eventSlug).toBe("lingo-puppet-theatre-christmas-2026");
+		const nye = getNight("2026-12-31");
+		expect(nye).toMatchObject({ venue: "moxy-honmachi", eventSlug: "new-years-eve-latin-party-2026" });
+		expect(nye.slots[0]).toMatchObject({ start: "20:00", end: "01:00" });
+	});
+
+	test("regular class nights are walk-in", () => {
+		for (const night of allDays) {
+			if (night.status === "open" && !night.eventSlug && night.venue === "studio" && night.date !== "2026-11-03") {
+				expect(night.booking, night.date).toBe("walk-in");
+			}
+		}
+	});
+
+	test("every eventSlug resolves", () => {
+		for (const night of allDays) {
+			if (night.eventSlug) expect(getEvent(night.eventSlug), night.date).toBeDefined();
+		}
+	});
+});
+
+describe("outside November and December 2026", () => {
+	test("falls back to the weekly pattern", () => {
+		// January 2027: Fri 1 (week 1) W Osaka, Fri 15 (week 3) Moxy, Fri 8 studio.
+		expect(getNight("2027-01-01").venue).toBe("w-osaka");
+		expect(getNight("2027-01-08").venue).toBe("studio");
+		expect(getNight("2027-01-15").venue).toBe("moxy-honmachi");
+		// Wed 6 (week 1) salsa, Wed 13 (week 2) bachata.
+		expect(lessonAt(getNight("2027-01-06"), "20:00")).toBe("salsa");
+		expect(lessonAt(getNight("2027-01-13"), "20:00")).toBe("bachata");
+		// Thu 7 salsa, Thu 14 bachata. Sat 2 bachata, Sat 9 salsa.
+		expect(lessonStyles(getNight("2027-01-07"))).toEqual(["salsa"]);
+		expect(lessonStyles(getNight("2027-01-14"))).toEqual(["bachata"]);
+		expect(lessonStyles(getNight("2027-01-02"))).toEqual(["bachata"]);
+		expect(lessonStyles(getNight("2027-01-09"))).toEqual(["salsa"]);
+		expect(getNight("2027-01-03").status).toBe("closed");
+		expect(getNight("2027-01-04").status).toBe("closed");
+	});
+
+	test("getNights and getMonth return consecutive days", () => {
+		const week = getNights("2026-11-25", 7);
+		expect(week.map((n) => n.date)).toEqual([
+			"2026-11-25",
+			"2026-11-26",
+			"2026-11-27",
+			"2026-11-28",
+			"2026-11-29",
+			"2026-11-30",
+			"2026-12-01",
+		]);
+		expect(getMonth(2028, 2)).toHaveLength(29);
+	});
+});

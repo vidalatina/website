@@ -1,0 +1,149 @@
+import { buttonVariants } from "@/components/ui/button";
+import { Price } from "@/components/vl/common";
+import type { L10n, Lang } from "@/data/types";
+import { t } from "@/lib/format";
+import { cn } from "@/lib/utils";
+import { payLink } from "./PriceList";
+import { s } from "./strings";
+
+export interface PrivateLessonPrice {
+	/** Group size. The last row can be "5 or more" with no amount. */
+	people: number;
+	/** Yen per person for one hour. Leave out for "ask us". */
+	amount?: number;
+	/** Marks the row as "N or more". */
+	orMore?: boolean;
+}
+
+export interface LessonPack {
+	id: string;
+	/** "5 lessons" */
+	label: L10n;
+	lessons: number;
+	discountPercent: number;
+	/** "Valid for 6 months" */
+	validity: L10n;
+	payUrl?: string;
+}
+
+export interface PrivateLessonsProps {
+	lang: Lang;
+	prices: PrivateLessonPrice[];
+	packs: LessonPack[];
+	styles: L10n[];
+	/** Who it suits, one reason per item. */
+	reasons: L10n[];
+	requestHref: string;
+	/** A line under the prices, such as "Same price if you book only one of us". */
+	note?: L10n;
+	className?: string;
+}
+
+export function PrivateLessons({
+	lang,
+	prices,
+	packs,
+	styles,
+	reasons,
+	requestHref,
+	note,
+	className,
+}: PrivateLessonsProps) {
+	const str = s(lang);
+	return (
+		<div className={cn("grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16", className)}>
+			<div className="bg-wine flex flex-col gap-5 self-start rounded-lg p-6 sm:p-8">
+				<table className="w-full border-collapse text-left">
+					<caption className="text-cream/85 mb-4 text-left text-sm">{str.perPersonHour}</caption>
+					<thead className="sr-only">
+						<tr>
+							<th scope="col">{str.item}</th>
+							<th scope="col">{str.price}</th>
+						</tr>
+					</thead>
+					<tbody>
+						{prices.map((row) => (
+							<tr key={row.people} className="border-cream/15 border-t align-baseline first:border-t-0">
+								<th scope="row" className="py-3 pr-4 text-lg font-normal">
+									{row.orMore ? str.peopleOrMore(row.people) : str.people(row.people)}
+								</th>
+								<td className="py-3 text-right">
+									{row.amount !== undefined ? (
+										<Price amount={row.amount} lang={lang} className="text-4xl leading-none sm:text-5xl" />
+									) : (
+										<span className="text-lg">{str.ask}</span>
+									)}
+								</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+				{note ? <p className="text-cream/85 text-sm text-pretty">{t(note, lang)}</p> : null}
+			</div>
+
+			<div className="flex flex-col gap-10">
+				{packs.length ? (
+					<section className="flex flex-col gap-3">
+						<h3 className="font-display text-3xl leading-none">{str.packsTitle}</h3>
+						<ul className="flex flex-col">
+							{packs.map((pack) => (
+								<li
+									key={pack.id}
+									className="border-border flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t py-4 last:border-b"
+								>
+									<div className="flex flex-col">
+										<span className="font-medium">{t(pack.label, lang)}</span>
+										<span className="text-muted-foreground text-sm">{t(pack.validity, lang)}</span>
+									</div>
+									<div className="flex items-center gap-5">
+										<span className="font-display text-3xl leading-none">
+											{str.packDiscount(pack.discountPercent)}
+										</span>
+										{pack.payUrl ? (
+											<a href={pack.payUrl} className={payLink}>
+												{str.buy}
+												<span className="sr-only"> ({t(pack.label, lang)})</span>
+											</a>
+										) : null}
+									</div>
+								</li>
+							))}
+						</ul>
+					</section>
+				) : null}
+
+				<section className="flex flex-col gap-3">
+					<h3 className="font-display text-3xl leading-none">{str.stylesTitle}</h3>
+					<ul className="flex flex-wrap gap-2">
+						{styles.map((style) => (
+							<li
+								key={style.en}
+								className="border-cream/25 rounded-full border px-3 py-1 text-sm"
+							>
+								{t(style, lang)}
+							</li>
+						))}
+					</ul>
+				</section>
+
+				<section className="flex flex-col gap-3">
+					<h3 className="font-display text-3xl leading-none">{str.reasonsTitle}</h3>
+					<ul className="marker:text-muted-foreground flex list-disc flex-col gap-1.5 pl-5">
+						{reasons.map((reason) => (
+							<li key={reason.en} className="text-pretty">
+								{t(reason, lang)}
+							</li>
+						))}
+					</ul>
+				</section>
+
+				<a
+					href={requestHref}
+					className={cn(buttonVariants({ size: "lg" }), "h-12 w-full px-6 text-base sm:w-fit")}
+				>
+					{str.askDate}
+				</a>
+			</div>
+		</div>
+	);
+}

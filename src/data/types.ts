@@ -1,0 +1,86 @@
+export type Lang = "ja" | "en";
+
+/** A string in both site languages. */
+export type L10n = Record<Lang, string>;
+
+export type DanceStyle = "salsa" | "bachata" | "zouk" | "kizomba" | "social" | "show";
+
+export type VenueId = "studio" | "w-osaka" | "moxy-honmachi";
+
+export interface Venue {
+	id: VenueId;
+	name: L10n;
+	address: L10n;
+	access?: L10n;
+	mapUrl: string;
+	/** True for the Awaza studio; false for the partner hotels. */
+	isHome: boolean;
+}
+
+/** One timed part of a night, in 24-hour local time ("19:30"). */
+export interface Slot {
+	start: string;
+	end?: string;
+	label: L10n;
+	kind: "doors" | "lesson" | "party" | "show" | "other";
+	style?: DanceStyle;
+}
+
+export interface PriceTier {
+	id: string;
+	label: L10n;
+	/** Yen, tax included. */
+	amount: number;
+	note?: L10n;
+	/** Online payment link. When absent, the UI offers to reserve by message instead. */
+	payUrl?: string;
+	soldOut?: boolean;
+}
+
+export type Booking = "walk-in" | "recommended" | "required";
+
+/** What happens on one calendar day. Every day has one, including closed days. */
+export interface Night {
+	/** ISO date, Osaka time ("2026-11-25"). */
+	date: string;
+	status: "open" | "closed" | "private";
+	title: L10n;
+	venue: VenueId;
+	styles: DanceStyle[];
+	slots: Slot[];
+	prices: PriceTier[];
+	booking: Booking;
+	note?: L10n;
+	/** Set when the night is a special event with its own page. */
+	eventSlug?: string;
+}
+
+export interface Photo {
+	id: string;
+	/** Path under /public, such as "/photos/floor-party.jpg". */
+	src: string;
+	width: number;
+	height: number;
+	alt: L10n;
+	credit?: string;
+}
+
+export interface VLEvent {
+	slug: string;
+	title: L10n;
+	/** ISO date, Osaka time. */
+	date: string;
+	venue: VenueId;
+	styles: DanceStyle[];
+	kind: "party" | "concert" | "show" | "workshop" | "family" | "open-stage";
+	summary: L10n;
+	/** Paragraphs separated by blank lines. */
+	body: L10n;
+	slots: Slot[];
+	prices: PriceTier[];
+	booking: Booking;
+	capacity?: number;
+	organizer?: L10n;
+	bring?: L10n;
+	photoId?: string;
+}

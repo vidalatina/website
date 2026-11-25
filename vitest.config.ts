@@ -8,8 +8,25 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
 	plugins: [react(), tailwindcss()],
 	resolve: { alias: { "@": new URL("./src", import.meta.url).pathname } },
+	optimizeDeps: {
+		// Pre-bundle up front: discovering these mid-run reloads the page and
+		// loads React twice.
+		include: [
+			"react",
+			"react-dom",
+			"react-dom/client",
+			"react/jsx-dev-runtime",
+			"vitest-browser-react",
+			"@tanstack/react-form",
+			"zod",
+			"lucide-react",
+			"@ramka/react/lightbox",
+			"class-variance-authority",
+			"cn",
+		],
+	},
 	test: {
-		include: ["src/**/*.test.tsx"],
+		include: ["src/**/*.test.{ts,tsx}"],
 		setupFiles: ["./src/test/setup.ts"],
 		browser: {
 			enabled: true,

@@ -1,0 +1,309 @@
+---
+import { AboutTeaser, CallToAction, FirstNightSteps, Hero, PhotoGallery, Places } from "@/components/vl/content";
+import type { Place } from "@/components/vl/content/Places";
+import { EventList } from "@/components/vl/events";
+import { TonightCard } from "@/components/vl/schedule/TonightCard";
+import { copy } from "@/data/copy";
+import { upcomingEvents } from "@/data/events";
+import { flyers, getPhoto, photoRoles, photos } from "@/data/photos";
+import { getNight, getNights } from "@/data/schedule";
+import { site, venues } from "@/data/site";
+import type { Lang, Night } from "@/data/types";
+import { addDays, href, parseDay, t, todayInOsaka } from "@/lib/format";
+import Site from "@/layouts/Site.astro";
+import { HomeWeek } from "@/site/islands/HomeWeek";
+import { eventHref, venueList } from "@/site/shared";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const h = (path: string) => href(path, lang);
+const today = todayInOsaka();
+
+// Tonight, or the next open night when the studio is closed or booked out today.
+const tonight = getNight(today);
+const nextOpen: Night | undefined =
+	tonight.status === "open" ? undefined : getNights(addDays(today, 1), 21).find((n) => n.status === "open");
+const featured = tonight.status === "open" ? tonight : nextOpen;
+
+// Monday to Sunday of the current week.
+const monday = addDays(today, -((parseDay(today).getUTCDay() + 6) % 7));
+const week = getNights(monday, 7);
+
+const nextEvents = upcomingEvents(today, 4);
+const toEvent = eventHref(lang);
+
+const str = {
+	ja: {
+		messageUs: "Instagramでメッセージ",
+		seeWeek: "今週のスケジュール",
+		howToGet: "行き方を見る",
+		eventDetails: "イベントの詳細",
+		weekTitle: "今週の夜",
+		weekLead: "通常のレッスンの夜は予約不要です。日付をえらぶと、時間と料金がわかります。",
+		fullSchedule: "月間スケジュールを見る",
+		eventsTitle: "これからのイベント",
+		eventsLead: "ライブ、ショー、ホテルでのパーティー。予約が必要なものもあります。",
+		allEvents: "すべてのイベント",
+		galleryTitle: "パーティーの夜のフロア",
+		aboutLink: "Vida Latinaについて",
+		press: "大阪日日新聞(2024年)、テレビ番組「このへんトラベラー」(2012年)などで紹介されました。",
+		hireLink: "貸し切りについて",
+		main: "メインフロア",
+		seated: "着席",
+		standing: "立席",
+		people: "名",
+		ctaTitle: "7階でお待ちしています",
+		ctaBody:
+			"レッスンの夜は予約なしでどうぞ。わからないことがあれば、InstagramのDM、お電話、メールでお気軽にお問い合わせください。",
+		firstLead: "はじめての方も、おひとりの方も、流れはいつも同じです。",
+	},
+	en: {
+		messageUs: "Message us on Instagram",
+		seeWeek: "See this week",
+		howToGet: "How to get here",
+		eventDetails: "Event details",
+		weekTitle: "This week",
+		weekLead: "Regular class nights need no booking. Each night shows its times and prices.",
+		fullSchedule: "See the whole month",
+		eventsTitle: "Coming up",
+		eventsLead: "Concerts, shows and hotel parties. Some of them need a booking.",
+		allEvents: "All events",
+		galleryTitle: "What the floor looks like on a party night",
+		aboutLink: "About Vida Latina",
+		press: "Featured in the Osaka Nichinichi Shimbun (2024) and on the TV programme Konohen Traveler (2012).",
+		hireLink: "Hiring the room",
+		main: "Main room",
+		seated: "Seated",
+		standing: "Standing",
+		people: "",
+		ctaTitle: "Come up to the 7th floor",
+		ctaBody:
+			"Class nights need no booking. If you have a question first, message us on Instagram, call or email.",
+		firstLead: "Whether it is your first time or you are coming on your own, the night always runs the same way.",
+	},
+}[lang];
+
+// Walk-in nights point to the week; nights that want a booking point to a message.
+const primaryAction =
+	featured && featured.booking !== "walk-in"
+		? { label: str.messageUs, href: site.instagram.dmUrl }
+		: { label: str.seeWeek, href: "#this-week" };
+const secondaryAction = featured?.eventSlug
+	? { label: str.eventDetails, href: toEvent(featured.eventSlug) }
+	: { label: str.howToGet, href: h("/access") };
+
+const studioHours = { ja: "19:00から", en: "From 19:00" };
+const places: Place[] = [
+	{
+		id: "studio",
+		when: lang === "ja" ? "火曜〜土曜" : "Tuesday to Saturday",
+		name: t(venues.studio.name, lang),
+		hours: studioHours[lang],
+		body:
+			lang === "ja"
+				? [
+						"水曜から土曜はレッスンのあとにパーティー。火曜はレッスンのないバータイムです。",
+						"ピオーニビル7階、阿波座駅2番出口から徒歩2分。",
+					]
+				: [
+						"A class then a party, Wednesday to Saturday. Tuesday is bar time, with no class.",
+						"Peony Building 7F, 2 minutes on foot from exit 2 of Awaza Station.",
+					],
+		mapUrl: venues.studio.mapUrl,
+		isHome: true,
+	},
+	{
+		id: "w-osaka",
+		when: lang === "ja" ? "月に1回の金曜日" : "One Friday a month",
+		name: t(venues["w-osaka"].name, lang),
+		hours: "19:00–23:00",
+		body:
+			lang === "ja"
+				? ["リビングルームで初心者向けサルサレッスン、そのあとDJパーティー。通常は第1金曜日です。"]
+				: ["A beginner salsa lesson in the Living Room, then a DJ party. Usually the 1st Friday."],
+		mapUrl: venues["w-osaka"].mapUrl,
+		isHome: false,
+	},
+	{
+		id: "moxy-honmachi",
+		when: lang === "ja" ? "第3金曜日" : "3rd Friday",
+		name: t(venues["moxy-honmachi"].name, lang),
+		hours: "19:00–23:00",
+		body:
+			lang === "ja"
+				? ["ミオによる初心者向けのサルサとバチャータ、そのあとDJ Mioのパーティー。"]
+				: ["Beginner salsa and bachata with Mio, then a party with DJ Mio."],
+		mapUrl: venues["moxy-honmachi"].mapUrl,
+		isHome: false,
+	},
+];
+
+const steps = copy.home.firstNight.steps.map((step) => ({ title: t(step.title, lang), body: t(step.body, lang) }));
+// Ordered by hand: the masonry fills column by column, and this order ends level at four columns and at two.
+const floor = [
+	"floor-social-bar",
+	"stage-latin-flamenco-band",
+	"stage-dance-show-floor",
+	"floor-social-couples",
+	"rooftop-sunset",
+	"hotel-moxy-dancers",
+	"stage-samba-show",
+	"hotel-w-osaka-night",
+	"floor-w-osaka-couples",
+	"floor-moxy-honmachi",
+].map(getPhoto);
+const room = getPhoto("room-stage-red-curtain");
+const hirePhotoAlt = t(room.alt, lang);
+const figures = [
+	{ value: "80", unit: "m²", label: str.main },
+	{ value: "40", unit: str.people, label: str.seated },
+	{ value: "80", unit: str.people, label: str.standing },
+];
+---
+
+<Site lang={lang} path="/">
+	<Hero
+		lang={lang}
+		headline={t(copy.home.hero.headline, lang)}
+		lead={t(copy.home.hero.lead, lang)}
+		photo={getPhoto(photoRoles.heroPortrait)}
+		photoPosition="50% 25%"
+	>
+		<TonightCard
+			night={tonight}
+			lang={lang}
+			venues={venueList}
+			isToday
+			nextOpen={nextOpen}
+			primaryAction={primaryAction}
+			secondaryAction={secondaryAction}
+		/>
+	</Hero>
+
+	<section id="this-week" aria-labelledby="week-title" class="bg-wine-deep mt-14 scroll-mt-20 py-16 sm:mt-20 sm:py-24">
+		<div class="shell">
+			<div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+				<div class="max-w-2xl">
+					<h2 id="week-title" class="font-display text-4xl leading-[1.05] text-balance sm:text-6xl">
+						{str.weekTitle}
+					</h2>
+					<p class="text-foreground/85 mt-4 text-lg text-pretty">{str.weekLead}</p>
+				</div>
+				<a
+					href={`${h("/schedule")}?view=month`}
+					class="border-cream/40 hover:border-cream hover:bg-cream hover:text-background focus-visible:ring-ring/50 inline-flex min-h-11 items-center rounded-full border px-5 text-sm font-medium transition-colors focus-visible:ring-[3px] focus-visible:outline-none"
+				>
+					{str.fullSchedule}
+				</a>
+			</div>
+			<HomeWeek client:load nights={week} lang={lang} venues={venueList} today={today} className="mt-10 sm:mt-12" />
+		</div>
+	</section>
+
+	<div class="pt-10 sm:pt-16">
+		<FirstNightSteps
+			lang={lang}
+			title={t(copy.home.firstNight.title, lang)}
+			lead={str.firstLead}
+			steps={steps}
+			id="first-night"
+		/>
+	</div>
+
+	<section aria-labelledby="events-title" class="shell py-16 sm:py-28">
+		<div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+			<div class="max-w-2xl">
+				<h2 id="events-title" class="font-display text-4xl leading-[1.05] text-balance sm:text-6xl">
+					{str.eventsTitle}
+				</h2>
+				<p class="text-muted-foreground mt-4 text-lg text-pretty">{str.eventsLead}</p>
+			</div>
+			<a
+				href={h("/events")}
+				class="border-cream/40 hover:border-cream hover:bg-cream hover:text-background focus-visible:ring-ring/50 inline-flex min-h-11 items-center rounded-full border px-5 text-sm font-medium transition-colors focus-visible:ring-[3px] focus-visible:outline-none"
+			>
+				{str.allEvents}
+			</a>
+		</div>
+		<EventList
+			events={nextEvents}
+			lang={lang}
+			venues={venues}
+			photos={[...photos, ...Object.values(flyers)]}
+			hrefFor={(event) => toEvent(event.slug)}
+			headingLevel="h3"
+			className="mt-12 sm:mt-16"
+		/>
+	</section>
+
+	<Places
+		lang={lang}
+		title={t(copy.home.places.title, lang)}
+		lead={t(copy.home.places.intro, lang)}
+		places={places}
+		id="places"
+	/>
+
+	<PhotoGallery client:visible lang={lang} photos={floor} title={str.galleryTitle} id="floor" />
+
+	<div class="bg-card">
+		<AboutTeaser
+			lang={lang}
+			title={t(copy.home.about.title, lang)}
+			body={[t(copy.home.about.body, lang)]}
+			photo={getPhoto(photoRoles.about[0])}
+			href={h("/about")}
+			linkLabel={str.aboutLink}
+			press={str.press}
+		/>
+	</div>
+
+	<section aria-labelledby="hire-title" class="shell py-16 sm:py-28">
+		<div class="bg-cream text-background grid overflow-hidden rounded-[2rem] lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+			<img
+				src={room.src}
+				width={room.width}
+				height={room.height}
+				alt={hirePhotoAlt}
+				loading="lazy"
+				class="aspect-[4/3] size-full object-cover lg:aspect-auto"
+			/>
+			<div class="flex flex-col p-7 sm:p-12 lg:p-14">
+				<h2 id="hire-title" class="font-display text-4xl leading-[1.05] text-balance sm:text-6xl">
+					{t(copy.home.hire.title, lang)}
+				</h2>
+				<p class="mt-5 max-w-[34rem] text-lg text-pretty">{t(copy.home.hire.body, lang)}</p>
+				<dl class="mt-8 grid grid-cols-3 gap-4">
+					{
+						figures.map((f) => (
+							<div class="flex flex-col">
+								<dt class="order-2 mt-2 text-sm font-medium">{f.label}</dt>
+								<dd class="font-display order-1 text-5xl leading-none tabular-nums sm:text-6xl">
+									{f.value}
+									<span class="text-[0.45em]">{f.unit}</span>
+								</dd>
+							</div>
+						))
+					}
+				</dl>
+				<a
+					href={h("/venue-hire")}
+					class="bg-background text-cream hover:bg-wine-deep focus-visible:ring-wine/50 mt-10 inline-flex min-h-11 w-fit items-center rounded-full px-6 text-sm font-medium transition-colors focus-visible:ring-[3px] focus-visible:outline-none"
+				>
+					{str.hireLink}
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<CallToAction
+		lang={lang}
+		title={str.ctaTitle}
+		body={str.ctaBody}
+		primary={{ label: str.messageUs, href: site.instagram.dmUrl }}
+		secondary={{ label: str.howToGet, href: h("/access") }}
+	/>
+</Site>

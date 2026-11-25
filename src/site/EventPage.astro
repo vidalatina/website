@@ -1,0 +1,68 @@
+---
+import { EventDetail } from "@/components/vl/events";
+import { getEvent } from "@/data/events";
+import { getPhoto } from "@/data/photos";
+import { site, venues } from "@/data/site";
+import type { Lang } from "@/data/types";
+import { href, t } from "@/lib/format";
+import Site from "@/layouts/Site.astro";
+import NotFound from "@/site/NotFound.astro";
+import { ticketContact } from "@/site/shared";
+
+interface Props {
+	lang: Lang;
+	slug: string;
+}
+
+const { lang, slug } = Astro.props;
+const event = getEvent(slug);
+if (!event) Astro.response.status = 404;
+
+const photo = event?.photoId ? getPhoto(event.photoId) : undefined;
+const sellsOnline = event?.prices.some((tier) => tier.payUrl) ?? false;
+
+const str = {
+	ja: { reserve: "メッセージで予約", ask: "メッセージで問い合わせ", call: "電話" },
+	en: { reserve: "Reserve by message", ask: "Ask by message", call: "Call" },
+}[lang];
+
+// Walk-in events still get a way to ask; the rest are reserved by message until online payment exists.
+// Events run by an outside organiser take their own bookings, so the bar only offers to answer questions.
+const booking = event
+	? sellsOnline
+		? false
+		: {
+				label: event.booking === "walk-in" || event.organizer ? str.ask : str.reserve,
+				href: site.instagram.dmUrl,
+				secondaryLabel: str.call,
+				secondaryHref: site.phoneHref,
+			}
+	: undefined;
+---
+
+{
+	event ? (
+		<Site
+			lang={lang}
+			path={`/events/${event.slug}`}
+			title={t(event.title, lang)}
+			description={t(event.summary, lang)}
+			image={photo?.src}
+			booking={booking}
+		>
+			<div class="shell pt-6 pb-20 sm:pt-10 sm:pb-28">
+				<EventDetail
+					client:load
+					event={event}
+					lang={lang}
+					venue={venues[event.venue]}
+					photo={photo}
+					backHref={href("/events", lang)}
+					contact={ticketContact}
+				/>
+			</div>
+		</Site>
+	) : (
+		<NotFound lang={lang} />
+	)
+}

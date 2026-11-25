@@ -4,15 +4,35 @@
    override it. Add an @source line to use Tailwind in other files. */
 @import "tailwindcss" source(none);
 @source "../**/*.tsx";
+@source "../site";
+@source "../pages";
+@source "../layouts/Site.astro";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/inter";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource/shippori-mincho/500.css";
+@import "@fontsource/zen-kaku-gothic-new/400.css";
+@import "@fontsource/zen-kaku-gothic-new/500.css";
+@import "@fontsource/zen-kaku-gothic-new/700.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
     --font-heading: var(--font-sans);
-    --font-sans: 'Inter Variable', sans-serif;
+    --font-sans: 'Inter Variable', 'Zen Kaku Gothic New', sans-serif;
+    --font-display: 'Instrument Serif', 'Shippori Mincho', serif;
+    --color-wine: var(--wine);
+    --color-wine-deep: var(--wine-deep);
+    --color-cream: var(--cream);
+    --color-gold: var(--gold);
+    --color-salsa: var(--style-salsa);
+    --color-bachata: var(--style-bachata);
+    --color-zouk: var(--style-zouk);
+    --color-kizomba: var(--style-kizomba);
+    --color-social: var(--style-social);
+    --color-show: var(--style-show);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -53,83 +73,93 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0.008 326);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0.008 326);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0.008 326);
-    --primary: oklch(0.514 0.222 16.935);
-    --primary-foreground: oklch(0.969 0.015 12.422);
-    --secondary: oklch(0.967 0.001 286.375);
-    --secondary-foreground: oklch(0.21 0.006 285.885);
-    --muted: oklch(0.96 0.003 325.6);
-    --muted-foreground: oklch(0.542 0.034 322.5);
-    --accent: oklch(0.96 0.003 325.6);
-    --accent-foreground: oklch(0.212 0.019 322.12);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0.005 325.62);
-    --input: oklch(0.922 0.005 325.62);
-    --ring: oklch(0.711 0.019 323.02);
-    --chart-1: oklch(0.81 0.117 11.638);
-    --chart-2: oklch(0.645 0.246 16.439);
-    --chart-3: oklch(0.586 0.253 17.585);
-    --chart-4: oklch(0.514 0.222 16.935);
-    --chart-5: oklch(0.455 0.188 13.697);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0.008 326);
-    --sidebar-primary: oklch(0.586 0.253 17.585);
-    --sidebar-primary-foreground: oklch(0.969 0.015 12.422);
-    --sidebar-accent: oklch(0.96 0.003 325.6);
-    --sidebar-accent-foreground: oklch(0.212 0.019 322.12);
-    --sidebar-border: oklch(0.922 0.005 325.62);
-    --sidebar-ring: oklch(0.711 0.019 323.02);
-}
-
+/*
+  Vida Latina theme: a night venue. Dark only.
+  Wine and cream come from their monthly calendars and the red curtain;
+  gold marks "tonight" and the booking actions and nothing else.
+*/
+:root,
 .dark {
-    --background: oklch(0.145 0.008 326);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.212 0.019 322.12);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.212 0.019 322.12);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.455 0.188 13.697);
-    --primary-foreground: oklch(0.969 0.015 12.422);
-    --secondary: oklch(0.274 0.006 286.033);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.263 0.024 320.12);
-    --muted-foreground: oklch(0.711 0.019 323.02);
-    --accent: oklch(0.263 0.024 320.12);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.542 0.034 322.5);
-    --chart-1: oklch(0.81 0.117 11.638);
-    --chart-2: oklch(0.645 0.246 16.439);
-    --chart-3: oklch(0.586 0.253 17.585);
-    --chart-4: oklch(0.514 0.222 16.935);
-    --chart-5: oklch(0.455 0.188 13.697);
-    --sidebar: oklch(0.21 0.006 285.885);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.645 0.246 16.439);
-    --sidebar-primary-foreground: oklch(0.969 0.015 12.422);
-    --sidebar-accent: oklch(0.263 0.024 320.12);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.542 0.034 322.5);
+    color-scheme: dark;
+
+    --wine: oklch(0.34 0.115 14);
+    --wine-deep: oklch(0.235 0.07 14);
+    --cream: oklch(0.945 0.025 85);
+    --gold: oklch(0.82 0.125 82);
+
+    --background: oklch(0.155 0.028 14);
+    --foreground: var(--cream);
+    --card: oklch(0.205 0.042 14);
+    --card-foreground: var(--cream);
+    --popover: oklch(0.205 0.042 14);
+    --popover-foreground: var(--cream);
+    --primary: var(--gold);
+    --primary-foreground: oklch(0.2 0.045 30);
+    --secondary: var(--wine);
+    --secondary-foreground: var(--cream);
+    --muted: oklch(0.25 0.04 14);
+    --muted-foreground: oklch(0.775 0.03 70);
+    --accent: oklch(0.28 0.06 14);
+    --accent-foreground: var(--cream);
+    --destructive: oklch(0.72 0.19 25);
+    --border: oklch(0.945 0.025 85 / 14%);
+    --input: oklch(0.945 0.025 85 / 26%);
+    --ring: var(--gold);
+    --radius: 0.625rem;
+
+    /* One colour per dance style, for the dots and tags in the schedule. */
+    --style-salsa: oklch(0.72 0.17 35);
+    --style-bachata: oklch(0.76 0.14 350);
+    --style-zouk: oklch(0.76 0.11 285);
+    --style-kizomba: oklch(0.78 0.11 190);
+    --style-social: var(--gold);
+    --style-show: var(--cream);
+
+    --chart-1: var(--style-salsa);
+    --chart-2: var(--style-bachata);
+    --chart-3: var(--style-zouk);
+    --chart-4: var(--gold);
+    --chart-5: var(--wine);
+    --sidebar: var(--card);
+    --sidebar-foreground: var(--cream);
+    --sidebar-primary: var(--gold);
+    --sidebar-primary-foreground: oklch(0.2 0.045 30);
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--cream);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--gold);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
-  body {
-    @apply bg-background text-foreground;
-    }
+  }
   html {
-    @apply font-sans;
+    @apply font-sans scroll-smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  /* Japanese sets tighter by default; give it room. */
+  :lang(ja) {
+    line-break: strict;
+    word-break: auto-phrase;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
     }
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Page gutter and width. Not named "container": the template owns that class. */
+@utility shell {
+  width: min(100% - 2.5rem, 76rem);
+  margin-inline: auto;
 }

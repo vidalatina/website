@@ -1,0 +1,39 @@
+import { afterEach, expect, test } from "vitest";
+import { page } from "vitest/browser";
+import { render } from "vitest-browser-react";
+import type { Lang } from "@/data/types";
+import { ContactChannels } from "./ContactChannels";
+import { contact, shot } from "./test-fixtures";
+
+afterEach(async () => {
+	await page.viewport(1280, 800);
+});
+
+for (const lang of ["en", "ja"] as Lang[]) {
+	test(`names each channel and links it (${lang})`, async () => {
+		const screen = await render(
+			<div lang={lang} className="flex max-w-5xl flex-col gap-12">
+				<ContactChannels lang={lang} contact={contact} />
+				<ContactChannels lang={lang} contact={contact} compact />
+			</div>,
+		);
+		const ig = screen.getByRole("link", { name: lang === "en" ? /Message us on Instagram/ : /Instagramでメッセージ/ }).first();
+		await expect.element(ig).toHaveAttribute("href", contact.dmUrl);
+		await expect.element(ig).toHaveAttribute("target", "_blank");
+		await expect
+			.element(screen.getByRole("link", { name: lang === "en" ? /Call us/ : /電話する/ }))
+			.toHaveAttribute("href", "tel:+819085743272");
+		await expect
+			.element(screen.getByRole("link", { name: lang === "en" ? /Email us/ : /メールを送る/ }).first())
+			.toHaveAttribute("href", "mailto:vidalatinajapan@hotmail.com");
+		await expect
+			.element(screen.getByText(lang === "en" ? "If we miss your call, we call you back." : "出られなかったときは、こちらから折り返します。"))
+			.toBeVisible();
+		for (const link of screen.getByRole("link").elements()) {
+			expect(link.textContent?.trim().length).toBeGreaterThan(0);
+		}
+		await page.screenshot({ path: shot(`channels-${lang}-desktop`) });
+		await page.viewport(390, 844);
+		await page.screenshot({ path: shot(`channels-${lang}-phone`) });
+	});
+}

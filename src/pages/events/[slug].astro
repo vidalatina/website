@@ -1,0 +1,7 @@
+---
+import View from "../../site/EventPage.astro";
+
+const { slug } = Astro.params;
+---
+
+<View lang="ja" slug={slug ?? ""} />

@@ -1,0 +1,141 @@
+import { describe, expect, test } from "vitest";
+import { page, userEvent } from "vitest/browser";
+import { render } from "vitest-browser-react";
+import type { Night } from "@/data/types";
+import { MonthCalendar } from "./MonthCalendar";
+import { ScheduleExplorer } from "./ScheduleExplorer";
+import { TODAY, novemberNights, venues, weekNights } from "./test-fixtures";
+import { eventHref, Frame, shoot, widths } from "./test-utils";
+
+describe("MonthCalendar", () => {
+	for (const lang of ["en", "ja"] as const) {
+		for (const w of widths) {
+			test(`screenshot, ${lang}, ${w.name}`, async () => {
+				await page.viewport(w.width, w.height);
+				await render(
+					<Frame>
+						<MonthCalendar
+							nights={novemberNights}
+							year={2026}
+							month={11}
+							lang={lang}
+							venues={venues}
+							today={TODAY}
+							eventHref={eventHref}
+						/>
+					</Frame>,
+				);
+				await shoot(`month-${lang}-${w.name}`, w.width, w.height);
+			});
+		}
+	}
+
+	test("today is marked and selected, and its detail shows", async () => {
+		const screen = await render(
+			<MonthCalendar nights={novemberNights} year={2026} month={11} lang="en" venues={venues} today={TODAY} />,
+		);
+		const today = screen.getByRole("gridcell", { name: /25 November 2026/ });
+		await expect.element(today).toHaveAttribute("aria-current", "date");
+		await expect.element(today).toHaveAttribute("aria-selected", "true");
+		await expect.element(screen.getByRole("heading", { name: "Zouk and bachata" })).toBeVisible();
+	});
+
+	test("arrow keys move and Enter selects, with the night in the payload", async () => {
+		const calls: [string, Night | undefined][] = [];
+		const screen = await render(
+			<MonthCalendar
+				nights={novemberNights}
+				year={2026}
+				month={11}
+				lang="en"
+				venues={venues}
+				today={TODAY}
+				eventHref={eventHref}
+				onSelect={(date, night) => calls.push([date, night])}
+			/>,
+		);
+		await userEvent.keyboard("{Tab}");
+		await expect.element(screen.getByRole("gridcell", { name: /25 November 2026/ })).toHaveFocus();
+		await userEvent.keyboard("{ArrowRight}{ArrowRight}");
+		await expect.element(screen.getByRole("gridcell", { name: /27 November 2026/ })).toHaveFocus();
+		expect(calls).toHaveLength(0);
+		await userEvent.keyboard("{Enter}");
+		expect(calls).toHaveLength(1);
+		expect(calls[0]![0]).toBe("2026-11-27");
+		expect(calls[0]![1]?.eventSlug).toBe("gabriel-palatchi-solo-piano");
+		await expect
+			.element(screen.getByRole("link", { name: "See the event page" }))
+			.toHaveAttribute("href", "/en/events/gabriel-palatchi-solo-piano");
+
+		await userEvent.keyboard("{ArrowUp}");
+		await userEvent.keyboard(" ");
+		expect(calls.at(-1)![0]).toBe("2026-11-20");
+		await expect
+			.element(screen.getByText("This night is at Moxy Osaka Honmachi. The Awaza studio is closed."))
+			.toBeVisible();
+	});
+
+	test("closed and private days read as such, and clicks select", async () => {
+		const screen = await render(
+			<MonthCalendar nights={novemberNights} year={2026} month={11} lang="ja" venues={venues} today={TODAY} />,
+		);
+		await screen.getByRole("gridcell", { name: /11月14日/ }).click();
+		await expect.element(screen.getByRole("heading", { name: "この日は貸切です" })).toBeVisible();
+		await screen.getByRole("gridcell", { name: /11月29日/ }).click();
+		await expect.element(screen.getByRole("heading", { name: "この日はお休みです" })).toBeVisible();
+	});
+
+	test("keys stop at the edges of the month", async () => {
+		const screen = await render(
+			<MonthCalendar nights={novemberNights} year={2026} month={11} lang="en" venues={venues} today={TODAY} />,
+		);
+		await userEvent.keyboard("{Tab}{PageDown}");
+		await expect.element(screen.getByRole("grid", { name: /November 2026/ })).toBeVisible();
+	});
+});
+
+describe("ScheduleExplorer", () => {
+	for (const lang of ["en", "ja"] as const) {
+		for (const w of widths) {
+			test(`screenshot, ${lang}, ${w.name}`, async () => {
+				await page.viewport(w.width, w.height);
+				await render(
+					<Frame>
+						<ScheduleExplorer
+							monthNights={novemberNights}
+							weekNights={weekNights}
+							year={2026}
+							month={11}
+							lang={lang}
+							venues={venues}
+							today={TODAY}
+							eventHref={eventHref}
+							defaultView={lang === "en" ? "week" : "month"}
+						/>
+					</Frame>,
+				);
+				await shoot(`explorer-${lang}-${w.name}`, w.width, w.height);
+			});
+		}
+	}
+
+	test("switches between the week and the month", async () => {
+		await page.viewport(1280, 900);
+		const screen = await render(
+			<ScheduleExplorer
+				monthNights={novemberNights}
+				weekNights={weekNights}
+				year={2026}
+				month={11}
+				lang="en"
+				venues={venues}
+				today={TODAY}
+			/>,
+		);
+		await expect.element(screen.getByRole("tab", { name: "Week" })).toHaveAttribute("aria-selected", "true");
+		await expect.element(screen.getByRole("list", { name: "This week" })).toBeVisible();
+		await screen.getByRole("tab", { name: "Month" }).click();
+		await expect.element(screen.getByRole("grid", { name: /November 2026/ })).toBeVisible();
+		await expect.element(screen.getByRole("list", { name: "This week" })).not.toBeInTheDocument();
+	});
+});

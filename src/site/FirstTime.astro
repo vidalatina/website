@@ -1,0 +1,120 @@
+---
+import { AccessMap, CallToAction, Faq, PageIntro } from "@/components/vl/content";
+import { copy } from "@/data/copy";
+import { faq } from "@/data/faq";
+import { getPhoto } from "@/data/photos";
+import { site } from "@/data/site";
+import type { Lang } from "@/data/types";
+import { href, t } from "@/lib/format";
+import Site from "@/layouts/Site.astro";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const h = (path: string) => href(path, lang);
+const c = copy.firstTime;
+
+const groups = faq
+	.filter((g) => g.id === "first-visit" || g.id === "classes")
+	.map((g) => ({
+		id: g.id,
+		title: t(g.title, lang),
+		items: g.items.map((item) => ({ id: item.id, question: t(item.question, lang), answer: t(item.answer, lang) })),
+	}));
+
+const practical = [c.wear, c.languages, c.paying].map((block) => ({
+	title: t(block.title, lang),
+	body: t(block.body, lang),
+}));
+
+const str = {
+	ja: {
+		eveningLead: "木曜日のサルサやバチャータの夜を例にすると、こんな流れです。水曜と金曜は19:00からレッスンが2つ続きます。",
+		practicalTitle: "知っておくと安心なこと",
+		faqTitle: "よくある質問",
+		ctaTitle: "今週の夜を見てみる",
+		ctaBody: "どの夜も、はじめての方向けに基本から教えます。予約はいりません。気になることがあれば、先にメッセージをどうぞ。",
+		ctaPrimary: "今週のスケジュール",
+		ctaSecondary: "Instagramでメッセージ",
+	},
+	en: {
+		eveningLead: "Take a Thursday salsa or bachata night as an example. On Wednesdays and Fridays there are two classes in a row from 19:00.",
+		practicalTitle: "Good to know",
+		faqTitle: "Questions",
+		ctaTitle: "Pick a night this week",
+		ctaBody: "Every class starts from the basics, and there is nothing to book. If you want to ask something first, send us a message.",
+		ctaPrimary: "See this week",
+		ctaSecondary: "Message us on Instagram",
+	},
+}[lang];
+---
+
+<Site lang={lang} path="/first-time" title={t(c.headline, lang)} description={t(c.lead, lang)}>
+	<PageIntro lang={lang} title={t(c.headline, lang)} lead={t(c.lead, lang)} photo={getPhoto("lesson-mio-teaching")} />
+
+	<section aria-labelledby="evening-title" class="shell pb-16 sm:pb-24">
+		<div class="bg-cream text-background rounded-[2rem] px-6 py-12 sm:px-12 sm:py-16 lg:px-16">
+			<div class="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-16">
+				<h2 id="evening-title" class="font-display text-4xl leading-[1.05] text-balance sm:text-6xl">
+					{t(c.evening.title, lang)}
+				</h2>
+				<p class="text-background/80 max-w-md text-lg text-pretty">{str.eveningLead}</p>
+			</div>
+			<ol role="list" class="mt-12 grid gap-10 sm:mt-16 md:grid-cols-3 md:gap-10">
+				{
+					c.evening.steps.map((step) => (
+						<li>
+							<time class="font-display block text-5xl leading-none tabular-nums sm:text-7xl lg:text-8xl">
+								{step.time}
+							</time>
+							<div class="mt-3 md:mt-5">
+								<h3 class="text-xl font-medium">{t(step.title, lang)}</h3>
+								<p class="text-background/80 mt-2 text-base text-pretty">{t(step.body, lang)}</p>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</section>
+
+	<section aria-labelledby="practical-title" class="bg-wine-deep py-16 sm:py-24">
+		<div class="shell">
+			<h2 id="practical-title" class="font-display text-4xl leading-[1.05] text-balance sm:text-6xl">
+				{str.practicalTitle}
+			</h2>
+			<div class="mt-10 grid gap-10 sm:mt-14 md:grid-cols-3 md:gap-12">
+				{
+					practical.map((block) => (
+						<div>
+							<h3 class="font-display text-3xl leading-tight">{block.title}</h3>
+							<p class="text-foreground/85 mt-4 text-base text-pretty sm:text-lg">{block.body}</p>
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<Faq client:visible lang={lang} groups={groups} title={str.faqTitle} id="faq" />
+
+	<AccessMap
+		lang={lang}
+		address={t(site.address, lang)}
+		access={t(site.access, lang)}
+		mapEmbedUrl={site.mapEmbedUrl}
+		mapUrl={site.mapUrl}
+		directions={copy.access.directions.steps.map((s) => t(s, lang))}
+		title={t(copy.access.directions.title, lang)}
+	/>
+
+	<CallToAction
+		lang={lang}
+		title={str.ctaTitle}
+		body={str.ctaBody}
+		primary={{ label: str.ctaPrimary, href: h("/schedule") }}
+		secondary={{ label: str.ctaSecondary, href: site.instagram.dmUrl }}
+	/>
+</Site>
