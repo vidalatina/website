@@ -371,7 +371,7 @@ const inBothLanguages = (prefix: string, key: string, data: (lang: Lang) => Reco
 };
 
 const texts = registry.texts.flatMap((leaf) =>
-	inBothLanguages("text", leaf.key, (lang) => ({ text: leaf.initial[lang], page: leaf.page, place: leaf.place, key: leaf.key })),
+	inBothLanguages("text", leaf.slug, (lang) => ({ text: leaf.initial[lang], page: leaf.page, place: leaf.place, key: leaf.key })),
 );
 
 const prices = registry.prices.flatMap((leaf) =>
@@ -450,6 +450,8 @@ seed.collections = [
 		.filter((c: { slug: string }) => !ours.some((own) => own.slug === c.slug))
 		.map((c: { slug: string }) => (c.slug === "pages" ? { ...c, hidden: true } : c)),
 ];
+// The template's demo pages (a fictional company) would be public at /pricing and /contact.
+delete seed.content.pages;
 seed.content = { ...seed.content, events: content, regular_nights: regular, prices, faq: questions, texts, photos: photoEntries, details };
 writeFileSync(seedPath, `${JSON.stringify(seed, null, "\t")}\n`);
 console.log(

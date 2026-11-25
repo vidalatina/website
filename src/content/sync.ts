@@ -115,9 +115,15 @@ const editableFields: Record<string, string[]> = {
 	faq: ["question", "answer"],
 	events: ["title", "summary", "organizer", "bring"],
 };
-let editables: Record<Lang, Editable[]> = { ja: [], en: [] };
+// Only an editor in edit mode needs these two lists, so they are worked out when asked for,
+// from the rows of the last sync, not on every sync.
+let lastRows: Record<string, Row[]> = {};
+let editables: Record<Lang, Editable[]> | undefined;
 /** What an editor can change by clicking it on the page, in one language. */
-export const getEditables = (lang: Lang) => editables[lang];
+export const getEditables = (lang: Lang) => {
+	editables ??= toEditables(lastRows);
+	return editables[lang];
+};
 
 function toEditables(lists: Record<string, Row[]>) {
 	const found: Record<Lang, Editable[]> = { ja: [], en: [] };
@@ -147,9 +153,15 @@ let labels: Record<string, [string, string]> = {};
 export const getChangedLabels = () => labels;
 
 type EntryIds = Record<string, Record<string, string>>;
-let entryIds: Record<Lang, EntryIds> = { ja: {}, en: {} };
+let entryIds: Record<Lang, EntryIds> | undefined;
 /** Collection and slug to entry id, in one language: what a `data-vl-edit` mark on the page resolves to. */
-export const getEntryIds = (lang: Lang) => entryIds[lang];
+export const getEntryIds = (lang: Lang) => {
+	if (!entryIds) {
+		const { prices = [], events = [], regular_nights = [], calendar_changes = [] } = lastRows;
+		entryIds = toEntryIds({ prices, events, regular_nights, calendar_changes });
+	}
+	return entryIds[lang];
+};
 
 function toEntryIds(lists: Record<string, Row[]>) {
 	const found: Record<Lang, EntryIds> = { ja: {}, en: {} };
@@ -271,8 +283,14 @@ async function load(drafts: boolean) {
 		changes: toChanges(changes ?? []),
 		regular: toRegularNights(regular ?? []),
 		photoIds,
-		editable: toEditables({ texts: texts ?? [], prices: prices ?? [], faq: questions ?? [], events: events ?? [] }),
-		ids: toEntryIds({ prices: prices ?? [], events: events ?? [], regular_nights: regular ?? [], calendar_changes: changes ?? [] }),
+		rows: {
+			texts: texts ?? [],
+			prices: prices ?? [],
+			faq: questions ?? [],
+			events: events ?? [],
+			regular_nights: regular ?? [],
+			calendar_changes: changes ?? [],
+		},
 	};
 }
 
@@ -291,14 +309,15 @@ let syncedAt = 0;
 export async function syncContent({ fresh = false, drafts = false } = {}) {
 	if (!fresh && !drafts && Date.now() - syncedAt < KEEP_MS) return;
 	try {
-		const { saved, questions, changes, editable, regular, ids, photoIds } = await load(drafts);
+		const { saved, questions, changes, regular, rows: read, photoIds } = await load(drafts);
 		applyContent(saved);
 		applyFaq(questions);
 		labels = changedLabels(saved);
 		calendarChanges = changes;
 		regularNights = regular;
-		editables = editable;
-		entryIds = ids;
+		lastRows = read;
+		editables = undefined;
+		entryIds = undefined;
 		photoEntries = photoIds;
 		refreshContact();
 		// Content with drafts in it must not be taken for the published content by the next request.

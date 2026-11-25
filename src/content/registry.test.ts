@@ -16,6 +16,7 @@ describe("registry", () => {
 	test("every entry has its own key, a known page and a place", () => {
 		const all = [...registry.texts, ...registry.prices, ...registry.details];
 		expect(new Set(all.map((leaf) => leaf.key)).size).toBe(all.length);
+		expect(new Set(registry.texts.map((leaf) => leaf.slug)).size).toBe(registry.texts.length);
 		for (const leaf of all) {
 			expect(pages, leaf.key).toContain(leaf.page);
 			expect(leaf.place, leaf.key).not.toBe("");

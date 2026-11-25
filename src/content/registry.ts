@@ -46,6 +46,8 @@ interface Leaf {
 }
 
 export interface TextLeaf extends Leaf {
+	/** The slug of its dashboard entry. Two keys that would give the same slug get a number. */
+	slug: string;
 	initial: L10n;
 	set: (value: L10n) => void;
 }
@@ -142,6 +144,7 @@ function build(): Registry {
 	const addText = (path: string[], page: Page, place: string[], target: L10n) => {
 		if (!target.ja || !target.en) return;
 		texts.push({
+			slug: "",
 			key: path.join("."),
 			page,
 			place: placeOf(place),
@@ -210,6 +213,7 @@ function build(): Registry {
 			// A text that is empty in one language on purpose (a unit, say) is not offered for editing.
 			if (typeof ja !== "string" || typeof en !== "string" || !ja || !en) continue;
 			texts.push({
+			slug: "",
 				key: `views.${view}.${name}`,
 				page: asPage(view, viewPages),
 				place: placeOf(["page", name]),
@@ -227,6 +231,7 @@ function build(): Registry {
 		const add = (path: string[], initial: L10n) => {
 			if (!initial.ja || !initial.en) return;
 			texts.push({
+			slug: "",
 				key: ["ui", name, ...path].join("."),
 				page: "site",
 				place: placeOf(["labels", name, ...path]),
@@ -258,6 +263,16 @@ function build(): Registry {
 		photo,
 		initial: { ...photo, alt: { ...photo.alt } },
 	}));
+
+	// "booking.required" and "bookingRequired" would both be "booking-required": the later one gets a number.
+	const used = new Set<string>();
+	for (const leaf of texts) {
+		const base = slugOf(leaf.key);
+		let slug = base;
+		for (let n = 2; used.has(slug); n++) slug = `${base}-${n}`;
+		used.add(slug);
+		leaf.slug = slug;
+	}
 
 	return { texts, prices: priceLeaves, details: buildDetails(), photos: photoLeaves };
 }
