@@ -1,4 +1,4 @@
-import { Mail, MenuIcon, MessageCircle, Phone, XIcon } from "lucide-react";
+import { Mail, MenuIcon, Phone, XIcon } from "lucide-react";
 import { useState } from "react";
 import {
 	NavigationMenu,
@@ -18,6 +18,7 @@ import type { Lang } from "@/data/types";
 import { href } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { LanguageSwitch } from "./LanguageSwitch";
+import { iconLink, InstagramIcon } from "./SocialIcons";
 import {
 	firstTime,
 	MESSAGE_URL,
@@ -276,50 +277,46 @@ function MobileMenu({
 					</ul>
 				</nav>
 
-				<div className="bg-wine mt-auto px-5 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-					<p className="text-cream/75 text-sm">{s.contactHeading}</p>
-					<ul className="mt-3 grid gap-2">
-						<li>
-							<a
-								href={MESSAGE_URL}
-								className={cn(
-									"bg-primary text-primary-foreground flex h-12 items-center gap-3 rounded-full px-5 font-semibold",
-									focusRing,
-									"focus-visible:ring-offset-wine",
-								)}
-							>
-								<MessageCircle aria-hidden="true" className="size-5" />
-								{s.message}
-							</a>
-						</li>
-						{contact ? (
-							<li className="grid grid-cols-2 gap-2">
+				<div className="bg-wine mt-auto px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+					<div className="flex items-center justify-between gap-4">
+						<ul aria-label={s.contactHeading} className="flex gap-2">
+							<li>
 								<a
-									href={contact.phoneHref}
-									className={cn(
-										"bg-cream/10 hover:bg-cream/15 flex h-12 items-center justify-center gap-2 rounded-full px-4 font-medium",
-										focusRing,
-										"focus-visible:ring-offset-wine",
-									)}
+									href={MESSAGE_URL}
+									aria-label={s.message}
+									title={s.message}
+									className={cn(iconLink, focusRing, "focus-visible:ring-offset-wine")}
 								>
-									<Phone aria-hidden="true" className="size-4" />
-									{s.call}
-								</a>
-								<a
-									href={`mailto:${contact.email}`}
-									className={cn(
-										"bg-cream/10 hover:bg-cream/15 flex h-12 items-center justify-center gap-2 rounded-full px-4 font-medium",
-										focusRing,
-										"focus-visible:ring-offset-wine",
-									)}
-								>
-									<Mail aria-hidden="true" className="size-4" />
-									{s.email}
+									<InstagramIcon />
 								</a>
 							</li>
-						) : null}
-					</ul>
-					<LanguageSwitch lang={lang} altHref={altHref} size="lg" className="mt-5 -ml-1" />
+							{contact ? (
+								<>
+									<li>
+										<a
+											href={contact.phoneHref}
+											aria-label={s.call}
+											title={s.call}
+											className={cn(iconLink, focusRing, "focus-visible:ring-offset-wine")}
+										>
+											<Phone aria-hidden="true" strokeWidth={1.75} />
+										</a>
+									</li>
+									<li>
+										<a
+											href={`mailto:${contact.email}`}
+											aria-label={s.email}
+											title={s.email}
+											className={cn(iconLink, focusRing, "focus-visible:ring-offset-wine")}
+										>
+											<Mail aria-hidden="true" strokeWidth={1.75} />
+										</a>
+									</li>
+								</>
+							) : null}
+						</ul>
+						<LanguageSwitch lang={lang} altHref={altHref} size="lg" className="-mr-1" />
+					</div>
 				</div>
 			</SheetContent>
 		</Sheet>

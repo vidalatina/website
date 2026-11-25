@@ -153,11 +153,11 @@ export const faq: FaqGroup[] = [
 	},
 	{
 		id: "venue-hire",
-		title: { ja: "貸切・レンタルについて", en: "Venue hire" },
+		title: { ja: "貸切・レンタルについて", en: "Venue rental" },
 		items: [
 			{
 				id: "hire-rates",
-				question: { ja: "レンタル料金はいくらですか?", en: "How much does it cost to hire the room?" },
+				question: { ja: "レンタル料金はいくらですか?", en: "How much does it cost to rent the studio?" },
 				answer: {
 					ja: "半日(6時間)60,000円、1日(12時間)90,000円で、いずれも税込です。2時間24,000円からのご利用もご相談いただけます。ご来場の方お一人につき1ドリンク(500円)が加算されます。",
 					en: "A half day (6 hours) is ¥60,000 and a full day (12 hours) is ¥90,000, tax included. Two hours start from ¥24,000. One ¥500 drink per guest is added on top.",

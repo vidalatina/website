@@ -21,6 +21,7 @@ export default defineConfig({
 			"zod",
 			"lucide-react",
 			"@ramka/react/lightbox",
+			"embla-carousel-react",
 			"class-variance-authority",
 			"cn",
 		],

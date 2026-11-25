@@ -1,17 +1,17 @@
 ---
-import { AboutTeaser, CallToAction, FirstNightSteps, Hero, PhotoGallery, Places } from "@/components/vl/content";
+import { AboutTeaser, FirstNightSteps, Hero, PhotoGallery, Places } from "@/components/vl/content";
 import type { Place } from "@/components/vl/content/Places";
 import { EventList } from "@/components/vl/events";
-import { TonightCard } from "@/components/vl/schedule/TonightCard";
 import { copy } from "@/data/copy";
 import { upcomingEvents } from "@/data/events";
 import { flyers, getPhoto, photoRoles, photos } from "@/data/photos";
-import { getNight, getNights } from "@/data/schedule";
+import { getMonth, getNight, getNights } from "@/data/schedule";
 import { site, venues } from "@/data/site";
 import type { Lang, Night } from "@/data/types";
 import { addDays, href, parseDay, t, todayInOsaka } from "@/lib/format";
 import Site from "@/layouts/Site.astro";
-import { HomeWeek } from "@/site/islands/HomeWeek";
+import { EventCarouselView } from "@/site/islands/EventCarouselView";
+import { ScheduleView } from "@/site/islands/ScheduleView";
 import { eventHref, venueList } from "@/site/shared";
 
 interface Props {
@@ -31,9 +31,18 @@ const featured = tonight.status === "open" ? tonight : nextOpen;
 // Monday to Sunday of the current week.
 const monday = addDays(today, -((parseDay(today).getUTCDay() + 6) % 7));
 const week = getNights(monday, 7);
+const year = parseDay(today).getUTCFullYear();
+const month = parseDay(today).getUTCMonth() + 1;
+const monthNights = getMonth(year, month);
 
 const nextEvents = upcomingEvents(today, 4);
 const toEvent = eventHref(lang);
+// Only the photos the carousel's cards use, to keep the island's props small.
+const eventPhotos = Object.fromEntries(
+	[...photos, ...Object.values(flyers)]
+		.filter((p) => nextEvents.some((e) => e.photoId === p.id))
+		.map((p) => [p.id, p]),
+);
 
 const str = {
 	ja: {
@@ -55,9 +64,6 @@ const str = {
 		seated: "着席",
 		standing: "立席",
 		people: "名",
-		ctaTitle: "7階でお待ちしています",
-		ctaBody:
-			"レッスンの夜は予約なしでどうぞ。わからないことがあれば、InstagramのDM、お電話、メールでお気軽にお問い合わせください。",
 		firstLead: "はじめての方も、おひとりの方も、流れはいつも同じです。",
 	},
 	en: {
@@ -74,26 +80,21 @@ const str = {
 		galleryTitle: "What the floor looks like on a party night",
 		aboutLink: "About Vida Latina",
 		press: "Featured in the Osaka Nichinichi Shimbun (2024) and on the TV programme Konohen Traveler (2012).",
-		hireLink: "Hiring the room",
+		hireLink: "Renting the studio",
 		main: "Main room",
 		seated: "Seated",
 		standing: "Standing",
 		people: "",
-		ctaTitle: "Come up to the 7th floor",
-		ctaBody:
-			"Class nights need no booking. If you have a question first, message us on Instagram, call or email.",
 		firstLead: "Whether it is your first time or you are coming on your own, the night always runs the same way.",
 	},
 }[lang];
 
-// Walk-in nights point to the week; nights that want a booking point to a message.
-const primaryAction =
-	featured && featured.booking !== "walk-in"
-		? { label: str.messageUs, href: site.instagram.dmUrl }
-		: { label: str.seeWeek, href: "#this-week" };
-const secondaryAction = featured?.eventSlug
-	? { label: str.eventDetails, href: toEvent(featured.eventSlug) }
-	: { label: str.howToGet, href: h("/access") };
+// Nights that want a booking lead with a message; walk-in nights lead with how to get there.
+const walkIn = !featured || featured.booking === "walk-in";
+const eventAction = featured?.eventSlug ? { label: str.eventDetails, href: toEvent(featured.eventSlug) } : undefined;
+const accessAction = { label: str.howToGet, href: h("/access") };
+const primaryAction = walkIn ? accessAction : { label: str.messageUs, href: site.instagram.dmUrl };
+const secondaryAction = eventAction ?? (walkIn ? undefined : accessAction);
 
 const studioHours = { ja: "19:00から", en: "From 19:00" };
 const places: Place[] = [
@@ -172,36 +173,20 @@ const figures = [
 		photo={getPhoto(photoRoles.heroPortrait)}
 		photoPosition="50% 25%"
 	>
-		<TonightCard
-			night={tonight}
-			lang={lang}
-			venues={venueList}
-			isToday
-			nextOpen={nextOpen}
-			primaryAction={primaryAction}
-			secondaryAction={secondaryAction}
-		/>
-	</Hero>
-
-	<section id="this-week" aria-labelledby="week-title" class="bg-wine-deep mt-14 scroll-mt-20 py-16 sm:mt-20 sm:py-24">
-		<div class="shell">
-			<div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
-				<div class="max-w-2xl">
-					<h2 id="week-title" class="font-display text-4xl leading-[1.05] text-balance sm:text-6xl">
-						{str.weekTitle}
-					</h2>
-					<p class="text-foreground/85 mt-4 text-lg text-pretty">{str.weekLead}</p>
-				</div>
-				<a
-					href={`${h("/schedule")}?view=month`}
-					class="border-cream/40 hover:border-cream hover:bg-cream hover:text-background focus-visible:ring-ring/50 inline-flex min-h-11 items-center rounded-full border px-5 text-sm font-medium transition-colors focus-visible:ring-[3px] focus-visible:outline-none"
-				>
-					{str.fullSchedule}
-				</a>
-			</div>
-			<HomeWeek client:load nights={week} lang={lang} venues={venueList} today={today} className="mt-10 sm:mt-12" />
+		<div id="schedule" class="scroll-mt-24">
+			<ScheduleView
+				client:load
+				tonight={{ night: tonight, isToday: true, nextOpen, primaryAction, secondaryAction }}
+				monthNights={monthNights}
+				weekNights={week}
+				year={year}
+				month={month}
+				lang={lang}
+				venues={venueList}
+				today={today}
+			/>
 		</div>
-	</section>
+	</Hero>
 
 	<div class="pt-10 sm:pt-16">
 		<FirstNightSteps
@@ -228,6 +213,10 @@ const figures = [
 				{str.allEvents}
 			</a>
 		</div>
+		<!-- Phones swipe through the events one card at a time; wider screens get the full list. -->
+		<div class="mt-8 sm:hidden">
+			<EventCarouselView client:visible events={nextEvents} lang={lang} venues={venues} photos={eventPhotos} label={str.eventsTitle} />
+		</div>
 		<EventList
 			events={nextEvents}
 			lang={lang}
@@ -235,7 +224,7 @@ const figures = [
 			photos={[...photos, ...Object.values(flyers)]}
 			hrefFor={(event) => toEvent(event.slug)}
 			headingLevel="h3"
-			className="mt-12 sm:mt-16"
+			className="mt-12 hidden sm:mt-16 sm:flex"
 		/>
 	</section>
 
@@ -298,12 +287,4 @@ const figures = [
 			</div>
 		</div>
 	</section>
-
-	<CallToAction
-		lang={lang}
-		title={str.ctaTitle}
-		body={str.ctaBody}
-		primary={{ label: str.messageUs, href: site.instagram.dmUrl }}
-		secondary={{ label: str.howToGet, href: h("/access") }}
-	/>
 </Site>

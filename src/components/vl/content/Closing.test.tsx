@@ -69,7 +69,7 @@ for (const lang of ["en", "ja"] as const) {
 			lang === "en"
 				? {
 						title: "Come dancing this week",
-						body: "No booking needed on class nights. For events, private lessons or hiring the room, send us a message on Instagram.",
+						body: "No booking needed on class nights. For events, private lessons or renting the studio, send us a message on Instagram.",
 						primary: { label: "Message us on Instagram", href: "https://ig.me/m/vidalatinajapan" },
 						secondary: { label: "See the schedule", href: "/en/schedule" },
 					}

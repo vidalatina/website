@@ -1,4 +1,5 @@
 export { EventCard, EventFlags, type EventCardProps } from "./EventCard";
+export { EventCarousel, type EventCarouselProps } from "./EventCarousel";
 export { EventDetail, type EventDetailProps } from "./EventDetail";
 export { EventList, groupByMonth, type EventListProps } from "./EventList";
 export { HotelNights, type HotelNightItem, type HotelNightsProps } from "./HotelNights";

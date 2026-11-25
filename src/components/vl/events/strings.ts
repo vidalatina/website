@@ -10,6 +10,7 @@ export const strings = {
 		seats: (n: number) => `定員${n}名`,
 		emptyList: "いま予定しているイベントはありません。新しい日程はInstagramで先にお知らせします。",
 		upcoming: "これからのイベント",
+		chooseEvent: "イベントを選ぶ",
 		back: "イベント一覧へ戻る",
 		programme: "タイムテーブル",
 		bring: "持ち物",
@@ -49,6 +50,7 @@ export const strings = {
 		emptyList:
 			"Nothing is announced yet. New dates go up on Instagram first, so check there or come to a regular class night.",
 		upcoming: "Coming up",
+		chooseEvent: "Choose an event",
 		back: "All events",
 		programme: "Running order",
 		bring: "What to bring",

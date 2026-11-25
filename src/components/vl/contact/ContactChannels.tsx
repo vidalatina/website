@@ -1,6 +1,6 @@
 import { MailIcon, MessageCircleIcon, PhoneIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { buttonVariants } from "@/components/ui/button";
+import { iconLink, InstagramIcon } from "@/components/vl/shell/SocialIcons";
 import type { Lang } from "@/data/types";
 import { cn } from "@/lib/utils";
 import { strings } from "./strings";
@@ -11,7 +11,7 @@ export type { ContactInfo } from "./types";
 export interface ContactChannelsProps {
 	lang: Lang;
 	contact: ContactInfo;
-	/** A single row of three buttons, for footers and the ends of pages. */
+	/** A single row of three round icon links, for the ends of pages. */
 	compact?: boolean;
 	className?: string;
 }
@@ -22,34 +22,34 @@ export function ContactChannels({ lang, contact, compact = false, className }: C
 	const newTab = lang === "ja" ? `（${s.opensInstagram}）` : ` (${s.opensInstagram})`;
 
 	if (compact) {
-		const btn = "h-11 gap-2 px-5 text-[0.95rem]";
+		const link = cn(iconLink, "focus-visible:ring-ring outline-none focus-visible:ring-[3px]");
 		return (
-			<ul className={cn("flex flex-wrap gap-2", className)}>
+			<ul className={cn("flex flex-wrap gap-3", className)}>
 				<li>
 					<a
 						href={contact.dmUrl}
 						target="_blank"
 						rel="noopener noreferrer"
-						className={cn(buttonVariants({ size: "lg" }), btn)}
+						aria-label={`${s.instagram}${newTab}`}
+						title={s.instagram}
+						className={link}
 					>
-						<MessageCircleIcon aria-hidden="true" />
-						{s.instagram}
-						<span className="sr-only">{newTab}</span>
+						<InstagramIcon />
 					</a>
 				</li>
 				<li>
-					<a href={contact.phoneHref} className={cn(buttonVariants({ variant: "outline", size: "lg" }), btn)}>
-						<PhoneIcon aria-hidden="true" />
-						<span className="tabular-nums">{contact.phone}</span>
+					<a href={contact.phoneHref} aria-label={`${s.phone} ${contact.phone}`} title={contact.phone} className={link}>
+						<PhoneIcon aria-hidden="true" strokeWidth={1.75} />
 					</a>
 				</li>
 				<li>
 					<a
 						href={`mailto:${contact.email}`}
-						className={cn(buttonVariants({ variant: "outline", size: "lg" }), btn)}
+						aria-label={`${s.email} ${contact.email}`}
+						title={contact.email}
+						className={link}
 					>
-						<MailIcon aria-hidden="true" />
-						{s.email}
+						<MailIcon aria-hidden="true" strokeWidth={1.75} />
 					</a>
 				</li>
 			</ul>

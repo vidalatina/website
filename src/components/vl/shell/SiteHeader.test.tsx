@@ -36,7 +36,7 @@ test("English header links live under /en and mark the current page", async () =
 	const expected: [string, string][] = [
 		["Take a class", "/en/lessons"],
 		["What's on", "/en/events"],
-		["Hire the venue", "/en/venue-hire"],
+		["Rent the studio", "/en/venue-hire"],
 		["Schedule", "/en/schedule"],
 		["About", "/en/about"],
 		["Access", "/en/access"],

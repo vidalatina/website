@@ -5,11 +5,13 @@ import { BookingBar, BookingBarSpacer } from "@/components/vl/shell/BookingBar";
 import { SiteFooter } from "@/components/vl/shell/SiteFooter";
 import { SiteHeader } from "@/components/vl/shell/SiteHeader";
 import { SkipLink } from "@/components/vl/shell/SkipLink";
-import { type SiteContact, strings } from "@/components/vl/shell/strings";
+import type { SiteContact } from "@/components/vl/shell/strings";
 import { site } from "@/data/site";
 import type { Lang } from "@/data/types";
 import { href } from "@/lib/format";
 import "../styles/global.css";
+import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import serifLatin from "@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url";
 
 interface Props {
 	lang: Lang;
@@ -19,13 +21,10 @@ interface Props {
 	description?: string;
 	/** Share image: a site path such as "/photos/floor.jpg", or an absolute URL. */
 	image?: string;
-	booking?:
-		| { label: string; href: string; secondaryLabel?: string; secondaryHref?: string }
-		| false;
+	booking?: { label: string; href: string; secondaryLabel?: string; secondaryHref?: string };
 }
 
 const { lang, path, title, description, image, booking } = Astro.props;
-const s = strings[lang];
 const otherLang: Lang = lang === "ja" ? "en" : "ja";
 const origin = Astro.url.origin;
 
@@ -48,15 +47,8 @@ const contact: SiteContact = {
 	hours: site.hours,
 };
 
-const bar =
-	booking === false
-		? null
-		: (booking ?? {
-				label: s.messageUs,
-				href: site.instagram.dmUrl,
-				secondaryLabel: s.callShort,
-				secondaryHref: site.phoneHref,
-			});
+// Only pages with their own action (an event to book, the hire form) get the phone bar.
+const bar = booking ?? null;
 
 const pageCtx = createPublicPageContext({
 	Astro,
@@ -80,6 +72,10 @@ const pageCtx = createPublicPageContext({
 		<meta name="theme-color" content="#160709" />
 		<meta name="color-scheme" content="dark" />
 		<title>{fullTitle}</title>
+		{/* Preview deployments on workers.dev stay out of search results. */}
+		{Astro.url.hostname.endsWith(".workers.dev") ? <meta name="robots" content="noindex, nofollow" /> : null}
+		<link rel="preload" as="font" type="font/woff2" href={serifLatin} crossorigin />
+		<link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<link rel="alternate" hreflang="ja" href={`${origin}${href(path, "ja")}`} />

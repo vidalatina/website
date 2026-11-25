@@ -43,7 +43,7 @@ export const strings = {
 		teamTitle: "The people",
 		venueTitle: "The room",
 		equipment: "What's in the room",
-		uses: "What people hire it for",
+		uses: "What people rent it for",
 		galleryLabel: "Photos",
 		openPhoto: "Enlarge photo",
 		previous: "Previous photo",

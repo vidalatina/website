@@ -1,8 +1,10 @@
+import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Lang, Night, Venue } from "@/data/types";
 import { cn } from "@/lib/utils";
 import { MonthCalendar } from "./MonthCalendar";
 import { strings } from "./strings";
+import { TonightCard, type TonightCardProps } from "./TonightCard";
 import { WeekSchedule } from "./WeekSchedule";
 
 export interface ScheduleExplorerProps {
@@ -14,11 +16,19 @@ export interface ScheduleExplorerProps {
 	venues: Venue[];
 	today: string;
 	eventHref?: (slug: string) => string;
-	defaultView?: "week" | "month";
+	/** Adds a "Tonight" view in front of the week and month, as on the home page. */
+	tonight?: Omit<TonightCardProps, "lang" | "venues" | "className">;
+	defaultView?: "tonight" | "week" | "month";
 	className?: string;
 }
 
-const trigger = "h-10 min-w-24 px-5 text-sm data-active:bg-cream data-active:text-background data-active:hover:text-background dark:data-active:hover:text-background dark:data-active:bg-cream dark:data-active:text-background dark:data-active:border-transparent";
+// Base UI keeps the outgoing panel mounted for a frame; without this the two stack and the page jumps.
+const panel = "text-base data-ending-style:hidden";
+// The cream pill is one element that slides between tabs; the tabs themselves stay clear so nothing cross-fades.
+const trigger =
+	"z-10 h-10 min-w-20 px-4 text-sm transition-colors duration-200 sm:min-w-24 sm:px-5 data-active:bg-transparent data-active:text-background data-active:hover:text-background dark:data-active:border-transparent dark:data-active:bg-transparent dark:data-active:text-background dark:data-active:hover:text-background motion-reduce:transition-none";
+const pill =
+	"bg-cream absolute top-(--active-tab-top) left-(--active-tab-left) h-(--active-tab-height) w-(--active-tab-width) rounded-xl transition-[left,width] duration-300 ease-out motion-reduce:transition-none";
 
 export function ScheduleExplorer({
 	monthNights,
@@ -29,24 +39,36 @@ export function ScheduleExplorer({
 	venues,
 	today,
 	eventHref,
-	defaultView = "week",
+	tonight,
+	defaultView = tonight ? "tonight" : "week",
 	className,
 }: ScheduleExplorerProps) {
 	const s = strings[lang];
 	return (
 		<Tabs defaultValue={defaultView} lang={lang} className={cn("gap-6", className)}>
-			<TabsList aria-label={s.viewLabel} className="h-12 p-1">
+			<TabsList aria-label={s.viewLabel} className="relative max-w-full p-1 group-data-horizontal/tabs:h-12">
+				<TabsPrimitive.Indicator renderBeforeHydration className={pill} />
+				{tonight ? (
+					<TabsTrigger value="tonight" className={trigger}>
+						{s.tonight}
+					</TabsTrigger>
+				) : null}
 				<TabsTrigger value="week" className={trigger}>
-					{s.week}
+					{tonight ? s.thisWeek : s.week}
 				</TabsTrigger>
 				<TabsTrigger value="month" className={trigger}>
-					{s.month}
+					{tonight ? s.thisMonth : s.month}
 				</TabsTrigger>
 			</TabsList>
-			<TabsContent value="week" className="text-base">
+			{tonight ? (
+				<TabsContent value="tonight" className={panel}>
+					<TonightCard {...tonight} lang={lang} venues={venues} />
+				</TabsContent>
+			) : null}
+			<TabsContent value="week" className={panel}>
 				<WeekSchedule nights={weekNights} lang={lang} venues={venues} today={today} eventHref={eventHref} />
 			</TabsContent>
-			<TabsContent value="month" className="text-base">
+			<TabsContent value="month" className={panel}>
 				<MonthCalendar
 					nights={monthNights}
 					year={year}

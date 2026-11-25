@@ -31,7 +31,7 @@ test("footer lists contact channels and page links in English", async () => {
 
 	const nav = screen.getByRole("navigation", { name: "Footer" });
 	await expect.element(nav.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/en");
-	await expect.element(nav.getByRole("link", { name: "Hire the venue" })).toHaveAttribute("href", "/en/venue-hire");
+	await expect.element(nav.getByRole("link", { name: "Rent the studio" })).toHaveAttribute("href", "/en/venue-hire");
 	await expect.element(nav.getByRole("link", { name: "First time?" })).toHaveAttribute("href", "/en/first-time");
 	await expect.element(screen.getByRole("link", { name: "日本語" })).toHaveAttribute("href", "/about");
 	await expect.element(screen.getByText("© Vida Latina Dance Co. Est. 2002")).toBeVisible();

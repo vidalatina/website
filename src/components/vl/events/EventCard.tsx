@@ -92,7 +92,7 @@ export function EventCard({
 			<div className="col-span-2 flex min-w-0 flex-col gap-2 sm:col-span-1 sm:col-start-2 sm:row-start-1">
 				<span
 					id={`${id}-title`}
-					className="font-display text-3xl leading-[1.05] text-balance group-hover/event:underline group-hover/event:decoration-1 group-hover/event:underline-offset-4 sm:text-4xl"
+					className="font-display text-3xl leading-[1.05] text-balance [word-break:auto-phrase] group-hover/event:underline group-hover/event:decoration-1 group-hover/event:underline-offset-4 sm:text-4xl"
 				>
 					{t(event.title, lang)}
 				</span>

@@ -22,22 +22,21 @@ const photo = event?.photoId ? getPhoto(event.photoId) : undefined;
 const sellsOnline = event?.prices.some((tier) => tier.payUrl) ?? false;
 
 const str = {
-	ja: { reserve: "メッセージで予約", ask: "メッセージで問い合わせ", call: "電話" },
-	en: { reserve: "Reserve by message", ask: "Ask by message", call: "Call" },
+	ja: { reserve: "メッセージで予約", call: "電話" },
+	en: { reserve: "Reserve by message", call: "Call" },
 }[lang];
 
-// Walk-in events still get a way to ask; the rest are reserved by message until online payment exists.
-// Events run by an outside organiser take their own bookings, so the bar only offers to answer questions.
-const booking = event
-	? sellsOnline
-		? false
-		: {
-				label: event.booking === "walk-in" || event.organizer ? str.ask : str.reserve,
+// Only events reserved by message get the phone bar. Walk-in events, events sold online and
+// events run by an outside organiser have nothing to book here, and the menu holds the contacts.
+const booking =
+	event && !sellsOnline && event.booking !== "walk-in" && !event.organizer
+		? {
+				label: str.reserve,
 				href: site.instagram.dmUrl,
 				secondaryLabel: str.call,
 				secondaryHref: site.phoneHref,
 			}
-	: undefined;
+		: undefined;
 ---
 
 {

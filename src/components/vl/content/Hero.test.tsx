@@ -62,7 +62,7 @@ test("Hero headline and Tonight card do not overlap on desktop", async () => {
 
 for (const lang of ["en", "ja"] as const) {
 	test(`PageIntro (${lang}) with and without a photo`, async () => {
-		const title = lang === "en" ? "Hire the room" : "スペースを借りる";
+		const title = lang === "en" ? "Rent the studio" : "スペースを借りる";
 		const lead =
 			lang === "en"
 				? "An 80 m² floor with a stage, a grand piano, a bar and a dressing room, for recitals, concerts, shoots and parties."

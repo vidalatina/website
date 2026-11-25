@@ -74,7 +74,7 @@ test("a valid enquiry produces the message, sends it, and goes back to edit", as
 	await expect.element(heading).toHaveFocus();
 	const body = [
 		"Hello Vida Latina,",
-		"I would like to ask about hiring the venue.",
+		"I would like to ask about renting the studio.",
 		"Type of event: Recital\nDate: Sun 20 December\nStart and length: 14:00, half day, 6 hours\nGuests: 35, seated\nEquipment: Stage lighting, grand piano",
 		"Could you let me know if the room is free, and what it would cost?",
 		"Please reply by email: hanako@example.com",
@@ -86,7 +86,7 @@ test("a valid enquiry produces the message, sends it, and goes back to edit", as
 	expect(stub.writeText).toHaveBeenCalledWith(body);
 	await expect.element(screen.getByRole("status")).toHaveTextContent("Copied. Paste it into the Instagram chat that just opened, then send.");
 	const mail = screen.getByRole("link", { name: "Send by email" }).element().getAttribute("href") ?? "";
-	expect(mail).toContain(`subject=${encodeURIComponent("Venue hire enquiry, 20 December")}`);
+	expect(mail).toContain(`subject=${encodeURIComponent("Venue rental enquiry, 20 December")}`);
 	expect(mail).toContain(encodeURIComponent("Guests: 35, seated"));
 
 	await snap(screen.container, "venue-en-review-desktop");

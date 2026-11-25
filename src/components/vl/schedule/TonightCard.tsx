@@ -26,13 +26,11 @@ export interface TonightCardProps {
 
 function PosterDate({ date, lang, size }: { date: string; lang: Lang; size: "hero" | "small" }) {
 	return (
-		<time dateTime={date} className="flex items-start gap-3">
+		<time dateTime={date} className="flex items-start gap-2 sm:gap-3">
 			<span
 				className={cn(
 					"font-display leading-[0.8] tabular-nums",
-					size === "hero"
-						? "text-[8rem] sm:text-[10rem] lg:text-[11.5rem] xl:text-[13rem]"
-						: "text-6xl sm:text-7xl",
+					size === "hero" ? "text-[5.5rem] sm:text-[10rem] lg:text-[11.5rem] xl:text-[13rem]" : "text-6xl sm:text-7xl",
 				)}
 			>
 				{shortDate(date)}
@@ -40,7 +38,7 @@ function PosterDate({ date, lang, size }: { date: string; lang: Lang; size: "her
 			<span
 				className={cn(
 					"text-cream/80 pt-[0.4em] font-medium",
-					size === "hero" ? "text-xl sm:text-3xl" : "text-base sm:text-lg",
+					size === "hero" ? "text-lg sm:text-3xl" : "text-base sm:text-lg",
 				)}
 			>
 				{weekday(date, lang)}
@@ -53,8 +51,11 @@ function NightFacts({ night, lang, venues }: { night: Night; lang: Lang; venues:
 	const s = strings[lang];
 	const venue = findVenue(venues, night);
 	const hotel = isHotelNight(venues, night);
+	// A note every tier shares (one drink) is said once under the prices.
+	const notes = night.prices.map((tier) => (tier.note ? t(tier.note, lang) : ""));
+	const sharedNote = notes.length > 1 && notes[0] !== "" && notes.every((n) => n === notes[0]) ? notes[0] : undefined;
 	return (
-		<div className="flex flex-col gap-7">
+		<div className="flex flex-col gap-5 sm:gap-7">
 			{hotel && venue ? (
 				<p className="bg-cream text-background rounded-xl px-5 py-4 text-base font-medium text-pretty sm:text-lg">
 					{s.hotelNotice(t(venue.name, lang), true)}
@@ -62,15 +63,16 @@ function NightFacts({ night, lang, venues }: { night: Night; lang: Lang; venues:
 			) : null}
 
 			{night.slots.length ? (
-				<ol aria-label={s.times} className="grid grid-cols-[max-content_1fr] gap-x-5 gap-y-3">
+				<ol aria-label={s.times} className="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1.5 sm:gap-x-5 sm:gap-y-3">
 					{night.slots.map((slot) => (
-						<li
-							key={`${slot.start}-${slot.kind}`}
-							className="col-span-2 grid grid-cols-subgrid items-baseline"
-						>
-							<span className="font-display text-3xl tabular-nums sm:text-4xl">{slotTime(slot)}</span>
+						<li key={`${slot.start}-${slot.kind}`} className="col-span-2 grid grid-cols-subgrid items-baseline">
+							<span className="font-display text-2xl tabular-nums sm:text-4xl">{slotTime(slot)}</span>
 							<span className="flex items-center gap-2 text-base sm:text-lg">
-								{slot.style ? <StyleDot style={slot.style} className="size-2.5" /> : <span aria-hidden="true" className="size-2.5 shrink-0" />}
+								{slot.style ? (
+									<StyleDot style={slot.style} className="size-2.5" />
+								) : (
+									<span aria-hidden="true" className="size-2.5 shrink-0" />
+								)}
 								{t(slot.label, lang)}
 							</span>
 						</li>
@@ -79,31 +81,42 @@ function NightFacts({ night, lang, venues }: { night: Night; lang: Lang; venues:
 			) : null}
 
 			{night.prices.length ? (
-				<dl aria-label={s.prices} className="flex flex-wrap gap-x-8 gap-y-4">
-					{night.prices.map((tier) => (
-						<div key={tier.id} className="flex flex-col-reverse">
-							<dt className="text-cream/80 text-sm">
-								{t(tier.label, lang)}
-								{tier.note ? <span className="block">{t(tier.note, lang)}</span> : null}
-							</dt>
-							<dd>
-								{tier.soldOut ? (
-									<span className="text-2xl">{s.soldOut}</span>
-								) : (
-									<Price amount={tier.amount} lang={lang} className="text-4xl sm:text-5xl" />
-								)}
-							</dd>
-						</div>
-					))}
-				</dl>
+				<div className="flex flex-col gap-2 sm:gap-3">
+					<dl
+						aria-label={s.prices}
+						className="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1.5 sm:flex sm:flex-wrap sm:gap-x-8 sm:gap-y-4"
+					>
+						{night.prices.map((tier) => (
+							// Phones: one row per price, the figure first. From sm up: the figure over its label.
+							<div
+								key={tier.id}
+								className="col-span-2 grid grid-cols-subgrid items-baseline sm:flex sm:flex-col-reverse sm:items-stretch"
+							>
+								<dt className="text-cream/80 text-sm leading-snug">
+									{t(tier.label, lang)}
+									{tier.note && !sharedNote ? <span className="block">{t(tier.note, lang)}</span> : null}
+								</dt>
+								<dd className="order-first sm:order-none">
+									{tier.soldOut ? (
+										<span className="text-lg sm:text-2xl">{s.soldOut}</span>
+									) : (
+										<Price amount={tier.amount} lang={lang} className="text-2xl sm:text-5xl" />
+									)}
+								</dd>
+							</div>
+						))}
+					</dl>
+					{sharedNote ? <p className="text-cream/80 text-sm">{sharedNote}</p> : null}
+				</div>
 			) : null}
 
 			<div className="flex flex-col gap-1">
-				<p className="text-lg font-medium">{s.booking[night.booking]}</p>
+				<p className="font-medium sm:text-lg">{s.booking[night.booking]}</p>
 				{venue ? (
-					<p className="text-cream/80">
+					<p className="text-cream/80 text-sm sm:text-base">
 						{t(venue.name, lang)}
-						{venue.access ? <span className="block">{t(venue.access, lang)}</span> : null}
+						{/* The studio's own directions are a tap away on the button below; an away venue keeps them. */}
+						{venue.access && !venue.isHome ? <span className="block">{t(venue.access, lang)}</span> : null}
 					</p>
 				) : null}
 				{night.note ? <p className="text-cream/80 text-pretty">{t(night.note, lang)}</p> : null}
@@ -146,17 +159,20 @@ export function TonightCard({
 				className,
 			)}
 		>
-			<div className="flex flex-col justify-between gap-8 p-6 sm:p-10 lg:p-12">
-				<p className={cn("font-display text-3xl sm:text-4xl", isToday ? "text-primary" : "text-cream/80")}>
-					{kicker}
-				</p>
-				<PosterDate date={night.date} lang={lang} size="hero" />
+			<div className="flex flex-col justify-between gap-3 p-5 sm:gap-8 sm:p-10 lg:p-12">
+				{/* On phones the kicker sits beside the date, to keep the whole night on one screen. */}
+				<div className="flex flex-row-reverse items-start justify-between gap-4 sm:contents">
+					<p className={cn("font-display text-2xl sm:text-4xl", isToday ? "text-primary" : "text-cream/80")}>
+						{kicker}
+					</p>
+					<PosterDate date={night.date} lang={lang} size="hero" />
+				</div>
 				<div className="flex flex-col gap-3">
-					<h2 id={titleId} className="font-display text-4xl leading-[1.05] text-balance sm:text-5xl">
+					<h2 id={titleId} className="font-display text-3xl leading-[1.05] text-balance sm:text-5xl">
 						{open ? t(night.title, lang) : closedHeading}
 					</h2>
 					{open && night.styles.length ? (
-						<ul className="flex flex-wrap gap-x-4 gap-y-1">
+						<ul className="hidden flex-wrap gap-x-4 gap-y-1 sm:flex">
 							{night.styles.map((style) => (
 								<li key={style} className="flex items-center gap-2 text-sm">
 									<StyleDot style={style} className="size-2.5" />
@@ -169,7 +185,7 @@ export function TonightCard({
 				</div>
 			</div>
 
-			<div className="bg-wine-deep/70 flex flex-col justify-between gap-8 p-6 sm:p-10 lg:p-12">
+			<div className="bg-wine-deep/70 flex flex-col justify-between gap-6 p-5 sm:gap-8 sm:p-10 lg:p-12">
 				{open ? (
 					<NightFacts night={night} lang={lang} venues={venues} />
 				) : featured ? (
@@ -190,10 +206,7 @@ export function TonightCard({
 				{primaryAction || secondaryAction ? (
 					<div className="flex flex-wrap gap-3">
 						{primaryAction ? (
-							<a
-								href={primaryAction.href}
-								className={cn(buttonVariants({ size: "lg" }), "h-12 px-6 text-base")}
-							>
+							<a href={primaryAction.href} className={cn(buttonVariants({ size: "lg" }), "h-12 px-6 text-base")}>
 								{primaryAction.label}
 							</a>
 						) : null}
@@ -214,4 +227,3 @@ export function TonightCard({
 		</section>
 	);
 }
-

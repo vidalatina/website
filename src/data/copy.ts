@@ -26,8 +26,8 @@ export const copy = {
 				en: "Learn it at eight. Dance it by nine.",
 			},
 			lead: {
-				ja: "大阪・阿波座のビル7階にある、ラテンダンスのスタジオ兼バーです。1時間のレッスンのあと、同じフロアがそのままパーティーになります。レッスンは水曜から土曜、火曜はバータイム。初めての方もおひとりの方も、予約なしでどうぞ。",
-				en: "A Latin dance studio and bar on the 7th floor of a building in Awaza, Osaka. You take a one-hour class, then the same floor turns into a party. Classes run Wednesday to Saturday, with bar time on Tuesday. Beginners and people on their own are welcome, and there is nothing to book.",
+				ja: "大阪・阿波座のビル7階にある、ラテンダンスのスタジオ兼バーです。1時間のレッスンのあと、同じフロアがそのままパーティーになります。レッスンは水曜から土曜、火曜はバータイム。初めての方も、おひとりの方も歓迎です。",
+				en: "A Latin dance studio and bar on the 7th floor of a building in Awaza, Osaka. You take a one-hour class, then the same floor turns into a party. Classes run Wednesday to Saturday, with bar time on Tuesday. Beginners and people on their own are welcome.",
 			},
 		},
 		firstNight: {
@@ -71,7 +71,7 @@ export const copy = {
 			},
 		},
 		hire: {
-			title: { ja: "スタジオを貸し切る", en: "Hire the room" },
+			title: { ja: "スタジオを貸し切る", en: "Rent the studio" },
 			body: {
 				ja: "赤いカーテンのステージ、グランドピアノ、バーカウンターのある80㎡のフロアです。発表会、コンサート、撮影、パーティーに。着席40名、立席80名まで。",
 				en: "An 80 m² floor with a red-curtained stage, a grand piano and a bar. For recitals, concerts, shoots and parties: 40 seated or 80 standing.",
@@ -120,7 +120,7 @@ export const copy = {
 		},
 		lead: {
 			ja: "阿波座のビル7階、80㎡のフロアと控室をまるごとお貸しします。照明、音響、グランドピアノ、ドラムセット、ダンス用の床と鏡張りの壁まで、すべて料金に含まれます。",
-			en: "Hire the whole 7th floor in Awaza: an 80 m² room and a dressing room. Lighting, sound, the grand piano, a drum kit, a sprung floor and a mirror wall are all included in the price.",
+			en: "Rent the whole 7th floor in Awaza: an 80 m² room and a dressing room. Lighting, sound, the grand piano, a drum kit, a sprung floor and a mirror wall are all included in the price.",
 		},
 		enquire: {
 			title: { ja: "お問い合わせの方法", en: "How to enquire" },

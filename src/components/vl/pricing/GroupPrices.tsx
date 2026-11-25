@@ -28,6 +28,14 @@ export interface GroupPricesProps {
 export function GroupPrices({ lang, rows, note, caption, className }: GroupPricesProps) {
 	const str = s(lang);
 	const noteId = useId();
+	// The heading beside the table already says the note most tiers repeat (one drink),
+	// so only notes that add something, like a hotel's service charge, stay on their row.
+	const counts = new Map<string, number>();
+	for (const group of rows)
+		for (const tier of group.tiers)
+			if (tier.note) counts.set(t(tier.note, lang), (counts.get(t(tier.note, lang)) ?? 0) + 1);
+	const [commonNote, uses] = [...counts].sort((x, y) => y[1] - x[1])[0] ?? [];
+	const repeated = uses !== undefined && uses > 1 ? commonNote : undefined;
 	return (
 		<div
 			className={cn(
@@ -66,7 +74,7 @@ export function GroupPrices({ lang, rows, note, caption, className }: GroupPrice
 							<tr key={tier.id} className="border-background/15 border-t align-baseline">
 								<th scope="row" className="py-3 pr-4 font-normal">
 									{t(tier.label, lang)}
-									{tier.note ? (
+									{tier.note && t(tier.note, lang) !== repeated ? (
 										<span className="text-background/75 block text-sm">{t(tier.note, lang)}</span>
 									) : null}
 								</th>

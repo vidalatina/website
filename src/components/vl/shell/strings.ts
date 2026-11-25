@@ -25,7 +25,7 @@ export interface NavItem {
 export const primaryNav: NavItem[] = [
 	{ path: "/lessons", label: { ja: "レッスン", en: "Take a class" } },
 	{ path: "/events", label: { ja: "イベント", en: "What's on" } },
-	{ path: "/venue-hire", label: { ja: "貸切・レンタル", en: "Hire the venue" } },
+	{ path: "/venue-hire", label: { ja: "貸切・レンタル", en: "Rent the studio" } },
 ];
 
 export const secondaryNav: NavItem[] = [
@@ -63,8 +63,6 @@ export const strings = {
 		followHeading: "フォローする",
 		pagesHeading: "サイトマップ",
 		footerNav: "フッターメニュー",
-		messageUs: "メッセージを送る",
-		callShort: "電話",
 		bookingBar: "予約・お問い合わせ",
 		copyright: "© Vida Latina Dance Co. Est. 2002",
 	},
@@ -89,8 +87,6 @@ export const strings = {
 		followHeading: "Follow",
 		pagesHeading: "Pages",
 		footerNav: "Footer",
-		messageUs: "Message us",
-		callShort: "Call",
 		bookingBar: "Book or ask",
 		copyright: "© Vida Latina Dance Co. Est. 2002",
 	},

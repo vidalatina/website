@@ -9,7 +9,7 @@ type Choice = "hire" | "party";
 
 const labels = {
 	ja: { hire: "スペースを借りる", party: "貸切ラテンパーティー", choose: "お問い合わせの内容" },
-	en: { hire: "Hire the room", party: "Private Latin party", choose: "What you are asking about" },
+	en: { hire: "Rent the studio", party: "Private Latin party", choose: "What you are asking about" },
 } as const;
 
 export interface HireEnquiryProps {

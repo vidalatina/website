@@ -26,6 +26,8 @@ interface ScheduleStrings {
 	soldOut: string;
 	eventPage: string;
 	week: string;
+	thisWeek: string;
+	thisMonth: string;
 	month: string;
 	weekLabel: string;
 	monthLabel: string;
@@ -72,6 +74,8 @@ export const strings: Record<Lang, ScheduleStrings> = {
 		soldOut: "完売",
 		eventPage: "イベントの詳細を見る",
 		week: "週",
+		thisWeek: "今週",
+		thisMonth: "今月",
 		month: "月",
 		weekLabel: "今週のスケジュール",
 		monthLabel: "月間カレンダー",
@@ -116,6 +120,8 @@ export const strings: Record<Lang, ScheduleStrings> = {
 		soldOut: "Sold out",
 		eventPage: "See the event page",
 		week: "Week",
+		thisWeek: "This week",
+		thisMonth: "This month",
 		month: "Month",
 		weekLabel: "This week",
 		monthLabel: "Month calendar",

@@ -81,7 +81,7 @@ export function composeVenueMessage(v: VenueValues, lang: Lang): ComposedMessage
 		: equipment;
 	const body = letter([
 		greeting.en,
-		"I would like to ask about hiring the venue.",
+		"I would like to ask about renting the studio.",
 		lines(
 			[
 				["Type of event", v.eventType ? s.eventTypes[v.eventType] : ""],
@@ -100,7 +100,7 @@ export function composeVenueMessage(v: VenueValues, lang: Lang): ComposedMessage
 		replyLine(v.replyBy, v.replyTo, lang),
 		`Thank you,\n${v.name.trim()}`,
 	]);
-	return { subject: `Venue hire enquiry${v.date ? `, ${formatDay(v.date, lang)}` : ""}`, body };
+	return { subject: `Venue rental enquiry${v.date ? `, ${formatDay(v.date, lang)}` : ""}`, body };
 }
 
 export function composeLessonMessage(
@@ -246,10 +246,10 @@ export function composeTopicMessage(topic: MessageTopic, lang: Lang): ComposedMe
 						]),
 					}
 				: {
-						subject: "Venue hire enquiry",
+						subject: "Venue rental enquiry",
 						body: letter([
 							greeting.en,
-							"I would like to ask about hiring the venue.",
+							"I would like to ask about renting the studio.",
 							"Date: \nHours: \nNumber of guests: \nType of event: \nEquipment needed: \nName: ",
 						]),
 					};

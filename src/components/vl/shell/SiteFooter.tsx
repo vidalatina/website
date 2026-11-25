@@ -2,10 +2,14 @@ import type { Lang } from "@/data/types";
 import { href } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { LanguageSwitch } from "./LanguageSwitch";
-import { firstTime, MESSAGE_URL, primaryNav, secondaryNav, type SiteContact, strings } from "./strings";
+import { FacebookIcon, iconLink, InstagramIcon, YouTubeIcon } from "./SocialIcons";
+import { firstTime, primaryNav, secondaryNav, type SiteContact, strings } from "./strings";
 
 const link =
 	"rounded-sm underline-offset-4 decoration-cream/40 hover:underline hover:decoration-cream outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-wine-deep";
+
+const focus =
+	"outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-wine-deep";
 
 function Heading({ children }: { children: string }) {
 	return <h2 className="text-cream/70 mb-4 text-sm font-medium">{children}</h2>;
@@ -14,9 +18,9 @@ function Heading({ children }: { children: string }) {
 export function SiteFooter({ lang, altHref, site }: { lang: Lang; altHref: string; site: SiteContact }) {
 	const s = strings[lang];
 	const social = [
-		{ name: "Instagram", url: site.instagramUrl },
-		{ name: "Facebook", url: site.facebookUrl },
-		{ name: "YouTube", url: site.youtubeUrl },
+		{ name: "Instagram", url: site.instagramUrl, Icon: InstagramIcon },
+		{ name: "Facebook", url: site.facebookUrl, Icon: FacebookIcon },
+		{ name: "YouTube", url: site.youtubeUrl, Icon: YouTubeIcon },
 	];
 	const pages = [{ path: "/", label: { ja: "ホーム", en: "Home" } }, ...primaryNav, ...secondaryNav, firstTime];
 
@@ -50,11 +54,6 @@ export function SiteFooter({ lang, altHref, site }: { lang: Lang; altHref: strin
 					</a>
 					<ul className="mt-5 grid gap-1">
 						<li>
-							<a href={MESSAGE_URL} rel="noopener" className={cn(link, "inline-flex min-h-11 items-center")}>
-								{s.message}
-							</a>
-						</li>
-						<li>
 							<a
 								href={`mailto:${site.email}`}
 								className={cn(link, "inline-flex min-h-11 items-center break-all")}
@@ -65,11 +64,11 @@ export function SiteFooter({ lang, altHref, site }: { lang: Lang; altHref: strin
 					</ul>
 					<div className="mt-6">
 						<Heading>{s.followHeading}</Heading>
-						<ul className="flex flex-wrap gap-x-6 gap-y-1">
-							{social.map((item) => (
-								<li key={item.name}>
-									<a href={item.url} rel="noopener" className={cn(link, "inline-flex min-h-11 items-center")}>
-										{item.name}
+						<ul className="flex flex-wrap gap-3">
+							{social.map(({ name, url, Icon }) => (
+								<li key={name}>
+									<a href={url} rel="noopener" aria-label={name} title={name} className={cn(iconLink, focus)}>
+										<Icon />
 									</a>
 								</li>
 							))}

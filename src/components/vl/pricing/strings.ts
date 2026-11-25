@@ -59,7 +59,7 @@ export const strings = {
 		stylesTitle: "Styles we teach",
 		reasonsTitle: "Good for",
 		askDate: "Ask about a date",
-		hireTitle: "Hire rates",
+		hireTitle: "Rental rates",
 		hours: (h: number) => (h === 1 ? "1 hour" : `${h} hours`),
 		from: "from",
 		party: {

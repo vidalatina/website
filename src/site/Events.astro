@@ -9,6 +9,7 @@ import { site, venues } from "@/data/site";
 import type { Lang, VenueId } from "@/data/types";
 import { dayOfMonth, href, parseDay, t, todayInOsaka } from "@/lib/format";
 import Site from "@/layouts/Site.astro";
+import { EventCarouselView } from "@/site/islands/EventCarouselView";
 import { eventHref } from "@/site/shared";
 
 interface Props {
@@ -20,6 +21,11 @@ const h = (path: string) => href(path, lang);
 const today = todayInOsaka();
 const toEvent = eventHref(lang);
 const list = upcomingEvents(today);
+const allPhotos = [...photos, ...Object.values(flyers)];
+// Only the photos the carousel's cards use, to keep the island's props small.
+const eventPhotos = Object.fromEntries(
+	allPhotos.filter((p) => list.some((e) => e.photoId === p.id)).map((p) => [p.id, p]),
+);
 
 // The next night at each hotel, read from the schedule (which knows the dates the hotels move).
 const ahead = getNights(today, 90);
@@ -95,8 +101,8 @@ const str = {
 		formatsLead: "When the next date is set, it appears in the list above and on Instagram first.",
 		ctaTitle: "Put on your own night here",
 		ctaBody:
-			"Concerts, recitals, workshops and shows: outside artists and organisers can hire this room, with its stage and grand piano.",
-		ctaPrimary: "Hiring the room",
+			"Concerts, recitals, workshops and shows: outside artists and organisers can rent this room, with its stage and grand piano.",
+		ctaPrimary: "Renting the studio",
 		ctaSecondary: "Message us on Instagram",
 	},
 }[lang];
@@ -111,13 +117,22 @@ const str = {
 
 	<section aria-labelledby="list-title" class="shell pb-16 sm:pb-28">
 		<h2 id="list-title" class="sr-only">{str.listTitle}</h2>
+		<!-- Phones swipe through the events one card at a time; wider screens (and an empty season) get the list. -->
+		{
+			list.length ? (
+				<div class="sm:hidden">
+					<EventCarouselView client:load events={list} lang={lang} venues={venues} photos={eventPhotos} label={str.listTitle} />
+				</div>
+			) : null
+		}
 		<EventList
 			events={list}
 			lang={lang}
 			venues={venues}
-			photos={[...photos, ...Object.values(flyers)]}
+			photos={allPhotos}
 			hrefFor={(event) => toEvent(event.slug)}
 			headingLevel="h3"
+			className={list.length ? "hidden sm:flex" : undefined}
 		/>
 	</section>
 

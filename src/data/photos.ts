@@ -320,7 +320,7 @@ export const flyers: Record<string, Photo> = {
 		height: 1200,
 		alt: {
 			ja: "VIDA LATINAの会場レンタル案内。ダンスパーティー、ライブ、エアリアルショー、グランドピアノのあるステージなどの写真のコラージュ。",
-			en: "Vida Latina venue hire collage: photos of dance parties, live music, an aerial show and the stage with the grand piano.",
+			en: "Vida Latina venue rental collage: photos of dance parties, live music, an aerial show and the stage with the grand piano.",
 		},
 	},
 };

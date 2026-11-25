@@ -26,11 +26,11 @@ const venue: VenueValues = {
 describe("composeVenueMessage", () => {
 	test("writes a complete English enquiry", () => {
 		const m = composeVenueMessage(venue, "en");
-		expect(m.subject).toBe("Venue hire enquiry, 20 December");
+		expect(m.subject).toBe("Venue rental enquiry, 20 December");
 		expect(m.body).toBe(
 			[
 				"Hello Vida Latina,",
-				"I would like to ask about hiring the venue.",
+				"I would like to ask about renting the studio.",
 				[
 					"Type of event: Recital",
 					"Date: Sun 20 December",
