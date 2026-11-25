@@ -1,4 +1,5 @@
 ---
+import { viewTexts } from "@/data/view-texts";
 import { MapPinIcon } from "lucide-react";
 import { ContactChannels } from "@/components/vl/contact/ContactChannels";
 import { AccessMap } from "@/components/vl/content/AccessMap";
@@ -22,35 +23,16 @@ const h2 = `font-display text-balance sm:text-6xl ${lang === "ja" ? "text-[2rem]
 const c = copy.access;
 
 const text = {
-	ja: {
-		openTitle: "営業日",
-		openLead: "火曜から土曜の夜に営業しています。日曜と月曜は定休日ですが、祝日は営業することがあります。",
-		closed: "定休日",
-		fridayNote: "月に2回の金曜日はホテルでのイベントのため、スタジオはお休みです。",
-		scheduleLink: "日ごとのスケジュールを見る",
-		days: ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"],
-		contactTitle: "お問い合わせ",
-		contactLead:
-			"いちばん早くお返事できるのはインスタグラムのDMです。メッセージの下書きをこちらで用意することもできます。コピーしてDMに貼るか、そのままメールで送れます。",
-		hotelsTitle: "ホテルでの夜の会場",
-		hotelsLead: "月に2回の金曜日は、こちらのホテルでレッスンとパーティーを開いています。",
-		map: "地図を開く",
-	},
-	en: {
-		openTitle: "Opening days",
-		openLead: "Open Tuesday to Saturday evenings. Closed Sunday and Monday, though some public holidays are open.",
-		closed: "Closed",
-		fridayNote: "On two Fridays a month the night moves to a hotel and the studio is closed.",
-		scheduleLink: "See the schedule night by night",
-		days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-		contactTitle: "Get in touch",
-		contactLead:
-			"Instagram messages get the quickest reply. We can also draft a message for you to copy into Instagram or send by email.",
-		hotelsTitle: "The hotel nights",
-		hotelsLead: "On two Fridays a month the lesson and party happen at one of these hotels.",
-		map: "Open map",
-	},
-}[lang];
+	...viewTexts.access[lang],
+	...{
+		ja: {
+			days: ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"],
+		},
+		en: {
+			days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+		},
+	}[lang],
+};
 
 // Monday first. Times from the weekly timetable in src/data/prices.ts.
 const hours: (string | null)[] = [null, "19:00–23:00", "19:00–23:00", "19:30–23:00", "19:00–24:00", "19:30–24:00", null];

@@ -1,4 +1,5 @@
 ---
+import { viewTexts } from "@/data/view-texts";
 import { Story } from "@/components/vl/content/About";
 import { CallToAction } from "@/components/vl/content/CallToAction";
 import { PageIntro } from "@/components/vl/content/PageIntro";
@@ -20,40 +21,7 @@ interface Props {
 const { lang } = Astro.props;
 const c = copy.about;
 
-const text = {
-	ja: {
-		lead: "レニーとミオは20年以上、ふたりでラテンダンスを教え、舞台に立ってきました。ブリスベンから大阪へ、そして阿波座の今の部屋へ。",
-		archive: "鏡張りのスタジオでのレニーとミオ。2009年ごろのアーカイブ写真です。",
-		videosTitle: "レニーとミオのダンス",
-		videosLead: "ふたりが踊る3本の動画です。",
-		salsa: "なんばHatchでのビクター・マヌエルのコンサートで踊ったサルサの即興",
-		zouk: "レニーとミオのズーク",
-		bachata: "レニーとミオのバチャータ",
-		followTitle: "インスタグラム",
-		followLead: "スケジュールやイベントの最新情報は、まずインスタグラムに載せています。",
-		ctaTitle: "阿波座で会いましょう",
-		ctaBody: "火曜から土曜の夜、スタジオは開いています。初めての方もおひとりの方も、予約なしでどうぞ。",
-		ctaPrimary: "スケジュールを見る",
-		ctaSecondary: "アクセス",
-		studio: "スタジオ公式アカウント",
-	},
-	en: {
-		lead: "Lenny and Mio have taught and performed Latin dance together for more than twenty years, from Brisbane to Osaka and then to this room in Awaza.",
-		archive: "Lenny and Mio in a mirrored studio, an archive photo from around 2009.",
-		videosTitle: "Lenny and Mio dancing",
-		videosLead: "Three clips of the two of them dancing.",
-		salsa: "Salsa improvisation at a Victor Manuelle concert at Namba Hatch",
-		zouk: "Lenny and Mio dancing zouk",
-		bachata: "Lenny and Mio dancing bachata",
-		followTitle: "On Instagram",
-		followLead: "The schedule and new events go up on Instagram first.",
-		ctaTitle: "Come and meet us in Awaza",
-		ctaBody: "The studio is open Tuesday to Saturday evenings. Beginners and people coming on their own are welcome, with no booking needed.",
-		ctaPrimary: "See the schedule",
-		ctaSecondary: "How to get here",
-		studio: "The studio",
-	},
-}[lang];
+const text = viewTexts.about[lang];
 
 const year = (date: string) => date.slice(0, 4);
 const timeline = site.timeline.map((entry) => ({ year: year(entry.date), text: t(entry.text, lang) }));

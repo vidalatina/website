@@ -1,12 +1,14 @@
 ---
+import { viewTexts } from "@/data/view-texts";
 import { CallToAction, PageIntro } from "@/components/vl/content";
 import { EventList, HotelNights, type HotelNightItem, RecurringFormats } from "@/components/vl/events";
 import { copy } from "@/data/copy";
 import { recurringFormats, upcomingEvents } from "@/data/events";
-import { flyers, photos } from "@/data/photos";
-import { getNights } from "@/data/schedule";
+import { getCalendarChanges } from "@/content/sync";
+import { createSchedule } from "@/data/schedule";
 import { site, venues } from "@/data/site";
 import type { Lang, VenueId } from "@/data/types";
+import { loadEvents } from "@/lib/events";
 import { dayOfMonth, href, parseDay, t, todayInOsaka } from "@/lib/format";
 import Site from "@/layouts/Site.astro";
 import { EventCarouselView } from "@/site/islands/EventCarouselView";
@@ -20,8 +22,9 @@ const { lang } = Astro.props;
 const h = (path: string) => href(path, lang);
 const today = todayInOsaka();
 const toEvent = eventHref(lang);
-const list = upcomingEvents(today);
-const allPhotos = [...photos, ...Object.values(flyers)];
+const { events, allPhotos } = await loadEvents();
+const { getNights } = createSchedule(events, getCalendarChanges());
+const list = upcomingEvents(events, today);
 // Only the photos the carousel's cards use, to keep the island's props small.
 const eventPhotos = Object.fromEntries(
 	allPhotos.filter((p) => list.some((e) => e.photoId === p.id)).map((p) => [p.id, p]),
@@ -83,29 +86,16 @@ const hotelItems = [
 const formats = recurringFormats.filter((f) => f.id !== "hotel-nights").map((f) => ({ id: f.id, title: f.title, body: f.description }));
 
 const str = {
-	ja: {
-		listTitle: "これからのイベント",
-		hotelTitle: t(copy.events.hotelNights.title, lang),
-		formatsTitle: "くり返し開いているイベント",
-		formatsLead: "決まった日付が出たら、上の一覧とInstagramでお知らせします。",
-		ctaTitle: "この部屋で、あなたのイベントを",
-		ctaBody:
-			"コンサート、発表会、ワークショップ、ショー。外部のアーティストや主催者の方にも、ステージとグランドピアノのあるこの部屋をお貸ししています。",
-		ctaPrimary: "貸し切りについて",
-		ctaSecondary: "Instagramでメッセージ",
-	},
-	en: {
-		listTitle: "Coming up",
-		hotelTitle: t(copy.events.hotelNights.title, lang),
-		formatsTitle: "Nights that come back",
-		formatsLead: "When the next date is set, it appears in the list above and on Instagram first.",
-		ctaTitle: "Put on your own night here",
-		ctaBody:
-			"Concerts, recitals, workshops and shows: outside artists and organisers can rent this room, with its stage and grand piano.",
-		ctaPrimary: "Renting the studio",
-		ctaSecondary: "Message us on Instagram",
-	},
-}[lang];
+	...viewTexts.events[lang],
+	...{
+		ja: {
+			hotelTitle: t(copy.events.hotelNights.title, lang),
+		},
+		en: {
+			hotelTitle: t(copy.events.hotelNights.title, lang),
+		},
+	}[lang],
+};
 ---
 
 <Site lang={lang} path="/events" title={t(copy.events.title, lang)} description={t(copy.events.intro, lang)}>

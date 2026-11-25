@@ -1,4 +1,5 @@
 ---
+import { viewTexts } from "@/data/view-texts";
 import type { Lang } from "@/data/types";
 import { href } from "@/lib/format";
 import Site from "@/layouts/Site.astro";
@@ -11,24 +12,7 @@ const { lang } = Astro.props;
 const h = (path: string) => href(path, lang);
 const other: Lang = lang === "ja" ? "en" : "ja";
 
-const str = {
-	ja: {
-		title: "ページが見つかりません",
-		lead: "お探しのページは移動したか、削除された可能性があります。今夜の営業やイベントは、こちらからどうぞ。",
-		home: "ホームへ",
-		schedule: "スケジュール",
-		events: "イベント",
-		other: "English home page",
-	},
-	en: {
-		title: "Page not found",
-		lead: "The page you were looking for has moved or no longer exists. The schedule and the coming events are a click away.",
-		home: "Home",
-		schedule: "Schedule",
-		events: "Events",
-		other: "日本語のホームページ",
-	},
-}[lang];
+const str = viewTexts.notFound[lang];
 
 const links = [
 	{ label: str.schedule, href: h("/schedule") },

@@ -1,4 +1,5 @@
 ---
+import { viewTexts } from "@/data/view-texts";
 import { AccessMap, CallToAction, Faq, PageIntro } from "@/components/vl/content";
 import { copy } from "@/data/copy";
 import { faq } from "@/data/faq";
@@ -29,26 +30,7 @@ const practical = [c.wear, c.languages, c.paying].map((block) => ({
 	body: t(block.body, lang),
 }));
 
-const str = {
-	ja: {
-		eveningLead: "木曜日のサルサやバチャータの夜を例にすると、こんな流れです。水曜と金曜は19:00からレッスンが2つ続きます。",
-		practicalTitle: "知っておくと安心なこと",
-		faqTitle: "よくある質問",
-		ctaTitle: "今週の夜を見てみる",
-		ctaBody: "どの夜も、はじめての方向けに基本から教えます。予約はいりません。気になることがあれば、先にメッセージをどうぞ。",
-		ctaPrimary: "今週のスケジュール",
-		ctaSecondary: "Instagramでメッセージ",
-	},
-	en: {
-		eveningLead: "Take a Thursday salsa or bachata night as an example. On Wednesdays and Fridays there are two classes in a row from 19:00.",
-		practicalTitle: "Good to know",
-		faqTitle: "Questions",
-		ctaTitle: "Pick a night this week",
-		ctaBody: "Every class starts from the basics, and there is nothing to book. If you want to ask something first, send us a message.",
-		ctaPrimary: "See this week",
-		ctaSecondary: "Message us on Instagram",
-	},
-}[lang];
+const str = viewTexts.firstTime[lang];
 ---
 
 <Site lang={lang} path="/first-time" title={t(c.headline, lang)} description={t(c.lead, lang)}>

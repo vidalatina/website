@@ -1,13 +1,16 @@
 ---
+import { viewTexts } from "@/data/view-texts";
 import { AboutTeaser, FirstNightSteps, Hero, PhotoGallery, Places } from "@/components/vl/content";
 import type { Place } from "@/components/vl/content/Places";
 import { EventList } from "@/components/vl/events";
 import { copy } from "@/data/copy";
 import { upcomingEvents } from "@/data/events";
-import { flyers, getPhoto, photoRoles, photos } from "@/data/photos";
-import { getMonth, getNight, getNights } from "@/data/schedule";
+import { getPhoto, photoRoles } from "@/data/photos";
+import { getCalendarChanges } from "@/content/sync";
+import { createSchedule } from "@/data/schedule";
 import { site, venues } from "@/data/site";
 import type { Lang, Night } from "@/data/types";
+import { loadEvents } from "@/lib/events";
 import { addDays, href, parseDay, t, todayInOsaka } from "@/lib/format";
 import Site from "@/layouts/Site.astro";
 import { EventCarouselView } from "@/site/islands/EventCarouselView";
@@ -21,6 +24,8 @@ interface Props {
 const { lang } = Astro.props;
 const h = (path: string) => href(path, lang);
 const today = todayInOsaka();
+const { events, allPhotos } = await loadEvents();
+const { getMonth, getNight, getNights } = createSchedule(events, getCalendarChanges());
 
 // Tonight, or the next open night when the studio is closed or booked out today.
 const tonight = getNight(today);
@@ -35,59 +40,14 @@ const year = parseDay(today).getUTCFullYear();
 const month = parseDay(today).getUTCMonth() + 1;
 const monthNights = getMonth(year, month);
 
-const nextEvents = upcomingEvents(today, 4);
+const nextEvents = upcomingEvents(events, today, 4);
 const toEvent = eventHref(lang);
 // Only the photos the carousel's cards use, to keep the island's props small.
 const eventPhotos = Object.fromEntries(
-	[...photos, ...Object.values(flyers)]
-		.filter((p) => nextEvents.some((e) => e.photoId === p.id))
-		.map((p) => [p.id, p]),
+	allPhotos.filter((p) => nextEvents.some((e) => e.photoId === p.id)).map((p) => [p.id, p]),
 );
 
-const str = {
-	ja: {
-		messageUs: "Instagramでメッセージ",
-		seeWeek: "今週のスケジュール",
-		howToGet: "行き方を見る",
-		eventDetails: "イベントの詳細",
-		weekTitle: "今週の夜",
-		weekLead: "通常のレッスンの夜は予約不要です。日付をえらぶと、時間と料金がわかります。",
-		fullSchedule: "月間スケジュールを見る",
-		eventsTitle: "これからのイベント",
-		eventsLead: "ライブ、ショー、ホテルでのパーティー。予約が必要なものもあります。",
-		allEvents: "すべてのイベント",
-		galleryTitle: "パーティーの夜のフロア",
-		aboutLink: "Vida Latinaについて",
-		press: "大阪日日新聞(2024年)、テレビ番組「このへんトラベラー」(2012年)などで紹介されました。",
-		hireLink: "貸し切りについて",
-		main: "メインフロア",
-		seated: "着席",
-		standing: "立席",
-		people: "名",
-		firstLead: "はじめての方も、おひとりの方も、流れはいつも同じです。",
-	},
-	en: {
-		messageUs: "Message us on Instagram",
-		seeWeek: "See this week",
-		howToGet: "How to get here",
-		eventDetails: "Event details",
-		weekTitle: "This week",
-		weekLead: "Regular class nights need no booking. Each night shows its times and prices.",
-		fullSchedule: "See the whole month",
-		eventsTitle: "Coming up",
-		eventsLead: "Concerts, shows and hotel parties. Some of them need a booking.",
-		allEvents: "All events",
-		galleryTitle: "What the floor looks like on a party night",
-		aboutLink: "About Vida Latina",
-		press: "Featured in the Osaka Nichinichi Shimbun (2024) and on the TV programme Konohen Traveler (2012).",
-		hireLink: "Renting the studio",
-		main: "Main room",
-		seated: "Seated",
-		standing: "Standing",
-		people: "",
-		firstLead: "Whether it is your first time or you are coming on your own, the night always runs the same way.",
-	},
-}[lang];
+const str = viewTexts.home[lang];
 
 // Nights that want a booking lead with a message; walk-in nights lead with how to get there.
 const walkIn = !featured || featured.booking === "walk-in";
@@ -221,7 +181,7 @@ const figures = [
 			events={nextEvents}
 			lang={lang}
 			venues={venues}
-			photos={[...photos, ...Object.values(flyers)]}
+			photos={allPhotos}
 			hrefFor={(event) => toEvent(event.slug)}
 			headingLevel="h3"
 			className="mt-12 hidden sm:mt-16 sm:flex"

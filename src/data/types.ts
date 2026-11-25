@@ -67,6 +67,8 @@ export interface Photo {
 
 export interface VLEvent {
 	slug: string;
+	/** Other slugs that lead to this event, when a translation has its own. */
+	aliases?: string[];
 	title: L10n;
 	/** ISO date, Osaka time. */
 	date: string;

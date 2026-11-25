@@ -1,6 +1,5 @@
-import { getEvent } from "@/data/events";
 import { tiers } from "@/data/prices";
-import type { L10n, Night, PriceTier, Slot } from "@/data/types";
+import type { L10n, Night, PriceTier, Slot, VLEvent } from "@/data/types";
 import { addDays, parseDay } from "@/lib/format";
 
 /* Building blocks */
@@ -45,6 +44,13 @@ const closed = (date: string, note?: L10n): Night => ({
 	...base(date),
 	status: "closed",
 	title: { ja: "定休日", en: "Closed" },
+	...(note ? { note } : {}),
+});
+
+const privateBooking = (date: string, note?: L10n): Night => ({
+	...base(date),
+	status: "private",
+	title: { ja: "貸切", en: "Private booking" },
 	...(note ? { note } : {}),
 });
 
@@ -162,12 +168,23 @@ const moxy = (date: string, vol?: number): Night => ({
 	note: studioClosedForHotel,
 });
 
+/** Notes for the calendar on dates where an event changes the usual week. */
+const eventNotes: Record<string, L10n> = {
+	"2026-11-23": {
+		ja: "勤労感謝の日。祝日のため月曜日ですが営業します。",
+		en: "Labour Thanksgiving Day: open on a Monday for the holiday.",
+	},
+	"2026-12-20": {
+		ja: "昼間の子ども向け公演です。夜は営業していません。",
+		en: "A daytime show for children. There is no evening programme.",
+	},
+};
+
 /** A night that is a special event: its details come from the event record. */
-const fromEvent = (date: string, slug: string, note?: L10n): Night => {
-	const event = getEvent(slug);
-	if (!event) throw new Error(`Unknown event: ${slug}`);
+const fromEvent = (event: VLEvent): Night => {
+	const note = eventNotes[event.date] ?? (event.venue !== "studio" ? studioClosedForHotel : undefined);
 	return {
-		date,
+		date: event.date,
 		status: "open",
 		title: event.title,
 		venue: event.venue,
@@ -176,7 +193,7 @@ const fromEvent = (date: string, slug: string, note?: L10n): Night => {
 		prices: event.prices,
 		booking: event.booking,
 		eventSlug: event.slug,
-		...(note ? { note } : event.venue !== "studio" ? { note: studioClosedForHotel } : {}),
+		...(note ? { note } : {}),
 	};
 };
 
@@ -256,40 +273,75 @@ const overrides: Record<string, (date: string) => Night> = {
 			en: "The studio is booked for a private event from 11:00 to 17:00. The evening class and party run as usual.",
 		}),
 	"2026-11-20": (date) => moxy(date, 6),
-	"2026-11-21": (date) => fromEvent(date, "latin-potluck-party-2026-11"),
-	"2026-11-23": (date) =>
-		fromEvent(date, "holiday-night-2026-11-23", {
-			ja: "勤労感謝の日。祝日のため月曜日ですが営業します。",
-			en: "Labour Thanksgiving Day: open on a Monday for the holiday.",
-		}),
-	"2026-11-27": (date) => fromEvent(date, "gabriel-palatchi-solo-piano"),
 	"2026-12-04": (date) =>
 		fridayStudio(date, {
 			ja: "今月のW大阪は12月11日です。この日はスタジオで通常どおり開催します。",
 			en: "W Osaka moves to 11 December this month, so the studio is open tonight.",
 		}),
-	"2026-12-11": (date) => fromEvent(date, "w-osaka-latin-night-vol-22"),
-	"2026-12-18": (date) => fromEvent(date, "moxy-latin-dance-party-vol-7"),
-	"2026-12-19": (date) => fromEvent(date, "jazz-book-lounge-vol-1"),
-	"2026-12-20": (date) =>
-		fromEvent(date, "lingo-puppet-theatre-christmas-2026", {
-			ja: "昼間の子ども向け公演です。夜は営業していません。",
-			en: "A daytime show for children. There is no evening programme.",
-		}),
-	"2026-12-26": (date) => fromEvent(date, "gozalo-latin-flamenco-trio"),
-	"2026-12-31": (date) => fromEvent(date, "new-years-eve-latin-party-2026"),
+};
+
+/* Changes entered in the dashboard */
+
+export const changeKinds = ["closed", "private", "usual", "studio", "w-osaka", "moxy"] as const;
+
+/** A one-off change to a date, entered in the dashboard under Calendar changes. */
+export interface CalendarChange {
+	/** ISO date, Osaka time. */
+	date: string;
+	kind: (typeof changeKinds)[number];
+	note?: L10n;
+	/** The "Vol." number of a hotel night. */
+	volume?: number;
+}
+
+const changed = (change: CalendarChange): Night => {
+	const { date, note } = change;
+	switch (change.kind) {
+		case "closed":
+			return closed(date, note);
+		case "private":
+			return privateBooking(date, note);
+		case "studio":
+			// A studio night on a Friday that would usually be at a hotel.
+			return parseDay(date).getUTCDay() === 5 ? fridayStudio(date, note) : { ...patternNight(date), ...(note ? { note } : {}) };
+		case "w-osaka":
+			return { ...wOsaka(date, change.volume), ...(note ? { note } : {}) };
+		case "moxy":
+			return { ...moxy(date, change.volume), ...(note ? { note } : {}) };
+		default:
+			return { ...(overrides[date] ?? patternNight)(date), ...(note ? { note } : {}) };
+	}
 };
 
 /* Public API */
 
-export const getNight = (date: string): Night => (overrides[date] ?? patternNight)(date);
+export interface Schedule {
+	getNight: (date: string) => Night;
+	getNights: (from: string, days: number) => Night[];
+	/** Every day of a month; `month` is 1-12. */
+	getMonth: (year: number, month: number) => Night[];
+}
 
-export const getNights = (from: string, days: number): Night[] =>
-	Array.from({ length: days }, (_, i) => getNight(addDays(from, i)));
+/**
+ * The calendar for a set of events and one-off changes. A date with an event shows the event, then a change
+ * entered in the dashboard applies, and any other date follows the weekly pattern.
+ */
+export const createSchedule = (events: VLEvent[], changes: CalendarChange[] = []): Schedule => {
+	const byDate = new Map<string, VLEvent>();
+	for (const event of events) if (!byDate.has(event.date)) byDate.set(event.date, event);
+	const byChange = new Map(changes.map((change) => [change.date, change]));
 
-/** Every day of a month; `month` is 1-12. */
-export const getMonth = (year: number, month: number): Night[] => {
-	const first = `${year}-${String(month).padStart(2, "0")}-01`;
-	const length = new Date(Date.UTC(year, month, 0)).getUTCDate();
-	return getNights(first, length);
+	const getNight = (date: string): Night => {
+		const event = byDate.get(date);
+		if (event) return fromEvent(event);
+		const change = byChange.get(date);
+		return change ? changed(change) : (overrides[date] ?? patternNight)(date);
+	};
+	const getNights = (from: string, days: number) => Array.from({ length: days }, (_, i) => getNight(addDays(from, i)));
+	const getMonth = (year: number, month: number) => {
+		const first = `${year}-${String(month).padStart(2, "0")}-01`;
+		const length = new Date(Date.UTC(year, month, 0)).getUTCDate();
+		return getNights(first, length);
+	};
+	return { getNight, getNights, getMonth };
 };

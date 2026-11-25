@@ -1,0 +1,346 @@
+/**
+ * Writes the dashboard's forms and their starting entries into seed/seed.json: events, calendar changes,
+ * prices, questions, page texts and contact details.
+ * Run with `bun scripts/seed-content.ts` after changing a form below or the content in src/data/.
+ * A seed only applies to a new, empty database; change a live site in the admin under Content Types.
+ */
+import { readFileSync, writeFileSync } from "node:fs";
+import { pages, registry } from "../src/content/registry";
+import { startingEvents as events } from "../src/data/events";
+import { faq } from "../src/data/faq";
+import { changeKinds } from "../src/data/schedule";
+import type { Lang, VLEvent } from "../src/data/types";
+
+const seedPath = new URL("../seed/seed.json", import.meta.url);
+
+const styles = ["salsa", "bachata", "zouk", "kizomba", "social", "show"];
+const slotKinds = ["doors", "lesson", "party", "show", "other"];
+
+const eventsCollection = {
+	slug: "events",
+	label: "Events",
+	labelSingular: "Event",
+	description: "イベント。日本語で作成し、右の「Translations」から英語版を追加します。 / Special events. Write in Japanese, then add English from the Translations panel.",
+	icon: "calendar",
+	urlPattern: "/events/{slug}",
+	supports: ["drafts", "revisions", "scheduling", "search"],
+	titleField: "title",
+	dateField: "date",
+	admin: { listColumns: ["date", "venue", "kind"] },
+	sortOrder: 0,
+	fields: [
+		{ slug: "title", label: "タイトル / Title", type: "string", required: true, searchable: true },
+		{
+			slug: "date",
+			label: "開催日と開始時刻 / Date and start time",
+			type: "datetime",
+			required: true,
+			indexed: true,
+			translatable: false,
+		},
+		{
+			slug: "venue",
+			label: "会場 / Venue",
+			type: "select",
+			required: true,
+			defaultValue: "studio",
+			translatable: false,
+			validation: { options: ["studio", "w-osaka", "moxy-honmachi"] },
+		},
+		{
+			slug: "kind",
+			label: "種類 / Type of event",
+			type: "select",
+			required: true,
+			defaultValue: "party",
+			translatable: false,
+			validation: { options: ["party", "concert", "show", "workshop", "family", "open-stage"] },
+		},
+		{
+			slug: "styles",
+			label: "ダンス / Dance styles",
+			type: "multiSelect",
+			translatable: false,
+			validation: { options: styles },
+		},
+		{
+			slug: "booking",
+			label: "予約 / Booking (walk-in = 予約不要)",
+			type: "select",
+			required: true,
+			defaultValue: "recommended",
+			translatable: false,
+			validation: { options: ["walk-in", "recommended", "required"] },
+		},
+		{ slug: "flyer", label: "フライヤー画像 / Flyer", type: "image", translatable: false },
+		{ slug: "summary", label: "一行紹介 / One-line summary", type: "text", required: true, searchable: true },
+		{ slug: "body", label: "紹介文 / Description", type: "text", searchable: true },
+		{
+			slug: "slots",
+			label: "タイムテーブル / Times",
+			type: "json",
+			widget: "field-kit:list",
+			translatable: false,
+			options: {
+				itemLabel: "Time",
+				summary: "{{start}} {{label}}",
+				helpText: "時刻は 19:30 の形で入力します。英語名が空のときは日本語名を表示します。 / Times as 19:30. An empty English name shows the Japanese one.",
+				fields: [
+					{ key: "start", label: "開始 / Start", type: "text", required: true, placeholder: "19:30" },
+					{ key: "end", label: "終了 / End", type: "text", placeholder: "21:00" },
+					{ key: "label", label: "名前(日本語) / Name (Japanese)", type: "text", required: true },
+					{ key: "label_en", label: "Name (English)", type: "text" },
+					{ key: "kind", label: "種類 / Kind", type: "select", options: slotKinds, defaultValue: "other" },
+					{ key: "style", label: "ダンス / Dance style", type: "select", options: styles },
+				],
+			},
+		},
+		{
+			slug: "prices",
+			label: "料金 / Prices",
+			type: "json",
+			widget: "field-kit:list",
+			translatable: false,
+			options: {
+				itemLabel: "Price",
+				summary: "{{label}} ¥{{amount}}",
+				helpText: "金額は税込の円です。チケット販売ページがあればリンクを貼ります。 / Amounts in yen, tax included. Paste a ticket link if tickets are sold online.",
+				fields: [
+					{ key: "label", label: "名前(日本語) / Name (Japanese)", type: "text", required: true, placeholder: "前売り" },
+					{ key: "label_en", label: "Name (English)", type: "text", placeholder: "Advance" },
+					{ key: "amount", label: "金額 / Amount", type: "number", required: true, min: 0, prefix: "¥" },
+					{ key: "note", label: "補足(日本語) / Note (Japanese)", type: "text", placeholder: "1ドリンク付き" },
+					{ key: "note_en", label: "Note (English)", type: "text", placeholder: "Includes one drink" },
+					{ key: "pay_url", label: "チケット販売リンク / Ticket link", type: "url" },
+					{ key: "sold_out", label: "売り切れ / Sold out", type: "boolean" },
+				],
+			},
+		},
+		{ slug: "capacity", label: "定員 / Capacity", type: "integer", translatable: false, validation: { min: 1 } },
+		{ slug: "organizer", label: "主催者(外部主催のとき) / Organiser, if not Vida Latina", type: "string" },
+		{ slug: "bring", label: "持ち物 / What to bring", type: "string" },
+	],
+};
+
+const shared = (event: VLEvent) => ({
+	// Noon in Japan, so the calendar day survives any timezone conversion.
+	date: `${event.date}T12:00:00+09:00`,
+	venue: event.venue,
+	kind: event.kind,
+	styles: event.styles,
+	booking: event.booking,
+	slots: event.slots.map((slot) => ({
+		start: slot.start,
+		...(slot.end ? { end: slot.end } : {}),
+		label: slot.label.ja,
+		label_en: slot.label.en,
+		kind: slot.kind,
+		...(slot.style ? { style: slot.style } : {}),
+	})),
+	prices: event.prices.map((tier) => ({
+		label: tier.label.ja,
+		label_en: tier.label.en,
+		amount: tier.amount,
+		...(tier.note ? { note: tier.note.ja, note_en: tier.note.en } : {}),
+		...(tier.payUrl ? { pay_url: tier.payUrl } : {}),
+		...(tier.soldOut ? { sold_out: true } : {}),
+	})),
+	...(event.capacity ? { capacity: event.capacity } : {}),
+});
+
+const translated = (event: VLEvent, lang: Lang) => ({
+	title: event.title[lang],
+	summary: event.summary[lang],
+	body: event.body[lang],
+	...(event.organizer ? { organizer: event.organizer[lang] } : {}),
+	...(event.bring ? { bring: event.bring[lang] } : {}),
+});
+
+// Each Japanese entry comes before its English translation, as `translationOf` requires.
+const content = events.flatMap((event) => [
+	{
+		id: `event-${event.slug}`,
+		slug: event.slug,
+		locale: "ja",
+		status: "published",
+		data: { ...translated(event, "ja"), ...shared(event) },
+	},
+	{
+		id: `event-${event.slug}-en`,
+		slug: event.slug,
+		locale: "en",
+		translationOf: `event-${event.slug}`,
+		status: "published",
+		data: { ...translated(event, "en"), ...shared(event) },
+	},
+]);
+
+const idField = { slug: "key", label: "ID(変更しないでください) / ID (do not change)", type: "string", required: true, indexed: true, translatable: false };
+const pageField = { slug: "page", label: "ページ / Page", type: "select", translatable: false, indexed: true, validation: { options: [...pages] } };
+const placeField = { slug: "place", label: "表示される場所 / Where it shows", type: "string", translatable: false, searchable: true };
+
+const changesCollection = {
+	slug: "calendar_changes",
+	label: "Calendar changes",
+	labelSingular: "Calendar change",
+	description:
+		"いつもと違う日を登録します。closed = お休み、private = 貸切、usual = いつもどおり(お知らせだけ表示)、studio = ホテルの金曜日をスタジオで開催、w-osaka / moxy = その日をホテルで開催。 / One-off changes to a date. closed = closed, private = private booking, usual = the usual night with a note, studio = a studio night on a hotel Friday, w-osaka / moxy = a hotel night on that date.",
+	icon: "calendar-x",
+	supports: ["drafts", "revisions"],
+	titleField: "note",
+	dateField: "date",
+	admin: { listColumns: ["date", "change"] },
+	sortOrder: 1,
+	fields: [
+		{ slug: "note", label: "カレンダーに表示するお知らせ / Note shown on the calendar", type: "text", required: true },
+		{ slug: "date", label: "日付(時刻は何でも可) / Date (any time)", type: "datetime", required: true, indexed: true, translatable: false },
+		{
+			slug: "change",
+			label: "変更内容 / What changes",
+			type: "select",
+			required: true,
+			defaultValue: "closed",
+			translatable: false,
+			validation: { options: [...changeKinds] },
+		},
+		{ slug: "volume", label: "ホテル開催の Vol. 番号 / Hotel night Vol. number", type: "integer", translatable: false, validation: { min: 1 } },
+	],
+};
+
+const pricesCollection = {
+	slug: "prices",
+	label: "Prices",
+	labelSingular: "Price",
+	description:
+		"サイトに表示する料金です。文章の中に書かれた金額は Page texts と FAQ で直してください。 / The prices shown on the site. Amounts written inside sentences are changed under Page texts and FAQ.",
+	icon: "currency-jpy",
+	supports: ["drafts", "revisions", "search"],
+	titleField: "name",
+	admin: { listColumns: ["amount", "place"] },
+	sortOrder: 2,
+	fields: [
+		{ slug: "name", label: "名前 / Name", type: "string", required: true, searchable: true },
+		{ slug: "amount", label: "金額(円・税込) / Amount in yen, tax included", type: "integer", required: true, translatable: false, validation: { min: 0 } },
+		{ slug: "note", label: "補足 / Note", type: "string" },
+		pageField,
+		placeField,
+		idField,
+	],
+};
+
+const sections = faq.map((group) => group.id);
+const faqCollection = {
+	slug: "faq",
+	label: "FAQ",
+	labelSingular: "Question",
+	description:
+		"よくある質問。セクションでページが決まります: first-visit = はじめての方へ、classes = レッスン、events = イベント、venue-hire = レンタル。 / Questions and answers. The section decides where one shows: first-visit, classes, events or venue-hire.",
+	icon: "question",
+	supports: ["drafts", "revisions", "search"],
+	titleField: "question",
+	admin: { listColumns: ["section", "order"] },
+	sortOrder: 3,
+	fields: [
+		{ slug: "question", label: "質問 / Question", type: "string", required: true, searchable: true },
+		{ slug: "answer", label: "答え / Answer", type: "text", required: true, searchable: true },
+		{ slug: "section", label: "セクション / Section", type: "select", required: true, translatable: false, indexed: true, validation: { options: sections } },
+		{ slug: "order", label: "並び順(小さい数字が先) / Order (small numbers first)", type: "integer", translatable: false, indexed: true },
+	],
+};
+
+const textsCollection = {
+	slug: "texts",
+	label: "Page texts",
+	labelSingular: "Text",
+	description:
+		"各ページの文章です。直したい文を検索して書きかえてください。英語は右上の言語を EN に切りかえます。 / The sentences on each page. Search for the one you want to change and rewrite it. Switch the language to EN for the English.",
+	icon: "text-aa",
+	supports: ["drafts", "revisions", "search"],
+	titleField: "text",
+	admin: { listColumns: ["page", "place"] },
+	sortOrder: 4,
+	fields: [{ slug: "text", label: "テキスト / Text", type: "text", required: true, searchable: true }, pageField, placeField, idField],
+};
+
+const detailsCollection = {
+	slug: "details",
+	label: "Contact details",
+	labelSingular: "Detail",
+	description: "電話番号、メール、SNSなど。日本語と英語で共通です。 / Phone, email and social accounts. They are the same in both languages.",
+	icon: "address-book",
+	supports: ["revisions"],
+	titleField: "name",
+	admin: { listColumns: ["value"] },
+	sortOrder: 5,
+	fields: [
+		{ slug: "name", label: "項目 / Detail", type: "string", required: true, translatable: false },
+		{ slug: "value", label: "内容 / Value", type: "string", required: true, translatable: false },
+		idField,
+	],
+};
+
+const slugOf = (key: string) =>
+	key
+		.replace(/([a-z])([A-Z])/g, "$1-$2")
+		.replace(/[^A-Za-z0-9]+/g, "-")
+		.toLowerCase();
+
+/** An entry in Japanese, then its English translation, as `translationOf` requires. */
+const inBothLanguages = (prefix: string, key: string, data: (lang: Lang) => Record<string, unknown>) => {
+	const id = `${prefix}-${slugOf(key)}`;
+	return [
+		{ id, slug: slugOf(key), locale: "ja", status: "published", data: data("ja") },
+		{ id: `${id}-en`, slug: slugOf(key), locale: "en", translationOf: id, status: "published", data: data("en") },
+	];
+};
+
+const texts = registry.texts.flatMap((leaf) =>
+	inBothLanguages("text", leaf.key, (lang) => ({ text: leaf.initial[lang], page: leaf.page, place: leaf.place, key: leaf.key })),
+);
+
+const prices = registry.prices.flatMap((leaf) =>
+	inBothLanguages("price", leaf.key, (lang) => ({
+		name: leaf.initial.label[lang],
+		amount: leaf.initial.amount,
+		...(leaf.initial.note ? { note: leaf.initial.note[lang] } : {}),
+		page: leaf.page,
+		place: leaf.place,
+		key: leaf.key,
+	})),
+);
+
+const details = registry.details.map((leaf) => ({
+	id: `detail-${slugOf(leaf.key)}`,
+	slug: slugOf(leaf.key),
+	locale: "ja",
+	status: "published",
+	data: { name: `${leaf.label.ja} / ${leaf.label.en}`, value: leaf.initial, key: leaf.key },
+}));
+
+const questions = faq.flatMap((group) =>
+	group.items.flatMap((item, index) =>
+		inBothLanguages("faq", `${group.id}.${item.id}`, (lang) => ({
+			question: item.question[lang],
+			answer: item.answer[lang],
+			section: group.id,
+			order: (index + 1) * 10,
+		})),
+	),
+);
+
+const ours = [eventsCollection, changesCollection, pricesCollection, faqCollection, textsCollection, detailsCollection];
+const seed = JSON.parse(readFileSync(seedPath, "utf8"));
+seed.defaultLocale = "ja";
+seed.settings = { ...seed.settings, title: "Vida Latina", tagline: undefined, timezone: "Asia/Tokyo" };
+seed.collections = [
+	...ours,
+	// The template's demo pages stay out of the editors' way.
+	...seed.collections
+		.filter((c: { slug: string }) => !ours.some((own) => own.slug === c.slug))
+		.map((c: { slug: string }) => (c.slug === "pages" ? { ...c, hidden: true } : c)),
+];
+seed.content = { ...seed.content, events: content, prices, faq: questions, texts, details };
+writeFileSync(seedPath, `${JSON.stringify(seed, null, "\t")}\n`);
+console.log(
+	`Wrote ${ours.length} forms: ${events.length} events, ${registry.prices.length} prices, ${questions.length / 2} questions, ${registry.texts.length} texts and ${details.length} contact details.`,
+);

@@ -1,7 +1,10 @@
 import { describe, expect, test } from "vitest";
-import { getEvent } from "@/data/events";
-import { getMonth, getNight, getNights } from "@/data/schedule";
+import { findEvent, startingEvents } from "@/data/events";
+import { createSchedule } from "@/data/schedule";
 import type { Night } from "@/data/types";
+
+const { getMonth, getNight, getNights } = createSchedule(startingEvents);
+const getEvent = (slug: string) => findEvent(startingEvents, slug);
 
 const lessonStyles = (night: Night) => night.slots.filter((s) => s.kind === "lesson").map((s) => s.style);
 const lessonAt = (night: Night, start: string) =>
@@ -166,6 +169,30 @@ describe("outside November and December 2026", () => {
 		expect(lessonStyles(getNight("2027-01-09"))).toEqual(["salsa"]);
 		expect(getNight("2027-01-03").status).toBe("closed");
 		expect(getNight("2027-01-04").status).toBe("closed");
+	});
+
+	test("changes entered in the dashboard apply to their date", () => {
+		const note = { ja: "お知らせ", en: "A note" };
+		const { getNight: night } = createSchedule(startingEvents, [
+			{ date: "2027-01-06", kind: "closed", note },
+			{ date: "2027-01-07", kind: "private" },
+			{ date: "2027-01-08", kind: "w-osaka", volume: 23 },
+			{ date: "2027-01-01", kind: "studio", note },
+			{ date: "2027-01-09", kind: "usual", note },
+			// An event on the same date wins.
+			{ date: "2026-12-26", kind: "closed" },
+		]);
+		expect(night("2027-01-06")).toMatchObject({ status: "closed", note });
+		expect(night("2027-01-07")).toMatchObject({ status: "private", slots: [] });
+		expect(night("2027-01-08")).toMatchObject({ venue: "w-osaka", status: "open" });
+		expect(night("2027-01-08").title.en).toContain("Vol.23");
+		// The first Friday is usually at W Osaka.
+		expect(night("2027-01-01")).toMatchObject({ venue: "studio", status: "open", note });
+		expect(lessonStyles(night("2027-01-09"))).toEqual(["salsa"]);
+		expect(night("2027-01-09").note).toEqual(note);
+		expect(night("2026-12-26").eventSlug).toBe("gozalo-latin-flamenco-trio");
+		// Dates without a change are untouched.
+		expect(night("2027-01-13")).toEqual(getNight("2027-01-13"));
 	});
 
 	test("getNights and getMonth return consecutive days", () => {

@@ -1,9 +1,9 @@
 ---
 import { EventDetail } from "@/components/vl/events";
-import { getEvent } from "@/data/events";
-import { getPhoto } from "@/data/photos";
+import { findEvent } from "@/data/events";
 import { site, venues } from "@/data/site";
 import type { Lang } from "@/data/types";
+import { loadEvents } from "@/lib/events";
 import { href, t } from "@/lib/format";
 import Site from "@/layouts/Site.astro";
 import NotFound from "@/site/NotFound.astro";
@@ -15,10 +15,11 @@ interface Props {
 }
 
 const { lang, slug } = Astro.props;
-const event = getEvent(slug);
+const { events, photoFor } = await loadEvents();
+const event = findEvent(events, slug);
 if (!event) Astro.response.status = 404;
 
-const photo = event?.photoId ? getPhoto(event.photoId) : undefined;
+const photo = event ? photoFor(event) : undefined;
 const sellsOnline = event?.prices.some((tier) => tier.payUrl) ?? false;
 
 const str = {

@@ -5,6 +5,113 @@
 
 import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock } from "emdash";
 
+export interface Event {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  date: string;
+  venue: "studio" | "w-osaka" | "moxy-honmachi";
+  kind: "party" | "concert" | "show" | "workshop" | "family" | "open-stage";
+  styles?: ("salsa" | "bachata" | "zouk" | "kizomba" | "social" | "show")[];
+  booking: "walk-in" | "recommended" | "required";
+  flyer?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  summary: string;
+  body?: string;
+  slots?: unknown;
+  prices?: unknown;
+  capacity?: number;
+  organizer?: string;
+  bring?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface CalendarChange {
+  id: string;
+  slug: string | null;
+  status: string;
+  note: string;
+  date: string;
+  change: "closed" | "private" | "usual" | "studio" | "w-osaka" | "moxy";
+  volume?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Price {
+  id: string;
+  slug: string | null;
+  status: string;
+  name: string;
+  amount: number;
+  note?: string;
+  page?: "home" | "schedule" | "lessons" | "events" | "rental" | "about" | "access" | "first-time" | "site";
+  place?: string;
+  key: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Faq {
+  id: string;
+  slug: string | null;
+  status: string;
+  question: string;
+  answer: string;
+  section: "first-visit" | "classes" | "events" | "venue-hire";
+  order?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Text {
+  id: string;
+  slug: string | null;
+  status: string;
+  text: string;
+  page?: "home" | "schedule" | "lessons" | "events" | "rental" | "about" | "access" | "first-time" | "site";
+  place?: string;
+  key: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Detail {
+  id: string;
+  slug: string | null;
+  status: string;
+  name: string;
+  value: string;
+  key: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface PageContentMarketingHeroV1Block {
   _type: "marketing_hero";
   _version: 1;
@@ -171,6 +278,12 @@ export interface Page {
 
 declare module "emdash" {
   interface EmDashCollections {
+    events: Event;
+    calendar_changes: CalendarChange;
+    prices: Price;
+    faq: Faq;
+    texts: Text;
+    details: Detail;
     pages: Page;
   }
 }

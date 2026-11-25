@@ -1,6 +1,7 @@
 import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
 import { d1, r2 } from "@emdash-cms/cloudflare";
+import { fieldKitPlugin } from "@emdash-cms/plugin-field-kit";
 import tailwindcss from "@tailwindcss/vite";
 import icon from "astro-iconset";
 import { defineConfig, fontProviders } from "astro/config";
@@ -10,6 +11,11 @@ import { Features } from "lightningcss";
 export default defineConfig({
 	output: "server",
 	adapter: cloudflare(),
+	// Japanese is served at /, English under /en. EmDash stores one entry per language for a translated event.
+	i18n: {
+		defaultLocale: "ja",
+		locales: ["ja", "en"],
+	},
 	image: {
 		layout: "constrained",
 		responsiveStyles: true,
@@ -85,6 +91,8 @@ export default defineConfig({
 			// R2 is not enabled on the preview account yet. Building with EMDASH_NO_MEDIA=1 leaves out the media
 			// library (and the bucket binding) so the site can still be deployed; the pages do not use it.
 			...(process.env.EMDASH_NO_MEDIA ? {} : { storage: r2({ binding: "MEDIA" }) }),
+			// Row editors for the event times and prices.
+			plugins: [fieldKitPlugin()],
 		}),
 	],
 	fonts: [

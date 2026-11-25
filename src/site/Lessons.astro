@@ -1,4 +1,5 @@
 ---
+import { viewTexts } from "@/data/view-texts";
 import { PrivateLessonForm } from "@/components/vl/contact/PrivateLessonForm";
 import { CallToAction } from "@/components/vl/content/CallToAction";
 import { Faq } from "@/components/vl/content/Faq";
@@ -39,53 +40,16 @@ const h2 = `font-display text-balance sm:text-6xl ${lang === "ja" ? "text-[2rem]
 const c = copy.lessons;
 
 const text = {
-	ja: {
-		noBookingTitle: "予約はいりません。そのまま7階へどうぞ。",
-		noBookingBody:
-			"レッスンの夜は、初めての方もおひとりの方も歓迎です。パートナーを連れてくる必要はありません。料金は受付で現金でお支払いください。",
-		schedule: "今月のスケジュールを見る",
-		firstTime: "はじめての方へ",
-		privateLead: c.private.intro.ja,
-		requestTitle: "プライベートレッスンのご相談",
-		requestLead:
-			"ご希望のスタイル、人数、都合のいい日時を教えてください。内容をメッセージにまとめるので、インスタグラムのDMかメールでそのまま送れます。レニーとミオから折り返しご連絡します。",
-		videosTitle: "レニーとミオのダンス",
-		videosLead: "プライベートレッスンで教えるふたりの踊りです。",
-		zouk: "レニーとミオのズーク",
-		bachata: "レニーとミオのバチャータ",
-		faqTitle: "レッスンについてのご質問",
-		ctaTitle: "今週のレッスンにどうぞ",
-		ctaBody: "予約はいりません。どの夜にどのレッスンがあるかをスケジュールで確かめて、阿波座のスタジオへお越しください。",
-		ctaPrimary: "スケジュールを見る",
-		priceNote: "料金にはすべて1ドリンクが含まれます。",
-		caption: "グループレッスンとパーティーの料金",
-		hotelNote: "月に2回の金曜日は、ホテルで初心者向けのレッスンとパーティー。",
-		hotelCaption: "ホテルでのレッスンとパーティーの料金",
-	},
-	en: {
-		noBookingTitle: "No booking needed. Just come up to the 7th floor.",
-		noBookingBody:
-			"Beginners and people coming on their own are welcome on every class night, and you don't need to bring a partner. Pay in cash at the door.",
-		schedule: "See this month's schedule",
-		firstTime: "Your first night",
-		privateLead: c.private.intro.en,
-		requestTitle: "Ask about a private lesson",
-		requestLead:
-			"Tell us the style, how many of you there are and when suits you. We turn it into a message you can send by Instagram or email, and Lenny and Mio will get back to you to agree a time.",
-		videosTitle: "Lenny and Mio dancing",
-		videosLead: "The two people who teach your private lesson.",
-		zouk: "Lenny and Mio dancing zouk",
-		bachata: "Lenny and Mio dancing bachata",
-		faqTitle: "Questions about classes",
-		ctaTitle: "Come to a class night this week",
-		ctaBody: "No booking needed. Check which class is on which night, then come up to the studio in Awaza.",
-		ctaPrimary: "See the schedule",
-		priceNote: "Every price includes one drink.",
-		caption: "Group class and party prices",
-		hotelNote: "Two Fridays a month, a beginner lesson and party at a hotel.",
-		hotelCaption: "Hotel night prices",
-	},
-}[lang];
+	...viewTexts.lessons[lang],
+	...{
+		ja: {
+			privateLead: c.private.intro.ja,
+		},
+		en: {
+			privateLead: c.private.intro.en,
+		},
+	}[lang],
+};
 
 const drinkOnly = "Includes one drink";
 const allRows: (GroupPriceGroup & { hotel: boolean })[] = groupPrices.map((row) => {

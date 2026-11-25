@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
-import { events, getEvent, recurringFormats, upcomingEvents } from "@/data/events";
+import { startingEvents as events, findEvent, recurringFormats, upcomingEvents } from "@/data/events";
+
+const getEvent = (slug: string) => findEvent(events, slug);
 import type { L10n } from "@/data/types";
 
 const isL10n = (value: unknown): value is L10n =>
@@ -41,12 +43,12 @@ describe("events", () => {
 	});
 
 	test("upcoming from today starts with Gabriel Palatchi", () => {
-		const upcoming = upcomingEvents("2026-11-25");
+		const upcoming = upcomingEvents(events, "2026-11-25");
 		expect(upcoming[0].slug).toBe("gabriel-palatchi-solo-piano");
 		expect(upcoming.every((e) => e.date >= "2026-11-25")).toBe(true);
 		expect(upcoming.map((e) => e.date)).toEqual([...upcoming.map((e) => e.date)].sort());
-		expect(upcomingEvents("2026-11-25", 2)).toHaveLength(2);
-		expect(upcomingEvents("2027-01-01")).toEqual([]);
+		expect(upcomingEvents(events, "2026-11-25", 2)).toHaveLength(2);
+		expect(upcomingEvents(events, "2027-01-01")).toEqual([]);
 	});
 
 	test("advance and door prices are separate tiers, with no payment links", () => {

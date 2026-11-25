@@ -1,0 +1,167 @@
+import type { Booking, DanceStyle, L10n, Lang, Photo, PriceTier, Slot, VenueId, VLEvent } from "@/data/types";
+
+/** An event entry as the dashboard stores it. There is one per language. */
+export interface EventRecord {
+	slug: string | null;
+	locale: string;
+	translationGroup: string;
+	title: string;
+	date: Date | string;
+	venue: string;
+	kind: string;
+	styles?: string[] | null;
+	booking: string;
+	flyer?: { src?: string; alt?: string; width?: number; height?: number; meta?: { storageKey?: unknown } } | null;
+	summary: string;
+	body?: string | null;
+	slots?: unknown;
+	prices?: unknown;
+	capacity?: number | null;
+	organizer?: string | null;
+	bring?: string | null;
+}
+
+const venues: VenueId[] = ["studio", "w-osaka", "moxy-honmachi"];
+const kinds: VLEvent["kind"][] = ["party", "concert", "show", "workshop", "family", "open-stage"];
+const bookings: Booking[] = ["walk-in", "recommended", "required"];
+const danceStyles: DanceStyle[] = ["salsa", "bachata", "zouk", "kizomba", "social", "show"];
+const slotKinds: Slot["kind"][] = ["doors", "lesson", "party", "show", "other"];
+
+const oneOf = <T extends string>(options: T[], value: unknown, fallback: T): T =>
+	options.includes(value as T) ? (value as T) : fallback;
+
+const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
+
+const rows = (value: unknown): Record<string, unknown>[] =>
+	Array.isArray(value) ? value.filter((row) => row !== null && typeof row === "object") : [];
+
+/** Where an uploaded image is served from: its own address, or the site's media route for a stored file. */
+const imageSrc = (image: NonNullable<EventRecord["flyer"]>) => {
+	if (image.src) return image.src;
+	const key = image.meta?.storageKey;
+	return typeof key === "string" && /^[A-Za-z0-9._-]+$/.test(key) ? `/_emdash/api/media/file/${key}` : undefined;
+};
+
+/** The calendar day in Osaka for a stored instant. */
+export const osakaDay = (value: Date | string) =>
+	new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo" }).format(new Date(value));
+
+/** "9:30" and "09:30" both become "09:30"; anything else is dropped. */
+const clock = (value: unknown) => {
+	const match = /^(\d{1,2})[:：](\d{2})$/.exec(text(value));
+	return match ? `${match[1]?.padStart(2, "0")}:${match[2]}` : undefined;
+};
+
+/** Both languages of a row's text; a missing English text shows the Japanese. */
+const both = (row: Record<string, unknown>, key: string): L10n | undefined => {
+	const ja = text(row[key]);
+	const en = text(row[`${key}_en`]);
+	return ja || en ? { ja: ja || en, en: en || ja } : undefined;
+};
+
+function toSlots(value: unknown): Slot[] {
+	return rows(value).flatMap((row) => {
+		const start = clock(row.start);
+		const label = both(row, "label");
+		if (!start || !label) return [];
+		const end = clock(row.end);
+		const style = danceStyles.find((s) => s === row.style);
+		return [{ start, ...(end ? { end } : {}), label, kind: oneOf(slotKinds, row.kind, "other"), ...(style ? { style } : {}) }];
+	});
+}
+
+function toPrices(value: unknown): PriceTier[] {
+	return rows(value).flatMap((row, index) => {
+		const label = both(row, "label");
+		const amount = Number(row.amount);
+		if (!label || !Number.isFinite(amount) || row.amount === "" || row.amount == null) return [];
+		const note = both(row, "note");
+		const payUrl = text(row.pay_url);
+		return [
+			{
+				id: `tier-${index + 1}`,
+				label,
+				amount,
+				...(note ? { note } : {}),
+				...(/^https?:\/\//.test(payUrl) ? { payUrl } : {}),
+				...(row.sold_out === true ? { soldOut: true } : {}),
+			},
+		];
+	});
+}
+
+export interface EventSet {
+	events: VLEvent[];
+	/** Flyers uploaded in the dashboard, by the id their event points to. */
+	photos: Photo[];
+}
+
+/**
+ * Joins the Japanese and English entries of each event into one event.
+ * Shared facts (date, place, times, prices) come from the Japanese entry when there is one.
+ * A text missing in one language shows the other. `fallbackPhotos` gives a photo id by slug
+ * for events without an uploaded flyer.
+ */
+export function toEvents(records: EventRecord[], fallbackPhotos: Record<string, string> = {}): EventSet {
+	const groups = new Map<string, Partial<Record<Lang, EventRecord>>>();
+	for (const record of records) {
+		if (!record.slug || (record.locale !== "ja" && record.locale !== "en")) continue;
+		const group = groups.get(record.translationGroup) ?? {};
+		group[record.locale] = record;
+		groups.set(record.translationGroup, group);
+	}
+
+	const events: VLEvent[] = [];
+	const photos: Photo[] = [];
+	for (const group of groups.values()) {
+		const main = group.ja ?? group.en;
+		if (!main?.slug) continue;
+		const ja = group.ja ?? main;
+		const en = group.en ?? main;
+		const say = (pick: (record: EventRecord) => string | null | undefined): L10n | undefined => {
+			const a = text(pick(ja));
+			const b = text(pick(en));
+			return a || b ? { ja: a || b, en: b || a } : undefined;
+		};
+		const title = say((r) => r.title);
+		if (!title) continue;
+
+		const slug = main.slug;
+		const aliases = [group.ja?.slug, group.en?.slug].filter((s): s is string => !!s && s !== slug);
+		const flyerSrc = main.flyer ? imageSrc(main.flyer) : undefined;
+		const flyer = flyerSrc ? main.flyer : undefined;
+		if (flyer && flyerSrc) {
+			photos.push({
+				id: `flyer:${slug}`,
+				src: flyerSrc,
+				width: flyer.width ?? 1200,
+				height: flyer.height ?? 1500,
+				alt: { ja: flyer.alt || title.ja, en: flyer.alt || title.en },
+			});
+		}
+		const photoId = flyer ? `flyer:${slug}` : fallbackPhotos[slug];
+		const organizer = say((r) => r.organizer);
+		const bring = say((r) => r.bring);
+
+		events.push({
+			slug,
+			...(aliases.length ? { aliases } : {}),
+			title,
+			date: osakaDay(main.date),
+			venue: oneOf(venues, main.venue, "studio"),
+			styles: danceStyles.filter((s) => main.styles?.includes(s)),
+			kind: oneOf(kinds, main.kind, "party"),
+			summary: say((r) => r.summary) ?? { ja: "", en: "" },
+			body: say((r) => r.body) ?? { ja: "", en: "" },
+			slots: toSlots(main.slots),
+			prices: toPrices(main.prices),
+			booking: oneOf(bookings, main.booking, "recommended"),
+			...(main.capacity ? { capacity: main.capacity } : {}),
+			...(organizer ? { organizer } : {}),
+			...(bring ? { bring } : {}),
+			...(photoId ? { photoId } : {}),
+		});
+	}
+	events.sort((a, b) => a.date.localeCompare(b.date));
+	return { events, photos };
+}

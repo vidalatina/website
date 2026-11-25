@@ -4,7 +4,11 @@ import type { L10n, VLEvent } from "@/data/types";
 const plusDrink: L10n = { ja: "別途ドリンク代500円", en: "Plus a ¥500 drink" };
 const withDrink: L10n = { ja: "1ドリンク付き", en: "Includes one drink" };
 
-export const events: VLEvent[] = [
+/**
+ * The events the site started with. `scripts/seed-events.ts` writes them into the seed, and the tests use them.
+ * The pages read events from the dashboard through `loadEvents()` in `src/lib/events.ts`, not from this list.
+ */
+export const startingEvents: VLEvent[] = [
 	{
 		slug: "latin-potluck-party-2026-11",
 		title: { ja: "ラテン・ポットラック・パーティー", en: "Latin Potluck Party" },
@@ -298,10 +302,11 @@ export const events: VLEvent[] = [
 	},
 ];
 
-export const getEvent = (slug: string) => events.find((event) => event.slug === slug);
+export const findEvent = (events: VLEvent[], slug: string) =>
+	events.find((event) => event.slug === slug || event.aliases?.includes(slug));
 
 /** Events on or after `from` (ISO date), soonest first. */
-export const upcomingEvents = (from: string, limit?: number) => {
+export const upcomingEvents = (events: VLEvent[], from: string, limit?: number) => {
 	const list = events.filter((event) => event.date >= from).sort((a, b) => a.date.localeCompare(b.date));
 	return limit === undefined ? list : list.slice(0, limit);
 };
