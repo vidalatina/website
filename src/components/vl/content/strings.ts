@@ -1,3 +1,4 @@
+import { editable } from "@/content/ui";
 import type { Lang } from "@/data/types";
 
 export const strings = {
@@ -71,3 +72,5 @@ export const paragraphs = (text: string) =>
 		.split(/\n\s*\n/)
 		.map((p) => p.trim())
 		.filter(Boolean);
+
+editable("content", strings);

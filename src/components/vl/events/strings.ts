@@ -1,3 +1,4 @@
+import { editable } from "@/content/ui";
 import type { Booking, Lang } from "@/data/types";
 
 export const strings = {
@@ -83,3 +84,5 @@ export const strings = {
 } satisfies Record<Lang, unknown>;
 
 export const s = (lang: Lang) => strings[lang];
+
+editable("events", strings);

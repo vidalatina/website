@@ -47,6 +47,27 @@ export interface CalendarChange {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface RegularNight {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  weekday: "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday" | "monday";
+  weeks?: ("1" | "2" | "3" | "4" | "5")[];
+  venue: "studio" | "w-osaka" | "moxy-honmachi";
+  styles?: ("salsa" | "bachata" | "zouk" | "kizomba" | "social" | "show")[];
+  slots?: unknown;
+  price_group: "bar-time" | "two-classes" | "one-class" | "w-osaka" | "moxy" | "none";
+  booking: "walk-in" | "recommended" | "required";
+  note?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface Price {
   id: string;
   slug: string | null;
@@ -280,6 +301,7 @@ declare module "emdash" {
   interface EmDashCollections {
     events: Event;
     calendar_changes: CalendarChange;
+    regular_nights: RegularNight;
     prices: Price;
     faq: Faq;
     texts: Text;

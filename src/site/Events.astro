@@ -4,7 +4,7 @@ import { CallToAction, PageIntro } from "@/components/vl/content";
 import { EventList, HotelNights, type HotelNightItem, RecurringFormats } from "@/components/vl/events";
 import { copy } from "@/data/copy";
 import { recurringFormats, upcomingEvents } from "@/data/events";
-import { getCalendarChanges } from "@/content/sync";
+import { getCalendarChanges, getRegularNights } from "@/content/sync";
 import { createSchedule } from "@/data/schedule";
 import { site, venues } from "@/data/site";
 import type { Lang, VenueId } from "@/data/types";
@@ -23,7 +23,7 @@ const h = (path: string) => href(path, lang);
 const today = todayInOsaka();
 const toEvent = eventHref(lang);
 const { events, allPhotos } = await loadEvents();
-const { getNights } = createSchedule(events, getCalendarChanges());
+const { getNights } = createSchedule(events, getCalendarChanges(), getRegularNights());
 const list = upcomingEvents(events, today);
 // Only the photos the carousel's cards use, to keep the island's props small.
 const eventPhotos = Object.fromEntries(
@@ -61,24 +61,22 @@ function hotelItem(id: string, venue: VenueId, title: HotelNightItem["title"], u
 	};
 }
 
+const both = (key: keyof typeof viewTexts.events.ja) => ({ ja: viewTexts.events.ja[key], en: viewTexts.events.en[key] });
 const hotelItems = [
 	hotelItem(
 		"w-osaka",
 		"w-osaka",
-		{ ja: "W大阪 サルサ&ラテンダンスナイト", en: "W Osaka Salsa & Latin Dance Night" },
+		both("wOsakaTitle"),
 		1,
-		{ ja: "毎月1回の金曜日(通常は第1金曜日)", en: "One Friday a month, usually the 1st" },
-		{
-			ja: "男性は長ズボンときちんとした靴でお越しください(きれいなスニーカーは可)。",
-			en: "Men should wear long trousers and proper shoes; clean sneakers are fine.",
-		},
+		both("wOsakaWhen"),
+		both("wOsakaDress"),
 	),
 	hotelItem(
 		"moxy",
 		"moxy-honmachi",
-		{ ja: "モクシー ラテンダンスパーティー", en: "Moxy Latin Dance Party" },
+		both("moxyTitle"),
 		3,
-		{ ja: "毎月第3金曜日", en: "3rd Friday of the month" },
+		both("moxyWhen"),
 	),
 ].filter((item) => item !== undefined);
 

@@ -8,13 +8,34 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { pages, registry } from "../src/content/registry";
 import { startingEvents as events } from "../src/data/events";
 import { faq } from "../src/data/faq";
-import { changeKinds } from "../src/data/schedule";
+import { changeKinds, priceGroupNames, startingRegularNights, weekdays } from "../src/data/schedule";
 import type { Lang, VLEvent } from "../src/data/types";
 
 const seedPath = new URL("../seed/seed.json", import.meta.url);
 
 const styles = ["salsa", "bachata", "zouk", "kizomba", "social", "show"];
 const slotKinds = ["doors", "lesson", "party", "show", "other"];
+
+const slotsField = {
+	slug: "slots",
+	label: "タイムテーブル / Times",
+	type: "json",
+	widget: "field-kit:list",
+	translatable: false,
+	options: {
+		itemLabel: "Time",
+		summary: "{{start}} {{label}}",
+		helpText: "時刻は 19:30 の形で入力します。英語名が空のときは日本語名を表示します。 / Times as 19:30. An empty English name shows the Japanese one.",
+		fields: [
+			{ key: "start", label: "開始 / Start", type: "text", required: true, placeholder: "19:30" },
+			{ key: "end", label: "終了 / End", type: "text", placeholder: "21:00" },
+			{ key: "label", label: "名前(日本語) / Name (Japanese)", type: "text", required: true },
+			{ key: "label_en", label: "Name (English)", type: "text" },
+			{ key: "kind", label: "種類 / Kind", type: "select", options: slotKinds, defaultValue: "other" },
+			{ key: "style", label: "ダンス / Dance style", type: "select", options: styles },
+		],
+	},
+};
 
 const eventsCollection = {
 	slug: "events",
@@ -75,26 +96,7 @@ const eventsCollection = {
 		{ slug: "flyer", label: "フライヤー画像 / Flyer", type: "image", translatable: false },
 		{ slug: "summary", label: "一行紹介 / One-line summary", type: "text", required: true, searchable: true },
 		{ slug: "body", label: "紹介文 / Description", type: "text", searchable: true },
-		{
-			slug: "slots",
-			label: "タイムテーブル / Times",
-			type: "json",
-			widget: "field-kit:list",
-			translatable: false,
-			options: {
-				itemLabel: "Time",
-				summary: "{{start}} {{label}}",
-				helpText: "時刻は 19:30 の形で入力します。英語名が空のときは日本語名を表示します。 / Times as 19:30. An empty English name shows the Japanese one.",
-				fields: [
-					{ key: "start", label: "開始 / Start", type: "text", required: true, placeholder: "19:30" },
-					{ key: "end", label: "終了 / End", type: "text", placeholder: "21:00" },
-					{ key: "label", label: "名前(日本語) / Name (Japanese)", type: "text", required: true },
-					{ key: "label_en", label: "Name (English)", type: "text" },
-					{ key: "kind", label: "種類 / Kind", type: "select", options: slotKinds, defaultValue: "other" },
-					{ key: "style", label: "ダンス / Dance style", type: "select", options: styles },
-				],
-			},
-		},
+		slotsField,
 		{
 			slug: "prices",
 			label: "料金 / Prices",
@@ -190,7 +192,7 @@ const changesCollection = {
 	titleField: "note",
 	dateField: "date",
 	admin: { listColumns: ["date", "change"] },
-	sortOrder: 1,
+	sortOrder: 2,
 	fields: [
 		{ slug: "note", label: "カレンダーに表示するお知らせ / Note shown on the calendar", type: "text", required: true },
 		{ slug: "date", label: "日付(時刻は何でも可) / Date (any time)", type: "datetime", required: true, indexed: true, translatable: false },
@@ -207,6 +209,68 @@ const changesCollection = {
 	],
 };
 
+const regularCollection = {
+	slug: "regular_nights",
+	label: "Weekly schedule",
+	labelSingular: "Regular night",
+	description:
+		"毎週のレッスンとパーティーです。曜日と第何週かで決まります。登録のない曜日は定休日になります。料金は Prices の一覧から選びます。 / The classes and parties that come back every week, by weekday and week of the month. A weekday with no entry is closed. Prices are picked from the Prices list.",
+	icon: "calendar-dots",
+	supports: ["drafts", "revisions"],
+	titleField: "title",
+	admin: { listColumns: ["weekday", "weeks", "venue"] },
+	sortOrder: 1,
+	fields: [
+		{ slug: "title", label: "名前 / Name", type: "string", required: true, searchable: true },
+		{
+			slug: "weekday",
+			label: "曜日 / Weekday",
+			type: "select",
+			required: true,
+			translatable: false,
+			indexed: true,
+			validation: { options: ["tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "monday"] },
+		},
+		{
+			slug: "weeks",
+			label: "第何週(空欄 = 毎週) / Weeks of the month (empty = every week)",
+			type: "multiSelect",
+			translatable: false,
+			validation: { options: ["1", "2", "3", "4", "5"] },
+		},
+		{
+			slug: "venue",
+			label: "会場 / Venue",
+			type: "select",
+			required: true,
+			defaultValue: "studio",
+			translatable: false,
+			validation: { options: ["studio", "w-osaka", "moxy-honmachi"] },
+		},
+		{ slug: "styles", label: "ダンス / Dance styles", type: "multiSelect", translatable: false, validation: { options: styles } },
+		slotsField,
+		{
+			slug: "price_group",
+			label: "料金(Prices の一覧から) / Prices (from the Prices list)",
+			type: "select",
+			required: true,
+			defaultValue: "one-class",
+			translatable: false,
+			validation: { options: [...Object.keys(priceGroupNames), "none"] },
+		},
+		{
+			slug: "booking",
+			label: "予約 / Booking (walk-in = 予約不要)",
+			type: "select",
+			required: true,
+			defaultValue: "walk-in",
+			translatable: false,
+			validation: { options: ["walk-in", "recommended", "required"] },
+		},
+		{ slug: "note", label: "お知らせ / Note", type: "text" },
+	],
+};
+
 const pricesCollection = {
 	slug: "prices",
 	label: "Prices",
@@ -217,7 +281,7 @@ const pricesCollection = {
 	supports: ["drafts", "revisions", "search"],
 	titleField: "name",
 	admin: { listColumns: ["amount", "place"] },
-	sortOrder: 2,
+	sortOrder: 3,
 	fields: [
 		{ slug: "name", label: "名前 / Name", type: "string", required: true, searchable: true },
 		{ slug: "amount", label: "金額(円・税込) / Amount in yen, tax included", type: "integer", required: true, translatable: false, validation: { min: 0 } },
@@ -239,7 +303,7 @@ const faqCollection = {
 	supports: ["drafts", "revisions", "search"],
 	titleField: "question",
 	admin: { listColumns: ["section", "order"] },
-	sortOrder: 3,
+	sortOrder: 4,
 	fields: [
 		{ slug: "question", label: "質問 / Question", type: "string", required: true, searchable: true },
 		{ slug: "answer", label: "答え / Answer", type: "text", required: true, searchable: true },
@@ -258,7 +322,7 @@ const textsCollection = {
 	supports: ["drafts", "revisions", "search"],
 	titleField: "text",
 	admin: { listColumns: ["page", "place"] },
-	sortOrder: 4,
+	sortOrder: 5,
 	fields: [{ slug: "text", label: "テキスト / Text", type: "text", required: true, searchable: true }, pageField, placeField, idField],
 };
 
@@ -271,7 +335,7 @@ const detailsCollection = {
 	supports: ["revisions"],
 	titleField: "name",
 	admin: { listColumns: ["value"] },
-	sortOrder: 5,
+	sortOrder: 6,
 	fields: [
 		{ slug: "name", label: "項目 / Detail", type: "string", required: true, translatable: false },
 		{ slug: "value", label: "内容 / Value", type: "string", required: true, translatable: false },
@@ -328,7 +392,29 @@ const questions = faq.flatMap((group) =>
 	),
 );
 
-const ours = [eventsCollection, changesCollection, pricesCollection, faqCollection, textsCollection, detailsCollection];
+const groupName = (group: string) => Object.entries(priceGroupNames).find(([, name]) => name === group)?.[0] ?? "none";
+const regular = startingRegularNights().flatMap((night) =>
+	inBothLanguages("regular", `${weekdays[night.weekday]}.${night.weeks.join("") || "every"}`, (lang) => ({
+		title: night.title[lang],
+		weekday: weekdays[night.weekday],
+		weeks: night.weeks.map(String),
+		venue: night.venue,
+		styles: night.styles,
+		slots: night.slots.map((slot) => ({
+			start: slot.start,
+			...(slot.end ? { end: slot.end } : {}),
+			label: slot.label.ja,
+			label_en: slot.label.en,
+			kind: slot.kind,
+			...(slot.style ? { style: slot.style } : {}),
+		})),
+		price_group: night.prices ? groupName(night.prices) : "none",
+		booking: night.booking,
+		...(night.note ? { note: night.note[lang] } : {}),
+	})),
+);
+
+const ours = [eventsCollection, regularCollection, changesCollection, pricesCollection, faqCollection, textsCollection, detailsCollection];
 const seed = JSON.parse(readFileSync(seedPath, "utf8"));
 seed.defaultLocale = "ja";
 seed.settings = { ...seed.settings, title: "Vida Latina", tagline: undefined, timezone: "Asia/Tokyo" };
@@ -339,8 +425,8 @@ seed.collections = [
 		.filter((c: { slug: string }) => !ours.some((own) => own.slug === c.slug))
 		.map((c: { slug: string }) => (c.slug === "pages" ? { ...c, hidden: true } : c)),
 ];
-seed.content = { ...seed.content, events: content, prices, faq: questions, texts, details };
+seed.content = { ...seed.content, events: content, regular_nights: regular, prices, faq: questions, texts, details };
 writeFileSync(seedPath, `${JSON.stringify(seed, null, "\t")}\n`);
 console.log(
-	`Wrote ${ours.length} forms: ${events.length} events, ${registry.prices.length} prices, ${questions.length / 2} questions, ${registry.texts.length} texts and ${details.length} contact details.`,
+	`Wrote ${ours.length} forms: ${events.length} events, ${regular.length / 2} regular nights, ${registry.prices.length} prices, ${questions.length / 2} questions, ${registry.texts.length} texts and ${details.length} contact details.`,
 );

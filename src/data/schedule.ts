@@ -280,6 +280,86 @@ const overrides: Record<string, (date: string) => Night> = {
 		}),
 };
 
+/* The weekly schedule as the dashboard holds it */
+
+export const priceGroups = ["barTime", "twoClasses", "oneClass", "wOsaka", "moxy"] as const;
+export type PriceGroup = (typeof priceGroups)[number];
+
+/** The names the dashboard form uses for weekdays and price groups. */
+export const weekdays = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"] as const;
+export const priceGroupNames: Record<string, PriceGroup> = {
+	"bar-time": "barTime",
+	"two-classes": "twoClasses",
+	"one-class": "oneClass",
+	"w-osaka": "wOsaka",
+	moxy: "moxy",
+};
+
+/** A night that comes back every week, or on some weeks of the month. A weekday without one is closed. */
+export interface RegularNight {
+	/** 0 is Sunday, as in `Date.getUTCDay()`. */
+	weekday: number;
+	/** Weeks of the month it runs on, 1 to 5. Empty means every week. */
+	weeks: number[];
+	title: L10n;
+	venue: Night["venue"];
+	styles: Night["styles"];
+	slots: Slot[];
+	/** Which prices from the Prices list apply. */
+	prices?: PriceGroup;
+	booking: Night["booking"];
+	note?: L10n;
+}
+
+const runsOn = (night: RegularNight, date: string) =>
+	night.weekday === parseDay(date).getUTCDay() && (night.weeks.length === 0 || night.weeks.includes(weekOfMonth(date)));
+
+/** A night on one week of the month wins over one that runs every week. */
+const regularFor = (regular: RegularNight[], date: string, wanted?: (night: RegularNight) => boolean) =>
+	regular
+		.filter((night) => runsOn(night, date) && (!wanted || wanted(night)))
+		.sort((a, b) => (a.weeks.length ? 0 : 1) - (b.weeks.length ? 0 : 1))[0];
+
+const fromRegular = (night: RegularNight, date: string, note?: L10n): Night => ({
+	...base(date),
+	status: "open",
+	title: night.title,
+	venue: night.venue,
+	styles: night.styles,
+	slots: night.slots,
+	prices: night.prices ? tiers[night.prices] : [],
+	booking: night.booking,
+	...((note ?? night.note) ? { note: note ?? night.note } : {}),
+});
+
+/**
+ * The weekly schedule written in this file, as the list the dashboard starts with: one entry for each
+ * distinct night, with the weeks of the month it falls on.
+ */
+export function startingRegularNights(): RegularNight[] {
+	const nights: (RegularNight & { key: string })[] = [];
+	// Any year gives each weekday in each week of some month.
+	const seen = new Set<string>();
+	for (let day = 0; day < 365; day++) {
+		const date = addDays("2027-01-01", day);
+		const weekday = parseDay(date).getUTCDay();
+		const week = weekOfMonth(date);
+		if (seen.has(`${weekday}/${week}`)) continue;
+		seen.add(`${weekday}/${week}`);
+		const night = patternNight(date);
+		if (night.status !== "open") continue;
+		const prices = priceGroups.find((group) => tiers[group] === night.prices);
+		const { date: _date, status: _status, prices: _prices, ...rest } = night;
+		const key = JSON.stringify({ weekday, ...rest, prices });
+		const same = nights.find((n) => n.key === key);
+		if (same) same.weeks.push(week);
+		else nights.push({ key, weekday, weeks: [week], ...rest, ...(prices ? { prices } : {}) });
+	}
+	return nights
+		.map(({ key: _key, ...night }) => ({ ...night, weeks: night.weeks.length === 5 ? [] : [...night.weeks].sort() }))
+		.sort((a, b) => ((a.weekday + 6) % 7) - ((b.weekday + 6) % 7) || (a.weeks[0] ?? 0) - (b.weeks[0] ?? 0));
+}
+
 /* Changes entered in the dashboard */
 
 export const changeKinds = ["closed", "private", "usual", "studio", "w-osaka", "moxy"] as const;
@@ -294,22 +374,36 @@ export interface CalendarChange {
 	volume?: number;
 }
 
-const changed = (change: CalendarChange): Night => {
+const changed = (change: CalendarChange, usual: (date: string) => Night, regular: RegularNight[]): Night => {
 	const { date, note } = change;
+	// With the weekly schedule in the dashboard, a moved night takes its times and prices from there.
+	const moved = (venue: Night["venue"]) => {
+		const night = regular.find((n) => n.venue === venue && n.weekday === parseDay(date).getUTCDay()) ?? regular.find((n) => n.venue === venue && n.weekday === 5);
+		return night ? fromRegular(night, date, note) : undefined;
+	};
+	const volume = (night: Night, name: L10n) =>
+		change.volume ? { ...night, title: { ja: `${name.ja} Vol.${change.volume}`, en: `${name.en} Vol.${change.volume}` } } : night;
 	switch (change.kind) {
 		case "closed":
 			return closed(date, note);
 		case "private":
 			return privateBooking(date, note);
-		case "studio":
+		case "studio": {
 			// A studio night on a Friday that would usually be at a hotel.
-			return parseDay(date).getUTCDay() === 5 ? fridayStudio(date, note) : { ...patternNight(date), ...(note ? { note } : {}) };
-		case "w-osaka":
-			return { ...wOsaka(date, change.volume), ...(note ? { note } : {}) };
-		case "moxy":
-			return { ...moxy(date, change.volume), ...(note ? { note } : {}) };
+			const night = moved("studio");
+			if (night) return night;
+			return parseDay(date).getUTCDay() === 5 ? fridayStudio(date, note) : { ...usual(date), ...(note ? { note } : {}) };
+		}
+		case "w-osaka": {
+			const night = moved("w-osaka");
+			return night ? volume(night, night.title) : { ...wOsaka(date, change.volume), ...(note ? { note } : {}) };
+		}
+		case "moxy": {
+			const night = moved("moxy-honmachi");
+			return night ? volume(night, night.title) : { ...moxy(date, change.volume), ...(note ? { note } : {}) };
+		}
 		default:
-			return { ...(overrides[date] ?? patternNight)(date), ...(note ? { note } : {}) };
+			return { ...usual(date), ...(note ? { note } : {}) };
 	}
 };
 
@@ -324,18 +418,29 @@ export interface Schedule {
 
 /**
  * The calendar for a set of events and one-off changes. A date with an event shows the event, then a change
- * entered in the dashboard applies, and any other date follows the weekly pattern.
+ * entered in the dashboard applies, and any other date follows the weekly schedule: the one from the
+ * dashboard when it is given, or the one written in this file.
  */
-export const createSchedule = (events: VLEvent[], changes: CalendarChange[] = []): Schedule => {
+export const createSchedule = (
+	events: VLEvent[],
+	changes: CalendarChange[] = [],
+	regular: RegularNight[] = [],
+): Schedule => {
 	const byDate = new Map<string, VLEvent>();
 	for (const event of events) if (!byDate.has(event.date)) byDate.set(event.date, event);
 	const byChange = new Map(changes.map((change) => [change.date, change]));
+	const usual = (date: string): Night => {
+		if (overrides[date]) return overrides[date](date);
+		if (!regular.length) return patternNight(date);
+		const night = regularFor(regular, date);
+		return night ? fromRegular(night, date) : closed(date);
+	};
 
 	const getNight = (date: string): Night => {
 		const event = byDate.get(date);
 		if (event) return fromEvent(event);
 		const change = byChange.get(date);
-		return change ? changed(change) : (overrides[date] ?? patternNight)(date);
+		return change ? changed(change, usual, regular) : usual(date);
 	};
 	const getNights = (from: string, days: number) => Array.from({ length: days }, (_, i) => getNight(addDays(from, i)));
 	const getMonth = (year: number, month: number) => {

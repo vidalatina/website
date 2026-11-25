@@ -1,5 +1,5 @@
 ---
-import { getEditables } from "@/content/sync";
+import { getChangedLabels, getEditables } from "@/content/sync";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import { BookingBar, BookingBarSpacer } from "@/components/vl/shell/BookingBar";
@@ -63,6 +63,8 @@ const pageCtx = createPublicPageContext({
 	seo: { ogImage },
 	siteName: site.name,
 });
+const changedLabels = getChangedLabels();
+const labelsJson = Object.keys(changedLabels).length ? JSON.stringify(changedLabels).replace(/</g, "\\u003c") : "";
 // A signed-in editor in edit mode gets the list of texts that can be changed by clicking them.
 const editing = !!Astro.locals.user && Astro.cookies.get("emdash-edit-mode")?.value === "true";
 // The same words can be two entries ("Coming up" on the home page and on the events page). The page's own
@@ -71,6 +73,11 @@ const pageNames: Record<string, string> = { "": "home", "venue-hire": "rental" }
 const section = path.split("/")[1] ?? "";
 const here = pageNames[section] ?? section;
 const rank = (page?: string) => (page === here ? 0 : page === "site" || !page ? 1 : 2);
+const pendingRefs = editing
+	? [...new Map(getEditables(lang).filter((e) => e.draft).map((e) => [`${e.collection}/${e.id}`, e])).values()].map((e) =>
+			JSON.stringify({ collection: e.collection, id: e.id, status: "published", hasDraft: true }),
+		)
+	: [];
 const editableJson = editing
 	? JSON.stringify([...getEditables(lang)].sort((a, b) => rank(a.page) - rank(b.page))).replace(/</g, "\\u003c")
 	: "";
@@ -95,6 +102,8 @@ const editableJson = editing
 		<link rel="alternate" hreflang="x-default" href={`${origin}${href(path, "ja")}`} />
 		<meta property="og:locale" content={lang === "ja" ? "ja_JP" : "en_US"} />
 		<meta property="og:locale:alternate" content={lang === "ja" ? "en_US" : "ja_JP"} />
+		{/* Labels changed in the dashboard, handed to the components before they load in the browser. */}
+		{labelsJson ? <script is:inline set:html={`window.__VL_UI__=${labelsJson}`} /> : null}
 		<EmDashHead page={pageCtx} />
 	</head>
 	<body class="flex min-h-dvh flex-col">
@@ -136,6 +145,8 @@ const editableJson = editing
 							border-radius: revert-layer !important;
 						}
 					</style>
+					{/* An entry with an unpublished edit, so the toolbar offers to publish it after a reload too. */}
+					{pendingRefs.map((ref) => <span hidden data-emdash-ref={ref} />)}
 					<script type="application/json" id="vl-editables" set:html={editableJson} />
 					<script is:inline>
 						// In edit mode, mark each text that comes from the dashboard so a click edits it in place.

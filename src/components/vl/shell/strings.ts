@@ -1,3 +1,4 @@
+import { editable } from "@/content/ui";
 import type { L10n, Lang } from "@/data/types";
 
 /** Instagram cannot pre-fill a message, but this opens the DM thread directly. */
@@ -91,3 +92,6 @@ export const strings = {
 		copyright: "© Vida Latina Dance Co. Est. 2002",
 	},
 } satisfies Record<Lang, Record<string, string>>;
+
+editable("shell", strings);
+editable("nav", { primaryNav, secondaryNav, firstTime });

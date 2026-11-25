@@ -6,7 +6,7 @@ import { EventList } from "@/components/vl/events";
 import { copy } from "@/data/copy";
 import { upcomingEvents } from "@/data/events";
 import { getPhoto, photoRoles } from "@/data/photos";
-import { getCalendarChanges } from "@/content/sync";
+import { getCalendarChanges, getRegularNights } from "@/content/sync";
 import { createSchedule } from "@/data/schedule";
 import { site, venues } from "@/data/site";
 import type { Lang, Night } from "@/data/types";
@@ -25,7 +25,7 @@ const { lang } = Astro.props;
 const h = (path: string) => href(path, lang);
 const today = todayInOsaka();
 const { events, allPhotos } = await loadEvents();
-const { getMonth, getNight, getNights } = createSchedule(events, getCalendarChanges());
+const { getMonth, getNight, getNights } = createSchedule(events, getCalendarChanges(), getRegularNights());
 
 // Tonight, or the next open night when the studio is closed or booked out today.
 const tonight = getNight(today);
@@ -56,47 +56,31 @@ const accessAction = { label: str.howToGet, href: h("/access") };
 const primaryAction = walkIn ? accessAction : { label: str.messageUs, href: site.instagram.dmUrl };
 const secondaryAction = eventAction ?? (walkIn ? undefined : accessAction);
 
-const studioHours = { ja: "19:00から", en: "From 19:00" };
 const places: Place[] = [
 	{
 		id: "studio",
-		when: lang === "ja" ? "火曜〜土曜" : "Tuesday to Saturday",
+		when: str.studioWhen,
 		name: t(venues.studio.name, lang),
-		hours: studioHours[lang],
-		body:
-			lang === "ja"
-				? [
-						"水曜から土曜はレッスンのあとにパーティー。火曜はレッスンのないバータイムです。",
-						"ピオーニビル7階、阿波座駅2番出口から徒歩2分。",
-					]
-				: [
-						"A class then a party, Wednesday to Saturday. Tuesday is bar time, with no class.",
-						"Peony Building 7F, 2 minutes on foot from exit 2 of Awaza Station.",
-					],
+		hours: str.studioHours,
+		body: [str.studioBody, str.studioWhere],
 		mapUrl: venues.studio.mapUrl,
 		isHome: true,
 	},
 	{
 		id: "w-osaka",
-		when: lang === "ja" ? "月に1回の金曜日" : "One Friday a month",
+		when: str.wOsakaWhen,
 		name: t(venues["w-osaka"].name, lang),
-		hours: "19:00–23:00",
-		body:
-			lang === "ja"
-				? ["リビングルームで初心者向けサルサレッスン、そのあとDJパーティー。通常は第1金曜日です。"]
-				: ["A beginner salsa lesson in the Living Room, then a DJ party. Usually the 1st Friday."],
+		hours: str.hotelHours,
+		body: [str.wOsakaBody],
 		mapUrl: venues["w-osaka"].mapUrl,
 		isHome: false,
 	},
 	{
 		id: "moxy-honmachi",
-		when: lang === "ja" ? "第3金曜日" : "3rd Friday",
+		when: str.moxyWhen,
 		name: t(venues["moxy-honmachi"].name, lang),
-		hours: "19:00–23:00",
-		body:
-			lang === "ja"
-				? ["ミオによる初心者向けのサルサとバチャータ、そのあとDJ Mioのパーティー。"]
-				: ["Beginner salsa and bachata with Mio, then a party with DJ Mio."],
+		hours: str.hotelHours,
+		body: [str.moxyBody],
 		mapUrl: venues["moxy-honmachi"].mapUrl,
 		isHome: false,
 	},

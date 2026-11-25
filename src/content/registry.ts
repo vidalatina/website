@@ -7,6 +7,14 @@
  * and `applyContent()` puts the values saved in the dashboard back into the same objects, so the
  * pages keep reading `copy`, `site`, `tiers` and the rest as before.
  */
+// Imported for their side effect: each registers its labels with `editable()`.
+import "@/components/vl/contact/strings";
+import "@/components/vl/content/strings";
+import "@/components/vl/events/strings";
+import "@/components/vl/pricing/strings";
+import "@/components/vl/schedule/strings";
+import "@/components/vl/shell/strings";
+import { isTable, setUi, uiRoots } from "@/content/ui";
 import { copy } from "@/data/copy";
 import { recurringFormats } from "@/data/events";
 import { faq } from "@/data/faq";
@@ -193,6 +201,35 @@ function build(): Registry {
 		}
 	}
 
+	// Labels inside the page components. Their keys start with "ui." (see src/content/ui.ts).
+	for (const [name, root] of Object.entries(uiRoots)) {
+		const add = (path: string[], initial: L10n) => {
+			if (!initial.ja || !initial.en) return;
+			texts.push({
+				key: ["ui", name, ...path].join("."),
+				page: "site",
+				place: placeOf(["labels", name, ...path]),
+				initial,
+				set: (value) => setUi(root, path, [value.ja, value.en]),
+			});
+		};
+		if (isTable(root)) {
+			const pair = (ja: unknown, en: unknown, path: string[]) => {
+				if (typeof ja === "string" && typeof en === "string") return add(path, { ja, en });
+				if (!isRecord(ja) && !Array.isArray(ja)) return;
+				for (const [step, child] of Object.entries(ja)) pair(child, (en as Record<string, unknown> | undefined)?.[step], [...path, step]);
+			};
+			pair(root.ja, root.en, []);
+		} else {
+			const each = (node: unknown, path: string[]) => {
+				if (isL10n(node)) return add(path, { ...node });
+				if (node === null || typeof node !== "object") return;
+				for (const [step, child] of Object.entries(node)) each(child, [...path, step]);
+			};
+			each(root, []);
+		}
+	}
+
 	return { texts, prices: priceLeaves, details: buildDetails() };
 }
 
@@ -348,4 +385,19 @@ export function applyContent(saved: SavedContent, target: Registry = registry) {
 	// The party calculator multiplies by the per-person price, which is one of the prices above.
 	const perPerson = prices.partyPackage.tiers[0]?.amount;
 	if (typeof perPerson === "number") prices.partyPackage.perPerson = perPerson;
+}
+
+/**
+ * The component labels whose saved wording differs from the code, as the browser needs them:
+ * "name.path" to [Japanese, English]. Hydrated components start from the code's wording, so the page
+ * passes these on for both sides to show the same text.
+ */
+export function changedLabels(saved: SavedContent, target: Registry = registry) {
+	const changed: Record<string, [string, string]> = {};
+	for (const leaf of target.texts) {
+		if (!leaf.key.startsWith("ui.")) continue;
+		const value = resolve(saved.texts[leaf.key], leaf.initial);
+		if (value.ja !== leaf.initial.ja || value.en !== leaf.initial.en) changed[leaf.key.slice(3)] = [value.ja, value.en];
+	}
+	return changed;
 }

@@ -1,3 +1,4 @@
+import { editable } from "@/content/ui";
 import type { Booking, Lang } from "@/data/types";
 
 interface ScheduleStrings {
@@ -132,3 +133,5 @@ export const strings: Record<Lang, ScheduleStrings> = {
 		chooseDay: "Choose a day to see what is on.",
 	},
 };
+
+editable("schedule", strings);

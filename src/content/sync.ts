@@ -1,9 +1,9 @@
 import { env } from "cloudflare:workers";
-import { applyContent, type SavedContent, type SavedText } from "@/content/registry";
+import { applyContent, changedLabels, type SavedContent, type SavedText } from "@/content/registry";
 import { faq, type FaqGroup, type FaqItem } from "@/data/faq";
-import { type CalendarChange, changeKinds } from "@/data/schedule";
+import { type CalendarChange, changeKinds, priceGroupNames, type RegularNight, weekdays } from "@/data/schedule";
 import type { Lang } from "@/data/types";
-import { osakaDay } from "@/lib/event-records";
+import { bookings, danceStyles, oneOf, osakaDay, toSlots, venues } from "@/lib/event-records";
 import { refreshContact } from "@/site/shared";
 
 type Row = Record<string, unknown> & { slug: string | null; locale: string; translationGroup: string };
@@ -20,16 +20,35 @@ interface Database {
  * This reads EmDash's content table directly instead of going through `getEmDashCollection()`. Building
  * 600 full entries on every refresh costs more processing time than a Cloudflare free plan allows per
  * request; plain rows cost almost none. A content table holds the published values of each entry, and
- * unpublished edits live in the revisions table, so drafts never show here.
+ * unpublished edits live in the revisions table. With `drafts`, those edits are laid over the published
+ * values: that is only for a signed-in editor looking at their own changes.
  */
-async function rows(collection: string): Promise<Row[]> {
+async function rows(collection: string, drafts = false): Promise<Row[]> {
 	const db = (env as unknown as { DB?: Database }).DB;
 	if (!db || !/^[a-z_]+$/.test(collection)) return [];
 	try {
 		const { results } = await db
 			.prepare(`SELECT * FROM "ec_${collection}" WHERE status = 'published' AND deleted_at IS NULL`)
 			.all<Record<string, unknown> & { slug: string | null; locale: string; translation_group: string }>();
-		return results.map((row) => ({ ...row, translationGroup: row.translation_group }));
+		const list: Row[] = results.map((row) => ({ ...row, translationGroup: row.translation_group }));
+		if (!drafts) return list;
+		const pending = await db
+			.prepare(
+				`SELECT e.id AS id, r.data AS data FROM "ec_${collection}" e JOIN revisions r ON r.id = e.draft_revision_id
+				 WHERE e.status = 'published' AND e.deleted_at IS NULL
+				 AND (e.live_revision_id IS NULL OR e.draft_revision_id != e.live_revision_id)`,
+			)
+			.all<{ id: string; data: string }>();
+		const edits = new Map(pending.results.map((row) => [row.id, row.data]));
+		return list.map((row) => {
+			const edit = edits.get(String(row.id));
+			if (!edit) return row;
+			try {
+				return { ...row, ...(JSON.parse(edit) as Record<string, unknown>), hasDraft: true };
+			} catch {
+				return row;
+			}
+		});
 	} catch {
 		return [];
 	}
@@ -86,6 +105,8 @@ export interface Editable {
 	field: string;
 	/** The page the entry belongs to, when it has one. */
 	page?: string;
+	/** True when the text shown is an edit that has not been published yet. */
+	draft?: boolean;
 }
 
 const editableFields: Record<string, string[]> = {
@@ -106,12 +127,24 @@ function toEditables(lists: Record<string, Row[]>) {
 			for (const field of fields) {
 				const value = text(row[field]);
 				const page = collection === "events" ? "events" : text(row.page);
-				if (value) found[row.locale].push({ text: value, collection, id: row.id, field, ...(page ? { page } : {}) });
+				if (!value) continue;
+				found[row.locale].push({
+					text: value,
+					collection,
+					id: row.id,
+					field,
+					...(page ? { page } : {}),
+					...(row.hasDraft ? { draft: true } : {}),
+				});
 			}
 		}
 	}
 	return found;
 }
+
+let labels: Record<string, [string, string]> = {};
+/** Component labels changed in the dashboard, for the browser (see src/content/ui.ts). */
+export const getChangedLabels = () => labels;
 
 let calendarChanges: CalendarChange[] = [];
 /** The one-off calendar changes saved in the dashboard, as of the last `syncContent()`. */
@@ -129,9 +162,52 @@ function toChanges(list: Row[]): CalendarChange[] {
 	});
 }
 
-async function load() {
-	const [texts, prices, details, questions, changes, events] = await Promise.all(
-		["texts", "prices", "details", "faq", "calendar_changes", "events"].map(rows),
+/** A list or rows field read straight from the table is still text. */
+const parsed = (value: unknown): unknown => {
+	if (typeof value !== "string") return value;
+	try {
+		return JSON.parse(value);
+	} catch {
+		return undefined;
+	}
+};
+
+let regularNights: RegularNight[] = [];
+/** The weekly schedule saved in the dashboard. Empty until the dashboard has one. */
+export const getRegularNights = () => regularNights;
+
+function toRegularNights(list: Row[]): RegularNight[] {
+	return pairs(list).flatMap((pair) => {
+		const main = pair.ja ?? pair.en;
+		const title = either(pair, "title");
+		const weekday = weekdays.findIndex((day) => day === main?.weekday);
+		if (!main || !title || weekday < 0) return [];
+		const weeks = parsed(main.weeks);
+		const styles = parsed(main.styles);
+		const note = either(pair, "note");
+		const prices = priceGroupNames[text(main.price_group)];
+		return [
+			{
+				weekday,
+				weeks: Array.isArray(weeks) ? weeks.map(Number).filter((week) => week >= 1 && week <= 5) : [],
+				title,
+				venue: oneOf(venues, main.venue, "studio"),
+				styles: danceStyles.filter((style) => Array.isArray(styles) && styles.includes(style)),
+				slots: toSlots(parsed(main.slots)),
+				...(prices ? { prices } : {}),
+				booking: oneOf(bookings, main.booking, "walk-in"),
+				...(note ? { note } : {}),
+			},
+		];
+	});
+}
+
+async function load(drafts: boolean) {
+	const [texts, prices, details, questions, changes, events, regular] = await Promise.all(
+		["texts", "prices", "details", "faq", "calendar_changes", "events", "regular_nights"].map((collection) =>
+			// Events are read by their own loader; here they only name what can be clicked.
+			rows(collection, drafts && collection !== "events"),
+		),
 	);
 	const saved: SavedContent = { texts: {}, prices: {}, details: {} };
 	for (const pair of pairs(texts ?? [])) {
@@ -157,6 +233,7 @@ async function load() {
 		saved,
 		questions: questions ?? [],
 		changes: toChanges(changes ?? []),
+		regular: toRegularNights(regular ?? []),
 		editable: toEditables({ texts: texts ?? [], prices: prices ?? [], faq: questions ?? [], events: events ?? [] }),
 	};
 }
@@ -169,18 +246,23 @@ let syncedAt = 0;
  * Reads what is saved in the dashboard and puts it into the site's content. The middleware calls it
  * before each page. Reading is async and applying is not, so a page never sees half of an update.
  * The result is kept for half a minute; `fresh` skips that, for a signed-in editor checking a change.
+ * `drafts` also shows unpublished edits. The content is shared by every request, so the caller must
+ * sync again without `drafts` as soon as its page is rendered.
  * If the dashboard cannot be read, the page keeps the content it had.
  */
-export async function syncContent({ fresh = false } = {}) {
-	if (!fresh && Date.now() - syncedAt < KEEP_MS) return;
+export async function syncContent({ fresh = false, drafts = false } = {}) {
+	if (!fresh && !drafts && Date.now() - syncedAt < KEEP_MS) return;
 	try {
-		const { saved, questions, changes, editable } = await load();
+		const { saved, questions, changes, editable, regular } = await load(drafts);
 		applyContent(saved);
 		applyFaq(questions);
+		labels = changedLabels(saved);
 		calendarChanges = changes;
+		regularNights = regular;
 		editables = editable;
 		refreshContact();
-		syncedAt = Date.now();
+		// Content with drafts in it must not be taken for the published content by the next request.
+		syncedAt = drafts ? 0 : Date.now();
 	} catch (error) {
 		console.warn("Content could not be read from the dashboard; showing what the site already had.", error);
 	}

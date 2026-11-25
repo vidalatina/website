@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { findEvent, startingEvents } from "@/data/events";
-import { createSchedule } from "@/data/schedule";
+import { createSchedule, startingRegularNights } from "@/data/schedule";
 import type { Night } from "@/data/types";
 
 const { getMonth, getNight, getNights } = createSchedule(startingEvents);
@@ -193,6 +193,45 @@ describe("outside November and December 2026", () => {
 		expect(night("2026-12-26").eventSlug).toBe("gozalo-latin-flamenco-trio");
 		// Dates without a change are untouched.
 		expect(night("2027-01-13")).toEqual(getNight("2027-01-13"));
+	});
+
+	test("the weekly schedule as dashboard entries gives the same calendar as the code", () => {
+		const regular = startingRegularNights();
+		expect(regular.map((n) => [n.weekday, n.weeks.join("")])).toEqual([
+			[2, ""],
+			[3, "135"],
+			[3, "24"],
+			[4, "135"],
+			[4, "24"],
+			[5, "1"],
+			[5, "245"],
+			[5, "3"],
+			[6, "135"],
+			[6, "24"],
+		]);
+		const fromDashboard = createSchedule(startingEvents, [], regular);
+		// The whole of 2027: no event and no dated exception in it.
+		for (const night of getNights("2027-01-01", 365)) {
+			expect(fromDashboard.getNight(night.date), night.date).toEqual(night);
+		}
+	});
+
+	test("a weekday without a regular night is closed, and one week of the month wins over every week", () => {
+		const [tuesday] = startingRegularNights();
+		if (!tuesday) throw new Error("no regular night");
+		const special = { ...tuesday, weeks: [2], title: { ja: "特別な火曜日", en: "Special Tuesday" } };
+		const { getNight: night } = createSchedule([], [], [tuesday, special]);
+		expect(night("2027-01-05").title.en).toBe(tuesday.title.en);
+		expect(night("2027-01-12").title.en).toBe("Special Tuesday");
+		expect(night("2027-01-06").status).toBe("closed");
+	});
+
+	test("a hotel night moved by a calendar change takes its times from the weekly schedule", () => {
+		const regular = startingRegularNights();
+		const { getNight: night } = createSchedule([], [{ date: "2027-01-08", kind: "w-osaka", volume: 23 }], regular);
+		expect(night("2027-01-08")).toMatchObject({ venue: "w-osaka", status: "open" });
+		expect(night("2027-01-08").title.en).toContain("Vol.23");
+		expect(night("2027-01-08").slots).toEqual(night("2027-01-01").slots);
 	});
 
 	test("getNights and getMonth return consecutive days", () => {

@@ -4,7 +4,7 @@ import { PageIntro } from "@/components/vl/content";
 import { GroupPrices, type GroupPriceGroup } from "@/components/vl/pricing";
 import { StyleLegend } from "@/components/vl/schedule/StyleLegend";
 import { groupPrices } from "@/data/prices";
-import { getCalendarChanges } from "@/content/sync";
+import { getCalendarChanges, getRegularNights } from "@/content/sync";
 import { createSchedule } from "@/data/schedule";
 import { venues } from "@/data/site";
 import type { DanceStyle, Lang } from "@/data/types";
@@ -28,7 +28,7 @@ const month = day.getUTCMonth() + 1;
 const monday = addDays(today, -((day.getUTCDay() + 6) % 7));
 
 const { events } = await loadEvents();
-const { getMonth, getNights } = createSchedule(events, getCalendarChanges());
+const { getMonth, getNights } = createSchedule(events, getCalendarChanges(), getRegularNights());
 const monthNights = getMonth(year, month);
 const weekNights = getNights(monday, 7);
 
@@ -85,8 +85,8 @@ const str = viewTexts.schedule[lang];
 			<GroupPrices
 				lang={lang}
 				rows={rows}
-				note={{ ja: "料金にはすべて1ドリンクが含まれます。", en: "Every price includes one drink." }}
-				caption={{ ja: "曜日ごとのグループレッスン料金", en: "Group class prices by night" }}
+				note={{ ja: viewTexts.schedule.ja.pricesNote, en: viewTexts.schedule.en.pricesNote }}
+				caption={{ ja: viewTexts.schedule.ja.pricesCaption, en: viewTexts.schedule.en.pricesCaption }}
 				className="mt-10 sm:mt-12"
 			/>
 			<a

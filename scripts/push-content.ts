@@ -1,76 +1,147 @@
 /**
- * Adds the dashboard entries that a running site is missing: page texts, prices and contact details
- * that exist in src/data/ but have no entry yet. Existing entries are never changed.
+ * Brings a running site's dashboard up to date with seed/seed.json, without touching what editors changed:
  *
+ * - a form (collection) the site does not have yet is created, and an empty list gets its starting entries;
+ * - page texts, prices and contact details that have no entry yet get one.
+ *
+ * Existing forms, fields and entries are never changed or deleted. A seed only fills a new database,
+ * so run this after adding a form or a text to a site that is already set up:
+ *
+ *   bun scripts/seed-content.ts
  *   bun scripts/push-content.ts http://localhost:4321
  *   bun scripts/push-content.ts https://example.com     (after `bunx emdash login --url https://example.com`)
- *
- * A seed only fills a new database, so run this after adding a text to the code of a site that is already set up.
  */
-import { spawnSync } from "node:child_process";
-import { registry } from "../src/content/registry";
-import type { Lang } from "../src/data/types";
+import { readFileSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
+import { EmDashClient } from "emdash/client";
 
 const url = process.argv[2];
 if (!url) throw new Error("Give the site's address, such as http://localhost:4321");
+const origin = new URL(url).origin;
 
-const emdash = (args: string[]) => {
-	const run = spawnSync("bunx", ["emdash", ...args, "--url", url, "--json"], { encoding: "utf8" });
-	if (run.status !== 0) throw new Error(`emdash ${args.slice(0, 3).join(" ")} failed: ${run.stderr || run.stdout}`);
-	return JSON.parse(run.stdout);
+/** The forms this project owns. The template's own collections are left alone. */
+const ours = ["events", "regular_nights", "calendar_changes", "prices", "faq", "texts", "details"];
+/** Lists with a fixed set of entries, one per key in the code. Missing ones are always added. */
+const keyed = ["texts", "prices", "details"];
+
+interface SeedEntry {
+	id: string;
+	slug: string;
+	locale: string;
+	translationOf?: string;
+	status?: string;
+	data: Record<string, unknown>;
+}
+interface SeedCollection {
+	slug: string;
+	label: string;
+	titleField?: string;
+	dateField?: string;
+	fields: Record<string, unknown>[];
+	[key: string]: unknown;
+}
+const seed = JSON.parse(readFileSync(new URL("../seed/seed.json", import.meta.url), "utf8")) as {
+	collections: SeedCollection[];
+	content: Record<string, SeedEntry[]>;
 };
 
-const slugOf = (key: string) =>
-	key
-		.replace(/([a-z])([A-Z])/g, "$1-$2")
-		.replace(/[^A-Za-z0-9]+/g, "-")
-		.toLowerCase();
+function client() {
+	if (/^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(origin)) return new EmDashClient({ baseUrl: origin, devBypass: true });
+	const path = join(homedir(), ".config", "emdash", "auth.json");
+	const store = JSON.parse(readFileSync(path, "utf8")) as Record<string, { accessToken: string; refreshToken?: string; expiresAt?: string }>;
+	const saved = store[origin];
+	if (!saved) throw new Error(`Not signed in to ${origin}. Run: bunx emdash login --url ${origin}`);
+	return new EmDashClient({
+		baseUrl: origin,
+		token: saved.accessToken,
+		refreshToken: saved.refreshToken,
+		// Keep the CLI's stored sign-in current, so its next command does not start from an expired token.
+		onTokenRefresh: (accessToken, expiresIn) => {
+			store[origin] = { ...saved, accessToken, expiresAt: new Date(Date.now() + expiresIn * 1000).toISOString() };
+			writeFileSync(path, JSON.stringify(store, null, "\t"), { mode: 0o600 });
+		},
+	});
+}
 
-/** The slugs a collection already holds, read a page at a time. An entry's slug is made from its key. */
-function existingSlugs(collection: string) {
-	const keys = new Set<string>();
+const api = client();
+// The typed methods cover creating; setting a form's title and date fields needs the plain request.
+const request = (method: string, path: string, body?: unknown) =>
+	(api as unknown as { request: (method: string, path: string, body?: unknown) => Promise<unknown> }).request(method, path, body);
+
+/** A small site on a free plan refuses a request now and then; the same request passes a moment later. */
+async function patiently<T>(what: string, run: () => Promise<T>): Promise<T> {
+	for (let attempt = 1; ; attempt++) {
+		try {
+			return await run();
+		} catch (error) {
+			// A refused request will be refused again; only a failing site is worth another try.
+			const refused = error instanceof Error && /invalid|validation|not found|forbidden|unauthor/i.test(error.message);
+			if (refused || attempt >= 6) throw new Error(`${what} failed after ${attempt} tries: ${error instanceof Error ? error.message : error}`);
+			await new Promise((resolve) => setTimeout(resolve, attempt * 1500));
+		}
+	}
+}
+
+/** The entries a list already holds in one language: slug to id. */
+async function existing(collection: string, locale: string) {
+	const found = new Map<string, string>();
 	let cursor: string | undefined;
 	do {
-		const page = emdash(["content", "list", collection, "--locale", "ja", "--limit", "100", ...(cursor ? ["--cursor", cursor] : [])]);
-		for (const item of page.items ?? []) if (item.slug) keys.add(item.slug);
+		const page = await patiently(`list ${collection}`, () => api.list(collection, { locale, limit: 100, cursor }));
+		for (const item of page.items) if (item.slug) found.set(item.slug, item.id);
 		cursor = page.nextCursor;
 	} while (cursor);
-	return keys;
+	return found;
 }
 
-function create(collection: string, key: string, data: (lang: Lang) => Record<string, unknown>, translated = true) {
-	const slug = slugOf(key);
-	const ja = emdash(["content", "create", collection, "--locale", "ja", "--slug", slug, "--data", JSON.stringify(data("ja"))]);
-	if (translated) {
-		emdash(["content", "create", collection, "--locale", "en", "--slug", slug, "--translation-of", ja.id, "--data", JSON.stringify(data("en"))]);
-	}
-	console.log(`added ${collection}: ${key}`);
-}
-
+const have = new Set((await patiently("list forms", () => api.collections())).map((collection) => collection.slug));
 let added = 0;
-const texts = existingSlugs("texts");
-for (const leaf of registry.texts) {
-	if (texts.has(slugOf(leaf.key))) continue;
-	create("texts", leaf.key, (lang) => ({ text: leaf.initial[lang], page: leaf.page, place: leaf.place, key: leaf.key }));
-	added++;
+
+for (const slug of ours) {
+	const form = seed.collections.find((collection) => collection.slug === slug);
+	if (!form) continue;
+	const isNew = !have.has(slug);
+	if (isNew) {
+		const { fields, titleField, dateField, ...settings } = form;
+		await patiently(`create ${slug}`, () => api.createCollection(settings as Parameters<typeof api.createCollection>[0]));
+		for (const [index, field] of fields.entries()) {
+			await patiently(`add ${slug}.${field.slug}`, () =>
+				api.createField(slug, { sortOrder: index, ...field } as Parameters<typeof api.createField>[1]),
+			);
+		}
+		if (titleField || dateField) {
+			await patiently(`set ${slug} title`, () =>
+				request("PUT", `/schema/collections/${slug}`, { ...(titleField ? { titleField } : {}), ...(dateField ? { dateField } : {}) }),
+			);
+		}
+		console.log(`created the form: ${form.label}`);
+	}
+	const present: Record<string, Map<string, string>> = {
+		ja: isNew ? new Map() : await existing(slug, "ja"),
+		en: isNew ? new Map() : await existing(slug, "en"),
+	};
+	// A list that editors add to and remove from only gets its starting entries while it is still empty.
+	if (!keyed.includes(slug) && (present.ja?.size || present.en?.size)) continue;
+	// Seed id to the entry's id on the site, to hang each translation on its Japanese entry.
+	const ids = new Map<string, string>();
+	for (const entry of seed.content[slug] ?? []) {
+		const already = present[entry.locale]?.get(entry.slug);
+		if (already) {
+			ids.set(entry.id, already);
+			continue;
+		}
+		const translationOf = entry.translationOf ? ids.get(entry.translationOf) : undefined;
+		if (entry.translationOf && !translationOf) continue;
+		const item = await patiently(`add ${slug}/${entry.slug}`, () =>
+			api.create(slug, { data: entry.data, slug: entry.slug, locale: entry.locale, ...(translationOf ? { translationOf } : {}) }),
+		);
+		// A new entry starts as a draft.
+		if (entry.status !== "draft") await patiently(`publish ${slug}/${entry.slug}`, () => api.publish(slug, item.id));
+		ids.set(entry.id, item.id);
+		added++;
+		console.log(`added ${slug}: ${entry.slug} (${entry.locale})`);
+	}
 }
-const prices = existingSlugs("prices");
-for (const leaf of registry.prices) {
-	if (prices.has(slugOf(leaf.key))) continue;
-	create("prices", leaf.key, (lang) => ({
-		name: leaf.initial.label[lang],
-		amount: leaf.initial.amount,
-		...(leaf.initial.note ? { note: leaf.initial.note[lang] } : {}),
-		page: leaf.page,
-		place: leaf.place,
-		key: leaf.key,
-	}));
-	added++;
-}
-const details = existingSlugs("details");
-for (const leaf of registry.details) {
-	if (details.has(slugOf(leaf.key))) continue;
-	create("details", leaf.key, () => ({ name: `${leaf.label.ja} / ${leaf.label.en}`, value: leaf.initial, key: leaf.key }), false);
-	added++;
-}
-console.log(added ? `Added ${added} entries.` : "Nothing to add: every text, price and contact detail already has an entry.");
+
+console.log(added ? `Added ${added} entries.` : "Nothing to add: the dashboard already has every form and entry.");

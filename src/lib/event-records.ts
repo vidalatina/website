@@ -21,13 +21,13 @@ export interface EventRecord {
 	bring?: string | null;
 }
 
-const venues: VenueId[] = ["studio", "w-osaka", "moxy-honmachi"];
+export const venues: VenueId[] = ["studio", "w-osaka", "moxy-honmachi"];
 const kinds: VLEvent["kind"][] = ["party", "concert", "show", "workshop", "family", "open-stage"];
-const bookings: Booking[] = ["walk-in", "recommended", "required"];
-const danceStyles: DanceStyle[] = ["salsa", "bachata", "zouk", "kizomba", "social", "show"];
+export const bookings: Booking[] = ["walk-in", "recommended", "required"];
+export const danceStyles: DanceStyle[] = ["salsa", "bachata", "zouk", "kizomba", "social", "show"];
 const slotKinds: Slot["kind"][] = ["doors", "lesson", "party", "show", "other"];
 
-const oneOf = <T extends string>(options: T[], value: unknown, fallback: T): T =>
+export const oneOf = <T extends string>(options: T[], value: unknown, fallback: T): T =>
 	options.includes(value as T) ? (value as T) : fallback;
 
 const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
@@ -59,7 +59,8 @@ const both = (row: Record<string, unknown>, key: string): L10n | undefined => {
 	return ja || en ? { ja: ja || en, en: en || ja } : undefined;
 };
 
-function toSlots(value: unknown): Slot[] {
+/** The time rows of a dashboard form, as the site uses them. Rows it cannot use are dropped. */
+export function toSlots(value: unknown): Slot[] {
 	return rows(value).flatMap((row) => {
 		const start = clock(row.start);
 		const label = both(row, "label");
