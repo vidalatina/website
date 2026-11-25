@@ -8,6 +8,7 @@ import { type VenueSpec, VenueSpecs } from "@/components/vl/content/VenueSpecs";
 import { type HireRate, HireRates } from "@/components/vl/pricing/HireRates";
 import { PartyPackage, type PartyPackageInfo } from "@/components/vl/pricing/PartyPackage";
 import { copy } from "@/data/copy";
+import { viewTexts } from "@/data/view-texts";
 import { faq } from "@/data/faq";
 import { getPhoto, photoRoles } from "@/data/photos";
 import { hireEquipment, hireRates, hireSpecs, hireUses, partyPackage } from "@/data/prices";
@@ -26,55 +27,32 @@ const { lang } = Astro.props;
 const h2 = `font-display text-balance sm:text-6xl ${lang === "ja" ? "text-[2rem] leading-[1.2] [word-break:auto-phrase] sm:leading-[1.1]" : "text-4xl leading-[1.05]"}`;
 const c = copy.hire;
 
-const text = {
-	ja: {
-		title: "貸切・レンタル",
-		galleryTitle: "部屋の様子",
-		ratesTitle: "レンタル料金",
-		ratesLead: "照明、音響、ピアノなどの設備はすべて料金に含まれます。",
-		rooftopTitle: "屋上テラス",
-		rooftopBody: "ビルの1つ上の階には屋上テラスがあり、これまでにピクニック形式のダンスパーティーを開いてきました。ご利用を希望される場合はご相談ください。",
-		enquireTitle: "空き状況を確認する",
-		enquireBody: "フォームに答えると、そのまま送れるメッセージができあがります。直接ご連絡いただく場合も、次の内容を書いていただくとすぐにお返事できます。",
-		directly: "インスタグラムのDM、電話、メールでも受け付けています。",
-		faqTitle: "貸切・レンタルについてのご質問",
-		booking: "空き状況を確認",
-		labels: { "2h": "短時間", "half-day": "半日", "full-day": "1日" } as Record<string, string>,
-	},
-	en: {
-		title: "Venue rental",
-		galleryTitle: "Inside the room",
-		ratesTitle: "Rates",
-		ratesLead: "Lighting, sound, the piano and everything else in the room are included.",
-		rooftopTitle: "The rooftop",
-		rooftopBody: "One flight up there is a roof terrace, where we have held picnic-style dance parties. Ask us if you would like to use it for your event.",
-		enquireTitle: "Check availability",
-		enquireBody: "Answer the form and we turn it into a message ready to send. If you write to us directly, include these and we can answer straight away:",
-		directly: "Or message us on Instagram, call or email.",
-		faqTitle: "Questions about renting the studio",
-		booking: "Check availability",
-		labels: { "2h": "Short rental", "half-day": "Half day", "full-day": "Full day" } as Record<string, string>,
-	},
-};
+const text = viewTexts.venueHire;
 const s = text[lang];
 
 const specById = Object.fromEntries(hireSpecs.map((spec) => [spec.id, spec]));
+const both = (key: keyof typeof text.ja): L10n => ({ ja: text.ja[key], en: text.en[key] });
 const spec = (id: string, value: L10n, note?: L10n): VenueSpec => ({
 	value: t(value, lang),
 	label: t(specById[id].label, lang),
 	note: note ? t(note, lang) : undefined,
 });
 const specs: VenueSpec[] = [
-	spec("main-room", { ja: "80㎡", en: "80 m²" }, specById.floor.value),
-	spec("dressing-room", { ja: "10㎡", en: "10 m²" }, { ja: "ドレッサー付き", en: "With dressing tables" }),
-	spec("seated", { ja: "40名", en: "40" }, { ja: "コンサート、発表会", en: "Concerts and recitals" }),
-	spec("standing", { ja: "80名", en: "80" }, { ja: "ダンスパーティー", en: "Dance parties" }),
+	spec("main-room", both("mainRoomSize"), specById.floor.value),
+	spec("dressing-room", both("dressingRoomSize"), both("dressingRoomNote")),
+	spec("seated", both("seatedCount"), both("seatedNote")),
+	spec("standing", both("standingCount"), both("standingNote")),
 ];
 
 const hoursById: Record<string, number> = { "2h": 2, "half-day": 6, "full-day": 12 };
+const rateLabels: Record<string, L10n> = {
+	"2h": both("labelShort"),
+	"half-day": both("labelHalfDay"),
+	"full-day": both("labelFullDay"),
+};
 const rates: HireRate[] = hireRates.tiers.map((tier) => ({
 	id: tier.id,
-	label: { ja: text.ja.labels[tier.id], en: text.en.labels[tier.id] },
+	label: rateLabels[tier.id],
 	hours: hoursById[tier.id],
 	amount: tier.amount,
 	from: tier.id === "2h",
@@ -97,7 +75,7 @@ const pkg: PartyPackageInfo = {
 	lessonHours: partyPackage.lessonMinutes / 60,
 	partyHours: partyPackage.partyMinutes / 60,
 	days: partyPackage.days,
-	styles: { ja: "サルサ、バチャータ、ブラジリアン・ズーク、キゾンバ", en: "Salsa, bachata, Brazilian zouk or kizomba" },
+	styles: both("partyStyles"),
 	showPerDance: partyPackage.showAddOn[0].amount,
 	maxShowDances: partyPackage.showAddOn.length,
 };
@@ -145,6 +123,9 @@ const faqGroups = hireFaq
 		specs={specs}
 		equipment={hireEquipment.map((x) => t(x, lang))}
 		uses={hireUses.map((x) => t(x, lang))}
+		title={s.specsTitle}
+		equipmentTitle={s.equipmentTitle}
+		usesTitle={s.usesTitle}
 	/>
 
 	<PhotoGallery client:visible lang={lang} photos={galleryPhotos} title={s.galleryTitle} />

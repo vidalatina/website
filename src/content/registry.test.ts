@@ -127,6 +127,6 @@ describe("applyContent", () => {
 	test("question headings can be changed; the questions themselves live in their own list", () => {
 		save({ texts: { "faq.classes.title": { en: "About the classes" } } });
 		expect(faq.find((group) => group.id === "classes")?.title.en).toBe("About the classes");
-		expect(registry.texts.some((leaf) => leaf.key.includes("booking"))).toBe(false);
+		expect(registry.texts.filter((leaf) => leaf.key.startsWith("faq.")).every((leaf) => leaf.key.endsWith(".title"))).toBe(true);
 	});
 });

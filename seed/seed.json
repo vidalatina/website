@@ -11074,6 +11074,631 @@
 					"place": "Page › Lessons link",
 					"key": "views.schedule.lessonsLink"
 				}
+			},
+			{
+				"id": "text-views-venue-hire-title",
+				"slug": "views-venue-hire-title",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "貸切・レンタル",
+					"page": "rental",
+					"place": "Page › Title",
+					"key": "views.venueHire.title"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-title-en",
+				"slug": "views-venue-hire-title",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-title",
+				"status": "published",
+				"data": {
+					"text": "Venue rental",
+					"page": "rental",
+					"place": "Page › Title",
+					"key": "views.venueHire.title"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-gallery-title",
+				"slug": "views-venue-hire-gallery-title",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "部屋の様子",
+					"page": "rental",
+					"place": "Page › Gallery title",
+					"key": "views.venueHire.galleryTitle"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-gallery-title-en",
+				"slug": "views-venue-hire-gallery-title",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-gallery-title",
+				"status": "published",
+				"data": {
+					"text": "Inside the room",
+					"page": "rental",
+					"place": "Page › Gallery title",
+					"key": "views.venueHire.galleryTitle"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-rates-title",
+				"slug": "views-venue-hire-rates-title",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "レンタル料金",
+					"page": "rental",
+					"place": "Page › Rates title",
+					"key": "views.venueHire.ratesTitle"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-rates-title-en",
+				"slug": "views-venue-hire-rates-title",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-rates-title",
+				"status": "published",
+				"data": {
+					"text": "Rates",
+					"page": "rental",
+					"place": "Page › Rates title",
+					"key": "views.venueHire.ratesTitle"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-rates-lead",
+				"slug": "views-venue-hire-rates-lead",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "照明、音響、ピアノなどの設備はすべて料金に含まれます。",
+					"page": "rental",
+					"place": "Page › Rates lead",
+					"key": "views.venueHire.ratesLead"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-rates-lead-en",
+				"slug": "views-venue-hire-rates-lead",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-rates-lead",
+				"status": "published",
+				"data": {
+					"text": "Lighting, sound, the piano and everything else in the room are included.",
+					"page": "rental",
+					"place": "Page › Rates lead",
+					"key": "views.venueHire.ratesLead"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-rooftop-title",
+				"slug": "views-venue-hire-rooftop-title",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "屋上テラス",
+					"page": "rental",
+					"place": "Page › Rooftop title",
+					"key": "views.venueHire.rooftopTitle"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-rooftop-title-en",
+				"slug": "views-venue-hire-rooftop-title",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-rooftop-title",
+				"status": "published",
+				"data": {
+					"text": "The rooftop",
+					"page": "rental",
+					"place": "Page › Rooftop title",
+					"key": "views.venueHire.rooftopTitle"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-rooftop-body",
+				"slug": "views-venue-hire-rooftop-body",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "ビルの1つ上の階には屋上テラスがあり、これまでにピクニック形式のダンスパーティーを開いてきました。ご利用を希望される場合はご相談ください。",
+					"page": "rental",
+					"place": "Page › Rooftop body",
+					"key": "views.venueHire.rooftopBody"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-rooftop-body-en",
+				"slug": "views-venue-hire-rooftop-body",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-rooftop-body",
+				"status": "published",
+				"data": {
+					"text": "One flight up there is a roof terrace, where we have held picnic-style dance parties. Ask us if you would like to use it for your event.",
+					"page": "rental",
+					"place": "Page › Rooftop body",
+					"key": "views.venueHire.rooftopBody"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-enquire-title",
+				"slug": "views-venue-hire-enquire-title",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "空き状況を確認する",
+					"page": "rental",
+					"place": "Page › Enquire title",
+					"key": "views.venueHire.enquireTitle"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-enquire-title-en",
+				"slug": "views-venue-hire-enquire-title",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-enquire-title",
+				"status": "published",
+				"data": {
+					"text": "Check availability",
+					"page": "rental",
+					"place": "Page › Enquire title",
+					"key": "views.venueHire.enquireTitle"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-enquire-body",
+				"slug": "views-venue-hire-enquire-body",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "フォームに答えると、そのまま送れるメッセージができあがります。直接ご連絡いただく場合も、次の内容を書いていただくとすぐにお返事できます。",
+					"page": "rental",
+					"place": "Page › Enquire body",
+					"key": "views.venueHire.enquireBody"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-enquire-body-en",
+				"slug": "views-venue-hire-enquire-body",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-enquire-body",
+				"status": "published",
+				"data": {
+					"text": "Answer the form and we turn it into a message ready to send. If you write to us directly, include these and we can answer straight away:",
+					"page": "rental",
+					"place": "Page › Enquire body",
+					"key": "views.venueHire.enquireBody"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-directly",
+				"slug": "views-venue-hire-directly",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "インスタグラムのDM、電話、メールでも受け付けています。",
+					"page": "rental",
+					"place": "Page › Directly",
+					"key": "views.venueHire.directly"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-directly-en",
+				"slug": "views-venue-hire-directly",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-directly",
+				"status": "published",
+				"data": {
+					"text": "Or message us on Instagram, call or email.",
+					"page": "rental",
+					"place": "Page › Directly",
+					"key": "views.venueHire.directly"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-faq-title",
+				"slug": "views-venue-hire-faq-title",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "貸切・レンタルについてのご質問",
+					"page": "rental",
+					"place": "Page › Faq title",
+					"key": "views.venueHire.faqTitle"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-faq-title-en",
+				"slug": "views-venue-hire-faq-title",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-faq-title",
+				"status": "published",
+				"data": {
+					"text": "Questions about renting the studio",
+					"page": "rental",
+					"place": "Page › Faq title",
+					"key": "views.venueHire.faqTitle"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-booking",
+				"slug": "views-venue-hire-booking",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "空き状況を確認",
+					"page": "rental",
+					"place": "Page › Booking",
+					"key": "views.venueHire.booking"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-booking-en",
+				"slug": "views-venue-hire-booking",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-booking",
+				"status": "published",
+				"data": {
+					"text": "Check availability",
+					"page": "rental",
+					"place": "Page › Booking",
+					"key": "views.venueHire.booking"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-label-short",
+				"slug": "views-venue-hire-label-short",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "短時間",
+					"page": "rental",
+					"place": "Page › Label short",
+					"key": "views.venueHire.labelShort"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-label-short-en",
+				"slug": "views-venue-hire-label-short",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-label-short",
+				"status": "published",
+				"data": {
+					"text": "Short rental",
+					"page": "rental",
+					"place": "Page › Label short",
+					"key": "views.venueHire.labelShort"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-label-half-day",
+				"slug": "views-venue-hire-label-half-day",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "半日",
+					"page": "rental",
+					"place": "Page › Label half day",
+					"key": "views.venueHire.labelHalfDay"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-label-half-day-en",
+				"slug": "views-venue-hire-label-half-day",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-label-half-day",
+				"status": "published",
+				"data": {
+					"text": "Half day",
+					"page": "rental",
+					"place": "Page › Label half day",
+					"key": "views.venueHire.labelHalfDay"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-label-full-day",
+				"slug": "views-venue-hire-label-full-day",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "1日",
+					"page": "rental",
+					"place": "Page › Label full day",
+					"key": "views.venueHire.labelFullDay"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-label-full-day-en",
+				"slug": "views-venue-hire-label-full-day",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-label-full-day",
+				"status": "published",
+				"data": {
+					"text": "Full day",
+					"page": "rental",
+					"place": "Page › Label full day",
+					"key": "views.venueHire.labelFullDay"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-specs-title",
+				"slug": "views-venue-hire-specs-title",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "スペースと設備",
+					"page": "rental",
+					"place": "Page › Specs title",
+					"key": "views.venueHire.specsTitle"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-specs-title-en",
+				"slug": "views-venue-hire-specs-title",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-specs-title",
+				"status": "published",
+				"data": {
+					"text": "The room",
+					"page": "rental",
+					"place": "Page › Specs title",
+					"key": "views.venueHire.specsTitle"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-equipment-title",
+				"slug": "views-venue-hire-equipment-title",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "設備",
+					"page": "rental",
+					"place": "Page › Equipment title",
+					"key": "views.venueHire.equipmentTitle"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-equipment-title-en",
+				"slug": "views-venue-hire-equipment-title",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-equipment-title",
+				"status": "published",
+				"data": {
+					"text": "What's in the room",
+					"page": "rental",
+					"place": "Page › Equipment title",
+					"key": "views.venueHire.equipmentTitle"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-uses-title",
+				"slug": "views-venue-hire-uses-title",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "こんな使い方ができます",
+					"page": "rental",
+					"place": "Page › Uses title",
+					"key": "views.venueHire.usesTitle"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-uses-title-en",
+				"slug": "views-venue-hire-uses-title",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-uses-title",
+				"status": "published",
+				"data": {
+					"text": "What people rent it for",
+					"page": "rental",
+					"place": "Page › Uses title",
+					"key": "views.venueHire.usesTitle"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-main-room-size",
+				"slug": "views-venue-hire-main-room-size",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "80㎡",
+					"page": "rental",
+					"place": "Page › Main room size",
+					"key": "views.venueHire.mainRoomSize"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-main-room-size-en",
+				"slug": "views-venue-hire-main-room-size",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-main-room-size",
+				"status": "published",
+				"data": {
+					"text": "80 m²",
+					"page": "rental",
+					"place": "Page › Main room size",
+					"key": "views.venueHire.mainRoomSize"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-dressing-room-size",
+				"slug": "views-venue-hire-dressing-room-size",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "10㎡",
+					"page": "rental",
+					"place": "Page › Dressing room size",
+					"key": "views.venueHire.dressingRoomSize"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-dressing-room-size-en",
+				"slug": "views-venue-hire-dressing-room-size",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-dressing-room-size",
+				"status": "published",
+				"data": {
+					"text": "10 m²",
+					"page": "rental",
+					"place": "Page › Dressing room size",
+					"key": "views.venueHire.dressingRoomSize"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-dressing-room-note",
+				"slug": "views-venue-hire-dressing-room-note",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "ドレッサー付き",
+					"page": "rental",
+					"place": "Page › Dressing room note",
+					"key": "views.venueHire.dressingRoomNote"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-dressing-room-note-en",
+				"slug": "views-venue-hire-dressing-room-note",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-dressing-room-note",
+				"status": "published",
+				"data": {
+					"text": "With dressing tables",
+					"page": "rental",
+					"place": "Page › Dressing room note",
+					"key": "views.venueHire.dressingRoomNote"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-seated-count",
+				"slug": "views-venue-hire-seated-count",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "40名",
+					"page": "rental",
+					"place": "Page › Seated count",
+					"key": "views.venueHire.seatedCount"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-seated-count-en",
+				"slug": "views-venue-hire-seated-count",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-seated-count",
+				"status": "published",
+				"data": {
+					"text": "40",
+					"page": "rental",
+					"place": "Page › Seated count",
+					"key": "views.venueHire.seatedCount"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-seated-note",
+				"slug": "views-venue-hire-seated-note",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "コンサート、発表会",
+					"page": "rental",
+					"place": "Page › Seated note",
+					"key": "views.venueHire.seatedNote"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-seated-note-en",
+				"slug": "views-venue-hire-seated-note",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-seated-note",
+				"status": "published",
+				"data": {
+					"text": "Concerts and recitals",
+					"page": "rental",
+					"place": "Page › Seated note",
+					"key": "views.venueHire.seatedNote"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-standing-count",
+				"slug": "views-venue-hire-standing-count",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "80名",
+					"page": "rental",
+					"place": "Page › Standing count",
+					"key": "views.venueHire.standingCount"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-standing-count-en",
+				"slug": "views-venue-hire-standing-count",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-standing-count",
+				"status": "published",
+				"data": {
+					"text": "80",
+					"page": "rental",
+					"place": "Page › Standing count",
+					"key": "views.venueHire.standingCount"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-standing-note",
+				"slug": "views-venue-hire-standing-note",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "ダンスパーティー",
+					"page": "rental",
+					"place": "Page › Standing note",
+					"key": "views.venueHire.standingNote"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-standing-note-en",
+				"slug": "views-venue-hire-standing-note",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-standing-note",
+				"status": "published",
+				"data": {
+					"text": "Dance parties",
+					"page": "rental",
+					"place": "Page › Standing note",
+					"key": "views.venueHire.standingNote"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-party-styles",
+				"slug": "views-venue-hire-party-styles",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "サルサ、バチャータ、ブラジリアン・ズーク、キゾンバ",
+					"page": "rental",
+					"place": "Page › Party styles",
+					"key": "views.venueHire.partyStyles"
+				}
+			},
+			{
+				"id": "text-views-venue-hire-party-styles-en",
+				"slug": "views-venue-hire-party-styles",
+				"locale": "en",
+				"translationOf": "text-views-venue-hire-party-styles",
+				"status": "published",
+				"data": {
+					"text": "Salsa, bachata, Brazilian zouk or kizomba",
+					"page": "rental",
+					"place": "Page › Party styles",
+					"key": "views.venueHire.partyStyles"
+				}
 			}
 		],
 		"details": [

@@ -98,7 +98,7 @@ const priceGroups: Record<string, string> = {
 };
 
 const copyPages: Record<string, Page> = { hire: "rental", firstTime: "first-time" };
-const viewPages: Record<string, Page> = { firstTime: "first-time", notFound: "site" };
+const viewPages: Record<string, Page> = { firstTime: "first-time", notFound: "site", venueHire: "rental" };
 const pricePages: [RegExp, Page][] = [
 	[/^(tiers|groupPrices)/, "schedule"],
 	[/^(private|lessonPacks)/, "lessons"],

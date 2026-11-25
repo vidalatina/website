@@ -1,4 +1,4 @@
-import { getEmDashCollection } from "emdash";
+import { env } from "cloudflare:workers";
 import { applyContent, type SavedContent, type SavedText } from "@/content/registry";
 import { faq, type FaqGroup, type FaqItem } from "@/data/faq";
 import { type CalendarChange, changeKinds } from "@/data/schedule";
@@ -8,26 +8,31 @@ import { refreshContact } from "@/site/shared";
 
 type Row = Record<string, unknown> & { slug: string | null; locale: string; translationGroup: string };
 
-const langs: Lang[] = ["ja", "en"];
 const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
 
-/** Every published entry of a collection, in both languages. An unknown collection gives none. */
+interface Database {
+	prepare: (sql: string) => { all: <T>() => Promise<{ results: T[] }> };
+}
+
+/**
+ * Every published entry of a collection, in both languages. An unknown collection gives none.
+ *
+ * This reads EmDash's content table directly instead of going through `getEmDashCollection()`. Building
+ * 600 full entries on every refresh costs more processing time than a Cloudflare free plan allows per
+ * request; plain rows cost almost none. A content table holds the published values of each entry, and
+ * unpublished edits live in the revisions table, so drafts never show here.
+ */
 async function rows(collection: string): Promise<Row[]> {
-	const lists = await Promise.all(
-		langs.map(async (locale) => {
-			const all: Row[] = [];
-			let cursor: string | undefined;
-			// A page of 500 holds everything today; the loop is for the day it does not.
-			for (let page = 0; page < 20; page++) {
-				const list = await getEmDashCollection(collection as never, { locale, status: "published", limit: 500, cursor });
-				all.push(...list.entries.map((entry) => entry.data as unknown as Row));
-				cursor = list.nextCursor ?? undefined;
-				if (!cursor) break;
-			}
-			return all;
-		}),
-	);
-	return lists.flat();
+	const db = (env as unknown as { DB?: Database }).DB;
+	if (!db || !/^[a-z_]+$/.test(collection)) return [];
+	try {
+		const { results } = await db
+			.prepare(`SELECT * FROM "ec_${collection}" WHERE status = 'published' AND deleted_at IS NULL`)
+			.all<Record<string, unknown> & { slug: string | null; locale: string; translation_group: string }>();
+		return results.map((row) => ({ ...row, translationGroup: row.translation_group }));
+	} catch {
+		return [];
+	}
 }
 
 /** The two language versions of each entry, side by side. */
@@ -73,6 +78,41 @@ function applyFaq(list: Row[]) {
 	}
 }
 
+/** A text on the page and the dashboard entry and field it comes from. */
+export interface Editable {
+	text: string;
+	collection: string;
+	id: string;
+	field: string;
+	/** The page the entry belongs to, when it has one. */
+	page?: string;
+}
+
+const editableFields: Record<string, string[]> = {
+	texts: ["text"],
+	prices: ["name", "note"],
+	faq: ["question", "answer"],
+	events: ["title", "summary", "organizer", "bring"],
+};
+let editables: Record<Lang, Editable[]> = { ja: [], en: [] };
+/** What an editor can change by clicking it on the page, in one language. */
+export const getEditables = (lang: Lang) => editables[lang];
+
+function toEditables(lists: Record<string, Row[]>) {
+	const found: Record<Lang, Editable[]> = { ja: [], en: [] };
+	for (const [collection, fields] of Object.entries(editableFields)) {
+		for (const row of lists[collection] ?? []) {
+			if ((row.locale !== "ja" && row.locale !== "en") || typeof row.id !== "string") continue;
+			for (const field of fields) {
+				const value = text(row[field]);
+				const page = collection === "events" ? "events" : text(row.page);
+				if (value) found[row.locale].push({ text: value, collection, id: row.id, field, ...(page ? { page } : {}) });
+			}
+		}
+	}
+	return found;
+}
+
 let calendarChanges: CalendarChange[] = [];
 /** The one-off calendar changes saved in the dashboard, as of the last `syncContent()`. */
 export const getCalendarChanges = () => calendarChanges;
@@ -90,8 +130,8 @@ function toChanges(list: Row[]): CalendarChange[] {
 }
 
 async function load() {
-	const [texts, prices, details, questions, changes] = await Promise.all(
-		["texts", "prices", "details", "faq", "calendar_changes"].map(rows),
+	const [texts, prices, details, questions, changes, events] = await Promise.all(
+		["texts", "prices", "details", "faq", "calendar_changes", "events"].map(rows),
 	);
 	const saved: SavedContent = { texts: {}, prices: {}, details: {} };
 	for (const pair of pairs(texts ?? [])) {
@@ -113,7 +153,12 @@ async function load() {
 		const key = text(main?.key);
 		if (key) saved.details[key] = text(main?.value);
 	}
-	return { saved, questions: questions ?? [], changes: toChanges(changes ?? []) };
+	return {
+		saved,
+		questions: questions ?? [],
+		changes: toChanges(changes ?? []),
+		editable: toEditables({ texts: texts ?? [], prices: prices ?? [], faq: questions ?? [], events: events ?? [] }),
+	};
 }
 
 /** How long visitors may see the previous content after an edit, in exchange for far fewer database reads. */
@@ -129,10 +174,11 @@ let syncedAt = 0;
 export async function syncContent({ fresh = false } = {}) {
 	if (!fresh && Date.now() - syncedAt < KEEP_MS) return;
 	try {
-		const { saved, questions, changes } = await load();
+		const { saved, questions, changes, editable } = await load();
 		applyContent(saved);
 		applyFaq(questions);
 		calendarChanges = changes;
+		editables = editable;
 		refreshContact();
 		syncedAt = Date.now();
 	} catch (error) {

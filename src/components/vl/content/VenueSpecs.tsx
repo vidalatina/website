@@ -14,6 +14,8 @@ export interface VenueSpecsProps {
 	equipment: string[];
 	uses: string[];
 	title?: string;
+	equipmentTitle?: string;
+	usesTitle?: string;
 	id?: string;
 }
 
@@ -28,7 +30,7 @@ function Figure({ value }: { value: string }) {
 	);
 }
 
-export function VenueSpecs({ lang, specs, equipment, uses, title, id }: VenueSpecsProps) {
+export function VenueSpecs({ lang, specs, equipment, uses, title, equipmentTitle, usesTitle, id }: VenueSpecsProps) {
 	const s = strings[lang];
 	return (
 		<section id={id} lang={lang} className="bg-wine py-16 sm:py-24">
@@ -48,7 +50,7 @@ export function VenueSpecs({ lang, specs, equipment, uses, title, id }: VenueSpe
 
 				<div className="bg-wine-deep mt-14 grid gap-10 rounded-[2rem] px-6 py-10 sm:mt-20 sm:px-12 sm:py-12 lg:grid-cols-2 lg:gap-16">
 					<div>
-						<h3 className="text-xl font-medium">{s.equipment}</h3>
+						<h3 className="text-xl font-medium">{equipmentTitle ?? s.equipment}</h3>
 						<ul role="list" className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2">
 							{equipment.map((item) => (
 								<li key={item} className="flex gap-3 text-base text-pretty">
@@ -59,7 +61,7 @@ export function VenueSpecs({ lang, specs, equipment, uses, title, id }: VenueSpe
 						</ul>
 					</div>
 					<div>
-						<h3 className="text-xl font-medium">{s.uses}</h3>
+						<h3 className="text-xl font-medium">{usesTitle ?? s.uses}</h3>
 						<ul role="list" className="mt-5 flex flex-wrap gap-2">
 							{uses.map((use) => (
 								<li key={use} className="border-cream/30 rounded-full border px-4 py-2 text-sm">

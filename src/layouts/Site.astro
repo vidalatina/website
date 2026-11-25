@@ -1,4 +1,5 @@
 ---
+import { getEditables } from "@/content/sync";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import { BookingBar, BookingBarSpacer } from "@/components/vl/shell/BookingBar";
@@ -62,6 +63,17 @@ const pageCtx = createPublicPageContext({
 	seo: { ogImage },
 	siteName: site.name,
 });
+// A signed-in editor in edit mode gets the list of texts that can be changed by clicking them.
+const editing = !!Astro.locals.user && Astro.cookies.get("emdash-edit-mode")?.value === "true";
+// The same words can be two entries ("Coming up" on the home page and on the events page). The page's own
+// entry is listed first, then site-wide ones, and the script keeps the first match.
+const pageNames: Record<string, string> = { "": "home", "venue-hire": "rental" };
+const section = path.split("/")[1] ?? "";
+const here = pageNames[section] ?? section;
+const rank = (page?: string) => (page === here ? 0 : page === "site" || !page ? 1 : 2);
+const editableJson = editing
+	? JSON.stringify([...getEditables(lang)].sort((a, b) => rank(a.page) - rank(b.page))).replace(/</g, "\\u003c")
+	: "";
 ---
 
 <!doctype html>
@@ -106,6 +118,78 @@ const pageCtx = createPublicPageContext({
 					<BookingBar lang={lang} {...bar} />
 				</>
 			)
+		}
+		{
+			editing ? (
+				<>
+					<style is:inline>
+						/* EmDash tints an editable element on hover. On a button that swaps its colours on hover the tint
+						   replaces the button's own background and the label vanishes, so buttons keep their own. */
+						body:has(#emdash-toolbar[data-edit-mode="true"]) :is(a, button)[data-emdash-ref]:hover {
+							background-color: revert-layer;
+							border-radius: revert-layer;
+						}
+						/* While a button's label is being typed, show it as plain light text on dark. */
+						body :is(a, button)[data-emdash-editing] {
+							background-color: var(--background) !important;
+							color: var(--cream) !important;
+							border-radius: revert-layer !important;
+						}
+					</style>
+					<script type="application/json" id="vl-editables" set:html={editableJson} />
+					<script is:inline>
+						// In edit mode, mark each text that comes from the dashboard so a click edits it in place.
+						(function () {
+							var data = document.getElementById("vl-editables");
+							if (!data) return;
+							var tidy = function (s) {
+								return s.replace(/\s+/g, " ").trim();
+							};
+							var known = new Map();
+							JSON.parse(data.textContent || "[]").forEach(function (entry) {
+								var key = tidy(entry.text);
+								if (key.length > 1 && !known.has(key)) known.set(key, entry);
+							});
+							function mark() {
+								document.body.querySelectorAll("*").forEach(function (el) {
+									// Only an element that holds the whole text can be edited in place.
+									if (el.hasAttribute("data-emdash-ref")) return;
+									// A bullet dot or an icon beside the text is fine; an element with its own text inside is not.
+									for (var i = 0; i < el.children.length; i++) {
+										if ((el.children[i].textContent || "").trim()) return;
+									}
+									// Only the page's own content, so the top bar, the menus and the footer stay as they are.
+									if (!el.closest("main") || el.closest("nav, [role=dialog], [role=tablist]")) return;
+									var entry = known.get(tidy(el.textContent || ""));
+									if (!entry) return;
+									// EmDash edits in place only an element with nothing but text in it. Beside a dot or an icon,
+									// the words get a wrapper of their own to be that element.
+									if (el.children.length) {
+										var words = Array.prototype.filter.call(el.childNodes, function (node) {
+											return node.nodeType === 3 && node.data.trim();
+										});
+										if (words.length !== 1) return;
+										var wrapper = document.createElement("span");
+										el.replaceChild(wrapper, words[0]);
+										wrapper.appendChild(words[0]);
+										el = wrapper;
+									}
+									el.setAttribute(
+										"data-emdash-ref",
+										JSON.stringify({ collection: entry.collection, id: entry.id, field: entry.field }),
+									);
+								});
+							}
+							mark();
+							var timer;
+							new MutationObserver(function () {
+								clearTimeout(timer);
+								timer = setTimeout(mark, 300);
+							}).observe(document.body, { childList: true, subtree: true });
+						})();
+					</script>
+				</>
+			) : null
 		}
 		<EmDashBodyEnd page={pageCtx} />
 	</body>

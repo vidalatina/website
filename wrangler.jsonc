@@ -1,6 +1,8 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "vidalatina",
+	// The studio's own Cloudflare account, so a deploy never lands in a personal one.
+	"account_id": "3093595b67d33d40e2cde2a13fcf5b97",
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-02-24",
 	"compatibility_flags": ["nodejs_compat"],
@@ -8,10 +10,10 @@
 		{
 			"binding": "DB",
 			"database_name": "vidalatina",
-			"database_id": "75e397cd-52b3-4e5a-bed1-5d26f38e110c",
+			"database_id": "a953c6b1-b173-4f03-bf5c-0d90ae1eae21",
 		},
 	],
-	"kv_namespaces": [{ "binding": "SESSION", "id": "8b1b87df16e24d6c9c03a8a68692a12c" }],
+	"kv_namespaces": [{ "binding": "SESSION", "id": "49b158e2f9fa4f51a7ff45e90324a673" }],
 	"r2_buckets": [
 		{
 			"binding": "MEDIA",
