@@ -30,7 +30,7 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				steps: [
 					"管理画面(/_emdash/admin)を開き、指紋や顔認証でサインインします。パスワードはありません。",
 					"画面の言語は、サインイン画面か Settings で日本語に切りかえられます。",
-					"左のメニューに、更新できるものが並んでいます:Events、Weekly schedule、Calendar changes、Prices、FAQ、Page texts、Contact details。",
+					"左のメニューに、更新できるものが並んでいます:Events、Weekly schedule、Calendar changes、Prices、FAQ、Page texts、Photos、Contact details。",
 				],
 				notes: ["「Save」は下書きの保存です。「Publish」を押すまで、お客さまには見えません。"],
 			},
@@ -45,6 +45,7 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				],
 				notes: [
 					"日付、時間、料金をクリックすると、その項目の入力画面が別のタブで開きます。",
+					"写真をクリックすると、入れかえやアップロードができます。",
 					"リンクやボタンの文字は、Edit mode のあいだはクリックすると編集になります。ふつうに見てまわるときはオフにしてください。",
 					"上のメニューと一番下のフッターは、ページ上では編集できません。Page texts で検索してなおします。",
 				],
@@ -119,13 +120,26 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				notes: ["「ID」の欄は変えないでください。サイトがその文章を見つけるための目印です。"],
 			},
 			{
+				id: "photos",
+				title: "写真を入れかえる",
+				steps: [
+					"Photos を開き、入れかえたい写真の項目を選びます。",
+					"「Photo」に新しい画像をアップロードして公開します。",
+					"「Description」は、目の不自由な方のために読み上げられる説明文です。写真の内容に合わせてなおしてください。",
+				],
+				notes: [
+					"「Photo」を空にすると、もとの写真に戻ります。",
+					"もとの写真と同じ向き(縦長・横長)の画像を選ぶと、きれいに収まります。",
+				],
+			},
+			{
 				id: "good-to-know",
 				title: "知っておくと安心なこと",
 				notes: [
 					"公開した内容は、30秒ほどでお客さまの画面に反映されます。",
 					"項目を消したり非公開にしたりすると、もとの文章に戻ります。ページが空になることはありません。",
 					"まちがえて公開しても、右側の「Revisions」から前の内容に戻せます。",
-					"写真の入れかえ、ページの追加、デザインの変更は、ティボーに連絡してください。",
+					"ページの追加やデザインの変更は、ティボーに連絡してください。",
 				],
 			},
 		],
@@ -141,7 +155,7 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				steps: [
 					"Open the dashboard (/_emdash/admin) and sign in with your fingerprint or face. There is no password.",
 					"You can switch the dashboard to Japanese on the sign-in page or under Settings.",
-					"The left menu lists what you can change: Events, Weekly schedule, Calendar changes, Prices, FAQ, Page texts and Contact details.",
+					"The left menu lists what you can change: Events, Weekly schedule, Calendar changes, Prices, FAQ, Page texts, Photos and Contact details.",
 				],
 				notes: ["Save keeps a draft. Visitors see nothing until you press Publish."],
 			},
@@ -156,6 +170,7 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				],
 				notes: [
 					"Clicking a date, a time or a price opens its form in another tab.",
+					"Clicking a photo lets you replace it or upload a new one.",
 					"While Edit mode is on, clicking a link or a button edits its label. Turn it off to browse normally.",
 					"The top menu and the footer cannot be edited on the page. Search for their words under Page texts.",
 				],
@@ -230,13 +245,26 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				notes: ["Leave the ID field as it is. The site uses it to find the text."],
 			},
 			{
+				id: "photos",
+				title: "Replace a photo",
+				steps: [
+					"Open Photos and pick the photo you want to replace.",
+					"Upload the new image under Photo and publish.",
+					"Description is read aloud to people who cannot see the photo. Rewrite it to match the new picture.",
+				],
+				notes: [
+					"Clear Photo to go back to the original picture.",
+					"Pick an image with the same shape as the original (tall or wide) so it fits the page.",
+				],
+			},
+			{
 				id: "good-to-know",
 				title: "Good to know",
 				notes: [
 					"Visitors see a published change within about 30 seconds.",
 					"If you delete or unpublish an entry, the original wording comes back. A page never ends up empty.",
 					"If you publish a mistake, Revisions on the right brings back an earlier version.",
-					"For new photos, new pages or design changes, ask Thibaut.",
+					"For new pages or design changes, ask Thibaut.",
 				],
 			},
 		],

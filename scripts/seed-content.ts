@@ -326,6 +326,24 @@ const textsCollection = {
 	fields: [{ slug: "text", label: "テキスト / Text", type: "text", required: true, searchable: true }, pageField, placeField, idField],
 };
 
+const photosCollection = {
+	slug: "photos",
+	label: "Photos",
+	labelSingular: "Photo",
+	description:
+		"サイトで使っている写真です。「Photo」に画像を入れると、その写真に入れかわります。空欄にすると、もとの写真に戻ります。 / The photos the site uses. Put an image under Photo to replace one; clear it to go back to the original.",
+	icon: "image",
+	supports: ["drafts", "revisions", "search"],
+	titleField: "name",
+	sortOrder: 6,
+	fields: [
+		{ slug: "name", label: "名前 / Name", type: "string", required: true, translatable: false, searchable: true },
+		{ slug: "image", label: "写真(空欄=もとの写真) / Photo (blank = the original)", type: "image", translatable: false },
+		{ slug: "alt", label: "写真の説明(読み上げ用) / Description, read aloud to people who cannot see the photo", type: "text", searchable: true },
+		idField,
+	],
+};
+
 const detailsCollection = {
 	slug: "details",
 	label: "Contact details",
@@ -335,7 +353,7 @@ const detailsCollection = {
 	supports: ["revisions"],
 	titleField: "name",
 	admin: { listColumns: ["value"] },
-	sortOrder: 6,
+	sortOrder: 7,
 	fields: [
 		{ slug: "name", label: "項目 / Detail", type: "string", required: true, translatable: false },
 		{ slug: "value", label: "内容 / Value", type: "string", required: true, translatable: false },
@@ -408,7 +426,20 @@ const regular = startingRegularNights().flatMap((night) =>
 	})),
 );
 
-const ours = [eventsCollection, regularCollection, changesCollection, pricesCollection, faqCollection, textsCollection, detailsCollection];
+const photoEntries = registry.photos.flatMap((leaf) =>
+	inBothLanguages("photo", leaf.key, (lang) => ({ name: leaf.name, alt: leaf.initial.alt[lang], key: leaf.key })),
+);
+
+const ours = [
+	eventsCollection,
+	regularCollection,
+	changesCollection,
+	pricesCollection,
+	faqCollection,
+	textsCollection,
+	photosCollection,
+	detailsCollection,
+];
 const seed = JSON.parse(readFileSync(seedPath, "utf8"));
 seed.defaultLocale = "ja";
 seed.settings = { ...seed.settings, title: "Vida Latina", tagline: undefined, timezone: "Asia/Tokyo" };
@@ -419,8 +450,8 @@ seed.collections = [
 		.filter((c: { slug: string }) => !ours.some((own) => own.slug === c.slug))
 		.map((c: { slug: string }) => (c.slug === "pages" ? { ...c, hidden: true } : c)),
 ];
-seed.content = { ...seed.content, events: content, regular_nights: regular, prices, faq: questions, texts, details };
+seed.content = { ...seed.content, events: content, regular_nights: regular, prices, faq: questions, texts, photos: photoEntries, details };
 writeFileSync(seedPath, `${JSON.stringify(seed, null, "\t")}\n`);
 console.log(
-	`Wrote ${ours.length} forms: ${events.length} events, ${regular.length / 2} regular nights, ${registry.prices.length} prices, ${questions.length / 2} questions, ${registry.texts.length} texts and ${details.length} contact details.`,
+	`Wrote ${ours.length} forms: ${events.length} events, ${regular.length / 2} regular nights, ${registry.prices.length} prices, ${questions.length / 2} questions, ${registry.texts.length} texts, ${registry.photos.length} photos and ${details.length} contact details.`,
 );

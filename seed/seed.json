@@ -1503,6 +1503,50 @@
 			]
 		},
 		{
+			"slug": "photos",
+			"label": "Photos",
+			"labelSingular": "Photo",
+			"description": "サイトで使っている写真です。「Photo」に画像を入れると、その写真に入れかわります。空欄にすると、もとの写真に戻ります。 / The photos the site uses. Put an image under Photo to replace one; clear it to go back to the original.",
+			"icon": "image",
+			"supports": [
+				"drafts",
+				"revisions",
+				"search"
+			],
+			"titleField": "name",
+			"sortOrder": 6,
+			"fields": [
+				{
+					"slug": "name",
+					"label": "名前 / Name",
+					"type": "string",
+					"required": true,
+					"translatable": false,
+					"searchable": true
+				},
+				{
+					"slug": "image",
+					"label": "写真(空欄=もとの写真) / Photo (blank = the original)",
+					"type": "image",
+					"translatable": false
+				},
+				{
+					"slug": "alt",
+					"label": "写真の説明(読み上げ用) / Description, read aloud to people who cannot see the photo",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "key",
+					"label": "ID(変更しないでください) / ID (do not change)",
+					"type": "string",
+					"required": true,
+					"indexed": true,
+					"translatable": false
+				}
+			]
+		},
+		{
 			"slug": "details",
 			"label": "Contact details",
 			"labelSingular": "Detail",
@@ -1517,7 +1561,7 @@
 					"value"
 				]
 			},
-			"sortOrder": 6,
+			"sortOrder": 7,
 			"fields": [
 				{
 					"slug": "name",
@@ -20280,6 +20324,652 @@
 					],
 					"price_group": "one-class",
 					"booking": "walk-in"
+				}
+			}
+		],
+		"photos": [
+			{
+				"id": "photo-photos-lenny-mio-salsa-studio",
+				"slug": "photos-lenny-mio-salsa-studio",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Lenny mio salsa studio",
+					"alt": "鏡張りのスタジオでサルサのポーズをとるレニーとミオ。レニーは黒いレースのトップス、ミオは赤いスパンコールのドレス姿で、二人の姿が鏡に映っています。",
+					"key": "photos.lenny-mio-salsa-studio"
+				}
+			},
+			{
+				"id": "photo-photos-lenny-mio-salsa-studio-en",
+				"slug": "photos-lenny-mio-salsa-studio",
+				"locale": "en",
+				"translationOf": "photo-photos-lenny-mio-salsa-studio",
+				"status": "published",
+				"data": {
+					"name": "Lenny mio salsa studio",
+					"alt": "Lenny and Mio in a salsa pose in a mirrored studio, Lenny in a black lace top and Mio in a red sequinned dress, their reflection behind them.",
+					"key": "photos.lenny-mio-salsa-studio"
+				}
+			},
+			{
+				"id": "photo-photos-lenny-mio-bachata-red-curtain",
+				"slug": "photos-lenny-mio-bachata-red-curtain",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Lenny mio bachata red curtain",
+					"alt": "VIDA LATINAの赤いベルベットのカーテンの前で、体を寄せ合ってバチャータを踊るレニーとミオ。ミオは赤い水玉のスカートに赤い花の髪飾りをつけています。",
+					"key": "photos.lenny-mio-bachata-red-curtain"
+				}
+			},
+			{
+				"id": "photo-photos-lenny-mio-bachata-red-curtain-en",
+				"slug": "photos-lenny-mio-bachata-red-curtain",
+				"locale": "en",
+				"translationOf": "photo-photos-lenny-mio-bachata-red-curtain",
+				"status": "published",
+				"data": {
+					"name": "Lenny mio bachata red curtain",
+					"alt": "Lenny and Mio dancing bachata in a close hold in front of the red velvet curtain at Vida Latina, Mio in a red polka-dot skirt with a red flower in her hair.",
+					"key": "photos.lenny-mio-bachata-red-curtain"
+				}
+			},
+			{
+				"id": "photo-photos-lenny-mio-w-osaka",
+				"slug": "photos-lenny-mio-w-osaka",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Lenny mio w osaka",
+					"alt": "W大阪のラウンジで、ダンスのホールドを組んで笑顔を見せるレニーとミオ。ミオは黒いスパンコールのドレス、後ろには赤いソファが並んでいます。",
+					"key": "photos.lenny-mio-w-osaka"
+				}
+			},
+			{
+				"id": "photo-photos-lenny-mio-w-osaka-en",
+				"slug": "photos-lenny-mio-w-osaka",
+				"locale": "en",
+				"translationOf": "photo-photos-lenny-mio-w-osaka",
+				"status": "published",
+				"data": {
+					"name": "Lenny mio w osaka",
+					"alt": "Lenny and Mio smiling in a dance hold in the lounge at W Osaka, Mio in a black sequinned dress, red sofas behind them.",
+					"key": "photos.lenny-mio-w-osaka"
+				}
+			},
+			{
+				"id": "photo-photos-lenny-mio-moxy",
+				"slug": "photos-lenny-mio-moxy",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Lenny mio moxy",
+					"alt": "大阪のホテルのロビーで寄り添って立つレニーとミオ。ミオはカラフルなストライプのドレス、レニーは黒いシャツ姿です。",
+					"key": "photos.lenny-mio-moxy"
+				}
+			},
+			{
+				"id": "photo-photos-lenny-mio-moxy-en",
+				"slug": "photos-lenny-mio-moxy",
+				"locale": "en",
+				"translationOf": "photo-photos-lenny-mio-moxy",
+				"status": "published",
+				"data": {
+					"name": "Lenny mio moxy",
+					"alt": "Lenny and Mio standing arm in arm in an Osaka hotel lobby, Mio in a long multicoloured striped dress and Lenny in a black shirt.",
+					"key": "photos.lenny-mio-moxy"
+				}
+			},
+			{
+				"id": "photo-photos-floor-social-bar",
+				"slug": "photos-floor-social-bar",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Floor social bar",
+					"alt": "VIDA LATINAの木のダンスフロアで踊るペアたち。奥にはシャンデリアとバーカウンターがあり、カウンター前で何人かが談笑しています。",
+					"key": "photos.floor-social-bar"
+				}
+			},
+			{
+				"id": "photo-photos-floor-social-bar-en",
+				"slug": "photos-floor-social-bar",
+				"locale": "en",
+				"translationOf": "photo-photos-floor-social-bar",
+				"status": "published",
+				"data": {
+					"name": "Floor social bar",
+					"alt": "Couples dancing on the wooden floor at Vida Latina, with the chandelier and the bar counter behind them and a few people chatting at the bar.",
+					"key": "photos.floor-social-bar"
+				}
+			},
+			{
+				"id": "photo-photos-floor-social-couples",
+				"slug": "photos-floor-social-couples",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Floor social couples",
+					"alt": "青とピンクの照明に照らされたVIDA LATINAのフロアで、二組のペアがサルサを踊っています。",
+					"key": "photos.floor-social-couples"
+				}
+			},
+			{
+				"id": "photo-photos-floor-social-couples-en",
+				"slug": "photos-floor-social-couples",
+				"locale": "en",
+				"translationOf": "photo-photos-floor-social-couples",
+				"status": "published",
+				"data": {
+					"name": "Floor social couples",
+					"alt": "Two couples dancing salsa on the floor at Vida Latina under blue and pink lights.",
+					"key": "photos.floor-social-couples"
+				}
+			},
+			{
+				"id": "photo-photos-floor-w-osaka-couples",
+				"slug": "photos-floor-w-osaka-couples",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Floor w osaka couples",
+					"alt": "W大阪のLIVING ROOMで開かれたサルサナイト。赤いドレスの女性とパートナーをはじめ、たくさんのペアがフロアいっぱいに踊っています。",
+					"key": "photos.floor-w-osaka-couples"
+				}
+			},
+			{
+				"id": "photo-photos-floor-w-osaka-couples-en",
+				"slug": "photos-floor-w-osaka-couples",
+				"locale": "en",
+				"translationOf": "photo-photos-floor-w-osaka-couples",
+				"status": "published",
+				"data": {
+					"name": "Floor w osaka couples",
+					"alt": "A salsa night in the Living Room at W Osaka: a woman in a red dress and her partner in front, and many more couples dancing across the floor.",
+					"key": "photos.floor-w-osaka-couples"
+				}
+			},
+			{
+				"id": "photo-photos-floor-moxy-honmachi",
+				"slug": "photos-floor-moxy-honmachi",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Floor moxy honmachi",
+					"alt": "モクシー大阪本町の天井の高いラウンジで、ラテンダンスパーティーを楽しむペアたち。",
+					"key": "photos.floor-moxy-honmachi"
+				}
+			},
+			{
+				"id": "photo-photos-floor-moxy-honmachi-en",
+				"slug": "photos-floor-moxy-honmachi",
+				"locale": "en",
+				"translationOf": "photo-photos-floor-moxy-honmachi",
+				"status": "published",
+				"data": {
+					"name": "Floor moxy honmachi",
+					"alt": "Couples dancing at the Latin dance party in the high-ceilinged lounge of Moxy Osaka Honmachi.",
+					"key": "photos.floor-moxy-honmachi"
+				}
+			},
+			{
+				"id": "photo-photos-lesson-rueda-circle",
+				"slug": "photos-lesson-rueda-circle",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Lesson rueda circle",
+					"alt": "モクシー大阪本町でのビギナーレッスン。ピンクのドレスのミオが参加者と組み、みんなで輪になってパートナーチェンジをしながら練習しています。",
+					"key": "photos.lesson-rueda-circle"
+				}
+			},
+			{
+				"id": "photo-photos-lesson-rueda-circle-en",
+				"slug": "photos-lesson-rueda-circle",
+				"locale": "en",
+				"translationOf": "photo-photos-lesson-rueda-circle",
+				"status": "published",
+				"data": {
+					"name": "Lesson rueda circle",
+					"alt": "A beginners' lesson at Moxy Osaka Honmachi: Mio, in a pink dress, partners a student while the class practises in a circle, changing partners.",
+					"key": "photos.lesson-rueda-circle"
+				}
+			},
+			{
+				"id": "photo-photos-lesson-mio-teaching",
+				"slug": "photos-lesson-mio-teaching",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Lesson mio teaching",
+					"alt": "青いドレスのミオが輪の中心に立ち、まわりを囲む参加者にステップを説明しているレッスンの様子。",
+					"key": "photos.lesson-mio-teaching"
+				}
+			},
+			{
+				"id": "photo-photos-lesson-mio-teaching-en",
+				"slug": "photos-lesson-mio-teaching",
+				"locale": "en",
+				"translationOf": "photo-photos-lesson-mio-teaching",
+				"status": "published",
+				"data": {
+					"name": "Lesson mio teaching",
+					"alt": "Mio, in a blue dress, standing in the middle of a circle of students and explaining a step during a lesson.",
+					"key": "photos.lesson-mio-teaching"
+				}
+			},
+			{
+				"id": "photo-photos-room-stage-red-curtain",
+				"slug": "photos-room-stage-red-curtain",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Room stage red curtain",
+					"alt": "赤いベルベットのカーテンの前に出演者が一列に並ぶ、オープンステージのフィナーレ。手前には丸いテーブル席の観客が見えます。",
+					"key": "photos.room-stage-red-curtain"
+				}
+			},
+			{
+				"id": "photo-photos-room-stage-red-curtain-en",
+				"slug": "photos-room-stage-red-curtain",
+				"locale": "en",
+				"translationOf": "photo-photos-room-stage-red-curtain",
+				"status": "published",
+				"data": {
+					"name": "Room stage red curtain",
+					"alt": "Performers lined up in front of the red velvet curtain at the end of Open Stage, with the audience at small round tables in the foreground.",
+					"key": "photos.room-stage-red-curtain"
+				}
+			},
+			{
+				"id": "photo-photos-room-stage-piano-concert",
+				"slug": "photos-room-stage-piano-concert",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Room stage piano concert",
+					"alt": "赤いカーテンのステージでマイクを持って歌う歌手と、隣に置かれたグランドピアノ。客席の観客がライブを見守っています。",
+					"key": "photos.room-stage-piano-concert"
+				}
+			},
+			{
+				"id": "photo-photos-room-stage-piano-concert-en",
+				"slug": "photos-room-stage-piano-concert",
+				"locale": "en",
+				"translationOf": "photo-photos-room-stage-piano-concert",
+				"status": "published",
+				"data": {
+					"name": "Room stage piano concert",
+					"alt": "A singer at the microphone on the stage with the red curtain, the grand piano beside her and the audience watching from their seats.",
+					"key": "photos.room-stage-piano-concert"
+				}
+			},
+			{
+				"id": "photo-photos-room-bar-counter",
+				"slug": "photos-room-bar-counter",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Room bar counter",
+					"alt": "ボトルが並ぶ棚と暖かな照明に照らされたVIDA LATINAのバーカウンター。帽子をかぶったスタッフがカウンター越しにお客様と話しています。",
+					"key": "photos.room-bar-counter"
+				}
+			},
+			{
+				"id": "photo-photos-room-bar-counter-en",
+				"slug": "photos-room-bar-counter",
+				"locale": "en",
+				"translationOf": "photo-photos-room-bar-counter",
+				"status": "published",
+				"data": {
+					"name": "Room bar counter",
+					"alt": "The bar counter at Vida Latina, warmly lit in front of shelves of bottles, with a bartender in a hat talking to a guest across the counter.",
+					"key": "photos.room-bar-counter"
+				}
+			},
+			{
+				"id": "photo-photos-mio-grand-piano",
+				"slug": "photos-mio-grand-piano",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Mio grand piano",
+					"alt": "赤いサテンのドレスを着て、VIDA LATINAのグランドピアノを弾くミオ。長い髪に赤い花を飾っています。",
+					"key": "photos.mio-grand-piano"
+				}
+			},
+			{
+				"id": "photo-photos-mio-grand-piano-en",
+				"slug": "photos-mio-grand-piano",
+				"locale": "en",
+				"translationOf": "photo-photos-mio-grand-piano",
+				"status": "published",
+				"data": {
+					"name": "Mio grand piano",
+					"alt": "Mio in a red satin dress playing the grand piano at Vida Latina, a red flower in her long hair.",
+					"key": "photos.mio-grand-piano"
+				}
+			},
+			{
+				"id": "photo-photos-stage-latin-flamenco-band",
+				"slug": "photos-stage-latin-flamenco-band",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Stage latin flamenco band",
+					"alt": "赤いカーテンのステージで演奏するラテン&フラメンコバンド。白いドレスのボーカル、ギター、カホンの三人です。",
+					"key": "photos.stage-latin-flamenco-band"
+				}
+			},
+			{
+				"id": "photo-photos-stage-latin-flamenco-band-en",
+				"slug": "photos-stage-latin-flamenco-band",
+				"locale": "en",
+				"translationOf": "photo-photos-stage-latin-flamenco-band",
+				"status": "published",
+				"data": {
+					"name": "Stage latin flamenco band",
+					"alt": "A Latin and flamenco band playing on the stage with the red curtain: a singer in a white gown, a guitarist and a cajón player.",
+					"key": "photos.stage-latin-flamenco-band"
+				}
+			},
+			{
+				"id": "photo-photos-stage-samba-show",
+				"slug": "photos-stage-samba-show",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Stage samba show",
+					"alt": "24周年記念パーティーのサンバショー。赤と青の羽根飾りの衣装を着たミオとNa-koが、レニーともう一人のダンサーと一緒に赤いカーテンの前に立っています。",
+					"key": "photos.stage-samba-show"
+				}
+			},
+			{
+				"id": "photo-photos-stage-samba-show-en",
+				"slug": "photos-stage-samba-show",
+				"locale": "en",
+				"translationOf": "photo-photos-stage-samba-show",
+				"status": "published",
+				"data": {
+					"name": "Stage samba show",
+					"alt": "The samba show at the 24th anniversary party: Mio and Na-ko in red and blue feathered costumes, with Lenny and another dancer, in front of the red curtain.",
+					"key": "photos.stage-samba-show"
+				}
+			},
+			{
+				"id": "photo-photos-stage-dance-show-floor",
+				"slug": "photos-stage-dance-show-floor",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Stage dance show floor",
+					"alt": "赤いカーテンの前のフロアで踊るダンサーたちと、テーブル席からショーを楽しむ観客。",
+					"key": "photos.stage-dance-show-floor"
+				}
+			},
+			{
+				"id": "photo-photos-stage-dance-show-floor-en",
+				"slug": "photos-stage-dance-show-floor",
+				"locale": "en",
+				"translationOf": "photo-photos-stage-dance-show-floor",
+				"status": "published",
+				"data": {
+					"name": "Stage dance show floor",
+					"alt": "Dancers performing on the floor in front of the red curtain while the audience watches from their tables.",
+					"key": "photos.stage-dance-show-floor"
+				}
+			},
+			{
+				"id": "photo-photos-hotel-w-osaka-night",
+				"slug": "photos-hotel-w-osaka-night",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Hotel w osaka night",
+					"alt": "白いランタンとピンクの照明に彩られたW大阪のLIVING ROOMで、大勢のペアが踊るサルサ&ラテンダンスナイト。",
+					"key": "photos.hotel-w-osaka-night"
+				}
+			},
+			{
+				"id": "photo-photos-hotel-w-osaka-night-en",
+				"slug": "photos-hotel-w-osaka-night",
+				"locale": "en",
+				"translationOf": "photo-photos-hotel-w-osaka-night",
+				"status": "published",
+				"data": {
+					"name": "Hotel w osaka night",
+					"alt": "The Salsa and Latin Dance Night at W Osaka: the Living Room full of dancing couples under white lanterns and pink light.",
+					"key": "photos.hotel-w-osaka-night"
+				}
+			},
+			{
+				"id": "photo-photos-hotel-moxy-dancers",
+				"slug": "photos-hotel-moxy-dancers",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Hotel moxy dancers",
+					"alt": "モクシー大阪梅田のカウントダウンパーティーで、おそろいの青いスパンコールの衣装を着てポーズをとるレニーとミオ、VIDA LATINAのダンサーたち。",
+					"key": "photos.hotel-moxy-dancers"
+				}
+			},
+			{
+				"id": "photo-photos-hotel-moxy-dancers-en",
+				"slug": "photos-hotel-moxy-dancers",
+				"locale": "en",
+				"translationOf": "photo-photos-hotel-moxy-dancers",
+				"status": "published",
+				"data": {
+					"name": "Hotel moxy dancers",
+					"alt": "Lenny, Mio and two Vida Latina dancers in matching blue sequinned costumes, posing at the New Year's Eve countdown party at Moxy Osaka Umeda.",
+					"key": "photos.hotel-moxy-dancers"
+				}
+			},
+			{
+				"id": "photo-photos-rooftop-sunset",
+				"slug": "photos-rooftop-sunset",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Rooftop sunset",
+					"alt": "夕暮れのビルの屋上。木のベンチとテーブルが並び、オレンジ色の空の下に大阪の街並みが広がっています。",
+					"key": "photos.rooftop-sunset"
+				}
+			},
+			{
+				"id": "photo-photos-rooftop-sunset-en",
+				"slug": "photos-rooftop-sunset",
+				"locale": "en",
+				"translationOf": "photo-photos-rooftop-sunset",
+				"status": "published",
+				"data": {
+					"name": "Rooftop sunset",
+					"alt": "The building's rooftop at sunset, with wooden benches and tables and the Osaka skyline under an orange sky.",
+					"key": "photos.rooftop-sunset"
+				}
+			},
+			{
+				"id": "photo-photos-gabriel-palatchi",
+				"slug": "photos-gabriel-palatchi",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Gabriel palatchi",
+					"alt": "ガブリエル・パラッチ ソロピアノライブのフライヤー。2026年11月27日（金）、ピアノを弾くパラッチのモノクロ写真入り。",
+					"key": "photos.gabriel-palatchi"
+				}
+			},
+			{
+				"id": "photo-photos-gabriel-palatchi-en",
+				"slug": "photos-gabriel-palatchi",
+				"locale": "en",
+				"translationOf": "photo-photos-gabriel-palatchi",
+				"status": "published",
+				"data": {
+					"name": "Gabriel palatchi",
+					"alt": "Flyer for Gabriel Palatchi's solo piano live on Friday 27 November 2026, with a black-and-white photo of him at the piano.",
+					"key": "photos.gabriel-palatchi"
+				}
+			},
+			{
+				"id": "photo-photos-jazz-book-lounge",
+				"slug": "photos-jazz-book-lounge",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Jazz book lounge",
+					"alt": "ジャズ&ブックラウンジのフライヤー。12月19日（土）18:00〜22:00、本を読む人たちとDJブースの写真入り。",
+					"key": "photos.jazz-book-lounge"
+				}
+			},
+			{
+				"id": "photo-photos-jazz-book-lounge-en",
+				"slug": "photos-jazz-book-lounge",
+				"locale": "en",
+				"translationOf": "photo-photos-jazz-book-lounge",
+				"status": "published",
+				"data": {
+					"name": "Jazz book lounge",
+					"alt": "Flyer for Jazz and Book Lounge on Saturday 19 December, 18:00 to 22:00, with photos of the DJ booth and people reading at tables.",
+					"key": "photos.jazz-book-lounge"
+				}
+			},
+			{
+				"id": "photo-photos-gozalo",
+				"slug": "photos-gozalo",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Gozalo",
+					"alt": "ラテン&フラメンコトリオ「Gozalo」ライブのフライヤー。12月26日（土）、三人のメンバーの写真入り。",
+					"key": "photos.gozalo"
+				}
+			},
+			{
+				"id": "photo-photos-gozalo-en",
+				"slug": "photos-gozalo",
+				"locale": "en",
+				"translationOf": "photo-photos-gozalo",
+				"status": "published",
+				"data": {
+					"name": "Gozalo",
+					"alt": "Flyer for the Latin and flamenco trio Gozalo, live on Saturday 26 December, with photos of the three musicians.",
+					"key": "photos.gozalo"
+				}
+			},
+			{
+				"id": "photo-photos-nye-moxy",
+				"slug": "photos-nye-moxy",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Nye moxy",
+					"alt": "モクシー大阪本町の大晦日ラテンパーティーのフライヤー。2026年12月31日、レニー&ミオのダンスショーとITZELのライブ。",
+					"key": "photos.nye-moxy"
+				}
+			},
+			{
+				"id": "photo-photos-nye-moxy-en",
+				"slug": "photos-nye-moxy",
+				"locale": "en",
+				"translationOf": "photo-photos-nye-moxy",
+				"status": "published",
+				"data": {
+					"name": "Nye moxy",
+					"alt": "Flyer for the New Year's Eve Latin party at Moxy Osaka Honmachi on 31 December 2026, with Lenny and Mio's dance show and live singer Itzel.",
+					"key": "photos.nye-moxy"
+				}
+			},
+			{
+				"id": "photo-photos-potluck",
+				"slug": "photos-potluck",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Potluck",
+					"alt": "ラテン・ポットラック・パーティーのフライヤー。2026年8月29日（土）20:00〜24:00、DJ MIOとDJ TONY。",
+					"key": "photos.potluck"
+				}
+			},
+			{
+				"id": "photo-photos-potluck-en",
+				"slug": "photos-potluck",
+				"locale": "en",
+				"translationOf": "photo-photos-potluck",
+				"status": "published",
+				"data": {
+					"name": "Potluck",
+					"alt": "Flyer for the Latin Potluck Party on Saturday 29 August 2026, 20:00 to 24:00, with DJ Mio and DJ Tony.",
+					"key": "photos.potluck"
+				}
+			},
+			{
+				"id": "photo-photos-holiday-night",
+				"slug": "photos-holiday-night",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Holiday night",
+					"alt": "祝日スペシャル「サルサ・バチャータ with レニー&ミオ」のフライヤー。11月23日（月）、レッスンとラテンダンスパーティー。",
+					"key": "photos.holiday-night"
+				}
+			},
+			{
+				"id": "photo-photos-holiday-night-en",
+				"slug": "photos-holiday-night",
+				"locale": "en",
+				"translationOf": "photo-photos-holiday-night",
+				"status": "published",
+				"data": {
+					"name": "Holiday night",
+					"alt": "Flyer for the public holiday special, Salsa and Bachata with Lenny and Mio, on Monday 23 November: lessons and a Latin dance party.",
+					"key": "photos.holiday-night"
+				}
+			},
+			{
+				"id": "photo-photos-open-stage",
+				"slug": "photos-open-stage",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Open stage",
+					"alt": "VIDA LATINA「OPEN STAGE!」の出演者募集フライヤー（英語）。赤いカーテンを背景に、概要と日程が書かれています。",
+					"key": "photos.open-stage"
+				}
+			},
+			{
+				"id": "photo-photos-open-stage-en",
+				"slug": "photos-open-stage",
+				"locale": "en",
+				"translationOf": "photo-photos-open-stage",
+				"status": "published",
+				"data": {
+					"name": "Open stage",
+					"alt": "Flyer calling for performers for Vida Latina's Open Stage, in English, with the details set over a red curtain.",
+					"key": "photos.open-stage"
+				}
+			},
+			{
+				"id": "photo-photos-venue-hire",
+				"slug": "photos-venue-hire",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Venue hire",
+					"alt": "VIDA LATINAの会場レンタル案内。ダンスパーティー、ライブ、エアリアルショー、グランドピアノのあるステージなどの写真のコラージュ。",
+					"key": "photos.venue-hire"
+				}
+			},
+			{
+				"id": "photo-photos-venue-hire-en",
+				"slug": "photos-venue-hire",
+				"locale": "en",
+				"translationOf": "photo-photos-venue-hire",
+				"status": "published",
+				"data": {
+					"name": "Venue hire",
+					"alt": "Vida Latina venue rental collage: photos of dance parties, live music, an aerial show and the stage with the grand piano.",
+					"key": "photos.venue-hire"
 				}
 			}
 		]

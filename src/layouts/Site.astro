@@ -1,5 +1,5 @@
 ---
-import { getChangedLabels, getEditables, getEntryIds } from "@/content/sync";
+import { getChangedLabels, getEditables, getEntryIds, getPhotoEntries } from "@/content/sync";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import { BookingBar, BookingBarSpacer } from "@/components/vl/shell/BookingBar";
@@ -76,6 +76,7 @@ const section = path.split("/")[1] ?? "";
 const here = pageNames[section] ?? section;
 const rank = (page?: string) => (page === here ? 0 : page === "site" || !page ? 1 : 2);
 const entriesJson = editing ? JSON.stringify(getEntryIds(lang)).replace(/</g, "\\u003c") : "{}";
+const photosJson = editing ? JSON.stringify(getPhotoEntries()).replace(/</g, "\\u003c") : "{}";
 const pendingRefs = editing
 	? [...new Map(getEditables(lang).filter((e) => e.draft).map((e) => [`${e.collection}/${e.id}`, e])).values()].map((e) =>
 			JSON.stringify({ collection: e.collection, id: e.id, status: "published", hasDraft: true }),
@@ -152,6 +153,7 @@ const editableJson = editing
 					{pendingRefs.map((ref) => <span hidden data-emdash-ref={ref} />)}
 					<script type="application/json" id="vl-editables" set:html={editableJson} />
 					<script type="application/json" id="vl-entries" set:html={entriesJson} />
+					<script type="application/json" id="vl-photos" set:html={photosJson} />
 					<script is:inline>
 						// In edit mode, mark each text that comes from the dashboard so a click edits it in place.
 						(function () {
@@ -176,8 +178,17 @@ const editableJson = editing
 									el.setAttribute("data-emdash-ref", JSON.stringify({ collection: part[0], id: id, field: part[2] }));
 								});
 							}
+							// A photo of the site is found by its address; a click offers to replace it.
+							var photos = JSON.parse((document.getElementById("vl-photos") || {}).textContent || "{}");
+							function markPhotos() {
+								document.querySelectorAll("main img:not([data-emdash-ref])").forEach(function (img) {
+									var id = photos[img.getAttribute("src") || ""];
+									if (id) img.setAttribute("data-emdash-ref", JSON.stringify({ collection: "photos", id: id, field: "image" }));
+								});
+							}
 							function mark() {
 								markEntries();
+								markPhotos();
 								document.body.querySelectorAll("*").forEach(function (el) {
 									// Only an element that holds the whole text can be edited in place.
 									if (el.hasAttribute("data-emdash-ref")) return;

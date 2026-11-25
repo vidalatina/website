@@ -36,7 +36,7 @@ const rows = (value: unknown): Record<string, unknown>[] =>
 	Array.isArray(value) ? value.filter((row) => row !== null && typeof row === "object") : [];
 
 /** Where an uploaded image is served from: its own address, or the site's media route for a stored file. */
-const imageSrc = (image: NonNullable<EventRecord["flyer"]>) => {
+export const imageSrc = (image: { src?: string; meta?: { storageKey?: unknown } }) => {
 	if (image.src) return image.src;
 	const key = image.meta?.storageKey;
 	return typeof key === "string" && /^[A-Za-z0-9._-]+$/.test(key) ? `/_emdash/api/media/file/${key}` : undefined;

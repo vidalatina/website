@@ -23,9 +23,9 @@ if (!url) throw new Error("Give the site's address, such as http://localhost:432
 const origin = new URL(url).origin;
 
 /** The forms this project owns. The template's own collections are left alone. */
-const ours = ["events", "regular_nights", "calendar_changes", "prices", "faq", "texts", "details"];
+const ours = ["events", "regular_nights", "calendar_changes", "prices", "faq", "texts", "photos", "details"];
 /** Lists with a fixed set of entries, one per key in the code. Missing ones are always added. */
-const keyed = ["texts", "prices", "details"];
+const keyed = ["texts", "prices", "details", "photos"];
 
 interface SeedEntry {
 	id: string;

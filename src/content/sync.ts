@@ -1,9 +1,9 @@
 import { env } from "cloudflare:workers";
-import { applyContent, changedLabels, type SavedContent, type SavedText } from "@/content/registry";
+import { applyContent, changedLabels, registry, type SavedContent, type SavedText } from "@/content/registry";
 import { faq, type FaqGroup, type FaqItem } from "@/data/faq";
 import { type CalendarChange, changeKinds, priceGroupNames, type RegularNight, weekdays } from "@/data/schedule";
 import type { Lang } from "@/data/types";
-import { bookings, danceStyles, oneOf, osakaDay, toSlots, venues } from "@/lib/event-records";
+import { bookings, danceStyles, imageSrc, oneOf, osakaDay, toSlots, venues } from "@/lib/event-records";
 import { refreshContact } from "@/site/shared";
 
 type Row = Record<string, unknown> & { slug: string | null; locale: string; translationGroup: string };
@@ -165,6 +165,11 @@ function toEntryIds(lists: Record<string, Row[]>) {
 	return found;
 }
 
+let photoEntries: Record<string, string> = {};
+/** The address each photo is served from right now, to the id of its dashboard entry. */
+export const getPhotoEntries = () =>
+	Object.fromEntries(registry.photos.flatMap((leaf) => (photoEntries[leaf.key] ? [[leaf.photo.src, photoEntries[leaf.key]]] : [])));
+
 let calendarChanges: CalendarChange[] = [];
 /** The one-off calendar changes saved in the dashboard, as of the last `syncContent()`. */
 export const getCalendarChanges = () => calendarChanges;
@@ -223,13 +228,24 @@ function toRegularNights(list: Row[]): RegularNight[] {
 }
 
 async function load(drafts: boolean) {
-	const [texts, prices, details, questions, changes, events, regular] = await Promise.all(
-		["texts", "prices", "details", "faq", "calendar_changes", "events", "regular_nights"].map((collection) =>
+	const [texts, prices, details, questions, changes, events, regular, photos] = await Promise.all(
+		["texts", "prices", "details", "faq", "calendar_changes", "events", "regular_nights", "photos"].map((collection) =>
 			// Events are read by their own loader; here they only name what can be clicked.
 			rows(collection, drafts && collection !== "events"),
 		),
 	);
-	const saved: SavedContent = { texts: {}, prices: {}, details: {} };
+	const saved: SavedContent = { texts: {}, prices: {}, details: {}, photos: {} };
+	const photoIds: Record<string, string> = {};
+	for (const pair of pairs(photos ?? [])) {
+		const main = pair.ja ?? pair.en;
+		const key = text(main?.key);
+		if (!main || !key || !saved.photos) continue;
+		const image = parsed(main.image);
+		const src = image && typeof image === "object" ? imageSrc(image as { src?: string }) : undefined;
+		const size = (image ?? {}) as { width?: number; height?: number };
+		saved.photos[key] = { ...(src ? { src, width: size.width, height: size.height } : {}), alt: both(pair, "alt") };
+		if (typeof main.id === "string") photoIds[key] = main.id;
+	}
 	for (const pair of pairs(texts ?? [])) {
 		const key = text((pair.ja ?? pair.en)?.key);
 		if (key) saved.texts[key] = both(pair, "text");
@@ -254,6 +270,7 @@ async function load(drafts: boolean) {
 		questions: questions ?? [],
 		changes: toChanges(changes ?? []),
 		regular: toRegularNights(regular ?? []),
+		photoIds,
 		editable: toEditables({ texts: texts ?? [], prices: prices ?? [], faq: questions ?? [], events: events ?? [] }),
 		ids: toEntryIds({ prices: prices ?? [], events: events ?? [], regular_nights: regular ?? [], calendar_changes: changes ?? [] }),
 	};
@@ -274,7 +291,7 @@ let syncedAt = 0;
 export async function syncContent({ fresh = false, drafts = false } = {}) {
 	if (!fresh && !drafts && Date.now() - syncedAt < KEEP_MS) return;
 	try {
-		const { saved, questions, changes, editable, regular, ids } = await load(drafts);
+		const { saved, questions, changes, editable, regular, ids, photoIds } = await load(drafts);
 		applyContent(saved);
 		applyFaq(questions);
 		labels = changedLabels(saved);
@@ -282,6 +299,7 @@ export async function syncContent({ fresh = false, drafts = false } = {}) {
 		regularNights = regular;
 		editables = editable;
 		entryIds = ids;
+		photoEntries = photoIds;
 		refreshContact();
 		// Content with drafts in it must not be taken for the published content by the next request.
 		syncedAt = drafts ? 0 : Date.now();

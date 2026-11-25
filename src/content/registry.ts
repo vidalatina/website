@@ -18,9 +18,10 @@ import { isTable, setUi, uiRoots } from "@/content/ui";
 import { copy } from "@/data/copy";
 import { recurringFormats } from "@/data/events";
 import { faq } from "@/data/faq";
+import { flyers, photos } from "@/data/photos";
 import * as prices from "@/data/prices";
 import { site, venues } from "@/data/site";
-import type { L10n, Lang } from "@/data/types";
+import type { L10n, Lang, Photo } from "@/data/types";
 import { viewTexts } from "@/data/view-texts";
 
 export const pages = [
@@ -68,10 +69,20 @@ export interface DetailLeaf extends Leaf {
 	set: (value: string) => boolean;
 }
 
+export interface PhotoLeaf {
+	/** "photos.<id>". */
+	key: string;
+	/** A readable name for the list in the dashboard. */
+	name: string;
+	photo: Photo;
+	initial: Photo;
+}
+
 export interface Registry {
 	texts: TextLeaf[];
 	prices: PriceLeaf[];
 	details: DetailLeaf[];
+	photos: PhotoLeaf[];
 }
 
 /** The slug of the dashboard entry for a key: "copy.home.firstNight" becomes "copy-home-first-night". */
@@ -240,7 +251,15 @@ function build(): Registry {
 		}
 	}
 
-	return { texts, prices: priceLeaves, details: buildDetails() };
+	// Every photo the pages use, and the event flyers that ship with the site.
+	const photoLeaves: PhotoLeaf[] = [...photos, ...Object.values(flyers)].map((photo) => ({
+		key: `photos.${photo.id}`,
+		name: words(photo.id),
+		photo,
+		initial: { ...photo, alt: { ...photo.alt } },
+	}));
+
+	return { texts, prices: priceLeaves, details: buildDetails(), photos: photoLeaves };
 }
 
 const instagramName = (value: string) => /^@?([A-Za-z0-9._]{1,30})$/.exec(value.trim())?.[1];
@@ -348,10 +367,19 @@ export interface SavedPrice {
 	note?: SavedText;
 }
 
+/** A photo replaced in the dashboard. Without `src` the site's own file is used. */
+export interface SavedPhoto {
+	src?: string;
+	width?: number;
+	height?: number;
+	alt?: SavedText;
+}
+
 export interface SavedContent {
 	texts: Record<string, SavedText>;
 	prices: Record<string, SavedPrice>;
 	details: Record<string, string>;
+	photos?: Record<string, SavedPhoto>;
 }
 
 const clean = (saved: SavedText | undefined) => ({ ja: saved?.ja?.trim() ?? "", en: saved?.en?.trim() ?? "" });
@@ -390,6 +418,17 @@ export function applyContent(saved: SavedContent, target: Registry = registry) {
 	for (const leaf of target.details) {
 		const value = saved.details[leaf.key]?.trim();
 		if (!value || !leaf.set(value)) leaf.set(leaf.initial);
+	}
+
+	for (const leaf of target.photos) {
+		const entry = saved.photos?.[leaf.key];
+		const replaced = !!entry?.src;
+		leaf.photo.src = replaced && entry.src ? entry.src : leaf.initial.src;
+		leaf.photo.width = (replaced && entry.width) || leaf.initial.width;
+		leaf.photo.height = (replaced && entry.height) || leaf.initial.height;
+		const alt = resolve(entry?.alt, leaf.initial.alt);
+		leaf.photo.alt.ja = alt.ja;
+		leaf.photo.alt.en = alt.en;
 	}
 
 	// The party calculator multiplies by the per-person price, which is one of the prices above.
