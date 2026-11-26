@@ -152,6 +152,42 @@ let labels: Record<string, [string, string]> = {};
 /** Component labels changed in the dashboard, for the browser (see src/content/ui.ts). */
 export const getChangedLabels = () => labels;
 
+const pagePaths: Record<string, string> = {
+	home: "/",
+	schedule: "/schedule",
+	lessons: "/lessons",
+	events: "/events",
+	rental: "/venue-hire",
+	about: "/about",
+	access: "/access",
+	"first-time": "/first-time",
+	site: "/",
+};
+const faqPaths: Record<string, string> = {
+	"first-visit": "/first-time#faq",
+	classes: "/lessons#faq",
+	events: "/first-time#faq",
+	"venue-hire": "/venue-hire#faq",
+};
+const listPaths: Record<string, string> = {
+	regular_nights: "/schedule",
+	calendar_changes: "/schedule?view=month",
+	photos: "/",
+	details: "/access",
+};
+
+/**
+ * The page an entry of one of the dashboard lists shows on, for the dashboard's "View published" link.
+ * These entries have no page of their own. Returns nothing for a list or an entry the site does not know.
+ */
+export function whereShown(collection: string, slug: string): string | undefined {
+	if (listPaths[collection]) return listPaths[collection];
+	if (collection !== "texts" && collection !== "prices" && collection !== "faq") return undefined;
+	const row = lastRows[collection]?.find((entry) => entry.slug === slug);
+	if (!row) return undefined;
+	return collection === "faq" ? faqPaths[text(row.section)] : (pagePaths[text(row.page)] ?? "/");
+}
+
 type EntryIds = Record<string, Record<string, string>>;
 let entryIds: Record<Lang, EntryIds> | undefined;
 /** Collection and slug to entry id, in one language: what a `data-vl-edit` mark on the page resolves to. */

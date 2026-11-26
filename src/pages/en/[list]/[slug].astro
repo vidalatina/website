@@ -1,0 +1,13 @@
+---
+// See src/pages/[list]/[slug].astro: the English entry goes to the English page.
+import { whereShown } from "@/content/sync";
+import { href } from "@/lib/format";
+import NotFound from "@/site/NotFound.astro";
+
+const { list = "", slug = "" } = Astro.params;
+const path = whereShown(list, slug);
+if (path) return Astro.redirect(href(path, "en"), 302);
+Astro.response.status = 404;
+---
+
+<NotFound lang="en" />
