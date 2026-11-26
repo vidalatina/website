@@ -112,6 +112,7 @@ export interface Editable {
 
 const editableFields: Record<string, string[]> = {
 	labels: ["text"],
+	details: ["value"],
 	prices: ["name", "note"],
 	faq: ["question", "answer"],
 	events: ["title", "summary", "organizer", "bring"],
@@ -135,7 +136,9 @@ function toEditables(lists: Record<string, Row[]>) {
 				const value = text(row[field]);
 				const page = collection === "events" ? "events" : text(row.page);
 				if (!value) continue;
-				found[row.locale].push({
+				// Contact details are written once and show in both languages.
+				const langs: Lang[] = collection === "details" ? ["ja", "en"] : [row.locale];
+				for (const lang of langs) found[lang].push({
 					text: value,
 					collection,
 					id: row.id,
@@ -387,6 +390,7 @@ async function load(drafts: boolean) {
 		rows: {
 			...pageRows,
 			labels: texts ?? [],
+			details: details ?? [],
 			prices: prices ?? [],
 			faq: questions ?? [],
 			events: events ?? [],

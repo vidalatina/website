@@ -83,8 +83,12 @@ const pendingRefs = editing
 			JSON.stringify({ collection: e.collection, id: e.id, status: "published", hasDraft: true }),
 		)
 	: [];
+// What the footer shows: labels, contact details, and the texts of the whole site and of the access page.
+const isShared = (page?: string) => !page || page === "site" || page === "access";
 const editableJson = editing
-	? JSON.stringify([...getEditables(lang)].sort((a, b) => rank(a.page) - rank(b.page))).replace(/</g, "\\u003c")
+	? JSON.stringify(
+			[...getEditables(lang)].sort((a, b) => rank(a.page) - rank(b.page)).map((e) => ({ ...e, ...(isShared(e.page) ? { shared: true } : {}) })),
+		).replace(/</g, "\\u003c")
 	: "";
 ---
 
@@ -145,14 +149,15 @@ const editableJson = editing
 			editing ? (
 				<>
 					<style is:inline>
-						/* EmDash tints an editable element on hover. On a button that swaps its colours on hover the tint
-						   replaces the button's own background and the label vanishes, so buttons keep their own. */
-						body:has(#emdash-toolbar[data-edit-mode="true"]) :is(a, button)[data-emdash-ref]:hover {
+						/* EmDash tints an editable element on hover and while it is typed in. On a button, or any element
+						   with a background of its own, the tint replaces that background and the words vanish. So on
+						   hover an element keeps its own look (the blue outline still shows it can be edited), and while
+						   it is being typed in it is plain light text on dark, readable on every panel. */
+						body:has(#emdash-toolbar[data-edit-mode="true"]) [data-emdash-ref]:hover {
 							background-color: revert-layer;
 							border-radius: revert-layer;
 						}
-						/* While a button's label is being typed, show it as plain light text on dark. */
-						body :is(a, button)[data-emdash-editing] {
+						body [data-emdash-editing] {
 							background-color: var(--background) !important;
 							color: var(--cream) !important;
 							border-radius: revert-layer !important;
@@ -172,9 +177,13 @@ const editableJson = editing
 								return s.replace(/\s+/g, " ").trim();
 							};
 							var known = new Map();
+							// The footer is on every page: only texts that belong to the whole site are matched there.
+							var shared = new Map();
 							JSON.parse(data.textContent || "[]").forEach(function (entry) {
 								var key = tidy(entry.text);
-								if (key.length > 1 && !known.has(key)) known.set(key, entry);
+								if (key.length <= 1) return;
+								if (!known.has(key)) known.set(key, entry);
+								if (entry.shared && !shared.has(key)) shared.set(key, entry);
 							});
 							// Dates, timetables and amounts cannot be typed over, but they carry the entry they come from
 							// (data-vl-edit="collection:slug:field"), so a click opens that entry in the dashboard.
@@ -205,9 +214,13 @@ const editableJson = editing
 									for (var i = 0; i < el.children.length; i++) {
 										if ((el.children[i].textContent || "").trim()) return;
 									}
-									// Only the page's own content, so the top bar, the menus and the footer stay as they are.
-									if (!el.closest("main") || el.closest("nav, [role=dialog], [role=tablist]")) return;
-									var entry = known.get(tidy(el.textContent || ""));
+									// The page's own content and the footer. The top bar and the menus stay as they are, so
+									// an editor can still move between pages.
+									var inFooter = !!el.closest("footer");
+									// The language switch names languages; it is not a text to edit.
+									if (el.closest("[role=group]")) return;
+									if (!inFooter && (!el.closest("main") || el.closest("nav, [role=dialog], [role=tablist]"))) return;
+									var entry = (inFooter ? shared : known).get(tidy(el.textContent || ""));
 									if (!entry) return;
 									// EmDash edits in place only an element with nothing but text in it. Beside a dot or an icon,
 									// the words get a wrapper of their own to be that element.

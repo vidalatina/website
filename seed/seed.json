@@ -14964,6 +14964,29 @@
 					"place": "Labels › Nav › First time › Label",
 					"key": "ui.nav.firstTime.label"
 				}
+			},
+			{
+				"id": "label-ui-nav-home-nav-label",
+				"slug": "ui-nav-home-nav-label",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "ホーム",
+					"place": "Labels › Nav › Home nav › Label",
+					"key": "ui.nav.homeNav.label"
+				}
+			},
+			{
+				"id": "label-ui-nav-home-nav-label-en",
+				"slug": "ui-nav-home-nav-label",
+				"locale": "en",
+				"translationOf": "label-ui-nav-home-nav-label",
+				"status": "published",
+				"data": {
+					"text": "Home",
+					"place": "Labels › Nav › Home nav › Label",
+					"key": "ui.nav.homeNav.label"
+				}
 			}
 		]
 	},

@@ -3,7 +3,7 @@ import { href } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { FacebookIcon, iconLink, InstagramIcon, YouTubeIcon } from "./SocialIcons";
-import { firstTime, primaryNav, secondaryNav, type SiteContact, strings } from "./strings";
+import { firstTime, homeNav, primaryNav, secondaryNav, strings, type SiteContact } from "./strings";
 
 const link =
 	"rounded-sm underline-offset-4 decoration-cream/40 hover:underline hover:decoration-cream outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-wine-deep";
@@ -22,7 +22,7 @@ export function SiteFooter({ lang, altHref, site }: { lang: Lang; altHref: strin
 		{ name: "Facebook", url: site.facebookUrl, Icon: FacebookIcon },
 		{ name: "YouTube", url: site.youtubeUrl, Icon: YouTubeIcon },
 	];
-	const pages = [{ path: "/", label: { ja: "ホーム", en: "Home" } }, ...primaryNav, ...secondaryNav, firstTime];
+	const pages = [homeNav, ...primaryNav, ...secondaryNav, firstTime];
 
 	return (
 		<footer className="bg-wine-deep text-cream overflow-hidden">

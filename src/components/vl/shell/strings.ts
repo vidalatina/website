@@ -35,6 +35,9 @@ export const secondaryNav: NavItem[] = [
 	{ path: "/access", label: { ja: "アクセス", en: "Access" } },
 ];
 
+/** The first link of the footer's list of pages. */
+export const homeNav: NavItem = { path: "/", label: { ja: "ホーム", en: "Home" } };
+
 export const firstTime: NavItem = {
 	path: "/first-time",
 	label: { ja: "はじめての方へ", en: "First time?" },
@@ -94,4 +97,4 @@ export const strings = {
 } satisfies Record<Lang, Record<string, string>>;
 
 editable("shell", strings);
-editable("nav", { primaryNav, secondaryNav, firstTime });
+editable("nav", { primaryNav, secondaryNav, firstTime, homeNav });
