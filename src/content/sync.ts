@@ -400,36 +400,91 @@ async function load(drafts: boolean) {
 	};
 }
 
-/** How long visitors may see the previous content after an edit, in exchange for far fewer database reads. */
-const KEEP_MS = 30_000;
-let syncedAt = 0;
+/*
+ * How often the database is read.
+ *
+ * Reading everything costs a row read for every entry of every list, and Cloudflare's free plan allows
+ * 5 million a day. So the content is read in full only when something changed. Every save in the dashboard
+ * adds a row to `revisions`; the id of the newest one is a cheap stamp (one row read) that says whether
+ * anything was saved since the last full read.
+ */
+
+/** Visitors may see the previous content for this long after an edit. */
+const CHECK_MS = 30_000;
+/** A full read at least this often, for the few changes that leave no revision (a trashed entry, a setting). */
+const REREAD_MS = 10 * 60_000;
+
+type Loaded = Awaited<ReturnType<typeof load>> & { brand: Branding };
+let published: Loaded | undefined;
+let withDrafts: Loaded | undefined;
+let stamp = "";
+let readAt = 0;
+let checkedAt = 0;
+/** Which of the two is in the site's content right now. */
+let showing: Loaded | undefined;
+
+/** The id of the newest saved revision, or "" when it cannot be read. */
+async function newestRevision(): Promise<string> {
+	try {
+		const db = (env as unknown as { DB?: Database }).DB;
+		const result = await db?.prepare("SELECT max(id) AS id FROM revisions").all<{ id: string | null }>();
+		return result?.results[0]?.id ?? "";
+	} catch {
+		return "";
+	}
+}
+
+function show(loaded: Loaded) {
+	if (showing === loaded) return;
+	applyContent(loaded.saved);
+	applySocial(loaded.brand.social);
+	applyFaq(loaded.questions);
+	labels = changedLabels(loaded.saved);
+	calendarChanges = loaded.changes;
+	regularNights = loaded.regular;
+	lastRows = loaded.rows;
+	branding = loaded.brand;
+	editables = undefined;
+	entryIds = undefined;
+	photoEntries = loaded.photoIds;
+	refreshContact();
+	showing = loaded;
+}
 
 /**
- * Reads what is saved in the dashboard and puts it into the site's content. The middleware calls it
- * before each page. Reading is async and applying is not, so a page never sees half of an update.
- * The result is kept for half a minute; `fresh` skips that, for a signed-in editor checking a change.
- * `drafts` also shows unpublished edits. The content is shared by every request, so the caller must
- * sync again without `drafts` as soon as its page is rendered.
+ * Puts what is saved in the dashboard into the site's content. The middleware calls it before each page.
+ * Reading is async and applying is not, so a page never sees half of an update.
+ *
+ * `fresh` checks for changes now instead of every half minute: for a signed-in editor looking at a change.
+ * `drafts` also shows unpublished edits. The content is shared by every request, so the caller must call
+ * again with `restore` as soon as its page is rendered; that puts the published content back from memory.
  * If the dashboard cannot be read, the page keeps the content it had.
  */
-export async function syncContent({ fresh = false, drafts = false } = {}) {
-	if (!fresh && !drafts && Date.now() - syncedAt < KEEP_MS) return;
+export async function syncContent({ fresh = false, drafts = false, restore = false } = {}) {
+	if (restore) {
+		if (published) show(published);
+		return;
+	}
 	try {
-		const [{ saved, questions, changes, regular, rows: read, photoIds }, brand] = await Promise.all([load(drafts), loadBranding()]);
-		applyContent(saved);
-		applySocial(brand.social);
-		applyFaq(questions);
-		labels = changedLabels(saved);
-		calendarChanges = changes;
-		regularNights = regular;
-		lastRows = read;
-		branding = brand;
-		editables = undefined;
-		entryIds = undefined;
-		photoEntries = photoIds;
-		refreshContact();
-		// Content with drafts in it must not be taken for the published content by the next request.
-		syncedAt = drafts ? 0 : Date.now();
+		const now = Date.now();
+		const due = !published || now - readAt > REREAD_MS;
+		if (!due && (fresh || drafts || now - checkedAt > CHECK_MS)) checkedAt = now;
+		const changed = !due && checkedAt === now ? (await newestRevision()) !== stamp : false;
+		if (due || changed) {
+			// The stamp is taken first: a save that lands during the read is then caught by the next check.
+			const before = await newestRevision();
+			const [content, brand] = await Promise.all([load(false), loadBranding()]);
+			published = { ...content, brand };
+			withDrafts = undefined;
+			stamp = before;
+			readAt = checkedAt = Date.now();
+		}
+		if (drafts && published) {
+			if (!withDrafts) withDrafts = { ...(await load(true)), brand: published.brand };
+			show(withDrafts);
+		} else if (published) {
+			show(published);
+		}
 	} catch (error) {
 		console.warn("Content could not be read from the dashboard; showing what the site already had.", error);
 	}

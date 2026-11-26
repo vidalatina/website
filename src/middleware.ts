@@ -23,6 +23,6 @@ export const onRequest = defineMiddleware(async (context, next) => {
 		const body = await response.arrayBuffer();
 		return new Response(body, response);
 	} finally {
-		await syncContent({ fresh: true });
+		await syncContent({ restore: true });
 	}
 });
