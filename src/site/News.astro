@@ -1,0 +1,61 @@
+---
+import { PageIntro } from "@/components/vl/content/PageIntro";
+import type { Lang } from "@/data/types";
+import { viewTexts } from "@/data/view-texts";
+import { formatDay, href } from "@/lib/format";
+import { loadNews } from "@/lib/news";
+import Site from "@/layouts/Site.astro";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const str = viewTexts.news[lang];
+const posts = await loadNews(lang);
+const when = (date: string) => (lang === "ja" ? `${date.slice(0, 4)}年${formatDay(date, lang)}` : `${formatDay(date, lang)} ${date.slice(0, 4)}`);
+---
+
+<Site lang={lang} path="/news" title={str.title} description={str.lead}>
+	<PageIntro lang={lang} title={str.title} lead={str.lead} />
+	<div class="shell pb-20 sm:pb-28">
+		{
+			posts.length ? (
+				<ul role="list" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+					{posts.map((post) => (
+						<li class="bg-wine-deep flex flex-col overflow-hidden rounded-[1.5rem]">
+							{post.cover ? (
+								<img
+									src={post.cover.src}
+									width={post.cover.width}
+									height={post.cover.height}
+									alt={post.cover.alt}
+									loading="lazy"
+									class="aspect-[3/2] w-full object-cover"
+								/>
+							) : null}
+							<div class="flex flex-1 flex-col gap-3 p-6">
+								{post.date ? <p class="text-muted-foreground text-sm tabular-nums">{when(post.date)}</p> : null}
+								<h2 class="font-display text-3xl leading-[1.1] text-balance [word-break:auto-phrase]" lang={post.lang}>
+									<a
+										href={href(`/news/${post.slug}`, lang)}
+										class="focus-visible:ring-ring/50 rounded-sm underline-offset-4 hover:underline focus-visible:ring-[3px] focus-visible:outline-none"
+									>
+										{post.title}
+									</a>
+								</h2>
+								{post.summary ? (
+									<p class="text-foreground/85 text-base text-pretty" lang={post.lang}>
+										{post.summary}
+									</p>
+								) : null}
+							</div>
+						</li>
+					))}
+				</ul>
+			) : (
+				<p class="text-muted-foreground text-lg">{str.empty}</p>
+			)
+		}
+	</div>
+</Site>

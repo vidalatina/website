@@ -30,7 +30,7 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				steps: [
 					"管理画面(/_emdash/admin)を開き、指紋や顔認証でサインインします。パスワードはありません。",
 					"画面の言語は、サインイン画面か Settings で日本語に切りかえられます。",
-					"左のメニューに、更新できるものが並んでいます:Events、Weekly schedule、Calendar changes、Prices、FAQ、Page texts、Photos、Contact details。",
+					"左のメニューに、更新できるものが並んでいます:Events、Weekly schedule、Calendar changes、Prices、FAQ、News、Photos、Pages、Contact details。",
 				],
 				notes: ["「Save」は下書きの保存です。「Publish」を押すまで、お客さまには見えません。"],
 			},
@@ -47,7 +47,7 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 					"日付、時間、料金をクリックすると、その項目の入力画面が別のタブで開きます。",
 					"写真をクリックすると、入れかえやアップロードができます。",
 					"リンクやボタンの文字は、Edit mode のあいだはクリックすると編集になります。ふつうに見てまわるときはオフにしてください。",
-					"上のメニューと一番下のフッターは、ページ上では編集できません。Page texts で検索してなおします。",
+					"上のメニューと一番下のフッターは、ページ上では編集できません。Pages の Shared texts か、Buttons and labels でなおします。",
 				],
 			},
 			{
@@ -77,6 +77,7 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 					"「Times」で時刻やレッスン名を、「Dance styles」でダンスの種類をなおします。",
 					"「Weeks」は第何週に開催するかです。空欄なら毎週になります。",
 					"「Prices」で、その夜に使う料金のグループを選びます。金額そのものは Prices でなおします。",
+					"料金表に出るレッスンの時間は、ここから自動で作られます。",
 				],
 				notes: ["項目のない曜日は、カレンダーでは定休日になります。"],
 			},
@@ -98,7 +99,7 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 					"Prices を開き、変えたい料金を選びます。",
 					"「Amount」の数字をなおして公開します。同じ料金を使うすべてのページに反映されます。",
 				],
-				notes: ["文章の中に書かれた金額(FAQ の答えなど)は自動では変わりません。Page texts と FAQ で、金額を検索してなおしてください。"],
+				notes: ["文章の中に書かれた金額(FAQ の答えなど)は自動では変わりません。Pages と FAQ で、その文をなおしてください。"],
 			},
 			{
 				id: "faq",
@@ -111,14 +112,30 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 			},
 			{
 				id: "texts",
-				title: "ページの文章と連絡先",
+				title: "ページの文章を変える",
+				lead: "Pages には、ページごとにひとつずつ入力画面があります。文章はページに出てくる順に並んでいます。",
 				steps: [
-					"Page texts の検索欄に、なおしたい文の一部を入力します。",
-					"項目を開いて書きかえ、公開します。「Where it shows」に表示場所が書いてあります。",
-					"英語の文章は、一覧の上の言語を EN に切りかえてから同じようにします。",
+					"Pages から、なおしたいページ(Home、Lessons など)を選び、項目を開きます。",
+					"文章を書きかえて公開します。",
+					"箇条書きや手順は一覧になっています。「Add row」で行を足し、「×」で消し、矢印で順番を変えられます。",
+					"英語は、右側の「Translations」で EN を開いて同じようにします。",
+				],
+				notes: [
+					"行を足したり消したりするときは、日本語と英語の両方でおこなってください。片方にしかない行は、もう片方のページにもその言語のまま表示されます。",
+					"いくつかのページで使う文章は「Shared texts」に入っています。",
+					"ボタンやフォームの短い文言は「Buttons and labels」にあります。ふだんは変える必要はありません。",
 					"電話番号とメールは Contact details でなおします。Instagram などのSNSは、管理者が Settings › Social で設定します。",
 				],
-				notes: ["「ID」の欄は変えないでください。サイトがその文章を見つけるための目印です。"],
+			},
+			{
+				id: "news",
+				title: "お知らせを書く",
+				steps: [
+					"News を開き、「Add New」を押します。",
+					"タイトル、一行紹介、本文を入力します。本文には見出し、箇条書き、リンク、写真を入れられます。",
+					"「Save draft」のあと「Preview」で確認し、「Publish」で公開します。",
+				],
+				notes: ["公開した記事は /news に並び、新しい3件はトップページにも表示されます。", "英語版がない記事は、英語ページにも日本語のまま表示されます。"],
 			},
 			{
 				id: "photos",
@@ -156,7 +173,7 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				steps: [
 					"Open the dashboard (/_emdash/admin) and sign in with your fingerprint or face. There is no password.",
 					"You can switch the dashboard to Japanese on the sign-in page or under Settings.",
-					"The left menu lists what you can change: Events, Weekly schedule, Calendar changes, Prices, FAQ, Page texts, Photos and Contact details.",
+					"The left menu lists what you can change: Events, Weekly schedule, Calendar changes, Prices, FAQ, News, Photos, Pages and Contact details.",
 				],
 				notes: ["Save keeps a draft. Visitors see nothing until you press Publish."],
 			},
@@ -173,7 +190,7 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 					"Clicking a date, a time or a price opens its form in another tab.",
 					"Clicking a photo lets you replace it or upload a new one.",
 					"While Edit mode is on, clicking a link or a button edits its label. Turn it off to browse normally.",
-					"The top menu and the footer cannot be edited on the page. Search for their words under Page texts.",
+					"The top menu and the footer cannot be edited on the page. Change them under Pages › Shared texts or under Buttons and labels.",
 				],
 			},
 			{
@@ -203,6 +220,7 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 					"Change the times and class names under Times, and the styles under Dance styles.",
 					"Weeks says which weeks of the month it runs on. Leave it empty for every week.",
 					"Prices picks which group of prices applies that night. The amounts themselves are under Prices.",
+					"The class times in the price tables are made from these entries automatically.",
 				],
 				notes: ["A weekday with no entry shows as closed on the calendar."],
 			},
@@ -224,7 +242,7 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 					"Open Prices and pick the price.",
 					"Change the Amount and publish. Every page that uses that price follows.",
 				],
-				notes: ["Amounts written inside sentences, such as FAQ answers, do not follow. Search for the amount under Page texts and FAQ and change it there."],
+				notes: ["Amounts written inside sentences, such as FAQ answers, do not follow. Change those sentences under Pages and FAQ."],
 			},
 			{
 				id: "faq",
@@ -237,14 +255,30 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 			},
 			{
 				id: "texts",
-				title: "Page texts and contact details",
+				title: "Change the text of a page",
+				lead: "Pages has one form per page, with its texts in the order they appear.",
 				steps: [
-					"Under Page texts, type part of the sentence into the search box.",
-					"Open the entry, rewrite it and publish. Where it shows tells you where the text appears.",
-					"For English, switch the language at the top of the list to EN and do the same.",
+					"Under Pages, pick the page (Home, Lessons and so on) and open its entry.",
+					"Rewrite the text and publish.",
+					"Bullets and steps are lists: Add row adds one, × removes one, and the arrows change the order.",
+					"For English, open EN under Translations on the right and do the same.",
+				],
+				notes: [
+					"Add or remove a row in both languages. A row that exists in one language only shows on the other page too, in that language.",
+					"Texts used on several pages are under Shared texts.",
+					"The short words on buttons and forms are under Buttons and labels. They rarely need changing.",
 					"Phone and email are under Contact details. Instagram and the other social accounts are set by an admin under Settings › Social.",
 				],
-				notes: ["Leave the ID field as it is. The site uses it to find the text."],
+			},
+			{
+				id: "news",
+				title: "Write a news post",
+				steps: [
+					"Open News and press Add New.",
+					"Enter a title, a one-line summary and the text. The text can have headings, bullets, links and photos.",
+					"Save draft, check it with Preview, then Publish.",
+				],
+				notes: ["A published post appears under /news, and the three newest show on the home page.", "A post with no English version shows in Japanese on the English pages too."],
 			},
 			{
 				id: "photos",

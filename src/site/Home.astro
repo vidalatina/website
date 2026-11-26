@@ -11,6 +11,7 @@ import { createSchedule } from "@/data/schedule";
 import { site, venues } from "@/data/site";
 import type { Lang, Night } from "@/data/types";
 import { loadEvents } from "@/lib/events";
+import { loadNews } from "@/lib/news";
 import { addDays, href, parseDay, t, todayInOsaka } from "@/lib/format";
 import Site from "@/layouts/Site.astro";
 import { EventCarouselView } from "@/site/islands/EventCarouselView";
@@ -41,6 +42,9 @@ const month = parseDay(today).getUTCMonth() + 1;
 const monthNights = getMonth(year, month);
 
 const nextEvents = upcomingEvents(events, today, 4);
+// The newest posts, once the studio has written any.
+const news = await loadNews(lang, 3);
+const newsText = viewTexts.news[lang];
 const toEvent = eventHref(lang);
 // Only the photos the carousel's cards use, to keep the island's props small.
 const eventPhotos = Object.fromEntries(
@@ -171,6 +175,43 @@ const figures = [
 			className="mt-12 hidden sm:mt-16 sm:flex"
 		/>
 	</section>
+
+	{
+		news.length ? (
+			<section aria-labelledby="news-title" class="shell pb-16 sm:pb-28">
+				<div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+					<h2 id="news-title" class="font-display text-4xl leading-[1.05] text-balance sm:text-6xl">
+						{newsText.homeTitle}
+					</h2>
+					<a
+						href={h("/news")}
+						class="border-cream/40 hover:border-cream hover:bg-cream hover:text-background focus-visible:ring-ring/50 inline-flex min-h-11 items-center rounded-full border px-5 text-sm font-medium transition-colors focus-visible:ring-[3px] focus-visible:outline-none"
+					>
+						{newsText.all}
+					</a>
+				</div>
+				<ul role="list" class="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-3">
+					{news.map((post) => (
+						<li class="bg-wine-deep flex flex-col gap-3 rounded-[1.5rem] p-6">
+							<h3 class="font-display text-2xl leading-[1.15] text-balance [word-break:auto-phrase]" lang={post.lang}>
+								<a
+									href={h(`/news/${post.slug}`)}
+									class="focus-visible:ring-ring/50 rounded-sm underline-offset-4 hover:underline focus-visible:ring-[3px] focus-visible:outline-none"
+								>
+									{post.title}
+								</a>
+							</h3>
+							{post.summary ? (
+								<p class="text-foreground/85 text-base text-pretty" lang={post.lang}>
+									{post.summary}
+								</p>
+							) : null}
+						</li>
+					))}
+				</ul>
+			</section>
+		) : null
+	}
 
 	<Places
 		lang={lang}

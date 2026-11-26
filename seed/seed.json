@@ -1445,6 +1445,51 @@
 			]
 		},
 		{
+			"slug": "news",
+			"label": "News",
+			"labelSingular": "Post",
+			"description": "お知らせやブログ記事です。見出し、写真、リンクを自由に入れられます。公開すると /news に並びます。 / News and blog posts, with headings, photos and links as you like. A published post appears under /news.",
+			"icon": "newspaper",
+			"urlPattern": "/news/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"scheduling",
+				"search",
+				"seo"
+			],
+			"titleField": "title",
+			"sortOrder": 6,
+			"fields": [
+				{
+					"slug": "title",
+					"label": "タイトル / Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "cover",
+					"label": "写真 / Cover photo",
+					"type": "image",
+					"translatable": false
+				},
+				{
+					"slug": "summary",
+					"label": "一行紹介 / One-line summary",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "body",
+					"label": "本文 / Text",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		},
+		{
 			"slug": "photos",
 			"label": "Photos",
 			"labelSingular": "Photo",
@@ -3420,6 +3465,54 @@
 					"label": "Other",
 					"type": "string",
 					"searchable": true
+				},
+				{
+					"slug": "title_2",
+					"label": "Title",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "lead_2",
+					"label": "Lead",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "empty",
+					"label": "Empty",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "back",
+					"label": "Back",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "home_title",
+					"label": "Home title",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "all",
+					"label": "All",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "other_language",
+					"label": "Other language",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "preview",
+					"label": "Preview",
+					"type": "text",
+					"searchable": true
 				}
 			]
 		},
@@ -3489,70 +3582,6 @@
 					"type": "text",
 					"required": true,
 					"searchable": true
-				},
-				{
-					"slug": "place",
-					"label": "表示される場所 / Where it shows",
-					"type": "string",
-					"translatable": false,
-					"searchable": true
-				},
-				{
-					"slug": "key",
-					"label": "ID(変更しないでください) / ID (do not change)",
-					"type": "string",
-					"required": true,
-					"indexed": true,
-					"translatable": false
-				}
-			]
-		},
-		{
-			"slug": "texts",
-			"label": "Page texts",
-			"labelSingular": "Text",
-			"description": "各ページの文章です。直したい文を検索して書きかえてください。英語は右上の言語を EN に切りかえます。 / The sentences on each page. Search for the one you want to change and rewrite it. Switch the language to EN for the English.",
-			"icon": "text-aa",
-			"supports": [
-				"drafts",
-				"revisions",
-				"search"
-			],
-			"titleField": "text",
-			"admin": {
-				"listColumns": [
-					"page",
-					"place"
-				]
-			},
-			"sortOrder": 5,
-			"fields": [
-				{
-					"slug": "text",
-					"label": "テキスト / Text",
-					"type": "text",
-					"required": true,
-					"searchable": true
-				},
-				{
-					"slug": "page",
-					"label": "ページ / Page",
-					"type": "select",
-					"translatable": false,
-					"indexed": true,
-					"validation": {
-						"options": [
-							"home",
-							"schedule",
-							"lessons",
-							"events",
-							"rental",
-							"about",
-							"access",
-							"first-time",
-							"site"
-						]
-					}
 				},
 				{
 					"slug": "place",
@@ -8353,7 +8382,15 @@
 					"home": "ホームへ",
 					"schedule": "スケジュール",
 					"events": "イベント",
-					"other": "English home page"
+					"other": "English home page",
+					"title_2": "お知らせ",
+					"lead_2": "スタジオからのお知らせや、イベントのレポートを載せています。",
+					"empty": "まだお知らせはありません。",
+					"back": "お知らせ一覧へ",
+					"home_title": "お知らせ",
+					"all": "すべてのお知らせ",
+					"other_language": "この記事は英語で書かれています。",
+					"preview": "プレビュー:保存された内容を表示しています。公開されるまで、お客さまには見えません。"
 				}
 			},
 			{
@@ -8406,7 +8443,15 @@
 					"home": "Home",
 					"schedule": "Schedule",
 					"events": "Events",
-					"other": "日本語のホームページ"
+					"other": "日本語のホームページ",
+					"title_2": "News",
+					"lead_2": "News from the studio and notes from our events.",
+					"empty": "Nothing has been posted yet.",
+					"back": "All news",
+					"home_title": "News",
+					"all": "All news",
+					"other_language": "This post is written in Japanese.",
+					"preview": "Preview: this is the saved version. Visitors do not see it until it is published."
 				}
 			}
 		],

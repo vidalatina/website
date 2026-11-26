@@ -1,11 +1,8 @@
 ---
 import { EventDetail } from "@/components/vl/events";
-import { getEmDashEntry } from "emdash";
-import { findEvent } from "@/data/events";
 import { site, venues } from "@/data/site";
 import type { Lang } from "@/data/types";
-import { type EventRecord, toEvents } from "@/lib/event-records";
-import { loadEvents } from "@/lib/events";
+import type { EventPageData } from "@/lib/events";
 import { href, t } from "@/lib/format";
 import Site from "@/layouts/Site.astro";
 import NotFound from "@/site/NotFound.astro";
@@ -13,31 +10,12 @@ import { ticketContact } from "@/site/shared";
 
 interface Props {
 	lang: Lang;
-	slug: string;
+	/** Loaded by the route, which also sets the 404 status. */
+	page: EventPageData;
 }
 
-const { lang, slug } = Astro.props;
-const { events, photoFor } = await loadEvents();
-let event = findEvent(events, slug);
-let photo = event ? photoFor(event) : undefined;
-
-// A preview link from the dashboard shows the entry as it is saved, published or not. EmDash checks the
-// link's signature, and only then does getEmDashEntry() hand over a draft.
-let isPreview = false;
-if (Astro.url.searchParams.has("_preview")) {
-	const { entry, isPreview: valid } = await getEmDashEntry("events", slug, { locale: lang });
-	if (entry && valid) {
-		const draft = toEvents([entry.data as unknown as EventRecord]);
-		const previewed = draft.events[0];
-		if (previewed) {
-			isPreview = true;
-			// Keep the published flyer when the draft does not bring its own.
-			photo = draft.photos[0] ?? (event ? photoFor(event) : undefined);
-			event = previewed;
-		}
-	}
-}
-if (!event) Astro.response.status = 404;
+const { lang, page } = Astro.props;
+const { event, photo, isPreview } = page;
 const sellsOnline = event?.prices.some((tier) => tier.payUrl) ?? false;
 
 const str = {

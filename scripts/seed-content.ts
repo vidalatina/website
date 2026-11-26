@@ -382,6 +382,25 @@ const pageEntries = Object.fromEntries(
 	]),
 );
 
+const newsCollection = {
+	slug: "news",
+	label: "News",
+	labelSingular: "Post",
+	description:
+		"お知らせやブログ記事です。見出し、写真、リンクを自由に入れられます。公開すると /news に並びます。 / News and blog posts, with headings, photos and links as you like. A published post appears under /news.",
+	icon: "newspaper",
+	urlPattern: "/news/{slug}",
+	supports: ["drafts", "revisions", "preview", "scheduling", "search", "seo"],
+	titleField: "title",
+	sortOrder: 6,
+	fields: [
+		{ slug: "title", label: "タイトル / Title", type: "string", required: true, searchable: true },
+		{ slug: "cover", label: "写真 / Cover photo", type: "image", translatable: false },
+		{ slug: "summary", label: "一行紹介 / One-line summary", type: "text", searchable: true },
+		{ slug: "body", label: "本文 / Text", type: "portableText", searchable: true },
+	],
+};
+
 const photosCollection = {
 	slug: "photos",
 	label: "Photos",
@@ -493,6 +512,7 @@ const ours = [
 	changesCollection,
 	pricesCollection,
 	faqCollection,
+	newsCollection,
 	photosCollection,
 	...pageCollections,
 	detailsCollection,
@@ -512,7 +532,8 @@ seed.collections = [
 	...ours,
 	// The template's demo pages stay out of the editors' way.
 	...seed.collections
-		.filter((c: { slug: string }) => !ours.some((own) => own.slug === c.slug))
+		// "texts" was the earlier, one-entry-per-sentence list that the page forms replaced.
+		.filter((c: { slug: string }) => c.slug !== "texts" && !ours.some((own) => own.slug === c.slug))
 		.map((c: { slug: string }) => (c.slug === "pages" ? { ...c, hidden: true } : c)),
 ];
 // The template's demo pages (a fictional company) would be public at /pricing and /contact.

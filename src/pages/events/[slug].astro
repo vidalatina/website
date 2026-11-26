@@ -1,7 +1,10 @@
 ---
+import { loadEventPage } from "@/lib/events";
 import View from "../../site/EventPage.astro";
 
-const { slug } = Astro.params;
+const { slug = "" } = Astro.params;
+const page = await loadEventPage(slug, "ja", Astro.url);
+if (!page.event) Astro.response.status = 404;
 ---
 
-<View lang="ja" slug={slug ?? ""} />
+<View lang="ja" page={page} />

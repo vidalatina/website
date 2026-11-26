@@ -1,0 +1,74 @@
+import { getEmDashCollection } from "emdash";
+import type { Lang } from "@/data/types";
+import { imageSrc } from "@/lib/event-records";
+
+export interface NewsItem {
+	slug: string;
+	title: string;
+	summary: string;
+	/** ISO date of publication, in Osaka time. */
+	date?: string;
+	cover?: { src: string; width: number; height: number; alt: string };
+	/** The language the post is written in, when it is not the page's. */
+	lang: Lang;
+}
+
+interface NewsRecord {
+	slug: string | null;
+	locale: string;
+	translationGroup: string;
+	title: string;
+	summary?: string | null;
+	cover?: { src?: string; alt?: string; width?: number; height?: number; meta?: { storageKey?: unknown } } | null;
+	publishedAt?: Date | string | null;
+}
+
+const day = (value: Date | string | null | undefined) =>
+	value ? new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo" }).format(new Date(value)) : undefined;
+
+/** The cover photo of a post in the shape the pages draw. */
+export function coverOf(record: Pick<NewsRecord, "cover" | "title">) {
+	const src = record.cover ? imageSrc(record.cover) : undefined;
+	if (!record.cover || !src) return undefined;
+	return { src, width: record.cover.width ?? 1600, height: record.cover.height ?? 1000, alt: record.cover.alt || record.title };
+}
+
+/**
+ * The published posts, newest first. A post written in one language only shows on both sites,
+ * as events do; one with a translation shows in the page's language.
+ */
+export async function loadNews(lang: Lang, limit = 50): Promise<NewsItem[]> {
+	try {
+		const lists = await Promise.all(
+			(["ja", "en"] as const).map((locale) =>
+				getEmDashCollection("news" as never, { locale, status: "published", orderBy: { published_at: "desc" }, limit }),
+			),
+		);
+		const records = lists.flatMap((list) => list.entries.map((entry) => entry.data as unknown as NewsRecord));
+		const groups = new Map<string, Partial<Record<Lang, NewsRecord>>>();
+		for (const record of records) {
+			if (!record.slug || (record.locale !== "ja" && record.locale !== "en")) continue;
+			groups.set(record.translationGroup, { ...groups.get(record.translationGroup), [record.locale]: record });
+		}
+		return [...groups.values()]
+			.flatMap((group) => {
+				const record = group[lang] ?? group.ja ?? group.en;
+				if (!record?.slug) return [];
+				return [
+					{
+						slug: record.slug,
+						title: record.title,
+						summary: record.summary?.trim() ?? "",
+						date: day(record.publishedAt),
+						cover: coverOf(record),
+						lang: record.locale as Lang,
+					},
+				];
+			})
+			.sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))
+			.slice(0, limit);
+	} catch {
+		// A site without the News list yet simply has no posts.
+		return [];
+	}
+}

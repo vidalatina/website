@@ -320,4 +320,26 @@ export const viewTexts = {
 			partyStyles: "Salsa, bachata, Brazilian zouk or kizomba",
 		},
 	},
+	news: {
+		ja: {
+			title: "お知らせ",
+			lead: "スタジオからのお知らせや、イベントのレポートを載せています。",
+			empty: "まだお知らせはありません。",
+			back: "お知らせ一覧へ",
+			homeTitle: "お知らせ",
+			all: "すべてのお知らせ",
+			otherLanguage: "この記事は英語で書かれています。",
+			preview: "プレビュー:保存された内容を表示しています。公開されるまで、お客さまには見えません。",
+		},
+		en: {
+			title: "News",
+			lead: "News from the studio and notes from our events.",
+			empty: "Nothing has been posted yet.",
+			back: "All news",
+			homeTitle: "News",
+			all: "All news",
+			otherLanguage: "This post is written in Japanese.",
+			preview: "Preview: this is the saved version. Visitors do not see it until it is published.",
+		},
+	},
 };

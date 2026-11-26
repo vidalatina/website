@@ -1,0 +1,83 @@
+---
+import { PortableText } from "emdash/ui";
+import type { Lang } from "@/data/types";
+import { viewTexts } from "@/data/view-texts";
+import { formatDay, href } from "@/lib/format";
+import { coverOf } from "@/lib/news";
+import Site from "@/layouts/Site.astro";
+import NotFound from "@/site/NotFound.astro";
+
+interface Props {
+	lang: Lang;
+	slug: string;
+	/** Looked up by the route, which also sets the 404 status. */
+	entry: { data: unknown; edit?: unknown } | null;
+	isPreview: boolean;
+}
+
+const { lang, slug, entry, isPreview } = Astro.props;
+const str = viewTexts.news[lang];
+
+const post = entry?.data as
+	| { title: string; summary?: string | null; body?: unknown; cover?: Parameters<typeof coverOf>[0]["cover"]; publishedAt?: Date | null; locale?: string }
+	| undefined;
+const cover = post ? coverOf({ cover: post.cover, title: post.title }) : undefined;
+const date = post?.publishedAt ? new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo" }).format(new Date(post.publishedAt)) : undefined;
+const when = date ? (lang === "ja" ? `${date.slice(0, 4)}年${formatDay(date, lang)}` : `${formatDay(date, lang)} ${date.slice(0, 4)}`) : undefined;
+const written: Lang = post?.locale === "en" ? "en" : post?.locale === "ja" ? "ja" : lang;
+const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
+---
+
+{
+	entry && post ? (
+		<Site lang={lang} path={`/news/${slug}`} title={post.title} description={post.summary ?? undefined} image={cover?.src}>
+			{isPreview ? (
+				<p role="status" class="bg-cream text-background px-5 py-3 text-center text-sm font-medium">
+					{str.preview}
+				</p>
+			) : null}
+			<article class="shell pt-8 pb-20 sm:pt-12 sm:pb-28" lang={written}>
+				<a
+					href={href("/news", lang)}
+					lang={lang}
+					class="text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 inline-flex min-h-11 items-center rounded-sm text-sm underline-offset-4 hover:underline focus-visible:ring-[3px] focus-visible:outline-none"
+				>
+					{str.back}
+				</a>
+				<header class="mt-4 max-w-4xl">
+					{when ? <p class="text-muted-foreground text-sm tabular-nums">{when}</p> : null}
+					<h1
+						class="font-display mt-3 text-[clamp(2.5rem,6vw,5rem)] leading-[1.05] text-balance [word-break:auto-phrase]"
+						{...edit?.title}
+					>
+						{post.title}
+					</h1>
+					{post.summary ? (
+						<p class="text-foreground/85 mt-6 max-w-[40rem] text-lg text-pretty sm:text-xl" {...edit?.summary}>
+							{post.summary}
+						</p>
+					) : null}
+					{written !== lang ? (
+						<p class="text-muted-foreground mt-4 text-sm" lang={lang}>
+							{str.otherLanguage}
+						</p>
+					) : null}
+				</header>
+				{cover ? (
+					<img
+						src={cover.src}
+						width={cover.width}
+						height={cover.height}
+						alt={cover.alt}
+						class="mt-10 max-h-[70svh] w-full rounded-[1.75rem] object-cover"
+					/>
+				) : null}
+				<div class="vl-prose mt-10 max-w-[42rem]" {...edit?.body}>
+					<PortableText value={(post.body ?? []) as never} />
+				</div>
+			</article>
+		</Site>
+	) : (
+		<NotFound lang={lang} />
+	)
+}

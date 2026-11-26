@@ -1,0 +1,13 @@
+---
+import { getEmDashEntry } from "emdash";
+import View from "../../../site/NewsPost.astro";
+
+// Looked up here, not in the view: the 404 status has to be set before the page starts to stream.
+// A post without a translation is shown in the language it was written in. A preview link from the
+// dashboard shows a draft: EmDash checks the link, and only then hands the draft over.
+const { slug = "" } = Astro.params;
+const { entry, isPreview } = slug ? await getEmDashEntry("news" as never, slug, { locale: "en" }) : { entry: null, isPreview: false };
+if (!entry) Astro.response.status = 404;
+---
+
+<View lang="en" slug={slug} entry={entry} isPreview={isPreview} />

@@ -118,6 +118,22 @@ export interface Photo {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface New {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  cover?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  summary?: string;
+  body?: PortableTextBlock[];
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface PageHome {
   id: string;
   slug: string | null;
@@ -480,6 +496,14 @@ export interface PageSite {
   schedule?: string;
   events?: string;
   other?: string;
+  title_2?: string;
+  lead_2?: string;
+  empty?: string;
+  back?: string;
+  home_title?: string;
+  all?: string;
+  other_language?: string;
+  preview?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -690,6 +714,7 @@ declare module "emdash" {
     prices: Price;
     faq: Faq;
     photos: Photo;
+    news: New;
     page_home: PageHome;
     page_schedule: PageSchedule;
     page_lessons: PageLesson;
