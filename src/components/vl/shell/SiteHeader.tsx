@@ -39,12 +39,19 @@ export const currentState = (path: string, currentPath: string) => {
 const focusRing =
 	"outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
-/** The round "Vida Latina, est. 2002" seal, drawn in the current text colour. */
+/**
+ * The round "Vida Latina, est. 2002" seal, drawn in the current text colour. When a logo is set in the
+ * dashboard (`data-custom-logo` on the page), that image is shown as it is instead.
+ */
 export function LogoMark({ className }: { className?: string }) {
 	return (
 		<span
 			aria-hidden="true"
-			className={cn("inline-block shrink-0 bg-current [mask:url(/logo.svg)_center/contain_no-repeat]", className)}
+			className={cn(
+				"inline-block shrink-0 bg-current [mask:url(/logo.svg)_center/contain_no-repeat]",
+				"[html[data-custom-logo]_&]:[background:var(--vl-logo)_center/contain_no-repeat] [html[data-custom-logo]_&]:[mask:none]",
+				className,
+			)}
 		/>
 	);
 }

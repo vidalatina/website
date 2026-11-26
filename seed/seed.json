@@ -11,7 +11,12 @@
 		"seo": {
 			"titleSeparator": "—"
 		},
-		"timezone": "Asia/Tokyo"
+		"timezone": "Asia/Tokyo",
+		"social": {
+			"instagram": "https://www.instagram.com/vidalatinajapan/",
+			"facebook": "https://www.facebook.com/vidalatina.osaka.japan",
+			"youtube": "https://www.youtube.com/@VidaLatinaLive"
+		}
 	},
 	"blockTypes": [
 		{

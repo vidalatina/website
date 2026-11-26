@@ -1,4 +1,5 @@
 import { env } from "cloudflare:workers";
+import { getSiteSettings } from "emdash";
 import { applyContent, changedLabels, registry, type SavedContent, type SavedText } from "@/content/registry";
 import { faq, type FaqGroup, type FaqItem } from "@/data/faq";
 import { type CalendarChange, changeKinds, priceGroupNames, type RegularNight, weekdays } from "@/data/schedule";
@@ -218,6 +219,27 @@ let photoEntries: Record<string, string> = {};
 export const getPhotoEntries = () =>
 	Object.fromEntries(registry.photos.flatMap((leaf) => (photoEntries[leaf.key] ? [[leaf.photo.src, photoEntries[leaf.key]]] : [])));
 
+export interface Branding {
+	/** A logo set under Settings › General. Without one the site draws its own seal. */
+	logo?: string;
+	favicon?: { url: string; type?: string };
+}
+let branding: Branding = {};
+/** The logo and favicon chosen in the dashboard's settings, as of the last sync. */
+export const getBranding = () => branding;
+
+async function loadBranding(): Promise<Branding> {
+	try {
+		const settings = await getSiteSettings();
+		return {
+			...(settings.logo?.url ? { logo: settings.logo.url } : {}),
+			...(settings.favicon?.url ? { favicon: { url: settings.favicon.url, type: settings.favicon.contentType } } : {}),
+		};
+	} catch {
+		return {};
+	}
+}
+
 let calendarChanges: CalendarChange[] = [];
 /** The one-off calendar changes saved in the dashboard, as of the last `syncContent()`. */
 export const getCalendarChanges = () => calendarChanges;
@@ -345,13 +367,14 @@ let syncedAt = 0;
 export async function syncContent({ fresh = false, drafts = false } = {}) {
 	if (!fresh && !drafts && Date.now() - syncedAt < KEEP_MS) return;
 	try {
-		const { saved, questions, changes, regular, rows: read, photoIds } = await load(drafts);
+		const [{ saved, questions, changes, regular, rows: read, photoIds }, brand] = await Promise.all([load(drafts), loadBranding()]);
 		applyContent(saved);
 		applyFaq(questions);
 		labels = changedLabels(saved);
 		calendarChanges = changes;
 		regularNights = regular;
 		lastRows = read;
+		branding = brand;
 		editables = undefined;
 		entryIds = undefined;
 		photoEntries = photoIds;

@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { pages, registry, slugOf } from "../src/content/registry";
 import { startingEvents as events } from "../src/data/events";
 import { faq } from "../src/data/faq";
+import { site } from "../src/data/site";
 import { changeKinds, priceGroupNames, startingRegularNights, weekdays } from "../src/data/schedule";
 import type { Lang, VLEvent } from "../src/data/types";
 
@@ -442,7 +443,14 @@ const ours = [
 ];
 const seed = JSON.parse(readFileSync(seedPath, "utf8"));
 seed.defaultLocale = "ja";
-seed.settings = { ...seed.settings, title: "Vida Latina", tagline: undefined, timezone: "Asia/Tokyo" };
+seed.settings = {
+	...seed.settings,
+	title: "Vida Latina",
+	tagline: undefined,
+	timezone: "Asia/Tokyo",
+	// So Settings › Social is not blank. The pages take these links from Contact details.
+	social: { instagram: site.instagram.url, facebook: site.facebook.url, youtube: site.youtube.url },
+};
 seed.collections = [
 	...ours,
 	// The template's demo pages stay out of the editors' way.
