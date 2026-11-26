@@ -5,7 +5,7 @@ import { GroupPrices, type GroupPriceGroup } from "@/components/vl/pricing";
 import { StyleLegend } from "@/components/vl/schedule/StyleLegend";
 import { groupPrices } from "@/data/prices";
 import { getCalendarChanges, getRegularNights } from "@/content/sync";
-import { createSchedule } from "@/data/schedule";
+import { createSchedule, scheduleRows } from "@/data/schedule";
 import { venues } from "@/data/site";
 import type { DanceStyle, Lang } from "@/data/types";
 import { loadEvents } from "@/lib/events";
@@ -36,7 +36,7 @@ const styleOrder: DanceStyle[] = ["salsa", "bachata", "zouk", "kizomba", "social
 const used = new Set([...monthNights, ...weekNights].flatMap((n) => n.styles));
 const styles = styleOrder.filter((s) => used.has(s));
 
-const rows: GroupPriceGroup[] = groupPrices.map((row) => ({
+const rows: GroupPriceGroup[] = scheduleRows(groupPrices, getRegularNights()).map((row) => ({
 	id: row.id,
 	// Hotel nights name the hotel, since the day alone does not say where.
 	title:

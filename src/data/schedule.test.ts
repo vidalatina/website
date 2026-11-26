@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { findEvent, startingEvents } from "@/data/events";
-import { createSchedule, startingRegularNights } from "@/data/schedule";
+import { groupPrices } from "@/data/prices";
+import { createSchedule, scheduleRows, startingRegularNights } from "@/data/schedule";
 import type { Night } from "@/data/types";
 
 const { getMonth, getNight, getNights } = createSchedule(startingEvents);
@@ -232,6 +233,26 @@ describe("outside November and December 2026", () => {
 		expect(night("2027-01-08")).toMatchObject({ venue: "w-osaka", status: "open" });
 		expect(night("2027-01-08").title.en).toContain("Vol.23");
 		expect(night("2027-01-08").slots).toEqual(night("2027-01-01").slots);
+	});
+
+	test("the price tables take their times from the weekly schedule", () => {
+		const regular = startingRegularNights();
+		const rows = Object.fromEntries(scheduleRows(groupPrices, regular).map((row) => [row.id, row]));
+		expect(rows.tuesday?.times).toEqual({ ja: "19:00〜23:00", en: "19:00 to 23:00" });
+		// Wednesday's second class alternates by week, so both are named.
+		expect(rows.wednesday?.times.en).toBe("19:00 Zouk, 20:00 Salsa On1 or Bachata, 21:00 to 23:00 Party");
+		expect(rows.wednesday?.times.ja).toBe("19:00 ズーク/20:00 サルサ(On1)またはバチャータ/21:00〜23:00 パーティー");
+		expect(rows.wednesday?.styles).toEqual(expect.arrayContaining(["zouk", "salsa", "bachata"]));
+		expect(rows.moxy?.times.en).toContain("19:30 Beginner bachata");
+		expect(rows.friday?.tiers).toBe(groupPrices.find((row) => row.id === "friday")?.tiers);
+
+		// A changed class time shows in the table.
+		const later = regular.map((night) =>
+			night.weekday === 4 ? { ...night, slots: night.slots.map((slot) => (slot.kind === "lesson" ? { ...slot, start: "19:45" } : slot)) } : night,
+		);
+		expect(scheduleRows(groupPrices, later).find((row) => row.id === "thursday")?.times.en).toMatch(/^19:45 /);
+		// With no weekly schedule in the dashboard, the rows are the ones in the code.
+		expect(scheduleRows(groupPrices, [])).toEqual(groupPrices);
 	});
 
 	test("getNights and getMonth return consecutive days", () => {

@@ -1,4 +1,6 @@
 ---
+import { getRegularNights } from "@/content/sync";
+import { scheduleRows } from "@/data/schedule";
 import { viewTexts } from "@/data/view-texts";
 import { PrivateLessonForm } from "@/components/vl/contact/PrivateLessonForm";
 import { CallToAction } from "@/components/vl/content/CallToAction";
@@ -52,7 +54,7 @@ const text = {
 };
 
 const drinkOnly = "Includes one drink";
-const allRows: (GroupPriceGroup & { hotel: boolean })[] = groupPrices.map((row) => {
+const allRows: (GroupPriceGroup & { hotel: boolean })[] = scheduleRows(groupPrices, getRegularNights()).map((row) => {
 	const hotel = row.venue !== "studio";
 	return {
 		hotel,

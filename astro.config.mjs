@@ -93,11 +93,6 @@ export default defineConfig({
 			...(process.env.EMDASH_NO_MEDIA ? {} : { storage: r2({ binding: "MEDIA" }) }),
 			// Row editors for the event times and prices.
 			plugins: [fieldKitPlugin()],
-			// Keep the dashboard's sidebar to what the studio uses. The pages still open from their address.
-			// "calendar" is EmDash's publishing calendar, which would be mistaken for the class schedule.
-			admin: {
-				hiddenNavItems: ["calendar", "comments", "menus", "redirects", "widgets", "sections", "bylines", "import"],
-			},
 			// Updating EmDash is the developer's job; editors do not need the notice.
 			updateCheck: false,
 		}),

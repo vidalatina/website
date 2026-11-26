@@ -102,22 +102,6 @@ export interface Faq {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
-export interface Text {
-  id: string;
-  slug: string | null;
-  status: string;
-  text: string;
-  page?: "home" | "schedule" | "lessons" | "events" | "rental" | "about" | "access" | "first-time" | "site";
-  place?: string;
-  key: string;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
 export interface Photo {
   id: string;
   slug: string | null;
@@ -134,12 +118,397 @@ export interface Photo {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface PageHome {
+  id: string;
+  slug: string | null;
+  status: string;
+  hero_headline?: string;
+  hero_lead?: string;
+  first_night_title?: string;
+  first_night_steps?: unknown;
+  places_title?: string;
+  places_intro?: string;
+  about_title?: string;
+  about_body?: string;
+  hire_title?: string;
+  hire_body?: string;
+  message_us?: string;
+  how_to_get?: string;
+  event_details?: string;
+  events_title?: string;
+  events_lead?: string;
+  all_events?: string;
+  gallery_title?: string;
+  about_link?: string;
+  press?: string;
+  hire_link?: string;
+  main?: string;
+  seated?: string;
+  standing?: string;
+  first_lead?: string;
+  studio_when?: string;
+  studio_hours?: string;
+  studio_body?: string;
+  studio_where?: string;
+  w_osaka_when?: string;
+  w_osaka_body?: string;
+  moxy_when?: string;
+  moxy_body?: string;
+  hotel_hours?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface PageSchedule {
+  id: string;
+  slug: string | null;
+  status: string;
+  group_prices_tuesday_day?: string;
+  group_prices_tuesday_title?: string;
+  group_prices_tuesday_note?: string;
+  group_prices_wednesday_day?: string;
+  group_prices_wednesday_title?: string;
+  group_prices_wednesday_note?: string;
+  group_prices_thursday_day?: string;
+  group_prices_thursday_title?: string;
+  group_prices_thursday_note?: string;
+  group_prices_friday_day?: string;
+  group_prices_friday_title?: string;
+  group_prices_friday_note?: string;
+  group_prices_saturday_day?: string;
+  group_prices_saturday_title?: string;
+  group_prices_saturday_note?: string;
+  group_prices_w_osaka_day?: string;
+  group_prices_w_osaka_title?: string;
+  group_prices_w_osaka_note?: string;
+  group_prices_moxy_day?: string;
+  group_prices_moxy_title?: string;
+  title?: string;
+  lead?: string;
+  legend?: string;
+  prices_title?: string;
+  prices_lead?: string;
+  events_title?: string;
+  events_body?: string;
+  events_link?: string;
+  lessons_link?: string;
+  prices_note?: string;
+  prices_caption?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface PageLesson {
+  id: string;
+  slug: string | null;
+  status: string;
+  title?: string;
+  intro?: string;
+  group_title?: string;
+  group_intro?: string;
+  private_title?: string;
+  private_intro?: string;
+  lesson_packs_pack_5_label?: string;
+  lesson_packs_pack_5_note?: string;
+  lesson_packs_pack_10_label?: string;
+  lesson_packs_pack_10_note?: string;
+  private_lesson_large_group?: string;
+  private_lesson_reasons?: unknown;
+  private_lesson_terms?: unknown;
+  private_styles?: unknown;
+  no_booking_title?: string;
+  no_booking_body?: string;
+  schedule?: string;
+  first_time?: string;
+  request_title?: string;
+  request_lead?: string;
+  videos_title?: string;
+  videos_lead?: string;
+  zouk?: string;
+  bachata?: string;
+  faq_title?: string;
+  cta_title?: string;
+  cta_body?: string;
+  cta_primary?: string;
+  price_note?: string;
+  caption?: string;
+  hotel_note?: string;
+  hotel_caption?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface PageEvent {
+  id: string;
+  slug: string | null;
+  status: string;
+  title?: string;
+  intro?: string;
+  hotel_nights_title?: string;
+  hotel_nights_intro?: string;
+  events_recurring_formats_open_stage_title?: string;
+  events_recurring_formats_open_stage_description?: string;
+  events_recurring_formats_potluck_title?: string;
+  events_recurring_formats_potluck_description?: string;
+  events_recurring_formats_ikigai_title?: string;
+  events_recurring_formats_ikigai_description?: string;
+  events_recurring_formats_hotel_nights_title?: string;
+  events_recurring_formats_hotel_nights_description?: string;
+  list_title?: string;
+  formats_title?: string;
+  formats_lead?: string;
+  cta_title?: string;
+  cta_body?: string;
+  cta_primary?: string;
+  cta_secondary?: string;
+  w_osaka_title?: string;
+  w_osaka_when?: string;
+  w_osaka_dress?: string;
+  moxy_title?: string;
+  moxy_when?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface PageRental {
+  id: string;
+  slug: string | null;
+  status: string;
+  headline?: string;
+  lead?: string;
+  enquire_title?: string;
+  enquire_body?: string;
+  enquire_checklist?: unknown;
+  hire_equipment?: unknown;
+  hire_rates_notes?: unknown;
+  hire_specs_main_room_label?: string;
+  hire_specs_main_room_value?: string;
+  hire_specs_dressing_room_label?: string;
+  hire_specs_dressing_room_value?: string;
+  hire_specs_seated_label?: string;
+  hire_specs_seated_value?: string;
+  hire_specs_standing_label?: string;
+  hire_specs_standing_value?: string;
+  hire_specs_floor_label?: string;
+  hire_specs_floor_value?: string;
+  hire_uses?: unknown;
+  party_package_title?: string;
+  party_package_summary?: string;
+  party_package_includes?: unknown;
+  party_package_days?: string;
+  title?: string;
+  gallery_title?: string;
+  rates_title?: string;
+  rates_lead?: string;
+  rooftop_title?: string;
+  rooftop_body?: string;
+  enquire_title_2?: string;
+  enquire_body_2?: string;
+  directly?: string;
+  faq_title?: string;
+  booking?: string;
+  label_short?: string;
+  label_half_day?: string;
+  label_full_day?: string;
+  specs_title?: string;
+  equipment_title?: string;
+  uses_title?: string;
+  main_room_size?: string;
+  dressing_room_size?: string;
+  dressing_room_note?: string;
+  seated_count?: string;
+  seated_note?: string;
+  standing_count?: string;
+  standing_note?: string;
+  party_styles?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface PageAbout {
+  id: string;
+  slug: string | null;
+  status: string;
+  title?: string;
+  story?: unknown;
+  mission_title?: string;
+  mission_body?: string;
+  team_title?: string;
+  team_members_lenny_name?: string;
+  team_members_lenny_role?: string;
+  team_members_lenny_bio?: string;
+  team_members_mio_name?: string;
+  team_members_mio_role?: string;
+  team_members_mio_bio?: string;
+  team_members_na_ko_name?: string;
+  team_members_na_ko_role?: string;
+  team_members_na_ko_bio?: string;
+  team_members_vida_latina_dancers_name?: string;
+  team_members_vida_latina_dancers_role?: string;
+  team_members_vida_latina_dancers_bio?: string;
+  timeline?: unknown;
+  press_0_outlet?: string;
+  press_0_scans_press_osaka_nichinichi_article_alt?: string;
+  press_0_scans_press_osaka_nichinichi_masthead_alt?: string;
+  press_1_outlet?: string;
+  press_2_outlet?: string;
+  press_2_note?: string;
+  press_3_outlet?: string;
+  press_3_note?: string;
+  lead?: string;
+  archive?: string;
+  videos_title?: string;
+  videos_lead?: string;
+  salsa?: string;
+  zouk?: string;
+  bachata?: string;
+  follow_title?: string;
+  follow_lead?: string;
+  cta_title?: string;
+  cta_body?: string;
+  cta_primary?: string;
+  cta_secondary?: string;
+  studio?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface PageAccess {
+  id: string;
+  slug: string | null;
+  status: string;
+  title?: string;
+  intro?: string;
+  directions_title?: string;
+  directions_steps?: unknown;
+  address?: string;
+  access?: string;
+  venues_studio_name?: string;
+  venues_w_osaka_name?: string;
+  venues_w_osaka_address?: string;
+  venues_moxy_honmachi_name?: string;
+  venues_moxy_honmachi_address?: string;
+  open_title?: string;
+  open_lead?: string;
+  closed?: string;
+  friday_note?: string;
+  schedule_link?: string;
+  contact_title?: string;
+  contact_lead?: string;
+  hotels_title?: string;
+  hotels_lead?: string;
+  map?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface PageFirstTime {
+  id: string;
+  slug: string | null;
+  status: string;
+  headline?: string;
+  lead?: string;
+  evening_title?: string;
+  evening_steps?: unknown;
+  wear_title?: string;
+  wear_body?: string;
+  languages_title?: string;
+  languages_body?: string;
+  paying_title?: string;
+  paying_body?: string;
+  faq_first_visit_title?: string;
+  faq_classes_title?: string;
+  faq_events_title?: string;
+  faq_venue_hire_title?: string;
+  evening_lead?: string;
+  practical_title?: string;
+  faq_title?: string;
+  cta_title?: string;
+  cta_body?: string;
+  cta_primary?: string;
+  cta_secondary?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface PageSite {
+  id: string;
+  slug: string | null;
+  status: string;
+  tagline?: string;
+  description?: string;
+  other_instagram?: unknown;
+  hours?: string;
+  languages_spoken?: unknown;
+  languages_classes?: string;
+  languages_bar?: string;
+  title?: string;
+  lead?: string;
+  home?: string;
+  schedule?: string;
+  events?: string;
+  other?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface Detail {
   id: string;
   slug: string | null;
   status: string;
   name: string;
   value: string;
+  key: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Label {
+  id: string;
+  slug: string | null;
+  status: string;
+  text: string;
+  place?: string;
   key: string;
   createdAt: Date;
   updatedAt: Date;
@@ -320,9 +689,18 @@ declare module "emdash" {
     calendar_changes: CalendarChange;
     prices: Price;
     faq: Faq;
-    texts: Text;
     photos: Photo;
+    page_home: PageHome;
+    page_schedule: PageSchedule;
+    page_lessons: PageLesson;
+    page_events: PageEvent;
+    page_rental: PageRental;
+    page_about: PageAbout;
+    page_access: PageAccess;
+    page_first_time: PageFirstTime;
+    page_site: PageSite;
     details: Detail;
+    labels: Label;
     pages: Page;
   }
 }

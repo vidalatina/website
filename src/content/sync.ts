@@ -111,7 +111,7 @@ export interface Editable {
 }
 
 const editableFields: Record<string, string[]> = {
-	texts: ["text"],
+	labels: ["text"],
 	prices: ["name", "note"],
 	faq: ["question", "answer"],
 	events: ["title", "summary", "organizer", "bring"],
@@ -146,6 +146,35 @@ function toEditables(lists: Record<string, Row[]>) {
 			}
 		}
 	}
+	// Each page's own texts and the rows of its lists, from the page's form.
+	for (const form of registry.forms) {
+		for (const row of lists[form.collection] ?? []) {
+			if ((row.locale !== "ja" && row.locale !== "en") || typeof row.id !== "string") continue;
+			const mark = (value: unknown, field: string) => {
+				const words = text(value);
+				if (!words) return;
+				found[row.locale as Lang].push({
+					text: words,
+					collection: form.collection,
+					id: row.id as string,
+					field,
+					page: form.page,
+					...(row.hasDraft ? { draft: true } : {}),
+				});
+			};
+			for (const leaf of form.fields) {
+				if (!leaf.field) continue;
+				if (!("columns" in leaf)) {
+					mark(row[leaf.field], leaf.field);
+					continue;
+				}
+				const saved = parsed(row[leaf.field]);
+				for (const item of Array.isArray(saved) ? saved : []) {
+					for (const column of leaf.columns) if (!column.shared) mark((item as Record<string, unknown>)?.[column.key], leaf.field);
+				}
+			}
+		}
+	}
 	return found;
 }
 
@@ -153,17 +182,7 @@ let labels: Record<string, [string, string]> = {};
 /** Component labels changed in the dashboard, for the browser (see src/content/ui.ts). */
 export const getChangedLabels = () => labels;
 
-const pagePaths: Record<string, string> = {
-	home: "/",
-	schedule: "/schedule",
-	lessons: "/lessons",
-	events: "/events",
-	rental: "/venue-hire",
-	about: "/about",
-	access: "/access",
-	"first-time": "/first-time",
-	site: "/",
-};
+const pagePaths: Record<string, string> = { schedule: "/schedule", lessons: "/lessons", rental: "/venue-hire" };
 const faqPaths: Record<string, string> = {
 	"first-visit": "/first-time#faq",
 	classes: "/lessons#faq",
@@ -171,6 +190,7 @@ const faqPaths: Record<string, string> = {
 	"venue-hire": "/venue-hire#faq",
 };
 const listPaths: Record<string, string> = {
+	labels: "/",
 	regular_nights: "/schedule",
 	calendar_changes: "/schedule?view=month",
 	photos: "/",
@@ -179,11 +199,12 @@ const listPaths: Record<string, string> = {
 
 /**
  * The page an entry of one of the dashboard lists shows on, for the dashboard's "View published" link.
- * These entries have no page of their own. Returns nothing for a list or an entry the site does not know.
+ * These entries have no page of their own. (A page's form links straight to its page.)
+ * Returns nothing for a list or an entry the site does not know.
  */
 export function whereShown(collection: string, slug: string): string | undefined {
 	if (listPaths[collection]) return listPaths[collection];
-	if (collection !== "texts" && collection !== "prices" && collection !== "faq") return undefined;
+	if (collection !== "prices" && collection !== "faq") return undefined;
 	const row = lastRows[collection]?.find((entry) => entry.slug === slug);
 	if (!row) return undefined;
 	return collection === "faq" ? faqPaths[text(row.section)] : (pagePaths[text(row.page)] ?? "/");
@@ -301,10 +322,11 @@ function toRegularNights(list: Row[]): RegularNight[] {
 }
 
 async function load(drafts: boolean) {
-	const [texts, prices, details, questions, changes, events, regular, photos] = await Promise.all(
-		["texts", "prices", "details", "faq", "calendar_changes", "events", "regular_nights", "photos"].map((collection) =>
+	const formTables = registry.forms.map((form) => form.collection);
+	const [texts, prices, details, questions, changes, events, regular, photos, ...formRows] = await Promise.all(
+		["labels", "prices", "details", "faq", "calendar_changes", "events", "regular_nights", "photos", ...formTables].map(
 			// Events are read by their own loader; here they only name what can be clicked.
-			rows(collection, drafts && collection !== "events"),
+			(collection) => rows(collection, drafts && collection !== "events"),
 		),
 	);
 	const saved: SavedContent = { texts: {}, prices: {}, details: {}, photos: {} };
@@ -323,6 +345,24 @@ async function load(drafts: boolean) {
 		const key = text((pair.ja ?? pair.en)?.key);
 		if (key) saved.texts[key] = both(pair, "text");
 	}
+	// A page's form is one entry: each of its fields is a text or a list of that page.
+	saved.lists = {};
+	const pageRows: Record<string, Row[]> = {};
+	registry.forms.forEach((form, index) => {
+		const list = formRows[index] ?? [];
+		pageRows[form.collection] = list;
+		const entry: Partial<Record<Lang, Row>> = {};
+		for (const row of list) if ((row.locale === "ja" || row.locale === "en") && !entry[row.locale]) entry[row.locale] = row;
+		if (!entry.ja && !entry.en) return;
+		for (const leaf of form.fields) {
+			if (!leaf.field) continue;
+			if ("columns" in leaf) {
+				if (saved.lists) saved.lists[leaf.key] = { ja: parsed(entry.ja?.[leaf.field]), en: parsed(entry.en?.[leaf.field]) };
+			} else {
+				saved.texts[leaf.key] = both(entry, leaf.field);
+			}
+		}
+	});
 	for (const pair of pairs(prices ?? [])) {
 		const main = pair.ja ?? pair.en;
 		const key = text(main?.key);
@@ -345,7 +385,8 @@ async function load(drafts: boolean) {
 		regular: toRegularNights(regular ?? []),
 		photoIds,
 		rows: {
-			texts: texts ?? [],
+			...pageRows,
+			labels: texts ?? [],
 			prices: prices ?? [],
 			faq: questions ?? [],
 			events: events ?? [],

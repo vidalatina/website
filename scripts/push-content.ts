@@ -22,10 +22,8 @@ const url = process.argv[2];
 if (!url) throw new Error("Give the site's address, such as http://localhost:4321");
 const origin = new URL(url).origin;
 
-/** The forms this project owns. The template's own collections are left alone. */
-const ours = ["events", "regular_nights", "calendar_changes", "prices", "faq", "texts", "photos", "details"];
 /** Lists with a fixed set of entries, one per key in the code. Missing ones are always added. */
-const keyed = ["texts", "prices", "details", "photos"];
+const keyed = ["labels", "prices", "details", "photos"];
 
 interface SeedEntry {
 	id: string;
@@ -103,6 +101,9 @@ async function existing(collection: string, locale: string) {
 	return found;
 }
 
+/** The forms this project owns: every one in the seed but the template's own "pages". */
+const ours = seed.collections.map((collection) => collection.slug).filter((slug) => slug !== "pages");
+
 const have = new Set((await patiently("list forms", () => api.collections())).map((collection) => collection.slug));
 let added = 0;
 const failed: string[] = [];
@@ -153,8 +154,31 @@ for (const slug of ours) {
 		ja: isNew ? new Map() : await existing(slug, "ja"),
 		en: isNew ? new Map() : await existing(slug, "en"),
 	};
+	// A page's form is one entry per language. A text added to the code later is a new, empty field in it:
+	// fill those in, so the form shows what the page shows. Fields that hold something are left alone.
+	if (slug.startsWith("page_")) {
+		for (const entry of seed.content[slug] ?? []) {
+			const id = present[entry.locale]?.get(entry.slug);
+			if (!id) continue;
+			try {
+				const item = await patiently(`read ${slug}/${entry.slug}`, () => api.get(slug, id));
+				const current = item.data as Record<string, unknown>;
+				const blank = Object.entries(entry.data).filter(([field]) => current[field] == null || current[field] === "");
+				if (!blank.length) continue;
+				await patiently(`fill ${slug}/${entry.slug}`, () =>
+					api.update(slug, id, { data: Object.fromEntries(blank), _rev: (item as { _rev?: string })._rev }),
+				);
+				await patiently(`publish ${slug}/${entry.slug}`, () => api.publish(slug, id));
+				console.log(`filled ${blank.length} new fields: ${slug} (${entry.locale})`);
+			} catch (error) {
+				failed.push(String(error instanceof Error ? error.message : error));
+			}
+		}
+	}
 	// A list that editors add to and remove from only gets its starting entries while it is still empty.
-	if (!keyed.includes(slug) && (present.ja?.size || present.en?.size)) continue;
+	// The code decides which entries a keyed list or a page's form has; editors decide for the others.
+	const fixed = keyed.includes(slug) || slug.startsWith("page_");
+	if (!fixed && (present.ja?.size || present.en?.size)) continue;
 	// Seed id to the entry's id on the site, to hang each translation on its Japanese entry.
 	const ids = new Map<string, string>();
 	for (const entry of seed.content[slug] ?? []) {
@@ -162,7 +186,7 @@ for (const slug of ours) {
 		if (already) {
 			ids.set(entry.id, already);
 			// An entry of ours that was never published is one an earlier run was cut off on.
-			if (keyed.includes(slug) && unpublished.has(already)) {
+			if (fixed && unpublished.has(already)) {
 				try {
 					await patiently(`publish ${slug}/${entry.slug}`, () => api.publish(slug, already));
 					console.log(`published ${slug}: ${entry.slug} (${entry.locale})`);
@@ -176,8 +200,7 @@ for (const slug of ours) {
 		if (entry.translationOf && !translationOf) continue;
 		try {
 			const item = await patiently(`add ${slug}/${entry.slug}`, () =>
-				// Created entries are published straight away unless they are marked as drafts.
-				api.create(slug, {
+					api.create(slug, {
 					data: entry.data,
 					slug: entry.slug,
 					locale: entry.locale,
@@ -186,6 +209,8 @@ for (const slug of ours) {
 				}),
 			);
 			ids.set(entry.id, item.id);
+			// The API creates an entry as a draft; the site only reads published ones.
+			if (entry.status !== "draft") await patiently(`publish ${slug}/${entry.slug}`, () => api.publish(slug, item.id));
 		} catch (error) {
 			// One entry the site keeps refusing should not stop the rest; the next run picks it up.
 			failed.push(String(error instanceof Error ? error.message : error));

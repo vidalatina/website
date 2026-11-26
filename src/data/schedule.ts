@@ -1,4 +1,4 @@
-import { tiers } from "@/data/prices";
+import { type GroupPriceRow, tiers } from "@/data/prices";
 import type { L10n, Night, PriceTier, Slot, VLEvent } from "@/data/types";
 import { addDays, parseDay } from "@/lib/format";
 
@@ -362,6 +362,52 @@ export function startingRegularNights(): RegularNight[] {
 	return nights
 		.map(({ key: _key, ...night }) => ({ ...night, weeks: night.weeks.length === 5 ? [] : [...night.weeks].sort() }))
 		.sort((a, b) => ((a.weekday + 6) % 7) - ((b.weekday + 6) % 7) || (a.weeks[0] ?? 0) - (b.weeks[0] ?? 0));
+}
+
+/** Which weekday and place each row of the price tables stands for. */
+const rowNights: Record<string, { weekday: number; venue: Night["venue"] }> = {
+	tuesday: { weekday: 2, venue: "studio" },
+	wednesday: { weekday: 3, venue: "studio" },
+	thursday: { weekday: 4, venue: "studio" },
+	friday: { weekday: 5, venue: "studio" },
+	saturday: { weekday: 6, venue: "studio" },
+	"w-osaka": { weekday: 5, venue: "w-osaka" },
+	moxy: { weekday: 5, venue: "moxy-honmachi" },
+};
+
+/**
+ * The price tables' rows with their times, styles and prices taken from the weekly schedule, so a class
+ * time is changed in one place. "19:00 Zouk, 20:00 Salsa On1 or Bachata, 21:00 to 23:00 Party": a class
+ * that alternates by week lists both. A row the weekly schedule has no night for keeps what the code says.
+ */
+export function scheduleRows(rows: GroupPriceRow[], regular: RegularNight[]): GroupPriceRow[] {
+	return rows.map((row) => {
+		const match = rowNights[row.id];
+		const nights = match ? regular.filter((night) => night.weekday === match.weekday && night.venue === match.venue) : [];
+		if (!nights.length) return row;
+
+		const starts = [...new Set(nights.flatMap((night) => night.slots.map((slot) => slot.start)))].sort();
+		const parts = starts.map((start) => {
+			const slots = nights.flatMap((night) => night.slots.filter((slot) => slot.start === start));
+			const last = start === starts.at(-1);
+			const end = slots.find((slot) => slot.end)?.end;
+			const names = (lang: "ja" | "en") => [...new Set(slots.map((slot) => slot.label[lang]))];
+			return {
+				ja: `${last && end ? `${start}〜${end}` : start} ${names("ja").join("または")}`,
+				en: `${last && end ? `${start} to ${end}` : start} ${names("en").join(" or ")}`,
+				range: { ja: end ? `${start}〜${end}` : start, en: end ? `${start} to ${end}` : start },
+			};
+		});
+		// A night that is one long session needs no more than its hours.
+		const times =
+			parts.length === 1 && parts[0]
+				? parts[0].range
+				: { ja: parts.map((part) => part.ja).join("/"), en: parts.map((part) => part.en).join(", ") };
+		const groups = [...new Set(nights.map((night) => night.prices))];
+		const group = groups.length === 1 ? groups[0] : undefined;
+		const styles = [...new Set(nights.flatMap((night) => night.styles))];
+		return { ...row, times, ...(styles.length ? { styles } : {}), ...(group ? { tiers: tiers[group] } : {}) };
+	});
 }
 
 /* Changes entered in the dashboard */

@@ -313,19 +313,74 @@ const faqCollection = {
 	],
 };
 
-const textsCollection = {
-	slug: "texts",
-	label: "Page texts",
-	labelSingular: "Text",
+const labelsCollection = {
+	slug: "labels",
+	label: "Buttons and labels",
+	labelSingular: "Label",
 	description:
-		"各ページの文章です。直したい文を検索して書きかえてください。英語は右上の言語を EN に切りかえます。 / The sentences on each page. Search for the one you want to change and rewrite it. Switch the language to EN for the English.",
+		"ボタンやフォームの短い文言です。ふだんは変える必要はありません。検索して書きかえます。英語は右上の言語を EN に切りかえます。 / The short words on buttons and forms. They rarely need changing. Search for one and rewrite it; switch the language to EN for the English.",
 	icon: "text-aa",
 	supports: ["drafts", "revisions", "search"],
 	titleField: "text",
-	admin: { listColumns: ["page", "place"] },
-	sortOrder: 5,
-	fields: [{ slug: "text", label: "テキスト / Text", type: "text", required: true, searchable: true }, pageField, placeField, idField],
+	admin: { listColumns: ["place"] },
+	sortOrder: 30,
+	fields: [{ slug: "text", label: "テキスト / Text", type: "text", required: true, searchable: true }, placeField, idField],
 };
+
+const isLong = (text: { ja: string; en: string }) => text.ja.length > 40 || text.en.length > 80 || /\n/.test(text.ja + text.en);
+
+/** One form per page: its texts and lists as fields, in the order the code holds them. */
+const pageCollections = registry.forms.map((form, index) => ({
+	slug: form.collection,
+	label: form.label,
+	labelSingular: form.label,
+	description:
+		form.page === "site"
+			? "いくつかのページで使う文章です。 / Texts used on several pages."
+			: "このページの文章です。項目を開いて書きかえ、公開します。英語は右の Translations から EN を開きます。 / The texts of this page. Open the entry, rewrite and publish. For English, open EN under Translations on the right.",
+	icon: "file-text",
+	group: "Pages",
+	urlPattern: "/{slug}",
+	supports: ["drafts", "revisions", "search"],
+	titleField: form.fields.find((leaf) => !("columns" in leaf))?.field,
+	sortOrder: 10 + index,
+	fields: form.fields.map((leaf) =>
+		"columns" in leaf
+			? {
+					slug: leaf.field,
+					label: leaf.place,
+					type: "json",
+					widget: "field-kit:list",
+					options: {
+						itemLabel: "row",
+						summary: `{{${leaf.columns.find((column) => !column.shared)?.key ?? leaf.columns[0]?.key}}}`,
+						fields: leaf.columns.map((column) => ({
+							key: column.key,
+							label: column.label,
+							type: column.long ? "textarea" : "text",
+							...(column.long ? { rows: 3 } : {}),
+						})),
+					},
+				}
+			: { slug: leaf.field, label: leaf.place, type: isLong(leaf.initial) ? "text" : "string", searchable: true },
+	),
+}));
+
+const pageEntries = Object.fromEntries(
+	registry.forms.map((form) => [
+		form.collection,
+		(["ja", "en"] as const).map((lang) => ({
+			id: `${form.collection}${lang === "en" ? "-en" : ""}`,
+			slug: form.slug,
+			locale: lang,
+			...(lang === "en" ? { translationOf: form.collection } : {}),
+			status: "published",
+			data: Object.fromEntries(
+				form.fields.map((leaf) => [leaf.field, "columns" in leaf ? leaf.initial[lang] : leaf.initial[lang]]),
+			),
+		})),
+	]),
+);
 
 const photosCollection = {
 	slug: "photos",
@@ -336,7 +391,7 @@ const photosCollection = {
 	icon: "image",
 	supports: ["drafts", "revisions", "search"],
 	titleField: "name",
-	sortOrder: 6,
+	sortOrder: 5,
 	fields: [
 		{ slug: "name", label: "名前 / Name", type: "string", required: true, translatable: false, searchable: true },
 		{ slug: "image", label: "写真(空欄=もとの写真) / Photo (blank = the original)", type: "image", translatable: false },
@@ -355,7 +410,7 @@ const detailsCollection = {
 	supports: ["revisions"],
 	titleField: "name",
 	admin: { listColumns: ["value"] },
-	sortOrder: 7,
+	sortOrder: 25,
 	fields: [
 		{ slug: "name", label: "項目 / Detail", type: "string", required: true, translatable: false },
 		{ slug: "value", label: "内容 / Value", type: "string", required: true, translatable: false },
@@ -372,9 +427,9 @@ const inBothLanguages = (prefix: string, key: string, data: (lang: Lang) => Reco
 	];
 };
 
-const texts = registry.texts.flatMap((leaf) =>
-	inBothLanguages("text", leaf.slug, (lang) => ({ text: leaf.initial[lang], page: leaf.page, place: leaf.place, key: leaf.key })),
-);
+const labels = registry.texts
+	.filter((leaf) => !leaf.field)
+	.flatMap((leaf) => inBothLanguages("label", leaf.slug, (lang) => ({ text: leaf.initial[lang], place: leaf.place, key: leaf.key })));
 
 const prices = registry.prices.flatMap((leaf) =>
 	inBothLanguages("price", leaf.key, (lang) => ({
@@ -438,9 +493,10 @@ const ours = [
 	changesCollection,
 	pricesCollection,
 	faqCollection,
-	textsCollection,
 	photosCollection,
+	...pageCollections,
 	detailsCollection,
+	labelsCollection,
 ];
 const seed = JSON.parse(readFileSync(seedPath, "utf8"));
 seed.defaultLocale = "ja";
@@ -461,8 +517,10 @@ seed.collections = [
 ];
 // The template's demo pages (a fictional company) would be public at /pricing and /contact.
 delete seed.content.pages;
-seed.content = { ...seed.content, events: content, regular_nights: regular, prices, faq: questions, texts, photos: photoEntries, details };
+// The page texts used to be one entry each, in a "texts" list.
+delete seed.content.texts;
+seed.content = { ...seed.content, events: content, regular_nights: regular, prices, faq: questions, photos: photoEntries, ...pageEntries, details, labels };
 writeFileSync(seedPath, `${JSON.stringify(seed, null, "\t")}\n`);
 console.log(
-	`Wrote ${ours.length} forms: ${events.length} events, ${regular.length / 2} regular nights, ${registry.prices.length} prices, ${questions.length / 2} questions, ${registry.texts.length} texts, ${registry.photos.length} photos and ${details.length} contact details.`,
+	`Wrote ${ours.length} forms: ${events.length} events, ${regular.length / 2} regular nights, ${registry.prices.length} prices, ${questions.length / 2} questions, ${registry.forms.length} page forms with ${registry.texts.filter((t) => t.field).length} texts and ${registry.lists.length} lists, ${labels.length / 2} labels, ${registry.photos.length} photos and ${details.length} contact details.`,
 );

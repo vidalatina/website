@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import { applyContent, applySocial, pages, registry, type SavedContent } from "@/content/registry";
 import { copy } from "@/data/copy";
 import { faq } from "@/data/faq";
-import { groupPrices, partyPackage, tiers } from "@/data/prices";
+import { groupPrices, hireEquipment, partyPackage, tiers } from "@/data/prices";
 import { site, venues } from "@/data/site";
 import { viewTexts } from "@/data/view-texts";
 
@@ -19,10 +19,23 @@ describe("registry", () => {
 	test("every entry has its own key, a known page and a place", () => {
 		const all = [...registry.texts, ...registry.prices, ...registry.details];
 		expect(new Set(all.map((leaf) => leaf.key)).size).toBe(all.length);
-		expect(new Set(registry.texts.map((leaf) => leaf.slug)).size).toBe(registry.texts.length);
+		const labels = registry.texts.filter((leaf) => !leaf.field);
+		expect(new Set(labels.map((leaf) => leaf.slug)).size).toBe(labels.length);
 		for (const leaf of all) {
 			expect(pages, leaf.key).toContain(leaf.page);
 			expect(leaf.place, leaf.key).not.toBe("");
+		}
+	});
+
+	test("every page text and list is a field of its page's form", () => {
+		const placed = registry.forms.flatMap((form) => form.fields);
+		expect(placed).toHaveLength(registry.texts.filter((leaf) => leaf.field).length + registry.lists.length);
+		for (const form of registry.forms) {
+			const names = form.fields.map((leaf) => leaf.field);
+			expect(new Set(names).size, form.collection).toBe(names.length);
+			// D1 allows 100 columns in a table, and an entry table has about 15 of its own.
+			expect(names.length, form.collection).toBeLessThan(80);
+			for (const name of names) expect(name, form.collection).toMatch(/^[a-z][a-z0-9_]{0,62}$/);
 		}
 	});
 
@@ -46,6 +59,53 @@ describe("registry", () => {
 			expect(leaf.initial.ja, leaf.key).not.toBe("");
 			expect(leaf.initial.en, leaf.key).not.toBe("");
 		}
+	});
+});
+
+describe("lists", () => {
+	const key = "prices.hireEquipment";
+	const list = () => registry.lists.find((leaf) => leaf.key === key);
+
+	test("bullets, steps and timelines are lists; prices and items picked by id are not", () => {
+		const keys = registry.lists.map((leaf) => leaf.key);
+		expect(keys).toEqual(expect.arrayContaining([key, "copy.home.firstNight.steps", "site.timeline"]));
+		expect(keys.some((k) => k.includes("tiers") || k.includes("groupPrices") || k.includes("hireSpecs"))).toBe(false);
+		expect(registry.lists.find((leaf) => leaf.key === "site.timeline")?.columns).toMatchObject([
+			{ key: "date", shared: true },
+			{ key: "text" },
+		]);
+	});
+
+	test("rows can be added, removed and reordered, and the same array is kept", () => {
+		const before = hireEquipment;
+		const start = [...hireEquipment];
+		save({ lists: { [key]: { ja: [{ text: "ミラーボール" }, { text: start[0]?.ja }], en: [{ text: "Mirror ball" }] } } });
+		expect(hireEquipment).toBe(before);
+		// A row written in one language shows in both.
+		expect(hireEquipment).toEqual([{ ja: "ミラーボール", en: "Mirror ball" }, { ja: start[0]?.ja, en: start[0]?.ja }]);
+		save({ lists: { [key]: { ja: [], en: [] } } });
+		expect(hireEquipment).toEqual([]);
+		applyContent(nothing());
+		expect(hireEquipment).toEqual(start);
+	});
+
+	test("a list of steps keeps its columns, and empty rows are dropped", () => {
+		save({
+			lists: {
+				"copy.firstTime.evening.steps": {
+					ja: [{ time: "18:30", title: "受付", body: "料金を払います。" }, { time: "", title: " ", body: "" }],
+					en: [{ time: "ignored", title: "Reception", body: "" }],
+				},
+			},
+		});
+		expect(copy.firstTime.evening.steps).toEqual([
+			{ time: "18:30", title: { ja: "受付", en: "Reception" }, body: { ja: "料金を払います。", en: "料金を払います。" } },
+		]);
+	});
+
+	test("the starting rows are what the form is seeded with", () => {
+		expect(list()?.initial.ja).toEqual(hireEquipment.map((item) => ({ text: item.ja })));
+		expect(list()?.initial.en[0]).toEqual({ text: hireEquipment[0]?.en });
 	});
 });
 

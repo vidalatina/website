@@ -46,10 +46,44 @@ interface Leaf {
 }
 
 export interface TextLeaf extends Leaf {
-	/** The slug of its dashboard entry. Two keys that would give the same slug get a number. */
+	/** For a label: the slug of its dashboard entry. Two keys that would give the same slug get a number. */
 	slug: string;
+	/** For a page text: its field in the page's form. */
+	field?: string;
 	initial: L10n;
 	set: (value: L10n) => void;
+}
+
+/** One column of a list's rows. A shared column (a time, a year) is not a sentence to translate. */
+export interface ListColumn {
+	key: string;
+	label: string;
+	shared?: boolean;
+	long?: boolean;
+}
+
+export type ListRow = Record<string, string>;
+
+/** A list on a page whose items editors can add, remove and reorder: bullets, steps, a timeline. */
+export interface ListLeaf extends Leaf {
+	/** Its field in the page's form. */
+	field: string;
+	columns: ListColumn[];
+	/** The rows each language starts with. */
+	initial: Record<Lang, ListRow[]>;
+	/** Rebuilds the list from the rows saved in each language. With none saved, the starting list comes back. */
+	apply: (saved: Partial<Record<Lang, unknown>>) => void;
+}
+
+/** A page's form in the dashboard: its texts and lists, in the order the code holds them. */
+export interface PageForm {
+	page: Page;
+	/** The form's collection, such as "page_home". */
+	collection: string;
+	/** The slug of the form's one entry, which is also where "View published" goes. */
+	slug: string;
+	label: string;
+	fields: (TextLeaf | ListLeaf)[];
 }
 
 interface Tier {
@@ -81,7 +115,10 @@ export interface PhotoLeaf {
 }
 
 export interface Registry {
+	/** Every text: the pages' own (each a field of its page's form) and the component labels. */
 	texts: TextLeaf[];
+	lists: ListLeaf[];
+	forms: PageForm[];
 	prices: PriceLeaf[];
 	details: DetailLeaf[];
 	photos: PhotoLeaf[];
@@ -126,6 +163,35 @@ const priceGroups: Record<string, string> = {
 	privateLessonPrices: "Private lessons, per person per hour",
 };
 
+const formNames: Record<Page, { slug: string; label: string }> = {
+	home: { slug: "home", label: "Home" },
+	schedule: { slug: "schedule", label: "Schedule" },
+	lessons: { slug: "lessons", label: "Lessons" },
+	events: { slug: "events", label: "Events page" },
+	rental: { slug: "venue-hire", label: "Rental" },
+	about: { slug: "about", label: "About" },
+	access: { slug: "access", label: "Access" },
+	"first-time": { slug: "first-time", label: "First time" },
+	site: { slug: "shared", label: "Shared texts" },
+};
+
+// Names an entry table already uses for its own columns.
+const reserved = new Set(["id", "slug", "status", "locale", "version", "key", "order", "index", "group", "table", "select", "where", "from", "to"]);
+
+/** A field name for a key: letters, digits and underscores, starting with a letter, at most 63 long. */
+const fieldName = (key: string) => {
+	const rest = key.replace(/^(copy\.[^.]+|views\.[^.]+|prices|site)\./, "");
+	let name = rest
+		.replace(/([a-z0-9])([A-Z])/g, "$1_$2")
+		.replace(/[^A-Za-z0-9]+/g, "_")
+		.replace(/^_+|_+$/g, "")
+		.toLowerCase();
+	if (!/^[a-z]/.test(name) || reserved.has(name)) name = `t_${name}`;
+	return name.length > 60 ? name.slice(0, 60) : name;
+};
+
+const isLong = (text: L10n) => text.ja.length > 40 || text.en.length > 80 || /\n/.test(text.ja + text.en);
+
 const copyPages: Record<string, Page> = { hire: "rental", firstTime: "first-time" };
 const viewPages: Record<string, Page> = { firstTime: "first-time", notFound: "site", venueHire: "rental" };
 const pricePages: [RegExp, Page][] = [
@@ -138,22 +204,127 @@ const asPage = (name: string, map: Record<string, Page>): Page =>
 
 function build(): Registry {
 	const texts: TextLeaf[] = [];
+	const lists: ListLeaf[] = [];
 	const priceLeaves: PriceLeaf[] = [];
 	const seen = new WeakSet<object>();
+	const byPage = new Map<Page, (TextLeaf | ListLeaf)[]>(pages.map((page) => [page, []]));
+	const taken = new Map<Page, Set<string>>(pages.map((page) => [page, new Set<string>()]));
+
+	/** Gives a page text or list its field in the page's form. */
+	const place_ = <T extends TextLeaf | ListLeaf>(leaf: T): T => {
+		const names = taken.get(leaf.page) ?? new Set<string>();
+		const base = fieldName(leaf.key);
+		let name = base;
+		for (let n = 2; names.has(name); n++) name = `${base.slice(0, 57)}_${n}`;
+		names.add(name);
+		leaf.field = name;
+		byPage.get(leaf.page)?.push(leaf);
+		return leaf;
+	};
 
 	const addText = (path: string[], page: Page, place: string[], target: L10n) => {
 		if (!target.ja || !target.en) return;
-		texts.push({
-			slug: "",
-			key: path.join("."),
-			page,
-			place: placeOf(place),
-			initial: { ...target },
-			set: (value) => {
-				target.ja = value.ja;
-				target.en = value.en;
-			},
-		});
+		// The times of a class night in the price tables come from the weekly schedule.
+		if (/^prices\.groupPrices\.[^.]+\.times$/.test(path.join("."))) return;
+		texts.push(
+			place_({
+				slug: "",
+				key: path.join("."),
+				page,
+				place: placeOf(place),
+				initial: { ...target },
+				set: (value) => {
+					target.ja = value.ja;
+					target.en = value.en;
+				},
+			}),
+		);
+	};
+
+	/** An item of a list that can be shown as one row: texts and plain values, nothing nested, no id other code relies on. */
+	const isRow = (item: unknown): item is Record<string, unknown> =>
+		isRecord(item) &&
+		typeof item.id !== "string" &&
+		!isTier(item) &&
+		Object.values(item).some(isL10n) &&
+		Object.values(item).every((value) => isL10n(value) || typeof value === "string" || typeof value === "number");
+
+	const addList = (path: string[], page: Page, place: string[], target: unknown[]) => {
+		const plain = target.every(isL10n);
+		const sample = target as Record<string, unknown>[];
+		const names = plain ? ["text"] : [...new Set(sample.flatMap((item) => Object.keys(item)))];
+		const kind = (name: string) => sample.map((item) => item[name]).find((value) => value !== undefined);
+		const columns: ListColumn[] = plain
+			? [{ key: "text", label: "Text", long: (target as L10n[]).some(isLong) }]
+			: names.map((name) => {
+					const value = kind(name);
+					return isL10n(value)
+						? { key: name, label: words(name), long: sample.some((item) => isL10n(item[name]) && isLong(item[name] as L10n)) }
+						: { key: name, label: words(name), shared: true };
+				});
+		const numeric = new Set(names.filter((name) => typeof kind(name) === "number"));
+		const starting = structuredClone(target);
+		const rowsIn = (lang: Lang): ListRow[] =>
+			(starting as unknown[]).map((item) =>
+				plain
+					? { text: (item as L10n)[lang] }
+					: Object.fromEntries(
+							columns.flatMap((column) => {
+								const value = (item as Record<string, unknown>)[column.key];
+								if (value === undefined) return [];
+								return [[column.key, isL10n(value) ? value[lang] : String(value)]];
+							}),
+						),
+			);
+		const rowsOf = (value: unknown): Record<string, unknown>[] | undefined =>
+			Array.isArray(value) ? value.filter((row) => row !== null && typeof row === "object") : undefined;
+		const cell = (row: Record<string, unknown> | undefined, name: string) => {
+			const value = row?.[name];
+			return typeof value === "string" ? value.trim() : typeof value === "number" ? String(value) : "";
+		};
+		lists.push(
+			place_({
+				field: "",
+				key: path.join("."),
+				page,
+				place: placeOf(place),
+				columns,
+				initial: { ja: rowsIn("ja"), en: rowsIn("en") },
+				apply: (saved) => {
+					const ja = rowsOf(saved.ja);
+					const en = rowsOf(saved.en);
+					if (!ja && !en) return void target.splice(0, target.length, ...structuredClone(starting));
+					const items: unknown[] = [];
+					for (let i = 0; i < Math.max(ja?.length ?? 0, en?.length ?? 0); i++) {
+						// A row written in one language shows in both.
+						const both = (name: string): L10n | undefined => {
+							const a = cell(ja?.[i], name);
+							const b = cell(en?.[i], name);
+							return a || b ? { ja: a || b, en: b || a } : undefined;
+						};
+						if (plain) {
+							const text = both("text");
+							if (text) items.push(text);
+							continue;
+						}
+						const item: Record<string, unknown> = {};
+						let written = false;
+						for (const column of columns) {
+							if (column.shared) {
+								const value = cell(ja?.[i], column.key) || cell(en?.[i], column.key);
+								if (value) item[column.key] = numeric.has(column.key) ? Number(value) : value;
+							} else {
+								const text = both(column.key);
+								if (text) item[column.key] = text;
+								written ||= !!text;
+							}
+						}
+						if (written) items.push(item);
+					}
+					target.splice(0, target.length, ...items);
+				},
+			}),
+		);
 	};
 
 	/** Visits every text and price under `value` once, however many places share it. */
@@ -178,6 +349,12 @@ function build(): Registry {
 			return;
 		}
 		if (Array.isArray(value)) {
+			// Bullets, steps and timelines become lists editors can add to. Items that other code picks out
+			// by id, and prices, stay as they are and are edited one by one.
+			if (value.length && (value.every(isL10n) || value.every(isRow))) {
+				for (const item of value) if (item && typeof item === "object") seen.add(item);
+				return addList(path, page, place, value);
+			}
 			value.forEach((item, index) => {
 				const id = isRecord(item) && typeof item.id === "string" ? item.id : undefined;
 				walk(item, [...path, id ?? String(index)], page, [...place, id ?? String(index + 1)]);
@@ -212,17 +389,19 @@ function build(): Registry {
 			const en = table.en[name];
 			// A text that is empty in one language on purpose (a unit, say) is not offered for editing.
 			if (typeof ja !== "string" || typeof en !== "string" || !ja || !en) continue;
-			texts.push({
-			slug: "",
-				key: `views.${view}.${name}`,
-				page: asPage(view, viewPages),
-				place: placeOf(["page", name]),
-				initial: { ja, en },
-				set: (value) => {
-					table.ja[name] = value.ja;
-					table.en[name] = value.en;
-				},
-			});
+			texts.push(
+				place_({
+					slug: "",
+					key: `views.${view}.${name}`,
+					page: asPage(view, viewPages),
+					place: words(name),
+					initial: { ja, en },
+					set: (value) => {
+						table.ja[name] = value.ja;
+						table.en[name] = value.en;
+					},
+				}),
+			);
 		}
 	}
 
@@ -267,6 +446,7 @@ function build(): Registry {
 	// "booking.required" and "bookingRequired" would both be "booking-required": the later one gets a number.
 	const used = new Set<string>();
 	for (const leaf of texts) {
+		if (leaf.field) continue;
 		const base = slugOf(leaf.key);
 		let slug = base;
 		for (let n = 2; used.has(slug); n++) slug = `${base}-${n}`;
@@ -274,7 +454,14 @@ function build(): Registry {
 		leaf.slug = slug;
 	}
 
-	return { texts, prices: priceLeaves, details: buildDetails(), photos: photoLeaves };
+	const forms: PageForm[] = pages.map((page) => ({
+		page,
+		collection: `page_${page.replace(/-/g, "_")}`,
+		...formNames[page],
+		fields: byPage.get(page) ?? [],
+	}));
+
+	return { texts, lists, forms, prices: priceLeaves, details: buildDetails(), photos: photoLeaves };
 }
 
 const instagramName = (value: string) => /^@?([A-Za-z0-9._]{1,30})$/.exec(value.trim())?.[1];
@@ -388,6 +575,8 @@ export interface SavedPhoto {
 
 export interface SavedContent {
 	texts: Record<string, SavedText>;
+	/** The rows saved for a list, in each language. */
+	lists?: Record<string, Partial<Record<Lang, unknown>>>;
 	prices: Record<string, SavedPrice>;
 	details: Record<string, string>;
 	photos?: Record<string, SavedPhoto>;
@@ -407,6 +596,7 @@ const resolve = (saved: SavedText | undefined, initial: L10n): L10n => {
  */
 export function applyContent(saved: SavedContent, target: Registry = registry) {
 	for (const leaf of target.texts) leaf.set(resolve(saved.texts[leaf.key], leaf.initial));
+	for (const leaf of target.lists) leaf.apply(saved.lists?.[leaf.key] ?? {});
 
 	for (const leaf of target.prices) {
 		const entry = saved.prices[leaf.key];
