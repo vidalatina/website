@@ -1,6 +1,6 @@
 import { env } from "cloudflare:workers";
 import { getSiteSettings } from "emdash";
-import { applyContent, changedLabels, registry, type SavedContent, type SavedText } from "@/content/registry";
+import { applyContent, applySocial, changedLabels, registry, type SavedContent, type SavedText } from "@/content/registry";
 import { faq, type FaqGroup, type FaqItem } from "@/data/faq";
 import { type CalendarChange, changeKinds, priceGroupNames, type RegularNight, weekdays } from "@/data/schedule";
 import type { Lang } from "@/data/types";
@@ -223,6 +223,8 @@ export interface Branding {
 	/** A logo set under Settings › General. Without one the site draws its own seal. */
 	logo?: string;
 	favicon?: { url: string; type?: string };
+	/** The accounts under Settings › Social. */
+	social?: { instagram?: string; facebook?: string; youtube?: string };
 }
 let branding: Branding = {};
 /** The logo and favicon chosen in the dashboard's settings, as of the last sync. */
@@ -234,6 +236,7 @@ async function loadBranding(): Promise<Branding> {
 		return {
 			...(settings.logo?.url ? { logo: settings.logo.url } : {}),
 			...(settings.favicon?.url ? { favicon: { url: settings.favicon.url, type: settings.favicon.contentType } } : {}),
+			...(settings.social ? { social: settings.social } : {}),
 		};
 	} catch {
 		return {};
@@ -369,6 +372,7 @@ export async function syncContent({ fresh = false, drafts = false } = {}) {
 	try {
 		const [{ saved, questions, changes, regular, rows: read, photoIds }, brand] = await Promise.all([load(drafts), loadBranding()]);
 		applyContent(saved);
+		applySocial(brand.social);
 		applyFaq(questions);
 		labels = changedLabels(saved);
 		calendarChanges = changes;

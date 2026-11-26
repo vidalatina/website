@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "vitest";
-import { applyContent, pages, registry, type SavedContent } from "@/content/registry";
+import { applyContent, applySocial, pages, registry, type SavedContent } from "@/content/registry";
 import { copy } from "@/data/copy";
 import { faq } from "@/data/faq";
 import { groupPrices, partyPackage, tiers } from "@/data/prices";
@@ -10,7 +10,10 @@ const nothing = (): SavedContent => ({ texts: {}, prices: {}, details: {} });
 const save = (part: Partial<SavedContent>) => applyContent({ ...nothing(), ...part });
 
 // The content is shared by every test in the file: put it back after each one.
-afterEach(() => applyContent(nothing()));
+afterEach(() => {
+	applyContent(nothing());
+	applySocial();
+});
 
 describe("registry", () => {
 	test("every entry has its own key, a known page and a place", () => {
@@ -104,25 +107,36 @@ describe("applyContent", () => {
 	});
 
 	test("contact details update their links", () => {
-		save({ details: { "site.phone": "06-1234-5678", "site.email": "hello@example.com", "site.instagram": "newname" } });
+		save({ details: { "site.phone": "06-1234-5678", "site.email": "hello@example.com" } });
 		expect(site).toMatchObject({
 			phone: "06-1234-5678",
 			phoneHref: "tel:+81612345678",
 			email: "hello@example.com",
 			emailHref: "mailto:hello@example.com",
 		});
-		expect(site.instagram).toEqual({
-			handle: "@newname",
-			url: "https://www.instagram.com/newname/",
-			dmUrl: "https://ig.me/m/newname",
-		});
+	});
+
+	test("social accounts come from the dashboard's settings, as a link or a name", () => {
+		const start = { instagram: { ...site.instagram }, facebook: site.facebook.url, youtube: site.youtube.url };
+		const expected = { handle: "@newname", url: "https://www.instagram.com/newname/", dmUrl: "https://ig.me/m/newname" };
+		applySocial({ instagram: "https://www.instagram.com/newname/", facebook: "newpage", youtube: "@NewChannel" });
+		expect(site.instagram).toEqual(expected);
+		expect(site.facebook.url).toBe("https://www.facebook.com/newpage");
+		expect(site.youtube.url).toBe("https://www.youtube.com/@NewChannel");
+		applySocial({ instagram: "@newname" });
+		expect(site.instagram).toEqual(expected);
+		// Not set, or not something that can be a link: the accounts in the code stay.
+		applySocial({ instagram: "not an account!", facebook: "javascript:alert(1)", youtube: "" });
+		expect(site.instagram).toEqual(start.instagram);
+		expect(site.facebook.url).toBe(start.facebook);
+		applySocial();
+		expect(site.youtube.url).toBe(start.youtube);
 	});
 
 	test("a contact detail that cannot be used keeps the starting one", () => {
-		save({ details: { "site.phone": "call me", "site.email": "not an email", "site.facebook": "javascript:alert(1)" } });
+		save({ details: { "site.phone": "call me", "site.email": "not an email" } });
 		expect(site.phone).toBe("090-8574-3272");
 		expect(site.email).toBe("vidalatinajapan@hotmail.com");
-		expect(site.facebook.url).toBe("https://www.facebook.com/vidalatina.osaka.japan");
 	});
 
 	test("question headings can be changed; the questions themselves live in their own list", () => {

@@ -281,18 +281,6 @@ const instagramName = (value: string) => /^@?([A-Za-z0-9._]{1,30})$/.exec(value.
 const webAddress = (value: string) => (/^https:\/\/\S+$/.test(value.trim()) ? value.trim() : undefined);
 
 function buildDetails(): DetailLeaf[] {
-	const link = (key: string, label: L10n, target: { url: string }): DetailLeaf => ({
-		key,
-		page: "site",
-		place: label.en,
-		label,
-		initial: target.url,
-		set: (value) => {
-			const url = webAddress(value);
-			if (url) target.url = url;
-			return !!url;
-		},
-	});
 	return [
 		{
 			key: "site.phone",
@@ -323,23 +311,6 @@ function buildDetails(): DetailLeaf[] {
 			},
 		},
 		{
-			key: "site.instagram",
-			page: "site",
-			place: "Instagram account",
-			label: { ja: "インスタグラムのアカウント名", en: "Instagram account name" },
-			initial: site.instagram.handle,
-			set: (value) => {
-				const name = instagramName(value);
-				if (!name) return false;
-				site.instagram.handle = `@${name}`;
-				site.instagram.url = `https://www.instagram.com/${name}/`;
-				site.instagram.dmUrl = `https://ig.me/m/${name}`;
-				return true;
-			},
-		},
-		link("site.facebook", { ja: "Facebookページのリンク", en: "Facebook page link" }, site.facebook),
-		link("site.youtube", { ja: "YouTubeチャンネルのリンク", en: "YouTube channel link" }, site.youtube),
-		{
 			key: "site.mapUrl",
 			page: "site",
 			place: "Google Maps link to the studio",
@@ -367,6 +338,31 @@ function buildDetails(): DetailLeaf[] {
 			},
 		},
 	];
+}
+
+const startingSocial = { instagram: { ...site.instagram }, facebook: site.facebook.url, youtube: site.youtube.url };
+
+/** A full link, or the account name turned into one. */
+const socialLink = (value: string | undefined, base: string) => {
+	const given = value?.trim();
+	if (!given) return undefined;
+	if (webAddress(given)) return webAddress(given);
+	return /^@?[A-Za-z0-9._-]{1,60}$/.test(given) ? `${base}${given}` : undefined;
+};
+
+/**
+ * The social accounts, from Settings › Social in the dashboard. Instagram may be given as a link or as
+ * an account name; the profile link and the direct-message link both follow it. An account that is not
+ * set, or cannot be read, keeps the one in the code.
+ */
+export function applySocial(social: { instagram?: string; facebook?: string; youtube?: string } = {}) {
+	const given = social.instagram?.trim() ?? "";
+	const name = instagramName(given) ?? /^https:\/\/(?:www\.)?instagram\.com\/([A-Za-z0-9._]{1,30})\/?(?:\?.*)?$/.exec(given)?.[1];
+	site.instagram.handle = name ? `@${name}` : startingSocial.instagram.handle;
+	site.instagram.url = name ? `https://www.instagram.com/${name}/` : startingSocial.instagram.url;
+	site.instagram.dmUrl = name ? `https://ig.me/m/${name}` : startingSocial.instagram.dmUrl;
+	site.facebook.url = socialLink(social.facebook, "https://www.facebook.com/") ?? startingSocial.facebook;
+	site.youtube.url = socialLink(social.youtube, "https://www.youtube.com/") ?? startingSocial.youtube;
 }
 
 export const registry: Registry = build();

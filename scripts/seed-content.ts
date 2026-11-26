@@ -349,7 +349,8 @@ const detailsCollection = {
 	slug: "details",
 	label: "Contact details",
 	labelSingular: "Detail",
-	description: "電話番号、メール、SNSなど。日本語と英語で共通です。 / Phone, email and social accounts. They are the same in both languages.",
+	description:
+		"電話番号、メール、地図のリンクなど。日本語と英語で共通です。SNSのアカウントは Settings › Social で設定します。 / Phone, email and the map link, the same in both languages. Social accounts are under Settings › Social.",
 	icon: "address-book",
 	supports: ["revisions"],
 	titleField: "name",
@@ -448,7 +449,7 @@ seed.settings = {
 	title: "Vida Latina",
 	tagline: undefined,
 	timezone: "Asia/Tokyo",
-	// So Settings › Social is not blank. The pages take these links from Contact details.
+	// The pages read the social accounts from Settings › Social.
 	social: { instagram: site.instagram.url, facebook: site.facebook.url, youtube: site.youtube.url },
 };
 seed.collections = [

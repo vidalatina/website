@@ -1556,7 +1556,7 @@
 			"slug": "details",
 			"label": "Contact details",
 			"labelSingular": "Detail",
-			"description": "電話番号、メール、SNSなど。日本語と英語で共通です。 / Phone, email and social accounts. They are the same in both languages.",
+			"description": "電話番号、メール、地図のリンクなど。日本語と英語で共通です。SNSのアカウントは Settings › Social で設定します。 / Phone, email and the map link, the same in both languages. Social accounts are under Settings › Social.",
 			"icon": "address-book",
 			"supports": [
 				"revisions"
@@ -19067,39 +19067,6 @@
 					"name": "メールアドレス / Email address",
 					"value": "vidalatinajapan@hotmail.com",
 					"key": "site.email"
-				}
-			},
-			{
-				"id": "detail-site-instagram",
-				"slug": "site-instagram",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "インスタグラムのアカウント名 / Instagram account name",
-					"value": "@vidalatinajapan",
-					"key": "site.instagram"
-				}
-			},
-			{
-				"id": "detail-site-facebook",
-				"slug": "site-facebook",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "Facebookページのリンク / Facebook page link",
-					"value": "https://www.facebook.com/vidalatina.osaka.japan",
-					"key": "site.facebook"
-				}
-			},
-			{
-				"id": "detail-site-youtube",
-				"slug": "site-youtube",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "YouTubeチャンネルのリンク / YouTube channel link",
-					"value": "https://www.youtube.com/@VidaLatinaLive",
-					"key": "site.youtube"
 				}
 			},
 			{
