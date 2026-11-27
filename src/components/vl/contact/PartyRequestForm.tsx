@@ -82,7 +82,7 @@ export function PartyRequestForm({ lang, contact, today, defaultValues }: PartyR
 				e.preventDefault();
 				form.handleSubmit();
 			}}
-			className="flex max-w-2xl flex-col gap-12"
+			className="flex max-w-2xl flex-col gap-8"
 		>
 			<FormSection title={s.form.sections.party}>
 				<div className="grid gap-6 sm:grid-cols-2 sm:items-start">

@@ -22,6 +22,7 @@ export default defineConfig({
 			"lucide-react",
 			"@ramka/react/lightbox",
 			"embla-carousel-react",
+			"@ui-sdk/react/carousel",
 			"class-variance-authority",
 			"cn",
 		],

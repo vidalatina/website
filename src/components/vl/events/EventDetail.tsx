@@ -1,12 +1,12 @@
-import { ChevronLeft, MapPin } from "lucide-react";
-import { DateMark, StyleTag } from "@/components/vl/common";
-import { ZoomablePhoto } from "@/components/vl/content/PhotoViewer";
+import { StyleTag } from "@/components/vl/common";
+import { card, ghostButton, tag } from "@/components/vl/home/styles";
 import type { Lang, Photo, Venue, VLEvent } from "@/data/types";
 import { t } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { DateBadge, Poster } from "./PosterCard";
 import { s } from "./strings";
 import { type TicketContact, TicketPanel } from "./TicketPanel";
-import { paragraphs } from "./utils";
+import { bySlotTime, paragraphs, timesLine } from "./utils";
 
 export interface EventDetailProps {
 	event: VLEvent;
@@ -19,152 +19,153 @@ export interface EventDetailProps {
 	className?: string;
 }
 
-function Block({ title, children }: { title: string; children: React.ReactNode }) {
-	return (
-		<section className="flex flex-col gap-4">
-			<h2 className="font-display text-3xl leading-none">{title}</h2>
-			{children}
-		</section>
-	);
-}
+const cardTitle = "font-display text-wine dark:text-gold-soft m-0 mb-2 text-[21px] leading-[1.45]";
 
-/** The body of a single event page: date as the headline, tickets beside the story. */
-export function EventDetail({
-	event,
-	lang,
-	venue,
-	photo,
-	backHref,
-	contact,
-	className,
-}: EventDetailProps) {
+/**
+ * The body of a single event page, under the page banner that carries its title. The mockup has no page
+ * for one event, so this uses its cards: the flyer, the date badge, times and prices, then the tickets,
+ * the story, the running order and the venue.
+ */
+export function EventDetail({ event, lang, venue, photo, backHref, contact, className }: EventDetailProps) {
 	const str = s(lang);
-	const slots = [...event.slots].sort((a, b) => a.start.localeCompare(b.start));
+	const slots = bySlotTime(event.slots);
+	const times = timesLine(event.slots, lang);
+	const notes = [
+		event.capacity ? str.limited(event.capacity) : undefined,
+		event.booking === "required" ? str.bookingRequired : undefined,
+	].filter(Boolean);
+	const body = paragraphs(t(event.body, lang));
 
 	return (
-		<article className={cn("flex flex-col gap-10 sm:gap-14", className)}>
-			<header className="grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,1fr)_23rem] xl:grid-cols-[minmax(0,1fr)_25rem]">
-				<div className="flex min-w-0 flex-col gap-6">
-					<a
-						href={backHref}
-						className="text-muted-foreground hover:text-cream focus-visible:outline-gold -ml-1 inline-flex min-h-11 w-fit items-center gap-1 rounded-sm pr-2 text-sm outline-offset-2 focus-visible:outline-2"
-					>
-						<ChevronLeft aria-hidden="true" className="size-4" />
-						{str.back}
-					</a>
-					<span data-vl-edit={`events:${event.slug}:date`}>
-						<DateMark
-							date={event.date}
-							lang={lang}
-							size="xl"
-							className="-ml-[0.04em] [&>span:first-child]:leading-[0.85]"
-						/>
-					</span>
-					<h1 className="font-display max-w-4xl text-5xl leading-[1.02] text-balance sm:text-7xl">
-						{t(event.title, lang)}
-					</h1>
-					<div className="text-muted-foreground flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-						{event.styles.map((style) => (
-							<StyleTag key={style} style={style} lang={lang} className="text-cream" />
-						))}
-						<span className="inline-flex items-center gap-1.5">
-							<MapPin aria-hidden="true" className="size-4" />
-							{t(venue.name, lang)}
-						</span>
-					</div>
-				</div>
+		<article className={cn("flex flex-col gap-[18px]", className)}>
+			<div className={cn("grid items-start gap-[18px]", photo && "min-[820px]:grid-cols-2")}>
 				{photo ? (
-					<ZoomablePhoto lang={lang} photo={photo} className="hidden self-end lg:block" />
+					<figure className={cn(card, "m-0")}>
+						<Poster photo={photo} lang={lang} className="-mt-1 mb-0" />
+						{photo.credit ? (
+							<figcaption className="text-muted-foreground mt-2 text-xs">{photo.credit}</figcaption>
+						) : null}
+					</figure>
 				) : null}
-			</header>
+				<div className={cn("grid gap-[18px]", !photo && "min-[820px]:grid-cols-2 min-[820px]:items-start")}>
+					<section aria-label={t(event.title, lang)} className={card}>
+						<p className="m-0">
+							<DateBadge date={event.date} lang={lang} edit={`events:${event.slug}:date`} />
+						</p>
+						<ul className="m-0 mt-1 list-none p-0">
+							{event.styles.map((style) => (
+								<li key={style} className={tag}>
+									<StyleTag style={style} lang={lang} className="text-[13.5px]" />
+								</li>
+							))}
+							<li className={tag} data-vl-edit={`events:${event.slug}:venue`}>
+								<span className="sr-only">{str.venue}: </span>
+								{t(venue.name, lang)}
+							</li>
+						</ul>
+						<p className="my-1.5 text-[17px]" data-vl-edit={`events:${event.slug}:summary`}>
+							{t(event.summary, lang)}
+						</p>
+						{times ? (
+							<p data-vl-edit={`events:${event.slug}:slots`} className="mt-2.5 mb-1.5 font-bold tabular-nums">
+								{times}
+							</p>
+						) : null}
+						{notes.length ? <p className="my-1.5 font-bold">{notes.join(lang === "ja" ? "・" : " · ")}</p> : null}
+					</section>
+					<TicketPanel event={event} lang={lang} contact={contact} />
+				</div>
+			</div>
 
-			<div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-x-16 xl:grid-cols-[minmax(0,1fr)_25rem]">
-				<p className="max-w-[38rem] text-xl leading-relaxed text-pretty sm:text-2xl lg:col-start-1">
-					{t(event.summary, lang)}
-				</p>
-
-				<aside className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-					<TicketPanel event={event} lang={lang} contact={contact} className="lg:sticky lg:top-40" />
-				</aside>
-
-				<div className="flex max-w-[38rem] flex-col gap-12 lg:col-start-1">
-					<div
-						data-vl-edit={`events:${event.slug}:body`}
-						className="text-cream/90 flex flex-col gap-5 text-base leading-relaxed text-pretty sm:text-lg"
-					>
-						{paragraphs(t(event.body, lang)).map((p) => (
-							<p key={p.slice(0, 40)}>{p}</p>
-						))}
-					</div>
+			<div className="grid items-start gap-[18px] min-[820px]:grid-cols-[1.05fr_0.95fr]">
+				<div className={cn(card, "flex flex-col gap-5")}>
+					{body.length ? (
+						<div data-vl-edit={`events:${event.slug}:body`} className="flex flex-col gap-2.5">
+							{body.map((p) => (
+								<p key={p.slice(0, 40)} className="m-0">
+									{p}
+								</p>
+							))}
+						</div>
+					) : null}
 
 					{slots.length ? (
-						<Block title={str.programme}>
-							<ol data-vl-edit={`events:${event.slug}:slots`} className="flex flex-col">
+						<section>
+							<h2 className={cardTitle}>{str.programme}</h2>
+							<ol data-vl-edit={`events:${event.slug}:slots`} className="m-0 list-none p-0">
 								{slots.map((slot) => (
 									<li
 										key={`${slot.start}-${slot.kind}`}
-										className="border-border grid grid-cols-[6.5rem_1fr] items-baseline gap-4 border-t py-3 last:border-b sm:grid-cols-[8rem_1fr]"
+										className="border-border flex gap-3 border-t border-dashed py-[7px] first:border-t-0"
 									>
-										<span className="font-display text-3xl tabular-nums">
+										<b className="text-highlight min-w-[6.5em] whitespace-nowrap tabular-nums">
 											<time>{slot.start}</time>
 											{slot.end ? (
-												<span className="text-muted-foreground text-lg">
+												<>
 													–<time>{slot.end}</time>
-												</span>
+												</>
 											) : null}
-										</span>
-										<span className="text-base">{t(slot.label, lang)}</span>
+										</b>
+										<span>{t(slot.label, lang)}</span>
 									</li>
 								))}
 							</ol>
-						</Block>
+						</section>
 					) : null}
 
 					{event.bring ? (
-						<Block title={str.bring}>
-							<p className="text-lg leading-relaxed text-pretty">{t(event.bring, lang)}</p>
-						</Block>
+						<section>
+							<h2 className={cardTitle}>{str.bring}</h2>
+							<p className="m-0">{t(event.bring, lang)}</p>
+						</section>
 					) : null}
 
 					{event.organizer ? (
-						<Block title={str.organizer}>
-							<p className="text-lg">{t(event.organizer, lang)}</p>
-						</Block>
-					) : null}
-
-					<section className="bg-cream text-background flex flex-col gap-3 rounded-lg p-6 sm:p-8">
-						<h2 className="font-display text-3xl leading-none">
-							<span className="sr-only">{str.venue}: </span>
-							{t(venue.name, lang)}
-						</h2>
-						{!venue.isHome ? (
-							<p className="text-background/80 text-sm font-medium">{str.awayFromStudio}</p>
-						) : null}
-						<p className="text-base">{t(venue.address, lang)}</p>
-						{venue.access ? (
-							<p className="text-background/80 text-sm">{t(venue.access, lang)}</p>
-						) : null}
-						<a
-							href={venue.mapUrl}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="text-background focus-visible:outline-background inline-flex min-h-11 w-fit items-center gap-1.5 rounded-sm font-medium underline decoration-1 underline-offset-4 outline-offset-2 focus-visible:outline-2"
-						>
-							<MapPin aria-hidden="true" className="size-4" />
-							{str.map}
-						</a>
-					</section>
-
-					{photo ? (
-						<figure className="flex flex-col gap-3 lg:hidden">
-							<ZoomablePhoto lang={lang} photo={photo} loading="lazy" />
-							{photo.credit ? (
-								<figcaption className="text-muted-foreground text-xs">{photo.credit}</figcaption>
-							) : null}
-						</figure>
+						<section>
+							<h2 className={cardTitle}>{str.organizer}</h2>
+							<p className="m-0">{t(event.organizer, lang)}</p>
+						</section>
 					) : null}
 				</div>
+
+				<section className={card}>
+					<h2 className={cardTitle}>
+						<span className="sr-only">{str.venue}: </span>
+						{t(venue.name, lang)}
+					</h2>
+					{!venue.isHome ? <p className="my-1.5 font-bold">{str.awayFromStudio}</p> : null}
+					<a
+						href={venue.mapUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						className="border-gold bg-muted text-foreground hover:bg-background mt-3 flex flex-col items-center gap-[5px] rounded-[10px] border-[1.5px] px-[18px] pt-[26px] pb-6 text-center leading-[1.55] no-underline outline-none focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
+					>
+						<span
+							aria-hidden="true"
+							className="bg-wine text-on-wine mb-1.5 grid size-[54px] place-items-center rounded-full shadow-[0_6px_16px_rgba(67,11,22,0.25)]"
+						>
+							<svg viewBox="0 0 24 24" fill="currentColor" className="size-7">
+								<path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+							</svg>
+						</span>
+						<span className="text-[15px] font-bold">{t(venue.address, lang)}</span>
+						{venue.access ? (
+							<span className="text-muted-foreground text-[13.5px] font-bold">{t(venue.access, lang)}</span>
+						) : null}
+						<span className="bg-wine text-on-wine mt-3 inline-block rounded-full px-[22px] py-[11px] text-[15px] leading-[1.35] font-black">
+							{str.map}
+						</span>
+					</a>
+				</section>
 			</div>
+
+			<p className="m-0 mt-2">
+				<a href={backHref} className={ghostButton}>
+					<span aria-hidden="true">←&nbsp;</span>
+					{str.back}
+				</a>
+			</p>
 		</article>
 	);
 }
+

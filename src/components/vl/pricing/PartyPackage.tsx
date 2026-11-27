@@ -13,8 +13,8 @@ import {
 } from "@ui-sdk/react/segmented-control";
 import { MinusIcon, PlusIcon } from "lucide-react";
 import { useId, useState } from "react";
-import { buttonVariants } from "@/components/ui/button";
 import { Price } from "@/components/vl/common";
+import { card, goldButton } from "@/components/vl/home/styles";
 import type { L10n, Lang } from "@/data/types";
 import { t } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -82,16 +82,16 @@ export function PartyPackage({
 	};
 
 	return (
-		<div className={cn("grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16", className)}>
-			<div className="flex flex-col gap-8">
-				<p className="text-xl leading-relaxed text-pretty sm:text-2xl">
+		<div className={cn("grid items-start gap-[18px] min-[820px]:grid-cols-2", className)}>
+			<div className={cn(card, "flex flex-col gap-5")}>
+				<p className="m-0 text-pretty">
 					{str.lead(pkg.lessonHours, pkg.partyHours)}
 				</p>
 				<dl className="grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-1 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-y-4">
 					<dt className="text-muted-foreground pt-1 mt-3 text-sm first:mt-0 sm:mt-0">{s(lang).price}</dt>
 					<dd className="flex flex-col gap-0.5">
 						<span className="flex flex-wrap items-baseline gap-x-2">
-							<Price amount={pkg.perPerson} lang={lang} className="text-4xl leading-tight" />
+							<Price amount={pkg.perPerson} lang={lang} className="text-highlight font-sans text-[30px] leading-[1.3] font-black" />
 							<span>{str.perPerson}</span>
 						</span>
 						<span className="text-muted-foreground">{str.minimum(pkg.minGuests)}</span>
@@ -107,9 +107,9 @@ export function PartyPackage({
 
 			<section
 				aria-labelledby={`${id}-title`}
-				className="bg-cream text-background flex flex-col gap-6 rounded-lg p-6 sm:p-8"
+				className="bg-cream text-background flex flex-col gap-5 rounded-[14px] p-[22px] shadow-(--shadow-card) sm:p-[26px]"
 			>
-				<h3 id={`${id}-title`} className="font-display text-3xl leading-none">
+				<h3 id={`${id}-title`} className="font-display m-0 text-xl leading-[1.45]">
 					{str.estimateTitle}
 				</h3>
 
@@ -131,7 +131,7 @@ export function PartyPackage({
 							<NumberInputDecrement aria-label={str.decrease} className={stepButton}>
 								<MinusIcon aria-hidden="true" className="size-5" />
 							</NumberInputDecrement>
-							<NumberInputControl className="font-display focus-visible:outline-background w-20 rounded-md bg-transparent text-center text-3xl tabular-nums outline-offset-2 focus-visible:outline-2" />
+							<NumberInputControl className="focus-visible:outline-background w-20 rounded-md bg-transparent text-center text-2xl leading-[1.3] font-black tabular-nums outline-offset-2 focus-visible:outline-2" />
 							<NumberInputIncrement aria-label={str.increase} className={stepButton}>
 								<PlusIcon aria-hidden="true" className="size-5" />
 							</NumberInputIncrement>
@@ -153,12 +153,12 @@ export function PartyPackage({
 						}}
 						className="bg-background/10 relative isolate inline-flex w-fit rounded-full p-1"
 					>
-						<SegmentedControlIndicator className="bg-background absolute top-(--segmented-control-indicator-top) left-(--segmented-control-indicator-left) -z-10 h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width) rounded-full transition-[left,width] duration-200 data-[activation-direction=none]:transition-none motion-reduce:transition-none" />
+						<SegmentedControlIndicator className="bg-gold absolute top-(--segmented-control-indicator-top) left-(--segmented-control-indicator-left) -z-10 h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width) rounded-full transition-[left,width] duration-200 data-[activation-direction=none]:transition-none motion-reduce:transition-none" />
 						{showOptions.map((n) => (
 							<SegmentedControlItem
 								key={n}
 								value={String(n)}
-								className="text-background data-checked:text-cream focus-visible:outline-background min-h-11 rounded-full px-4 text-sm font-medium outline-offset-2 transition-colors focus-visible:outline-2 sm:px-5"
+								className="text-background data-checked:text-on-gold focus-visible:outline-background min-h-11 rounded-full px-4 text-sm font-medium outline-offset-2 transition-colors focus-visible:outline-2 sm:px-5"
 							>
 								{str.showOption(n)}
 							</SegmentedControlItem>
@@ -173,9 +173,9 @@ export function PartyPackage({
 					<output
 						aria-labelledby={`${id}-total`}
 						aria-live="polite"
-						className="font-display text-6xl leading-none tabular-nums sm:text-7xl"
+						className="text-[clamp(30px,6vw,38px)] leading-[1.2] tabular-nums"
 					>
-						<Price amount={estimate.total} lang={lang} />
+						<Price amount={estimate.total} lang={lang} className="font-sans font-black tracking-[0.02em]" />
 					</output>
 					<p className="text-background/75 text-sm tabular-nums">
 						{str.breakdown(estimate.guests, pkg.perPerson, estimate.shows, pkg.showPerDance)}
@@ -186,7 +186,7 @@ export function PartyPackage({
 
 				<a
 					href={requestHref}
-					className={cn(buttonVariants({ size: "lg" }), "h-12 w-full px-6 text-base sm:w-fit")}
+					className={cn(goldButton, "w-full sm:w-fit")}
 				>
 					{str.ask}
 				</a>

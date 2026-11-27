@@ -45,11 +45,8 @@ test("a walk-in night has no booking line", async () => {
 	expect(screen.container.textContent).not.toContain("Bookings:");
 });
 
-test("on English pages a section heading carries the Japanese title under it", async () => {
-	const en = await render(<SectionHead lang="en" title="Hotel Nights" japanese="ホテルイベント" id="h" />);
+test("a section heading shows its title in one language only, as the mockup does", async () => {
+	const en = await render(<SectionHead lang="en" title="Hotel Nights" id="h" />);
 	await expect.element(en.getByRole("heading", { level: 2, name: "Hotel Nights" })).toBeVisible();
-	await expect.element(en.getByText("ホテルイベント")).toHaveAttribute("lang", "ja");
-	en.unmount();
-	const ja = await render(<SectionHead lang="ja" title="ホテルイベント" japanese="ホテルイベント" />);
-	expect(ja.container.querySelectorAll("p")).toHaveLength(0);
+	expect(en.container.querySelectorAll("p")).toHaveLength(0);
 });

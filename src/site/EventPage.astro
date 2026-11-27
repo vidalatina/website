@@ -1,5 +1,7 @@
 ---
 import { EventDetail } from "@/components/vl/events";
+import { PageHead } from "@/components/vl/events/PageHead";
+import { copy } from "@/data/copy";
 import { site, venues } from "@/data/site";
 import type { Lang } from "@/data/types";
 import type { EventPageData } from "@/lib/events";
@@ -34,6 +36,12 @@ const booking =
 				secondaryHref: site.phoneHref,
 			}
 		: undefined;
+const accounts = {
+	instagramHandle: site.instagram.handle,
+	instagramUrl: site.instagram.url,
+	facebookUrl: site.facebook.url,
+	youtubeUrl: site.youtube.url,
+};
 ---
 
 {
@@ -51,7 +59,13 @@ const booking =
 					{lang === "ja" ? "プレビュー:保存された内容を表示しています。公開されるまで、お客さまには見えません。" : "Preview: this is the saved version. Visitors do not see it until it is published."}
 				</p>
 			) : null}
-			<div class="shell pt-6 pb-20 sm:pt-10 sm:pb-28">
+			<PageHead
+				lang={lang}
+				title={t(event.title, lang)}
+				crumbs={[{ label: t(copy.events.title, lang), href: href("/events", lang) }, { label: t(event.title, lang) }]}
+				accounts={accounts}
+			/>
+			<div class="shell pt-10 pb-2">
 				<EventDetail
 					client:load
 					event={event}

@@ -6,12 +6,20 @@ export interface NewsItem {
 	slug: string;
 	title: string;
 	summary: string;
-	/** ISO date of publication, in Osaka time. */
+	/** ISO date of the post, in Osaka time: the date set on it, or else the day it was published. */
 	date?: string;
+	category?: NewsCategory;
 	cover?: { src: string; width: number; height: number; alt: string };
 	/** The language the post is written in, when it is not the page's. */
 	lang: Lang;
 }
+
+export const newsCategories = ["announcement", "report"] as const;
+export type NewsCategory = (typeof newsCategories)[number];
+export const categoryOf = (value: unknown) => newsCategories.find((category) => category === value);
+
+/** The day a post is dated: editors can set one (to post about something earlier), or it is the publishing day. */
+export const dateOf = (record: { date?: Date | string | null; publishedAt?: Date | string | null }) => day(record.date || record.publishedAt);
 
 interface NewsRecord {
 	slug: string | null;
@@ -21,6 +29,8 @@ interface NewsRecord {
 	summary?: string | null;
 	cover?: { src?: string; alt?: string; width?: number; height?: number; meta?: { storageKey?: unknown } } | null;
 	publishedAt?: Date | string | null;
+	date?: Date | string | null;
+	category?: string | null;
 }
 
 const day = (value: Date | string | null | undefined) =>
@@ -59,7 +69,8 @@ export async function loadNews(lang: Lang, limit = 50): Promise<NewsItem[]> {
 						slug: record.slug,
 						title: record.title,
 						summary: record.summary?.trim() ?? "",
-						date: day(record.publishedAt),
+						date: dateOf(record),
+						category: categoryOf(record.category),
 						cover: coverOf(record),
 						lang: record.locale as Lang,
 					},

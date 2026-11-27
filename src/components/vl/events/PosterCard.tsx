@@ -1,0 +1,160 @@
+import type { ReactNode } from "react";
+import { ZoomablePhoto } from "@/components/vl/content/PhotoViewer";
+import type { BookingContact } from "@/components/vl/home/EventNoticeCard";
+import { strings as cardStrings } from "@/components/vl/home/strings";
+import { card, dateBadge, enlargeChip } from "@/components/vl/home/styles";
+import type { Lang, Photo, Venue, VLEvent } from "@/data/types";
+import { dayOfMonth, formatYen, parseDay, t, weekday } from "@/lib/format";
+import { cn } from "@/lib/utils";
+import { s } from "./strings";
+import { timesLine } from "./utils";
+
+export const inlineLink =
+	"text-highlight font-bold underline underline-offset-2 outline-none focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring";
+
+export const titleLink =
+	"text-foreground hover:text-highlight underline-offset-4 outline-none hover:underline focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring";
+
+/** A flyer that opens full size, with the mockup's "Tap to enlarge" chip in its corner. */
+export function Poster({ photo, lang, className }: { photo: Photo; lang: Lang; className?: string }) {
+	return (
+		<div className={cn("relative mb-3.5", className)}>
+			<ZoomablePhoto lang={lang} photo={photo} loading="lazy" className="rounded-[10px] bg-[#111]" />
+			<span aria-hidden="true" className={cn(enlargeChip, "end-3 top-3")}>
+				{cardStrings[lang].enlarge}
+			</span>
+		</div>
+	);
+}
+
+/** "11/27 (Fri)" in the burgundy badge, as the mockup dates its cards. */
+export function DateBadge({ date, lang, edit }: { date: string; lang: Lang; edit?: string }) {
+	const month = parseDay(date).getUTCMonth() + 1;
+	return (
+		<time dateTime={date} data-vl-edit={edit} className={dateBadge}>
+			{month}/{dayOfMonth(date)} <span className="text-gold-soft">({weekday(date, lang)})</span>
+		</time>
+	);
+}
+
+/** The dashed line at the foot of a card: how to book or ask. */
+export function BookLine({
+	lang,
+	contact,
+	label,
+	className,
+}: {
+	lang: Lang;
+	contact: BookingContact;
+	label: string;
+	className?: string;
+}) {
+	return (
+		<p
+			lang={lang}
+			className={cn("border-border text-muted-foreground mt-auto border-t border-dashed pt-3 text-[14.5px]", className)}
+		>
+			<span>{label}</span> Instagram DM{" "}
+			<a href={contact.instagramUrl} rel="noopener" className={inlineLink}>
+				{contact.instagramHandle}
+			</a>
+			<span aria-hidden="true"> ／ </span>
+			<a href={contact.phoneHref} className={cn(inlineLink, "whitespace-nowrap")}>
+				{contact.phone}
+			</a>
+			<span aria-hidden="true"> ／ </span>
+			<a href={`mailto:${contact.email}`} className={cn(inlineLink, "inline-block max-w-full [overflow-wrap:anywhere]")}>
+				{contact.email}
+			</a>
+		</p>
+	);
+}
+
+/** Every price of an event on one line, in the mockup's bold price colour. */
+export function PriceLine({ event, lang, className }: { event: VLEvent; lang: Lang; className?: string }) {
+	if (!event.prices.length) return null;
+	const str = s(lang);
+	return (
+		<p data-vl-edit={`events:${event.slug}:prices`} className={cn("text-highlight my-1.5 text-[17px] font-black", className)}>
+			{event.prices.map((tier, i) => (
+				<span key={tier.id}>
+					{i ? <span aria-hidden="true"> ・ </span> : null}
+					<span className={tier.soldOut ? "line-through" : undefined}>
+						{t(tier.label, lang)} {formatYen(tier.amount)}
+					</span>
+					{tier.note ? <span className="text-[15px] font-bold">({t(tier.note, lang)})</span> : null}
+					{tier.soldOut ? <span> {str.soldOut}</span> : null}
+				</span>
+			))}
+		</p>
+	);
+}
+
+/**
+ * A special event as the mockup's poster card: the flyer, the date badge, the title (a link to the event's
+ * page), the summary, times and prices, and how to book.
+ */
+export function PosterCard({
+	event,
+	lang,
+	href,
+	photo,
+	venue,
+	contact,
+	children,
+	className,
+}: {
+	event: VLEvent;
+	lang: Lang;
+	href: string;
+	photo?: Photo;
+	/** Named on the card when the event is away from the studio. */
+	venue?: Venue;
+	contact: BookingContact;
+	children?: ReactNode;
+	className?: string;
+}) {
+	const str = s(lang);
+	const times = timesLine(event.slots, lang);
+	const notes = [
+		event.capacity ? str.limited(event.capacity) : undefined,
+		event.booking === "required" ? str.bookingRequired : undefined,
+	].filter(Boolean);
+
+	return (
+		<article className={cn(card, "flex flex-col", className)}>
+			{photo ? <Poster photo={photo} lang={lang} className="-mt-1" /> : null}
+			<p className="m-0">
+				<DateBadge date={event.date} lang={lang} edit={`events:${event.slug}:date`} />
+			</p>
+			<h3 className="font-display m-0 mb-1.5 text-xl leading-[1.45] [word-break:auto-phrase]">
+				<a href={href} className={titleLink}>
+					{t(event.title, lang)}
+				</a>
+			</h3>
+			<p className="my-1.5" data-vl-edit={`events:${event.slug}:summary`}>
+				{t(event.summary, lang)}
+			</p>
+			{venue && !venue.isHome ? (
+				<p data-vl-edit={`events:${event.slug}:venue`} className="text-muted-foreground my-1.5 text-[14.5px] font-bold">
+					<span>{str.venue}</span>: {t(venue.name, lang)}
+				</p>
+			) : null}
+			{times ? (
+				<p data-vl-edit={`events:${event.slug}:slots`} className="mt-2.5 mb-1.5 tabular-nums">
+					{times}
+				</p>
+			) : null}
+			<PriceLine event={event} lang={lang} />
+			{notes.length ? <p className="my-1.5 font-bold">{notes.join(lang === "ja" ? "・" : " · ")}</p> : null}
+			{children}
+			<p className="mt-1.5 mb-3">
+				<a href={href} className={inlineLink}>
+					{str.details}
+					<span className="sr-only">: {t(event.title, lang)}</span>
+				</a>
+			</p>
+			<BookLine lang={lang} contact={contact} label={event.booking === "walk-in" ? str.enquiries : str.bookAndAsk} />
+		</article>
+	);
+}

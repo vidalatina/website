@@ -682,9 +682,9 @@
 		},
 		{
 			"slug": "news",
-			"label": "News",
+			"label": "Blog",
 			"labelSingular": "Post",
-			"description": "お知らせやブログ記事です。見出し、写真、リンクを自由に入れられます。公開すると /news に並びます。 / News and blog posts, with headings, photos and links as you like. A published post appears under /news.",
+			"description": "ブログ記事やお知らせです。見出し、写真、リンクを自由に入れられます。公開すると /news に並びます。 / Blog posts and announcements, with headings, photos and links as you like. A published post appears under /news.",
 			"icon": "newspaper",
 			"urlPattern": "/news/{slug}",
 			"supports": [
@@ -709,6 +709,25 @@
 					"slug": "cover",
 					"label": "写真 / Cover photo",
 					"type": "image",
+					"translatable": false
+				},
+				{
+					"slug": "category",
+					"label": "カテゴリー / Category (announcement = お知らせ, report = レポート)",
+					"type": "select",
+					"translatable": false,
+					"indexed": true,
+					"validation": {
+						"options": [
+							"announcement",
+							"report"
+						]
+					}
+				},
+				{
+					"slug": "date",
+					"label": "日付(空欄=公開した日) / Date (blank = the day it is published)",
+					"type": "datetime",
 					"translatable": false
 				},
 				{
@@ -1211,6 +1230,12 @@
 					"searchable": true
 				},
 				{
+					"slug": "calendar_title",
+					"label": "Calendar title",
+					"type": "string",
+					"searchable": true
+				},
+				{
 					"slug": "legend",
 					"label": "Legend",
 					"type": "string",
@@ -1399,6 +1424,12 @@
 							}
 						]
 					}
+				},
+				{
+					"slug": "taught_by",
+					"label": "Taught by",
+					"type": "string",
+					"searchable": true
 				},
 				{
 					"slug": "no_booking_title",
@@ -1605,6 +1636,12 @@
 					"searchable": true
 				},
 				{
+					"slug": "special_title",
+					"label": "Special title",
+					"type": "string",
+					"searchable": true
+				},
+				{
 					"slug": "formats_title",
 					"label": "Formats title",
 					"type": "string",
@@ -1725,6 +1762,30 @@
 								"key": "text",
 								"label": "Text",
 								"type": "text"
+							}
+						]
+					}
+				},
+				{
+					"slug": "facilities_note",
+					"label": "Facilities note",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "rules",
+					"label": "Rules",
+					"type": "json",
+					"widget": "field-kit:list",
+					"options": {
+						"itemLabel": "row",
+						"summary": "{{text}}",
+						"fields": [
+							{
+								"key": "text",
+								"label": "Text",
+								"type": "textarea",
+								"rows": 3
 							}
 						]
 					}
@@ -2026,6 +2087,30 @@
 					"label": "Party styles",
 					"type": "string",
 					"searchable": true
+				},
+				{
+					"slug": "rules_title",
+					"label": "Rules title",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "slideshow_label",
+					"label": "Slideshow label",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "cash_only",
+					"label": "Cash only",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "form_link",
+					"label": "Form link",
+					"type": "string",
+					"searchable": true
 				}
 			]
 		},
@@ -2068,6 +2153,48 @@
 							}
 						]
 					}
+				},
+				{
+					"slug": "instructors_title",
+					"label": "Instructors › Title",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "instructors_name",
+					"label": "Instructors › Name",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "instructors_roles",
+					"label": "Instructors › Roles",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "instructors_bio",
+					"label": "Instructors › Bio",
+					"type": "json",
+					"widget": "field-kit:list",
+					"options": {
+						"itemLabel": "row",
+						"summary": "{{text}}",
+						"fields": [
+							{
+								"key": "text",
+								"label": "Text",
+								"type": "textarea",
+								"rows": 3
+							}
+						]
+					}
+				},
+				{
+					"slug": "instructors_note",
+					"label": "Instructors › Note",
+					"type": "text",
+					"searchable": true
 				},
 				{
 					"slug": "mission_title",
@@ -2313,6 +2440,12 @@
 					"label": "Studio",
 					"type": "string",
 					"searchable": true
+				},
+				{
+					"slug": "about_title",
+					"label": "About title",
+					"type": "string",
+					"searchable": true
 				}
 			]
 		},
@@ -2466,6 +2599,18 @@
 				{
 					"slug": "map",
 					"label": "Map",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "address_title",
+					"label": "Address title",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "form_title",
+					"label": "Form title",
 					"type": "string",
 					"searchable": true
 				}
@@ -2800,6 +2945,30 @@
 					"searchable": true
 				},
 				{
+					"slug": "categories",
+					"label": "Categories",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "showing_category",
+					"label": "Showing category",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "category_announcement",
+					"label": "Category announcement",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "category_report",
+					"label": "Category report",
+					"type": "string",
+					"searchable": true
+				},
+				{
 					"slug": "other_language",
 					"label": "Other language",
 					"type": "string",
@@ -2809,6 +2978,66 @@
 					"slug": "preview",
 					"label": "Preview",
 					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "list_title",
+					"label": "List title",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "read_more",
+					"label": "Read more",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "recent",
+					"label": "Recent",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "archives",
+					"label": "Archives",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "search",
+					"label": "Search",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "search_placeholder",
+					"label": "Search placeholder",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "show_all",
+					"label": "Show all",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "showing_month",
+					"label": "Showing month",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "showing_search",
+					"label": "Showing search",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "no_match",
+					"label": "No match",
+					"type": "string",
 					"searchable": true
 				}
 			]
@@ -3564,10 +3793,11 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"title": "Lingo English Puppet Theatre クリスマス公演",
-					"summary": "子ども向けの英語の人形劇。クリスマスの特別公演です。",
-					"body": "毎月スタジオで開かれている、子ども向けの英語の人形劇です。主催は Vida Latina のダンサーでもあるディーン。12月はクリスマスの特別公演です。\n\n開場13:00、公演は13:30と14:15の2回。ご予約は主催者へ直接、インスタグラムのDMでお願いします。",
+					"title": "Lingo English Puppet Show Vol.25 えいご人形劇",
+					"summary": "外国人の先生による、親子で楽しめる英語の人形劇。対象は3〜7歳です。",
+					"body": "毎月スタジオで開かれている、子ども向けの英語の人形劇です。主催は Vida Latina のダンサーでもあるディーン。人形たちといっしょに英語で歌って、笑って、楽しめます。\n\n対象年齢は3〜7歳(7歳以上のお子さまも参加できます)。お菓子と飲み物は持ち込み自由です。\n\nご予約・お問い合わせは humphrey.dc128@gmail.com、vidalatinajapan@hotmail.com、または電話 090-8574-3272 まで。DMでもご予約いただけます。",
 					"organizer": "Lingo English Puppet Theatre(ディーン)",
+					"bring": "お菓子と飲み物(持ち込み自由)",
 					"date": "2026-12-20T12:00:00+09:00",
 					"venue": "studio",
 					"kind": "family",
@@ -3583,17 +3813,45 @@
 						{
 							"start": "13:30",
 							"label": "1回目の公演",
-							"label_en": "First show",
+							"label_en": "First set",
 							"kind": "show"
 						},
 						{
+							"start": "14:00",
+							"label": "お遊び&お菓子タイム",
+							"label_en": "Play and snack time",
+							"kind": "other"
+						},
+						{
 							"start": "14:15",
+							"end": "14:45",
 							"label": "2回目の公演",
-							"label_en": "Second show",
+							"label_en": "Second set",
 							"kind": "show"
 						}
 					],
-					"prices": []
+					"prices": [
+						{
+							"label": "子ども1人と保護者",
+							"label_en": "1 child and a guardian",
+							"amount": 2500
+						},
+						{
+							"label": "子ども2人と保護者",
+							"label_en": "2 children and a guardian",
+							"amount": 4000
+						},
+						{
+							"label": "子ども3人と保護者",
+							"label_en": "3 children and a guardian",
+							"amount": 5000
+						},
+						{
+							"label": "0〜2歳",
+							"label_en": "Ages 0 to 2",
+							"amount": 1500
+						}
+					]
 				}
 			},
 			{
@@ -3603,10 +3861,11 @@
 				"translationOf": "event-lingo-puppet-theatre-christmas-2026",
 				"status": "published",
 				"data": {
-					"title": "Lingo English Puppet Theatre: Christmas show",
-					"summary": "A Christmas puppet show in English for children.",
-					"body": "The monthly English puppet show for children, run by Dean, who also dances with the Vida Latina Dancers. December's show is a Christmas special.\n\nDoors at 13:00, shows at 13:30 and 14:15. Book by messaging the organiser on Instagram.",
+					"title": "The Lingo English Puppet Show Vol. 25",
+					"summary": "An English puppet show for children and their parents, for ages 3 to 7.",
+					"body": "The monthly English puppet show for children, run by Dean, who also dances with the Vida Latina Dancers. Sing, laugh and have fun in English with the puppets.\n\nFor ages 3 to 7; children over 7 may join too. You are welcome to bring snacks and drinks.\n\nTo book or ask a question, write to humphrey.dc128@gmail.com or vidalatinajapan@hotmail.com, or call 090-8574-3272. You can also book by direct message.",
 					"organizer": "Lingo English Puppet Theatre (Dean)",
+					"bring": "Snacks and drinks, if you like",
 					"date": "2026-12-20T12:00:00+09:00",
 					"venue": "studio",
 					"kind": "family",
@@ -3622,17 +3881,45 @@
 						{
 							"start": "13:30",
 							"label": "1回目の公演",
-							"label_en": "First show",
+							"label_en": "First set",
 							"kind": "show"
 						},
 						{
+							"start": "14:00",
+							"label": "お遊び&お菓子タイム",
+							"label_en": "Play and snack time",
+							"kind": "other"
+						},
+						{
 							"start": "14:15",
+							"end": "14:45",
 							"label": "2回目の公演",
-							"label_en": "Second show",
+							"label_en": "Second set",
 							"kind": "show"
 						}
 					],
-					"prices": []
+					"prices": [
+						{
+							"label": "子ども1人と保護者",
+							"label_en": "1 child and a guardian",
+							"amount": 2500
+						},
+						{
+							"label": "子ども2人と保護者",
+							"label_en": "2 children and a guardian",
+							"amount": 4000
+						},
+						{
+							"label": "子ども3人と保護者",
+							"label_en": "3 children and a guardian",
+							"amount": 5000
+						},
+						{
+							"label": "0〜2歳",
+							"label_en": "Ages 0 to 2",
+							"amount": 1500
+						}
+					]
 				}
 			},
 			{
@@ -5988,6 +6275,29 @@
 				}
 			},
 			{
+				"id": "photo-photos-lesson-floor-painting",
+				"slug": "photos-lesson-floor-painting",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Lesson floor painting",
+					"alt": "鏡の壁とパーティーライトに彩られたVida Latinaのフロアで踊るダンサーたちを描いた絵。",
+					"key": "photos.lesson-floor-painting"
+				}
+			},
+			{
+				"id": "photo-photos-lesson-floor-painting-en",
+				"slug": "photos-lesson-floor-painting",
+				"locale": "en",
+				"translationOf": "photo-photos-lesson-floor-painting",
+				"status": "published",
+				"data": {
+					"name": "Lesson floor painting",
+					"alt": "A painting of dancers on the Vida Latina floor, with the mirror wall and coloured party lights behind them.",
+					"key": "photos.lesson-floor-painting"
+				}
+			},
+			{
 				"id": "photo-photos-lesson-mio-teaching",
 				"slug": "photos-lesson-mio-teaching",
 				"locale": "ja",
@@ -6310,6 +6620,236 @@
 				}
 			},
 			{
+				"id": "photo-photos-room-stage-piano",
+				"slug": "photos-room-stage-piano",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Room stage piano",
+					"alt": "赤いカーテンのステージと、その手前のグランドピアノ。右奥にはバーカウンター、手前には木のダンスフロアが広がっています。",
+					"key": "photos.room-stage-piano"
+				}
+			},
+			{
+				"id": "photo-photos-room-stage-piano-en",
+				"slug": "photos-room-stage-piano",
+				"locale": "en",
+				"translationOf": "photo-photos-room-stage-piano",
+				"status": "published",
+				"data": {
+					"name": "Room stage piano",
+					"alt": "The red-curtained stage with the grand piano in front of it, the bar at the back on the right and the wooden dance floor in front.",
+					"key": "photos.room-stage-piano"
+				}
+			},
+			{
+				"id": "photo-photos-room-bar-side",
+				"slug": "photos-room-bar-side",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Room bar side",
+					"alt": "バー側から見た店内。赤い提灯とカラフルなパーティーライトの下に木のダンスフロアが広がり、窓際に客席が並んでいます。",
+					"key": "photos.room-bar-side"
+				}
+			},
+			{
+				"id": "photo-photos-room-bar-side-en",
+				"slug": "photos-room-bar-side",
+				"locale": "en",
+				"translationOf": "photo-photos-room-bar-side",
+				"status": "published",
+				"data": {
+					"name": "Room bar side",
+					"alt": "The room seen from the bar: a red lantern and coloured party lights over the wooden dance floor, with tables along the windows.",
+					"key": "photos.room-bar-side"
+				}
+			},
+			{
+				"id": "photo-photos-room-night-tables",
+				"slug": "photos-room-night-tables",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Room night tables",
+					"alt": "夜の店内。丸テーブルと椅子を並べた客席、右奥にグランドピアノ、パーティーライトに照らされた木のフロア。",
+					"key": "photos.room-night-tables"
+				}
+			},
+			{
+				"id": "photo-photos-room-night-tables-en",
+				"slug": "photos-room-night-tables",
+				"locale": "en",
+				"translationOf": "photo-photos-room-night-tables",
+				"status": "published",
+				"data": {
+					"name": "Room night tables",
+					"alt": "The room at night: round tables and chairs set out, the grand piano at the back on the right, the wooden floor lit by party lights.",
+					"key": "photos.room-night-tables"
+				}
+			},
+			{
+				"id": "photo-photos-room-piano-view",
+				"slug": "photos-room-piano-view",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Room piano view",
+					"alt": "グランドピアノ越しにバーカウンターを見た店内。緑のパーティーライトが木のダンスフロアを照らしています。",
+					"key": "photos.room-piano-view"
+				}
+			},
+			{
+				"id": "photo-photos-room-piano-view-en",
+				"slug": "photos-room-piano-view",
+				"locale": "en",
+				"translationOf": "photo-photos-room-piano-view",
+				"status": "published",
+				"data": {
+					"name": "Room piano view",
+					"alt": "The room seen over the grand piano towards the bar, green party lights on the wooden dance floor.",
+					"key": "photos.room-piano-view"
+				}
+			},
+			{
+				"id": "photo-photos-room-bar-front",
+				"slug": "photos-room-bar-front",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Room bar front",
+					"alt": "正面から見たバーカウンター。カラフルな絵が描かれたカウンターと、ボトルが並ぶバックバー、シャンデリア。",
+					"key": "photos.room-bar-front"
+				}
+			},
+			{
+				"id": "photo-photos-room-bar-front-en",
+				"slug": "photos-room-bar-front",
+				"locale": "en",
+				"translationOf": "photo-photos-room-bar-front",
+				"status": "published",
+				"data": {
+					"name": "Room bar front",
+					"alt": "The bar from the front: the counter painted in bright colours, bottles on the back bar and a chandelier above.",
+					"key": "photos.room-bar-front"
+				}
+			},
+			{
+				"id": "photo-photos-room-dressing-room",
+				"slug": "photos-room-dressing-room",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Room dressing room",
+					"alt": "楽屋。照明付きの鏡とメイク台、衣装や羽根飾りが並ぶ着替えのスペース。",
+					"key": "photos.room-dressing-room"
+				}
+			},
+			{
+				"id": "photo-photos-room-dressing-room-en",
+				"slug": "photos-room-dressing-room",
+				"locale": "en",
+				"translationOf": "photo-photos-room-dressing-room",
+				"status": "published",
+				"data": {
+					"name": "Room dressing room",
+					"alt": "The dressing room: a lit mirror and make-up counter, with costumes and feather pieces on the rails.",
+					"key": "photos.room-dressing-room"
+				}
+			},
+			{
+				"id": "photo-photos-room-sound-desk",
+				"slug": "photos-room-sound-desk",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Room sound desk",
+					"alt": "音響デスク。ミキサーなどの機材が並ぶブースから、ダンスフロアとバーカウンターを見下ろしています。",
+					"key": "photos.room-sound-desk"
+				}
+			},
+			{
+				"id": "photo-photos-room-sound-desk-en",
+				"slug": "photos-room-sound-desk",
+				"locale": "en",
+				"translationOf": "photo-photos-room-sound-desk",
+				"status": "published",
+				"data": {
+					"name": "Room sound desk",
+					"alt": "The sound desk: mixers and equipment in the booth, looking down over the dance floor and the bar.",
+					"key": "photos.room-sound-desk"
+				}
+			},
+			{
+				"id": "photo-photos-room-speaker",
+				"slug": "photos-room-speaker",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Room speaker",
+					"alt": "天井に吊られたYamahaのスピーカー。赤いカーテンとパーティーライトのそばに設置されています。",
+					"key": "photos.room-speaker"
+				}
+			},
+			{
+				"id": "photo-photos-room-speaker-en",
+				"slug": "photos-room-speaker",
+				"locale": "en",
+				"translationOf": "photo-photos-room-speaker",
+				"status": "published",
+				"data": {
+					"name": "Room speaker",
+					"alt": "A Yamaha speaker hung from the ceiling, next to the red curtain and the party lights.",
+					"key": "photos.room-speaker"
+				}
+			},
+			{
+				"id": "photo-photos-lenny-mio-club",
+				"slug": "photos-lenny-mio-club",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Lenny mio club",
+					"alt": "緑のライトが光るクラブを背に、手を取り合って微笑むミオとレニー。ミオは黒いスパンコールのドレスにパールのネックレス、レニーは黒いスーツ姿です。",
+					"key": "photos.lenny-mio-club"
+				}
+			},
+			{
+				"id": "photo-photos-lenny-mio-club-en",
+				"slug": "photos-lenny-mio-club",
+				"locale": "en",
+				"translationOf": "photo-photos-lenny-mio-club",
+				"status": "published",
+				"data": {
+					"name": "Lenny mio club",
+					"alt": "Mio and Lenny smiling hand in hand against a club with green lights, Mio in a black sequinned dress and pearls, Lenny in a black suit.",
+					"key": "photos.lenny-mio-club"
+				}
+			},
+			{
+				"id": "photo-photos-tuesday-bar-time",
+				"slug": "photos-tuesday-bar-time",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Tuesday bar time",
+					"alt": "火曜日のフライヤー「Bar Time and Social Dance」。毎週火曜19:00〜23:00、チャージ1,500円(1ドリンク付)。お酒と踊りを楽しむソーシャルダンスナイト。",
+					"key": "photos.tuesday-bar-time"
+				}
+			},
+			{
+				"id": "photo-photos-tuesday-bar-time-en",
+				"slug": "photos-tuesday-bar-time",
+				"locale": "en",
+				"translationOf": "photo-photos-tuesday-bar-time",
+				"status": "published",
+				"data": {
+					"name": "Tuesday bar time",
+					"alt": "Flyer for Tuesday's Bar Time and Social Dance: every Tuesday, 7 to 11pm, 1,500 yen with one drink, a relaxed night of drinks and social dancing.",
+					"key": "photos.tuesday-bar-time"
+				}
+			},
+			{
 				"id": "photo-photos-gabriel-palatchi",
 				"slug": "photos-gabriel-palatchi",
 				"locale": "ja",
@@ -6491,6 +7031,29 @@
 					"name": "W osaka vol 22",
 					"alt": "Poster for W Osaka Salsa & Latin Dance Night Vol.22, Friday 11 December 2026 in the Living Room at W Osaka, with a couple dancing in silhouette against red light.",
 					"key": "photos.w-osaka-vol-22"
+				}
+			},
+			{
+				"id": "photo-photos-puppet-show-vol-25",
+				"slug": "photos-puppet-show-vol-25",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Puppet show vol 25",
+					"alt": "「The Lingo English Puppet Show Vol.25 えいご人形劇」のポスター。2026年12月20日(日)、Vida Latina にて。サンタ姿のアヒルとトナカイ姿のゾウ、雪だるまの人形。",
+					"key": "photos.puppet-show-vol-25"
+				}
+			},
+			{
+				"id": "photo-photos-puppet-show-vol-25-en",
+				"slug": "photos-puppet-show-vol-25",
+				"locale": "en",
+				"translationOf": "photo-photos-puppet-show-vol-25",
+				"status": "published",
+				"data": {
+					"name": "Puppet show vol 25",
+					"alt": "Poster for The Lingo English Puppet Show Vol. 25, Sunday 20 December 2026 at Vida Latina, with a duck in a Santa suit, an elephant dressed as a reindeer and a snowman.",
+					"key": "photos.puppet-show-vol-25"
 				}
 			},
 			{
@@ -6746,6 +7309,7 @@
 					"group_prices_moxy_title": "モクシー ラテンダンスパーティー",
 					"title": "スケジュール",
 					"lead": "今週と今月の営業日、時間、料金です。火曜から土曜の夜に営業し、月に2回の金曜日はホテルで踊ります。",
+					"calendar_title": "今週と今月",
 					"legend": "色はダンスの種類を表しています。",
 					"prices_title": "レッスンの夜の料金",
 					"prices_lead": "通常のレッスンの夜は予約不要です。7階まで上がって、受付で現金でお支払いください。",
@@ -6786,6 +7350,7 @@
 					"group_prices_moxy_title": "Moxy Latin Dance Party",
 					"title": "Schedule",
 					"lead": "What is on this week and this month, with times and prices. We are open Tuesday to Saturday evenings, and two Fridays a month the night moves to a hotel.",
+					"calendar_title": "This week and this month",
 					"legend": "The colours mark the dance styles.",
 					"prices_title": "Prices for class nights",
 					"prices_lead": "Regular class nights need no booking. Come up to the 7th floor and pay in cash at the door.",
@@ -6873,6 +7438,7 @@
 							"text": "ラテンフィットネス"
 						}
 					],
+					"taught_by": "担当：Lenny & Mio",
 					"no_booking_title": "予約はいりません。そのまま7階へどうぞ。",
 					"no_booking_body": "レッスンの夜は、初めての方もおひとりの方も歓迎です。パートナーを連れてくる必要はありません。料金は受付で現金でお支払いください。",
 					"schedule": "今月のスケジュールを見る",
@@ -6968,6 +7534,7 @@
 							"text": "Latin fitness"
 						}
 					],
+					"taught_by": "Taught by Lenny & Mio",
 					"no_booking_title": "No booking needed. Just come up to the 7th floor.",
 					"no_booking_body": "Beginners and people coming on their own are welcome on every class night, and you don't need to bring a partner. Pay in cash at the door.",
 					"schedule": "See this month's schedule",
@@ -7009,6 +7576,7 @@
 					"events_recurring_formats_hotel_nights_title": "ホテルでのラテンナイト",
 					"events_recurring_formats_hotel_nights_description": "月に2回の金曜日は、ホテルでレッスンとパーティー。W大阪のリビングルーム(通常は第1金曜日)と、モクシー大阪本町(第3金曜日)です。どちらも初心者向けレッスンから始まるので、初めての方も安心です。その日、阿波座のスタジオはお休みです。",
 					"list_title": "これからのイベント",
+					"special_title": "スペシャルイベント",
 					"formats_title": "くり返し開いているイベント",
 					"formats_lead": "決まった日付が出たら、上の一覧とInstagramでお知らせします。",
 					"cta_title": "この部屋で、あなたのイベントを",
@@ -7042,6 +7610,7 @@
 					"events_recurring_formats_hotel_nights_title": "Hotel nights",
 					"events_recurring_formats_hotel_nights_description": "On two Fridays a month the night moves to a hotel: the Living Room at W Osaka (usually the 1st Friday) and Moxy Osaka Honmachi (the 3rd Friday). Both start with a beginner lesson, so they are a good first night. The Awaza studio is closed on those Fridays.",
 					"list_title": "Coming up",
+					"special_title": "Special Events",
 					"formats_title": "Nights that come back",
 					"formats_lead": "When the next date is set, it appears in the list above and on Instagram first.",
 					"cta_title": "Put on your own night here",
@@ -7082,6 +7651,24 @@
 						},
 						{
 							"text": "使いたい設備"
+						}
+					],
+					"facilities_note": "音響デスクの操作はDJと店舗スタッフのみです。音響デスクの上に飲み物を置くことはできません。バーカウンターはスタッフのみが操作します。ピアノの上に飲み物を置くことはできません。",
+					"rules": [
+						{
+							"text": "料理の調理はできません（ケータリング・調理済みの持ち込みはOKです）"
+						},
+						{
+							"text": "プロジェクター・スクリーンはありません"
+						},
+						{
+							"text": "平日（月〜金）昼間（17時頃まで）は、大きな音・ジャンプはできません"
+						},
+						{
+							"text": "楽屋はきれいにご使用ください。ゴミは袋に入れてスタッフへお渡しください"
+						},
+						{
+							"text": "楽屋での飲み物は、ペットボトル等のボトル入り飲料のみです"
 						}
 					],
 					"hire_equipment": [
@@ -7201,7 +7788,11 @@
 					"seated_note": "コンサート、発表会",
 					"standing_count": "80名",
 					"standing_note": "ダンスパーティー",
-					"party_styles": "サルサ、バチャータ、ブラジリアン・ズーク、キゾンバ"
+					"party_styles": "サルサ、バチャータ、ブラジリアン・ズーク、キゾンバ",
+					"rules_title": "ご利用ルール",
+					"slideshow_label": "会場の写真",
+					"cash_only": "お支払いは現金のみです。",
+					"form_link": "お問い合わせフォームへ"
 				}
 			},
 			{
@@ -7230,6 +7821,24 @@
 						},
 						{
 							"text": "The equipment you want to use"
+						}
+					],
+					"facilities_note": "The sound desk is operated by DJs and venue staff only. No drinks on the sound desk. The bar counter is staff only. No drinks on the piano at any time.",
+					"rules": [
+						{
+							"text": "No cooking on site. Catering and ready-made food brought in are fine."
+						},
+						{
+							"text": "There is no projector or projection screen."
+						},
+						{
+							"text": "No loud music or jumping on weekday daytimes, Monday to Friday until about 17:00."
+						},
+						{
+							"text": "Please leave the dressing room clean. Put rubbish in a bag and hand it to staff."
+						},
+						{
+							"text": "In the dressing room, bottled drinks only, such as plastic bottles."
 						}
 					],
 					"hire_equipment": [
@@ -7349,7 +7958,11 @@
 					"seated_note": "Concerts and recitals",
 					"standing_count": "80",
 					"standing_note": "Dance parties",
-					"party_styles": "Salsa, bachata, Brazilian zouk or kizomba"
+					"party_styles": "Salsa, bachata, Brazilian zouk or kizomba",
+					"rules_title": "House rules",
+					"slideshow_label": "Photos of the room",
+					"cash_only": "Payment is in cash only.",
+					"form_link": "Send an enquiry"
 				}
 			}
 		],
@@ -7372,6 +7985,27 @@
 							"text": "2011年に日本へ移り、大阪・十三でスタジオを始めます。2015年7月30日、より広い阿波座の今の部屋へ。ここはスタジオであり、バーであり、小さな劇場とライブ会場でもあります。2026年10月には24周年を迎えました。"
 						}
 					],
+					"instructors_title": "インストラクター",
+					"instructors_name": "Lenny & Mio（レニー＆ミオ）",
+					"instructors_roles": "Salsa & Latin Dancers / Choreographers / Instructors",
+					"instructors_bio": [
+						{
+							"text": "南米チリ・サンティアゴ出身のレニーと、広島出身のミオ。2002年、オーストラリア・ブリスベンで出会い、ダンスパートナーとしての活動をスタート。2005年に同地でラテンダンスカンパニー VIDA LATINA（ヴィダ・ラティーナ） を設立し、スタジオをオープン。2011年には活動拠点を日本へ移し、大阪にスタジオを開設した。"
+						},
+						{
+							"text": "サルサをはじめとする多彩なラテンダンスをベースに、アクロバットを取り入れたダイナミックで躍動感あふれるパフォーマンスを得意とし、独自のスタイルでダンスショーの振付・演出・制作を手がける。これまでオーストラリア、ニュージーランド、マレーシア、シンガポール、日本など、国内外のさまざまな都市でショーやワークショップを開催し、多くのダンサーを育成してきた。"
+						},
+						{
+							"text": "日本を代表するサルサバンド「オルケスタ・デ・ラ・ルス」の30周年記念ライブや、世界的なサルサシンガー、ビクトル・マヌエルの日本公演にもダンサーとして出演。"
+						},
+						{
+							"text": "現在は大阪を拠点に、ダンスレッスンやパフォーマンス、アーティストとのコラボレーション、イベントやショーのプロデュースなど幅広く活動している。また、ライブハウス＆多目的アートスペース VIDA LATINA の運営・クリエイティブプロデュースにも携わり、ダンスと音楽、アートを通じて人々が出会い、新たなライフスタイルを楽しめる場を創造している。"
+						},
+						{
+							"text": "オーストラリアで培った国際的な経験と独自の表現力を生かし、ラテンダンスの魅力をより多くの人々へ届けるとともに、ダンスを通じた人と人とのつながり、新しい文化やコミュニティの創出を目指している。"
+						}
+					],
+					"instructors_note": "Lenny & Mio は、日本のラテンダンス界を代表するアーティストとして知られています。トップアーティストのショーを間近で見られるのも、VIDA LATINA の魅力の一つです。",
 					"mission_title": "わたしたちが大切にしていること",
 					"mission_body": "ダンスで日本と世界の距離を近づけること。踊りを通して人が出会える場所をつくること。ダンサーを育て、アーティストと一緒に作品をつくり、舞台を届けること。",
 					"team_title": "メンバー",
@@ -7430,7 +8064,8 @@
 					"cta_body": "火曜から土曜の夜、スタジオは開いています。初めての方もおひとりの方も、予約なしでどうぞ。",
 					"cta_primary": "スケジュールを見る",
 					"cta_secondary": "アクセス",
-					"studio": "スタジオ公式アカウント"
+					"studio": "スタジオ公式アカウント",
+					"about_title": "VIDA LATINA について"
 				}
 			},
 			{
@@ -7452,6 +8087,27 @@
 							"text": "In 2011 they moved to Japan and opened in Juso, Osaka. On 30 July 2015 they moved to the larger room in Awaza where they are now. It is a studio, a bar, a small theatre and a live music venue in one. In October 2026 they celebrated 24 years."
 						}
 					],
+					"instructors_title": "Instructors",
+					"instructors_name": "Lenny & Mio",
+					"instructors_roles": "Salsa & Latin Dancers | Choreographers | Instructors",
+					"instructors_bio": [
+						{
+							"text": "Lenny, originally from Santiago, Chile, and Mio, from Hiroshima, Japan, met in Brisbane, Australia, in 2002 and began their journey as dance partners. In 2005, they founded VIDA LATINA and opened their first studio in Brisbane. In 2011, they relocated their base to Japan and opened their studio in Osaka."
+						},
+						{
+							"text": "Combining a wide range of Latin dance styles with dynamic acrobatics, Lenny & Mio are known for their energetic performances, distinctive choreography, and captivating stage presence. As choreographers, performers, and instructors, they have created and produced numerous dance shows, trained dancers, and presented workshops and performances in cities across Australia, New Zealand, Malaysia, Singapore, Japan, and beyond."
+						},
+						{
+							"text": "Their performance credits include the 30th anniversary concert of Japan’s leading salsa band, Orquesta de la Luz, and the Japanese tour of internationally acclaimed salsa singer Víctor Manuelle."
+						},
+						{
+							"text": "Based in Osaka, Lenny & Mio continue to share their passion for Latin dance through classes, live performances, artist collaborations, and the production of dance shows and events. They also manage and creatively direct VIDA LATINA, a live music venue and multipurpose arts space that brings together dance, music, and art."
+						},
+						{
+							"text": "Through their international experience and unique artistic expression, Lenny & Mio aim to introduce more people to the joy of Latin dance, create opportunities for meaningful connections, and inspire a vibrant lifestyle through dance and culture."
+						}
+					],
+					"instructors_note": "Lenny and Mio are recognised among the top Latin artists in Japan, and their shows can be seen up close here at VIDA LATINA.",
 					"mission_title": "What we are here for",
 					"mission_body": "To bring Japan and the world closer through dance. To give people a place to meet by dancing. To train dancers, work with other artists, and put on shows.",
 					"team_title": "The people",
@@ -7510,7 +8166,8 @@
 					"cta_body": "The studio is open Tuesday to Saturday evenings. Beginners and people coming on their own are welcome, with no booking needed.",
 					"cta_primary": "See the schedule",
 					"cta_secondary": "How to get here",
-					"studio": "The studio"
+					"studio": "The studio",
+					"about_title": "About VIDA LATINA"
 				}
 			}
 		],
@@ -7554,7 +8211,9 @@
 					"contact_lead": "いちばん早くお返事できるのはインスタグラムのDMです。メッセージの下書きをこちらで用意することもできます。コピーしてDMに貼るか、そのままメールで送れます。",
 					"hotels_title": "ホテルでの夜の会場",
 					"hotels_lead": "月に2回の金曜日は、こちらのホテルでレッスンとパーティーを開いています。",
-					"map": "地図を開く"
+					"map": "地図を開く",
+					"address_title": "住所・アクセス",
+					"form_title": "お問い合わせフォーム"
 				}
 			},
 			{
@@ -7597,7 +8256,9 @@
 					"contact_lead": "Instagram messages get the quickest reply. We can also draft a message for you to copy into Instagram or send by email.",
 					"hotels_title": "The hotel nights",
 					"hotels_lead": "On two Fridays a month the lesson and party happen at one of these hotels.",
-					"map": "Open map"
+					"map": "Open map",
+					"address_title": "Address and access",
+					"form_title": "Contact form"
 				}
 			}
 		],
@@ -7745,14 +8406,28 @@
 					"schedule": "スケジュール",
 					"events": "イベント",
 					"other": "English home page",
-					"title_2": "お知らせ",
-					"lead_2": "スタジオからのお知らせや、イベントのレポートを載せています。",
-					"empty": "まだお知らせはありません。",
-					"back": "お知らせ一覧へ",
-					"home_title": "お知らせ",
-					"all": "すべてのお知らせ",
+					"title_2": "ブログ",
+					"lead_2": "イベントのご報告やお知らせ、初めての方へのご案内です。",
+					"empty": "まだ記事はありません。",
+					"back": "ブログ一覧に戻る",
+					"home_title": "ブログ",
+					"all": "すべての記事",
+					"categories": "カテゴリー",
+					"showing_category": "「{filter}」の記事",
+					"category_announcement": "お知らせ",
+					"category_report": "レポート",
 					"other_language": "この記事は英語で書かれています。",
-					"preview": "プレビュー:保存された内容を表示しています。公開されるまで、お客さまには見えません。"
+					"preview": "プレビュー:保存された内容を表示しています。公開されるまで、お客さまには見えません。",
+					"list_title": "ブログ記事",
+					"read_more": "続きを読む",
+					"recent": "最近の投稿",
+					"archives": "アーカイブ",
+					"search": "検索",
+					"search_placeholder": "キーワードを入力",
+					"show_all": "すべて表示",
+					"showing_month": "{filter}の記事",
+					"showing_search": "「{filter}」の検索結果",
+					"no_match": "該当する記事はありません。"
 				}
 			},
 			{
@@ -7806,14 +8481,28 @@
 					"schedule": "Schedule",
 					"events": "Events",
 					"other": "日本語のホームページ",
-					"title_2": "News",
-					"lead_2": "News from the studio and notes from our events.",
+					"title_2": "Blog",
+					"lead_2": "Event reports, announcements, and a welcome for first-time visitors.",
 					"empty": "Nothing has been posted yet.",
-					"back": "All news",
-					"home_title": "News",
-					"all": "All news",
+					"back": "Back to blog",
+					"home_title": "Blog",
+					"all": "All posts",
+					"categories": "Categories",
+					"showing_category": "Posts in “{filter}”",
+					"category_announcement": "Announcements",
+					"category_report": "Report",
 					"other_language": "This post is written in Japanese.",
-					"preview": "Preview: this is the saved version. Visitors do not see it until it is published."
+					"preview": "Preview: this is the saved version. Visitors do not see it until it is published.",
+					"list_title": "Blog Posts",
+					"read_more": "Read more",
+					"recent": "Recent Posts",
+					"archives": "Archives",
+					"search": "Search",
+					"search_placeholder": "Enter a keyword",
+					"show_all": "Show all",
+					"showing_month": "Posts from {filter}",
+					"showing_search": "Results for “{filter}”",
+					"no_match": "No posts match."
 				}
 			}
 		],
@@ -10901,6 +11590,466 @@
 				}
 			},
 			{
+				"id": "label-ui-contact-general-name",
+				"slug": "ui-contact-general-name",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "お名前",
+					"place": "Labels › Contact › General › Name",
+					"key": "ui.contact.general.name"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-name-en",
+				"slug": "ui-contact-general-name",
+				"locale": "en",
+				"translationOf": "label-ui-contact-general-name",
+				"status": "published",
+				"data": {
+					"text": "Name",
+					"place": "Labels › Contact › General › Name",
+					"key": "ui.contact.general.name"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-name-placeholder",
+				"slug": "ui-contact-general-name-placeholder",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "山田 花子",
+					"place": "Labels › Contact › General › Name placeholder",
+					"key": "ui.contact.general.namePlaceholder"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-name-placeholder-en",
+				"slug": "ui-contact-general-name-placeholder",
+				"locale": "en",
+				"translationOf": "label-ui-contact-general-name-placeholder",
+				"status": "published",
+				"data": {
+					"text": "Your name",
+					"place": "Labels › Contact › General › Name placeholder",
+					"key": "ui.contact.general.namePlaceholder"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-email",
+				"slug": "ui-contact-general-email",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "メールアドレス",
+					"place": "Labels › Contact › General › Email",
+					"key": "ui.contact.general.email"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-email-en",
+				"slug": "ui-contact-general-email",
+				"locale": "en",
+				"translationOf": "label-ui-contact-general-email",
+				"status": "published",
+				"data": {
+					"text": "Email",
+					"place": "Labels › Contact › General › Email",
+					"key": "ui.contact.general.email"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-email-placeholder",
+				"slug": "ui-contact-general-email-placeholder",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "example@mail.com",
+					"place": "Labels › Contact › General › Email placeholder",
+					"key": "ui.contact.general.emailPlaceholder"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-email-placeholder-en",
+				"slug": "ui-contact-general-email-placeholder",
+				"locale": "en",
+				"translationOf": "label-ui-contact-general-email-placeholder",
+				"status": "published",
+				"data": {
+					"text": "example@mail.com",
+					"place": "Labels › Contact › General › Email placeholder",
+					"key": "ui.contact.general.emailPlaceholder"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-phone",
+				"slug": "ui-contact-general-phone",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "電話番号",
+					"place": "Labels › Contact › General › Phone",
+					"key": "ui.contact.general.phone"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-phone-en",
+				"slug": "ui-contact-general-phone",
+				"locale": "en",
+				"translationOf": "label-ui-contact-general-phone",
+				"status": "published",
+				"data": {
+					"text": "Phone",
+					"place": "Labels › Contact › General › Phone",
+					"key": "ui.contact.general.phone"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-phone-placeholder",
+				"slug": "ui-contact-general-phone-placeholder",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "090-0000-0000",
+					"place": "Labels › Contact › General › Phone placeholder",
+					"key": "ui.contact.general.phonePlaceholder"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-phone-placeholder-en",
+				"slug": "ui-contact-general-phone-placeholder",
+				"locale": "en",
+				"translationOf": "label-ui-contact-general-phone-placeholder",
+				"status": "published",
+				"data": {
+					"text": "090-0000-0000",
+					"place": "Labels › Contact › General › Phone placeholder",
+					"key": "ui.contact.general.phonePlaceholder"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-subject",
+				"slug": "ui-contact-general-subject",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "件名",
+					"place": "Labels › Contact › General › Subject",
+					"key": "ui.contact.general.subject"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-subject-en",
+				"slug": "ui-contact-general-subject",
+				"locale": "en",
+				"translationOf": "label-ui-contact-general-subject",
+				"status": "published",
+				"data": {
+					"text": "Subject",
+					"place": "Labels › Contact › General › Subject",
+					"key": "ui.contact.general.subject"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-subjects-lessons",
+				"slug": "ui-contact-general-subjects-lessons",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "レッスンについて",
+					"place": "Labels › Contact › General › Subjects › Lessons",
+					"key": "ui.contact.general.subjects.lessons"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-subjects-lessons-en",
+				"slug": "ui-contact-general-subjects-lessons",
+				"locale": "en",
+				"translationOf": "label-ui-contact-general-subjects-lessons",
+				"status": "published",
+				"data": {
+					"text": "About lessons",
+					"place": "Labels › Contact › General › Subjects › Lessons",
+					"key": "ui.contact.general.subjects.lessons"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-subjects-event",
+				"slug": "ui-contact-general-subjects-event",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "イベントのご予約",
+					"place": "Labels › Contact › General › Subjects › Event",
+					"key": "ui.contact.general.subjects.event"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-subjects-event-en",
+				"slug": "ui-contact-general-subjects-event",
+				"locale": "en",
+				"translationOf": "label-ui-contact-general-subjects-event",
+				"status": "published",
+				"data": {
+					"text": "Event booking",
+					"place": "Labels › Contact › General › Subjects › Event",
+					"key": "ui.contact.general.subjects.event"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-subjects-hire",
+				"slug": "ui-contact-general-subjects-hire",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "会場貸出について",
+					"place": "Labels › Contact › General › Subjects › Hire",
+					"key": "ui.contact.general.subjects.hire"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-subjects-hire-en",
+				"slug": "ui-contact-general-subjects-hire",
+				"locale": "en",
+				"translationOf": "label-ui-contact-general-subjects-hire",
+				"status": "published",
+				"data": {
+					"text": "About venue hire",
+					"place": "Labels › Contact › General › Subjects › Hire",
+					"key": "ui.contact.general.subjects.hire"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-subjects-private",
+				"slug": "ui-contact-general-subjects-private",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "プライベートレッスンについて",
+					"place": "Labels › Contact › General › Subjects › Private",
+					"key": "ui.contact.general.subjects.private"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-subjects-private-en",
+				"slug": "ui-contact-general-subjects-private",
+				"locale": "en",
+				"translationOf": "label-ui-contact-general-subjects-private",
+				"status": "published",
+				"data": {
+					"text": "About private lessons",
+					"place": "Labels › Contact › General › Subjects › Private",
+					"key": "ui.contact.general.subjects.private"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-subjects-other",
+				"slug": "ui-contact-general-subjects-other",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "その他",
+					"place": "Labels › Contact › General › Subjects › Other",
+					"key": "ui.contact.general.subjects.other"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-subjects-other-en",
+				"slug": "ui-contact-general-subjects-other",
+				"locale": "en",
+				"translationOf": "label-ui-contact-general-subjects-other",
+				"status": "published",
+				"data": {
+					"text": "Other",
+					"place": "Labels › Contact › General › Subjects › Other",
+					"key": "ui.contact.general.subjects.other"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-message",
+				"slug": "ui-contact-general-message",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "メッセージ",
+					"place": "Labels › Contact › General › Message",
+					"key": "ui.contact.general.message"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-message-en",
+				"slug": "ui-contact-general-message",
+				"locale": "en",
+				"translationOf": "label-ui-contact-general-message",
+				"status": "published",
+				"data": {
+					"text": "Message",
+					"place": "Labels › Contact › General › Message",
+					"key": "ui.contact.general.message"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-message-placeholder",
+				"slug": "ui-contact-general-message-placeholder",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "お問い合わせ内容をご記入ください",
+					"place": "Labels › Contact › General › Message placeholder",
+					"key": "ui.contact.general.messagePlaceholder"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-message-placeholder-en",
+				"slug": "ui-contact-general-message-placeholder",
+				"locale": "en",
+				"translationOf": "label-ui-contact-general-message-placeholder",
+				"status": "published",
+				"data": {
+					"text": "Write your message here",
+					"place": "Labels › Contact › General › Message placeholder",
+					"key": "ui.contact.general.messagePlaceholder"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-submit",
+				"slug": "ui-contact-general-submit",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "送信する",
+					"place": "Labels › Contact › General › Submit",
+					"key": "ui.contact.general.submit"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-submit-en",
+				"slug": "ui-contact-general-submit",
+				"locale": "en",
+				"translationOf": "label-ui-contact-general-submit",
+				"status": "published",
+				"data": {
+					"text": "Send",
+					"place": "Labels › Contact › General › Submit",
+					"key": "ui.contact.general.submit"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-submit-hint",
+				"slug": "ui-contact-general-submit-hint",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "このページからは直接送信されません。入力内容から文面を作り、InstagramのDMかメールで送っていただきます。",
+					"place": "Labels › Contact › General › Submit hint",
+					"key": "ui.contact.general.submitHint"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-submit-hint-en",
+				"slug": "ui-contact-general-submit-hint",
+				"locale": "en",
+				"translationOf": "label-ui-contact-general-submit-hint",
+				"status": "published",
+				"data": {
+					"text": "This page does not send anything itself. It turns your answers into a message for you to send by Instagram or email.",
+					"place": "Labels › Contact › General › Submit hint",
+					"key": "ui.contact.general.submitHint"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-error-name",
+				"slug": "ui-contact-general-error-name",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "お名前を入力してください。",
+					"place": "Labels › Contact › General › Error name",
+					"key": "ui.contact.general.errorName"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-error-name-en",
+				"slug": "ui-contact-general-error-name",
+				"locale": "en",
+				"translationOf": "label-ui-contact-general-error-name",
+				"status": "published",
+				"data": {
+					"text": "Enter your name.",
+					"place": "Labels › Contact › General › Error name",
+					"key": "ui.contact.general.errorName"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-error-message",
+				"slug": "ui-contact-general-error-message",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "メッセージを入力してください。",
+					"place": "Labels › Contact › General › Error message",
+					"key": "ui.contact.general.errorMessage"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-error-message-en",
+				"slug": "ui-contact-general-error-message",
+				"locale": "en",
+				"translationOf": "label-ui-contact-general-error-message",
+				"status": "published",
+				"data": {
+					"text": "Write your message.",
+					"place": "Labels › Contact › General › Error message",
+					"key": "ui.contact.general.errorMessage"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-error-email",
+				"slug": "ui-contact-general-error-email",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "メールアドレスの形式を確認してください（例：you@example.com）。",
+					"place": "Labels › Contact › General › Error email",
+					"key": "ui.contact.general.errorEmail"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-error-email-en",
+				"slug": "ui-contact-general-error-email",
+				"locale": "en",
+				"translationOf": "label-ui-contact-general-error-email",
+				"status": "published",
+				"data": {
+					"text": "Check the email address (for example you@example.com).",
+					"place": "Labels › Contact › General › Error email",
+					"key": "ui.contact.general.errorEmail"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-error-phone",
+				"slug": "ui-contact-general-error-phone",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "電話番号の形式を確認してください（例：090-1234-5678）。",
+					"place": "Labels › Contact › General › Error phone",
+					"key": "ui.contact.general.errorPhone"
+				}
+			},
+			{
+				"id": "label-ui-contact-general-error-phone-en",
+				"slug": "ui-contact-general-error-phone",
+				"locale": "en",
+				"translationOf": "label-ui-contact-general-error-phone",
+				"status": "published",
+				"data": {
+					"text": "Check the phone number (for example 090-1234-5678).",
+					"place": "Labels › Contact › General › Error phone",
+					"key": "ui.contact.general.errorPhone"
+				}
+			},
+			{
 				"id": "label-ui-content-our-studio",
 				"slug": "ui-content-our-studio",
 				"locale": "ja",
@@ -12255,6 +13404,75 @@
 					"text": "Address",
 					"place": "Labels › Events › Address",
 					"key": "ui.events.address"
+				}
+			},
+			{
+				"id": "label-ui-events-book-and-ask",
+				"slug": "ui-events-book-and-ask",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "ご予約・お問い合わせ:",
+					"place": "Labels › Events › Book and ask",
+					"key": "ui.events.bookAndAsk"
+				}
+			},
+			{
+				"id": "label-ui-events-book-and-ask-en",
+				"slug": "ui-events-book-and-ask",
+				"locale": "en",
+				"translationOf": "label-ui-events-book-and-ask",
+				"status": "published",
+				"data": {
+					"text": "Bookings & enquiries:",
+					"place": "Labels › Events › Book and ask",
+					"key": "ui.events.bookAndAsk"
+				}
+			},
+			{
+				"id": "label-ui-events-enquiries",
+				"slug": "ui-events-enquiries",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "お問い合わせ:",
+					"place": "Labels › Events › Enquiries",
+					"key": "ui.events.enquiries"
+				}
+			},
+			{
+				"id": "label-ui-events-enquiries-en",
+				"slug": "ui-events-enquiries",
+				"locale": "en",
+				"translationOf": "label-ui-events-enquiries",
+				"status": "published",
+				"data": {
+					"text": "Enquiries:",
+					"place": "Labels › Events › Enquiries",
+					"key": "ui.events.enquiries"
+				}
+			},
+			{
+				"id": "label-ui-events-details",
+				"slug": "ui-events-details",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "詳細を見る",
+					"place": "Labels › Events › Details",
+					"key": "ui.events.details"
+				}
+			},
+			{
+				"id": "label-ui-events-details-en",
+				"slug": "ui-events-details",
+				"locale": "en",
+				"translationOf": "label-ui-events-details",
+				"status": "published",
+				"data": {
+					"text": "See details",
+					"place": "Labels › Events › Details",
+					"key": "ui.events.details"
 				}
 			},
 			{
@@ -14785,6 +16003,243 @@
 					"text": "Contact & Access",
 					"place": "Labels › Menu › Site menu › 6 › Label",
 					"key": "ui.menu.siteMenu.6.label"
+				}
+			}
+		],
+		"news": [
+			{
+				"id": "post-w-osaka-salsa-latin-dance-night-2026-12",
+				"slug": "w-osaka-salsa-latin-dance-night-2026-12",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"title": "W Osaka SALSA & LATIN DANCE NIGHT のお知らせ",
+					"cover": {
+						"src": "/flyers/w-osaka-vol-22.jpg",
+						"width": 1080,
+						"height": 1920,
+						"alt": "W Osaka SALSA & LATIN DANCE NIGHT のお知らせ"
+					},
+					"category": "announcement",
+					"date": "2026-11-23T03:00:00.000Z",
+					"summary": "12月11日(金)、W Osaka でサルサ＆ラテンダンスナイトを開催します。",
+					"body": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "12月11日(金)、W Osaka でサルサ＆ラテンダンスナイトを開催します。19:00から初心者向けサルサレッスン、20:00〜23:00はDJパーティーです。",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "post-w-osaka-salsa-latin-dance-night-2026-12-en",
+				"slug": "w-osaka-salsa-latin-dance-night-2026-12",
+				"locale": "en",
+				"translationOf": "post-w-osaka-salsa-latin-dance-night-2026-12",
+				"status": "published",
+				"data": {
+					"title": "W Osaka Salsa & Latin Dance Night: announcement",
+					"cover": {
+						"src": "/flyers/w-osaka-vol-22.jpg",
+						"width": 1080,
+						"height": 1920,
+						"alt": "W Osaka Salsa & Latin Dance Night: announcement"
+					},
+					"category": "announcement",
+					"date": "2026-11-23T03:00:00.000Z",
+					"summary": "On Friday December 11, join us at W Osaka for the Salsa & Latin Dance Night.",
+					"body": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "On Friday December 11, join us at W Osaka for the Salsa & Latin Dance Night. Beginner salsa lesson from 19:00, then the DJ party from 20:00 to 23:00.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "post-24th-anniversary-party-thank-you",
+				"slug": "24th-anniversary-party-thank-you",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"title": "24周年パーティー、ありがとうございました",
+					"cover": {
+						"src": "/photos/anniversary-party.jpg",
+						"width": 1279,
+						"height": 1600,
+						"alt": "24周年パーティー、ありがとうございました"
+					},
+					"category": "report",
+					"date": "2026-10-23T03:00:00.000Z",
+					"summary": "10月23日の24周年パーティーにお越しくださった皆さま、ありがとうございました。",
+					"body": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "10月23日の24周年パーティーにお越しくださった皆さま、ありがとうございました。たくさんの方と一緒にお祝いできたこと、心より感謝しています。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p2s",
+									"text": "これからも VIDA LATINA をよろしくお願いいたします。",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "post-24th-anniversary-party-thank-you-en",
+				"slug": "24th-anniversary-party-thank-you",
+				"locale": "en",
+				"translationOf": "post-24th-anniversary-party-thank-you",
+				"status": "published",
+				"data": {
+					"title": "Thank you: our 24th Anniversary Party",
+					"cover": {
+						"src": "/photos/anniversary-party.jpg",
+						"width": 1279,
+						"height": 1600,
+						"alt": "Thank you: our 24th Anniversary Party"
+					},
+					"category": "report",
+					"date": "2026-10-23T03:00:00.000Z",
+					"summary": "Thank you to everyone who joined our 24th Anniversary Party on October 23.",
+					"body": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "Thank you to everyone who joined our 24th Anniversary Party on October 23. We are truly grateful to have celebrated together with so many of you.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p2s",
+									"text": "We look forward to welcoming you at VIDA LATINA.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "post-welcome-first-time-visitors-and-beginners",
+				"slug": "welcome-first-time-visitors-and-beginners",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"title": "初めての方、初心者の方へようこそ",
+					"cover": {
+						"src": "/photos/lesson-floor-painting.jpg",
+						"width": 2000,
+						"height": 1120,
+						"alt": "初めての方、初心者の方へようこそ"
+					},
+					"category": "announcement",
+					"date": "2026-09-22T03:00:00.000Z",
+					"summary": "パートナー不要、経験不要です。お一人でのご来店も大歓迎。",
+					"body": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "パートナー不要、経験不要です。お一人でのご来店も大歓迎。まずはパーティーの見学からでも大丈夫です。",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "post-welcome-first-time-visitors-and-beginners-en",
+				"slug": "welcome-first-time-visitors-and-beginners",
+				"locale": "en",
+				"translationOf": "post-welcome-first-time-visitors-and-beginners",
+				"status": "published",
+				"data": {
+					"title": "Welcome, first-time visitors and beginners",
+					"cover": {
+						"src": "/photos/lesson-floor-painting.jpg",
+						"width": 2000,
+						"height": 1120,
+						"alt": "Welcome, first-time visitors and beginners"
+					},
+					"category": "announcement",
+					"date": "2026-09-22T03:00:00.000Z",
+					"summary": "No partner needed, no experience needed. Coming on your own is very welcome.",
+					"body": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "No partner needed, no experience needed. Coming on your own is very welcome, and you can start by just watching a party night.",
+									"marks": []
+								}
+							]
+						}
+					]
 				}
 			}
 		]

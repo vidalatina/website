@@ -284,32 +284,38 @@
 /* Rich text written in the dashboard (news posts): the site's type and spacing for whatever the editor adds. */
 @layer components {
   .vl-prose {
-    font-size: 1.125rem;
+    font-size: 1.03125rem;
     line-height: 1.75;
     color: color-mix(in oklab, var(--foreground) 90%, transparent);
     text-wrap: pretty;
   }
   .vl-prose > * + * {
-    margin-top: 1.25em;
+    margin-top: 0.7em;
   }
   .vl-prose :is(h2, h3, h4) {
     font-family: var(--font-display);
-    color: var(--foreground);
-    line-height: 1.15;
+    color: var(--wine);
+    line-height: 1.4;
     text-wrap: balance;
-    margin-top: 2em;
+    margin-top: 1.5em;
+  }
+  @media (prefers-color-scheme: dark) {
+    .vl-prose :is(h2, h3, h4) {
+      color: var(--gold-soft);
+    }
   }
   .vl-prose h2 {
-    font-size: 2.25rem;
+    font-size: 1.625rem;
   }
   .vl-prose h3 {
-    font-size: 1.75rem;
+    font-size: 1.3125rem;
   }
   .vl-prose h4 {
-    font-size: 1.375rem;
+    font-size: 1.125rem;
   }
   .vl-prose a {
-    color: var(--foreground);
+    color: var(--highlight);
+    font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
@@ -336,7 +342,7 @@
   .vl-prose :is(img, video, iframe) {
     max-width: 100%;
     height: auto;
-    border-radius: 1.25rem;
+    border-radius: 14px;
   }
   .vl-prose figcaption {
     margin-top: 0.6em;

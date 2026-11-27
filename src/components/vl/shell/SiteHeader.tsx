@@ -91,14 +91,6 @@ export function SiteHeader({ lang, currentPath, altHref }: { lang: Lang; current
 										)}
 									>
 										<span lang={lang}>{item.label[lang]}</span>
-										{lang === "en" ? (
-											<span
-												lang="ja"
-												className="text-on-wine-muted group-aria-[current]/pill:text-on-gold text-[10.5px] font-medium tracking-[0.02em]"
-											>
-												{item.label.ja}
-											</span>
-										) : null}
 									</a>
 								</li>
 							);

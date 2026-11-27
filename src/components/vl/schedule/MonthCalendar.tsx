@@ -14,6 +14,7 @@ import { addDays, dayOfMonth, formatDay, formatMonth, t } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { findVenue, isHotelNight } from "./helpers";
 import { NightDetail } from "./NightDetail";
+import { card } from "@/components/vl/home/styles";
 import { strings } from "./strings";
 
 export interface MonthCalendarProps {
@@ -32,7 +33,7 @@ export interface MonthCalendarProps {
 }
 
 const hatch =
-	"bg-[repeating-linear-gradient(135deg,transparent_0_7px,color-mix(in_oklch,var(--background)_9%,transparent)_7px_8px)]";
+	"bg-[repeating-linear-gradient(135deg,transparent_0_7px,color-mix(in_oklch,var(--foreground)_9%,transparent)_7px_8px)]";
 
 function cellLabel(night: Night, lang: Lang, venues: Venue[]) {
 	const s = strings[lang];
@@ -70,7 +71,7 @@ export function MonthCalendar({
 	return (
 		<div
 			lang={lang}
-			className={cn("grid overflow-hidden rounded-[1.5rem] lg:grid-cols-[minmax(0,1fr)_22rem]", className)}
+			className={cn(card, "grid overflow-hidden p-0 lg:grid-cols-[minmax(0,1fr)_20rem]", className)}
 		>
 			<Calendar
 				value={value}
@@ -87,9 +88,9 @@ export function MonthCalendar({
 				weekStartsOn={1}
 				showOutsideDays={false}
 				weekdayFormat="short"
-				className="bg-cream text-background p-2 sm:p-6"
+				className="p-2 sm:p-[22px]"
 			>
-				<CalendarHeading className="font-display text-wine px-2 pt-2 pb-3 text-4xl sm:px-0 sm:pt-0 sm:text-5xl">
+				<CalendarHeading className="font-display text-wine dark:text-gold-soft m-0 px-2 pt-2 pb-3 text-[clamp(23px,5vw,30px)] leading-[1.35] sm:px-0 sm:pt-0">
 					{() => formatMonth(year, month, lang)}
 				</CalendarHeading>
 				<CalendarGrid className="w-full table-fixed border-separate border-spacing-0.5 sm:border-spacing-1">
@@ -97,7 +98,7 @@ export function MonthCalendar({
 						{(index) => (
 							<CalendarWeekday
 								index={index}
-								className="text-background/75 pb-1 text-center text-xs font-medium sm:text-left sm:ps-2"
+								className="text-muted-foreground pb-1 text-center text-xs font-bold sm:text-start sm:ps-2"
 							/>
 						)}
 					</CalendarWeekdays>
@@ -112,10 +113,10 @@ export function MonthCalendar({
 									value={cell.date}
 									className={cn(
 										"group h-16 cursor-pointer rounded-lg p-1 align-top outline-none sm:h-24 sm:p-2",
-										"focus-visible:ring-wine focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-offset-cream",
-										"data-[selected]:bg-wine data-[selected]:text-cream",
-										open ? "bg-background/[0.06] hover:bg-background/12" : night?.status === "private" ? "bg-wine/10" : hatch,
-										hotel && "data-[selected]:bg-wine bg-wine/15",
+										"focus-visible:outline-ring focus-visible:outline-[3px] focus-visible:outline-offset-1 focus-visible:outline-solid",
+										open ? "bg-muted hover:bg-border/60" : night?.status === "private" ? "bg-wine/10 dark:bg-gold/15" : hatch,
+										hotel && "bg-gold/20",
+										"data-[selected]:bg-wine data-[selected]:text-on-wine",
 									)}
 								>
 									{(day) => (
@@ -124,8 +125,8 @@ export function MonthCalendar({
 												<span
 													className={cn(
 														"font-display grid size-7 place-items-center rounded-full text-xl leading-none tabular-nums sm:text-2xl",
-														!open && "text-background/60 group-data-[selected]:text-cream/80",
-														day.today && "bg-primary text-primary-foreground",
+														!open && "text-muted-foreground group-data-[selected]:text-on-wine",
+														day.today && "bg-gold text-on-gold",
 													)}
 												>
 													{dayOfMonth(day.date)}
@@ -133,7 +134,7 @@ export function MonthCalendar({
 												{hotel ? (
 													<span
 														aria-hidden="true"
-														className="bg-wine text-cream hidden rounded-full px-1.5 py-0.5 text-[0.625rem] leading-none sm:inline"
+														className="bg-wine text-on-wine hidden rounded-full px-1.5 py-0.5 text-[0.625rem] leading-none sm:inline group-data-[selected]:bg-gold group-data-[selected]:text-on-gold"
 													>
 														{s.hotelShort}
 													</span>
@@ -142,10 +143,10 @@ export function MonthCalendar({
 											{night ? (
 												<span
 													className={cn(
-														"hidden text-[0.7rem] leading-tight sm:line-clamp-2",
-														open ? "text-background/85" : "text-background/70",
-														"group-data-[selected]:text-cream",
-														night.status === "private" && "text-wine font-medium",
+														"hidden w-full text-[0.7rem] leading-tight [word-break:break-all] sm:line-clamp-2",
+														open ? "text-foreground" : "text-muted-foreground",
+														night.status === "private" && "text-highlight font-bold",
+														"group-data-[selected]:text-on-wine",
 													)}
 												>
 													{cellLabel(night, lang, venues)}
@@ -154,11 +155,11 @@ export function MonthCalendar({
 											{open ? (
 												<span className="mt-auto flex gap-1" aria-hidden="true">
 													{night.styles.map((style) => (
-														<StyleDot key={style} style={style} className="ring-background/40 size-1.5 ring-1 sm:size-2" />
+														<StyleDot key={style} style={style} className="ring-card/70 size-1.5 ring-1 sm:size-2" />
 													))}
 												</span>
 											) : night?.status === "private" ? (
-												<span aria-hidden="true" className="text-background/70 mt-auto text-[0.625rem] sm:hidden group-data-[selected]:text-cream">
+												<span aria-hidden="true" className="text-muted-foreground mt-auto text-[0.625rem] sm:hidden group-data-[selected]:text-on-wine">
 													{s.privateLabel}
 												</span>
 											) : null}
@@ -174,12 +175,12 @@ export function MonthCalendar({
 			{/* From lg up the calendar sets the height and a long night scrolls inside the panel. */}
 			<section
 				aria-label={value ? formatDay(value, lang, true) : s.monthLabel}
-				className="bg-wine-deep lg:relative"
+				className="bg-muted border-border border-t lg:relative lg:border-t-0 lg:border-s"
 			>
 				<div
 					key={value}
 					tabIndex={0}
-					className="focus-visible:ring-ring/60 p-6 outline-none focus-visible:ring-[3px] focus-visible:ring-inset sm:p-8 lg:absolute lg:inset-0 lg:overflow-y-auto lg:overscroll-contain lg:[scrollbar-color:color-mix(in_oklab,var(--cream)_35%,transparent)_transparent] lg:[scrollbar-width:thin]"
+					className="focus-visible:outline-ring p-5 outline-none focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-solid sm:p-[22px] lg:absolute lg:inset-0 lg:overflow-y-auto lg:overscroll-contain lg:[scrollbar-color:color-mix(in_oklab,var(--foreground)_30%,transparent)_transparent] lg:[scrollbar-width:thin]"
 				>
 					{selectedNight ? (
 						<NightDetail night={selectedNight} lang={lang} venues={venues} eventHref={eventHref} />

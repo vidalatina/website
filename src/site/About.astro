@@ -1,12 +1,10 @@
 ---
 import { viewTexts } from "@/data/view-texts";
-import { Story } from "@/components/vl/content/About";
-import { CallToAction } from "@/components/vl/content/CallToAction";
-import { PageIntro } from "@/components/vl/content/PageIntro";
-import { type PressItem, Press } from "@/components/vl/content/Press";
-import { type TeamMember, Team } from "@/components/vl/content/Team";
-import { VideoEmbed } from "@/components/vl/content/VideoEmbed";
-import { SectionHeading } from "@/components/vl/common";
+import { ZoomablePhoto } from "@/components/vl/content/PhotoViewer";
+import { PageHead } from "@/components/vl/events/PageHead";
+import { SectionHead } from "@/components/vl/home/SectionHead";
+import { strings as cardStrings } from "@/components/vl/home/strings";
+import { button, card, enlargeChip, ghostButton } from "@/components/vl/home/styles";
 import { copy } from "@/data/copy";
 import { getPhoto, photoRoles } from "@/data/photos";
 import { site } from "@/data/site";
@@ -22,128 +20,87 @@ const { lang } = Astro.props;
 const c = copy.about;
 
 const text = viewTexts.about[lang];
-
-const year = (date: string) => date.slice(0, 4);
-const timeline = site.timeline.map((entry) => ({ year: year(entry.date), text: t(entry.text, lang) }));
-
-const monthsEn = [
-	"January", "February", "March", "April", "May", "June",
-	"July", "August", "September", "October", "November", "December",
-];
-const pressDate = (date?: string) => {
-	if (!date) return "";
-	const [y, m, d] = date.split("-").map(Number);
-	if (lang === "ja") return d ? `${y}年${m}月${d}日` : `${y}年${m}月`;
-	return d ? `${d} ${monthsEn[m - 1]} ${y}` : `${monthsEn[m - 1]} ${y}`;
+const social = {
+	instagramHandle: site.instagram.handle,
+	instagramUrl: site.instagram.url,
+	facebookUrl: site.facebook.url,
+	youtubeUrl: site.youtube.url,
 };
-const press: PressItem[] = site.press.map((item) => ({
-	outlet: t(item.outlet, lang),
-	date: pressDate(item.date),
-	note: item.note ? t(item.note, lang) : undefined,
-	scans: "scans" in item ? item.scans : undefined,
-	href: "href" in item ? item.href : undefined,
-}));
 
-const teamPhotos: Record<string, string> = { "vida-latina-dancers": "stage-samba-show" };
-const people: TeamMember[] = c.team.members.map((m) => ({
-	name: t(m.name, lang),
-	role: t(m.role, lang),
-	body: t(m.bio, lang),
-	photo: teamPhotos[m.id] ? getPhoto(teamPhotos[m.id]) : undefined,
-}));
+const introPhoto = getPhoto(photoRoles.about[0]);
+const painting = getPhoto(photoRoles.heroPainting);
+const portrait = getPhoto("lenny-mio-club");
 
-const accounts = [
-	{ handle: site.instagram.handle, url: site.instagram.url, label: text.studio },
-	...site.otherInstagram.map((a) => ({ handle: a.handle, url: a.url, label: t(a.label, lang) })),
-];
-
-const [introId, storyId] = photoRoles.about;
-const introPhoto = getPhoto(introId);
-const storyPhotos = [getPhoto(storyId ?? introId), getPhoto("hotel-moxy-dancers")];
-const archivePhoto = getPhoto("lenny-mio-salsa-studio");
-
-const videos = [
-	{ id: "4igywsb5Mqc", title: text.salsa },
-	{ id: "FF2XAY2XTXA", title: text.zouk },
-	{ id: "e1h-Te3dF48", title: text.bachata },
-];
+const section = "pt-10 pb-2";
+const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 ---
 
 <Site lang={lang} path="/about" title={t(c.title, lang)} description={text.lead} image={introPhoto.src}>
-	<PageIntro lang={lang} title={t(c.title, lang)} lead={text.lead} photo={introPhoto} />
-
-	<Story
+	<PageHead
 		lang={lang}
-		paragraphs={c.story.map((p) => t(p, lang))}
-		timeline={timeline}
-		photos={storyPhotos}
-		archive={{ photo: archivePhoto, caption: text.archive }}
-		id="story"
+		title={t(c.title, lang)}
+		lead={text.lead}
+		crumbs={[{ label: t(c.title, lang) }]}
+		accounts={social}
 	/>
 
-	<section aria-labelledby="mission-title" class="bg-wine py-20 sm:py-28">
-		<div class="shell grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
-			<h2 id="mission-title" class="font-display text-4xl leading-[1.05] text-balance sm:text-5xl">
-				{t(c.mission.title, lang)}
-			</h2>
-			<p class="font-display text-3xl leading-snug text-pretty sm:text-[2.75rem] sm:leading-[1.2]">
-				{t(c.mission.body, lang)}
-			</p>
-		</div>
-	</section>
-
-	<Team lang={lang} people={people} title={t(c.team.title, lang)} id="team" />
-
-	<div class="pt-10 sm:pt-12">
-		<Press client:visible lang={lang} items={press} id="press" />
-	</div>
-
-	<section class="shell py-20 sm:py-28">
-		<SectionHeading title={text.videosTitle} lead={text.videosLead} />
-		<div class="mt-12 grid gap-6 md:grid-cols-2">
-			{
-				videos.map((video, i) => (
-					<VideoEmbed
+	<section aria-labelledby="story-title" id="story" class={section}>
+		<div class="shell">
+			<div class="grid items-center gap-[22px] min-[820px]:grid-cols-[1.05fr_0.95fr]">
+				<div>
+					<SectionHead lang={lang} id="story-title" title={text.aboutTitle} />
+					{c.story.map((p, i) => <p class:list={["text-pretty", i === 0 && "mt-0"]}>{t(p, lang)}</p>)}
+				</div>
+				<div class="border-border relative overflow-hidden rounded-[14px] border shadow-(--shadow-card)">
+					<ZoomablePhoto
 						client:visible
 						lang={lang}
-						youtubeId={video.id}
-						title={video.title}
-						className={i === 0 ? "md:col-span-2" : undefined}
+						photo={painting}
+						loading="lazy"
+						className="rounded-none"
+						imgClassName="h-[300px] object-cover"
 					/>
-				))
-			}
-		</div>
-
-		<div class="mt-20 grid gap-8 sm:mt-24 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
-			<div>
-				<h2 class="font-display text-3xl leading-tight sm:text-4xl">{text.followTitle}</h2>
-				<p class="text-muted-foreground mt-3 text-base text-pretty">{text.followLead}</p>
+					<span aria-hidden="true" class:list={[enlargeChip, "end-2.5 bottom-2.5"]}>{cardStrings[lang].enlarge}</span>
+				</div>
 			</div>
-			<ul role="list" class="grid gap-3 sm:grid-cols-2">
-				{
-					accounts.map((account) => (
-						<li>
-							<a
-								href={account.url}
-								target="_blank"
-								rel="noopener noreferrer"
-								class="bg-card hover:bg-muted focus-visible:ring-ring/50 flex min-h-11 flex-col rounded-2xl px-5 py-4 transition-colors focus-visible:ring-[3px] focus-visible:outline-none"
-							>
-								<span class="font-display text-2xl leading-tight">{account.handle}</span>
-								<span class="text-muted-foreground mt-1 text-sm">{account.label}</span>
-							</a>
-						</li>
-					))
-				}
-			</ul>
+
 		</div>
 	</section>
 
-	<CallToAction
-		lang={lang}
-		title={text.ctaTitle}
-		body={text.ctaBody}
-		primary={{ label: text.ctaPrimary, href: href("/schedule", lang) }}
-		secondary={{ label: text.ctaSecondary, href: href("/access", lang) }}
-	/>
+	<section aria-labelledby="instructors-title" id="team" class={section}>
+		<div class="shell">
+			<SectionHead lang={lang} id="instructors-title" title={t(c.instructors.title, lang)} />
+			<div class="grid items-start gap-[22px] min-[820px]:grid-cols-[340px_1fr]">
+				<div
+					class="border-border relative mx-auto w-full max-w-[420px] overflow-hidden rounded-[14px] border shadow-(--shadow-card) min-[820px]:max-w-none"
+				>
+					<ZoomablePhoto client:visible lang={lang} photo={portrait} loading="lazy" className="rounded-none" />
+					<span aria-hidden="true" class:list={[enlargeChip, "end-2.5 bottom-2.5"]}>{cardStrings[lang].enlarge}</span>
+				</div>
+				<div>
+					<article class={card}>
+						<h3 class={h3}>{t(c.instructors.name, lang)}</h3>
+						<p class="text-highlight m-0 text-[17px] font-black">{t(c.instructors.roles, lang)}</p>
+						{c.instructors.bio.map((p) => <p class="mt-3 mb-0 text-pretty">{t(p, lang)}</p>)}
+					</article>
+					<div class:list={[card, "mt-[18px]"]}>
+						<p class="m-0 text-pretty">{t(c.instructors.note, lang)}</p>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</section>
+	<section aria-labelledby="visit-title" class={section}>
+		<div class="shell">
+			<div class="bg-muted border-gold mt-2 rounded-[14px] border-[1.5px] border-dashed p-5 sm:p-6">
+				<h2 id="visit-title" class="font-display m-0 text-[21px] leading-[1.45]">{text.ctaTitle}</h2>
+				<p class="mt-1">{text.ctaBody}</p>
+				<div class="mt-4 flex flex-wrap gap-3">
+					<a href={href("/schedule", lang)} class={button}>{text.ctaPrimary}</a>
+					<a href={href("/access", lang)} class={ghostButton}>{text.ctaSecondary}</a>
+				</div>
+			</div>
+		</div>
+	</section>
 </Site>

@@ -136,6 +136,30 @@ export const copy = {
 				{ ja: "使いたい設備", en: "The equipment you want to use" },
 			] satisfies L10n[],
 		},
+		/* From Lenny and Mio's mockup (November 2026). */
+		facilitiesNote: {
+			ja: "音響デスクの操作はDJと店舗スタッフのみです。音響デスクの上に飲み物を置くことはできません。バーカウンターはスタッフのみが操作します。ピアノの上に飲み物を置くことはできません。",
+			en: "The sound desk is operated by DJs and venue staff only. No drinks on the sound desk. The bar counter is staff only. No drinks on the piano at any time.",
+		},
+		rules: [
+			{
+				ja: "料理の調理はできません（ケータリング・調理済みの持ち込みはOKです）",
+				en: "No cooking on site. Catering and ready-made food brought in are fine.",
+			},
+			{ ja: "プロジェクター・スクリーンはありません", en: "There is no projector or projection screen." },
+			{
+				ja: "平日（月〜金）昼間（17時頃まで）は、大きな音・ジャンプはできません",
+				en: "No loud music or jumping on weekday daytimes, Monday to Friday until about 17:00.",
+			},
+			{
+				ja: "楽屋はきれいにご使用ください。ゴミは袋に入れてスタッフへお渡しください",
+				en: "Please leave the dressing room clean. Put rubbish in a bag and hand it to staff.",
+			},
+			{
+				ja: "楽屋での飲み物は、ペットボトル等のボトル入り飲料のみです",
+				en: "In the dressing room, bottled drinks only, such as plastic bottles.",
+			},
+		] satisfies L10n[],
 	},
 	about: {
 		title: { ja: "Vida Latina について", en: "About Vida Latina" },
@@ -153,6 +177,41 @@ export const copy = {
 				en: "In 2011 they moved to Japan and opened in Juso, Osaka. On 30 July 2015 they moved to the larger room in Awaza where they are now. It is a studio, a bar, a small theatre and a live music venue in one. In October 2026 they celebrated 24 years.",
 			},
 		] satisfies L10n[],
+		/* Lenny and Mio's own profile, from their mockup (November 2026). */
+		instructors: {
+			title: { ja: "インストラクター", en: "Instructors" },
+			name: { ja: "Lenny & Mio（レニー＆ミオ）", en: "Lenny & Mio" },
+			roles: {
+				ja: "Salsa & Latin Dancers / Choreographers / Instructors",
+				en: "Salsa & Latin Dancers | Choreographers | Instructors",
+			},
+			bio: [
+				{
+					ja: "南米チリ・サンティアゴ出身のレニーと、広島出身のミオ。2002年、オーストラリア・ブリスベンで出会い、ダンスパートナーとしての活動をスタート。2005年に同地でラテンダンスカンパニー VIDA LATINA（ヴィダ・ラティーナ） を設立し、スタジオをオープン。2011年には活動拠点を日本へ移し、大阪にスタジオを開設した。",
+					en: "Lenny, originally from Santiago, Chile, and Mio, from Hiroshima, Japan, met in Brisbane, Australia, in 2002 and began their journey as dance partners. In 2005, they founded VIDA LATINA and opened their first studio in Brisbane. In 2011, they relocated their base to Japan and opened their studio in Osaka.",
+				},
+				{
+					ja: "サルサをはじめとする多彩なラテンダンスをベースに、アクロバットを取り入れたダイナミックで躍動感あふれるパフォーマンスを得意とし、独自のスタイルでダンスショーの振付・演出・制作を手がける。これまでオーストラリア、ニュージーランド、マレーシア、シンガポール、日本など、国内外のさまざまな都市でショーやワークショップを開催し、多くのダンサーを育成してきた。",
+					en: "Combining a wide range of Latin dance styles with dynamic acrobatics, Lenny & Mio are known for their energetic performances, distinctive choreography, and captivating stage presence. As choreographers, performers, and instructors, they have created and produced numerous dance shows, trained dancers, and presented workshops and performances in cities across Australia, New Zealand, Malaysia, Singapore, Japan, and beyond.",
+				},
+				{
+					ja: "日本を代表するサルサバンド「オルケスタ・デ・ラ・ルス」の30周年記念ライブや、世界的なサルサシンガー、ビクトル・マヌエルの日本公演にもダンサーとして出演。",
+					en: "Their performance credits include the 30th anniversary concert of Japan’s leading salsa band, Orquesta de la Luz, and the Japanese tour of internationally acclaimed salsa singer Víctor Manuelle.",
+				},
+				{
+					ja: "現在は大阪を拠点に、ダンスレッスンやパフォーマンス、アーティストとのコラボレーション、イベントやショーのプロデュースなど幅広く活動している。また、ライブハウス＆多目的アートスペース VIDA LATINA の運営・クリエイティブプロデュースにも携わり、ダンスと音楽、アートを通じて人々が出会い、新たなライフスタイルを楽しめる場を創造している。",
+					en: "Based in Osaka, Lenny & Mio continue to share their passion for Latin dance through classes, live performances, artist collaborations, and the production of dance shows and events. They also manage and creatively direct VIDA LATINA, a live music venue and multipurpose arts space that brings together dance, music, and art.",
+				},
+				{
+					ja: "オーストラリアで培った国際的な経験と独自の表現力を生かし、ラテンダンスの魅力をより多くの人々へ届けるとともに、ダンスを通じた人と人とのつながり、新しい文化やコミュニティの創出を目指している。",
+					en: "Through their international experience and unique artistic expression, Lenny & Mio aim to introduce more people to the joy of Latin dance, create opportunities for meaningful connections, and inspire a vibrant lifestyle through dance and culture.",
+				},
+			] satisfies L10n[],
+			note: {
+				ja: "Lenny & Mio は、日本のラテンダンス界を代表するアーティストとして知られています。トップアーティストのショーを間近で見られるのも、VIDA LATINA の魅力の一つです。",
+				en: "Lenny and Mio are recognised among the top Latin artists in Japan, and their shows can be seen up close here at VIDA LATINA.",
+			},
+		},
 		mission: {
 			title: { ja: "わたしたちが大切にしていること", en: "What we are here for" },
 			body: {

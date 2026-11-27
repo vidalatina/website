@@ -1,5 +1,6 @@
 export * from "./compose";
 export { ContactChannels, type ContactChannelsProps } from "./ContactChannels";
+export { ContactForm, type ContactFormProps } from "./ContactForm";
 export { MessageDialog, type MessageDialogProps } from "./MessageDialog";
 export { PartyRequestForm, type PartyRequestFormProps } from "./PartyRequestForm";
 export { PrivateLessonForm, type PrivateLessonFormProps } from "./PrivateLessonForm";

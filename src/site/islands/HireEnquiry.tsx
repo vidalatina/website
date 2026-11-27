@@ -41,16 +41,16 @@ export function HireEnquiry({ lang, contact, rates }: HireEnquiryProps) {
 	}, []);
 
 	return (
-		<Tabs value={choice} onValueChange={(value) => setChoice(value as Choice)} className="gap-10">
+		<Tabs value={choice} onValueChange={(value) => setChoice(value as Choice)} className="gap-6">
 			<TabsList
 				aria-label={s.choose}
-				className="bg-background/60 h-auto! w-full gap-1 rounded-full p-1 sm:w-fit"
+				className="bg-muted border-border h-auto! w-full gap-1 rounded-full border p-1 sm:w-fit"
 			>
 				{(["hire", "party"] as const).map((value) => (
 					<TabsTrigger
 						key={value}
 						value={value}
-						className="data-active:bg-cream! data-active:text-background! min-h-11 flex-1 rounded-full px-5 text-[0.95rem] sm:flex-none"
+						className="data-active:bg-gold! data-active:text-on-gold! min-h-11 flex-1 rounded-full px-5 text-[14.5px] font-bold sm:flex-none"
 					>
 						{s[value]}
 					</TabsTrigger>

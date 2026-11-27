@@ -1,5 +1,5 @@
-import { buttonVariants } from "@/components/ui/button";
 import { Price } from "@/components/vl/common";
+import { button, card, tag } from "@/components/vl/home/styles";
 import type { L10n, Lang } from "@/data/types";
 import { t } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -53,10 +53,12 @@ export function PrivateLessons({
 }: PrivateLessonsProps) {
 	const str = s(lang);
 	return (
-		<div className={cn("grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16", className)}>
-			<div className="bg-wine flex flex-col gap-5 self-start rounded-lg p-6 sm:p-8">
+		<div className={cn("grid gap-[18px] min-[720px]:grid-cols-2", className)}>
+			<div className={card}>
 				<table className="w-full border-collapse text-left">
-					<caption className="text-cream/85 mb-4 text-left text-sm">{str.perPersonHour}</caption>
+					<caption className="font-display text-wine dark:text-gold-soft mb-1.5 text-start text-xl leading-[1.45]">
+						{str.perPersonHour}
+					</caption>
 					<thead className="sr-only">
 						<tr>
 							<th scope="col">{str.item}</th>
@@ -65,84 +67,84 @@ export function PrivateLessons({
 					</thead>
 					<tbody>
 						{prices.map((row) => (
-							<tr key={row.people} className="border-cream/15 border-t align-baseline first:border-t-0">
-								<th scope="row" className="py-3 pr-4 text-lg font-normal">
+							<tr key={row.people} className="border-border border-t border-dashed align-baseline">
+								<th scope="row" className="py-[7px] pe-4 font-normal">
 									{row.orMore ? str.peopleOrMore(row.people) : str.people(row.people)}
 								</th>
-								<td className="py-3 text-right">
+								<td className="py-[7px] text-end">
 									{row.amount !== undefined ? (
-										<Price amount={row.amount} lang={lang} edit={row.edit} className="text-4xl leading-none sm:text-5xl" />
+										<Price
+											amount={row.amount}
+											lang={lang}
+											edit={row.edit}
+											className="text-highlight font-sans text-[16.5px] font-black"
+										/>
 									) : (
-										<span className="text-lg">{str.ask}</span>
+										<span className="text-highlight font-bold">{str.ask}</span>
 									)}
 								</td>
 							</tr>
 						))}
 					</tbody>
 				</table>
-				{note ? <p className="text-cream/85 text-sm text-pretty">{t(note, lang)}</p> : null}
+				{note ? <p className="text-muted-foreground m-0 mt-2 text-[13.5px] font-bold text-pretty">{t(note, lang)}</p> : null}
 			</div>
 
-			<div className="flex flex-col gap-10">
-				{packs.length ? (
-					<section className="flex flex-col gap-3">
-						<h3 className="font-display text-3xl leading-none">{str.packsTitle}</h3>
-						<ul className="flex flex-col">
-							{packs.map((pack) => (
-								<li
-									key={pack.id}
-									className="border-border flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t py-4 last:border-b"
-								>
-									<div className="flex flex-col">
-										<span className="font-medium">{t(pack.label, lang)}</span>
-										<span className="text-muted-foreground text-sm">{t(pack.validity, lang)}</span>
-									</div>
-									<div className="flex items-center gap-5">
-										<span className="font-display text-3xl leading-none">
-											{str.packDiscount(pack.discountPercent)}
-										</span>
-										{pack.payUrl ? (
-											<a href={pack.payUrl} className={payLink}>
-												{str.buy}
-												<span className="sr-only"> ({t(pack.label, lang)})</span>
-											</a>
-										) : null}
-									</div>
-								</li>
-							))}
-						</ul>
-					</section>
-				) : null}
-
-				<section className="flex flex-col gap-3">
-					<h3 className="font-display text-3xl leading-none">{str.stylesTitle}</h3>
-					<ul className="flex flex-wrap gap-2">
-						{styles.map((style) => (
+			{packs.length ? (
+				<section className={card}>
+					<h3 className="font-display text-wine dark:text-gold-soft m-0 mb-1.5 text-xl leading-[1.45]">{str.packsTitle}</h3>
+					<ul className="m-0 list-none p-0">
+						{packs.map((pack) => (
 							<li
-								key={style.en}
-								className="border-cream/25 rounded-full border px-3 py-1 text-sm"
+								key={pack.id}
+								className="border-border flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-dashed py-[7px]"
 							>
-								{t(style, lang)}
+								<span className="flex flex-col">
+									<span className="font-bold">{t(pack.label, lang)}</span>
+									<span className="text-muted-foreground text-[13.5px] font-bold">{t(pack.validity, lang)}</span>
+								</span>
+								<span className="flex items-center gap-5">
+									<span className="text-highlight text-[16.5px] font-black">{str.packDiscount(pack.discountPercent)}</span>
+									{pack.payUrl ? (
+										<a href={pack.payUrl} className={payLink}>
+											{str.buy}
+											<span className="sr-only"> ({t(pack.label, lang)})</span>
+										</a>
+									) : null}
+								</span>
 							</li>
 						))}
 					</ul>
 				</section>
+			) : null}
 
-				<section className="flex flex-col gap-3">
-					<h3 className="font-display text-3xl leading-none">{str.reasonsTitle}</h3>
-					<ul className="marker:text-muted-foreground flex list-disc flex-col gap-1.5 pl-5">
-						{reasons.map((reason) => (
-							<li key={reason.en} className="text-pretty">
-								{t(reason, lang)}
-							</li>
-						))}
-					</ul>
-				</section>
+			<section className={card}>
+				<h3 className="font-display text-wine dark:text-gold-soft m-0 mb-2.5 text-xl leading-[1.45]">{str.stylesTitle}</h3>
+				<ul className="m-0 list-none p-0">
+					{styles.map((style) => (
+						<li key={style.en} className={tag}>
+							{t(style, lang)}
+						</li>
+					))}
+				</ul>
+			</section>
 
-				<a
-					href={requestHref}
-					className={cn(buttonVariants({ size: "lg" }), "h-12 w-full px-6 text-base sm:w-fit")}
-				>
+			<section className={card}>
+				<h3 className="font-display text-wine dark:text-gold-soft m-0 mb-1 text-xl leading-[1.45]">{str.reasonsTitle}</h3>
+				<ul className="m-0 list-none p-0">
+					{reasons.map((reason) => (
+						<li
+							key={reason.en}
+							className="border-border relative border-t border-dashed py-2 ps-[30px] text-pretty first:border-t-0 before:absolute before:start-0.5 before:top-[15px] before:h-2 before:w-3.5 before:-rotate-45 before:border-b-[3px] before:border-s-[3px] before:border-gold before:content-['']"
+						>
+							{t(reason, lang)}
+						</li>
+					))}
+				</ul>
+			</section>
+
+			<div className="min-[720px]:col-span-2">
+				<a href={requestHref} className={button}>
 					{str.askDate}
 				</a>
 			</div>

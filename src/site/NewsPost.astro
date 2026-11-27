@@ -1,9 +1,13 @@
 ---
 import { PortableText } from "emdash/ui";
+import { PageHead } from "@/components/vl/events/PageHead";
+import { ghostButton } from "@/components/vl/home/styles";
+import { CalendarMark, postDate } from "@/components/vl/news/parts";
+import { site } from "@/data/site";
 import type { Lang } from "@/data/types";
 import { viewTexts } from "@/data/view-texts";
-import { formatDay, href } from "@/lib/format";
-import { coverOf } from "@/lib/news";
+import { href } from "@/lib/format";
+import { coverOf, dateOf } from "@/lib/news";
 import Site from "@/layouts/Site.astro";
 import NotFound from "@/site/NotFound.astro";
 
@@ -19,11 +23,16 @@ const { lang, slug, entry, isPreview } = Astro.props;
 const str = viewTexts.news[lang];
 
 const post = entry?.data as
-	| { title: string; summary?: string | null; body?: unknown; cover?: Parameters<typeof coverOf>[0]["cover"]; publishedAt?: Date | null; locale?: string }
+	| { title: string; summary?: string | null; body?: unknown; cover?: Parameters<typeof coverOf>[0]["cover"]; publishedAt?: Date | null; date?: Date | string | null; locale?: string }
 	| undefined;
 const cover = post ? coverOf({ cover: post.cover, title: post.title }) : undefined;
-const date = post?.publishedAt ? new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo" }).format(new Date(post.publishedAt)) : undefined;
-const when = date ? (lang === "ja" ? `${date.slice(0, 4)}年${formatDay(date, lang)}` : `${formatDay(date, lang)} ${date.slice(0, 4)}`) : undefined;
+const date = post ? dateOf(post) : undefined;
+const accounts = {
+	instagramHandle: site.instagram.handle,
+	instagramUrl: site.instagram.url,
+	facebookUrl: site.facebook.url,
+	youtubeUrl: site.youtube.url,
+};
 const written: Lang = post?.locale === "en" ? "en" : post?.locale === "ja" ? "ja" : lang;
 const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 ---
@@ -36,45 +45,57 @@ const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 					{str.preview}
 				</p>
 			) : null}
-			<article class="shell pt-8 pb-20 sm:pt-12 sm:pb-28" lang={written}>
-				<a
-					href={href("/news", lang)}
-					lang={lang}
-					class="text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 inline-flex min-h-11 items-center rounded-sm text-sm underline-offset-4 hover:underline focus-visible:ring-[3px] focus-visible:outline-none"
-				>
-					{str.back}
-				</a>
-				<header class="mt-4 max-w-4xl">
-					{when ? <p class="text-muted-foreground text-sm tabular-nums">{when}</p> : null}
-					<h1
-						class="font-display mt-3 text-[clamp(2.5rem,6vw,5rem)] leading-[1.05] text-balance [word-break:auto-phrase]"
-						{...edit?.title}
-					>
-						{post.title}
-					</h1>
-					{post.summary ? (
-						<p class="text-foreground/85 mt-6 max-w-[40rem] text-lg text-pretty sm:text-xl" {...edit?.summary}>
-							{post.summary}
-						</p>
-					) : null}
-					{written !== lang ? (
-						<p class="text-muted-foreground mt-4 text-sm" lang={lang}>
-							{str.otherLanguage}
-						</p>
-					) : null}
-				</header>
+			<PageHead
+				lang={lang}
+				title={str.title}
+				titleAs="p"
+				crumbs={[{ label: str.title, href: href("/news", lang) }, { label: post.title }]}
+				accounts={accounts}
+			/>
+			<article class="shell pt-10 pb-2" lang={written}>
+				<p class="m-0 mb-[22px]" lang={lang}>
+					<a href={href("/news", lang)} class={ghostButton}><span aria-hidden="true">←&nbsp;</span>{str.back}</a>
+				</p>
 				{cover ? (
 					<img
 						src={cover.src}
 						width={cover.width}
 						height={cover.height}
 						alt={cover.alt}
-						class="mt-10 max-h-[70svh] w-full rounded-[1.75rem] object-cover"
+						class="mx-auto mb-5 block h-auto max-h-[600px] w-auto max-w-full rounded-[14px] shadow-(--shadow-card)"
 					/>
 				) : null}
-				<div class="vl-prose mt-10 max-w-[42rem]" {...edit?.body}>
+				<header class="max-w-[46rem]">
+					<h1
+						class="font-display text-wine dark:text-gold-soft m-0 text-[clamp(24px,5.4vw,32px)] leading-[1.4] [word-break:auto-phrase]"
+						{...edit?.title}
+					>
+						{post.title}
+					</h1>
+					<hr class="border-border mt-3 mb-2.5 w-full border-t" />
+					{date ? (
+						<p class="text-muted-foreground m-0 flex items-center gap-[7px] text-sm font-bold" lang={lang}>
+							<CalendarMark />
+							<time datetime={date}>{postDate(date, lang)}</time>
+						</p>
+					) : null}
+					{post.summary ? (
+						<p class="mt-2.5 mb-0 text-[17px] font-bold" {...edit?.summary}>
+							{post.summary}
+						</p>
+					) : null}
+					{written !== lang ? (
+						<p class="text-muted-foreground mt-2.5 mb-0 text-sm" lang={lang}>
+							{str.otherLanguage}
+						</p>
+					) : null}
+				</header>
+				<div class="vl-prose mt-5 max-w-[46rem]" {...edit?.body}>
 					<PortableText value={(post.body ?? []) as never} />
 				</div>
+				<p class="m-0 mt-7" lang={lang}>
+					<a href={href("/news", lang)} class={ghostButton}><span aria-hidden="true">←&nbsp;</span>{str.back}</a>
+				</p>
 			</article>
 		</Site>
 	) : (

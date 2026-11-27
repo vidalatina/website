@@ -188,9 +188,9 @@ export const getChangedLabels = () => labels;
 const pagePaths: Record<string, string> = { schedule: "/schedule", lessons: "/lessons", rental: "/venue-hire" };
 const faqPaths: Record<string, string> = {
 	"first-visit": "/first-time#faq",
-	classes: "/lessons#faq",
+	classes: "/lessons",
 	events: "/first-time#faq",
-	"venue-hire": "/venue-hire#faq",
+	"venue-hire": "/venue-hire",
 };
 const listPaths: Record<string, string> = {
 	labels: "/",

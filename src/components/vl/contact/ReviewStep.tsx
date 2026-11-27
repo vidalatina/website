@@ -33,7 +33,7 @@ export function ReviewStep({
 					id={`${messageId}-h`}
 					ref={headingRef}
 					tabIndex={-1}
-					className="font-display text-4xl leading-none outline-none sm:text-5xl"
+					className="font-display m-0 text-[clamp(23px,5vw,30px)] leading-[1.35] outline-none"
 				>
 					{s.heading}
 				</h3>

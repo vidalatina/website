@@ -1,9 +1,11 @@
 import { MapPinIcon } from "lucide-react";
-import { DateMark, Price, StyleDot } from "@/components/vl/common";
+import { Price, StyleDot } from "@/components/vl/common";
 import type { Lang, Night, Venue } from "@/data/types";
 import { t } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { button } from "@/components/vl/home/styles";
 import { findVenue, isHotelNight, slotTime } from "./helpers";
+import { DayBadge } from "./DayBadge";
 import { strings } from "./strings";
 
 export interface NightDetailProps {
@@ -32,12 +34,12 @@ export function NightDetail({
 	const open = night.status === "open";
 
 	return (
-		<article className={cn("flex flex-col gap-6", className)} lang={lang}>
-			<header className="flex flex-col gap-2">
-				{showDate ? <DateMark date={night.date} lang={lang} size="md" /> : null}
+		<article className={cn("flex flex-col gap-4", className)} lang={lang}>
+			<header className="flex flex-col items-start gap-1.5">
+				{showDate ? <DayBadge date={night.date} lang={lang} /> : null}
 				<Heading
 					className={cn(
-						"font-display text-3xl leading-tight text-balance",
+						"font-display m-0 text-xl leading-[1.45] text-balance",
 						!open && "text-muted-foreground",
 					)}
 				>
@@ -54,20 +56,20 @@ export function NightDetail({
 			{open ? (
 				<>
 					{hotel && venue ? (
-						<p className="bg-cream text-background rounded-lg px-4 py-3 text-sm font-medium text-pretty">
+						<p className="bg-muted border-gold rounded-[10px] border-[1.5px] border-dashed px-4 py-3 text-[14.5px] font-bold text-pretty">
 							{s.hotelNotice(t(venue.name, lang), false)}
 						</p>
 					) : null}
 
 					{night.slots.length ? (
 						<section aria-label={s.times}>
-							<ol data-vl-edit={night.edit ? `${night.edit}:slots` : undefined} className="grid grid-cols-[max-content_1fr] gap-x-5 gap-y-2.5">
+							<ol data-vl-edit={night.edit ? `${night.edit}:slots` : undefined} className="m-0 grid list-none grid-cols-[max-content_1fr] gap-x-3 p-0">
 								{night.slots.map((slot) => (
 									<li
 										key={`${slot.start}-${slot.kind}`}
-										className="col-span-2 grid grid-cols-subgrid items-baseline"
+										className="border-border col-span-2 grid grid-cols-subgrid items-baseline border-t border-dashed py-[7px]"
 									>
-										<span className="font-display text-2xl tabular-nums">{slotTime(slot)}</span>
+										<b className="text-highlight font-black whitespace-nowrap tabular-nums">{slotTime(slot)}</b>
 										<span className="flex items-center gap-2">
 											{slot.style ? <StyleDot style={slot.style} /> : <span aria-hidden="true" className="size-2 shrink-0" />}
 											{t(slot.label, lang)}
@@ -80,21 +82,21 @@ export function NightDetail({
 
 					{night.prices.length ? (
 						<section aria-label={s.prices}>
-							<dl className="flex flex-col gap-2">
+							<dl className="m-0 flex flex-col">
 								{night.prices.map((tier) => (
-									<div key={tier.id} className="flex items-baseline gap-3">
+									<div key={tier.id} className="border-border flex items-baseline gap-3 border-t border-dashed py-[7px]">
 										<dt className="min-w-0">
 											{t(tier.label, lang)}
 											{tier.note ? (
-												<span className="text-muted-foreground block text-sm">{t(tier.note, lang)}</span>
+												<span className="text-muted-foreground block text-[13.5px] font-bold">{t(tier.note, lang)}</span>
 											) : null}
 										</dt>
-										<span aria-hidden="true" className="border-border mb-1 flex-1 self-end border-b border-dotted" />
+										<span aria-hidden="true" className="flex-1" />
 										<dd className="shrink-0">
 											{tier.soldOut ? (
 												<span className="text-muted-foreground text-sm">{s.soldOut}</span>
 											) : (
-												<Price amount={tier.amount} lang={lang} edit={tier.edit} className="text-2xl" />
+												<Price amount={tier.amount} lang={lang} edit={tier.edit} className="text-highlight font-sans text-[16.5px] font-black" />
 											)}
 										</dd>
 									</div>
@@ -103,20 +105,20 @@ export function NightDetail({
 						</section>
 					) : null}
 
-					{night.note ? <p className="text-muted-foreground -mt-3 text-pretty">{t(night.note, lang)}</p> : null}
+					{night.note ? <p className="text-muted-foreground -mt-2 text-[14.5px] text-pretty">{t(night.note, lang)}</p> : null}
 
-					<p className="font-medium">{s.booking[night.booking]}</p>
+					<p className="m-0 font-bold">{s.booking[night.booking]}</p>
 
 					{venue ? (
-						<section aria-label={s.where} className="flex flex-col gap-1">
-							<p className="font-medium">{t(venue.name, lang)}</p>
+						<section aria-label={s.where} className="border-border flex flex-col gap-0.5 border-t border-dashed pt-3">
+							<p className="m-0 font-bold">{t(venue.name, lang)}</p>
 							<p className="text-muted-foreground text-sm">{t(venue.address, lang)}</p>
 							{venue.access ? <p className="text-muted-foreground text-sm">{t(venue.access, lang)}</p> : null}
 							<a
 								href={venue.mapUrl}
 								target="_blank"
 								rel="noreferrer"
-								className="text-foreground hover:text-highlight focus-visible:ring-ring mt-1 inline-flex min-h-11 w-fit items-center gap-1.5 rounded-sm text-sm underline underline-offset-4 outline-none focus-visible:ring-2"
+								className="text-highlight mt-1 inline-flex min-h-11 w-fit items-center gap-1.5 text-[14.5px] font-bold underline underline-offset-2 outline-none focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
 							>
 								<MapPinIcon aria-hidden="true" className="size-4" />
 								{s.openMap}
@@ -127,7 +129,7 @@ export function NightDetail({
 					{night.eventSlug && eventHref ? (
 						<a
 							href={eventHref(night.eventSlug)}
-							className="bg-secondary text-secondary-foreground hover:bg-wine-deep focus-visible:ring-ring inline-flex min-h-11 w-fit items-center rounded-full px-5 text-sm font-medium outline-none focus-visible:ring-2"
+							className={cn(button, "w-fit")}
 						>
 							{s.eventPage}
 						</a>

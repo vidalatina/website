@@ -50,7 +50,7 @@ export function MessageDialog({ lang, contact, topic = { kind: "general" }, trig
 				className="top-auto bottom-0 left-0 max-h-[92dvh] max-w-full translate-x-0 translate-y-0 gap-6 overflow-y-auto rounded-t-3xl rounded-b-none bg-wine-deep p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] ring-0 data-open:slide-in-from-bottom-8 data-open:zoom-in-100 sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:max-w-xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-3xl sm:p-8 sm:data-open:slide-in-from-bottom-0 sm:data-open:zoom-in-95"
 			>
 				<div className="flex flex-col gap-3 pr-10">
-					<DialogTitle className="font-display text-3xl sm:text-4xl leading-none font-normal">{s.title}</DialogTitle>
+					<DialogTitle className="font-display text-[clamp(23px,5vw,30px)] leading-[1.35] font-bold">{s.title}</DialogTitle>
 					<DialogDescription className="text-muted-foreground text-[0.95rem] text-pretty">
 						{s.lead}
 					</DialogDescription>

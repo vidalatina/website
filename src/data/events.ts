@@ -198,30 +198,39 @@ export const startingEvents: VLEvent[] = [
 	},
 	{
 		slug: "lingo-puppet-theatre-christmas-2026",
+		// From the organiser's poster (public/flyers/puppet-show-vol-25.jpg).
 		title: {
-			ja: "Lingo English Puppet Theatre クリスマス公演",
-			en: "Lingo English Puppet Theatre: Christmas show",
+			ja: "Lingo English Puppet Show Vol.25 えいご人形劇",
+			en: "The Lingo English Puppet Show Vol. 25",
 		},
 		date: "2026-12-20",
 		venue: "studio",
 		styles: [],
 		kind: "family",
 		summary: {
-			ja: "子ども向けの英語の人形劇。クリスマスの特別公演です。",
-			en: "A Christmas puppet show in English for children.",
+			ja: "外国人の先生による、親子で楽しめる英語の人形劇。対象は3〜7歳です。",
+			en: "An English puppet show for children and their parents, for ages 3 to 7.",
 		},
 		body: {
-			ja: "毎月スタジオで開かれている、子ども向けの英語の人形劇です。主催は Vida Latina のダンサーでもあるディーン。12月はクリスマスの特別公演です。\n\n開場13:00、公演は13:30と14:15の2回。ご予約は主催者へ直接、インスタグラムのDMでお願いします。",
-			en: "The monthly English puppet show for children, run by Dean, who also dances with the Vida Latina Dancers. December's show is a Christmas special.\n\nDoors at 13:00, shows at 13:30 and 14:15. Book by messaging the organiser on Instagram.",
+			ja: "毎月スタジオで開かれている、子ども向けの英語の人形劇です。主催は Vida Latina のダンサーでもあるディーン。人形たちといっしょに英語で歌って、笑って、楽しめます。\n\n対象年齢は3〜7歳(7歳以上のお子さまも参加できます)。お菓子と飲み物は持ち込み自由です。\n\nご予約・お問い合わせは humphrey.dc128@gmail.com、vidalatinajapan@hotmail.com、または電話 090-8574-3272 まで。DMでもご予約いただけます。",
+			en: "The monthly English puppet show for children, run by Dean, who also dances with the Vida Latina Dancers. Sing, laugh and have fun in English with the puppets.\n\nFor ages 3 to 7; children over 7 may join too. You are welcome to bring snacks and drinks.\n\nTo book or ask a question, write to humphrey.dc128@gmail.com or vidalatinajapan@hotmail.com, or call 090-8574-3272. You can also book by direct message.",
 		},
 		slots: [
 			{ start: "13:00", label: { ja: "開場", en: "Doors" }, kind: "doors" },
-			{ start: "13:30", label: { ja: "1回目の公演", en: "First show" }, kind: "show" },
-			{ start: "14:15", label: { ja: "2回目の公演", en: "Second show" }, kind: "show" },
+			{ start: "13:30", label: { ja: "1回目の公演", en: "First set" }, kind: "show" },
+			{ start: "14:00", label: { ja: "お遊び&お菓子タイム", en: "Play and snack time" }, kind: "other" },
+			{ start: "14:15", end: "14:45", label: { ja: "2回目の公演", en: "Second set" }, kind: "show" },
 		],
-		prices: [],
+		prices: [
+			{ id: "one-child", label: { ja: "子ども1人と保護者", en: "1 child and a guardian" }, amount: 2500 },
+			{ id: "two-children", label: { ja: "子ども2人と保護者", en: "2 children and a guardian" }, amount: 4000 },
+			{ id: "three-children", label: { ja: "子ども3人と保護者", en: "3 children and a guardian" }, amount: 5000 },
+			{ id: "under-three", label: { ja: "0〜2歳", en: "Ages 0 to 2" }, amount: 1500 },
+		],
 		booking: "required",
 		organizer: { ja: "Lingo English Puppet Theatre(ディーン)", en: "Lingo English Puppet Theatre (Dean)" },
+		bring: { ja: "お菓子と飲み物(持ち込み自由)", en: "Snacks and drinks, if you like" },
+		photoId: "puppet-show-vol-25",
 	},
 	{
 		slug: "gozalo-latin-flamenco-trio",

@@ -1,12 +1,14 @@
 ---
 import { viewTexts } from "@/data/view-texts";
-import { MapPinIcon } from "lucide-react";
 import { ContactChannels } from "@/components/vl/contact/ContactChannels";
-import { AccessMap } from "@/components/vl/content/AccessMap";
-import { PageIntro } from "@/components/vl/content/PageIntro";
+import { strings as contentStrings } from "@/components/vl/content/strings";
+import { PageHead } from "@/components/vl/events/PageHead";
+import { SectionHead } from "@/components/vl/home/SectionHead";
+import { card } from "@/components/vl/home/styles";
+import { SocialLinks } from "@/components/vl/shell/SocialLinks";
 import { copy } from "@/data/copy";
 import { getPhoto } from "@/data/photos";
-import { site, venues } from "@/data/site";
+import { site } from "@/data/site";
 import type { Lang } from "@/data/types";
 import Site from "@/layouts/Site.astro";
 import { href, t } from "@/lib/format";
@@ -18,9 +20,8 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-// Section headings: Japanese runs a size smaller on phones so long katakana words fit on one line.
-const h2 = `font-display text-balance sm:text-6xl ${lang === "ja" ? "text-[2rem] leading-[1.2] [word-break:auto-phrase] sm:leading-[1.1]" : "text-4xl leading-[1.05]"}`;
 const c = copy.access;
+const cs = contentStrings[lang];
 
 const text = {
 	...viewTexts.access[lang],
@@ -38,100 +39,122 @@ const text = {
 const hours: (string | null)[] = [null, "19:00–23:00", "19:00–23:00", "19:30–23:00", "19:00–24:00", "19:30–24:00", null];
 const week = text.days.map((day, i) => ({ day, hours: hours[i], friday: i === 4 }));
 
-const hotels = [venues["w-osaka"], venues["moxy-honmachi"]];
 const introPhoto = getPhoto("room-bar-counter");
+const social = {
+	instagramHandle: site.instagram.handle,
+	instagramUrl: site.instagram.url,
+	facebookUrl: site.facebook.url,
+	youtubeUrl: site.youtube.url,
+};
+
+const section = "pt-10 pb-2";
+const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
+const check =
+	"relative border-t border-dashed py-2 ps-[30px] first:border-t-0 before:absolute before:start-0.5 before:top-[15px] before:h-2 before:w-3.5 before:-rotate-45 before:border-b-[3px] before:border-s-[3px] before:border-gold";
+const link =
+	"text-highlight font-bold underline underline-offset-2 outline-none focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring";
+const focus = "outline-none focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring";
 ---
 
 <Site lang={lang} path="/access" title={t(c.title, lang)} description={t(c.intro, lang)} image={introPhoto.src}>
-	<PageIntro lang={lang} title={t(c.title, lang)} lead={t(c.intro, lang)} photo={introPhoto} />
-
-	<AccessMap
+	<PageHead
 		lang={lang}
-		address={t(site.address, lang)}
-		access={t(site.access, lang)}
-		mapEmbedUrl={site.mapEmbedUrl}
-		mapUrl={site.mapUrl}
-		directions={c.directions.steps.map((step) => t(step, lang))}
-		title={t(c.directions.title, lang)}
-		id="map"
+		title={t(c.title, lang)}
+		lead={t(c.intro, lang)}
+		crumbs={[{ label: t(c.title, lang) }]}
+		accounts={social}
 	/>
 
-	<section id="hours" aria-labelledby="hours-title" class="shell py-20 sm:py-28">
-		<div class="bg-cream text-background grid gap-10 rounded-[2rem] px-6 py-10 sm:px-12 sm:py-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-			<div>
-				<h2 id="hours-title" class="font-display text-4xl leading-[1.05] text-balance sm:text-5xl">{text.openTitle}</h2>
-				<p class="text-background/80 mt-5 text-lg text-pretty">{text.openLead}</p>
+	<section aria-label={t(c.title, lang)} id="map" class={section}>
+		<div class="shell grid items-start gap-[18px] min-[720px]:grid-cols-2">
+			<div class={card}>
+				<h2 class={h3}>{text.addressTitle}</h2>
+				<p class="mt-2.5 mb-1.5"><b class="font-wordmark tracking-[0.12em]">VIDA LATINA</b></p>
+				<address class="my-1.5 not-italic">{t(site.address, lang)}</address>
+				<p class="my-1.5">{t(site.access, lang)}</p>
+				<h3 class="mt-4 mb-1 text-base font-bold">{t(c.directions.title, lang)}</h3>
+				<ol role="list" class="m-0 list-none p-0">
+					{c.directions.steps.map((step) => <li class={check}>{t(step, lang)}</li>)}
+				</ol>
 				<a
-					href={href("/schedule", lang)}
-					class="text-wine focus-visible:ring-wine/50 mt-6 inline-flex min-h-11 items-center rounded-full text-base font-medium underline underline-offset-4 focus-visible:ring-[3px] focus-visible:outline-none"
+					href={site.mapUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class:list={[
+						"border-gold bg-muted text-foreground hover:bg-background mt-[18px] flex flex-col items-center gap-[5px] rounded-[10px] border-[1.5px] px-[18px] pt-[26px] pb-6 text-center leading-[1.55] no-underline",
+						focus,
+					]}
 				>
-					{text.scheduleLink}
+					<span
+						aria-hidden="true"
+						class="bg-wine text-on-wine mb-1.5 grid size-[54px] place-items-center rounded-full shadow-[0_6px_16px_rgba(67,11,22,0.25)]"
+					>
+						<svg viewBox="0 0 24 24" fill="currentColor" class="size-7"
+							><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"></path></svg
+						>
+					</span>
+					<span class="font-wordmark text-wine dark:text-gold-soft text-[21px] font-bold tracking-[0.12em]">VIDA LATINA</span>
+					<span class="text-[15px] font-bold">{t(site.address, lang)}</span>
+					<span class="bg-wine text-on-wine mt-3 inline-block rounded-full px-[22px] py-[11px] text-[15px] leading-[1.35] font-black">
+						{cs.openInMaps}
+					</span>
 				</a>
+				<div class="border-border bg-muted mt-[18px] overflow-hidden rounded-[10px] border">
+					<iframe
+						src={site.mapEmbedUrl}
+						title={cs.mapTitle}
+						loading="lazy"
+						referrerpolicy="no-referrer-when-downgrade"
+						class="block h-[300px] w-full border-0"></iframe>
+				</div>
 			</div>
-			<dl class="grid">
-				{
-					week.map((row) => (
-						<div class="border-background/15 grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 border-t py-3 first:border-t-0 first:pt-0">
-							<dt class:list={["text-lg", row.hours ? "font-medium" : "text-background/60"]}>{row.day}</dt>
-							<dd
-								class:list={[
-									"text-right",
-									row.hours ? "font-display text-3xl leading-none tabular-nums sm:text-4xl" : "text-background/60 text-base",
-								]}
-							>
-								{row.hours ?? text.closed}
-							</dd>
-							{row.friday ? <dd class="text-background/75 col-span-2 mt-1 text-sm text-pretty">{text.fridayNote}</dd> : null}
-						</div>
-					))
-				}
-			</dl>
+			<div class={card} id="contact">
+				<h2 class={h3}>{text.contactTitle}</h2>
+				<p class="mt-2.5 mb-3 text-pretty">{text.contactLead}</p>
+				<ContactChannels lang={lang} contact={contactInfo} />
+				<SocialLinks lang={lang} accounts={social} className="border-border mt-2 border-t border-dashed pt-3" />
+			</div>
 		</div>
 	</section>
 
-	<section id="contact" aria-labelledby="contact-title" class="bg-card py-20 sm:py-28">
+	<section aria-labelledby="hours-title" id="hours" class={section}>
 		<div class="shell">
-			<div class="grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
-				<div>
-					<h2 id="contact-title" class={h2}>{text.contactTitle}</h2>
-					<p class="text-muted-foreground mt-5 max-w-[36rem] text-lg text-pretty">{text.contactLead}</p>
-				</div>
-				<div class="lg:justify-self-end">
-					<AccessMessage client:visible lang={lang} contact={contactInfo} />
-				</div>
-			</div>
-			<ContactChannels lang={lang} contact={contactInfo} className="mt-12" />
+			<SectionHead lang={lang} id="hours-title" title={text.openTitle} />
+			<p class="-mt-1.5 mb-[18px]">{text.openLead}</p>
+			<table class="bg-card border-border w-full border-separate border-spacing-0 overflow-hidden rounded-[14px] border shadow-(--shadow-card)">
+				<tbody>
+					{
+						week.map((row) => (
+							<tr>
+								<th scope="row" class="font-display border-border w-[34%] border-t px-4 py-3 text-start align-top text-[15.5px] font-bold [tr:first-child_&]:border-t-0">
+									{row.day}
+								</th>
+								<td class="border-border border-t px-4 py-3 text-[15.5px] [tr:first-child_&]:border-t-0">
+									{row.hours ? (
+										<span class="tabular-nums">{row.hours}</span>
+									) : (
+										<span class="text-wine font-bold dark:text-[#e79aab]">{text.closed}</span>
+									)}
+									{row.friday ? <p class="text-muted-foreground m-0 mt-1 text-sm text-pretty">{text.fridayNote}</p> : null}
+								</td>
+							</tr>
+						))
+					}
+				</tbody>
+			</table>
+			<p class="mt-3 mb-0">
+				<a href={href("/schedule", lang)} class:list={[link, "inline-flex min-h-11 items-center"]}>{text.scheduleLink}</a>
+			</p>
 		</div>
 	</section>
 
-	<section id="hotels" aria-labelledby="hotels-title" class="shell py-20 sm:py-28">
-		<div class="grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
-			<div>
-				<h2 id="hotels-title" class="font-display text-3xl leading-tight text-balance sm:text-4xl">{text.hotelsTitle}</h2>
-				<p class="text-muted-foreground mt-3 text-base text-pretty">{text.hotelsLead}</p>
+	<section aria-labelledby="form-title" id="message" class={section}>
+		<div class="shell">
+			<SectionHead lang={lang} id="form-title" title={text.formTitle} />
+			<div class={card}>
+				<AccessMessage client:visible lang={lang} contact={contactInfo} />
 			</div>
-			<ul role="list" class="grid gap-3 sm:grid-cols-2">
-				{
-					hotels.map((venue) => (
-						<li class="bg-wine-deep flex flex-col rounded-2xl p-6">
-							<h3 class="text-xl font-medium">{t(venue.name, lang)}</h3>
-							<p class="text-foreground/80 mt-2 text-base text-pretty">{t(venue.address, lang)}</p>
-							{venue.mapUrl ? (
-								<a
-									href={venue.mapUrl}
-									target="_blank"
-									rel="noreferrer"
-									class="focus-visible:ring-ring/50 mt-auto inline-flex min-h-11 items-center gap-2 self-start rounded-full pt-3 text-sm font-medium underline-offset-4 hover:underline focus-visible:ring-[3px] focus-visible:outline-none"
-								>
-									<MapPinIcon aria-hidden="true" className="size-4" />
-									{text.map}
-									<span class="sr-only">: {t(venue.name, lang)}</span>
-								</a>
-							) : null}
-						</li>
-					))
-				}
-			</ul>
 		</div>
 	</section>
+
 </Site>

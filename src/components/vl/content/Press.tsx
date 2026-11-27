@@ -1,6 +1,8 @@
 import * as Lightbox from "@ramka/react/lightbox";
 import { FileTextIcon, NewspaperIcon } from "lucide-react";
+import { card } from "@/components/vl/home/styles";
 import type { Lang, Photo } from "@/data/types";
+import { cn } from "@/lib/utils";
 import { PhotoViewer } from "./PhotoViewer";
 import { strings } from "./strings";
 
@@ -16,56 +18,55 @@ export interface PressItem {
 }
 
 const action =
-	"text-wine decoration-wine/40 hover:decoration-wine focus-visible:outline-wine mt-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm text-base font-medium underline decoration-1 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2";
+	"text-highlight mt-1 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm text-[14.5px] font-bold underline underline-offset-2 outline-none focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring";
 
 export interface PressProps {
 	lang: Lang;
 	items: PressItem[];
-	title?: string;
-	id?: string;
+	/** Labels the list when the heading sits outside it. */
+	labelledBy?: string;
+	className?: string;
 }
 
-export function Press({ lang, items, title, id }: PressProps) {
+/** Press coverage as rows in one of the mockup's cards: the date, the outlet, a note and the article. */
+export function Press({ lang, items, labelledBy, className }: PressProps) {
 	const s = strings[lang];
 	return (
-		<section id={id} lang={lang} className="shell py-10 sm:py-16">
-			<div className="bg-cream text-background grid gap-8 rounded-[2rem] px-6 py-10 sm:px-12 sm:py-14 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
-				<h2 className="font-display text-4xl leading-[1.05] text-balance sm:text-5xl">{title ?? s.pressTitle}</h2>
-				<ul role="list" className="divide-background/15 divide-y">
-					{items.map((item) => (
-						<li
-							key={`${item.outlet}-${item.date}`}
-							className="grid gap-1 py-5 first:pt-0 last:pb-0 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-8"
-						>
-							<div>
-								<p className="font-display text-2xl leading-tight text-balance sm:text-3xl">{item.outlet}</p>
-								{item.note ? <p className="text-background/75 mt-1 text-sm text-pretty">{item.note}</p> : null}
-								{item.scans?.length ? (
-									<Lightbox.Root viewTransition={false} loop>
-										<Lightbox.Trigger index={0} aria-label={`${s.readArticle}: ${item.outlet}`} className={action}>
-											<NewspaperIcon aria-hidden="true" className="size-4" />
-											{s.readArticle}
-										</Lightbox.Trigger>
-										<PhotoViewer lang={lang} photos={item.scans} label={item.outlet} />
-									</Lightbox.Root>
-								) : item.href ? (
-									<a
-										href={item.href}
-										target="_blank"
-										rel="noreferrer"
-										aria-label={`${s.readArticlePdf}: ${item.outlet}`}
-										className={action}
-									>
-										<FileTextIcon aria-hidden="true" className="size-4" />
-										{s.readArticlePdf}
-									</a>
-								) : null}
-							</div>
-							<p className="text-background/75 order-first text-sm tabular-nums sm:order-none">{item.date}</p>
-						</li>
-					))}
-				</ul>
-			</div>
-		</section>
+		<div lang={lang} className={cn(card, "py-2", className)}>
+			<ul role="list" aria-labelledby={labelledBy} className="m-0 list-none p-0">
+				{items.map((item) => (
+					<li
+						key={`${item.outlet}-${item.date}`}
+						className="grid gap-x-6 border-t border-dashed py-3.5 first:border-t-0 sm:grid-cols-[11rem_minmax(0,1fr)]"
+					>
+						<p className="text-muted-foreground m-0 text-[14.5px] font-bold tabular-nums">{item.date}</p>
+						<div>
+							<p className="font-display m-0 text-lg leading-[1.45] text-balance">{item.outlet}</p>
+							{item.note ? <p className="text-muted-foreground m-0 text-[14.5px] text-pretty">{item.note}</p> : null}
+							{item.scans?.length ? (
+								<Lightbox.Root viewTransition={false} loop>
+									<Lightbox.Trigger index={0} aria-label={`${s.readArticle}: ${item.outlet}`} className={action}>
+										<NewspaperIcon aria-hidden="true" className="size-4" />
+										{s.readArticle}
+									</Lightbox.Trigger>
+									<PhotoViewer lang={lang} photos={item.scans} label={item.outlet} />
+								</Lightbox.Root>
+							) : item.href ? (
+								<a
+									href={item.href}
+									target="_blank"
+									rel="noreferrer"
+									aria-label={`${s.readArticlePdf}: ${item.outlet}`}
+									className={action}
+								>
+									<FileTextIcon aria-hidden="true" className="size-4" />
+									{s.readArticlePdf}
+								</a>
+							) : null}
+						</div>
+					</li>
+				))}
+			</ul>
+		</div>
 	);
 }

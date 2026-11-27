@@ -62,7 +62,6 @@ const calendars = [
 });
 
 const str = viewTexts.home[lang];
-const ja = viewTexts.home.ja;
 const shell = shellStrings[lang];
 const evStr = eventStrings(lang);
 const evText = viewTexts.events[lang];
@@ -76,7 +75,6 @@ const hotels = [
 	{
 		id: "w-osaka",
 		title: evText.wOsakaTitle,
-		jaTitle: viewTexts.events.ja.wOsakaTitle,
 		when: evText.wOsakaWhen,
 		body: str.wOsakaBody,
 		usualWeek: 1,
@@ -85,7 +83,6 @@ const hotels = [
 	{
 		id: "moxy-honmachi",
 		title: evText.moxyTitle,
-		jaTitle: viewTexts.events.ja.moxyTitle,
 		when: evText.moxyWhen,
 		body: str.moxyBody,
 		usualWeek: 3,
@@ -177,13 +174,6 @@ const inlineLink =
 					VIDA LATINA
 				</h1>
 				<p class="font-display mt-2.5 mb-0.5 text-[clamp(19px,4.4vw,28px)] tracking-[0.06em]">{str.heroLine}</p>
-				{
-					lang === "en" ? (
-						<p lang="ja" class="text-gold-soft m-0 text-[13.5px] font-bold tracking-[0.12em]">
-							{ja.heroLine}
-						</p>
-					) : null
-				}
 				<p
 					class="mt-4 rounded-full border border-[rgba(232,207,154,0.65)] bg-[rgba(67,11,22,0.45)] px-3.5 py-[5px] text-[13.5px] font-bold"
 				>
@@ -223,7 +213,7 @@ const inlineLink =
 	<!-- This month: tonight, the week and the month from the live schedule, then the printed calendars. -->
 	<section aria-labelledby="schedule-title" id="schedule" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="schedule-title" title={str.scheduleTitle} japanese={ja.scheduleTitle} />
+			<SectionHead lang={lang} id="schedule-title" title={str.scheduleTitle} />
 			<ScheduleView
 				client:load
 				tonight={{ night: tonight, isToday: true, nextOpen, primaryAction, secondaryAction }}
@@ -267,7 +257,7 @@ const inlineLink =
 
 	<section aria-labelledby="events-title" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="events-title" title={str.eventsTitle} japanese={ja.eventsTitle} />
+			<SectionHead lang={lang} id="events-title" title={str.eventsTitle} />
 			<p class="text-muted-foreground -mt-1.5 mb-[18px]">{str.eventsLead}</p>
 			{
 				comingUp.length ? (
@@ -290,7 +280,7 @@ const inlineLink =
 		news.length ? (
 			<section aria-labelledby="news-title" class={section}>
 				<div class="shell">
-					<SectionHead lang={lang} id="news-title" title={newsText.homeTitle} japanese={viewTexts.news.ja.homeTitle} />
+					<SectionHead lang={lang} id="news-title" title={newsText.homeTitle} />
 					<ul role="list" class:list={[grid3, "m-0 list-none p-0"]}>
 						{news.map((post) => (
 							<li class:list={[card, "flex flex-col gap-2"]}>
@@ -314,7 +304,7 @@ const inlineLink =
 	<section aria-labelledby="lessons-title" class={section}>
 		<div class="shell grid items-center gap-[22px] min-[820px]:grid-cols-[1.05fr_0.95fr]">
 			<div>
-				<SectionHead lang={lang} id="lessons-title" title={str.lessonsTitle} japanese={ja.lessonsTitle} />
+				<SectionHead lang={lang} id="lessons-title" title={str.lessonsTitle} />
 				<p class="font-display m-0 text-[21px] leading-[1.45]">{t(copy.home.hero.headline, lang)}</p>
 				<p class="mt-2.5">{t(copy.home.hero.lead, lang)}</p>
 				<div class="mt-4 flex flex-wrap gap-3">
@@ -330,14 +320,14 @@ const inlineLink =
 
 	<section aria-labelledby="floor-title" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="floor-title" title={str.galleryTitle} japanese={ja.galleryTitle} />
+			<SectionHead lang={lang} id="floor-title" title={str.galleryTitle} />
 		</div>
 		<PhotoGallery client:visible lang={lang} photos={floor} id="floor" className="py-0 sm:py-0" />
 	</section>
 
 	<section aria-labelledby="hire-title" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="hire-title" title={t(copy.home.hire.title, lang)} japanese={copy.home.hire.title.ja} />
+			<SectionHead lang={lang} id="hire-title" title={t(copy.home.hire.title, lang)} />
 			<div class:list={[card, "flex items-start gap-5 max-[640px]:flex-col"]}>
 				<div
 					class="border-border relative aspect-[4/3] w-[248px] flex-none overflow-hidden rounded-[10px] border bg-[#111] max-[640px]:w-full"
@@ -377,7 +367,7 @@ const inlineLink =
 
 	<section aria-labelledby="hotels-title" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="hotels-title" title={str.hotelsTitle} japanese={ja.hotelsTitle} />
+			<SectionHead lang={lang} id="hotels-title" title={str.hotelsTitle} />
 			<div class={grid2}>
 				{
 					hotels.map((hotel) => (
@@ -408,11 +398,6 @@ const inlineLink =
 								</p>
 							) : null}
 							<h3 class="font-display m-0 mb-1.5 text-xl leading-[1.45]">{hotel.title}</h3>
-							{lang === "en" ? (
-								<p lang="ja" class="text-muted-foreground -mt-1 mb-1.5 text-sm font-bold">
-									{hotel.jaTitle}
-								</p>
-							) : null}
 							<p class="my-1.5">{hotel.body}</p>
 							<p class="text-muted-foreground my-1.5 text-[14.5px] font-bold">
 								<span>{t(hotel.venue.name, lang)}</span> ・ <span>{str.hotelHours}</span>
@@ -436,7 +421,7 @@ const inlineLink =
 
 	<section aria-labelledby="about-title" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="about-title" title={t(copy.home.about.title, lang)} japanese={copy.home.about.title.ja} />
+			<SectionHead lang={lang} id="about-title" title={t(copy.home.about.title, lang)} />
 			<div class:list={[card, "grid items-start gap-[22px] min-[820px]:grid-cols-[280px_1fr]"]}>
 				<img
 					src={lenny.src}
@@ -461,13 +446,6 @@ const inlineLink =
 		<div class="shell">
 			<div class="bg-muted border-gold rounded-[14px] border-[1.5px] border-dashed p-5 sm:p-6">
 				<h2 id="first-title" class="font-display m-0 text-[21px] leading-[1.45]">{t(copy.home.firstNight.title, lang)}</h2>
-				{
-					lang === "en" ? (
-						<p lang="ja" class="text-muted-foreground m-0 text-sm font-bold">
-							{copy.home.firstNight.title.ja}
-						</p>
-					) : null
-				}
 				<p class="text-highlight mt-1 mb-0 text-lg font-black">{str.firstPoints}</p>
 				<p class="mt-1">{str.firstLead}</p>
 				<ol class="m-0 mt-3 grid list-none gap-3 p-0 min-[720px]:grid-cols-3">
@@ -492,7 +470,7 @@ const inlineLink =
 
 	<section aria-labelledby="contact-title" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="contact-title" title={str.contactTitle} japanese={ja.contactTitle} />
+			<SectionHead lang={lang} id="contact-title" title={str.contactTitle} />
 			<div class={grid2}>
 				<div class={card}>
 					<h3 class="font-display m-0 mb-1.5 text-xl leading-[1.45]">{shell.visitHeading}</h3>

@@ -1,9 +1,16 @@
 import { useId } from "react";
 import { Price } from "@/components/vl/common";
-import type { L10n, Lang, PriceTier } from "@/data/types";
+import { card } from "@/components/vl/home/styles";
+import type { L10n, Lang, Photo, PriceTier } from "@/data/types";
 import { t } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { s } from "./strings";
+
+export interface GroupPriceSlot {
+	/** "19:00–20:00" */
+	time: string;
+	label: L10n;
+}
 
 export interface GroupPriceGroup {
 	id: string;
@@ -11,25 +18,38 @@ export interface GroupPriceGroup {
 	title: L10n;
 	/** The shape of the night, such as "19:00 zouk, 20:00 salsa or bachata, then the party". */
 	times?: L10n;
+	/** The night hour by hour. Shown as a list instead of `times` when given. */
+	slots?: GroupPriceSlot[];
+	/** The name of the night, under the day: "W Osaka Salsa & Latin Dance Night". */
+	name?: L10n;
+	/** Where it is, when not at the studio. */
+	venue?: L10n;
+	/** A line about the night, such as which weeks have which class. */
+	note?: L10n;
+	/** The night's flyer, on top of its card. */
+	poster?: Photo;
 	tiers: PriceTier[];
 }
 
 export interface GroupPricesProps {
 	lang: Lang;
 	rows: GroupPriceGroup[];
-	/** Shown above the table: "Every price includes one drink." */
+	/** Shown above the cards: "Every price includes one drink." */
 	note: L10n;
-	/** Visible caption naming the table. */
+	/** Visible caption naming the prices. */
 	caption?: L10n;
 	className?: string;
 }
 
-/** Class-night prices on a cream sheet, like their printed calendar, grouped by night. */
+/**
+ * Class-night prices as the mockup's schedule cards: one card per night with its day, its hours and its
+ * prices, two to a row from 720px.
+ */
 export function GroupPrices({ lang, rows, note, caption, className }: GroupPricesProps) {
 	const str = s(lang);
 	const noteId = useId();
-	// The heading beside the table already says the note most tiers repeat (one drink),
-	// so only notes that add something, like a hotel's service charge, stay on their row.
+	// The line above the cards already says the note most tiers repeat (one drink),
+	// so only notes that add something, like a hotel's service charge, stay on their card.
 	const counts = new Map<string, number>();
 	for (const group of rows)
 		for (const tier of group.tiers)
@@ -37,55 +57,90 @@ export function GroupPrices({ lang, rows, note, caption, className }: GroupPrice
 	const [commonNote, uses] = [...counts].sort((x, y) => y[1] - x[1])[0] ?? [];
 	const repeated = uses !== undefined && uses > 1 ? commonNote : undefined;
 	return (
-		<div
-			className={cn(
-				"bg-cream text-background grid gap-6 rounded-lg px-5 py-7 sm:px-10 sm:py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16",
-				className,
-			)}
-		>
-			<p id={noteId} className="font-display text-3xl leading-tight text-balance sm:text-4xl lg:sticky lg:top-40 lg:self-start">
+		<div className={className}>
+			<p id={noteId} className="text-highlight m-0 mb-[18px] text-[17.5px] leading-normal font-black">
 				{t(note, lang)}
 			</p>
-			<table className="w-full border-collapse text-left" aria-describedby={noteId}>
-				{caption ? <caption className="sr-only">{t(caption, lang)}</caption> : null}
-				<thead className="sr-only">
-					<tr>
-						<th scope="col">{str.item}</th>
-						<th scope="col">{str.price}</th>
-					</tr>
-				</thead>
-				{rows.map((group) => (
-					<tbody key={group.id} className="group/rows">
-						<tr>
-							<th
-								scope="rowgroup"
-								colSpan={2}
-								className="pt-8 pb-2 font-normal group-first-of-type/rows:pt-0"
+			<div className="grid gap-[18px] min-[720px]:grid-cols-2">
+				{rows.map((group) => {
+					const notes = group.tiers.map((tier) => (tier.note ? t(tier.note, lang) : "")).filter((n) => n && n !== repeated);
+					// A note every tier of the card shares is said once under its prices.
+					const shared = notes.length === group.tiers.length && notes.every((n) => n === notes[0]) ? notes[0] : undefined;
+					return (
+						<article key={group.id} aria-labelledby={`${noteId}-${group.id}`} className={cn(card, "flex flex-col")}>
+							{group.poster ? (
+								<img
+									src={group.poster.src}
+									width={group.poster.width}
+									height={group.poster.height}
+									alt={t(group.poster.alt, lang)}
+									loading="lazy"
+									className="mb-3.5 h-auto w-full rounded-[10px] bg-[#111]"
+								/>
+							) : null}
+							<h3
+								id={`${noteId}-${group.id}`}
+								className="font-display text-wine dark:text-gold-soft m-0 text-[21px] leading-[1.45]"
 							>
-								<span className="block text-lg font-bold">{t(group.title, lang)}</span>
-								{group.times ? (
-									<span className="text-background/75 mt-0.5 block text-sm text-pretty">
-										{t(group.times, lang)}
-									</span>
+								{t(group.title, lang)}
+							</h3>
+							{group.name ? (
+								<p className="font-display m-0 mt-1 text-xl leading-[1.45]">{t(group.name, lang)}</p>
+							) : null}
+							{group.venue ? (
+								<p className="text-muted-foreground m-0 mt-0.5 text-[14.5px] font-bold">{t(group.venue, lang)}</p>
+							) : null}
+							{group.note ? <p className="m-0 mt-2 text-[15px] leading-[1.6] font-bold">{t(group.note, lang)}</p> : null}
+							{group.slots?.length ? (
+								<ul className="m-0 mt-2.5 list-none p-0">
+									{group.slots.map((slot) => (
+										<li key={slot.time} className="border-border flex gap-3 border-t border-dashed py-[7px]">
+											<b className="text-highlight font-black whitespace-nowrap tabular-nums">{slot.time}</b>
+											<span>{t(slot.label, lang)}</span>
+										</li>
+									))}
+								</ul>
+							) : group.times ? (
+								<p className="text-muted-foreground m-0 mt-1 text-[15px] font-black">{t(group.times, lang)}</p>
+							) : null}
+							<table className="mt-3.5 w-full border-collapse text-left" aria-describedby={noteId}>
+								{caption ? (
+									<caption className="sr-only">
+										{t(caption, lang)}: {t(group.title, lang)}
+									</caption>
 								) : null}
-							</th>
-						</tr>
-						{group.tiers.map((tier) => (
-							<tr key={tier.id} className="border-background/15 border-t align-baseline">
-								<th scope="row" className="py-3 pr-4 font-normal">
-									{t(tier.label, lang)}
-									{tier.note && t(tier.note, lang) !== repeated ? (
-										<span className="text-background/75 block text-sm">{t(tier.note, lang)}</span>
-									) : null}
-								</th>
-								<td className="py-3 text-right whitespace-nowrap">
-									<Price amount={tier.amount} lang={lang} edit={tier.edit} className="text-3xl leading-none" />
-								</td>
-							</tr>
-						))}
-					</tbody>
-				))}
-			</table>
+								<thead className="sr-only">
+									<tr>
+										<th scope="col">{str.item}</th>
+										<th scope="col">{str.price}</th>
+									</tr>
+								</thead>
+								<tbody>
+									{group.tiers.map((tier) => (
+										<tr key={tier.id} className="border-border border-t border-dashed align-baseline">
+											<th scope="row" className="py-[7px] pe-4 font-normal">
+												{t(tier.label, lang)}
+												{tier.note && !shared && t(tier.note, lang) !== repeated ? (
+													<span className="text-muted-foreground block text-[13.5px] font-bold">{t(tier.note, lang)}</span>
+												) : null}
+											</th>
+											<td className="py-[7px] text-end whitespace-nowrap">
+												<Price
+													amount={tier.amount}
+													lang={lang}
+													edit={tier.edit}
+													className="text-highlight font-sans text-[16.5px] font-black"
+												/>
+											</td>
+										</tr>
+									))}
+								</tbody>
+							</table>
+							{shared ? <p className="text-muted-foreground m-0 mt-2 text-[13.5px] font-bold">{shared}</p> : null}
+						</article>
+					);
+				})}
+			</div>
 		</div>
 	);
 }

@@ -87,8 +87,11 @@ describe("PriceList", () => {
 describe("GroupPrices", () => {
 	test("groups prices by night under the one-drink note", async () => {
 		const screen = await render(<GroupPrices lang="en" rows={groupRows} note={groupNote} />);
-		const table = screen.getByRole("table");
-		await expect.element(table).toHaveAccessibleDescription("Every price includes one drink.");
+		// One card, with its own price table, per night.
+		const tables = screen.getByRole("table");
+		expect(tables.elements()).toHaveLength(groupRows.length);
+		await expect.element(tables.first()).toHaveAccessibleDescription("Every price includes one drink.");
+		await expect.element(screen.getByRole("heading", { name: "Wednesday and Friday" })).toBeVisible();
 		await expect.element(screen.getByText("Wednesday and Friday")).toBeVisible();
 		await expect.element(screen.getByRole("rowheader", { name: "Two classes and the party" })).toBeVisible();
 		await expect.element(screen.getByText("¥3,500")).toBeVisible();

@@ -22,7 +22,9 @@ import { strings } from "./strings";
 export const isInvalid = (field: AnyFieldApi) =>
 	field.state.meta.isTouched && !field.state.meta.isValid;
 
-const controlClass = "h-11 rounded-xl px-4 text-base md:text-base";
+// The mockup's fields: 48px tall, 10px corners, a 1.5px edge, filled with the page colour.
+const controlClass = "h-12 rounded-[10px] border-[1.5px] bg-background px-3.5 text-base md:text-base dark:bg-background";
+const labelClass = "text-[14.5px] font-bold";
 
 /** After a failed submit, move focus to the first field marked invalid, in document order. */
 export function focusFirstInvalid(form: HTMLFormElement | null) {
@@ -88,7 +90,7 @@ export function TextField({
 	};
 	return (
 		<Field data-invalid={invalid} className={cn("gap-2 data-[invalid=true]:text-foreground", className)}>
-			<FieldLabel htmlFor={id} className="text-[0.95rem]">
+			<FieldLabel htmlFor={id} className={labelClass}>
 				{label}
 				{optional ? <Optional lang={lang} /> : null}
 			</FieldLabel>
@@ -96,7 +98,7 @@ export function TextField({
 				<Textarea
 					{...common}
 					onChange={(e) => field.handleChange(e.target.value)}
-					className="min-h-24 rounded-xl px-4 text-base md:text-base"
+					className="min-h-[120px] resize-y rounded-[10px] border-[1.5px] bg-background px-3.5 py-3 text-base md:text-base dark:bg-background"
 				/>
 			) : (
 				<Input
@@ -120,13 +122,13 @@ export function SelectField({
 	className,
 	placeholder,
 	options,
-}: BaseProps & { placeholder: string; options: { value: string; label: string }[] }) {
+}: BaseProps & { placeholder?: string; options: { value: string; label: string }[] }) {
 	const id = useId();
 	const invalid = isInvalid(field);
 	const hintId = hint ? `${id}-hint` : undefined;
 	return (
 		<Field data-invalid={invalid} className={cn("gap-2 data-[invalid=true]:text-foreground", className)}>
-			<FieldLabel htmlFor={id} className="text-[0.95rem]">
+			<FieldLabel htmlFor={id} className={labelClass}>
 				{label}
 			</FieldLabel>
 			<NativeSelect
@@ -138,11 +140,13 @@ export function SelectField({
 				aria-invalid={invalid}
 				aria-describedby={hintId}
 				lang={lang}
-				className="w-full [&>select]:h-11 [&>select]:rounded-xl [&>select]:pl-4 [&>select]:text-base"
+				className="w-full [&>select]:h-12 [&>select]:rounded-[10px] [&>select]:border-[1.5px] [&>select]:bg-background [&>select]:pl-3.5 [&>select]:text-base dark:[&>select]:bg-background"
 			>
-				<NativeSelectOption value="" disabled>
-					{placeholder}
-				</NativeSelectOption>
+				{placeholder ? (
+					<NativeSelectOption value="" disabled>
+						{placeholder}
+					</NativeSelectOption>
+				) : null}
 				{options.map((o) => (
 					<NativeSelectOption key={o.value} value={o.value}>
 						{o.label}
@@ -186,7 +190,7 @@ export function ChoiceField({
 	const hintId = hint ? `${id}-hint` : undefined;
 	return (
 		<FieldSet data-invalid={invalid} className={cn("gap-0 has-[>[data-slot=radio-group]]:gap-0", className)}>
-			<FieldLegend id={legendId} variant="label" className="mb-2 text-[0.95rem]">
+			<FieldLegend id={legendId} variant="label" className={cn("mb-2", labelClass)}>
 				{label}
 				{optional ? <> <Optional lang={lang} /></> : null}
 			</FieldLegend>
@@ -235,7 +239,7 @@ function ChoiceCard({
 		<FieldLabel
 			htmlFor={id}
 			className={cn(
-				"bg-input/10 hover:bg-input/25 w-full cursor-pointer rounded-xl! border-input! transition-colors has-data-checked:border-primary! has-data-checked:bg-primary/10",
+				"bg-background hover:bg-muted w-full cursor-pointer rounded-[10px]! border-[1.5px]! border-input! transition-colors has-data-checked:border-primary! has-data-checked:bg-primary/10",
 				invalid && "border-destructive/70!",
 			)}
 		>
@@ -265,7 +269,7 @@ export function CheckField({
 	const hintId = hint ? `${id}-hint` : undefined;
 	return (
 		<FieldSet className={cn("gap-0", className)} aria-describedby={hintId}>
-			<FieldLegend variant="label" className="mb-2 text-[0.95rem]">
+			<FieldLegend variant="label" className={cn("mb-2", labelClass)}>
 				{label}
 				{optional ? <> <Optional lang={lang} /></> : null}
 			</FieldLegend>
@@ -298,8 +302,8 @@ export function CheckField({
 /** A titled group of fields inside a form. */
 export function FormSection({ title, children }: { title: string; children: ReactNode }) {
 	return (
-		<section className="flex flex-col gap-6">
-			<h3 className="font-display text-3xl leading-none">{title}</h3>
+		<section className="flex flex-col gap-4">
+			<h3 className="font-display m-0 text-xl leading-[1.45]">{title}</h3>
 			{children}
 		</section>
 	);

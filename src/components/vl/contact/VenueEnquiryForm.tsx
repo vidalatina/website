@@ -96,7 +96,7 @@ export function VenueEnquiryForm({ lang, contact, rates, today, defaultValues }:
 				e.preventDefault();
 				form.handleSubmit();
 			}}
-			className="flex max-w-2xl flex-col gap-12"
+			className="flex max-w-2xl flex-col gap-8"
 		>
 			<FormSection title={s.form.sections.event}>
 				<form.Field name="eventType">

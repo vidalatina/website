@@ -1,17 +1,21 @@
 ---
 import { viewTexts } from "@/data/view-texts";
-import { CallToAction, PageIntro } from "@/components/vl/content";
-import { EventList, HotelNights, type HotelNightItem, RecurringFormats } from "@/components/vl/events";
+import { HotelNights, type HotelNightItem } from "@/components/vl/events";
+import { PageHead } from "@/components/vl/events/PageHead";
+import { PosterCard } from "@/components/vl/events/PosterCard";
+import { SectionHead } from "@/components/vl/home/SectionHead";
+import { card } from "@/components/vl/home/styles";
 import { copy } from "@/data/copy";
-import { recurringFormats, upcomingEvents } from "@/data/events";
+import { upcomingEvents } from "@/data/events";
+import { getPhoto } from "@/data/photos";
 import { getCalendarChanges, getRegularNights } from "@/content/sync";
 import { createSchedule } from "@/data/schedule";
 import { site, venues } from "@/data/site";
 import type { Lang, VenueId } from "@/data/types";
+import { s as eventStrings } from "@/components/vl/events/strings";
 import { loadEvents } from "@/lib/events";
-import { dayOfMonth, href, parseDay, t, keepUntilMidnight, todayInOsaka } from "@/lib/format";
+import { dayOfMonth, parseDay, t, keepUntilMidnight, todayInOsaka } from "@/lib/format";
 import Site from "@/layouts/Site.astro";
-import { EventCarouselView } from "@/site/islands/EventCarouselView";
 import { eventHref } from "@/site/shared";
 
 interface Props {
@@ -19,140 +23,139 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const h = (path: string) => href(path, lang);
 const today = todayInOsaka();
 // Only shortens a page that is being kept: one opted out earlier in the request stays out.
 if (Astro.cache?.enabled && Astro.cache.options.maxAge !== undefined) Astro.cache.set(keepUntilMidnight());
 const toEvent = eventHref(lang);
-const { events, allPhotos } = await loadEvents();
+const { events, photoFor } = await loadEvents();
 const { getNights } = createSchedule(events, getCalendarChanges(), getRegularNights());
 const list = upcomingEvents(events, today);
-// Only the photos the carousel's cards use, to keep the island's props small.
-const eventPhotos = Object.fromEntries(
-	allPhotos.filter((p) => list.some((e) => e.photoId === p.id)).map((p) => [p.id, p]),
-);
 
 // The next night at each hotel, read from the schedule (which knows the dates the hotels move).
 const ahead = getNights(today, 90);
 const ordinal = (n: number) => (["1st", "2nd", "3rd", "4th", "5th"] as const)[n - 1];
+const both = (key: keyof typeof viewTexts.events.ja) => ({ ja: viewTexts.events.ja[key], en: viewTexts.events.en[key] });
+const homeBoth = (key: keyof typeof viewTexts.home.ja) => ({ ja: viewTexts.home.ja[key], en: viewTexts.home.en[key] });
 
-function hotelItem(id: string, venue: VenueId, title: HotelNightItem["title"], usualWeek: number, when: HotelNightItem["when"], note?: HotelNightItem["note"]): HotelNightItem | undefined {
+// The next night at each hotel has its card under the hotel nights; the special events are the rest.
+const hotelSlugs = new Set<string>();
+
+function hotelItem(
+	id: string,
+	venue: VenueId,
+	title: HotelNightItem["title"],
+	usualWeek: number,
+	when: HotelNightItem["when"],
+	body: HotelNightItem["body"],
+	fallback: string,
+	note?: HotelNightItem["note"],
+): HotelNightItem | undefined {
 	const next = ahead.find((n) => n.venue === venue && n.status === "open" && parseDay(n.date).getUTCDay() === 5);
 	if (!next) return undefined;
 	const week = Math.ceil(dayOfMonth(next.date) / 7);
 	const month = parseDay(next.date).getUTCMonth() + 1;
 	const monthEn = new Intl.DateTimeFormat("en-GB", { month: "long", timeZone: "UTC" }).format(parseDay(next.date));
-	const moved =
-		week === usualWeek
-			? undefined
-			: {
-					ja: `${month}月は第${week}金曜日、${dayOfMonth(next.date)}日に開催します。`,
-					en: `In ${monthEn} it is on the ${ordinal(week)} Friday, ${dayOfMonth(next.date)} ${monthEn}.`,
-				};
-	const notes = [moved, note].filter((n) => n !== undefined);
+	const event = next.eventSlug ? events.find((e) => e.slug === next.eventSlug) : undefined;
+	if (next.eventSlug) hotelSlugs.add(next.eventSlug);
 	return {
 		id,
 		title,
 		venue: venues[venue],
 		when,
+		body,
 		slots: next.slots,
 		prices: next.prices,
 		nextDate: next.date,
-		note: notes.length ? { ja: notes.map((n) => n.ja).join(""), en: notes.map((n) => n.en).join(" ") } : undefined,
+		moved:
+			week === usualWeek
+				? undefined
+				: {
+						ja: `${month}月は第${week}金曜日、${dayOfMonth(next.date)}日に開催します。`,
+						en: `In ${monthEn} it is on the ${ordinal(week)} Friday, ${dayOfMonth(next.date)} ${monthEn}.`,
+					},
+		note,
+		poster: (event && photoFor(event)) ?? getPhoto(fallback),
 		href: next.eventSlug ? toEvent(next.eventSlug) : undefined,
 	};
 }
 
-const both = (key: keyof typeof viewTexts.events.ja) => ({ ja: viewTexts.events.ja[key], en: viewTexts.events.en[key] });
 const hotelItems = [
-	hotelItem(
-		"w-osaka",
-		"w-osaka",
-		both("wOsakaTitle"),
-		1,
-		both("wOsakaWhen"),
-		both("wOsakaDress"),
-	),
-	hotelItem(
-		"moxy",
-		"moxy-honmachi",
-		both("moxyTitle"),
-		3,
-		both("moxyWhen"),
-	),
+	hotelItem("w-osaka", "w-osaka", both("wOsakaTitle"), 1, both("wOsakaWhen"), homeBoth("wOsakaBody"), "hotel-w-osaka-night", both("wOsakaDress")),
+	hotelItem("moxy", "moxy-honmachi", both("moxyTitle"), 3, both("moxyWhen"), homeBoth("moxyBody"), "hotel-moxy-dancers"),
 ].filter((item) => item !== undefined);
 
-// Hotel nights have their own section above.
-const formats = recurringFormats.filter((f) => f.id !== "hotel-nights").map((f) => ({ id: f.id, title: f.title, body: f.description }));
+const special = list.filter((event) => !hotelSlugs.has(event.slug));
 
-const str = {
-	...viewTexts.events[lang],
-	...{
-		ja: {
-			hotelTitle: t(copy.events.hotelNights.title, lang),
-		},
-		en: {
-			hotelTitle: t(copy.events.hotelNights.title, lang),
-		},
-	}[lang],
+const str = viewTexts.events[lang];
+const evStr = eventStrings(lang);
+const title = t(copy.events.title, lang);
+const contact = {
+	instagramHandle: site.instagram.handle,
+	instagramUrl: site.instagram.url,
+	phone: site.phone,
+	phoneHref: site.phoneHref,
+	email: site.email,
 };
+const accounts = {
+	instagramHandle: site.instagram.handle,
+	instagramUrl: site.instagram.url,
+	facebookUrl: site.facebook.url,
+	youtubeUrl: site.youtube.url,
+};
+const section = "pt-10 pb-2";
 ---
 
-<Site lang={lang} path="/events" title={t(copy.events.title, lang)} description={t(copy.events.intro, lang)}>
-	<PageIntro
+<Site lang={lang} path="/events" title={title} description={t(copy.events.intro, lang)}>
+	<PageHead
 		lang={lang}
-		title={t(copy.events.title, lang)}
+		title={title}
 		lead={t(copy.events.intro, lang)}
+		crumbs={[{ label: title }]}
+		accounts={accounts}
 	/>
 
-	<section aria-labelledby="list-title" class="shell pb-16 sm:pb-28">
-		<h2 id="list-title" class="sr-only">{str.listTitle}</h2>
-		<!-- Phones swipe through the events one card at a time; wider screens (and an empty season) get the list. -->
-		{
-			list.length ? (
-				<div class="sm:hidden">
-					<EventCarouselView client:load events={list} lang={lang} venues={venues} photos={eventPhotos} label={str.listTitle} />
-				</div>
-			) : null
-		}
-		<EventList
-			events={list}
-			lang={lang}
-			venues={venues}
-			photos={allPhotos}
-			hrefFor={(event) => toEvent(event.slug)}
-			headingLevel="h3"
-			className={list.length ? "hidden sm:flex" : undefined}
-		/>
-	</section>
-
-	<section aria-labelledby="hotel-title" class="bg-wine-deep py-16 sm:py-24">
+	<section aria-labelledby="special-title" class={section}>
 		<div class="shell">
-			<div class="max-w-2xl">
-				<h2 id="hotel-title" class="font-display text-4xl leading-[1.05] text-balance sm:text-6xl">
-					{str.hotelTitle}
-				</h2>
-				<p class="text-foreground/85 mt-4 text-lg text-pretty">{t(copy.events.hotelNights.intro, lang)}</p>
-			</div>
-			<HotelNights items={hotelItems} lang={lang} className="mt-10 sm:mt-12" />
+			<SectionHead lang={lang} id="special-title" title={str.specialTitle} />
+			{
+				special.length ? (
+					<ul role="list" class="m-0 grid list-none gap-[18px] p-0 min-[720px]:grid-cols-2">
+						{special.map((event) => (
+							<li class="flex">
+								<PosterCard
+									client:visible
+									event={event}
+									lang={lang}
+									href={toEvent(event.slug)}
+									photo={photoFor(event)}
+									venue={venues[event.venue]}
+									contact={contact}
+									className="w-full"
+								/>
+							</li>
+						))}
+					</ul>
+				) : (
+					<p class={card}>{evStr.emptyList}</p>
+				)
+			}
 		</div>
 	</section>
 
-	<section aria-labelledby="formats-title" class="shell py-16 sm:py-28">
-		<div class="max-w-2xl">
-			<h2 id="formats-title" class="font-display text-4xl leading-[1.05] text-balance sm:text-6xl">
-				{str.formatsTitle}
-			</h2>
-			<p class="text-muted-foreground mt-4 text-lg text-pretty">{str.formatsLead}</p>
-		</div>
-		<RecurringFormats items={formats} lang={lang} className="mt-10 sm:mt-12" />
-	</section>
+	{
+		hotelItems.length ? (
+			<section aria-labelledby="hotel-title" class={section}>
+				<div class="shell">
+					<SectionHead
+						lang={lang}
+						id="hotel-title"
+						title={t(copy.events.hotelNights.title, lang)}
+					/>
+					<p class="-mt-1.5 mb-[18px] max-w-[720px]">{t(copy.events.hotelNights.intro, lang)}</p>
+					<HotelNights client:visible items={hotelItems} lang={lang} contact={contact} />
+				</div>
+			</section>
+		) : null
+	}
 
-	<CallToAction
-		lang={lang}
-		title={str.ctaTitle}
-		body={str.ctaBody}
-		primary={{ label: str.ctaPrimary, href: h("/venue-hire") }}
-		secondary={{ label: str.ctaSecondary, href: site.instagram.dmUrl }}
-	/>
 </Site>

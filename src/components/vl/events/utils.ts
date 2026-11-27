@@ -1,9 +1,15 @@
 import type { Lang, PriceTier, Slot } from "@/data/types";
 import { s } from "./strings";
 
+/** A night runs past midnight: "00:30" comes after "23:00", until six in the morning. */
+const nightOrder = (time: string) => (time < "06:00" ? 24 * 60 : 0) + Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
+
+/** Slots in the order they happen on the night. */
+export const bySlotTime = (slots: Slot[]) => [...slots].sort((a, b) => nightOrder(a.start) - nightOrder(b.start));
+
 /** Doors and first start time, as the Japanese "OPEN / START" convention shows them. */
 export const doorsAndStart = (slots: Slot[]) => {
-	const sorted = [...slots].sort((a, b) => a.start.localeCompare(b.start));
+	const sorted = bySlotTime(slots);
 	const doors = sorted.find((slot) => slot.kind === "doors")?.start;
 	const first = sorted.find((slot) => slot.kind !== "doors");
 	const last = sorted.at(-1);

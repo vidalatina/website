@@ -1,5 +1,6 @@
 import type { L10n, Lang } from "@/data/types";
 import { t } from "@/lib/format";
+import { card } from "@/components/vl/home/styles";
 import { cn } from "@/lib/utils";
 import { paragraphs } from "./utils";
 
@@ -19,7 +20,7 @@ export interface RecurringFormatsProps {
 	className?: string;
 }
 
-/** Formats that come back every month or season, each with a short description. */
+/** Formats that come back every month or season, as the mockup's cards. */
 export function RecurringFormats({
 	items,
 	lang,
@@ -27,23 +28,16 @@ export function RecurringFormats({
 	className,
 }: RecurringFormatsProps) {
 	return (
-		<ul className={cn("bg-wine-deep flex flex-col rounded-lg px-6 sm:px-10", className)}>
+		<ul className={cn("m-0 grid list-none gap-[18px] p-0 min-[720px]:grid-cols-2 min-[960px]:grid-cols-3", className)}>
 			{items.map((item) => (
-				<li
-					key={item.id}
-					className="border-cream/15 grid gap-3 border-t py-8 first:border-t-0 md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] md:gap-10 md:py-10"
-				>
-					<Heading className="font-display text-4xl leading-[1.02] text-balance">
-						{t(item.title, lang)}
-					</Heading>
-					<div className="flex max-w-[40rem] flex-col gap-3">
-						{paragraphs(t(item.body, lang)).map((p) => (
-							<p key={p.slice(0, 40)} className="text-cream/90 leading-relaxed text-pretty">
-								{p}
-							</p>
-						))}
-						{item.meta ? <p className="text-cream text-sm font-medium">{t(item.meta, lang)}</p> : null}
-					</div>
+				<li key={item.id} className={cn(card, "flex flex-col")}>
+					<Heading className="font-display m-0 mb-1.5 text-xl leading-[1.45]">{t(item.title, lang)}</Heading>
+					{paragraphs(t(item.body, lang)).map((p) => (
+						<p key={p.slice(0, 40)} className="my-1.5">
+							{p}
+						</p>
+					))}
+					{item.meta ? <p className="text-highlight mt-auto pt-2 mb-0 font-black">{t(item.meta, lang)}</p> : null}
 				</li>
 			))}
 		</ul>

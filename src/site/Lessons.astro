@@ -2,22 +2,19 @@
 import { getRegularNights } from "@/content/sync";
 import { scheduleRows } from "@/data/schedule";
 import { viewTexts } from "@/data/view-texts";
-import { PrivateLessonForm } from "@/components/vl/contact/PrivateLessonForm";
-import { CallToAction } from "@/components/vl/content/CallToAction";
-import { Faq } from "@/components/vl/content/Faq";
-import { PageIntro } from "@/components/vl/content/PageIntro";
-import { VideoEmbed } from "@/components/vl/content/VideoEmbed";
-import { SectionHeading } from "@/components/vl/common";
-import { GroupPrices, type GroupPriceGroup } from "@/components/vl/pricing/GroupPrices";
+import { ZoomablePhoto } from "@/components/vl/content/PhotoViewer";
+import { PageHead } from "@/components/vl/events/PageHead";
+import { SectionHead } from "@/components/vl/home/SectionHead";
+import { strings as cardStrings } from "@/components/vl/home/strings";
+import { button, enlargeChip, ghostButton } from "@/components/vl/home/styles";
+import { GroupPrices } from "@/components/vl/pricing/GroupPrices";
 import {
 	type LessonPack,
 	type PrivateLessonPrice,
 	PrivateLessons,
 } from "@/components/vl/pricing/PrivateLessons";
-import { buttonVariants } from "@/components/ui/button";
 import { copy } from "@/data/copy";
-import { faq } from "@/data/faq";
-import { getPhoto, photoRoles } from "@/data/photos";
+import { getPhoto } from "@/data/photos";
 import {
 	groupPrices,
 	lessonPacks,
@@ -26,51 +23,31 @@ import {
 	privateLessonTerms,
 	privateStyles,
 } from "@/data/prices";
+import { site } from "@/data/site";
 import type { L10n, Lang } from "@/data/types";
 import Site from "@/layouts/Site.astro";
 import { href, t } from "@/lib/format";
-import { cn } from "@/lib/utils";
-import { contactInfo } from "./shared";
+import { mockupOrder, nightCard } from "./night-cards";
 
 interface Props {
 	lang: Lang;
 }
 
 const { lang } = Astro.props;
-// Section headings: Japanese runs a size smaller on phones so long katakana words fit on one line.
-const h2 = `font-display text-balance sm:text-6xl ${lang === "ja" ? "text-[2rem] leading-[1.2] [word-break:auto-phrase] sm:leading-[1.1]" : "text-4xl leading-[1.05]"}`;
 const c = copy.lessons;
+const text = { ...viewTexts.lessons[lang], privateLead: c.private.intro[lang] };
 
-const text = {
-	...viewTexts.lessons[lang],
-	...{
-		ja: {
-			privateLead: c.private.intro.ja,
-		},
-		en: {
-			privateLead: c.private.intro.en,
-		},
-	}[lang],
-};
-
+// The line above the cards says every price includes a drink, so the tiers need not repeat it.
 const drinkOnly = "Includes one drink";
-const allRows: (GroupPriceGroup & { hotel: boolean })[] = scheduleRows(groupPrices, getRegularNights()).map((row) => {
-	const hotel = row.venue !== "studio";
-	return {
-		hotel,
-		id: row.id,
-		title: hotel ? row.title : row.day,
-		times: hotel
-			? { ja: `${row.day.ja}、${row.times.ja}`, en: `${row.day.en}, ${row.times.en}` }
-			: row.id === "tuesday"
-				? { ja: `${row.title.ja}、${row.times.ja}`, en: `${row.title.en}, ${row.times.en}` }
-				: row.times,
+const rows = mockupOrder(scheduleRows(groupPrices, getRegularNights())).map((row) =>
+	nightCard(row, {
+		poster: row.id === "tuesday" ? getPhoto("tuesday-bar-time") : undefined,
 		tiers: row.tiers.map((tier) => (tier.note?.en === drinkOnly ? { ...tier, note: undefined } : tier)),
-	};
-});
-
-const studioRows = allRows.filter((row) => !row.hotel);
-const hotelRows = allRows.filter((row) => row.hotel);
+	}),
+);
+const isHotel = (id: string) => groupPrices.find((row) => row.id === id)?.venue !== "studio";
+const studioRows = rows.filter((row) => !isHotel(row.id));
+const hotelRows = rows.filter((row) => isHotel(row.id));
 
 const lessonPrices: PrivateLessonPrice[] = [
 	...privateLessonPrices.map((tier) => ({ people: Number(tier.id), amount: tier.amount, edit: tier.edit })),
@@ -90,69 +67,67 @@ const terms: L10n = {
 	en: privateLessonTerms.map((x) => x.en).join(" "),
 };
 
-const formStyles = privateStyles.map((style) => ({
-	id: style.en.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-	name: t(style, lang),
-}));
-const formPrices = Object.fromEntries(privateLessonPrices.map((tier) => [tier.id, tier.amount]));
-
-const classesFaq = faq.find((group) => group.id === "classes");
-const faqGroups = classesFaq
-	? [
-			{
-				id: classesFaq.id,
-				title: text.faqTitle,
-				items: classesFaq.items.map((item) => ({
-					id: item.id,
-					question: t(item.question, lang),
-					answer: t(item.answer, lang),
-				})),
-			},
-		]
-	: [];
-
-const introPhoto = getPhoto(photoRoles.lesson[1] ?? photoRoles.lesson[0]);
+const introPhoto = getPhoto("lesson-mio-teaching");
+const painting = getPhoto("lesson-floor-painting");
+const accounts = {
+	instagramHandle: site.instagram.handle,
+	instagramUrl: site.instagram.url,
+	facebookUrl: site.facebook.url,
+	youtubeUrl: site.youtube.url,
+};
+const section = "pt-10 pb-2";
 ---
 
 <Site lang={lang} path="/lessons" title={t(c.title, lang)} description={t(c.intro, lang)} image={introPhoto.src}>
-	<PageIntro lang={lang} title={t(c.title, lang)} lead={t(c.intro, lang)} photo={introPhoto} />
+	<PageHead
+		lang={lang}
+		title={t(c.title, lang)}
+		lead={t(c.intro, lang)}
+		crumbs={[{ label: t(c.title, lang) }]}
+		accounts={accounts}
+	/>
 
-	<section id="group" aria-labelledby="group-title" class="shell pb-20 sm:pb-28">
-		<div class="max-w-2xl">
-			<h2 id="group-title" class={h2}>
-				{t(c.group.title, lang)}
-			</h2>
-			<p class="text-muted-foreground mt-4 text-lg text-pretty">{t(c.group.intro, lang)}</p>
-		</div>
-		<GroupPrices lang={lang} rows={studioRows} note={{ ja: text.priceNote, en: text.priceNote }} caption={{ ja: text.caption, en: text.caption }} className="mt-12" />
-		<GroupPrices lang={lang} rows={hotelRows} note={{ ja: text.hotelNote, en: text.hotelNote }} caption={{ ja: text.hotelCaption, en: text.hotelCaption }} className="mt-4" />
-		<div class="bg-wine mt-4 grid gap-8 rounded-[2rem] px-6 py-10 sm:px-12 sm:py-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
-			<div>
-				<p class="font-display text-3xl leading-tight text-balance sm:text-5xl">{text.noBookingTitle}</p>
-				<p class="text-foreground/90 mt-5 max-w-[36rem] text-lg text-pretty">{text.noBookingBody}</p>
+	<!-- Group classes: one card per night, as the mockup's lessons page. -->
+	<section id="group" aria-labelledby="group-title" class={section}>
+		<div class="shell">
+			<SectionHead lang={lang} id="group-title" title={t(c.group.title, lang)} />
+			<p class="text-highlight -mt-2 mb-2 text-[17.5px] font-black">{text.taughtBy}</p>
+			<p class="mt-0 mb-5 max-w-[46rem]">{t(c.group.intro, lang)}</p>
+			<GroupPrices lang={lang} rows={studioRows} note={{ ja: text.priceNote, en: text.priceNote }} caption={{ ja: text.caption, en: text.caption }} />
+			<GroupPrices
+				lang={lang}
+				rows={hotelRows}
+				note={{ ja: text.hotelNote, en: text.hotelNote }}
+				caption={{ ja: text.hotelCaption, en: text.hotelCaption }}
+				className="mt-8"
+			/>
+			<div class="bg-muted border-gold mt-[22px] rounded-[14px] border-[1.5px] border-dashed px-5 py-4">
+				<p class="m-0 font-bold">{text.noBookingTitle}</p>
+				<p class="m-0 mt-1">{text.noBookingBody}</p>
 			</div>
-			<div class="flex flex-wrap gap-3 lg:justify-end">
-				<a href={`${href("/schedule", lang)}?view=month`} class={cn(buttonVariants(), "h-12 px-6 text-base")}>{text.schedule}</a>
-				<a
-					href={href("/first-time", lang)}
-					class={cn(
-						buttonVariants({ variant: "outline" }),
-						"border-cream/40 hover:bg-cream hover:text-background h-12 bg-transparent px-6 text-base",
-					)}
-				>
-					{text.firstTime}
-				</a>
+			<div class="mt-4 flex flex-wrap gap-3">
+				<a href={`${href("/schedule", lang)}?view=month`} class={button}>{text.schedule}</a>
+				<a href={href("/first-time", lang)} class={ghostButton}>{text.firstTime}</a>
 			</div>
 		</div>
 	</section>
 
-	<section id="private" aria-labelledby="private-title" class="bg-wine-deep py-20 sm:py-28">
+	<!-- Private lessons: the painting beside the heading, then prices, packs, styles and who it suits. -->
+	<section id="private" aria-labelledby="private-title" class={section}>
 		<div class="shell">
-			<div class="max-w-2xl">
-				<h2 id="private-title" class={h2}>
-					{t(c.private.title, lang)}
-				</h2>
-				<p class="text-foreground/85 mt-4 text-lg text-pretty">{text.privateLead}</p>
+			<div class="grid items-center gap-[22px] min-[820px]:grid-cols-[1.05fr_0.95fr]">
+				<div class="border-border relative overflow-hidden rounded-[14px] border shadow-(--shadow-card)">
+					<ZoomablePhoto client:visible lang={lang} photo={painting} loading="lazy" className="rounded-none" />
+					<span aria-hidden="true" class:list={[enlargeChip, "end-2.5 bottom-2.5"]}>{cardStrings[lang].enlarge}</span>
+				</div>
+				<div>
+					<SectionHead lang={lang} id="private-title" title={t(c.private.title, lang)} />
+					<p class="mt-0">{text.privateLead}</p>
+					<div class="mt-4 flex flex-wrap gap-3">
+						<a href={site.phoneHref} class={button}>{site.phone}</a>
+						<a href={`mailto:${site.email}`} class:list={[ghostButton, "max-w-full [overflow-wrap:anywhere]"]}>{site.email}</a>
+					</div>
+				</div>
 			</div>
 			<PrivateLessons
 				lang={lang}
@@ -160,39 +135,12 @@ const introPhoto = getPhoto(photoRoles.lesson[1] ?? photoRoles.lesson[0]);
 				packs={packs}
 				styles={privateStyles}
 				reasons={privateLessonReasons}
-				requestHref="#request"
+				requestHref={`${href("/access", lang)}#message`}
 				note={terms}
-				className="mt-12"
+				className="mt-[22px]"
 			/>
 		</div>
 	</section>
+	<!-- The closing invitation, in the dashed gold box the home page uses for first-timers. -->
 
-	<section id="request" class="shell scroll-mt-24 py-20 sm:py-28">
-		<div class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
-			<SectionHeading title={text.requestTitle} lead={text.requestLead} className="lg:sticky lg:top-40 lg:self-start" />
-			<div>
-				<PrivateLessonForm client:visible lang={lang} contact={contactInfo} styles={formStyles} prices={formPrices} />
-			</div>
-		</div>
-	</section>
-
-	<section class="bg-card py-20 sm:py-28">
-		<div class="shell">
-			<SectionHeading title={text.videosTitle} lead={text.videosLead} />
-			<div class="mt-12 grid gap-6 md:grid-cols-2">
-				<VideoEmbed client:visible lang={lang} youtubeId="FF2XAY2XTXA" title={text.zouk} />
-				<VideoEmbed client:visible lang={lang} youtubeId="e1h-Te3dF48" title={text.bachata} />
-			</div>
-		</div>
-	</section>
-
-	<Faq client:visible lang={lang} groups={faqGroups} id="faq" />
-
-	<CallToAction
-		lang={lang}
-		title={text.ctaTitle}
-		body={text.ctaBody}
-		primary={{ label: text.ctaPrimary, href: href("/schedule", lang) }}
-		secondary={{ label: text.firstTime, href: href("/first-time", lang) }}
-	/>
 </Site>

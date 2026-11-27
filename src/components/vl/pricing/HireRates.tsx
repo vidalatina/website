@@ -26,34 +26,37 @@ export interface HireRatesProps {
 	className?: string;
 }
 
-/** Venue hire rates set large, side by side on desktop. */
+/** Venue hire rates as the mockup's burgundy cards: the hours, the price, then a short note. */
 export function HireRates({ lang, rates, note, className }: HireRatesProps) {
 	const str = s(lang);
 	return (
-		<div className={cn("bg-wine-deep flex flex-col gap-8 rounded-lg p-6 sm:p-10", className)}>
-			<dl className="grid gap-x-6 gap-y-8 sm:grid-cols-[repeat(auto-fit,minmax(11rem,1fr))]">
+		<div className={cn("flex flex-col gap-3.5", className)}>
+			<dl className="m-0 grid gap-[18px] min-[560px]:grid-cols-2 min-[900px]:grid-cols-4">
 				{rates.map((rate) => (
-					<div key={rate.id} className="flex flex-col gap-2">
-						<dt className="flex flex-col">
-							<span className="text-lg font-medium">{t(rate.label, lang)}</span>
-							<span className="text-muted-foreground text-sm">{str.hours(rate.hours)}</span>
+					<div
+						key={rate.id}
+						className="bg-wine text-on-wine flex flex-col items-center rounded-[14px] px-[22px] py-[26px] text-center shadow-(--shadow-card)"
+					>
+						<dt className="flex flex-col items-center">
+							<span className="font-display text-[19px] leading-[1.45] font-bold">{str.hours(rate.hours)}</span>
+							<span className="text-gold-soft text-[14.5px] leading-[1.55] font-bold">{t(rate.label, lang)}</span>
 						</dt>
-						<dd className="flex flex-col items-start gap-3">
+						<dd className="m-0 mt-2 flex flex-col items-center">
 							<Price
 								amount={rate.amount}
 								lang={lang}
 								from={rate.from}
 								edit={rate.edit}
-								className="text-4xl leading-none sm:text-[2.75rem]"
+								className="font-sans text-[clamp(30px,6vw,38px)] leading-[1.2] font-black tracking-[0.02em]"
 							/>
 							{rate.note ? (
-								<span className="text-muted-foreground text-sm text-pretty">{t(rate.note, lang)}</span>
+								<span className="mt-1 text-sm text-pretty text-[#ecd9bd]">{t(rate.note, lang)}</span>
 							) : null}
 						</dd>
 					</div>
 				))}
 			</dl>
-			<p className="text-cream/90 max-w-prose text-pretty">{t(note, lang)}</p>
+			<p className="m-0 text-pretty">{t(note, lang)}</p>
 		</div>
 	);
 }

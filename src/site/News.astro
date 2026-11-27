@@ -1,8 +1,10 @@
 ---
-import { PageIntro } from "@/components/vl/content/PageIntro";
+import { PageHead } from "@/components/vl/events/PageHead";
+import { NewsBoard } from "@/components/vl/news/NewsBoard";
+import { site } from "@/data/site";
 import type { Lang } from "@/data/types";
 import { viewTexts } from "@/data/view-texts";
-import { formatDay, href } from "@/lib/format";
+import { href } from "@/lib/format";
 import { loadNews } from "@/lib/news";
 import Site from "@/layouts/Site.astro";
 
@@ -12,50 +14,40 @@ interface Props {
 
 const { lang } = Astro.props;
 const str = viewTexts.news[lang];
-const posts = await loadNews(lang);
-const when = (date: string) => (lang === "ja" ? `${date.slice(0, 4)}年${formatDay(date, lang)}` : `${formatDay(date, lang)} ${date.slice(0, 4)}`);
+const posts = (await loadNews(lang)).map((post) => ({ ...post, href: href(`/news/${post.slug}`, lang) }));
+const accounts = {
+	instagramHandle: site.instagram.handle,
+	instagramUrl: site.instagram.url,
+	facebookUrl: site.facebook.url,
+	youtubeUrl: site.youtube.url,
+};
+const texts = {
+	listTitle: str.listTitle,
+	empty: str.empty,
+	readMore: str.readMore,
+	recent: str.recent,
+	archives: str.archives,
+	search: str.search,
+	searchPlaceholder: str.searchPlaceholder,
+	showAll: str.showAll,
+	showingMonth: str.showingMonth,
+	showingSearch: str.showingSearch,
+	noMatch: str.noMatch,
+	categories: str.categories,
+	showingCategory: str.showingCategory,
+	categoryNames: { announcement: str.categoryAnnouncement, report: str.categoryReport },
+};
 ---
 
 <Site lang={lang} path="/news" title={str.title} description={str.lead}>
-	<PageIntro lang={lang} title={str.title} lead={str.lead} />
-	<div class="shell pb-20 sm:pb-28">
-		{
-			posts.length ? (
-				<ul role="list" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-					{posts.map((post) => (
-						<li class="bg-wine-deep flex flex-col overflow-hidden rounded-[1.5rem]">
-							{post.cover ? (
-								<img
-									src={post.cover.src}
-									width={post.cover.width}
-									height={post.cover.height}
-									alt={post.cover.alt}
-									loading="lazy"
-									class="aspect-[3/2] w-full object-cover"
-								/>
-							) : null}
-							<div class="flex flex-1 flex-col gap-3 p-6">
-								{post.date ? <p class="text-muted-foreground text-sm tabular-nums">{when(post.date)}</p> : null}
-								<h2 class="font-display text-3xl leading-[1.1] text-balance [word-break:auto-phrase]" lang={post.lang}>
-									<a
-										href={href(`/news/${post.slug}`, lang)}
-										class="focus-visible:ring-ring/50 rounded-sm underline-offset-4 hover:underline focus-visible:ring-[3px] focus-visible:outline-none"
-									>
-										{post.title}
-									</a>
-								</h2>
-								{post.summary ? (
-									<p class="text-foreground/85 text-base text-pretty" lang={post.lang}>
-										{post.summary}
-									</p>
-								) : null}
-							</div>
-						</li>
-					))}
-				</ul>
-			) : (
-				<p class="text-muted-foreground text-lg">{str.empty}</p>
-			)
-		}
-	</div>
+	<PageHead
+		lang={lang}
+		title={str.title}
+		lead={str.lead}
+		crumbs={[{ label: str.title }]}
+		accounts={accounts}
+	/>
+	<section class="shell pt-10 pb-2">
+		<NewsBoard client:load lang={lang} posts={posts} texts={texts} />
+	</section>
 </Site>

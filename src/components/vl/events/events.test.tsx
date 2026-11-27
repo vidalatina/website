@@ -22,7 +22,18 @@ import {
 } from "./fixtures";
 import { HotelNights } from "./HotelNights";
 import { RecurringFormats } from "./RecurringFormats";
+import { PageHead } from "./PageHead";
+import { PosterCard } from "./PosterCard";
 import { TicketPanel } from "./TicketPanel";
+import { bySlotTime, timesLine } from "./utils";
+
+const bookingContact = {
+	instagramHandle: "@vidalatinajapan",
+	instagramUrl: "https://www.instagram.com/vidalatinajapan/",
+	phone: "090-8574-3272",
+	phoneHref: "tel:+819085743272",
+	email: "vidalatinajapan@hotmail.com",
+};
 
 const shot = (name: string) => `../../../../.screenshots/events/${name}.png`;
 const langs: Lang[] = ["en", "ja"];
@@ -229,15 +240,14 @@ describe("EventDetail", () => {
 				contact={contact}
 			/>,
 		);
-		await expect
-			.element(screen.getByRole("heading", { level: 1, name: "Gabriel Palatchi, solo piano" }))
-			.toBeVisible();
+		// The title is the page banner's h1 (PageHead); the details card is named by it.
+		await expect.element(screen.getByRole("region", { name: "Gabriel Palatchi, solo piano" })).toBeVisible();
 		await expect.element(screen.getByRole("link", { name: "All events" })).toHaveAttribute("href", "/en/events");
 		expect(screen.container.querySelector("time[datetime='2026-11-27']")).not.toBeNull();
 		await expect.element(screen.getByText(/^He plays from Piano Sin Fronteras/)).toBeVisible();
 		await expect.element(screen.getByText(/^He has won several Gold Medals/)).toBeVisible();
 		await expect.element(screen.getByRole("heading", { name: "Running order" })).toBeVisible();
-		await expect.element(screen.getByRole("link", { name: "Open in Maps" })).toHaveAttribute("target", "_blank");
+		await expect.element(screen.getByRole("link", { name: /Open in Maps$/ })).toHaveAttribute("target", "_blank");
 		await expect.element(screen.getByRole("img", { name: /Flyer for Gabriel Palatchi/ })).toBeVisible();
 		await expect.element(screen.getByRole("heading", { name: "Tickets" })).toBeVisible();
 	});
@@ -347,4 +357,68 @@ test("event carousel pages with its dots on a phone", async () => {
 	const links = [...carousel.element().querySelectorAll("a")].map((a) => a.getAttribute("href"));
 	expect(links).toHaveLength(3);
 	expect(links.every((href) => href?.startsWith("/en/events/"))).toBe(true);
+});
+
+describe("PosterCard", () => {
+	test("links the title to the event page and shows date, times, prices and how to book", async () => {
+		const screen = await render(
+			<PosterCard event={palatchi} lang="en" href="/en/events/palatchi" photo={flyer} venue={studio} contact={bookingContact} />,
+		);
+		await expect.element(screen.getByRole("link", { name: "Gabriel Palatchi, solo piano" })).toHaveAttribute("href", "/en/events/palatchi");
+		expect(screen.container.querySelector("time[datetime='2026-11-27']")?.textContent).toBe("11/27 (Fri)");
+		await expect.element(screen.getByText("Doors 19:00, start 20:00")).toBeVisible();
+		await expect.element(screen.getByText(/Booked in advance ¥4,000/)).toBeVisible();
+		await expect.element(screen.getByText("Bookings & enquiries:")).toBeVisible();
+		await expect.element(screen.getByRole("button", { name: /Flyer for Gabriel Palatchi/ })).toBeVisible();
+		// A studio event does not name its venue; an event away from the studio does.
+		expect(screen.container.textContent).not.toContain("Venue:");
+	});
+
+	test("an event at a hotel names the venue", async () => {
+		const screen = await render(
+			<PosterCard event={wNight} lang="ja" href="/events/w" venue={venues["w-osaka"]} contact={bookingContact} />,
+		);
+		expect(screen.container.textContent).toContain(`会場: ${venues["w-osaka"].name.ja}`);
+	});
+});
+
+describe("PageHead", () => {
+	test("gives the title the h1 and leads the breadcrumb with HOME", async () => {
+		const screen = await render(
+			<PageHead
+				lang="en"
+				title="Gabriel Palatchi, solo piano"
+				crumbs={[{ label: "Events", href: "/en/events" }, { label: "Gabriel Palatchi, solo piano" }]}
+				accounts={{ instagramHandle: "@vidalatinajapan", instagramUrl: "#", facebookUrl: "#", youtubeUrl: "#" }}
+			/>,
+		);
+		await expect.element(screen.getByRole("heading", { level: 1, name: "Gabriel Palatchi, solo piano" })).toBeVisible();
+		const crumbs = screen.getByRole("navigation", { name: "Breadcrumb" });
+		await expect.element(crumbs.getByRole("link", { name: "HOME" })).toHaveAttribute("href", "/en");
+		await expect.element(crumbs.getByRole("link", { name: "Events" })).toHaveAttribute("href", "/en/events");
+		expect(crumbs.element().querySelector("[aria-current='page']")?.textContent).toBe("Gabriel Palatchi, solo piano");
+	});
+
+	test("a blog post keeps the banner title out of the headings", async () => {
+		const screen = await render(
+			<PageHead
+				lang="ja"
+				title="ブログ"
+				titleAs="p"
+				crumbs={[{ label: "ブログ", href: "/news" }, { label: "記事" }]}
+				accounts={{ instagramHandle: "@vidalatinajapan", instagramUrl: "#", facebookUrl: "#", youtubeUrl: "#" }}
+			/>,
+		);
+		expect(screen.container.querySelectorAll("h1")).toHaveLength(0);
+	});
+});
+
+test("slots after midnight come last in the times line", () => {
+	const slots = [
+		{ start: "20:00", end: "01:00", label: { ja: "", en: "" }, kind: "party" as const },
+		{ start: "00:00", label: { ja: "", en: "" }, kind: "other" as const },
+		{ start: "22:00", label: { ja: "", en: "" }, kind: "show" as const },
+	];
+	expect(bySlotTime(slots).map((slot) => slot.start)).toEqual(["20:00", "22:00", "00:00"]);
+	expect(timesLine(slots, "en")).toBe("from 20:00");
 });

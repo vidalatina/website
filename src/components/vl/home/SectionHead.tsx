@@ -7,16 +7,13 @@ import { cn } from "@/lib/utils";
  */
 export function SectionHead({
 	title,
-	japanese,
 	id,
-	lang,
 	className,
 }: {
 	title: string;
-	/** The Japanese title, shown under the English one on English pages. */
-	japanese?: string;
 	id?: string;
-	lang: Lang;
+	/** The page's language. Not used for now: kept so every heading says which language it is in. */
+	lang?: Lang;
 	className?: string;
 }) {
 	return (
@@ -24,11 +21,6 @@ export function SectionHead({
 			<h2 id={id} className="font-display text-wine dark:text-gold-soft m-0 text-[clamp(23px,5vw,30px)] leading-[1.35]">
 				{title}
 			</h2>
-			{lang === "en" && japanese ? (
-				<p lang="ja" className="text-muted-foreground mt-0.5 text-[14.5px] font-bold">
-					{japanese}
-				</p>
-			) : null}
 		</div>
 	);
 }

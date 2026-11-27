@@ -40,6 +40,9 @@ export const strings = {
 		prices: "料金",
 		times: "時間",
 		address: "住所",
+		bookAndAsk: "ご予約・お問い合わせ:",
+		enquiries: "お問い合わせ:",
+		details: "詳細を見る",
 	},
 	en: {
 		doors: "Doors",
@@ -80,6 +83,9 @@ export const strings = {
 		prices: "Prices",
 		times: "Times",
 		address: "Address",
+		bookAndAsk: "Bookings & enquiries:",
+		enquiries: "Enquiries:",
+		details: "See details",
 	},
 } satisfies Record<Lang, unknown>;
 

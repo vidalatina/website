@@ -5,6 +5,7 @@ import { dayOfMonth, formatDay, t, weekday } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { findVenue, isHotelNight } from "./helpers";
 import { NightDetail } from "./NightDetail";
+import { card } from "@/components/vl/home/styles";
 import { strings } from "./strings";
 
 export interface DayStripProps {
@@ -51,11 +52,11 @@ export function DayStrip({
 			onValueChange={(next) => {
 				if (next) onValueChange?.(next);
 			}}
-			className={cn("flex flex-col gap-6", className)}
+			className={cn("flex flex-col gap-4", className)}
 		>
 			<TabsList
 				aria-label={s.daysLabel}
-				className="-mx-5 flex snap-x scroll-px-5 gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]"
+				className="-mx-5 flex snap-x scroll-px-5 gap-2 overflow-x-auto px-5 py-1.5 [scrollbar-width:none]"
 			>
 				{nights.map((night) => {
 					const isToday = night.date === today;
@@ -67,18 +68,18 @@ export function DayStrip({
 							value={night.date}
 							aria-label={dayName(night, lang, venues, isToday)}
 							className={cn(
-								"group relative flex min-h-[5.5rem] w-[4.25rem] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-2xl border px-1 py-2 outline-none",
+								"group relative flex min-h-[5.5rem] w-[4.25rem] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-[12px] border px-1 py-2 outline-none",
 								"border-border bg-card text-foreground",
-								"focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2",
-								"data-[selected]:bg-wine",
-								isToday ? "border-primary border-2" : "data-[selected]:border-wine",
-								!open && "text-muted-foreground bg-transparent",
+								"focus-visible:outline-ring focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2",
+								!open && "text-muted-foreground bg-muted",
+								"data-[selected]:bg-wine data-[selected]:text-on-wine",
+								isToday ? "border-gold border-2" : "data-[selected]:border-wine",
 							)}
 						>
-							<span className={cn("text-xs font-medium", isToday && "text-highlight")}>
+							<span className={cn("text-xs font-bold", isToday && "text-highlight group-data-[selected]:text-gold-soft")}>
 								{isToday ? s.today : weekday(night.date, lang)}
 							</span>
-							<span className="font-display text-3xl leading-none tabular-nums">{dayOfMonth(night.date)}</span>
+							<span className="font-display text-2xl leading-none tabular-nums">{dayOfMonth(night.date)}</span>
 							<span className="flex h-2 items-center gap-1" aria-hidden="true">
 								{open ? (
 									night.styles.slice(0, 3).map((style) => <StyleDot key={style} style={style} className="size-1.5" />)
@@ -96,7 +97,7 @@ export function DayStrip({
 				})}
 			</TabsList>
 			{nights.map((night) => (
-				<TabsPanel key={night.date} value={night.date} className="outline-none focus-visible:ring-ring focus-visible:ring-2 rounded-lg">
+				<TabsPanel key={night.date} value={night.date} className={cn(card, "outline-none focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring")}>
 					<NightDetail night={night} lang={lang} venues={venues} eventHref={eventHref} />
 				</TabsPanel>
 			))}

@@ -39,9 +39,17 @@ const access = {
 
 for (const lang of ["en", "ja"] as const) {
 	test(`Press (${lang}) lists each outlet with its date`, async () => {
-		const screen = await render(<Press lang={lang} items={press[lang]} />);
-		await expect.element(screen.getByRole("heading", { level: 2, name: lang === "en" ? "In the press" : "メディア掲載" })).toBeVisible();
+		// The page sets the heading above the card; the list takes its name from it.
+		const title = lang === "en" ? "In the press" : "メディア掲載";
+		const screen = await render(
+			<div>
+				<h2 id="press-title">{title}</h2>
+				<Press lang={lang} items={press[lang]} labelledBy="press-title" />
+			</div>,
+		);
+		await expect.element(screen.getByRole("list", { name: title })).toBeVisible();
 		expect(screen.getByRole("listitem").elements()).toHaveLength(3);
+		await expect.element(screen.getByText(press[lang][0].date)).toBeVisible();
 		await shoot(`press-${lang}`, screen.container);
 	});
 

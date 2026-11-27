@@ -111,6 +111,17 @@ export const photos: Photo[] = [
 		},
 	},
 	{
+		// From Lenny and Mio's mockup (research/muse-mockup/assets/dance-lesson-venue.webp): a painting, not a photo.
+		id: "lesson-floor-painting",
+		src: "/photos/lesson-floor-painting.jpg",
+		width: 2000,
+		height: 1120,
+		alt: {
+			ja: "鏡の壁とパーティーライトに彩られたVida Latinaのフロアで踊るダンサーたちを描いた絵。",
+			en: "A painting of dancers on the Vida Latina floor, with the mirror wall and coloured party lights behind them.",
+		},
+	},
+	{
 		// vidalatinajapan Dbr41eHGbcz
 		id: "lesson-mio-teaching",
 		src: "/photos/lesson-mio-teaching.jpg",
@@ -274,10 +285,136 @@ export const photos: Photo[] = [
 			en: "The room facing the red-curtained stage: the wooden dance floor, the grand piano on the left, the painted bar on the right and round tables and chairs in front.",
 		},
 	},
+
+	// The empty room for the venue hire slideshow: Mio's VLNewWebsite folder, photos taken 18 November 2026
+	{
+		// VLNewWebsite 写真 2026-11-18 16 55 16.jpg
+		id: "room-stage-piano",
+		src: "/photos/room-stage-piano.jpg",
+		width: 1600,
+		height: 1200,
+		alt: {
+			ja: "赤いカーテンのステージと、その手前のグランドピアノ。右奥にはバーカウンター、手前には木のダンスフロアが広がっています。",
+			en: "The red-curtained stage with the grand piano in front of it, the bar at the back on the right and the wooden dance floor in front.",
+		},
+	},
+	{
+		// VLNewWebsite 写真 2026-11-18 16 39 43.jpg
+		id: "room-bar-side",
+		src: "/photos/room-bar-side.jpg",
+		width: 1600,
+		height: 1200,
+		alt: {
+			ja: "バー側から見た店内。赤い提灯とカラフルなパーティーライトの下に木のダンスフロアが広がり、窓際に客席が並んでいます。",
+			en: "The room seen from the bar: a red lantern and coloured party lights over the wooden dance floor, with tables along the windows.",
+		},
+	},
+	{
+		// VLNewWebsite 写真 2026-11-18 17 40 42.jpg
+		id: "room-night-tables",
+		src: "/photos/room-night-tables.jpg",
+		width: 1600,
+		height: 1200,
+		alt: {
+			ja: "夜の店内。丸テーブルと椅子を並べた客席、右奥にグランドピアノ、パーティーライトに照らされた木のフロア。",
+			en: "The room at night: round tables and chairs set out, the grand piano at the back on the right, the wooden floor lit by party lights.",
+		},
+	},
+	{
+		// VLNewWebsite 写真 2026-11-18 16 56 05.jpg
+		id: "room-piano-view",
+		src: "/photos/room-piano-view.jpg",
+		width: 1600,
+		height: 1200,
+		alt: {
+			ja: "グランドピアノ越しにバーカウンターを見た店内。緑のパーティーライトが木のダンスフロアを照らしています。",
+			en: "The room seen over the grand piano towards the bar, green party lights on the wooden dance floor.",
+		},
+	},
+	{
+		// VLNewWebsite 写真 2026-11-18 16 28 59.jpg
+		id: "room-bar-front",
+		src: "/photos/room-bar-front.jpg",
+		width: 1600,
+		height: 1200,
+		alt: {
+			ja: "正面から見たバーカウンター。カラフルな絵が描かれたカウンターと、ボトルが並ぶバックバー、シャンデリア。",
+			en: "The bar from the front: the counter painted in bright colours, bottles on the back bar and a chandelier above.",
+		},
+	},
+	{
+		// VLNewWebsite 写真 2026-11-18 16 12 22.jpg
+		id: "room-dressing-room",
+		src: "/photos/room-dressing-room.jpg",
+		width: 1600,
+		height: 1200,
+		alt: {
+			ja: "楽屋。照明付きの鏡とメイク台、衣装や羽根飾りが並ぶ着替えのスペース。",
+			en: "The dressing room: a lit mirror and make-up counter, with costumes and feather pieces on the rails.",
+		},
+	},
+	{
+		// VLNewWebsite 写真 2026-11-18 16 25 37.jpg
+		id: "room-sound-desk",
+		src: "/photos/room-sound-desk.jpg",
+		width: 1600,
+		height: 1200,
+		alt: {
+			ja: "音響デスク。ミキサーなどの機材が並ぶブースから、ダンスフロアとバーカウンターを見下ろしています。",
+			en: "The sound desk: mixers and equipment in the booth, looking down over the dance floor and the bar.",
+		},
+	},
+	{
+		// VLNewWebsite 写真 2026-11-18 16 07 09.jpg
+		id: "room-speaker",
+		src: "/photos/room-speaker.jpg",
+		width: 1600,
+		height: 1200,
+		alt: {
+			ja: "天井に吊られたYamahaのスピーカー。赤いカーテンとパーティーライトのそばに設置されています。",
+			en: "A Yamaha speaker hung from the ceiling, next to the red curtain and the party lights.",
+		},
+	},
+	{
+		// VLNewWebsite media-generation-instructors-photo-club-backgro-0-….WEBP, the portrait in Lenny's mockup
+		id: "lenny-mio-club",
+		src: "/photos/lenny-mio-club.jpg",
+		width: 1280,
+		height: 1904,
+		alt: {
+			ja: "緑のライトが光るクラブを背に、手を取り合って微笑むミオとレニー。ミオは黒いスパンコールのドレスにパールのネックレス、レニーは黒いスーツ姿です。",
+			en: "Mio and Lenny smiling hand in hand against a club with green lights, Mio in a black sequinned dress and pearls, Lenny in a black suit.",
+		},
+	},
+];
+
+/** The room, in the order the venue hire slideshow shows it: the empty room first, then the room in use. */
+export const hireSlideshow: string[] = [
+	"room-stage-view",
+	"room-stage-piano",
+	"room-bar-side",
+	"room-night-tables",
+	"room-piano-view",
+	"room-bar-front",
+	"room-dressing-room",
+	"room-sound-desk",
+	"room-speaker",
+	"room-stage-piano-concert",
+	"stage-dance-show-floor",
 ];
 
 /** Event flyers from the current website, keyed by event. */
 export const flyers: Record<string, Photo> = {
+	"tuesday-bar-time": {
+		id: "tuesday-bar-time",
+		src: "/flyers/tuesday-bar-time.jpg",
+		width: 1206,
+		height: 1507,
+		alt: {
+			ja: "火曜日のフライヤー「Bar Time and Social Dance」。毎週火曜19:00〜23:00、チャージ1,500円(1ドリンク付)。お酒と踊りを楽しむソーシャルダンスナイト。",
+			en: "Flyer for Tuesday's Bar Time and Social Dance: every Tuesday, 7 to 11pm, 1,500 yen with one drink, a relaxed night of drinks and social dancing.",
+		},
+	},
 	"gabriel-palatchi": {
 		id: "gabriel-palatchi",
 		src: "/flyers/gabriel-palatchi.jpg",
@@ -356,6 +493,16 @@ export const flyers: Record<string, Photo> = {
 		alt: {
 			ja: "W大阪 サルサ&ラテンダンスナイト Vol.22のポスター。2026年12月11日（金）、W大阪リビングルーム。赤い光の中で踊るカップルのシルエット。",
 			en: "Poster for W Osaka Salsa & Latin Dance Night Vol.22, Friday 11 December 2026 in the Living Room at W Osaka, with a couple dancing in silhouette against red light.",
+		},
+	},
+	"puppet-show-vol-25": {
+		id: "puppet-show-vol-25",
+		src: "/flyers/puppet-show-vol-25.jpg",
+		width: 1080,
+		height: 1350,
+		alt: {
+			ja: "「The Lingo English Puppet Show Vol.25 えいご人形劇」のポスター。2026年12月20日(日)、Vida Latina にて。サンタ姿のアヒルとトナカイ姿のゾウ、雪だるまの人形。",
+			en: "Poster for The Lingo English Puppet Show Vol. 25, Sunday 20 December 2026 at Vida Latina, with a duck in a Santa suit, an elephant dressed as a reindeer and a snowman.",
 		},
 	},
 	"moxy-vol-7": {

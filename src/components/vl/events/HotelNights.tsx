@@ -1,8 +1,9 @@
-import { MapPin } from "lucide-react";
-import { DateMark, Price } from "@/components/vl/common";
-import type { L10n, Lang, PriceTier, Slot, Venue } from "@/data/types";
-import { t } from "@/lib/format";
+import type { BookingContact } from "@/components/vl/home/EventNoticeCard";
+import { card, dateBadge } from "@/components/vl/home/styles";
+import type { L10n, Lang, Photo, PriceTier, Slot, Venue } from "@/data/types";
+import { formatDay, formatYen, t } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { BookLine, inlineLink, Poster, titleLink } from "./PosterCard";
 import { s } from "./strings";
 
 export interface HotelNightItem {
@@ -15,7 +16,13 @@ export interface HotelNightItem {
 	prices: PriceTier[];
 	/** ISO date of the next one. */
 	nextDate?: string;
+	/** Said in red when the next one is off its usual Friday. */
+	moved?: L10n;
 	note?: L10n;
+	/** One line on what the night is. */
+	body?: L10n;
+	/** The next night's flyer, or a photo of the night. */
+	poster?: Photo;
 	/** Event page for the next one, when it has its own page. */
 	href?: string;
 }
@@ -23,133 +30,100 @@ export interface HotelNightItem {
 export interface HotelNightsProps {
 	items: HotelNightItem[];
 	lang: Lang;
+	/** For the "Enquiries" line at the foot of each card. */
+	contact?: BookingContact;
 	className?: string;
 }
 
-const surfaces = [
-	{
-		panel: "bg-wine text-cream",
-		muted: "text-cream/80",
-		rule: "border-cream/20",
-		focus: "focus-visible:outline-gold",
-	},
-	{
-		panel: "bg-cream text-background",
-		muted: "text-background/75",
-		rule: "border-background/20",
-		focus: "focus-visible:outline-background",
-	},
-];
+const row = "border-border flex items-baseline gap-3 border-t border-dashed py-[7px] first:border-t-0";
 
-/** The two monthly hotel nights, side by side: wine for one, cream for the other. */
-export function HotelNights({ items, lang, className }: HotelNightsProps) {
+/** The two monthly hotel nights as the mockup's poster cards, side by side on wide screens. */
+export function HotelNights({ items, lang, contact, className }: HotelNightsProps) {
 	const str = s(lang);
 	return (
-		<ul className={cn("grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2 md:gap-5", className)}>
-			{items.map((item, index) => {
-				const look = surfaces[index % surfaces.length];
-				const titleId = `hotel-${item.id}`;
-				return (
-					<li
-						key={item.id}
-						className={cn("flex min-w-0 flex-col gap-7 rounded-lg p-6 sm:p-8", look.panel)}
-					>
-						<div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
-							<div className="flex min-w-0 flex-col gap-2">
-								<h3 id={titleId} className="font-display text-4xl leading-[1.02] text-balance">
-									{t(item.title, lang)}
-								</h3>
-								<p className="text-lg">{t(item.when, lang)}</p>
-							</div>
-							{item.nextDate ? (
-								<p className="flex flex-col gap-1">
-									<span className={cn("text-sm", look.muted)}>{str.nextDate}</span>
-									<DateMark
-										date={item.nextDate}
-										lang={lang}
-										size="md"
-										className="[&>span:last-child]:text-current [&>span:last-child]:opacity-75"
-									/>
-								</p>
-							) : null}
-						</div>
+		<ul className={cn("m-0 grid list-none gap-[18px] p-0 min-[720px]:grid-cols-2", className)}>
+			{items.map((item) => (
+				<li key={item.id} className={cn(card, "flex min-w-0 flex-col")}>
+					{item.poster ? <Poster photo={item.poster} lang={lang} className="-mt-1" /> : null}
+					<p className="m-0">
+						<span className={dateBadge}>{t(item.when, lang)}</span>
+					</p>
+					{item.moved ? (
+						<p className="mt-0 mb-3 rounded-[10px] bg-[#c8102e] px-3.5 py-[11px] text-center text-[19px] leading-[1.45] font-black tracking-[0.03em] text-white shadow-[0_6px_16px_rgba(200,16,46,0.35)]">
+							{t(item.moved, lang)}
+						</p>
+					) : null}
+					<h3 className="font-display m-0 mb-1.5 text-xl leading-[1.45]">
+						{item.href ? (
+							<a href={item.href} className={titleLink}>
+								{t(item.title, lang)}
+							</a>
+						) : (
+							t(item.title, lang)
+						)}
+					</h3>
+					{item.body ? <p className="my-1.5">{t(item.body, lang)}</p> : null}
+					{item.nextDate ? (
+						<p className="my-1.5 font-black">
+							<span>{str.nextDate}</span>{" "}
+							<time dateTime={item.nextDate}>{formatDay(item.nextDate, lang, true)}</time>
+						</p>
+					) : null}
 
-						<div className="grid grid-cols-[minmax(0,1fr)] gap-6 sm:grid-cols-2">
-							<div className="flex flex-col gap-2">
-								<h4 className={cn("text-sm", look.muted)}>{str.times}</h4>
-								<ul className="flex flex-col gap-1.5">
-									{item.slots.map((slot) => (
-										<li key={`${slot.start}-${slot.kind}`} className="flex gap-3">
-											<span className="font-display w-[5.5rem] shrink-0 text-xl leading-tight tabular-nums">
-												{slot.start}
-												{slot.end ? `–${slot.end}` : ""}
-											</span>
-											<span className="pt-0.5 text-sm">{t(slot.label, lang)}</span>
-										</li>
-									))}
-								</ul>
-							</div>
-							<div className="flex flex-col gap-2">
-								<h4 className={cn("text-sm", look.muted)}>{str.prices}</h4>
-								<dl className="flex flex-col gap-2">
-									{item.prices.map((tier) => (
-										<div key={tier.id} className="flex items-baseline justify-between gap-3">
-											<dt className="text-sm">{t(tier.label, lang)}</dt>
-											<dd>
-												<Price amount={tier.amount} lang={lang} edit={tier.edit} className="text-2xl" />
-											</dd>
-										</div>
-									))}
-								</dl>
-								{item.prices.find((tier) => tier.note) ? (
-									<p className={cn("text-xs text-pretty", look.muted)}>
-										{item.prices
-											.map((tier) => (tier.note ? t(tier.note, lang) : ""))
-											.filter(Boolean)
-											.join(" ")}
-									</p>
-								) : null}
-							</div>
-						</div>
+					<h4 className="text-muted-foreground mt-3 mb-0 text-sm font-bold">{str.times}</h4>
+					<ul className="m-0 list-none p-0">
+						{item.slots.map((slot) => (
+							<li key={`${slot.start}-${slot.kind}`} className={row}>
+								<b className="text-highlight whitespace-nowrap tabular-nums">
+									{slot.start}
+									{slot.end ? `–${slot.end}` : ""}
+								</b>
+								<span>{t(slot.label, lang)}</span>
+							</li>
+						))}
+					</ul>
 
-						<div className={cn("mt-auto flex flex-col gap-2 border-t pt-5", look.rule)}>
-							<p className="font-medium">{t(item.venue.name, lang)}</p>
-							<p className={cn("text-sm", look.muted)}>{t(item.venue.address, lang)}</p>
-							{item.note ? (
-								<p className={cn("text-sm", look.muted)}>{t(item.note, lang)}</p>
-							) : null}
-							<p className={cn("text-sm", look.muted)}>{str.hotelClosed}</p>
-							<div className="flex flex-wrap gap-x-6">
-								<a
-									href={item.venue.mapUrl}
-									target="_blank"
-									rel="noopener noreferrer"
-									className={cn(
-										"inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-medium underline decoration-1 underline-offset-4 outline-offset-2 focus-visible:outline-2",
-										look.focus,
-									)}
+					<h4 className="text-muted-foreground mt-3 mb-0 text-sm font-bold">{str.prices}</h4>
+					<ul className="m-0 list-none p-0">
+						{item.prices.map((tier) => (
+							<li key={tier.id} className={cn(row, "justify-between")}>
+								<span>{t(tier.label, lang)}</span>
+								<b
+									data-vl-edit={tier.edit ? `${tier.edit}:amount` : undefined}
+									className="text-highlight text-[16.5px] whitespace-nowrap tabular-nums"
 								>
-									<MapPin aria-hidden="true" className="size-4" />
-									{str.map}
-									<span className="sr-only"> ({t(item.venue.name, lang)})</span>
+									{formatYen(tier.amount)}
+								</b>
+							</li>
+						))}
+					</ul>
+					{item.prices.some((tier) => tier.note) ? (
+						<p className="text-muted-foreground mt-2 mb-0 text-[13.5px] font-bold">
+							{[...new Set(item.prices.flatMap((tier) => (tier.note ? [t(tier.note, lang)] : [])))].join(" ")}
+						</p>
+					) : null}
+
+					<div className="mt-3 mb-3">
+						<p className="my-1.5 font-bold">{t(item.venue.name, lang)}</p>
+						<p className="text-muted-foreground my-1.5 text-[14.5px]">{t(item.venue.address, lang)}</p>
+						{item.note ? <p className="my-1.5 text-[14.5px]">{t(item.note, lang)}</p> : null}
+						<p className="text-muted-foreground my-1.5 text-[14.5px]">{str.hotelClosed}</p>
+						<p className="mt-2 mb-0 flex flex-wrap gap-x-4 gap-y-1 text-[14.5px]">
+							<a href={item.venue.mapUrl} target="_blank" rel="noopener noreferrer" className={inlineLink}>
+								{str.map}
+								<span className="sr-only"> ({t(item.venue.name, lang)})</span>
+							</a>
+							{item.href ? (
+								<a href={item.href} className={inlineLink}>
+									{str.nextDetails}
+									<span className="sr-only"> ({t(item.title, lang)})</span>
 								</a>
-								{item.href ? (
-									<a
-										href={item.href}
-										className={cn(
-											"inline-flex min-h-11 items-center rounded-sm text-sm font-medium underline decoration-1 underline-offset-4 outline-offset-2 focus-visible:outline-2",
-											look.focus,
-										)}
-									>
-										{str.nextDetails}
-										<span className="sr-only"> ({t(item.title, lang)})</span>
-									</a>
-								) : null}
-							</div>
-						</div>
-					</li>
-				);
-			})}
+							) : null}
+						</p>
+					</div>
+					{contact ? <BookLine lang={lang} contact={contact} label={str.enquiries} /> : null}
+				</li>
+			))}
 		</ul>
 	);
 }

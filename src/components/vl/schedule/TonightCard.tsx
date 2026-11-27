@@ -30,7 +30,7 @@ function PosterDate({ date, lang, size }: { date: string; lang: Lang; size: "her
 			<span
 				className={cn(
 					"font-display leading-[0.8] tabular-nums",
-					size === "hero" ? "text-[5.5rem] sm:text-[7.5rem] lg:text-[8.5rem]" : "text-6xl sm:text-7xl",
+					size === "hero" ? "text-[4.5rem] sm:text-[7.5rem] lg:text-[8.5rem]" : "text-6xl sm:text-7xl",
 				)}
 			>
 				{shortDate(date)}
@@ -65,8 +65,8 @@ function NightFacts({ night, lang, venues }: { night: Night; lang: Lang; venues:
 			{night.slots.length ? (
 				<ol aria-label={s.times} data-vl-edit={night.edit ? `${night.edit}:slots` : undefined} className="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1.5 sm:gap-x-5 sm:gap-y-3">
 					{night.slots.map((slot) => (
-						<li key={`${slot.start}-${slot.kind}`} className="col-span-2 grid grid-cols-subgrid items-baseline">
-							<span className="font-display text-2xl tabular-nums sm:text-4xl">{slotTime(slot)}</span>
+						<li key={`${slot.start}-${slot.kind}`} className="col-span-2 grid grid-cols-subgrid items-center">
+							<span className="font-display text-2xl leading-none tabular-nums sm:text-4xl">{slotTime(slot)}</span>
 							<span className="flex items-center gap-2 text-base sm:text-lg">
 								{slot.style ? (
 									<StyleDot style={slot.style} className="size-2.5" />
@@ -90,7 +90,7 @@ function NightFacts({ night, lang, venues }: { night: Night; lang: Lang; venues:
 							// Phones: one row per price, the figure first. From sm up: the figure over its label.
 							<div
 								key={tier.id}
-								className="col-span-2 grid grid-cols-subgrid items-baseline sm:flex sm:flex-col-reverse sm:items-stretch"
+								className="col-span-2 grid grid-cols-subgrid items-baseline sm:flex sm:flex-col-reverse sm:items-stretch sm:gap-2"
 							>
 								<dt className="text-cream/80 text-sm leading-snug">
 									{t(tier.label, lang)}
@@ -100,7 +100,7 @@ function NightFacts({ night, lang, venues }: { night: Night; lang: Lang; venues:
 									{tier.soldOut ? (
 										<span className="text-lg sm:text-2xl">{s.soldOut}</span>
 									) : (
-										<Price amount={tier.amount} lang={lang} edit={tier.edit} className="text-2xl sm:text-5xl" />
+										<Price amount={tier.amount} lang={lang} edit={tier.edit} className="text-2xl sm:block sm:text-5xl sm:leading-[1.2]" />
 									)}
 								</dd>
 							</div>
@@ -160,8 +160,8 @@ export function TonightCard({
 			)}
 		>
 			<div className="flex flex-col justify-between gap-3 p-5 sm:gap-8 sm:p-10 lg:p-12">
-				{/* On phones the kicker sits beside the date, to keep the whole night on one screen. */}
-				<div className="flex flex-row-reverse items-start justify-between gap-4 sm:contents">
+				{/* The kicker sits above the date: beside it, the two do not fit across a phone. */}
+				<div className="flex flex-col gap-2 sm:contents">
 					<p className={cn("font-display text-2xl sm:text-4xl", isToday ? "text-highlight" : "text-cream/80")}>
 						{kicker}
 					</p>

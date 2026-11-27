@@ -1,4 +1,6 @@
+import { card, tag } from "@/components/vl/home/styles";
 import type { Lang } from "@/data/types";
+import { cn } from "@/lib/utils";
 import { strings } from "./strings";
 
 export interface VenueSpec {
@@ -10,68 +12,74 @@ export interface VenueSpec {
 
 export interface VenueSpecsProps {
 	lang: Lang;
+	/** In pairs: the first two (the rooms) share a card, then the next two (the seats). */
 	specs: VenueSpec[];
-	equipment: string[];
-	uses: string[];
-	title?: string;
-	equipmentTitle?: string;
-	usesTitle?: string;
-	id?: string;
+	className?: string;
 }
 
-function Figure({ value }: { value: string }) {
-	const match = /^([\d.,]+)\s*([^\d\s.,].*)$/.exec(value);
-	if (!match) return value;
-	return (
-		<>
-			{match[1]}
-			<span className="text-[0.42em]"> {match[2]}</span>
-		</>
-	);
-}
+const pairs = <T,>(items: T[]) => Array.from({ length: Math.ceil(items.length / 2) }, (_, i) => items.slice(i * 2, i * 2 + 2));
 
-export function VenueSpecs({ lang, specs, equipment, uses, title, equipmentTitle, usesTitle, id }: VenueSpecsProps) {
-	const s = strings[lang];
+/** The room's sizes and capacity as the mockup's two cards, each figure set large above its label. */
+export function VenueSpecs({ lang, specs, className }: VenueSpecsProps) {
 	return (
-		<section id={id} lang={lang} className="bg-wine py-16 sm:py-24">
-			<div className="shell">
-				<h2 className="font-display text-4xl leading-[1.05] text-balance sm:text-6xl">{title ?? s.venueTitle}</h2>
-				<dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-x-10">
-					{specs.map((spec) => (
+		<div lang={lang} className={cn("grid gap-[18px] min-[720px]:grid-cols-2", className)}>
+			{pairs(specs).map((group) => (
+				<dl key={group[0].label} className={cn(card, "m-0 flex flex-wrap gap-x-8 gap-y-4")}>
+					{group.map((spec) => (
 						<div key={spec.label} className="flex flex-col">
-							<dt className="order-2 mt-3 text-base font-medium sm:text-lg">{spec.label}</dt>
-							<dd className="font-display order-1 text-[clamp(3.5rem,9vw,7.5rem)] leading-[0.85] whitespace-nowrap tabular-nums">
-								<Figure value={spec.value} />
+							<dt className="order-2 text-[15px] font-bold">{spec.label}</dt>
+							<dd className="text-wine dark:text-gold-soft order-1 m-0 text-[26px] leading-[1.4] font-black whitespace-nowrap tabular-nums">
+								{spec.value}
 							</dd>
-							{spec.note ? <dd className="text-foreground/75 order-3 mt-1 text-sm">{spec.note}</dd> : null}
+							{spec.note ? <dd className="text-muted-foreground order-3 m-0 text-sm">{spec.note}</dd> : null}
 						</div>
 					))}
 				</dl>
+			))}
+		</div>
+	);
+}
 
-				<div className="bg-wine-deep mt-14 grid gap-10 rounded-[2rem] px-6 py-10 sm:mt-20 sm:px-12 sm:py-12 lg:grid-cols-2 lg:gap-16">
-					<div>
-						<h3 className="text-xl font-medium">{equipmentTitle ?? s.equipment}</h3>
-						<ul role="list" className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-							{equipment.map((item) => (
-								<li key={item} className="flex gap-3 text-base text-pretty">
-									<span aria-hidden="true" className="bg-cream/50 mt-[0.6em] size-1.5 shrink-0 rounded-full" />
-									{item}
-								</li>
-							))}
-						</ul>
-					</div>
-					<div>
-						<h3 className="text-xl font-medium">{usesTitle ?? s.uses}</h3>
-						<ul role="list" className="mt-5 flex flex-wrap gap-2">
-							{uses.map((use) => (
-								<li key={use} className="border-cream/30 rounded-full border px-4 py-2 text-sm">
-									{use}
-								</li>
-							))}
-						</ul>
-					</div>
-				</div>
+export interface VenueFacilitiesProps {
+	lang: Lang;
+	equipment: string[];
+	uses: string[];
+	equipmentTitle?: string;
+	usesTitle?: string;
+	/** Under the equipment list, such as who may use the sound desk. */
+	equipmentNote?: string;
+	className?: string;
+}
+
+const check =
+	"relative border-t border-dashed py-2 ps-[30px] first:border-t-0 before:absolute before:start-0.5 before:top-[15px] before:h-2 before:w-3.5 before:-rotate-45 before:border-b-[3px] before:border-s-[3px] before:border-gold";
+
+/** What is in the room as a checklist, and what people rent it for as tags, side by side. */
+export function VenueFacilities({ lang, equipment, uses, equipmentTitle, usesTitle, equipmentNote, className }: VenueFacilitiesProps) {
+	const s = strings[lang];
+	return (
+		<div lang={lang} className={cn("grid gap-[18px] min-[720px]:grid-cols-2", className)}>
+			<div className={card}>
+				<h3 className="font-display m-0 mb-1.5 text-xl leading-[1.45]">{equipmentTitle ?? s.equipment}</h3>
+				<ul role="list" className="m-0 mt-2 list-none p-0">
+					{equipment.map((item) => (
+						<li key={item} className={check}>
+							{item}
+						</li>
+					))}
+				</ul>
+				{equipmentNote ? <p className="text-muted-foreground mt-3 mb-0 text-[14.5px]">{equipmentNote}</p> : null}
 			</div>
-		</section>
+			<div className={card}>
+				<h3 className="font-display m-0 mb-1.5 text-xl leading-[1.45]">{usesTitle ?? s.uses}</h3>
+				<ul role="list" className="m-0 mt-2.5 list-none p-0">
+					{uses.map((use) => (
+						<li key={use} className={tag}>
+							{use}
+						</li>
+					))}
+				</ul>
+			</div>
+		</div>
 	);
 }

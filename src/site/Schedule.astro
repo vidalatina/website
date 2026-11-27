@@ -1,18 +1,21 @@
 ---
 import { viewTexts } from "@/data/view-texts";
-import { PageIntro } from "@/components/vl/content";
-import { GroupPrices, type GroupPriceGroup } from "@/components/vl/pricing";
+import { PageHead } from "@/components/vl/events/PageHead";
+import { SectionHead } from "@/components/vl/home/SectionHead";
+import { button, ghostButton } from "@/components/vl/home/styles";
+import { GroupPrices } from "@/components/vl/pricing";
 import { StyleLegend } from "@/components/vl/schedule/StyleLegend";
 import { groupPrices } from "@/data/prices";
 import { getCalendarChanges, getRegularNights } from "@/content/sync";
 import { createSchedule, scheduleRows } from "@/data/schedule";
-import { venues } from "@/data/site";
+import { site } from "@/data/site";
 import type { DanceStyle, Lang } from "@/data/types";
 import { loadEvents } from "@/lib/events";
 import { addDays, href, parseDay, keepUntilMidnight, todayInOsaka } from "@/lib/format";
 import Site from "@/layouts/Site.astro";
 import { ScheduleView } from "@/site/islands/ScheduleView";
 import { venueList } from "@/site/shared";
+import { mockupOrder, nightCard } from "./night-cards";
 
 interface Props {
 	lang: Lang;
@@ -38,81 +41,67 @@ const styleOrder: DanceStyle[] = ["salsa", "bachata", "zouk", "kizomba", "social
 const used = new Set([...monthNights, ...weekNights].flatMap((n) => n.styles));
 const styles = styleOrder.filter((s) => used.has(s));
 
-const rows: GroupPriceGroup[] = scheduleRows(groupPrices, getRegularNights()).map((row) => ({
-	id: row.id,
-	// Hotel nights name the hotel, since the day alone does not say where.
-	title:
-		row.venue === "studio"
-			? row.day
-			: {
-					ja: `${venues[row.venue].name.ja}(${row.day.ja})`,
-					en: `${venues[row.venue].name.en}, ${row.day.en.charAt(0).toLowerCase()}${row.day.en.slice(1)}`,
-				},
-	times: row.times,
-	tiers: row.tiers,
-}));
+const rows = mockupOrder(scheduleRows(groupPrices, getRegularNights())).map((row) => nightCard(row));
 
 const str = viewTexts.schedule[lang];
+const ja = viewTexts.schedule.ja;
+const accounts = {
+	instagramHandle: site.instagram.handle,
+	instagramUrl: site.instagram.url,
+	facebookUrl: site.facebook.url,
+	youtubeUrl: site.youtube.url,
+};
+const section = "pt-10 pb-2";
 ---
 
 <Site lang={lang} path="/schedule" title={str.title} description={str.lead}>
-	<PageIntro lang={lang} title={str.title} lead={str.lead} />
+	<PageHead lang={lang} title={str.title} lead={str.lead} crumbs={[{ label: str.title }]} accounts={accounts} />
 
-	<section aria-label={str.title} class="shell pb-16 sm:pb-24">
-		<ScheduleView
-			client:load
-			defaultView={view}
-			monthNights={monthNights}
-			weekNights={weekNights}
-			year={year}
-			month={month}
-			lang={lang}
-			venues={venueList}
-			today={today}
-		/>
-		<div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-			<p class="text-muted-foreground text-sm">{str.legend}</p>
-			<StyleLegend lang={lang} styles={styles} />
+	<section aria-labelledby="calendar-title" class={section}>
+		<div class="shell">
+			<SectionHead lang={lang} id="calendar-title" title={str.calendarTitle} />
+			<ScheduleView
+				client:load
+				defaultView={view}
+				monthNights={monthNights}
+				weekNights={weekNights}
+				year={year}
+				month={month}
+				lang={lang}
+				venues={venueList}
+				today={today}
+			/>
+			<div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+				<p class="text-muted-foreground m-0 text-sm font-bold">{str.legend}</p>
+				<StyleLegend lang={lang} styles={styles} />
+			</div>
 		</div>
 	</section>
 
-	<section aria-labelledby="prices-title" class="bg-wine-deep py-16 sm:py-24">
+	<section aria-labelledby="prices-title" class={section}>
 		<div class="shell">
-			<div class="max-w-2xl">
-				<h2 id="prices-title" class="font-display text-4xl leading-[1.05] text-balance sm:text-6xl">
-					{str.pricesTitle}
-				</h2>
-				<p class="text-foreground/85 mt-4 text-lg text-pretty">{str.pricesLead}</p>
-			</div>
+			<SectionHead lang={lang} id="prices-title" title={str.pricesTitle} />
+			<p class="mt-0 mb-5 max-w-[46rem]">{str.pricesLead}</p>
 			<GroupPrices
 				lang={lang}
 				rows={rows}
-				note={{ ja: viewTexts.schedule.ja.pricesNote, en: viewTexts.schedule.en.pricesNote }}
-				caption={{ ja: viewTexts.schedule.ja.pricesCaption, en: viewTexts.schedule.en.pricesCaption }}
-				className="mt-10 sm:mt-12"
+				note={{ ja: ja.pricesNote, en: viewTexts.schedule.en.pricesNote }}
+				caption={{ ja: ja.pricesCaption, en: viewTexts.schedule.en.pricesCaption }}
 			/>
-			<a
-				href={h("/lessons")}
-				class="border-cream/40 hover:border-cream hover:bg-cream hover:text-background focus-visible:ring-ring/50 mt-8 inline-flex min-h-11 items-center rounded-full border px-5 text-sm font-medium transition-colors focus-visible:ring-[3px] focus-visible:outline-none"
-			>
-				{str.lessonsLink}
-			</a>
+			<div class="mt-4 flex flex-wrap gap-3">
+				<a href={h("/lessons")} class={ghostButton}>{str.lessonsLink}</a>
+			</div>
 		</div>
 	</section>
 
-	<section aria-labelledby="events-note" class="shell py-16 sm:py-24">
-		<div class="bg-wine grid gap-6 rounded-[2rem] px-6 py-10 sm:px-12 sm:py-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
-			<h2 id="events-note" class="font-display text-4xl leading-[1.05] text-balance sm:text-5xl">
-				{str.eventsTitle}
-			</h2>
-			<div>
-				<p class="text-foreground/90 text-lg text-pretty">{str.eventsBody}</p>
-				<a
-					href={h("/events")}
-					class="bg-cream text-background hover:bg-cream/90 focus-visible:ring-ring/50 mt-6 inline-flex min-h-11 items-center rounded-full px-6 text-sm font-medium transition-colors focus-visible:ring-[3px] focus-visible:outline-none"
-				>
-					{str.eventsLink}
-				</a>
+	<section aria-labelledby="events-note" class={section}>
+		<div class="shell">
+			<div class="bg-muted border-gold rounded-[14px] border-[1.5px] border-dashed p-5 sm:p-6">
+				<h2 id="events-note" class="font-display m-0 text-[21px] leading-[1.45]">{str.eventsTitle}</h2>
+				<p class="mt-1 mb-0">{str.eventsBody}</p>
+				<div class="mt-4 flex flex-wrap gap-3">
+					<a href={h("/events")} class={button}>{str.eventsLink}</a>
+				</div>
 			</div>
 		</div>
 	</section>

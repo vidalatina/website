@@ -32,6 +32,25 @@ const replaced: Record<string, string> = {
 	"Latin dance studio and bar in Awaza, Osaka": "Latin bar and dance school in Awaza, Osaka",
 };
 
+/**
+ * Wording that is too short to replace wherever it appears ("News" could be anyone's text): one field of
+ * one form, replaced while it still holds the old wording.
+ */
+const fields: { collection: string; field: string; from: Record<string, string>; to: Record<string, string> }[] = [
+	// The page is called Blog, as in the mockup and the menu.
+	{ collection: "page_site", field: "title_2", from: { ja: "お知らせ", en: "News" }, to: { ja: "ブログ", en: "Blog" } },
+	{ collection: "page_site", field: "home_title", from: { ja: "お知らせ", en: "News" }, to: { ja: "ブログ", en: "Blog" } },
+	{
+		collection: "page_site",
+		field: "lead_2",
+		from: { ja: "スタジオからのお知らせや、イベントのレポートを載せています。", en: "News from the studio and notes from our events." },
+		to: { ja: "イベントのご報告やお知らせ、初めての方へのご案内です。", en: "Event reports, announcements, and a welcome for first-time visitors." },
+	},
+	{ collection: "page_site", field: "empty", from: { ja: "まだお知らせはありません。" }, to: { ja: "まだ記事はありません。" } },
+	{ collection: "page_site", field: "back", from: { ja: "お知らせ一覧へ", en: "All news" }, to: { ja: "ブログ一覧に戻る", en: "Back to blog" } },
+	{ collection: "page_site", field: "all", from: { ja: "すべてのお知らせ", en: "All news" }, to: { ja: "すべての記事", en: "All posts" } },
+];
+
 /** Rows to add at the end of a list field: collection, field, then the row's text per language. */
 const added: { collection: string; field: string; text: Record<string, string> }[] = [
 	{
@@ -71,6 +90,10 @@ for (const collection of collections) {
 					if (typeof value === "string" && replaced[value]) next[field] = replaced[value];
 					else if (Array.isArray(value) && value.some((row: Row) => typeof row?.text === "string" && replaced[row.text]))
 						next[field] = value.map((row: Row) => (typeof row?.text === "string" && replaced[row.text] ? { ...row, text: replaced[row.text] } : row));
+				}
+				for (const change of fields) {
+					if (change.collection !== collection || !(locale in change.from)) continue;
+					if (data[change.field] === change.from[locale]) next[change.field] = change.to[locale];
 				}
 				for (const add of added) {
 					if (add.collection !== collection) continue;

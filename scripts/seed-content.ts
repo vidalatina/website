@@ -384,10 +384,10 @@ const pageEntries = Object.fromEntries(
 
 const newsCollection = {
 	slug: "news",
-	label: "News",
+	label: "Blog",
 	labelSingular: "Post",
 	description:
-		"お知らせやブログ記事です。見出し、写真、リンクを自由に入れられます。公開すると /news に並びます。 / News and blog posts, with headings, photos and links as you like. A published post appears under /news.",
+		"ブログ記事やお知らせです。見出し、写真、リンクを自由に入れられます。公開すると /news に並びます。 / Blog posts and announcements, with headings, photos and links as you like. A published post appears under /news.",
 	icon: "newspaper",
 	urlPattern: "/news/{slug}",
 	supports: ["drafts", "revisions", "preview", "scheduling", "search", "seo"],
@@ -396,6 +396,15 @@ const newsCollection = {
 	fields: [
 		{ slug: "title", label: "タイトル / Title", type: "string", required: true, searchable: true },
 		{ slug: "cover", label: "写真 / Cover photo", type: "image", translatable: false },
+		{
+			slug: "category",
+			label: "カテゴリー / Category (announcement = お知らせ, report = レポート)",
+			type: "select",
+			translatable: false,
+			indexed: true,
+			validation: { options: ["announcement", "report"] },
+		},
+		{ slug: "date", label: "日付(空欄=公開した日) / Date (blank = the day it is published)", type: "datetime", translatable: false },
 		{ slug: "summary", label: "一行紹介 / One-line summary", type: "text", searchable: true },
 		{ slug: "body", label: "本文 / Text", type: "portableText", searchable: true },
 	],
@@ -469,6 +478,79 @@ const details = registry.details.map((leaf) => ({
 	data: { name: `${leaf.label.ja} / ${leaf.label.en}`, value: leaf.initial, key: leaf.key },
 }));
 
+/** One paragraph of a post's text. */
+const paragraph = (key: string, text: string) => ({
+	_type: "block",
+	_key: key,
+	style: "normal",
+	markDefs: [],
+	children: [{ _type: "span", _key: `${key}s`, text, marks: [] }],
+});
+
+// The three posts of Lenny and Mio's mockup, so the blog does not start empty. Their wording, not ours.
+const posts = [
+	{
+		key: "w-osaka-salsa-latin-dance-night-2026-12",
+		category: "announcement",
+		date: "2026-11-23T03:00:00.000Z",
+		cover: { src: "/flyers/w-osaka-vol-22.jpg", width: 1080, height: 1920 },
+		title: { ja: "W Osaka SALSA & LATIN DANCE NIGHT のお知らせ", en: "W Osaka Salsa & Latin Dance Night: announcement" },
+		summary: {
+			ja: "12月11日(金)、W Osaka でサルサ＆ラテンダンスナイトを開催します。",
+			en: "On Friday December 11, join us at W Osaka for the Salsa & Latin Dance Night.",
+		},
+		body: {
+			ja: ["12月11日(金)、W Osaka でサルサ＆ラテンダンスナイトを開催します。19:00から初心者向けサルサレッスン、20:00〜23:00はDJパーティーです。"],
+			en: ["On Friday December 11, join us at W Osaka for the Salsa & Latin Dance Night. Beginner salsa lesson from 19:00, then the DJ party from 20:00 to 23:00."],
+		},
+	},
+	{
+		key: "24th-anniversary-party-thank-you",
+		category: "report",
+		date: "2026-10-23T03:00:00.000Z",
+		cover: { src: "/photos/anniversary-party.jpg", width: 1279, height: 1600 },
+		title: { ja: "24周年パーティー、ありがとうございました", en: "Thank you: our 24th Anniversary Party" },
+		summary: {
+			ja: "10月23日の24周年パーティーにお越しくださった皆さま、ありがとうございました。",
+			en: "Thank you to everyone who joined our 24th Anniversary Party on October 23.",
+		},
+		body: {
+			ja: [
+				"10月23日の24周年パーティーにお越しくださった皆さま、ありがとうございました。たくさんの方と一緒にお祝いできたこと、心より感謝しています。",
+				"これからも VIDA LATINA をよろしくお願いいたします。",
+			],
+			en: [
+				"Thank you to everyone who joined our 24th Anniversary Party on October 23. We are truly grateful to have celebrated together with so many of you.",
+				"We look forward to welcoming you at VIDA LATINA.",
+			],
+		},
+	},
+	{
+		key: "welcome-first-time-visitors-and-beginners",
+		category: "announcement",
+		date: "2026-09-22T03:00:00.000Z",
+		cover: { src: "/photos/lesson-floor-painting.jpg", width: 2000, height: 1120 },
+		title: { ja: "初めての方、初心者の方へようこそ", en: "Welcome, first-time visitors and beginners" },
+		summary: {
+			ja: "パートナー不要、経験不要です。お一人でのご来店も大歓迎。",
+			en: "No partner needed, no experience needed. Coming on your own is very welcome.",
+		},
+		body: {
+			ja: ["パートナー不要、経験不要です。お一人でのご来店も大歓迎。まずはパーティーの見学からでも大丈夫です。"],
+			en: ["No partner needed, no experience needed. Coming on your own is very welcome, and you can start by just watching a party night."],
+		},
+	},
+].flatMap((post) =>
+	inBothLanguages("post", post.key, (lang) => ({
+		title: post.title[lang],
+		cover: { ...post.cover, alt: post.title[lang] },
+		category: post.category,
+		date: post.date,
+		summary: post.summary[lang],
+		body: post.body[lang].map((text, index) => paragraph(`p${index + 1}`, text)),
+	})),
+);
+
 const questions = faq.flatMap((group) =>
 	group.items.flatMap((item, index) =>
 		inBothLanguages("faq", `${group.id}.${item.id}`, (lang) => ({
@@ -536,7 +618,7 @@ delete seed.menus;
 seed.meta = { name: "Vida Latina", description: "Vida Latina, a Latin dance studio and bar in Awaza, Osaka." };
 delete seed.content.pages;
 delete seed.content.texts;
-seed.content = { ...seed.content, events: content, regular_nights: regular, prices, faq: questions, photos: photoEntries, ...pageEntries, details, labels };
+seed.content = { ...seed.content, events: content, regular_nights: regular, prices, faq: questions, news: posts, photos: photoEntries, ...pageEntries, details, labels };
 writeFileSync(seedPath, `${JSON.stringify(seed, null, "\t")}\n`);
 console.log(
 	`Wrote ${ours.length} forms: ${events.length} events, ${regular.length / 2} regular nights, ${registry.prices.length} prices, ${questions.length / 2} questions, ${registry.forms.length} page forms with ${registry.texts.filter((t) => t.field).length} texts and ${registry.lists.length} lists, ${labels.length / 2} labels, ${registry.photos.length} photos and ${details.length} contact details.`,

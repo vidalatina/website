@@ -32,7 +32,8 @@ describe("WeekSchedule", () => {
 		const days = week.elements()[0]!.querySelectorAll(":scope > li");
 		expect(days).toHaveLength(7);
 		const today = week.elements()[0]!.querySelector('[aria-current="date"]')!;
-		expect(today.textContent).toContain("11.25");
+		// The mockup's date badge: "11/25 (Wed)".
+		expect(today.textContent).toContain("11/25");
 		expect(today.textContent).toContain("Today");
 		expect(today.textContent).toContain("from ¥2,000");
 		await expect
@@ -52,7 +53,7 @@ describe("WeekSchedule", () => {
 			</Frame>,
 		);
 		const week = screen.getByRole("list", { name: "This week" }).elements()[0]!;
-		const friday = [...week.querySelectorAll(":scope > li")].find((li) => li.textContent?.includes("11.20"))!;
+		const friday = [...week.querySelectorAll(":scope > li")].find((li) => li.textContent?.includes("11/20"))!;
 		expect(friday.textContent).toContain("Moxy Osaka Honmachi");
 		expect(friday.textContent).toContain("Studio closed");
 		await shoot("week-hotel-en-desktop", 1280, 900);

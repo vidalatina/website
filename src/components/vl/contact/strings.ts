@@ -1,6 +1,7 @@
 import { editable } from "@/content/ui";
 import type { Lang } from "@/data/types";
 import type {
+	ContactSubject,
 	Equipment,
 	EventType,
 	Experience,
@@ -191,6 +192,30 @@ const ja = {
 		} as Record<ShowAddOn, string>,
 		showHint: "レニーとミオによるショーを追加できます。",
 	},
+	general: {
+		name: "お名前",
+		namePlaceholder: "山田 花子",
+		email: "メールアドレス",
+		emailPlaceholder: "example@mail.com",
+		phone: "電話番号",
+		phonePlaceholder: "090-0000-0000",
+		subject: "件名",
+		subjects: {
+			lessons: "レッスンについて",
+			event: "イベントのご予約",
+			hire: "会場貸出について",
+			private: "プライベートレッスンについて",
+			other: "その他",
+		} as Record<ContactSubject, string>,
+		message: "メッセージ",
+		messagePlaceholder: "お問い合わせ内容をご記入ください",
+		submit: "送信する",
+		submitHint: "このページからは直接送信されません。入力内容から文面を作り、InstagramのDMかメールで送っていただきます。",
+		errorName: "お名前を入力してください。",
+		errorMessage: "メッセージを入力してください。",
+		errorEmail: "メールアドレスの形式を確認してください（例：you@example.com）。",
+		errorPhone: "電話番号の形式を確認してください（例：090-1234-5678）。",
+	},
 };
 
 type Strings = typeof ja;
@@ -372,6 +397,30 @@ const en: Strings = {
 			"2": "Two dances",
 		},
 		showHint: "Add a show by Lenny and Mio.",
+	},
+	general: {
+		name: "Name",
+		namePlaceholder: "Your name",
+		email: "Email",
+		emailPlaceholder: "example@mail.com",
+		phone: "Phone",
+		phonePlaceholder: "090-0000-0000",
+		subject: "Subject",
+		subjects: {
+			lessons: "About lessons",
+			event: "Event booking",
+			hire: "About venue hire",
+			private: "About private lessons",
+			other: "Other",
+		} as Record<ContactSubject, string>,
+		message: "Message",
+		messagePlaceholder: "Write your message here",
+		submit: "Send",
+		submitHint: "This page does not send anything itself. It turns your answers into a message for you to send by Instagram or email.",
+		errorName: "Enter your name.",
+		errorMessage: "Write your message.",
+		errorEmail: "Check the email address (for example you@example.com).",
+		errorPhone: "Check the phone number (for example 090-1234-5678).",
 	},
 };
 

@@ -1,21 +1,19 @@
 ---
 import { ContactChannels } from "@/components/vl/contact/ContactChannels";
-import type { VenueRates } from "@/components/vl/contact/types";
-import { Faq } from "@/components/vl/content/Faq";
-import { PageIntro } from "@/components/vl/content/PageIntro";
-import { PhotoGallery } from "@/components/vl/content/PhotoGallery";
-import { type VenueSpec, VenueSpecs } from "@/components/vl/content/VenueSpecs";
+import { HireSlideshow } from "@/components/vl/content/HireSlideshow";
+import { type VenueSpec, VenueFacilities, VenueSpecs } from "@/components/vl/content/VenueSpecs";
+import { PageHead } from "@/components/vl/events/PageHead";
+import { SectionHead } from "@/components/vl/home/SectionHead";
+import { card, ghostButton } from "@/components/vl/home/styles";
 import { type HireRate, HireRates } from "@/components/vl/pricing/HireRates";
-import { PartyPackage, type PartyPackageInfo } from "@/components/vl/pricing/PartyPackage";
 import { copy } from "@/data/copy";
 import { viewTexts } from "@/data/view-texts";
-import { faq } from "@/data/faq";
-import { getPhoto, photoRoles } from "@/data/photos";
-import { hireEquipment, hireRates, hireSpecs, hireUses, partyPackage } from "@/data/prices";
+import { getPhoto, hireSlideshow, photoRoles } from "@/data/photos";
+import { hireEquipment, hireRates, hireSpecs, hireUses } from "@/data/prices";
+import { site } from "@/data/site";
 import type { L10n, Lang, PriceTier } from "@/data/types";
 import Site from "@/layouts/Site.astro";
-import { t } from "@/lib/format";
-import { HireEnquiry } from "./islands/HireEnquiry";
+import { href, t } from "@/lib/format";
 import { contactInfo } from "./shared";
 
 interface Props {
@@ -23,8 +21,6 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-// Section headings: Japanese runs a size smaller on phones so long katakana words fit on one line.
-const h2 = `font-display text-balance sm:text-6xl ${lang === "ja" ? "text-[2rem] leading-[1.2] [word-break:auto-phrase] sm:leading-[1.1]" : "text-4xl leading-[1.05]"}`;
 const c = copy.hire;
 
 const text = viewTexts.venueHire;
@@ -63,52 +59,19 @@ const ratesNote: L10n = {
 	ja: hireRates.notes.map((n) => n.ja).join(""),
 	en: hireRates.notes.map((n) => n.en).join(" "),
 };
-const amountOf = (id: string) => hireRates.tiers.find((tier) => tier.id === id)?.amount;
-const formRates: VenueRates = {
-	"2h": amountOf("2h"),
-	"3h": amountOf("3h"),
-	"6h": amountOf("half-day"),
-	"9h": amountOf("full-day"),
+const slides = hireSlideshow.map(getPhoto);
+const introPhoto = getPhoto(slides[0]?.id ?? photoRoles.room[0]);
+
+const accounts = {
+	instagramHandle: site.instagram.handle,
+	instagramUrl: site.instagram.url,
+	facebookUrl: site.facebook.url,
+	youtubeUrl: site.youtube.url,
 };
 
-const pkg: PartyPackageInfo = {
-	perPerson: partyPackage.perPerson,
-	minGuests: partyPackage.minPeople,
-	maxGuests: 80,
-	lessonHours: partyPackage.lessonMinutes / 60,
-	partyHours: partyPackage.partyMinutes / 60,
-	days: partyPackage.days,
-	styles: both("partyStyles"),
-	showPerDance: partyPackage.showAddOn[0].amount,
-	maxShowDances: partyPackage.showAddOn.length,
-};
-
-// Ordered by hand: the masonry fills column by column, and this order ends level at four columns and at two.
-const galleryPhotos = [
-	"room-stage-red-curtain",
-	"room-bar-counter",
-	"room-stage-piano-concert",
-	"stage-latin-flamenco-band",
-	"stage-dance-show-floor",
-	"mio-grand-piano",
-].map(getPhoto);
-const introPhoto = getPhoto(photoRoles.room[0]);
-const rooftop = photoRoles.rooftop ? getPhoto(photoRoles.rooftop) : undefined;
-
-const hireFaq = faq.find((group) => group.id === "venue-hire");
-const faqGroups = hireFaq
-	? [
-			{
-				id: hireFaq.id,
-				title: s.faqTitle,
-				items: hireFaq.items.map((item) => ({
-					id: item.id,
-					question: t(item.question, lang),
-					answer: t(item.answer, lang),
-				})),
-			},
-		]
-	: [];
+const section = "scroll-mt-4 pt-10 pb-2 sm:scroll-mt-40";
+const bullet =
+	"relative border-t border-dashed py-[9px] ps-[30px] first:border-t-0 before:absolute before:start-1 before:top-[17px] before:size-[9px] before:rounded-full before:bg-wine dark:before:bg-gold-soft";
 ---
 
 <Site
@@ -119,84 +82,64 @@ const faqGroups = hireFaq
 	image={introPhoto.src}
 	booking={{ label: s.booking, href: "#enquire" }}
 >
-	<PageIntro lang={lang} title={t(c.headline, lang)} lead={t(c.lead, lang)} photo={introPhoto} />
+	<PageHead lang={lang} title={s.title} lead={t(c.lead, lang)} crumbs={[{ label: s.title }]} accounts={accounts} />
 
-	<VenueSpecs
-		lang={lang}
-		specs={specs}
-		equipment={hireEquipment.map((x) => t(x, lang))}
-		uses={hireUses.map((x) => t(x, lang))}
-		title={s.specsTitle}
-		equipmentTitle={s.equipmentTitle}
-		usesTitle={s.usesTitle}
-	/>
-
-	<PhotoGallery client:visible lang={lang} photos={galleryPhotos} title={s.galleryTitle} />
-
-	<section id="rates" aria-labelledby="rates-title" class="shell pb-20 sm:pb-28">
-		<div class="max-w-2xl">
-			<h2 id="rates-title" class={h2}>{s.ratesTitle}</h2>
-			<p class="text-muted-foreground mt-4 text-lg text-pretty">{s.ratesLead}</p>
-		</div>
-		<HireRates lang={lang} rates={rates} note={ratesNote} className="mt-12 rounded-[2rem]" />
-		{
-			rooftop ? (
-				<aside
-					aria-labelledby="rooftop-title"
-					class="mt-10 grid max-w-3xl grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-8"
-				>
-					<img
-						src={rooftop.src}
-						width={rooftop.width}
-						height={rooftop.height}
-						alt={t(rooftop.alt, lang)}
-						loading="lazy"
-						class="aspect-square w-full rounded-2xl object-cover"
-					/>
-					<div>
-						<h3 id="rooftop-title" class="text-lg font-medium">{s.rooftopTitle}</h3>
-						<p class="text-foreground/80 mt-1 text-base text-pretty">{s.rooftopBody}</p>
-					</div>
-				</aside>
-			) : null
-		}
-	</section>
-
-	<section id="party-package" aria-labelledby="party-title" class="bg-card py-20 sm:py-28">
+	<section aria-labelledby="rates-title" id="rates" class={section}>
 		<div class="shell">
-			<div class="max-w-2xl">
-				<h2 id="party-title" class={h2}>
-					{t(partyPackage.title, lang)}
-				</h2>
-			</div>
-			<PartyPackage client:visible lang={lang} pkg={pkg} requestHref="#party" className="mt-12" />
+			<p class="font-display m-0 mb-6 text-[21px] leading-[1.45] text-balance">{t(c.headline, lang)}</p>
+			<SectionHead lang={lang} id="rates-title" title={s.ratesTitle} />
+			<p class="-mt-1.5 mb-[18px]">{s.ratesLead}</p>
+			<HireRates lang={lang} rates={rates} note={ratesNote} />
+			<p class="m-0 mt-1.5 font-bold">{s.cashOnly}</p>
 		</div>
 	</section>
 
-	<section id="enquire" aria-labelledby="enquire-title" class="bg-wine-deep scroll-mt-20 py-20 sm:py-28">
-		<span id="party" class="block scroll-mt-20" aria-hidden="true"></span>
-		<div class="shell grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
-			<div class="lg:sticky lg:top-40 lg:self-start">
-				<h2 id="enquire-title" class={h2}>
-					{s.enquireTitle}
-				</h2>
-				<p class="text-foreground/85 mt-5 text-lg text-pretty">{s.enquireBody}</p>
-				<ul class="mt-5 grid gap-2 text-base">
-					{
-						c.enquire.checklist.map((item) => (
-							<li class="flex gap-3">
-								<span aria-hidden="true" class="bg-cream/50 mt-[0.6em] size-1.5 shrink-0 rounded-full" />
-								{t(item, lang)}
-							</li>
-						))
-					}
+	<section aria-labelledby="space-title" id="space" class={section}>
+		<div class="shell">
+			<SectionHead lang={lang} id="space-title" title={s.specsTitle} />
+			<VenueSpecs lang={lang} specs={specs} />
+			<HireSlideshow client:visible lang={lang} photos={slides} label={s.slideshowLabel} className="mt-[18px]" />
+		</div>
+	</section>
+
+	<section aria-label={s.equipmentTitle} class={section}>
+		<div class="shell">
+			<VenueFacilities
+				lang={lang}
+				equipment={hireEquipment.map((x) => t(x, lang))}
+				uses={hireUses.map((x) => t(x, lang))}
+				equipmentTitle={s.equipmentTitle}
+				usesTitle={s.usesTitle}
+				equipmentNote={t(c.facilitiesNote, lang)}
+			/>
+		</div>
+	</section>
+
+	<section aria-labelledby="rules-title" id="rules" class={section}>
+		<div class="shell">
+			<SectionHead lang={lang} id="rules-title" title={s.rulesTitle} />
+			<div class={card}>
+				<ul role="list" class="m-0 list-none p-0">
+					{c.rules.map((rule) => <li class={bullet}>{t(rule, lang)}</li>)}
 				</ul>
-				<p class="text-muted-foreground mt-10 text-sm">{s.directly}</p>
-				<ContactChannels lang={lang} contact={contactInfo} compact className="mt-3" />
 			</div>
-			<HireEnquiry client:visible lang={lang} contact={contactInfo} rates={formRates} />
+		</div>
+	</section>
+	<section aria-labelledby="enquire-title" id="enquire" class={section}>
+		<div class="shell">
+			<SectionHead lang={lang} id="enquire-title" title={s.enquireTitle} />
+			<div class={card}>
+				<p class="mt-0">{s.enquireBody}</p>
+				<ul role="list" class="m-0 list-none p-0">
+					{c.enquire.checklist.map((item) => <li class={bullet}>{t(item, lang)}</li>)}
+				</ul>
+				<p class="text-muted-foreground mt-4 mb-0 text-[14.5px]">{s.directly}</p>
+				<ContactChannels lang={lang} contact={contactInfo} variant="buttons" className="mt-3" />
+				<p class="mt-4 mb-0">
+					<a href={`${href("/access", lang)}#message`} class={ghostButton}>{s.formLink}</a>
+				</p>
+			</div>
 		</div>
 	</section>
 
-	<Faq client:visible lang={lang} groups={faqGroups} id="faq" />
 </Site>

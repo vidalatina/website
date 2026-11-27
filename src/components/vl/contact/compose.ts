@@ -3,6 +3,7 @@ import { formatDay } from "@/lib/format";
 import { strings } from "./strings";
 import type {
 	ComposedMessage,
+	ContactValues,
 	LessonValues,
 	MessageTopic,
 	PartyValues,
@@ -276,6 +277,29 @@ export function composeTopicMessage(topic: MessageTopic, lang: Lang): ComposedMe
 				? { subject: "お問い合わせ", body: `${greeting.ja}\n\n` }
 				: { subject: "A question for Vida Latina", body: `${greeting.en}\n\n` };
 	}
+}
+
+/** The access page's contact form: the subject, the message, and how to reply if the person gave an email or phone. */
+export function composeContactMessage(v: ContactValues, lang: Lang): ComposedMessage {
+	const s = strings[lang].general;
+	const subject = s.subjects[v.subject];
+	const details = lines(
+		[
+			[s.email, v.email],
+			[s.phone, v.phone],
+		],
+		lang,
+	);
+	if (lang === "ja") {
+		return {
+			subject: `お問い合わせ（${subject}）`,
+			body: letter([greeting.ja, `${subject}のお問い合わせです。`, v.message.trim(), details, v.name.trim()]),
+		};
+	}
+	return {
+		subject: `${subject}: a question for Vida Latina`,
+		body: letter([greeting.en, v.message.trim(), details, `Thank you,\n${v.name.trim()}`]),
+	};
 }
 
 /** A mailto: link with the subject and body filled in. */

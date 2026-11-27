@@ -126,6 +126,8 @@ export interface New {
   cover?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   summary?: string;
   body?: PortableTextBlock[];
+  category?: "announcement" | "report";
+  date?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -224,6 +226,7 @@ export interface PageSchedule {
   lessons_link?: string;
   prices_note?: string;
   prices_caption?: string;
+  calendar_title?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -268,6 +271,7 @@ export interface PageLesson {
   caption?: string;
   hotel_note?: string;
   hotel_caption?: string;
+  taught_by?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -304,6 +308,7 @@ export interface PageEvent {
   w_osaka_dress?: string;
   moxy_title?: string;
   moxy_when?: string;
+  special_title?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -363,6 +368,12 @@ export interface PageRental {
   standing_count?: string;
   standing_note?: string;
   party_styles?: string;
+  facilities_note?: string;
+  rules?: unknown;
+  rules_title?: string;
+  slideshow_label?: string;
+  cash_only?: string;
+  form_link?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -415,6 +426,12 @@ export interface PageAbout {
   cta_primary?: string;
   cta_secondary?: string;
   studio?: string;
+  instructors_title?: string;
+  instructors_name?: string;
+  instructors_roles?: string;
+  instructors_bio?: unknown;
+  instructors_note?: string;
+  about_title?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -448,6 +465,8 @@ export interface PageAccess {
   hotels_title?: string;
   hotels_lead?: string;
   map?: string;
+  address_title?: string;
+  form_title?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -514,6 +533,20 @@ export interface PageSite {
   all?: string;
   other_language?: string;
   preview?: string;
+  list_title?: string;
+  read_more?: string;
+  recent?: string;
+  archives?: string;
+  search?: string;
+  search_placeholder?: string;
+  show_all?: string;
+  showing_month?: string;
+  showing_search?: string;
+  no_match?: string;
+  categories?: string;
+  showing_category?: string;
+  category_announcement?: string;
+  category_report?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
