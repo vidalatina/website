@@ -8,10 +8,10 @@
     "seed": "seed/seed.json"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "bun scripts/size-photos.ts && astro dev",
+    "build": "bun scripts/size-photos.ts && astro build",
     "preview": "astro preview",
-    "deploy": "astro build && wrangler deploy",
+    "deploy": "bun run build && wrangler deploy",
     "typecheck": "astro check",
     "test": "vitest run --browser.headless",
     "test:watch": "vitest"
@@ -33,6 +33,7 @@
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "embla-carousel-react": "^8.6.0",
+    "embla-carousel-wheel-gestures": "^8.1.0",
     "emdash": "^1.5.0",
     "lucide-react": "^1.79.0",
     "react": "19.2.4",

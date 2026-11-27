@@ -50,3 +50,6 @@ VLNewWebsite/
 .screenshots/
 __screenshots__/
 .vitest/
+
+# Smaller copies of the pictures, made by scripts/size-photos.ts
+public/sized/

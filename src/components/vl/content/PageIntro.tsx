@@ -1,3 +1,4 @@
+import { sizedPhoto } from "@/lib/photo-sizes";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import type { Lang, Photo } from "@/data/types";
 import { cn } from "@/lib/utils";
@@ -38,6 +39,7 @@ export function PageIntro({ lang, title, lead, photo }: PageIntroProps) {
 					<AspectRatio ratio={4 / 3} className="overflow-hidden rounded-[1.75rem] lg:aspect-[4/5]">
 						<img
 							src={photo.src}
+							{...sizedPhoto(photo.src, "(min-width: 1024px) 50vw, 100vw")}
 							width={photo.width}
 							height={photo.height}
 							alt={photo.alt[lang]}

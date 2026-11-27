@@ -1,5 +1,6 @@
 ---
 import { getBranding, getEditables, getEntryIds, getPhotoEntries } from "@/content/sync";
+import { ClientRouter } from "astro:transitions";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import { BookingBar, BookingBarSpacer } from "@/components/vl/shell/BookingBar";
@@ -11,6 +12,7 @@ import { site } from "@/data/site";
 import type { Lang } from "@/data/types";
 import { href } from "@/lib/format";
 import "../styles/global.css";
+import fontsHref from "../styles/fonts.css?url";
 import bodyLatin from "@fontsource/zen-kaku-gothic-new/files/zen-kaku-gothic-new-latin-400-normal.woff2?url";
 import headingLatin from "@fontsource/shippori-mincho-b1/files/shippori-mincho-b1-latin-700-normal.woff2?url";
 
@@ -101,6 +103,9 @@ const editableJson = editing
 		<title>{fullTitle}</title>
 		{/* Preview deployments on workers.dev stay out of search results. */}
 		{noindex || Astro.url.hostname.endsWith(".workers.dev") ? <meta name="robots" content="noindex, nofollow" /> : null}
+		{/* The font list is large and is not needed to draw the page, so it loads without blocking it. */}
+		<link rel="stylesheet" href={fontsHref} media="print" onload="this.media='all'" />
+		<noscript><link rel="stylesheet" href={fontsHref} /></noscript>
 		<link rel="preload" as="font" type="font/woff2" href={headingLatin} crossorigin />
 		<link rel="preload" as="font" type="font/woff2" href={bodyLatin} crossorigin />
 		{
@@ -119,6 +124,19 @@ const editableJson = editing
 		<meta property="og:locale" content={lang === "ja" ? "ja_JP" : "en_US"} />
 		<meta property="og:locale:alternate" content={lang === "ja" ? "en_US" : "ja_JP"} />
 		<EmDashHead page={pageCtx} />
+		{/* A link swaps the page in place instead of loading it afresh. An editor in edit mode gets a freshly
+		    loaded page each time: the script that marks the editable texts runs once per load. */}
+		{editing ? null : <ClientRouter />}
+		{/* A signed-in editor outside edit mode gets full loads too: EmDash's toolbar is put on the page once per
+		    load. Kept pages are the same for everyone, so this is decided in the browser, where EmDash leaves a mark. */}
+		<script is:inline>
+			try {
+				if (localStorage.getItem("emdash-editor")) {
+					var swap = document.querySelector('meta[name="astro-view-transitions-enabled"]');
+					if (swap) swap.remove();
+				}
+			} catch (e) {}
+		</script>
 	</head>
 	<body class="flex min-h-dvh flex-col">
 		<EmDashBodyStart page={pageCtx} />

@@ -1,3 +1,4 @@
+import { sizedPhoto } from "@/lib/photo-sizes";
 import { useId } from "react";
 import { Price } from "@/components/vl/common";
 import { card } from "@/components/vl/home/styles";
@@ -71,6 +72,7 @@ export function GroupPrices({ lang, rows, note, caption, className }: GroupPrice
 							{group.poster ? (
 								<img
 									src={group.poster.src}
+									{...sizedPhoto(group.poster.src, "(min-width: 768px) 340px, 100vw")}
 									width={group.poster.width}
 									height={group.poster.height}
 									alt={t(group.poster.alt, lang)}

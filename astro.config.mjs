@@ -34,6 +34,9 @@ export default defineConfig({
 	cache: { provider: cacheCloudflare() },
 	routeRules,
 	// Japanese is served at /, English under /en. EmDash stores one entry per language for a translated event.
+	// A link is fetched when it is hovered or touched, so the next page is ready when the click lands. Safari
+	// does not keep the fetched page, so this helps Chrome, Edge and Android; it costs nothing elsewhere.
+	prefetch: { prefetchAll: true, defaultStrategy: "hover" },
 	i18n: {
 		defaultLocale: "ja",
 		locales: ["ja", "en"],

@@ -1,3 +1,4 @@
+import { sizedPhoto } from "@/lib/photo-sizes";
 import * as Lightbox from "@ramka/react/lightbox";
 import type { Lang, Photo } from "@/data/types";
 import { cn } from "@/lib/utils";
@@ -57,6 +58,7 @@ export function PhotoGallery({ lang, photos, title, id, limit = 12, morph = true
 											<img
 												ref={imageRef}
 												src={p.src}
+												{...sizedPhoto(p.src, "(min-width: 1024px) 250px, (min-width: 640px) 33vw, 50vw")}
 												width={p.width}
 												height={p.height}
 												alt={p.alt[lang]}

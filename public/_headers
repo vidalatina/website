@@ -1,0 +1,7 @@
+# Pictures keep their address when one is replaced, so a browser keeps them for a day and then asks again.
+/photos/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/flyers/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/sized/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

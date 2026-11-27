@@ -1,3 +1,4 @@
+import { sizedPhoto } from "@/lib/photo-sizes";
 import { useId } from "react";
 import { DateMark, Price } from "@/components/vl/common";
 import type { Lang, Photo, Venue, VLEvent } from "@/data/types";
@@ -78,6 +79,7 @@ export function EventCard({
 			{photo ? (
 				<img
 					src={photo.src}
+					{...sizedPhoto(photo.src, "(min-width: 640px) 112px, 80px")}
 					alt=""
 					width={photo.width}
 					height={photo.height}

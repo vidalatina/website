@@ -1,3 +1,4 @@
+import { sizedPhoto } from "@/lib/photo-sizes";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import type { ReactNode } from "react";
 import type { Lang, Photo } from "@/data/types";
@@ -44,6 +45,7 @@ export function Hero({ lang, headline, lead, photo, photoPosition = "50% 30%", c
 					>
 						<img
 							src={photo.src}
+							{...sizedPhoto(photo.src, "(min-width: 768px) 50vw, 100vw")}
 							width={photo.width}
 							height={photo.height}
 							alt={photo.alt[lang]}

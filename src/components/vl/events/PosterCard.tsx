@@ -19,7 +19,7 @@ export const titleLink =
 export function Poster({ photo, lang, className }: { photo: Photo; lang: Lang; className?: string }) {
 	return (
 		<div className={cn("relative mb-3.5", className)}>
-			<ZoomablePhoto lang={lang} photo={photo} loading="lazy" className="rounded-[10px] bg-[#111]" />
+			<ZoomablePhoto lang={lang} photo={photo} loading="lazy" sizes="(min-width: 760px) 490px, 100vw" className="rounded-[10px] bg-[#111]" />
 			<span aria-hidden="true" className={cn(enlargeChip, "end-3 top-3")}>
 				{cardStrings[lang].enlarge}
 			</span>

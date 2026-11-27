@@ -1,4 +1,5 @@
 ---
+import { sizedPhotoAttrs } from "@/lib/photo-sizes";
 import { viewTexts } from "@/data/view-texts";
 import { PhotoGallery } from "@/components/vl/content";
 import { ZoomablePhoto } from "@/components/vl/content/PhotoViewer";
@@ -160,6 +161,7 @@ const inlineLink =
 	<div class="bg-wine-deep relative overflow-hidden">
 		<img
 			src={painting.src}
+			{...sizedPhotoAttrs(painting.src, "(max-width: 640px) 200vw, 100vw")}
 			width={painting.width}
 			height={painting.height}
 			alt={t(painting.alt, lang)}
@@ -242,6 +244,7 @@ const inlineLink =
 										lang={lang}
 										photo={photo}
 										loading="lazy"
+										sizes="(min-width: 760px) 490px, 100vw"
 										className="mb-3.5 rounded-[10px] bg-[#111]"
 									/>
 									<span aria-hidden="true" class:list={[enlargeChip, "top-3 end-4"]}>
@@ -339,6 +342,7 @@ const inlineLink =
 						lang={lang}
 						photo={room}
 						loading="lazy"
+						sizes="(min-width: 641px) 248px, 100vw"
 						className="h-full rounded-none"
 						imgClassName="h-full object-contain"
 					/>
@@ -379,6 +383,7 @@ const inlineLink =
 								lang={lang}
 								photo={hotel.poster}
 								loading="lazy"
+								sizes="(min-width: 760px) 490px, 100vw"
 								className="mb-3.5 rounded-[10px] bg-[#111]"
 							/>
 							<span aria-hidden="true" class:list={[enlargeChip, "top-3 end-4"]}>
@@ -427,6 +432,7 @@ const inlineLink =
 			<div class:list={[card, "grid items-start gap-[22px] min-[820px]:grid-cols-[280px_1fr]"]}>
 				<img
 					src={lenny.src}
+					{...sizedPhotoAttrs(lenny.src, "(min-width: 820px) 280px, 340px")}
 					width={lenny.width}
 					height={lenny.height}
 					alt={t(lenny.alt, lang)}

@@ -1,3 +1,4 @@
+import { sizedPhoto } from "@/lib/photo-sizes";
 import { Button } from "@ui-sdk/react/button";
 import { Input } from "@ui-sdk/react/input";
 import { Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
@@ -241,7 +242,7 @@ export function NewsBoard({ lang, posts, texts }: { lang: Lang; posts: BoardPost
 function Thumb({ post, className }: { post: BoardPost; className?: string }) {
 	return post.cover ? (
 		<div className={cn("relative overflow-hidden bg-[#111]", className)}>
-			<img src={post.cover.src} alt="" loading="lazy" className="absolute inset-0 size-full object-contain" />
+			<img src={post.cover.src} {...sizedPhoto(post.cover.src, "88px")} alt="" loading="lazy" className="absolute inset-0 size-full object-contain" />
 		</div>
 	) : (
 		<div aria-hidden="true" className={cn("bg-muted border-border border", className)} />
@@ -260,6 +261,7 @@ function PostCard({ post, lang, readMore, category }: { post: BoardPost; lang: L
 				<div className="relative min-h-[216px] flex-[0_0_33%] bg-[#111] max-[640px]:h-[230px] max-[640px]:min-h-0 max-[640px]:flex-none">
 					<img
 						src={post.cover.src}
+						{...sizedPhoto(post.cover.src, "(min-width: 641px) 340px, 100vw")}
 						width={post.cover.width}
 						height={post.cover.height}
 						alt={post.cover.alt}

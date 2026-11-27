@@ -1,3 +1,4 @@
+import { sizedPhoto } from "@/lib/photo-sizes";
 import * as Lightbox from "@ramka/react/lightbox";
 import { ChevronLeftIcon, ChevronRightIcon, XIcon, ZoomInIcon, ZoomOutIcon } from "lucide-react";
 import type { Lang, Photo } from "@/data/types";
@@ -62,6 +63,7 @@ export function PhotoViewer({ lang, photos, label }: PhotoViewerProps) {
 									<Lightbox.Media width={p.width} height={p.height} className="overflow-hidden rounded-xl">
 										<img
 											src={p.src}
+											{...sizedPhoto(p.src)}
 											width={p.width}
 											height={p.height}
 											alt={p.alt[lang]}
@@ -130,12 +132,22 @@ export interface ZoomablePhotoProps {
 	className?: string;
 	imgClassName?: string;
 	loading?: "lazy" | "eager";
+	/** The width the photo takes on the page, as an `<img sizes>` value. Without it: the page's column, or the screen on a phone. */
+	sizes?: string;
 	/** Tests turn the morph off: it crashes headless Chromium inside the Vitest frame. */
 	viewTransition?: boolean;
 }
 
 /** One image that opens full size when pressed, for flyers with small print. */
-export function ZoomablePhoto({ lang, photo, className, imgClassName, loading, viewTransition = true }: ZoomablePhotoProps) {
+export function ZoomablePhoto({
+	lang,
+	photo,
+	className,
+	imgClassName,
+	loading,
+	sizes = "(min-width: 1060px) 1020px, 100vw",
+	viewTransition = true,
+}: ZoomablePhotoProps) {
 	const s = strings[lang];
 	return (
 		<Lightbox.Root awaitImageDecode={false} viewTransition={viewTransition}>
@@ -151,6 +163,7 @@ export function ZoomablePhoto({ lang, photo, className, imgClassName, loading, v
 					<img
 						ref={imageRef}
 						src={photo.src}
+						{...sizedPhoto(photo.src, sizes)}
 						width={photo.width}
 						height={photo.height}
 						alt={photo.alt[lang]}

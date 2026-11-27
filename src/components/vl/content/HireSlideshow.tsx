@@ -1,15 +1,8 @@
+import { sizedPhoto } from "@/lib/photo-sizes";
 import * as Lightbox from "@ramka/react/lightbox";
-import {
-	Carousel,
-	CarouselContent,
-	CarouselIndicator,
-	CarouselIndicatorGroup,
-	CarouselItem,
-	CarouselNext,
-	CarouselPrevious,
-	CarouselViewport,
-} from "@ui-sdk/react/carousel";
-import { useState } from "react";
+import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
+import { useEffect, useState } from "react";
+import { Carousel, type CarouselApi, CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import { enlargeChip } from "@/components/vl/home/styles";
 import { goldFocus as focus } from "@/components/vl/shell/SiteHeader";
 import { strings as homeStrings } from "@/components/vl/home/strings";
@@ -32,14 +25,29 @@ const arrow = cn(
 );
 const chip = "pointer-events-none absolute z-[4] rounded-full bg-[rgba(43,5,12,0.82)] text-[#fdf3e3] font-bold";
 
+// A two-finger swipe on a trackpad pages the photos, the way a finger does on a phone.
+const plugins = [WheelGesturesPlugin()];
+
 /**
  * The mockup's photo slideshow of the room: one photo at a time, arrows, a counter and dots. It does not move on
  * its own. Pressing a photo opens it full size in the photo viewer.
  */
 export function HireSlideshow({ lang, photos, label, className }: HireSlideshowProps) {
 	const s = strings[lang];
+	const [api, setApi] = useState<CarouselApi>();
 	const [page, setPage] = useState(1);
 	const total = photos.length;
+	useEffect(() => {
+		if (!api) return;
+		const follow = () => setPage(api.selectedScrollSnap() + 1);
+		follow();
+		api.on("select", follow);
+		api.on("reInit", follow);
+		return () => {
+			api.off("select", follow);
+			api.off("reInit", follow);
+		};
+	}, [api]);
 	// A photo that starts downloading and decoding as it slides in makes the swipe stutter. The two photos to
 	// either side of the current one are fetched ahead, round the ends too; the rest wait.
 	const near = (index: number) => {
@@ -50,39 +58,52 @@ export function HireSlideshow({ lang, photos, label, className }: HireSlideshowP
 		<Lightbox.Root awaitImageDecode={false} viewTransition={false} loop>
 			<Carousel
 				aria-label={label}
-				loop
-				// The carousel keeps its own page. Handing the page back to it after a swipe made it move to
-				// that page again once the photo had already settled, which showed as a jump.
-				onPageChange={(next) => setPage(next)}
+				opts={{ loop: true }}
+				plugins={plugins}
+				setApi={setApi}
 				className={cn(
 					"border-border relative overflow-hidden rounded-lg border bg-[#160509] shadow-(--shadow-card) select-none",
 					className,
 				)}
 			>
-				<CarouselViewport className={cn("aspect-[4/3] w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", focus, "focus-visible:-outline-offset-[3px]")}>
-					<CarouselContent className="flex h-full">
+				<div
+					data-slot="carousel-viewport"
+					// Focusable, so the arrow keys page the photos without first pressing a button.
+					tabIndex={0}
+					className={cn("w-full overflow-hidden", focus, "focus-visible:-outline-offset-[3px]")}
+				>
+					<CarouselContent className="ml-0">
 						{photos.map((photo, i) => (
-							<CarouselItem key={photo.id} aria-label={s.photoCount(i + 1, total)} className="h-full basis-full">
+							<CarouselItem
+								key={photo.id}
+								aria-label={s.photoCount(i + 1, total)}
+								// Only the photo on show can be reached with Tab or pressed.
+								inert={i + 1 !== page}
+								className="pl-0"
+							>
 								<Lightbox.Trigger
 									index={i}
 									aria-label={`${s.openPhoto}: ${photo.alt[lang]}`}
-									className={cn("block size-full cursor-zoom-in", focus, "focus-visible:-outline-offset-[3px]")}
+									// Each photo sets its own 4:3 box and fills it, so the height never depends on the photos beside it:
+									// a tall photo used to stretch the whole slideshow.
+									className={cn("relative block aspect-[4/3] w-full cursor-zoom-in", focus, "focus-visible:-outline-offset-[3px]")}
 								>
 									<img
 										src={photo.src}
+										{...sizedPhoto(photo.src, "(min-width: 1060px) 1020px, 100vw")}
 										width={photo.width}
 										height={photo.height}
 										alt={photo.alt[lang]}
 										loading={near(i) ? "eager" : "lazy"}
 										decoding="async"
 										draggable={false}
-										className="size-full object-contain"
+										className="absolute inset-0 size-full object-contain"
 									/>
 								</Lightbox.Trigger>
 							</CarouselItem>
 						))}
 					</CarouselContent>
-				</CarouselViewport>
+				</div>
 
 				<span aria-hidden="true" className={cn(enlargeChip, "start-2.5 top-2.5 z-[4]")}>
 					{homeStrings[lang].enlarge}
@@ -94,30 +115,33 @@ export function HireSlideshow({ lang, photos, label, className }: HireSlideshowP
 					{page} / {total}
 				</span>
 
-				<CarouselPrevious aria-label={s.previous} className={cn(arrow, "start-3")}>
+				<button type="button" aria-label={s.previous} onClick={() => api?.scrollPrev()} className={cn(arrow, "start-3")}>
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="rtl:-scale-x-100">
 						<path d="M15 5l-7 7 7 7" />
 					</svg>
-				</CarouselPrevious>
-				<CarouselNext aria-label={s.next} className={cn(arrow, "end-3")}>
+				</button>
+				<button type="button" aria-label={s.next} onClick={() => api?.scrollNext()} className={cn(arrow, "end-3")}>
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="rtl:-scale-x-100">
 						<path d="M9 5l7 7-7 7" />
 					</svg>
-				</CarouselNext>
+				</button>
 
-				<CarouselIndicatorGroup aria-label={label} className="absolute inset-x-0 bottom-2 z-[4] flex flex-wrap justify-center gap-0.5 px-3">
+				<div role="tablist" aria-label={label} className="absolute inset-x-0 bottom-2 z-[4] flex flex-wrap justify-center gap-0.5 px-3">
 					{photos.map((photo, i) => (
-						<CarouselIndicator
+						<button
 							key={photo.id}
-							page={i + 1}
+							type="button"
+							role="tab"
+							aria-selected={i + 1 === page}
 							aria-label={s.photoCount(i + 1, total)}
+							onClick={() => api?.scrollTo(i)}
 							className={cn(
 								"grid h-7 w-6 cursor-pointer place-items-center rounded-full after:size-[11px] after:rounded-full after:border-[1.5px] after:border-[rgba(253,243,227,0.9)] after:bg-[rgba(43,5,12,0.45)] aria-selected:after:border-gold-soft aria-selected:after:bg-gold-soft",
 								focus,
 							)}
 						/>
 					))}
-				</CarouselIndicatorGroup>
+				</div>
 			</Carousel>
 			<PhotoViewer lang={lang} photos={photos} label={label} />
 		</Lightbox.Root>
