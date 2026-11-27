@@ -101,8 +101,8 @@ async function existing(collection: string, locale: string) {
 	return found;
 }
 
-/** The forms this project owns: every one in the seed but the template's own "pages". */
-const ours = seed.collections.map((collection) => collection.slug).filter((slug) => slug !== "pages");
+/** The forms this project owns: every one in the seed. */
+const ours = seed.collections.map((collection) => collection.slug);
 
 const have = new Set((await patiently("list forms", () => api.collections())).map((collection) => collection.slug));
 let added = 0;

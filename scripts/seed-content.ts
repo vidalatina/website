@@ -528,17 +528,13 @@ seed.settings = {
 	// The pages read the social accounts from Settings › Social.
 	social: { instagram: site.instagram.url, facebook: site.facebook.url, youtube: site.youtube.url },
 };
-seed.collections = [
-	...ours,
-	// The template's demo pages stay out of the editors' way.
-	...seed.collections
-		// "texts" was the earlier, one-entry-per-sentence list that the page forms replaced.
-		.filter((c: { slug: string }) => c.slug !== "texts" && !ours.some((own) => own.slug === c.slug))
-		.map((c: { slug: string }) => (c.slug === "pages" ? { ...c, hidden: true } : c)),
-];
-// The template's demo pages (a fictional company) would be public at /pricing and /contact.
+// Only this site's forms: the template this project started from brought a "pages" list, block types
+// and menus, none of which the site reads.
+seed.collections = ours;
+delete seed.blockTypes;
+delete seed.menus;
+seed.meta = { name: "Vida Latina", description: "Vida Latina, a Latin dance studio and bar in Awaza, Osaka." };
 delete seed.content.pages;
-// The page texts used to be one entry each, in a "texts" list.
 delete seed.content.texts;
 seed.content = { ...seed.content, events: content, regular_nights: regular, prices, faq: questions, photos: photoEntries, ...pageEntries, details, labels };
 writeFileSync(seedPath, `${JSON.stringify(seed, null, "\t")}\n`);
