@@ -9,7 +9,7 @@ import { createSchedule, scheduleRows } from "@/data/schedule";
 import { venues } from "@/data/site";
 import type { DanceStyle, Lang } from "@/data/types";
 import { loadEvents } from "@/lib/events";
-import { addDays, href, parseDay, todayInOsaka } from "@/lib/format";
+import { addDays, href, parseDay, keepUntilMidnight, todayInOsaka } from "@/lib/format";
 import Site from "@/layouts/Site.astro";
 import { ScheduleView } from "@/site/islands/ScheduleView";
 import { venueList } from "@/site/shared";
@@ -22,6 +22,8 @@ const { lang } = Astro.props;
 const h = (path: string) => href(path, lang);
 const view = Astro.url.searchParams.get("view") === "month" ? "month" : "week";
 const today = todayInOsaka();
+// Only shortens a page that is being kept: one opted out earlier in the request stays out.
+if (Astro.cache?.enabled && Astro.cache.options.maxAge !== undefined) Astro.cache.set(keepUntilMidnight());
 const day = parseDay(today);
 const year = day.getUTCFullYear();
 const month = day.getUTCMonth() + 1;

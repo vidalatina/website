@@ -46,6 +46,16 @@ export const formatMonth = (year: number, month: number, lang: Lang) =>
 export const todayInOsaka = (now: Date = new Date()) =>
 	new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo" }).format(now);
 
+/**
+ * For a page that shows today's date: how long Cloudflare may keep it. An hour, or less when midnight in
+ * Osaka comes first, and no old copy after that, so "tonight" is never yesterday's.
+ */
+export const keepUntilMidnight = (now: Date = new Date()) => {
+	const osaka = new Date(now.getTime() + 9 * 3_600_000);
+	const left = 86_400 - (osaka.getUTCHours() * 3600 + osaka.getUTCMinutes() * 60 + osaka.getUTCSeconds());
+	return { maxAge: Math.min(3600, left), swr: 0 };
+};
+
 /** Site paths: Japanese at the root, English under /en. */
 export const href = (path: string, lang: Lang) => {
 	const clean = path === "/" ? "" : path;

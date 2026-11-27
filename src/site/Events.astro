@@ -9,7 +9,7 @@ import { createSchedule } from "@/data/schedule";
 import { site, venues } from "@/data/site";
 import type { Lang, VenueId } from "@/data/types";
 import { loadEvents } from "@/lib/events";
-import { dayOfMonth, href, parseDay, t, todayInOsaka } from "@/lib/format";
+import { dayOfMonth, href, parseDay, t, keepUntilMidnight, todayInOsaka } from "@/lib/format";
 import Site from "@/layouts/Site.astro";
 import { EventCarouselView } from "@/site/islands/EventCarouselView";
 import { eventHref } from "@/site/shared";
@@ -21,6 +21,8 @@ interface Props {
 const { lang } = Astro.props;
 const h = (path: string) => href(path, lang);
 const today = todayInOsaka();
+// Only shortens a page that is being kept: one opted out earlier in the request stays out.
+if (Astro.cache?.enabled && Astro.cache.options.maxAge !== undefined) Astro.cache.set(keepUntilMidnight());
 const toEvent = eventHref(lang);
 const { events, allPhotos } = await loadEvents();
 const { getNights } = createSchedule(events, getCalendarChanges(), getRegularNights());

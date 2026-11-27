@@ -254,7 +254,8 @@ let branding: Branding = {};
 /** The logo and favicon chosen in the dashboard's settings, as of the last sync. */
 export const getBranding = () => branding;
 
-async function loadBranding(): Promise<Branding> {
+/** The logo, favicon and social accounts from the settings, or nothing when they cannot be read. */
+async function loadBranding(): Promise<Branding | undefined> {
 	try {
 		const settings = await getSiteSettings();
 		return {
@@ -263,7 +264,7 @@ async function loadBranding(): Promise<Branding> {
 			...(settings.social ? { social: settings.social } : {}),
 		};
 	} catch {
-		return {};
+		return undefined;
 	}
 }
 
@@ -324,10 +325,22 @@ function toRegularNights(list: Row[]): RegularNight[] {
 	});
 }
 
+/** The dashboard lists the pages read, in the order `load()` takes them apart. */
+const tables = () => [
+	"labels",
+	"prices",
+	"details",
+	"faq",
+	"calendar_changes",
+	"events",
+	"regular_nights",
+	"photos",
+	...registry.forms.map((form) => form.collection),
+];
+
 async function load(drafts: boolean) {
-	const formTables = registry.forms.map((form) => form.collection);
 	const [texts, prices, details, questions, changes, events, regular, photos, ...formRows] = await Promise.all(
-		["labels", "prices", "details", "faq", "calendar_changes", "events", "regular_nights", "photos", ...formTables].map(
+		tables().map(
 			// Events are read by their own loader; here they only name what can be clicked.
 			(collection) => rows(collection, drafts && collection !== "events"),
 		),
@@ -404,14 +417,11 @@ async function load(drafts: boolean) {
  * How often the database is read.
  *
  * Reading everything costs a row read for every entry of every list, and Cloudflare's free plan allows
- * 5 million a day. So the content is read in full only when something changed. Every save in the dashboard
- * adds a row to `revisions`; the id of the newest one is a cheap stamp (one row read) that says whether
- * anything was saved since the last full read.
+ * 5 million a day. So the content is read in full only when something changed, and a cheap stamp says
+ * whether anything did: see `contentStamp()`.
  */
 
-/** Visitors may see the previous content for this long after an edit. */
-const CHECK_MS = 30_000;
-/** A full read at least this often, for the few changes that leave no revision (a trashed entry, a setting). */
+/** A full read at least this often, in case a change left no mark the stamp can see. */
 const REREAD_MS = 10 * 60_000;
 
 type Loaded = Awaited<ReturnType<typeof load>> & { brand: Branding };
@@ -419,18 +429,37 @@ let published: Loaded | undefined;
 let withDrafts: Loaded | undefined;
 let stamp = "";
 let readAt = 0;
-let checkedAt = 0;
 /** Which of the two is in the site's content right now. */
 let showing: Loaded | undefined;
 
-/** The id of the newest saved revision, or "" when it cannot be read. */
-async function newestRevision(): Promise<string> {
+/**
+ * A mark that changes whenever something is saved, published, unpublished, trashed or restored in one of
+ * the lists, or "" when it cannot be read. A save adds a row to `revisions`. Publishing adds none, but it
+ * sets the entry's `updated_at`, and trashing sets `deleted_at`; each list has an index that gives the
+ * newest of both in one row read. So the stamp costs about 40 row reads, against thousands for a full read.
+ */
+async function contentStamp(): Promise<string> {
+	const db = (env as unknown as { DB?: Database }).DB;
+	if (!db) return "";
+	const marks = tables()
+		.filter((table) => /^[a-z_]+$/.test(table))
+		.flatMap((table) => [
+			`(SELECT max(updated_at) FROM ec_${table} WHERE deleted_at IS NULL)`,
+			`(SELECT max(deleted_at) FROM ec_${table})`,
+		]);
 	try {
-		const db = (env as unknown as { DB?: Database }).DB;
-		const result = await db?.prepare("SELECT max(id) AS id FROM revisions").all<{ id: string | null }>();
-		return result?.results[0]?.id ?? "";
+		const result = await db
+			.prepare(`SELECT (SELECT max(id) FROM revisions) AS m0, ${marks.map((mark, i) => `${mark} AS m${i + 1}`).join(", ")}`)
+			.all<Record<string, string | null>>();
+		return Object.values(result.results[0] ?? {}).join("|");
 	} catch {
-		return "";
+		// A list that does not exist yet (a site still being set up) fails the whole query.
+		try {
+			const result = await db.prepare("SELECT max(id) AS id FROM revisions").all<{ id: string | null }>();
+			return result.results[0]?.id ?? "";
+		} catch {
+			return "";
+		}
 	}
 }
 
@@ -455,29 +484,32 @@ function show(loaded: Loaded) {
  * Puts what is saved in the dashboard into the site's content. The middleware calls it before each page.
  * Reading is async and applying is not, so a page never sees half of an update.
  *
- * `fresh` checks for changes now instead of every half minute: for a signed-in editor looking at a change.
  * `drafts` also shows unpublished edits. The content is shared by every request, so the caller must call
  * again with `restore` as soon as its page is rendered; that puts the published content back from memory.
- * If the dashboard cannot be read, the page keeps the content it had.
+ * If the dashboard cannot be read, the page keeps the content it had, and the answer is false: such a page
+ * may be missing what editors saved, so it must not be kept for other visitors.
  */
-export async function syncContent({ fresh = false, drafts = false, restore = false } = {}) {
+export async function syncContent({ drafts = false, restore = false } = {}): Promise<boolean> {
 	if (restore) {
 		if (published) show(published);
-		return;
+		return true;
 	}
 	try {
-		const now = Date.now();
-		const due = !published || now - readAt > REREAD_MS;
-		if (!due && (fresh || drafts || now - checkedAt > CHECK_MS)) checkedAt = now;
-		const changed = !due && checkedAt === now ? (await newestRevision()) !== stamp : false;
-		if (due || changed) {
-			// The stamp is taken first: a save that lands during the read is then caught by the next check.
-			const before = await newestRevision();
-			const [content, brand] = await Promise.all([load(false), loadBranding()]);
-			published = { ...content, brand };
+		// Checked on every page: a page rendered now may be kept by Cloudflare for an hour, so it must not be
+		// built from content that is a publish behind. The stamp is taken before the read: a save that lands
+		// during the read is then caught by the next check.
+		const [before, settings] = await Promise.all([contentStamp(), loadBranding()]);
+		if (!before) throw new Error("The database gave no answer.");
+		const brand = settings ?? published?.brand ?? {};
+		if (!published || before !== stamp || Date.now() - readAt > REREAD_MS) {
+			published = { ...(await load(false)), brand };
 			withDrafts = undefined;
 			stamp = before;
-			readAt = checkedAt = Date.now();
+			readAt = Date.now();
+		} else if (JSON.stringify(brand) !== JSON.stringify(published.brand)) {
+			// Settings leave no mark in the lists; they are a handful of rows, read each time.
+			published = { ...published, brand };
+			withDrafts = undefined;
 		}
 		if (drafts && published) {
 			if (!withDrafts) withDrafts = { ...(await load(true)), brand: published.brand };
@@ -485,7 +517,9 @@ export async function syncContent({ fresh = false, drafts = false, restore = fal
 		} else if (published) {
 			show(published);
 		}
+		return true;
 	} catch (error) {
 		console.warn("Content could not be read from the dashboard; showing what the site already had.", error);
+		return false;
 	}
 }
