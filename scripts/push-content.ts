@@ -75,6 +75,9 @@ async function patiently<T>(what: string, run: () => Promise<T>): Promise<T> {
 		try {
 			return await run();
 		} catch (error) {
+			// A request the site answered with an error can still have gone through: the retry then finds
+			// the thing already there, which is what was wanted.
+			if (attempt > 1 && error instanceof Error && /already exists/i.test(error.message)) return undefined as T;
 			// A refused request will be refused again; only a failing site is worth another try.
 			const refused = error instanceof Error && /invalid|validation|not found|forbidden|unauthor/i.test(error.message);
 			if (refused || attempt >= 10) throw new Error(`${what} failed after ${attempt} tries: ${error instanceof Error ? error.message : error}`);

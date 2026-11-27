@@ -75,15 +75,27 @@ function client() {
 }
 const api = client();
 
+/** A small site on a free plan fails a request now and then; the same request passes a moment later. */
+async function patiently<T>(run: () => Promise<T>): Promise<T> {
+	for (let attempt = 1; ; attempt++) {
+		try {
+			return await run();
+		} catch (error) {
+			if (attempt >= 10) throw error;
+			await new Promise((resolve) => setTimeout(resolve, Math.min(attempt * 2000, 10_000)));
+		}
+	}
+}
+
 type Row = Record<string, unknown>;
 let changed = 0;
 for (const collection of collections) {
 	for (const locale of ["ja", "en"]) {
 		let cursor: string | undefined;
 		do {
-			const page = await api.list(collection, { locale, limit: 100, cursor });
+			const page = await patiently(() => api.list(collection, { locale, limit: 100, cursor }));
 			for (const listed of page.items) {
-				const item = await api.get(collection, listed.id);
+				const item = await patiently(() => api.get(collection, listed.id));
 				const data = item.data as Row;
 				const next: Row = {};
 				for (const [field, value] of Object.entries(data)) {
@@ -101,8 +113,12 @@ for (const collection of collections) {
 					if (Array.isArray(rows) && !rows.some((row) => row.text === add.text[locale])) next[add.field] = [...rows, { text: add.text[locale] }];
 				}
 				if (!Object.keys(next).length) continue;
-				await api.update(collection, listed.id, { data: next, _rev: (item as { _rev?: string })._rev });
-				await api.publish(collection, listed.id);
+				// The entry is read again on each try: a save that failed half way has still changed its revision.
+				await patiently(async () => {
+					const fresh = await api.get(collection, listed.id);
+					await api.update(collection, listed.id, { data: next, _rev: (fresh as { _rev?: string })._rev });
+				});
+				await patiently(() => api.publish(collection, listed.id));
 				changed++;
 				console.log(`updated ${collection}/${listed.slug} (${locale}): ${Object.keys(next).join(", ")}`);
 			}

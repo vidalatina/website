@@ -63,7 +63,7 @@ function NightFacts({ night, lang, venues }: { night: Night; lang: Lang; venues:
 			) : null}
 
 			{night.slots.length ? (
-				<ol aria-label={s.times} data-vl-edit={night.edit ? `${night.edit}:slots` : undefined} className="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1.5 sm:gap-x-5 sm:gap-y-3">
+				<ol aria-label={s.times} data-vl-edit={night.edit ? `${night.edit}:slots` : undefined} className="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-3 sm:gap-x-5">
 					{night.slots.map((slot) => (
 						<li key={`${slot.start}-${slot.kind}`} className="col-span-2 grid grid-cols-subgrid items-center">
 							<span className="font-display text-2xl leading-none tabular-nums sm:text-4xl">{slotTime(slot)}</span>
