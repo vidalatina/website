@@ -51,7 +51,8 @@ export function HireSlideshow({ lang, photos, label, className }: HireSlideshowP
 			<Carousel
 				aria-label={label}
 				loop
-				page={page}
+				// The carousel keeps its own page. Handing the page back to it after a swipe made it move to
+				// that page again once the photo had already settled, which showed as a jump.
 				onPageChange={(next) => setPage(next)}
 				className={cn(
 					"border-border relative overflow-hidden rounded-lg border bg-[#160509] shadow-(--shadow-card) select-none",
