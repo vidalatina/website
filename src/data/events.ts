@@ -120,6 +120,7 @@ export const startingEvents: VLEvent[] = [
 		],
 		prices: tiers.wOsaka,
 		booking: "recommended",
+		photoId: "w-osaka-vol-22",
 	},
 	{
 		slug: "moxy-latin-dance-party-vol-7",
@@ -161,6 +162,7 @@ export const startingEvents: VLEvent[] = [
 		],
 		prices: tiers.moxy,
 		booking: "recommended",
+		photoId: "moxy-vol-7",
 	},
 	{
 		slug: "jazz-book-lounge-vol-1",

@@ -11,6 +11,7 @@
 import "@/components/vl/contact/strings";
 import "@/components/vl/content/strings";
 import "@/components/vl/events/strings";
+import "@/components/vl/home/strings";
 import "@/components/vl/pricing/strings";
 import "@/components/vl/schedule/strings";
 import "@/components/vl/shell/strings";

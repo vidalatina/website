@@ -20,7 +20,7 @@ const copy = {
 function TonightStub({ lang }: { lang: "ja" | "en" }) {
 	return (
 		<div className="bg-card rounded-[1.5rem] p-6 shadow-2xl">
-			<p className="text-primary text-sm font-medium">{lang === "ja" ? "今夜" : "Tonight"}</p>
+			<p className="text-highlight text-sm font-medium">{lang === "ja" ? "今夜" : "Tonight"}</p>
 			<p className="font-display mt-2 text-6xl leading-none">11.25</p>
 			<p className="mt-3">Zouk 19:00, bachata 20:00, party until 23:00</p>
 			<p className="text-muted-foreground mt-1 text-sm">¥3,500 two classes</p>

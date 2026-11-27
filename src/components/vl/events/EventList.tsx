@@ -81,11 +81,11 @@ export function EventList({
 					>
 						<Heading
 							id={headingId}
-							className="font-display bg-wine flex items-baseline gap-3 self-start rounded-md px-4 py-3 text-4xl leading-none sm:text-5xl lg:sticky lg:top-24 lg:flex-col lg:gap-1 lg:bg-transparent lg:p-0 lg:text-6xl"
+							className="font-display bg-wine flex items-baseline gap-3 self-start rounded-md px-4 py-3 text-4xl leading-none sm:text-5xl lg:sticky lg:top-40 lg:flex-col lg:gap-1 lg:bg-transparent lg:p-0 lg:text-6xl lg:text-wine lg:dark:text-gold-soft"
 						>
 							{lang === "ja" ? (
 								<>
-									<span className="text-cream/80 font-sans text-base tabular-nums">
+									<span className="text-cream/80 lg:text-current font-sans text-base tabular-nums">
 										{group.year}年
 									</span>
 									<span>{monthName(group.year, group.month, lang)}</span>
@@ -93,7 +93,7 @@ export function EventList({
 							) : (
 								<>
 									<span>{monthName(group.year, group.month, lang)}</span>{" "}
-									<span className="text-cream/80 font-sans text-base tabular-nums">
+									<span className="text-cream/80 lg:text-current font-sans text-base tabular-nums">
 										{group.year}
 									</span>
 								</>

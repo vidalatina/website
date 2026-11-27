@@ -125,7 +125,7 @@ export function MonthCalendar({
 													className={cn(
 														"font-display grid size-7 place-items-center rounded-full text-xl leading-none tabular-nums sm:text-2xl",
 														!open && "text-background/60 group-data-[selected]:text-cream/80",
-														day.today && "bg-background text-primary ring-primary ring-2",
+														day.today && "bg-primary text-primary-foreground",
 													)}
 												>
 													{dayOfMonth(day.date)}

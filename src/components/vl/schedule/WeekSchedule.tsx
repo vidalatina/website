@@ -53,7 +53,7 @@ function DayColumn({
 					</span>
 					<span className="text-muted-foreground text-sm font-medium">{weekday(night.date, lang)}</span>
 				</time>
-				{isToday ? <span className="text-primary text-sm font-medium">{s.today}</span> : null}
+				{isToday ? <span className="text-highlight text-sm font-medium">{s.today}</span> : null}
 			</div>
 
 			<h3 className={cn("text-base leading-snug font-medium text-balance", !open && "text-muted-foreground font-normal")}>

@@ -116,7 +116,7 @@ export function NightDetail({
 								href={venue.mapUrl}
 								target="_blank"
 								rel="noreferrer"
-								className="text-foreground hover:text-primary focus-visible:ring-ring mt-1 inline-flex min-h-11 w-fit items-center gap-1.5 rounded-sm text-sm underline underline-offset-4 outline-none focus-visible:ring-2"
+								className="text-foreground hover:text-highlight focus-visible:ring-ring mt-1 inline-flex min-h-11 w-fit items-center gap-1.5 rounded-sm text-sm underline underline-offset-4 outline-none focus-visible:ring-2"
 							>
 								<MapPinIcon aria-hidden="true" className="size-4" />
 								{s.openMap}

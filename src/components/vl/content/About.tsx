@@ -114,7 +114,7 @@ export function Story({ lang, paragraphs, timeline, photos, archive, title, id }
 					)}
 				>
 					{archive ? (
-						<figure className="lg:sticky lg:top-28 lg:self-start">
+						<figure className="lg:sticky lg:top-40 lg:self-start">
 							<img
 								src={archive.photo.src}
 								width={archive.photo.width}

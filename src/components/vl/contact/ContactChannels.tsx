@@ -128,7 +128,7 @@ function Channel({
 			<span
 				className={cn(
 					"flex items-center gap-3",
-					primary ? "text-primary" : "text-muted-foreground",
+					primary ? "text-highlight" : "text-muted-foreground",
 				)}
 			>
 				{icon}
@@ -141,7 +141,7 @@ function Channel({
 				<span
 					className={cn(
 						"font-display leading-none break-all tabular-nums",
-						primary ? "text-4xl sm:text-5xl lg:text-6xl" : "text-2xl sm:text-3xl",
+						primary ? "text-3xl sm:text-4xl lg:text-[2.5rem]" : "text-2xl",
 					)}
 				>
 					{value}

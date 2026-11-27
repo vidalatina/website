@@ -8,6 +8,7 @@ export interface SiteContact {
 	phone: string;
 	phoneHref: string;
 	email: string;
+	instagramHandle: string;
 	instagramUrl: string;
 	facebookUrl: string;
 	youtubeUrl: string;
@@ -35,6 +36,20 @@ export const secondaryNav: NavItem[] = [
 	{ path: "/access", label: { ja: "アクセス", en: "Access" } },
 ];
 
+/**
+ * The row of buttons in the header, with the wording of Lenny's mockup. The footer repeats it, then adds the
+ * schedule and the first-visit page, which have no button of their own.
+ */
+export const siteMenu: NavItem[] = [
+	{ path: "/", label: { ja: "ホーム", en: "Home" } },
+	{ path: "/lessons", label: { ja: "レッスン", en: "Lessons" } },
+	{ path: "/events", label: { ja: "イベント", en: "Events" } },
+	{ path: "/venue-hire", label: { ja: "会場貸出", en: "Venue Hire" } },
+	{ path: "/about", label: { ja: "私たちについて", en: "About" } },
+	{ path: "/news", label: { ja: "ブログ", en: "Blog" } },
+	{ path: "/access", label: { ja: "アクセス・お問い合わせ", en: "Contact & Access" } },
+];
+
 /** The first link of the footer's list of pages. */
 export const homeNav: NavItem = { path: "/", label: { ja: "ホーム", en: "Home" } };
 
@@ -48,6 +63,15 @@ export const languageNames: Record<Lang, string> = { ja: "日本語", en: "Engli
 export const strings = {
 	ja: {
 		home: "Vida Latina ホーム",
+		brandTagline: "ラテンバー＆ダンススクール",
+		established: "EST. 2002",
+		switchShort: "Eng",
+		switchParen: "(English)",
+		facebookName: "Vida Latina on Facebook",
+		youtubeName: "YouTube Vida Latina Live",
+		breadcrumb: "現在地",
+		crumbHome: "HOME",
+		socialLinks: "SNSリンク",
 		skip: "本文へ移動",
 		primaryNav: "メインメニュー",
 		tonight: "今夜",
@@ -72,6 +96,15 @@ export const strings = {
 	},
 	en: {
 		home: "Vida Latina home",
+		brandTagline: "Latin Bar & Dance School",
+		established: "EST. 2002",
+		switchShort: "日本語",
+		switchParen: "(Japanese)",
+		facebookName: "Vida Latina on Facebook",
+		youtubeName: "YouTube Vida Latina Live",
+		breadcrumb: "Breadcrumb",
+		crumbHome: "HOME",
+		socialLinks: "Social media",
 		skip: "Skip to content",
 		primaryNav: "Main",
 		tonight: "Tonight",
@@ -98,3 +131,4 @@ export const strings = {
 
 editable("shell", strings);
 editable("nav", { primaryNav, secondaryNav, firstTime, homeNav });
+editable("menu", { siteMenu });

@@ -61,7 +61,7 @@ export function SendActions({
 					role="status"
 					className={cn(
 						"text-sm font-medium empty:hidden",
-						status === "failed" ? "text-destructive" : "text-primary",
+						status === "failed" ? "text-destructive" : "text-highlight",
 					)}
 				>
 					{status === "copied" ? s.copied : status === "failed" ? s.copyFailed : ""}
@@ -85,7 +85,7 @@ export function SendActions({
 				<span>{s.callPrefix}</span>
 				<a
 					href={contact.phoneHref}
-					className="inline-flex min-h-11 items-center font-medium underline decoration-1 underline-offset-4 hover:text-primary sm:min-h-0"
+					className="inline-flex min-h-11 items-center font-medium underline decoration-1 underline-offset-4 hover:text-highlight sm:min-h-0"
 				>
 					{contact.phone}
 				</a>

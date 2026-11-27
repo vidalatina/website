@@ -24,12 +24,19 @@ test("renders shadcn components with the Vida Latina theme", async () => {
 					</span>
 				))}
 			</div>
-			<div className="bg-wine rounded-xl p-6 font-display text-4xl">11.27 Fri</div>
+			<div data-testid="panel" className="bg-wine rounded-xl p-6 font-display text-4xl">11.27 Fri</div>
 		</div>,
 	);
 
 	const primary = screen.getByRole("button", { name: "Get tickets" });
 	await expect.element(primary).toBeVisible();
-	expect(getComputedStyle(document.body).colorScheme).toBe("dark");
+	// Light by default, as in Lenny's mockup: cream page, dark ink.
+	expect(getComputedStyle(document.documentElement).colorScheme).toBe("light");
+	expect(getComputedStyle(document.body).backgroundColor).toBe("rgb(253, 247, 236)");
+	expect(getComputedStyle(document.body).color).toBe("rgb(51, 32, 29)");
+	// A burgundy panel turns its text light without being told.
+	const panel = screen.getByTestId("panel").element() as HTMLElement;
+	expect(getComputedStyle(panel).backgroundColor).toBe("rgb(102, 0, 51)");
+	expect(getComputedStyle(panel).color).toBe("rgb(253, 243, 227)");
 	await page.screenshot({ path: "../../.screenshots/setup.png" });
 });

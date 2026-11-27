@@ -7,26 +7,36 @@
 @source "../site";
 @source "../pages";
 @source "../layouts/Site.astro";
+@source "../components/vl/home/styles.ts";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/inter";
-@import "@fontsource/instrument-serif/400.css";
-@import "@fontsource/instrument-serif/400-italic.css";
-@import "@fontsource/shippori-mincho/500.css";
+@import "@fontsource/shippori-mincho-b1/600.css";
+@import "@fontsource/shippori-mincho-b1/700.css";
+@import "@fontsource/shippori-mincho-b1/800.css";
 @import "@fontsource/zen-kaku-gothic-new/400.css";
 @import "@fontsource/zen-kaku-gothic-new/500.css";
 @import "@fontsource/zen-kaku-gothic-new/700.css";
+@import "@fontsource/zen-kaku-gothic-new/900.css";
 
-@custom-variant dark (&:is(.dark *));
+/* Light by default, dark when the device asks for it, as in Lenny's mockup. */
+@custom-variant dark (@media (prefers-color-scheme: dark));
 
 @theme inline {
     --font-heading: var(--font-sans);
-    --font-sans: 'Inter Variable', 'Zen Kaku Gothic New', sans-serif;
-    --font-display: 'Instrument Serif', 'Shippori Mincho', serif;
+    --font-sans: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+    --font-display: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif;
+    --font-wordmark: 'Times New Roman', Times, serif;
     --color-wine: var(--wine);
     --color-wine-deep: var(--wine-deep);
+    --color-wine-soft: var(--wine-soft);
     --color-cream: var(--cream);
     --color-gold: var(--gold);
+    --color-gold-soft: var(--gold-soft);
+    --color-on-wine: var(--on-wine);
+    --color-on-wine-muted: var(--on-wine-muted);
+    --color-on-gold: var(--on-gold);
+    --color-highlight: var(--highlight);
+    --color-paper: var(--card);
     --color-salsa: var(--style-salsa);
     --color-bachata: var(--style-bachata);
     --color-zouk: var(--style-zouk);
@@ -74,60 +84,153 @@
 }
 
 /*
-  Vida Latina theme: a night venue. Dark only.
-  Wine and cream come from their monthly calendars and the red curtain;
-  gold marks "tonight" and the booking actions and nothing else.
+  Vida Latina theme, from Lenny's mockup (research/muse-mockup/index.html): cream paper and dark ink by
+  default, a deep wine night when the device is in dark mode. The header, footer and panels are burgundy
+  in both. Gold fills the current page, the language button and the main actions.
+
+  `cream` is the contrast colour of the page, as it was in the dark-only design: light cream on the dark
+  page, burgundy on the light one. So `bg-cream text-background` is a panel that stands out in both modes,
+  and `text-cream` / `border-cream/40` read on the page in both. Burgundy panels (`bg-wine`,
+  `bg-wine-deep`) set their own light text below, so `text-cream` inside them stays light.
 */
-:root,
-.dark {
-    color-scheme: dark;
+:root {
+    color-scheme: light;
 
-    --wine: oklch(0.34 0.115 14);
-    --wine-deep: oklch(0.235 0.07 14);
-    --cream: oklch(0.945 0.025 85);
-    --gold: oklch(0.82 0.125 82);
+    /* The mockup's own values. */
+    --wine: #660033;
+    --wine-deep: #4d0026;
+    --wine-soft: #800040;
+    --berry: #8c1d4f;
+    --gold: #c79a3b;
+    --gold-soft: #e8cf9a;
+    --on-wine: #fdf3e3;
+    --on-wine-muted: #d9bfa4;
+    --on-gold: #3d0a14;
 
-    --background: oklch(0.155 0.028 14);
-    --foreground: var(--cream);
-    --card: oklch(0.205 0.042 14);
-    --card-foreground: var(--cream);
-    --popover: oklch(0.205 0.042 14);
-    --popover-foreground: var(--cream);
+    --background: #fdf7ec;
+    --foreground: #33201d;
+    --card: #fffdf8;
+    --card-foreground: #33201d;
+    --popover: #fffdf8;
+    --popover-foreground: #33201d;
     --primary: var(--gold);
-    --primary-foreground: oklch(0.2 0.045 30);
+    --primary-foreground: var(--on-gold);
     --secondary: var(--wine);
-    --secondary-foreground: var(--cream);
-    --muted: oklch(0.25 0.04 14);
-    --muted-foreground: oklch(0.775 0.03 70);
-    --accent: oklch(0.28 0.06 14);
-    --accent-foreground: var(--cream);
-    --destructive: oklch(0.72 0.19 25);
-    --border: oklch(0.945 0.025 85 / 14%);
-    --input: oklch(0.945 0.025 85 / 26%);
-    --ring: var(--gold);
-    --radius: 0.625rem;
+    --secondary-foreground: var(--on-wine);
+    --muted: #f7ecd7;
+    --muted-foreground: #6d554e;
+    --accent: #f7ecd7;
+    --accent-foreground: #33201d;
+    --destructive: #b3261e;
+    --border: #e5d3b8;
+    /* Darker than the mockup's line, so a field's edge reaches 3:1 against the page. */
+    --input: #a88a76;
+    /* Gold, as in the mockup, would be 2.9:1 on the cream page; on burgundy it is gold. */
+    --ring: var(--berry);
+    --radius: 0.875rem;
+    --shadow-card: 0 10px 30px rgba(67, 11, 22, 0.12);
+
+    --cream: var(--wine);
+    --highlight: var(--berry);
 
     /* One colour per dance style, for the dots and tags in the schedule. */
+    --style-salsa: oklch(0.56 0.17 35);
+    --style-bachata: oklch(0.55 0.17 350);
+    --style-zouk: oklch(0.52 0.14 285);
+    --style-kizomba: oklch(0.52 0.1 200);
+    --style-social: var(--gold);
+    --style-show: var(--wine);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --background: #221114;
+        --foreground: #f6ead6;
+        --card: #2e181c;
+        --card-foreground: #f6ead6;
+        --popover: #2e181c;
+        --popover-foreground: #f6ead6;
+        --muted: #2c161a;
+        --muted-foreground: #d8bfb0;
+        --accent: #2c161a;
+        --accent-foreground: #f6ead6;
+        --destructive: #ff8a80;
+        --border: #55303a;
+        --input: #8a6470;
+        --ring: var(--gold);
+        --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.45);
+        --cream: #f6ead6;
+        --highlight: var(--gold-soft);
+        --style-salsa: oklch(0.72 0.17 35);
+        --style-bachata: oklch(0.76 0.14 350);
+        --style-zouk: oklch(0.76 0.11 285);
+        --style-kizomba: oklch(0.78 0.11 190);
+        --style-show: #f6ead6;
+    }
+}
+
+/* A burgundy panel is a dark place in both modes: light text, gold accents. Its own background stays.
+   In the base layer, so a text colour utility on the panel still wins. */
+@layer base {
+.bg-wine,
+.bg-wine-deep,
+.bg-wine-soft {
+    color-scheme: dark;
+    color: var(--foreground);
+    --background: #2b0a14;
+    --foreground: var(--on-wine);
+    --card: #4d0026;
+    --card-foreground: var(--on-wine);
+    --muted: rgb(253 243 227 / 0.08);
+    --muted-foreground: #e3cdb4;
+    --border: rgb(253 243 227 / 0.22);
+    --input: rgb(253 243 227 / 0.45);
+    --ring: var(--gold);
+    --cream: var(--on-wine);
+    --highlight: var(--gold-soft);
     --style-salsa: oklch(0.72 0.17 35);
     --style-bachata: oklch(0.76 0.14 350);
     --style-zouk: oklch(0.76 0.11 285);
     --style-kizomba: oklch(0.78 0.11 190);
-    --style-social: var(--gold);
-    --style-show: var(--cream);
+    --style-show: var(--on-wine);
+}
+}
 
+/* On the light page a cream panel is burgundy: the same, except `cream` and `background` keep their roles. */
+@layer base {
+@media (prefers-color-scheme: light) {
+    .bg-cream {
+        color: var(--foreground);
+        --foreground: var(--on-wine);
+        --muted-foreground: #e3cdb4;
+        --border: rgb(253 243 227 / 0.22);
+        --ring: var(--gold);
+        --wine: var(--gold-soft);
+        --highlight: var(--gold-soft);
+        --style-salsa: oklch(0.72 0.17 35);
+        --style-bachata: oklch(0.76 0.14 350);
+        --style-zouk: oklch(0.76 0.11 285);
+        --style-kizomba: oklch(0.78 0.11 190);
+        --style-show: var(--on-wine);
+    }
+}
+}
+
+:root {
     --chart-1: var(--style-salsa);
     --chart-2: var(--style-bachata);
     --chart-3: var(--style-zouk);
     --chart-4: var(--gold);
     --chart-5: var(--wine);
     --sidebar: var(--card);
-    --sidebar-foreground: var(--cream);
+    --sidebar-foreground: var(--foreground);
     --sidebar-primary: var(--gold);
-    --sidebar-primary-foreground: oklch(0.2 0.045 30);
+    --sidebar-primary-foreground: var(--on-gold);
     --sidebar-accent: var(--accent);
-    --sidebar-accent-foreground: var(--cream);
+    --sidebar-accent-foreground: var(--foreground);
     --sidebar-border: var(--border);
-    --sidebar-ring: var(--gold);
+    --sidebar-ring: var(--ring);
 }
 
 @layer base {
@@ -136,9 +239,18 @@
   }
   html {
     @apply font-sans scroll-smooth;
+    /* In-page links land below the sticky header: two rows of pills on a wide screen, up to four on a phone. */
+    scroll-padding-top: 10rem;
+  }
+  @media (max-width: 640px) {
+    html {
+      scroll-padding-top: 19.5rem;
+    }
   }
   body {
     @apply bg-background text-foreground antialiased;
+    font-size: 16.5px;
+    line-height: 1.75;
   }
   /* Japanese sets tighter by default; give it room. */
   :lang(ja) {
@@ -154,13 +266,19 @@
 
 @utility font-display {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+/* The "VIDA LATINA" wordmark, set in Times as in the mockup. */
+@utility font-wordmark {
+  font-family: var(--font-wordmark);
+  letter-spacing: 0.14em;
 }
 
 /* Page gutter and width. Not named "container": the template owns that class. */
+/* Page gutter and width: the mockup's 1060px column with 20px gutters. Not named "container": Tailwind owns that. */
 @utility shell {
-  width: min(100% - 2.5rem, 76rem);
+  width: min(100% - 2.5rem, 1020px);
   margin-inline: auto;
 }
 
@@ -212,7 +330,7 @@
     margin-top: 0.4em;
   }
   .vl-prose blockquote {
-    border-inline-start: 3px solid color-mix(in oklab, var(--cream) 40%, transparent);
+    border-inline-start: 3px solid var(--gold);
     padding-inline-start: 1.1em;
     font-style: italic;
   }

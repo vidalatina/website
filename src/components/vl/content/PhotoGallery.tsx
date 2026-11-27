@@ -1,5 +1,6 @@
 import * as Lightbox from "@ramka/react/lightbox";
 import type { Lang, Photo } from "@/data/types";
+import { cn } from "@/lib/utils";
 import { PhotoViewer } from "./PhotoViewer";
 import { strings } from "./strings";
 
@@ -12,19 +13,20 @@ export interface PhotoGalleryProps {
 	limit?: number;
 	/** Morph the thumbnail into the viewer. Tests turn it off: the morph crashes headless Chromium inside the Vitest frame. */
 	morph?: boolean;
+	className?: string;
 }
 
 // Tiles keep the photo's own shape, held between 3:4 and 3:2 so one very tall or wide photo cannot dominate a column.
 const tileRatio = (p: Photo) => Math.min(1.5, Math.max(0.75, p.width / p.height));
 
-export function PhotoGallery({ lang, photos, title, id, limit = 12, morph = true }: PhotoGalleryProps) {
+export function PhotoGallery({ lang, photos, title, id, limit = 12, morph = true, className }: PhotoGalleryProps) {
 	const s = strings[lang];
 	const total = photos.length;
 	const shown = photos.slice(0, Math.max(1, limit));
 	const more = total - shown.length;
 
 	return (
-		<section id={id} lang={lang} aria-label={title ? undefined : s.galleryLabel} className="shell py-16 sm:py-24">
+		<section id={id} lang={lang} aria-label={title ? undefined : s.galleryLabel} className={cn("shell py-16 sm:py-24", className)}>
 			{title ? (
 				<h2 className="font-display mb-10 text-4xl leading-[1.05] text-balance sm:text-6xl">{title}</h2>
 			) : null}

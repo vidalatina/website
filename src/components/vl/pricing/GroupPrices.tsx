@@ -43,7 +43,7 @@ export function GroupPrices({ lang, rows, note, caption, className }: GroupPrice
 				className,
 			)}
 		>
-			<p id={noteId} className="font-display text-3xl leading-tight text-balance sm:text-4xl lg:sticky lg:top-28 lg:self-start">
+			<p id={noteId} className="font-display text-3xl leading-tight text-balance sm:text-4xl lg:sticky lg:top-40 lg:self-start">
 				{t(note, lang)}
 			</p>
 			<table className="w-full border-collapse text-left" aria-describedby={noteId}>

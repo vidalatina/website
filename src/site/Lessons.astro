@@ -169,7 +169,7 @@ const introPhoto = getPhoto(photoRoles.lesson[1] ?? photoRoles.lesson[0]);
 
 	<section id="request" class="shell scroll-mt-24 py-20 sm:py-28">
 		<div class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
-			<SectionHeading title={text.requestTitle} lead={text.requestLead} className="lg:sticky lg:top-28 lg:self-start" />
+			<SectionHeading title={text.requestTitle} lead={text.requestLead} className="lg:sticky lg:top-40 lg:self-start" />
 			<div>
 				<PrivateLessonForm client:visible lang={lang} contact={contactInfo} styles={formStyles} prices={formPrices} />
 			</div>

@@ -239,6 +239,41 @@ export const photos: Photo[] = [
 			en: "The building's rooftop at sunset, with wooden benches and tables and the Osaka skyline under an orange sky.",
 		},
 	},
+
+	// Photos for the new design (November 2026): Mio's VLNewWebsite folder, and Lenny's mockup
+	{
+		// VLNewWebsite IMG_3642.WEBP, the painting that opens Lenny's mockup
+		id: "hero-painting",
+		src: "/photos/hero-painting.jpg",
+		width: 1824,
+		height: 1376,
+		alt: {
+			ja: "奥のミラーウォールを背に、色とりどりのパーティーライトが映る木のダンスフロアでサルサを踊る何組ものカップル。左にグランドピアノ、右にバーカウンターのあるVida Latinaの店内を描いた絵。",
+			en: "A painting of the Vida Latina room: couples dancing salsa on the wooden floor under coloured party lights, the mirror wall behind them, the grand piano on the left and the bar on the right.",
+		},
+	},
+	{
+		// research/muse-mockup/assets/lessons-party-night.jpg: the photo in Lenny's mockup, which Mio did not send separately
+		id: "party-night-floor",
+		src: "/photos/party-night-floor.jpg",
+		width: 1206,
+		height: 506,
+		alt: {
+			ja: "パーティーの夜に踊る人たち。木のフロアでカップルが踊り、奥にバーカウンターが見えます。",
+			en: "People dancing on a party night: couples on the wooden floor, with the bar behind them.",
+		},
+	},
+	{
+		// VLNewWebsite 写真 2026-11-18 16 53 55.jpg
+		id: "room-stage-view",
+		src: "/photos/room-stage-view.jpg",
+		width: 1600,
+		height: 1200,
+		alt: {
+			ja: "赤いカーテンのステージを正面に見た店内。木のダンスフロア、左にグランドピアノ、右にカラフルな絵のバーカウンター、手前に丸テーブルと椅子。",
+			en: "The room facing the red-curtained stage: the wooden dance floor, the grand piano on the left, the painted bar on the right and round tables and chairs in front.",
+		},
+	},
 ];
 
 /** Event flyers from the current website, keyed by event. */
@@ -313,6 +348,46 @@ export const flyers: Record<string, Photo> = {
 			en: "Flyer calling for performers for Vida Latina's Open Stage, in English, with the details set over a red curtain.",
 		},
 	},
+	"w-osaka-vol-22": {
+		id: "w-osaka-vol-22",
+		src: "/flyers/w-osaka-vol-22.jpg",
+		width: 1080,
+		height: 1920,
+		alt: {
+			ja: "W大阪 サルサ&ラテンダンスナイト Vol.22のポスター。2026年12月11日（金）、W大阪リビングルーム。赤い光の中で踊るカップルのシルエット。",
+			en: "Poster for W Osaka Salsa & Latin Dance Night Vol.22, Friday 11 December 2026 in the Living Room at W Osaka, with a couple dancing in silhouette against red light.",
+		},
+	},
+	"moxy-vol-7": {
+		id: "moxy-vol-7",
+		src: "/flyers/moxy-vol-7.jpg",
+		width: 1206,
+		height: 1508,
+		alt: {
+			ja: "モクシー大阪本町「SALSA NIGHT」のポスター。12月18日（金）、初心者向けサルサ&バチャータレッスンとDJ Mioのサルサナイト。",
+			en: "Poster for Salsa Night at Moxy Osaka Honmachi on Friday 18 December: a beginner salsa and bachata lesson, then a salsa night with DJ Mio.",
+		},
+	},
+	"calendar-2026-11": {
+		id: "calendar-2026-11",
+		src: "/flyers/calendar-2026-11.jpg",
+		width: 1206,
+		height: 1507,
+		alt: {
+			ja: "Vida Latina 2026年11月のスケジュールカレンダー。レッスン、パーティー、W大阪、モクシー、ガブリエル・パラッチのピアノライブなど11月の全日程。",
+			en: "Vida Latina's schedule calendar for November 2026: every class, party, hotel night and the Gabriel Palatchi piano live.",
+		},
+	},
+	"calendar-2026-12": {
+		id: "calendar-2026-12",
+		src: "/flyers/calendar-2026-12.jpg",
+		width: 1485,
+		height: 1856,
+		alt: {
+			ja: "Vida Latina 2026年12月のスケジュールカレンダー。レッスン、パーティー、W大阪、モクシー、ジャズ・ブック・ラウンジ、パペットショー、Gozaloのライブ、大晦日パーティーなど12月の全日程。",
+			en: "Vida Latina's schedule calendar for December 2026: every class and party, the hotel nights, Jazz Book Lounge, the puppet show, Gozalo live and the New Year's Eve party.",
+		},
+	},
 	"venue-hire": {
 		id: "venue-hire",
 		src: "/flyers/venue-hire.jpg",
@@ -325,10 +400,19 @@ export const flyers: Record<string, Photo> = {
 	},
 };
 
+/** The printed schedule of each month ("2026-11"), shown beside the live calendar on the home page. */
+export const monthCalendars: Record<string, string> = {
+	"2026-11": "calendar-2026-11",
+	"2026-12": "calendar-2026-12",
+};
+
 /** Which photos to use where. */
 export const photoRoles: {
 	hero: string;
 	heroPortrait: string;
+	heroPainting: string;
+	partyNight: string;
+	roomView: string;
 	floor: string[];
 	lesson: string[];
 	room: string[];
@@ -339,6 +423,9 @@ export const photoRoles: {
 } = {
 	hero: "lenny-mio-salsa-studio",
 	heroPortrait: "lenny-mio-bachata-red-curtain",
+	heroPainting: "hero-painting",
+	partyNight: "party-night-floor",
+	roomView: "room-stage-view",
 	floor: ["floor-social-bar", "floor-social-couples", "floor-w-osaka-couples", "floor-moxy-honmachi"],
 	lesson: ["lesson-rueda-circle", "lesson-mio-teaching"],
 	room: ["room-stage-red-curtain", "room-stage-piano-concert", "room-bar-counter", "mio-grand-piano"],

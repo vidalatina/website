@@ -4,6 +4,7 @@ export const contactFixture: SiteContact = {
 	phone: "090-8574-3272",
 	phoneHref: "tel:+819085743272",
 	email: "vidalatinajapan@hotmail.com",
+	instagramHandle: "@vidalatinajapan",
 	instagramUrl: "https://www.instagram.com/vidalatinajapan/",
 	facebookUrl: "https://www.facebook.com/vidalatina.osaka.japan",
 	youtubeUrl: "https://www.youtube.com/@VidaLatinaLive",

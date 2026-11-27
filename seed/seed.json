@@ -999,6 +999,66 @@
 					"label": "Hotel hours",
 					"type": "string",
 					"searchable": true
+				},
+				{
+					"slug": "hero_line",
+					"label": "Hero line",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "schedule_title",
+					"label": "Schedule title",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "schedule_hint",
+					"label": "Schedule hint",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "schedule_page",
+					"label": "Schedule page",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "lessons_title",
+					"label": "Lessons title",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "lessons_link",
+					"label": "Lessons link",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "hotels_title",
+					"label": "Hotels title",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "first_points",
+					"label": "First points",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "first_link",
+					"label": "First link",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "contact_title",
+					"label": "Contact title",
+					"type": "string",
+					"searchable": true
 				}
 			]
 		},
@@ -6181,6 +6241,75 @@
 				}
 			},
 			{
+				"id": "photo-photos-hero-painting",
+				"slug": "photos-hero-painting",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Hero painting",
+					"alt": "奥のミラーウォールを背に、色とりどりのパーティーライトが映る木のダンスフロアでサルサを踊る何組ものカップル。左にグランドピアノ、右にバーカウンターのあるVida Latinaの店内を描いた絵。",
+					"key": "photos.hero-painting"
+				}
+			},
+			{
+				"id": "photo-photos-hero-painting-en",
+				"slug": "photos-hero-painting",
+				"locale": "en",
+				"translationOf": "photo-photos-hero-painting",
+				"status": "published",
+				"data": {
+					"name": "Hero painting",
+					"alt": "A painting of the Vida Latina room: couples dancing salsa on the wooden floor under coloured party lights, the mirror wall behind them, the grand piano on the left and the bar on the right.",
+					"key": "photos.hero-painting"
+				}
+			},
+			{
+				"id": "photo-photos-party-night-floor",
+				"slug": "photos-party-night-floor",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Party night floor",
+					"alt": "パーティーの夜に踊る人たち。木のフロアでカップルが踊り、奥にバーカウンターが見えます。",
+					"key": "photos.party-night-floor"
+				}
+			},
+			{
+				"id": "photo-photos-party-night-floor-en",
+				"slug": "photos-party-night-floor",
+				"locale": "en",
+				"translationOf": "photo-photos-party-night-floor",
+				"status": "published",
+				"data": {
+					"name": "Party night floor",
+					"alt": "People dancing on a party night: couples on the wooden floor, with the bar behind them.",
+					"key": "photos.party-night-floor"
+				}
+			},
+			{
+				"id": "photo-photos-room-stage-view",
+				"slug": "photos-room-stage-view",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Room stage view",
+					"alt": "赤いカーテンのステージを正面に見た店内。木のダンスフロア、左にグランドピアノ、右にカラフルな絵のバーカウンター、手前に丸テーブルと椅子。",
+					"key": "photos.room-stage-view"
+				}
+			},
+			{
+				"id": "photo-photos-room-stage-view-en",
+				"slug": "photos-room-stage-view",
+				"locale": "en",
+				"translationOf": "photo-photos-room-stage-view",
+				"status": "published",
+				"data": {
+					"name": "Room stage view",
+					"alt": "The room facing the red-curtained stage: the wooden dance floor, the grand piano on the left, the painted bar on the right and round tables and chairs in front.",
+					"key": "photos.room-stage-view"
+				}
+			},
+			{
 				"id": "photo-photos-gabriel-palatchi",
 				"slug": "photos-gabriel-palatchi",
 				"locale": "ja",
@@ -6342,6 +6471,98 @@
 				}
 			},
 			{
+				"id": "photo-photos-w-osaka-vol-22",
+				"slug": "photos-w-osaka-vol-22",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "W osaka vol 22",
+					"alt": "W大阪 サルサ&ラテンダンスナイト Vol.22のポスター。2026年12月11日（金）、W大阪リビングルーム。赤い光の中で踊るカップルのシルエット。",
+					"key": "photos.w-osaka-vol-22"
+				}
+			},
+			{
+				"id": "photo-photos-w-osaka-vol-22-en",
+				"slug": "photos-w-osaka-vol-22",
+				"locale": "en",
+				"translationOf": "photo-photos-w-osaka-vol-22",
+				"status": "published",
+				"data": {
+					"name": "W osaka vol 22",
+					"alt": "Poster for W Osaka Salsa & Latin Dance Night Vol.22, Friday 11 December 2026 in the Living Room at W Osaka, with a couple dancing in silhouette against red light.",
+					"key": "photos.w-osaka-vol-22"
+				}
+			},
+			{
+				"id": "photo-photos-moxy-vol-7",
+				"slug": "photos-moxy-vol-7",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Moxy vol 7",
+					"alt": "モクシー大阪本町「SALSA NIGHT」のポスター。12月18日（金）、初心者向けサルサ&バチャータレッスンとDJ Mioのサルサナイト。",
+					"key": "photos.moxy-vol-7"
+				}
+			},
+			{
+				"id": "photo-photos-moxy-vol-7-en",
+				"slug": "photos-moxy-vol-7",
+				"locale": "en",
+				"translationOf": "photo-photos-moxy-vol-7",
+				"status": "published",
+				"data": {
+					"name": "Moxy vol 7",
+					"alt": "Poster for Salsa Night at Moxy Osaka Honmachi on Friday 18 December: a beginner salsa and bachata lesson, then a salsa night with DJ Mio.",
+					"key": "photos.moxy-vol-7"
+				}
+			},
+			{
+				"id": "photo-photos-calendar-2026-11",
+				"slug": "photos-calendar-2026-11",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Calendar 2026 11",
+					"alt": "Vida Latina 2026年11月のスケジュールカレンダー。レッスン、パーティー、W大阪、モクシー、ガブリエル・パラッチのピアノライブなど11月の全日程。",
+					"key": "photos.calendar-2026-11"
+				}
+			},
+			{
+				"id": "photo-photos-calendar-2026-11-en",
+				"slug": "photos-calendar-2026-11",
+				"locale": "en",
+				"translationOf": "photo-photos-calendar-2026-11",
+				"status": "published",
+				"data": {
+					"name": "Calendar 2026 11",
+					"alt": "Vida Latina's schedule calendar for November 2026: every class, party, hotel night and the Gabriel Palatchi piano live.",
+					"key": "photos.calendar-2026-11"
+				}
+			},
+			{
+				"id": "photo-photos-calendar-2026-12",
+				"slug": "photos-calendar-2026-12",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Calendar 2026 12",
+					"alt": "Vida Latina 2026年12月のスケジュールカレンダー。レッスン、パーティー、W大阪、モクシー、ジャズ・ブック・ラウンジ、パペットショー、Gozaloのライブ、大晦日パーティーなど12月の全日程。",
+					"key": "photos.calendar-2026-12"
+				}
+			},
+			{
+				"id": "photo-photos-calendar-2026-12-en",
+				"slug": "photos-calendar-2026-12",
+				"locale": "en",
+				"translationOf": "photo-photos-calendar-2026-12",
+				"status": "published",
+				"data": {
+					"name": "Calendar 2026 12",
+					"alt": "Vida Latina's schedule calendar for December 2026: every class and party, the hotel nights, Jazz Book Lounge, the puppet show, Gozalo live and the New Year's Eve party.",
+					"key": "photos.calendar-2026-12"
+				}
+			},
+			{
 				"id": "photo-photos-venue-hire",
 				"slug": "photos-venue-hire",
 				"locale": "ja",
@@ -6417,7 +6638,17 @@
 					"w_osaka_body": "リビングルームで初心者向けサルサレッスン、そのあとDJパーティー。通常は第1金曜日です。",
 					"moxy_when": "第3金曜日",
 					"moxy_body": "ミオによる初心者向けのサルサとバチャータ、そのあとDJ Mioのパーティー。",
-					"hotel_hours": "19:00–23:00"
+					"hotel_hours": "19:00–23:00",
+					"hero_line": "ラテンバー＆ダンススクール｜阿波座",
+					"schedule_title": "今月のスケジュール",
+					"schedule_hint": "カレンダーをタップすると拡大表示されます。",
+					"schedule_page": "スケジュールのページを見る",
+					"lessons_title": "レッスン＆パーティー",
+					"lessons_link": "レッスン案内を見る",
+					"hotels_title": "ホテルイベント",
+					"first_points": "パートナー不要 ・ 経験不要",
+					"first_link": "はじめての方へのご案内",
+					"contact_title": "アクセス・お問い合わせ"
 				}
 			},
 			{
@@ -6472,7 +6703,17 @@
 					"w_osaka_body": "A beginner salsa lesson in the Living Room, then a DJ party. Usually the 1st Friday.",
 					"moxy_when": "3rd Friday",
 					"moxy_body": "Beginner salsa and bachata with Mio, then a party with DJ Mio.",
-					"hotel_hours": "19:00–23:00"
+					"hotel_hours": "19:00–23:00",
+					"hero_line": "Latin Bar & Dance School, Awaza, Osaka",
+					"schedule_title": "Monthly Schedule",
+					"schedule_hint": "Tap a calendar to enlarge it.",
+					"schedule_page": "Open the full schedule",
+					"lessons_title": "Lessons & Party",
+					"lessons_link": "See lessons",
+					"hotels_title": "Hotel Nights",
+					"first_points": "No partner needed · No experience needed",
+					"first_link": "Before your first visit",
+					"contact_title": "Contact & Access"
 				}
 			}
 		],
@@ -12017,6 +12258,52 @@
 				}
 			},
 			{
+				"id": "label-ui-home-cards-bookings",
+				"slug": "ui-home-cards-bookings",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "ご予約:",
+					"place": "Labels › Home cards › Bookings",
+					"key": "ui.homeCards.bookings"
+				}
+			},
+			{
+				"id": "label-ui-home-cards-bookings-en",
+				"slug": "ui-home-cards-bookings",
+				"locale": "en",
+				"translationOf": "label-ui-home-cards-bookings",
+				"status": "published",
+				"data": {
+					"text": "Bookings:",
+					"place": "Labels › Home cards › Bookings",
+					"key": "ui.homeCards.bookings"
+				}
+			},
+			{
+				"id": "label-ui-home-cards-enlarge",
+				"slug": "ui-home-cards-enlarge",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "タップで拡大表示",
+					"place": "Labels › Home cards › Enlarge",
+					"key": "ui.homeCards.enlarge"
+				}
+			},
+			{
+				"id": "label-ui-home-cards-enlarge-en",
+				"slug": "ui-home-cards-enlarge",
+				"locale": "en",
+				"translationOf": "label-ui-home-cards-enlarge",
+				"status": "published",
+				"data": {
+					"text": "Tap to enlarge",
+					"place": "Labels › Home cards › Enlarge",
+					"key": "ui.homeCards.enlarge"
+				}
+			},
+			{
 				"id": "label-ui-pricing-item",
 				"slug": "ui-pricing-item",
 				"locale": "ja",
@@ -13466,6 +13753,213 @@
 				}
 			},
 			{
+				"id": "label-ui-shell-brand-tagline",
+				"slug": "ui-shell-brand-tagline",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "ラテンバー＆ダンススクール",
+					"place": "Labels › Shell › Brand tagline",
+					"key": "ui.shell.brandTagline"
+				}
+			},
+			{
+				"id": "label-ui-shell-brand-tagline-en",
+				"slug": "ui-shell-brand-tagline",
+				"locale": "en",
+				"translationOf": "label-ui-shell-brand-tagline",
+				"status": "published",
+				"data": {
+					"text": "Latin Bar & Dance School",
+					"place": "Labels › Shell › Brand tagline",
+					"key": "ui.shell.brandTagline"
+				}
+			},
+			{
+				"id": "label-ui-shell-established",
+				"slug": "ui-shell-established",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "EST. 2002",
+					"place": "Labels › Shell › Established",
+					"key": "ui.shell.established"
+				}
+			},
+			{
+				"id": "label-ui-shell-established-en",
+				"slug": "ui-shell-established",
+				"locale": "en",
+				"translationOf": "label-ui-shell-established",
+				"status": "published",
+				"data": {
+					"text": "EST. 2002",
+					"place": "Labels › Shell › Established",
+					"key": "ui.shell.established"
+				}
+			},
+			{
+				"id": "label-ui-shell-switch-short",
+				"slug": "ui-shell-switch-short",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "Eng",
+					"place": "Labels › Shell › Switch short",
+					"key": "ui.shell.switchShort"
+				}
+			},
+			{
+				"id": "label-ui-shell-switch-short-en",
+				"slug": "ui-shell-switch-short",
+				"locale": "en",
+				"translationOf": "label-ui-shell-switch-short",
+				"status": "published",
+				"data": {
+					"text": "日本語",
+					"place": "Labels › Shell › Switch short",
+					"key": "ui.shell.switchShort"
+				}
+			},
+			{
+				"id": "label-ui-shell-switch-paren",
+				"slug": "ui-shell-switch-paren",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "(English)",
+					"place": "Labels › Shell › Switch paren",
+					"key": "ui.shell.switchParen"
+				}
+			},
+			{
+				"id": "label-ui-shell-switch-paren-en",
+				"slug": "ui-shell-switch-paren",
+				"locale": "en",
+				"translationOf": "label-ui-shell-switch-paren",
+				"status": "published",
+				"data": {
+					"text": "(Japanese)",
+					"place": "Labels › Shell › Switch paren",
+					"key": "ui.shell.switchParen"
+				}
+			},
+			{
+				"id": "label-ui-shell-facebook-name",
+				"slug": "ui-shell-facebook-name",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "Vida Latina on Facebook",
+					"place": "Labels › Shell › Facebook name",
+					"key": "ui.shell.facebookName"
+				}
+			},
+			{
+				"id": "label-ui-shell-facebook-name-en",
+				"slug": "ui-shell-facebook-name",
+				"locale": "en",
+				"translationOf": "label-ui-shell-facebook-name",
+				"status": "published",
+				"data": {
+					"text": "Vida Latina on Facebook",
+					"place": "Labels › Shell › Facebook name",
+					"key": "ui.shell.facebookName"
+				}
+			},
+			{
+				"id": "label-ui-shell-youtube-name",
+				"slug": "ui-shell-youtube-name",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "YouTube Vida Latina Live",
+					"place": "Labels › Shell › Youtube name",
+					"key": "ui.shell.youtubeName"
+				}
+			},
+			{
+				"id": "label-ui-shell-youtube-name-en",
+				"slug": "ui-shell-youtube-name",
+				"locale": "en",
+				"translationOf": "label-ui-shell-youtube-name",
+				"status": "published",
+				"data": {
+					"text": "YouTube Vida Latina Live",
+					"place": "Labels › Shell › Youtube name",
+					"key": "ui.shell.youtubeName"
+				}
+			},
+			{
+				"id": "label-ui-shell-breadcrumb",
+				"slug": "ui-shell-breadcrumb",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "現在地",
+					"place": "Labels › Shell › Breadcrumb",
+					"key": "ui.shell.breadcrumb"
+				}
+			},
+			{
+				"id": "label-ui-shell-breadcrumb-en",
+				"slug": "ui-shell-breadcrumb",
+				"locale": "en",
+				"translationOf": "label-ui-shell-breadcrumb",
+				"status": "published",
+				"data": {
+					"text": "Breadcrumb",
+					"place": "Labels › Shell › Breadcrumb",
+					"key": "ui.shell.breadcrumb"
+				}
+			},
+			{
+				"id": "label-ui-shell-crumb-home",
+				"slug": "ui-shell-crumb-home",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "HOME",
+					"place": "Labels › Shell › Crumb home",
+					"key": "ui.shell.crumbHome"
+				}
+			},
+			{
+				"id": "label-ui-shell-crumb-home-en",
+				"slug": "ui-shell-crumb-home",
+				"locale": "en",
+				"translationOf": "label-ui-shell-crumb-home",
+				"status": "published",
+				"data": {
+					"text": "HOME",
+					"place": "Labels › Shell › Crumb home",
+					"key": "ui.shell.crumbHome"
+				}
+			},
+			{
+				"id": "label-ui-shell-social-links",
+				"slug": "ui-shell-social-links",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "SNSリンク",
+					"place": "Labels › Shell › Social links",
+					"key": "ui.shell.socialLinks"
+				}
+			},
+			{
+				"id": "label-ui-shell-social-links-en",
+				"slug": "ui-shell-social-links",
+				"locale": "en",
+				"translationOf": "label-ui-shell-social-links",
+				"status": "published",
+				"data": {
+					"text": "Social media",
+					"place": "Labels › Shell › Social links",
+					"key": "ui.shell.socialLinks"
+				}
+			},
+			{
 				"id": "label-ui-shell-skip",
 				"slug": "ui-shell-skip",
 				"locale": "ja",
@@ -14130,6 +14624,167 @@
 					"text": "Home",
 					"place": "Labels › Nav › Home nav › Label",
 					"key": "ui.nav.homeNav.label"
+				}
+			},
+			{
+				"id": "label-ui-menu-site-menu-0-label",
+				"slug": "ui-menu-site-menu-0-label",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "ホーム",
+					"place": "Labels › Menu › Site menu › 0 › Label",
+					"key": "ui.menu.siteMenu.0.label"
+				}
+			},
+			{
+				"id": "label-ui-menu-site-menu-0-label-en",
+				"slug": "ui-menu-site-menu-0-label",
+				"locale": "en",
+				"translationOf": "label-ui-menu-site-menu-0-label",
+				"status": "published",
+				"data": {
+					"text": "Home",
+					"place": "Labels › Menu › Site menu › 0 › Label",
+					"key": "ui.menu.siteMenu.0.label"
+				}
+			},
+			{
+				"id": "label-ui-menu-site-menu-1-label",
+				"slug": "ui-menu-site-menu-1-label",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "レッスン",
+					"place": "Labels › Menu › Site menu › 1 › Label",
+					"key": "ui.menu.siteMenu.1.label"
+				}
+			},
+			{
+				"id": "label-ui-menu-site-menu-1-label-en",
+				"slug": "ui-menu-site-menu-1-label",
+				"locale": "en",
+				"translationOf": "label-ui-menu-site-menu-1-label",
+				"status": "published",
+				"data": {
+					"text": "Lessons",
+					"place": "Labels › Menu › Site menu › 1 › Label",
+					"key": "ui.menu.siteMenu.1.label"
+				}
+			},
+			{
+				"id": "label-ui-menu-site-menu-2-label",
+				"slug": "ui-menu-site-menu-2-label",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "イベント",
+					"place": "Labels › Menu › Site menu › 2 › Label",
+					"key": "ui.menu.siteMenu.2.label"
+				}
+			},
+			{
+				"id": "label-ui-menu-site-menu-2-label-en",
+				"slug": "ui-menu-site-menu-2-label",
+				"locale": "en",
+				"translationOf": "label-ui-menu-site-menu-2-label",
+				"status": "published",
+				"data": {
+					"text": "Events",
+					"place": "Labels › Menu › Site menu › 2 › Label",
+					"key": "ui.menu.siteMenu.2.label"
+				}
+			},
+			{
+				"id": "label-ui-menu-site-menu-3-label",
+				"slug": "ui-menu-site-menu-3-label",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "会場貸出",
+					"place": "Labels › Menu › Site menu › 3 › Label",
+					"key": "ui.menu.siteMenu.3.label"
+				}
+			},
+			{
+				"id": "label-ui-menu-site-menu-3-label-en",
+				"slug": "ui-menu-site-menu-3-label",
+				"locale": "en",
+				"translationOf": "label-ui-menu-site-menu-3-label",
+				"status": "published",
+				"data": {
+					"text": "Venue Hire",
+					"place": "Labels › Menu › Site menu › 3 › Label",
+					"key": "ui.menu.siteMenu.3.label"
+				}
+			},
+			{
+				"id": "label-ui-menu-site-menu-4-label",
+				"slug": "ui-menu-site-menu-4-label",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "私たちについて",
+					"place": "Labels › Menu › Site menu › 4 › Label",
+					"key": "ui.menu.siteMenu.4.label"
+				}
+			},
+			{
+				"id": "label-ui-menu-site-menu-4-label-en",
+				"slug": "ui-menu-site-menu-4-label",
+				"locale": "en",
+				"translationOf": "label-ui-menu-site-menu-4-label",
+				"status": "published",
+				"data": {
+					"text": "About",
+					"place": "Labels › Menu › Site menu › 4 › Label",
+					"key": "ui.menu.siteMenu.4.label"
+				}
+			},
+			{
+				"id": "label-ui-menu-site-menu-5-label",
+				"slug": "ui-menu-site-menu-5-label",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "ブログ",
+					"place": "Labels › Menu › Site menu › 5 › Label",
+					"key": "ui.menu.siteMenu.5.label"
+				}
+			},
+			{
+				"id": "label-ui-menu-site-menu-5-label-en",
+				"slug": "ui-menu-site-menu-5-label",
+				"locale": "en",
+				"translationOf": "label-ui-menu-site-menu-5-label",
+				"status": "published",
+				"data": {
+					"text": "Blog",
+					"place": "Labels › Menu › Site menu › 5 › Label",
+					"key": "ui.menu.siteMenu.5.label"
+				}
+			},
+			{
+				"id": "label-ui-menu-site-menu-6-label",
+				"slug": "ui-menu-site-menu-6-label",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "アクセス・お問い合わせ",
+					"place": "Labels › Menu › Site menu › 6 › Label",
+					"key": "ui.menu.siteMenu.6.label"
+				}
+			},
+			{
+				"id": "label-ui-menu-site-menu-6-label-en",
+				"slug": "ui-menu-site-menu-6-label",
+				"locale": "en",
+				"translationOf": "label-ui-menu-site-menu-6-label",
+				"status": "published",
+				"data": {
+					"text": "Contact & Access",
+					"place": "Labels › Menu › Site menu › 6 › Label",
+					"key": "ui.menu.siteMenu.6.label"
 				}
 			}
 		]

@@ -30,7 +30,7 @@ function PosterDate({ date, lang, size }: { date: string; lang: Lang; size: "her
 			<span
 				className={cn(
 					"font-display leading-[0.8] tabular-nums",
-					size === "hero" ? "text-[5.5rem] sm:text-[10rem] lg:text-[11.5rem] xl:text-[13rem]" : "text-6xl sm:text-7xl",
+					size === "hero" ? "text-[5.5rem] sm:text-[7.5rem] lg:text-[8.5rem]" : "text-6xl sm:text-7xl",
 				)}
 			>
 				{shortDate(date)}
@@ -162,7 +162,7 @@ export function TonightCard({
 			<div className="flex flex-col justify-between gap-3 p-5 sm:gap-8 sm:p-10 lg:p-12">
 				{/* On phones the kicker sits beside the date, to keep the whole night on one screen. */}
 				<div className="flex flex-row-reverse items-start justify-between gap-4 sm:contents">
-					<p className={cn("font-display text-2xl sm:text-4xl", isToday ? "text-primary" : "text-cream/80")}>
+					<p className={cn("font-display text-2xl sm:text-4xl", isToday ? "text-highlight" : "text-cream/80")}>
 						{kicker}
 					</p>
 					<PosterDate date={night.date} lang={lang} size="hero" />

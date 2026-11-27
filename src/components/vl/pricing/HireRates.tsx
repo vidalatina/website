@@ -31,7 +31,7 @@ export function HireRates({ lang, rates, note, className }: HireRatesProps) {
 	const str = s(lang);
 	return (
 		<div className={cn("bg-wine-deep flex flex-col gap-8 rounded-lg p-6 sm:p-10", className)}>
-			<dl className="grid gap-x-10 gap-y-8 sm:grid-cols-[repeat(auto-fit,minmax(12rem,1fr))]">
+			<dl className="grid gap-x-6 gap-y-8 sm:grid-cols-[repeat(auto-fit,minmax(11rem,1fr))]">
 				{rates.map((rate) => (
 					<div key={rate.id} className="flex flex-col gap-2">
 						<dt className="flex flex-col">
@@ -44,7 +44,7 @@ export function HireRates({ lang, rates, note, className }: HireRatesProps) {
 								lang={lang}
 								from={rate.from}
 								edit={rate.edit}
-								className="text-5xl leading-none sm:text-6xl"
+								className="text-4xl leading-none sm:text-[2.75rem]"
 							/>
 							{rate.note ? (
 								<span className="text-muted-foreground text-sm text-pretty">{t(rate.note, lang)}</span>

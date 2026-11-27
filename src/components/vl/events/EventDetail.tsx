@@ -84,7 +84,7 @@ export function EventDetail({
 				</p>
 
 				<aside className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-					<TicketPanel event={event} lang={lang} contact={contact} className="lg:sticky lg:top-24" />
+					<TicketPanel event={event} lang={lang} contact={contact} className="lg:sticky lg:top-40" />
 				</aside>
 
 				<div className="flex max-w-[38rem] flex-col gap-12 lg:col-start-1">

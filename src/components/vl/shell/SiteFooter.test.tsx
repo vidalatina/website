@@ -18,33 +18,34 @@ afterEach(async () => {
 
 test("footer lists contact channels and page links in English", async () => {
 	await page.viewport(1440, 900);
-	const screen = await render(<SiteFooter lang="en" altHref="/about" site={contactFixture} />);
+	const screen = await render(<SiteFooter lang="en" site={contactFixture} />);
 
 	await expect.element(screen.getByRole("link", { name: "090-8574-3272" })).toHaveAttribute("href", "tel:+819085743272");
 	await expect
 		.element(screen.getByRole("link", { name: "vidalatinajapan@hotmail.com" }))
 		.toHaveAttribute("href", "mailto:vidalatinajapan@hotmail.com");
-	await expect.element(screen.getByRole("link", { name: "Instagram" })).toHaveAttribute("href", contactFixture.instagramUrl);
-	await expect.element(screen.getByRole("link", { name: "Facebook" })).toHaveAttribute("href", contactFixture.facebookUrl);
-	await expect.element(screen.getByRole("link", { name: "YouTube" })).toHaveAttribute("href", contactFixture.youtubeUrl);
-	await expect.element(screen.getByRole("link", { name: "Open the map" })).toHaveAttribute("href", contactFixture.mapUrl);
+	await expect.element(screen.getByRole("link", { name: "@vidalatinajapan" })).toHaveAttribute("href", contactFixture.instagramUrl);
+	await expect.element(screen.getByRole("link", { name: "Vida Latina on Facebook" })).toHaveAttribute("href", contactFixture.facebookUrl);
+	await expect.element(screen.getByRole("link", { name: "YouTube Vida Latina Live" })).toHaveAttribute("href", contactFixture.youtubeUrl);
+	await expect.element(screen.getByText(contactFixture.address.en)).toBeVisible();
 
 	const nav = screen.getByRole("navigation", { name: "Footer" });
 	await expect.element(nav.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/en");
-	await expect.element(nav.getByRole("link", { name: "Rent the studio" })).toHaveAttribute("href", "/en/venue-hire");
+	await expect.element(nav.getByRole("link", { name: "Venue Hire" })).toHaveAttribute("href", "/en/venue-hire");
+	// The two pages without a header pill are reachable from here.
+	await expect.element(nav.getByRole("link", { name: "Schedule" })).toHaveAttribute("href", "/en/schedule");
 	await expect.element(nav.getByRole("link", { name: "First time?" })).toHaveAttribute("href", "/en/first-time");
-	await expect.element(screen.getByRole("link", { name: "日本語" })).toHaveAttribute("href", "/about");
 	await expect.element(screen.getByText("© Vida Latina Dance Co. Est. 2002")).toBeVisible();
 	await page.screenshot({ path: `${shots}/footer-en-desktop.png` });
 });
 
 test("footer in Japanese on a phone", async () => {
 	await page.viewport(390, 1400);
-	const screen = await render(<SiteFooter lang="ja" altHref="/en/access" site={contactFixture} />);
+	const screen = await render(<SiteFooter lang="ja" site={contactFixture} />);
 	const nav = screen.getByRole("navigation", { name: "フッターメニュー" });
 	await expect.element(nav.getByRole("link", { name: "ホーム" })).toHaveAttribute("href", "/");
-	await expect.element(nav.getByRole("link", { name: "アクセス" })).toHaveAttribute("href", "/access");
-	await expect.element(screen.getByRole("link", { name: "English" })).toHaveAttribute("href", "/en/access");
+	await expect.element(nav.getByRole("link", { name: "アクセス・お問い合わせ" })).toHaveAttribute("href", "/access");
+	await expect.element(nav.getByRole("link", { name: "はじめての方へ" })).toHaveAttribute("href", "/first-time");
 	await expect.element(screen.getByText(contactFixture.address.ja)).toBeVisible();
 	expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(390);
 	await page.screenshot({ path: `${shots}/footer-ja-phone.png`, element: screen.container.firstElementChild as HTMLElement });

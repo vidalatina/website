@@ -75,7 +75,7 @@ export function DayStrip({
 								!open && "text-muted-foreground bg-transparent",
 							)}
 						>
-							<span className={cn("text-xs font-medium", isToday && "text-primary")}>
+							<span className={cn("text-xs font-medium", isToday && "text-highlight")}>
 								{isToday ? s.today : weekday(night.date, lang)}
 							</span>
 							<span className="font-display text-3xl leading-none tabular-nums">{dayOfMonth(night.date)}</span>

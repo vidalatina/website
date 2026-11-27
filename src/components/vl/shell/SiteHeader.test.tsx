@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
-import { contactFixture } from "./fixtures";
 import { SiteHeader } from "./SiteHeader";
 
 const shots = "../../../../.screenshots/shell";
@@ -17,9 +16,9 @@ afterEach(async () => {
 function Page({ lang, path, alt }: { lang: "ja" | "en"; path: string; alt: string }) {
 	return (
 		<div lang={lang}>
-			<SiteHeader lang={lang} currentPath={path} altHref={alt} contact={contactFixture} />
+			<SiteHeader lang={lang} currentPath={path} altHref={alt} />
 			<div className="shell py-16">
-				<p className="font-display text-7xl">11.27 Fri</p>
+				<p className="font-display text-5xl">11.27 Fri</p>
 				<p className="text-muted-foreground mt-4 max-w-prose">
 					Zouk at 19:00, bachata at 20:00, then the floor is yours until 23:00.
 				</p>
@@ -28,96 +27,74 @@ function Page({ lang, path, alt }: { lang: "ja" | "en"; path: string; alt: strin
 	);
 }
 
-test("English header links live under /en and mark the current page", async () => {
+test("English header: the mockup's seven pills under /en, the current one marked", async () => {
 	await page.viewport(1440, 900);
 	const screen = await render(<Page lang="en" path="/events" alt="/events" />);
 	const nav = screen.getByRole("navigation", { name: "Main" });
 
 	const expected: [string, string][] = [
-		["Take a class", "/en/lessons"],
-		["What's on", "/en/events"],
-		["Rent the studio", "/en/venue-hire"],
-		["Schedule", "/en/schedule"],
+		["Home", "/en"],
+		["Lessons", "/en/lessons"],
+		["Events", "/en/events"],
+		["Venue Hire", "/en/venue-hire"],
 		["About", "/en/about"],
-		["Access", "/en/access"],
+		["Blog", "/en/news"],
+		["Contact & Access", "/en/access"],
 	];
-	for (const [name, path] of expected) {
-		await expect.element(nav.getByRole("link", { name, exact: true })).toHaveAttribute("href", path);
+	const links = nav.getByRole("link").elements();
+	expect(links).toHaveLength(expected.length);
+	for (const [i, [name, path]] of expected.entries()) {
+		// Each pill shows the Japanese name small under the English one.
+		expect(links[i]?.textContent?.startsWith(name)).toBe(true);
+		expect(links[i]?.getAttribute("href")).toBe(path);
 	}
-	await expect.element(nav.getByRole("link", { name: "What's on" })).toHaveAttribute("aria-current", "page");
-	await expect.element(nav.getByRole("link", { name: "Schedule" })).not.toHaveAttribute("aria-current");
+	expect(links[2]?.getAttribute("aria-current")).toBe("page");
+	expect(links[0]?.hasAttribute("aria-current")).toBe(false);
+	expect(getComputedStyle(links[2] as HTMLElement).backgroundColor).not.toBe(getComputedStyle(links[1] as HTMLElement).backgroundColor);
 
-	await expect.element(screen.getByRole("link", { name: "First time?" })).toHaveAttribute("href", "/en/first-time");
-	await expect
-		.element(screen.getByRole("link", { name: "Tonight's schedule" }))
-		.toHaveAttribute("href", "/en/schedule");
 	await expect.element(screen.getByRole("link", { name: "Vida Latina home" })).toHaveAttribute("href", "/en");
-
-	const switcher = screen.getByRole("group", { name: "Language" });
-	await expect.element(switcher.getByRole("link", { name: "日本語" })).toHaveAttribute("href", "/events");
+	const language = screen.getByRole("link", { name: "日本語 (Japanese)" });
+	await expect.element(language).toHaveAttribute("href", "/events");
+	await expect.element(language).toHaveAttribute("lang", "ja");
+	await expect.element(screen.getByText("EST. 2002")).toBeVisible();
 	await page.screenshot({ path: `${shots}/header-en-desktop.png` });
 });
 
-test("Japanese header links live at the root", async () => {
+test("Japanese header links live at the root; a page inside a section marks its pill", async () => {
 	await page.viewport(1024, 768);
 	const screen = await render(<Page lang="ja" path="/events/open-stage-4" alt="/en/events/open-stage-4" />);
 	const nav = screen.getByRole("navigation", { name: "メインメニュー" });
 
-	await expect.element(nav.getByRole("link", { name: "レッスン" })).toHaveAttribute("href", "/lessons");
-	await expect.element(nav.getByRole("link", { name: "イベント" })).toHaveAttribute("href", "/events");
-	await expect.element(nav.getByRole("link", { name: "貸切・レンタル" })).toHaveAttribute("href", "/venue-hire");
-	await expect.element(nav.getByRole("link", { name: "スケジュール" })).toHaveAttribute("href", "/schedule");
-	// An event page sits inside "What's on" without being that page.
+	await expect.element(nav.getByRole("link", { name: "ホーム" })).toHaveAttribute("href", "/");
+	await expect.element(nav.getByRole("link", { name: "会場貸出" })).toHaveAttribute("href", "/venue-hire");
+	await expect.element(nav.getByRole("link", { name: "ブログ" })).toHaveAttribute("href", "/news");
+	await expect.element(nav.getByRole("link", { name: "アクセス・お問い合わせ" })).toHaveAttribute("href", "/access");
 	await expect.element(nav.getByRole("link", { name: "イベント" })).toHaveAttribute("aria-current", "true");
-	await expect.element(screen.getByRole("link", { name: "今夜のスケジュール" })).toHaveTextContent("今夜");
-	await expect
-		.element(screen.getByRole("group", { name: "言語" }).getByRole("link", { name: "English" }))
-		.toHaveAttribute("href", "/en/events/open-stage-4");
+	// Home is not "inside" every page.
+	await expect.element(nav.getByRole("link", { name: "ホーム" })).not.toHaveAttribute("aria-current");
+	await expect.element(screen.getByRole("link", { name: "Eng (English)" })).toHaveAttribute("href", "/en/events/open-stage-4");
 	await page.screenshot({ path: `${shots}/header-ja-1024.png` });
 });
 
-test("phone menu opens from the keyboard and returns focus to its button", async () => {
-	await page.viewport(390, 844);
-	const screen = await render(<Page lang="en" path="/schedule" alt="/schedule" />);
-	await page.screenshot({ path: `${shots}/header-en-phone.png` });
-
-	const trigger = screen.getByRole("button", { name: "Open menu" });
-	await expect.element(trigger).toBeVisible();
-	const triggerEl = trigger.element() as HTMLElement;
-	triggerEl.focus();
-	await userEvent.keyboard("{Enter}");
-
-	const dialog = screen.getByRole("dialog");
-	await expect.element(dialog).toBeVisible();
-	expect(triggerEl.getAttribute("aria-expanded")).toBe("true");
-	await expect.element(dialog.getByRole("link", { name: "Take a class" })).toHaveAttribute("href", "/en/lessons");
-	await expect.element(dialog.getByRole("link", { name: "Schedule" })).toHaveAttribute("aria-current", "page");
-	await expect.element(dialog.getByRole("link", { name: "Call" })).toHaveAttribute("href", "tel:+819085743272");
-	await expect
-		.element(dialog.getByRole("link", { name: "Message us on Instagram" }))
-		.toHaveAttribute("href", "https://ig.me/m/vidalatinajapan");
-	await expect.element(dialog.getByRole("link", { name: "日本語" })).toHaveAttribute("href", "/schedule");
-	await new Promise((r) => setTimeout(r, 300));
-	await page.screenshot({ path: `${shots}/header-en-phone-menu.png` });
-
-	await userEvent.keyboard("{Escape}");
-	await expect.element(dialog).not.toBeInTheDocument();
-	await expect.poll(() => document.activeElement).toBe(triggerEl);
-
-	await userEvent.keyboard("{Enter}");
-	await expect.element(screen.getByRole("dialog")).toBeVisible();
-	await screen.getByRole("button", { name: "Close menu" }).click();
-	await expect.element(screen.getByRole("dialog")).not.toBeInTheDocument();
-	await expect.poll(() => document.activeElement).toBe(triggerEl);
-});
-
-test("Japanese phone menu", async () => {
+test("on a phone the pills wrap onto rows, as in the mockup, without a horizontal scroll", async () => {
 	await page.viewport(390, 844);
 	const screen = await render(<Page lang="ja" path="/" alt="/en" />);
+	const header = screen.container.querySelector("header") as HTMLElement;
+	const height = header.getBoundingClientRect().height;
+	// The mockup's header measures 297px at this width.
+	expect(height).toBeGreaterThan(250);
+	expect(height).toBeLessThan(340);
+	expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(390);
+	const pills = screen.getByRole("navigation").getByRole("link").elements();
+	for (const pill of pills) expect(pill.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
 	await page.screenshot({ path: `${shots}/header-ja-phone.png` });
-	await screen.getByRole("button", { name: "メニューを開く" }).click();
-	const dialog = screen.getByRole("dialog");
-	await expect.element(dialog.getByRole("link", { name: "はじめての方へ" })).toHaveAttribute("href", "/first-time");
-	await new Promise((r) => setTimeout(r, 300));
-	await page.screenshot({ path: `${shots}/header-ja-phone-menu.png` });
+});
+
+test("a pill shows a gold outline when focused from the keyboard", async () => {
+	const screen = await render(<Page lang="en" path="/" alt="/" />);
+	const pill = screen.getByRole("link", { name: /^Lessons/ }).element() as HTMLElement;
+	for (let i = 0; i < 6 && document.activeElement !== pill; i++) await userEvent.keyboard("{Tab}");
+	expect(document.activeElement).toBe(pill);
+	await expect.poll(() => getComputedStyle(pill).outlineStyle).toBe("solid");
+	expect(getComputedStyle(pill).outlineWidth).toBe("3px");
 });
