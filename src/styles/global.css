@@ -274,6 +274,15 @@
   letter-spacing: 0.14em;
 }
 
+/* Vertical padding for a button, pill or tag: `lift-3` is `py-3` with a little more below. Zen Kaku Gothic New
+   keeps more room above its letters than below, so a label centred by its line sits low; this centres what is seen. */
+@utility lift-* {
+  padding-top: --spacing(--value(number));
+  padding-top: --value([length]);
+  padding-bottom: calc(--spacing(--value(number)) + 0.14em);
+  padding-bottom: calc(--value([length]) + 0.14em);
+}
+
 /* Page gutter and width. Not named "container": the template owns that class. */
 /* Page gutter and width: the mockup's 1060px column with 20px gutters. Not named "container": Tailwind owns that. */
 @utility shell {

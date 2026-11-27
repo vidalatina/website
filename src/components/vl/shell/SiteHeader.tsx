@@ -61,7 +61,7 @@ export function SiteHeader({ lang, currentPath, altHref }: { lang: Lang; current
 							lang={other(lang)}
 							hrefLang={other(lang)}
 							className={cn(
-								"inline-flex min-h-11 flex-none items-center gap-1 rounded-full border-[1.5px] px-5 py-[9px] text-[15px] leading-[1.3] font-black no-underline shadow-[0_6px_16px_rgba(0,0,0,0.25)] max-[560px]:px-3.5 max-[560px]:py-2 max-[560px]:text-sm",
+								"inline-flex min-h-11 flex-none items-center gap-1 rounded-full border-[1.5px] px-5 lift-[9px] text-[15px] leading-[1.3] font-black no-underline shadow-[0_6px_16px_rgba(0,0,0,0.25)] max-[560px]:px-3.5 max-[560px]:lift-2 max-[560px]:text-sm",
 								lang === "ja"
 									? "bg-gold border-gold text-on-gold hover:bg-gold-soft hover:border-gold-soft"
 									: "border-on-wine bg-on-wine text-wine hover:bg-gold-soft hover:border-gold-soft",
@@ -85,7 +85,7 @@ export function SiteHeader({ lang, currentPath, altHref }: { lang: Lang; current
 										href={href(item.path, lang)}
 										aria-current={state}
 										className={cn(
-											"group/pill flex min-h-11 w-full flex-col items-center justify-center rounded-full border-[1.5px] border-on-wine/35 px-2.5 pt-2 pb-[7px] text-center text-[14.5px] leading-[1.25] font-bold text-on-wine no-underline transition-colors duration-150 hover:border-gold-soft motion-reduce:transition-none",
+											"group/pill flex min-h-11 w-full flex-col items-center justify-center rounded-full border-[1.5px] border-on-wine/35 px-2.5 lift-[7px] text-center text-[14.5px] leading-[1.25] font-bold text-on-wine no-underline transition-colors duration-150 hover:border-gold-soft motion-reduce:transition-none",
 											"aria-[current]:bg-gold aria-[current]:border-gold aria-[current]:text-on-gold",
 											goldFocus,
 										)}

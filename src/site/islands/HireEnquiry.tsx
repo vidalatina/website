@@ -50,7 +50,7 @@ export function HireEnquiry({ lang, contact, rates }: HireEnquiryProps) {
 					<TabsTrigger
 						key={value}
 						value={value}
-						className="data-active:bg-gold! data-active:text-on-gold! min-h-11 flex-1 rounded-full px-5 text-[14.5px] font-bold sm:flex-none"
+						className="data-active:bg-gold! data-active:text-on-gold! min-h-11 lift-0 flex-1 rounded-full px-5 text-[14.5px] font-bold sm:flex-none"
 					>
 						{s[value]}
 					</TabsTrigger>

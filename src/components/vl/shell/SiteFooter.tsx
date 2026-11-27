@@ -54,7 +54,7 @@ export function SiteFooter({ lang, site }: { lang: Lang; site: SiteContact }) {
 								<a
 									href={href(item.path, lang)}
 									className={cn(
-										"text-on-wine hover:border-gold-soft inline-flex min-h-10 items-center rounded-full border border-[rgba(232,207,154,0.5)] px-[18px] py-2 text-sm font-bold no-underline",
+										"text-on-wine hover:border-gold-soft inline-flex min-h-10 items-center rounded-full border border-[rgba(232,207,154,0.5)] px-[18px] lift-2 text-sm font-bold no-underline",
 										goldFocus,
 									)}
 								>

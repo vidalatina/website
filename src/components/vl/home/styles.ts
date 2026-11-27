@@ -12,10 +12,10 @@ export const button = cn(buttonVariants({ variant: "wine" }));
 export const goldButton = cn(buttonVariants());
 export const ghostButton = cn(buttonVariants({ variant: "line" }));
 
-export const tag = "bg-muted border-border text-foreground me-1.5 mb-2 inline-block rounded-full border px-[13px] py-1 text-[13.5px] font-bold";
+export const tag = "bg-muted border-border text-foreground me-1.5 mb-2 inline-block rounded-full border px-[13px] lift-1 text-[13.5px] font-bold";
 
-export const dateBadge = "bg-wine text-on-wine mb-2.5 inline-block rounded-lg px-3 py-1 text-[15px] font-black tracking-[0.04em]";
+export const dateBadge = "bg-wine text-on-wine mb-2.5 inline-block rounded-lg px-3 lift-1 text-[15px] font-black tracking-[0.04em]";
 
 /** "Tap to enlarge", over a photo that opens full size. */
 export const enlargeChip =
-	"pointer-events-none absolute z-[2] rounded-full bg-[rgba(43,5,12,0.82)] px-3 py-[5px] text-xs leading-normal font-bold tracking-[0.05em] text-[#fdf3e3] shadow-[0_4px_12px_rgba(0,0,0,0.3)]";
+	"pointer-events-none absolute z-[2] rounded-full bg-[rgba(43,5,12,0.82)] px-3 lift-[5px] text-xs leading-normal font-bold tracking-[0.05em] text-[#fdf3e3] shadow-[0_4px_12px_rgba(0,0,0,0.3)]";

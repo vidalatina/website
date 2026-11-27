@@ -60,7 +60,7 @@ export function SocialLinks({
 						href={url}
 						rel="noopener"
 						className={cn(
-							"inline-flex min-h-10 items-center gap-[7px] rounded-full py-1.5 ps-2.5 pe-3.5 text-[13.5px] leading-[1.3] font-bold no-underline [&>svg]:size-[21px] [&>svg]:flex-none",
+							"inline-flex min-h-10 items-center gap-[7px] rounded-full lift-1.5 ps-2.5 pe-3.5 text-[13.5px] leading-[1.3] font-bold no-underline [&>svg]:size-[21px] [&>svg]:flex-none",
 							tone === "page"
 								? "border-border bg-card text-foreground hover:border-gold hover:text-highlight border-[1.5px] shadow-[0_4px_14px_rgba(67,11,22,0.07)] [&>svg]:text-wine dark:[&>svg]:text-gold-soft"
 								: "text-on-wine hover:border-gold-soft hover:text-gold-soft border border-[rgba(232,207,154,0.55)] [&>svg]:text-gold-soft",
