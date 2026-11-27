@@ -40,6 +40,12 @@ export function HireSlideshow({ lang, photos, label, className }: HireSlideshowP
 	const s = strings[lang];
 	const [page, setPage] = useState(1);
 	const total = photos.length;
+	// A photo that starts downloading and decoding as it slides in makes the swipe stutter. The two photos to
+	// either side of the current one are fetched ahead, round the ends too; the rest wait.
+	const near = (index: number) => {
+		const gap = Math.abs(index + 1 - page);
+		return Math.min(gap, total - gap) <= 2;
+	};
 	return (
 		<Lightbox.Root awaitImageDecode={false} viewTransition={false} loop>
 			<Carousel
@@ -66,7 +72,8 @@ export function HireSlideshow({ lang, photos, label, className }: HireSlideshowP
 										width={photo.width}
 										height={photo.height}
 										alt={photo.alt[lang]}
-										loading={i === 0 ? undefined : "lazy"}
+										loading={near(i) ? "eager" : "lazy"}
+										decoding="async"
 										draggable={false}
 										className="size-full object-contain"
 									/>
