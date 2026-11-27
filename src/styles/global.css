@@ -10,13 +10,12 @@
 @source "../components/vl/home/styles.ts";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource/shippori-mincho-b1/600.css";
+/* One weight of the heading font and two of the text font. Japanese fonts come as about 120 small files
+   per weight and a page fetches the 15 to 25 it needs of each, so every extra weight is 15 to 25 more
+   requests. The browser draws medium with the regular file and black with the bold one. */
 @import "@fontsource/shippori-mincho-b1/700.css";
-@import "@fontsource/shippori-mincho-b1/800.css";
 @import "@fontsource/zen-kaku-gothic-new/400.css";
-@import "@fontsource/zen-kaku-gothic-new/500.css";
 @import "@fontsource/zen-kaku-gothic-new/700.css";
-@import "@fontsource/zen-kaku-gothic-new/900.css";
 
 /* Light by default, dark when the device asks for it, as in Lenny's mockup. */
 @custom-variant dark (@media (prefers-color-scheme: dark));
