@@ -154,9 +154,9 @@ const inlineLink =
 ---
 
 <Site lang={lang} path="/">
-	<!-- The opening picture, with the wordmark over it and the seal in the corner. Its height follows the
-	     screen's smallest height (svh): with vh it grew as a phone's address bar slid away, and the picture
-	     zoomed while scrolling. -->
+	<!-- The opening picture, with the wordmark over it and the seal in the corner. On a phone its
+	     height follows the screen's width, never its height: an in-app browser such as LINE's resizes the
+	     page as its bars slide away, and a height in vh (or svh) made the picture zoom while scrolling. -->
 	<div class="bg-wine-deep relative overflow-hidden">
 		<img
 			src={painting.src}
@@ -164,7 +164,7 @@ const inlineLink =
 			height={painting.height}
 			alt={t(painting.alt, lang)}
 			fetchpriority="high"
-			class="block h-[min(62svh,520px)] w-full object-cover opacity-[0.92] max-[640px]:origin-[50%_68%] max-[640px]:scale-[1.38] max-[640px]:object-[50%_72%]"
+			class="block h-[min(62svh,520px)] max-[640px]:h-[min(130vw,520px)] w-full object-cover opacity-[0.92] max-[640px]:origin-[50%_68%] max-[640px]:scale-[1.38] max-[640px]:object-[50%_72%]"
 		/>
 		<div
 			class="text-on-wine absolute inset-0 flex flex-col justify-end bg-[linear-gradient(to_top,rgba(43,5,12,0.88)_0%,rgba(43,5,12,0.45)_42%,rgba(43,5,12,0.05)_75%)]"
