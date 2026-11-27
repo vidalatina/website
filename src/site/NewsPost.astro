@@ -24,10 +24,13 @@ const { lang, slug, entry, isPreview } = Astro.props;
 const str = viewTexts.news[lang];
 
 const post = entry?.data as
-	| { title: string; summary?: string | null; body?: unknown; cover?: Parameters<typeof coverOf>[0]["cover"]; publishedAt?: Date | null; date?: Date | string | null; locale?: string }
+	| { title: string; summary?: string | null; body?: unknown; cover?: Parameters<typeof coverOf>[0]["cover"]; publishedAt?: Date | null; updatedAt?: Date | null; date?: Date | string | null; locale?: string }
 	| undefined;
 const cover = post ? coverOf({ cover: post.cover, title: post.title }) : undefined;
 const date = post ? dateOf(post) : undefined;
+const iso = (value?: Date | string | null) => (value ? new Date(value).toISOString() : undefined);
+// A draft shown through a preview link is not an article yet.
+const article = post && !isPreview ? { published: iso(post.publishedAt) ?? date, modified: iso(post.updatedAt) } : undefined;
 const accounts = {
 	instagramHandle: site.instagram.handle,
 	instagramUrl: site.instagram.url,
@@ -40,7 +43,7 @@ const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 
 {
 	entry && post ? (
-		<Site lang={lang} path={`/news/${slug}`} title={post.title} description={post.summary ?? undefined} image={cover?.src}>
+		<Site lang={lang} path={`/news/${slug}`} title={post.title} description={post.summary ?? undefined} image={cover?.src} article={article}>
 			{isPreview ? (
 				<p role="status" class="bg-cream text-background px-5 py-3 text-center text-sm font-medium">
 					{str.preview}

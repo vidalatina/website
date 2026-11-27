@@ -1,4 +1,5 @@
 ---
+import { questionData } from "@/lib/structured-data";
 import { viewTexts } from "@/data/view-texts";
 import { ZoomablePhoto } from "@/components/vl/content/PhotoViewer";
 import { PageHead } from "@/components/vl/events/PageHead";
@@ -51,7 +52,14 @@ const grid3 = "grid gap-[18px] min-[720px]:grid-cols-3";
 const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 ---
 
-<Site lang={lang} path="/first-time" title={t(c.headline, lang)} description={t(c.lead, lang)} image={photo.src}>
+<Site
+	lang={lang}
+	path="/first-time"
+	title={t(c.headline, lang)}
+	description={t(c.lead, lang)}
+	image={photo.src}
+	jsonLd={[questionData(groups.flatMap((group) => group.items))]}
+>
 	<PageHead
 		lang={lang}
 		title={t(c.headline, lang)}

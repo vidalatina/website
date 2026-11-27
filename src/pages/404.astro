@@ -1,5 +1,9 @@
 ---
 import NotFound from "../site/NotFound.astro";
+
+// An address under /en that leads nowhere gets the English page.
+// Astro shows this page in place of the one asked for, so the address asked for is the original one.
+const lang = /^\/en(\/|$)/.test(Astro.originPathname) ? "en" : "ja";
 ---
 
-<NotFound lang="ja" />
+<NotFound lang={lang} />

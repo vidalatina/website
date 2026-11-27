@@ -1,5 +1,4 @@
 import "../styles/global.css";
-import "../styles/fonts.css";
 
 declare global {
 	var __UI_SDK_STRICT__: boolean | undefined;

@@ -150,12 +150,21 @@ export function ZoomablePhoto({
 }: ZoomablePhotoProps) {
 	const s = strings[lang];
 	return (
-		<Lightbox.Root awaitImageDecode={false} viewTransition={viewTransition}>
+		<Lightbox.Root
+			awaitImageDecode={false}
+			viewTransition={viewTransition}
+			// As in the photo gallery: a picture that is partly off the screen (or under the top bar) is brought
+			// fully into view when it opens and closes, so it grows from and shrinks back to where it is seen.
+			scrollTriggerIntoView={[
+				{ type: "onOpenComplete", behavior: "instant", block: "nearest" },
+				{ type: "onClose", behavior: "instant", block: "nearest" },
+			]}
+		>
 			<Lightbox.Trigger
 				index={0}
 				aria-label={`${s.openPhoto}: ${photo.alt[lang]}`}
 				className={cn(
-					"focus-visible:ring-ring block w-full cursor-zoom-in overflow-hidden rounded-lg focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none",
+					"focus-visible:ring-ring block w-full scroll-my-4 cursor-zoom-in overflow-hidden rounded-lg focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none",
 					className,
 				)}
 			>

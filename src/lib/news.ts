@@ -12,6 +12,8 @@ export interface NewsItem {
 	cover?: { src: string; width: number; height: number; alt: string };
 	/** The language the post is written in, when it is not the page's. */
 	lang: Lang;
+	/** When the post last changed, as an ISO date and time. */
+	updated?: string;
 }
 
 export const newsCategories = ["announcement", "report"] as const;
@@ -29,6 +31,7 @@ interface NewsRecord {
 	summary?: string | null;
 	cover?: { src?: string; alt?: string; width?: number; height?: number; meta?: { storageKey?: unknown } } | null;
 	publishedAt?: Date | string | null;
+	updatedAt?: Date | string | null;
 	date?: Date | string | null;
 	category?: string | null;
 }
@@ -73,6 +76,7 @@ export async function loadNews(lang: Lang, limit = 50): Promise<NewsItem[]> {
 						category: categoryOf(record.category),
 						cover: coverOf(record),
 						lang: record.locale as Lang,
+						updated: record.updatedAt ? new Date(record.updatedAt).toISOString() : undefined,
 					},
 				];
 			})

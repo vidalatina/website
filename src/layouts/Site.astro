@@ -11,8 +11,8 @@ import type { SiteContact } from "@/components/vl/shell/strings";
 import { site } from "@/data/site";
 import type { Lang } from "@/data/types";
 import { href } from "@/lib/format";
+import { sharePicture, studioData } from "@/lib/structured-data";
 import "../styles/global.css";
-import fontsHref from "../styles/fonts.css?url";
 import bodyLatin from "@fontsource/zen-kaku-gothic-new/files/zen-kaku-gothic-new-latin-400-normal.woff2?url";
 import headingLatin from "@fontsource/shippori-mincho-b1/files/shippori-mincho-b1-latin-700-normal.woff2?url";
 
@@ -25,11 +25,17 @@ interface Props {
 	/** Share image: a site path such as "/photos/floor.jpg", or an absolute URL. */
 	image?: string;
 	booking?: { label: string; href: string; secondaryLabel?: string; secondaryHref?: string };
+	/** What search engines read about this page beyond the studio itself: an event, questions (see structured-data.ts). */
+	jsonLd?: object[];
+	/** A news post: when it was published and last changed, as ISO dates. Search engines then read it as an article. */
+	article?: { published?: string; modified?: string };
+	/** The "not found" page: it has no address of its own, so it names none and stays out of search engines. */
+	missing?: boolean;
 	/** Keeps the page out of search engines: for pages meant for the studio, not for visitors. */
 	noindex?: boolean;
 }
 
-const { lang, path, title, description, image, booking, noindex } = Astro.props;
+const { lang, path, title, description, image, booking, noindex, jsonLd = [], article, missing } = Astro.props;
 const otherLang: Lang = lang === "ja" ? "en" : "ja";
 const origin = Astro.url.origin;
 
@@ -37,7 +43,9 @@ const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site
 const metaDescription = description ?? site.description[lang];
 const canonical = `${origin}${href(path, lang)}`;
 const altHref = href(path, otherLang);
-const ogImage = image ? new URL(image, origin).href : undefined;
+// A page without a picture of its own is shared with the picture of the room.
+const ogImage = new URL(image ?? sharePicture, origin).href;
+const structured = [studioData(lang, origin), ...jsonLd].map((data) => JSON.stringify(data).replace(/</g, "\\u003c"));
 
 const contact: SiteContact = {
 	phone: site.phone,
@@ -59,12 +67,13 @@ const bar = booking ?? null;
 const pageCtx = createPublicPageContext({
 	Astro,
 	kind: "custom",
-	pageType: "website",
+	pageType: article ? "article" : "website",
 	title: fullTitle,
 	pageTitle: title ?? site.name,
 	description: metaDescription,
-	canonical,
+	canonical: missing ? undefined : canonical,
 	image: ogImage,
+	...(article ? { articleMeta: { publishedTime: article.published, modifiedTime: article.modified, author: site.name } } : {}),
 	seo: { ogImage },
 	siteName: site.name,
 });
@@ -102,10 +111,7 @@ const editableJson = editing
 		<meta name="color-scheme" content="light dark" />
 		<title>{fullTitle}</title>
 		{/* Preview deployments on workers.dev stay out of search results. */}
-		{noindex || Astro.url.hostname.endsWith(".workers.dev") ? <meta name="robots" content="noindex, nofollow" /> : null}
-		{/* The font list is large and is not needed to draw the page, so it loads without blocking it. */}
-		<link rel="stylesheet" href={fontsHref} media="print" onload="this.media='all'" />
-		<noscript><link rel="stylesheet" href={fontsHref} /></noscript>
+		{noindex || missing || Astro.url.hostname.endsWith(".workers.dev") ? <meta name="robots" content="noindex, nofollow" /> : null}
 		<link rel="preload" as="font" type="font/woff2" href={headingLatin} crossorigin />
 		<link rel="preload" as="font" type="font/woff2" href={bodyLatin} crossorigin />
 		{
@@ -118,24 +124,37 @@ const editableJson = editing
 		{/* A logo chosen under Settings › General replaces the seal wherever it is drawn. */}
 		{brand.logo ? <style is:inline set:html={`:root{--vl-logo:url(${JSON.stringify(brand.logo)})}`} /> : null}
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-		<link rel="alternate" hreflang="ja" href={`${origin}${href(path, "ja")}`} />
-		<link rel="alternate" hreflang="en" href={`${origin}${href(path, "en")}`} />
-		<link rel="alternate" hreflang="x-default" href={`${origin}${href(path, "ja")}`} />
+		{
+			missing ? null : (
+				<>
+				<link rel="alternate" hreflang="ja" href={`${origin}${href(path, "ja")}`} />
+				<link rel="alternate" hreflang="en" href={`${origin}${href(path, "en")}`} />
+				<link rel="alternate" hreflang="x-default" href={`${origin}${href(path, "ja")}`} />
+				</>
+			)
+		}
 		<meta property="og:locale" content={lang === "ja" ? "ja_JP" : "en_US"} />
 		<meta property="og:locale:alternate" content={lang === "ja" ? "en_US" : "ja_JP"} />
 		<EmDashHead page={pageCtx} />
+		{structured.map((data) => <script is:inline type="application/ld+json" set:html={data} />)}
 		{/* A link swaps the page in place instead of loading it afresh. An editor in edit mode gets a freshly
 		    loaded page each time: the script that marks the editable texts runs once per load. */}
 		{editing ? null : <ClientRouter />}
-		{/* A signed-in editor outside edit mode gets full loads too: EmDash's toolbar is put on the page once per
-		    load. Kept pages are the same for everyone, so this is decided in the browser, where EmDash leaves a mark. */}
+		{/* EmDash puts its "Edit" button on the page with a script that runs once per load. After a swap the
+		    button is gone with the old page, so the script is run again for a signed-in editor. */}
 		<script is:inline>
-			try {
-				if (localStorage.getItem("emdash-editor")) {
-					var swap = document.querySelector('meta[name="astro-view-transitions-enabled"]');
-					if (swap) swap.remove();
-				}
-			} catch (e) {}
+			var loaded = false;
+			document.addEventListener("astro:page-load", function () {
+				// The first time is the load itself, where EmDash's script has just run.
+				if (!loaded) return void (loaded = true);
+				if (document.getElementById("emdash-toolbar-bootstrap") || document.getElementById("emdash-toolbar")) return;
+				document.querySelectorAll("body script:not([src]):not([type])").forEach(function (old) {
+					if (old.textContent.indexOf("emdash-toolbar-bootstrap") < 0) return;
+					var fresh = document.createElement("script");
+					fresh.textContent = old.textContent;
+					old.replaceWith(fresh);
+				});
+			});
 		</script>
 	</head>
 	<body class="flex min-h-dvh flex-col">

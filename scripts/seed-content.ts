@@ -57,7 +57,7 @@ const eventsCollection = {
 	slug: "events",
 	label: "Events",
 	labelSingular: "Event",
-	description: "イベント。日本語で作成し、右の「Translations」から英語版を追加します。 / Special events. Write in Japanese, then add English from the Translations panel.",
+	description: "イベント。日本語で作成し、右の「Translations」から英語版を追加します。 / Special events. Write in Japanese, then add English from the Translations panel. Japanese and English are separate entries: when a date, time or price changes, change both and publish each.",
 	icon: "calendar",
 	urlPattern: "/events/{slug}",
 	supports: ["drafts", "revisions", "preview", "scheduling", "search"],
@@ -202,7 +202,7 @@ const changesCollection = {
 	label: "Calendar changes",
 	labelSingular: "Calendar change",
 	description:
-		"いつもと違う日を登録します。closed = お休み、private = 貸切、usual = いつもどおり(お知らせだけ表示)、studio = ホテルの金曜日をスタジオで開催、w-osaka / moxy = その日をホテルで開催。 / One-off changes to a date. closed = closed, private = private booking, usual = the usual night with a note, studio = a studio night on a hotel Friday, w-osaka / moxy = a hotel night on that date.",
+		"いつもと違う日を登録します。closed = お休み、private = 貸切、usual = いつもどおり(お知らせだけ表示)、studio = ホテルの金曜日をスタジオで開催、w-osaka / moxy = その日をホテルで開催。 / One-off changes to a date. closed = closed, private = private booking, usual = the usual night with a note, studio = a studio night on a hotel Friday, w-osaka / moxy = a hotel night on that date. The note has a Japanese and an English field: fill both.",
 	icon: "calendar-x",
 	supports: ["drafts", "revisions"],
 	titleField: "note_ja",
@@ -230,7 +230,7 @@ const regularCollection = {
 	label: "Weekly schedule",
 	labelSingular: "Regular night",
 	description:
-		"毎週のレッスンとパーティーです。曜日と第何週かで決まります。登録のない曜日は定休日になります。料金は Prices の一覧から選びます。 / The classes and parties that come back every week, by weekday and week of the month. A weekday with no entry is closed. Prices are picked from the Prices list.",
+		"毎週のレッスンとパーティーです。曜日と第何週かで決まります。登録のない曜日は定休日になります。料金は Prices の一覧から選びます。 / The classes and parties that come back every week, by weekday and week of the month. A weekday with no entry is closed. Prices are picked from the Prices list. Each name has a Japanese and an English field: fill both.",
 	icon: "calendar-dots",
 	supports: ["drafts", "revisions"],
 	titleField: "title_ja",
@@ -292,7 +292,7 @@ const pricesCollection = {
 	label: "Prices",
 	labelSingular: "Price",
 	description:
-		"サイトに表示する料金です。文章の中に書かれた金額は Page texts と FAQ で直してください。 / The prices shown on the site. Amounts written inside sentences are changed under Page texts and FAQ.",
+		"サイトに表示する料金です。文章の中に書かれた金額は Page texts と FAQ で直してください。 / The prices shown on the site. Amounts written inside sentences are changed under Page texts and FAQ. One entry per price, with a Japanese and an English field for each text: fill both. Do not add or remove entries: the pages pick each price by its slug.",
 	icon: "currency-jpy",
 	supports: ["drafts", "revisions", "search"],
 	titleField: "name_ja",
@@ -314,7 +314,7 @@ const faqCollection = {
 	label: "FAQ",
 	labelSingular: "Question",
 	description:
-		"よくある質問。「はじめての方へ」のページに出ます。セクションで見出しが決まります: first-visit = はじめての方、classes = レッスン。 / Questions and answers, shown on the First time page. The section decides the heading one sits under: first-visit or classes.",
+		"よくある質問。「はじめての方へ」のページに出ます。セクションで見出しが決まります: first-visit = はじめての方、classes = レッスン。 / Questions and answers, shown on the First time page. The section decides the heading one sits under: first-visit or classes. One entry per question, with a Japanese and an English field for the question and the answer: fill both.",
 	icon: "question",
 	supports: ["drafts", "revisions", "search"],
 	titleField: "question_ja",
@@ -337,8 +337,8 @@ const pageCollections = registry.forms.map((form, index) => ({
 	labelSingular: form.label,
 	description:
 		form.page === "site"
-			? "いくつかのページで使う文章です。英語は右の Translations から EN を開きます。 / Texts used on several pages. For English, open EN under Translations on the right."
-			: "このページの文章です。サイトのページ上で文章をクリックして書きかえることもできます。英語は右の Translations から EN を開きます。 / The texts of this page. You can also click a text on the site's page and type over it. For English, open EN under Translations on the right.",
+			? "いくつかのページで使う文章です。英語は右の Translations から EN を開きます。 / Texts used on several pages. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. Do not add or remove entries."
+			: "このページの文章です。サイトのページ上で文章をクリックして書きかえることもできます。英語は右の Translations から EN を開きます。 / The texts of this page. You can also click a text on the site's page and type over it. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. A list (steps, bullets) is shared by both entries and holds both languages in each row. Do not add or remove entries.",
 	icon: "file-text",
 	group: "Pages",
 	urlPattern: "/{slug}",
@@ -419,7 +419,7 @@ const photosCollection = {
 	label: "Photos",
 	labelSingular: "Photo",
 	description:
-		"サイトで使っている写真です。「Photo」に画像を入れると、その写真に入れかわります。空欄にすると、もとの写真に戻ります。 / The photos the site uses. Put an image under Photo to replace one; clear it to go back to the original.",
+		"サイトで使っている写真です。「Photo」に画像を入れると、その写真に入れかわります。空欄にすると、もとの写真に戻ります。 / The photos the site uses. Put an image under Photo to replace one; clear it to go back to the original. The description of a photo (alt text) has a Japanese and an English field. Do not add or remove entries: the pages pick each photo by its slug.",
 	icon: "image",
 	supports: ["drafts", "revisions", "search"],
 	titleField: "name",
@@ -437,7 +437,7 @@ const detailsCollection = {
 	label: "Contact details",
 	labelSingular: "Detail",
 	description:
-		"電話番号、メール、地図のリンクなど。日本語と英語で共通です。SNSのアカウントは Settings › Social で設定します。 / Phone, email and the map link, the same in both languages. Social accounts are under Settings › Social.",
+		"電話番号、メール、地図のリンクなど。日本語と英語で共通です。SNSのアカウントは Settings › Social で設定します。 / Phone, email and the map link, the same in both languages. Social accounts are under Settings › Social. Do not add or remove entries: the site picks each detail by its slug.",
 	icon: "address-book",
 	supports: ["revisions"],
 	titleField: "name",

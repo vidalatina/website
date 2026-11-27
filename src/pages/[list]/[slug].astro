@@ -9,6 +9,8 @@ const { list = "", slug = "" } = Astro.params;
 const path = whereShown(list, slug);
 if (path) return Astro.redirect(href(path, "ja"), 302);
 Astro.response.status = 404;
+// An unknown address one level under /en lands here too, with "en" as the list.
+const lang = list === "en" ? "en" : "ja";
 ---
 
-<NotFound lang="ja" />
+<NotFound lang={lang} />
