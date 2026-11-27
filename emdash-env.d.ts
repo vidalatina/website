@@ -35,7 +35,8 @@ export interface RegularNight {
   id: string;
   slug: string | null;
   status: string;
-  title: string;
+  title_ja: string;
+  title_en?: string;
   weekday: "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday" | "monday";
   weeks?: ("1" | "2" | "3" | "4" | "5")[];
   venue: "studio" | "w-osaka" | "moxy-honmachi";
@@ -43,7 +44,8 @@ export interface RegularNight {
   slots?: unknown;
   price_group: "bar-time" | "two-classes" | "one-class" | "w-osaka" | "moxy" | "none";
   booking: "walk-in" | "recommended" | "required";
-  note?: string;
+  note_ja?: string;
+  note_en?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -56,7 +58,8 @@ export interface CalendarChange {
   id: string;
   slug: string | null;
   status: string;
-  note: string;
+  note_ja: string;
+  note_en?: string;
   date: string;
   change: "closed" | "private" | "usual" | "studio" | "w-osaka" | "moxy";
   volume?: number;
@@ -72,9 +75,11 @@ export interface Price {
   id: string;
   slug: string | null;
   status: string;
-  name: string;
+  name_ja: string;
+  name_en?: string;
   amount: number;
-  note?: string;
+  note_ja?: string;
+  note_en?: string;
   page?: "home" | "schedule" | "lessons" | "events" | "rental" | "about" | "access" | "first-time" | "site";
   place?: string;
   key: string;
@@ -90,8 +95,10 @@ export interface Faq {
   id: string;
   slug: string | null;
   status: string;
-  question: string;
-  answer: string;
+  question_ja: string;
+  question_en?: string;
+  answer_ja: string;
+  answer_en?: string;
   section: "first-visit" | "classes" | "events" | "venue-hire";
   order?: number;
   createdAt: Date;
@@ -108,7 +115,8 @@ export interface Photo {
   status: string;
   name: string;
   image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  alt?: string;
+  alt_ja?: string;
+  alt_en?: string;
   key: string;
   createdAt: Date;
   updatedAt: Date;
@@ -124,10 +132,10 @@ export interface New {
   status: string;
   title: string;
   cover?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  summary?: string;
-  body?: PortableTextBlock[];
   category?: "announcement" | "report";
   date?: string;
+  summary?: string;
+  body?: PortableTextBlock[];
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -217,6 +225,7 @@ export interface PageSchedule {
   group_prices_moxy_title?: string;
   title?: string;
   lead?: string;
+  calendar_title?: string;
   legend?: string;
   prices_title?: string;
   prices_lead?: string;
@@ -226,7 +235,6 @@ export interface PageSchedule {
   lessons_link?: string;
   prices_note?: string;
   prices_caption?: string;
-  calendar_title?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -253,6 +261,7 @@ export interface PageLesson {
   private_lesson_reasons?: unknown;
   private_lesson_terms?: unknown;
   private_styles?: unknown;
+  taught_by?: string;
   no_booking_title?: string;
   no_booking_body?: string;
   schedule?: string;
@@ -271,7 +280,6 @@ export interface PageLesson {
   caption?: string;
   hotel_note?: string;
   hotel_caption?: string;
-  taught_by?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -297,6 +305,7 @@ export interface PageEvent {
   events_recurring_formats_hotel_nights_title?: string;
   events_recurring_formats_hotel_nights_description?: string;
   list_title?: string;
+  special_title?: string;
   formats_title?: string;
   formats_lead?: string;
   cta_title?: string;
@@ -308,7 +317,6 @@ export interface PageEvent {
   w_osaka_dress?: string;
   moxy_title?: string;
   moxy_when?: string;
-  special_title?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -326,6 +334,8 @@ export interface PageRental {
   enquire_title?: string;
   enquire_body?: string;
   enquire_checklist?: unknown;
+  facilities_note?: string;
+  rules?: unknown;
   hire_equipment?: unknown;
   hire_rates_notes?: unknown;
   hire_specs_main_room_label?: string;
@@ -368,8 +378,6 @@ export interface PageRental {
   standing_count?: string;
   standing_note?: string;
   party_styles?: string;
-  facilities_note?: string;
-  rules?: unknown;
   rules_title?: string;
   slideshow_label?: string;
   cash_only?: string;
@@ -388,6 +396,11 @@ export interface PageAbout {
   status: string;
   title?: string;
   story?: unknown;
+  instructors_title?: string;
+  instructors_name?: string;
+  instructors_roles?: string;
+  instructors_bio?: unknown;
+  instructors_note?: string;
   mission_title?: string;
   mission_body?: string;
   team_title?: string;
@@ -426,11 +439,6 @@ export interface PageAbout {
   cta_primary?: string;
   cta_secondary?: string;
   studio?: string;
-  instructors_title?: string;
-  instructors_name?: string;
-  instructors_roles?: string;
-  instructors_bio?: unknown;
-  instructors_note?: string;
   about_title?: string;
   createdAt: Date;
   updatedAt: Date;
@@ -531,6 +539,10 @@ export interface PageSite {
   back?: string;
   home_title?: string;
   all?: string;
+  categories?: string;
+  showing_category?: string;
+  category_announcement?: string;
+  category_report?: string;
   other_language?: string;
   preview?: string;
   list_title?: string;
@@ -543,10 +555,6 @@ export interface PageSite {
   showing_month?: string;
   showing_search?: string;
   no_match?: string;
-  categories?: string;
-  showing_category?: string;
-  category_announcement?: string;
-  category_report?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -561,21 +569,6 @@ export interface Detail {
   status: string;
   name: string;
   value: string;
-  key: string;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
-export interface Label {
-  id: string;
-  slug: string | null;
-  status: string;
-  text: string;
-  place?: string;
   key: string;
   createdAt: Date;
   updatedAt: Date;
@@ -604,6 +597,5 @@ declare module "emdash" {
     page_first_time: PageFirstTime;
     page_site: PageSite;
     details: Detail;
-    labels: Label;
   }
 }

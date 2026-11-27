@@ -1,5 +1,5 @@
 ---
-import { getBranding, getChangedLabels, getEditables, getEntryIds, getPhotoEntries } from "@/content/sync";
+import { getBranding, getEditables, getEntryIds, getPhotoEntries } from "@/content/sync";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import { BookingBar, BookingBarSpacer } from "@/components/vl/shell/BookingBar";
@@ -67,8 +67,6 @@ const pageCtx = createPublicPageContext({
 	siteName: site.name,
 });
 const brand = getBranding();
-const changedLabels = getChangedLabels();
-const labelsJson = Object.keys(changedLabels).length ? JSON.stringify(changedLabels).replace(/</g, "\\u003c") : "";
 // A signed-in editor in edit mode gets the list of texts that can be changed by clicking them.
 const editing = !!Astro.locals.user && Astro.cookies.get("emdash-edit-mode")?.value === "true";
 // The same words can be two entries ("Coming up" on the home page and on the events page). The page's own
@@ -84,7 +82,7 @@ const pendingRefs = editing
 			JSON.stringify({ collection: e.collection, id: e.id, status: "published", hasDraft: true }),
 		)
 	: [];
-// What the footer shows: labels, contact details, and the texts of the whole site and of the access page.
+// What the footer shows: contact details, and the texts of the whole site and of the access page.
 const isShared = (page?: string) => !page || page === "site" || page === "access";
 const editableJson = editing
 	? JSON.stringify(
@@ -120,8 +118,6 @@ const editableJson = editing
 		<link rel="alternate" hreflang="x-default" href={`${origin}${href(path, "ja")}`} />
 		<meta property="og:locale" content={lang === "ja" ? "ja_JP" : "en_US"} />
 		<meta property="og:locale:alternate" content={lang === "ja" ? "en_US" : "ja_JP"} />
-		{/* Labels changed in the dashboard, handed to the components before they load in the browser. */}
-		{labelsJson ? <script is:inline set:html={`window.__VL_UI__=${labelsJson}`} /> : null}
 		<EmDashHead page={pageCtx} />
 	</head>
 	<body class="flex min-h-dvh flex-col">

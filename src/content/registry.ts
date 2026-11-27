@@ -1,21 +1,13 @@
 /**
- * Everything on the site that can be changed from the dashboard, apart from events:
- * texts (a sentence in two languages), prices and a few contact details.
+ * Everything on the site that can be changed from the dashboard, apart from events and news:
+ * texts (a sentence in two languages), prices, photos and a few contact details. The short labels
+ * inside the components (the `strings.ts` files under `src/components/vl/`) are not: they change in the code.
  *
  * The wording in `src/data/` is the starting content. The registry walks those modules and gives
  * each editable value a stable key. `scripts/seed-content.ts` writes one dashboard entry per key,
  * and `applyContent()` puts the values saved in the dashboard back into the same objects, so the
  * pages keep reading `copy`, `site`, `tiers` and the rest as before.
  */
-// Imported for their side effect: each registers its labels with `editable()`.
-import "@/components/vl/contact/strings";
-import "@/components/vl/content/strings";
-import "@/components/vl/events/strings";
-import "@/components/vl/home/strings";
-import "@/components/vl/pricing/strings";
-import "@/components/vl/schedule/strings";
-import "@/components/vl/shell/strings";
-import { isTable, setUi, uiRoots } from "@/content/ui";
 import { copy } from "@/data/copy";
 import { recurringFormats } from "@/data/events";
 import { faq } from "@/data/faq";
@@ -47,15 +39,17 @@ interface Leaf {
 }
 
 export interface TextLeaf extends Leaf {
-	/** For a label: the slug of its dashboard entry. Two keys that would give the same slug get a number. */
-	slug: string;
-	/** For a page text: its field in the page's form. */
-	field?: string;
+	/** Its field in the page's form, which has one entry per language. */
+	field: string;
 	initial: L10n;
 	set: (value: L10n) => void;
 }
 
-/** One column of a list's rows. A shared column (a time, a year) is not a sentence to translate. */
+/**
+ * One column of a list's rows. A shared column (a time, a year) is not a sentence to translate and is
+ * kept under its own name; a text is kept twice in the row, as `<key>_ja` and `<key>_en`, so the list is
+ * one value for both languages of the page.
+ */
 export interface ListColumn {
 	key: string;
 	label: string;
@@ -70,10 +64,10 @@ export interface ListLeaf extends Leaf {
 	/** Its field in the page's form. */
 	field: string;
 	columns: ListColumn[];
-	/** The rows each language starts with. */
-	initial: Record<Lang, ListRow[]>;
-	/** Rebuilds the list from the rows saved in each language. With none saved, the starting list comes back. */
-	apply: (saved: Partial<Record<Lang, unknown>>) => void;
+	/** The rows the list starts with. */
+	initial: ListRow[];
+	/** Rebuilds the list from the saved rows. With nothing saved, the starting list comes back. */
+	apply: (saved: unknown) => void;
 }
 
 /** A page's form in the dashboard: its texts and lists, in the order the code holds them. */
@@ -116,7 +110,7 @@ export interface PhotoLeaf {
 }
 
 export interface Registry {
-	/** Every text: the pages' own (each a field of its page's form) and the component labels. */
+	/** Every text of the pages, each a field of its page's form. */
 	texts: TextLeaf[];
 	lists: ListLeaf[];
 	forms: PageForm[];
@@ -229,7 +223,7 @@ function build(): Registry {
 		if (/^prices\.groupPrices\.[^.]+\.times$/.test(path.join("."))) return;
 		texts.push(
 			place_({
-				slug: "",
+				field: "",
 				key: path.join("."),
 				page,
 				place: placeOf(place),
@@ -265,22 +259,19 @@ function build(): Registry {
 				});
 		const numeric = new Set(names.filter((name) => typeof kind(name) === "number"));
 		const starting = structuredClone(target);
-		const rowsIn = (lang: Lang): ListRow[] =>
-			(starting as unknown[]).map((item) =>
-				plain
-					? { text: (item as L10n)[lang] }
-					: Object.fromEntries(
-							columns.flatMap((column) => {
-								const value = (item as Record<string, unknown>)[column.key];
-								if (value === undefined) return [];
-								return [[column.key, isL10n(value) ? value[lang] : String(value)]];
-							}),
-						),
-			);
-		const rowsOf = (value: unknown): Record<string, unknown>[] | undefined =>
-			Array.isArray(value) ? value.filter((row) => row !== null && typeof row === "object") : undefined;
-		const cell = (row: Record<string, unknown> | undefined, name: string) => {
-			const value = row?.[name];
+		const initial = (starting as unknown[]).map((item) => {
+			const row: ListRow = {};
+			for (const column of columns) {
+				const value = plain ? item : (item as Record<string, unknown>)[column.key];
+				if (isL10n(value)) {
+					row[`${column.key}_ja`] = value.ja;
+					row[`${column.key}_en`] = value.en;
+				} else if (value !== undefined) row[column.key] = String(value);
+			}
+			return row;
+		});
+		const cell = (row: Record<string, unknown>, name: string) => {
+			const value = row[name];
 			return typeof value === "string" ? value.trim() : typeof value === "number" ? String(value) : "";
 		};
 		lists.push(
@@ -290,18 +281,17 @@ function build(): Registry {
 				page,
 				place: placeOf(place),
 				columns,
-				initial: { ja: rowsIn("ja"), en: rowsIn("en") },
+				initial,
 				apply: (saved) => {
-					const ja = rowsOf(saved.ja);
-					const en = rowsOf(saved.en);
-					if (!ja && !en) return void target.splice(0, target.length, ...structuredClone(starting));
+					if (!Array.isArray(saved)) return void target.splice(0, target.length, ...structuredClone(starting));
 					const items: unknown[] = [];
-					for (let i = 0; i < Math.max(ja?.length ?? 0, en?.length ?? 0); i++) {
-						// A row written in one language shows in both.
+					for (const row of saved as unknown[]) {
+						if (row === null || typeof row !== "object") continue;
+						// A text written in one language shows in both.
 						const both = (name: string): L10n | undefined => {
-							const a = cell(ja?.[i], name);
-							const b = cell(en?.[i], name);
-							return a || b ? { ja: a || b, en: b || a } : undefined;
+							const ja = cell(row as Record<string, unknown>, `${name}_ja`);
+							const en = cell(row as Record<string, unknown>, `${name}_en`);
+							return ja || en ? { ja: ja || en, en: en || ja } : undefined;
 						};
 						if (plain) {
 							const text = both("text");
@@ -312,7 +302,7 @@ function build(): Registry {
 						let written = false;
 						for (const column of columns) {
 							if (column.shared) {
-								const value = cell(ja?.[i], column.key) || cell(en?.[i], column.key);
+								const value = cell(row as Record<string, unknown>, column.key);
 								if (value) item[column.key] = numeric.has(column.key) ? Number(value) : value;
 							} else {
 								const text = both(column.key);
@@ -392,7 +382,7 @@ function build(): Registry {
 			if (typeof ja !== "string" || typeof en !== "string" || !ja || !en) continue;
 			texts.push(
 				place_({
-					slug: "",
+					field: "",
 					key: `views.${view}.${name}`,
 					page: asPage(view, viewPages),
 					place: words(name),
@@ -406,36 +396,6 @@ function build(): Registry {
 		}
 	}
 
-	// Labels inside the page components. Their keys start with "ui." (see src/content/ui.ts).
-	for (const [name, root] of Object.entries(uiRoots)) {
-		const add = (path: string[], initial: L10n) => {
-			if (!initial.ja || !initial.en) return;
-			texts.push({
-			slug: "",
-				key: ["ui", name, ...path].join("."),
-				page: "site",
-				place: placeOf(["labels", name, ...path]),
-				initial,
-				set: (value) => setUi(root, path, [value.ja, value.en]),
-			});
-		};
-		if (isTable(root)) {
-			const pair = (ja: unknown, en: unknown, path: string[]) => {
-				if (typeof ja === "string" && typeof en === "string") return add(path, { ja, en });
-				if (!isRecord(ja) && !Array.isArray(ja)) return;
-				for (const [step, child] of Object.entries(ja)) pair(child, (en as Record<string, unknown> | undefined)?.[step], [...path, step]);
-			};
-			pair(root.ja, root.en, []);
-		} else {
-			const each = (node: unknown, path: string[]) => {
-				if (isL10n(node)) return add(path, { ...node });
-				if (node === null || typeof node !== "object") return;
-				for (const [step, child] of Object.entries(node)) each(child, [...path, step]);
-			};
-			each(root, []);
-		}
-	}
-
 	// Every photo the pages use, and the event flyers that ship with the site.
 	const photoLeaves: PhotoLeaf[] = [...photos, ...Object.values(flyers)].map((photo) => ({
 		key: `photos.${photo.id}`,
@@ -443,17 +403,6 @@ function build(): Registry {
 		photo,
 		initial: { ...photo, alt: { ...photo.alt } },
 	}));
-
-	// "booking.required" and "bookingRequired" would both be "booking-required": the later one gets a number.
-	const used = new Set<string>();
-	for (const leaf of texts) {
-		if (leaf.field) continue;
-		const base = slugOf(leaf.key);
-		let slug = base;
-		for (let n = 2; used.has(slug); n++) slug = `${base}-${n}`;
-		used.add(slug);
-		leaf.slug = slug;
-	}
 
 	const forms: PageForm[] = pages.map((page) => ({
 		page,
@@ -576,8 +525,8 @@ export interface SavedPhoto {
 
 export interface SavedContent {
 	texts: Record<string, SavedText>;
-	/** The rows saved for a list, in each language. */
-	lists?: Record<string, Partial<Record<Lang, unknown>>>;
+	/** The rows saved for a list. */
+	lists?: Record<string, unknown>;
 	prices: Record<string, SavedPrice>;
 	details: Record<string, string>;
 	photos?: Record<string, SavedPhoto>;
@@ -597,7 +546,7 @@ const resolve = (saved: SavedText | undefined, initial: L10n): L10n => {
  */
 export function applyContent(saved: SavedContent, target: Registry = registry) {
 	for (const leaf of target.texts) leaf.set(resolve(saved.texts[leaf.key], leaf.initial));
-	for (const leaf of target.lists) leaf.apply(saved.lists?.[leaf.key] ?? {});
+	for (const leaf of target.lists) leaf.apply(saved.lists?.[leaf.key]);
 
 	for (const leaf of target.prices) {
 		const entry = saved.prices[leaf.key];
@@ -636,19 +585,4 @@ export function applyContent(saved: SavedContent, target: Registry = registry) {
 	// The party calculator multiplies by the per-person price, which is one of the prices above.
 	const perPerson = prices.partyPackage.tiers[0]?.amount;
 	if (typeof perPerson === "number") prices.partyPackage.perPerson = perPerson;
-}
-
-/**
- * The component labels whose saved wording differs from the code, as the browser needs them:
- * "name.path" to [Japanese, English]. Hydrated components start from the code's wording, so the page
- * passes these on for both sides to show the same text.
- */
-export function changedLabels(saved: SavedContent, target: Registry = registry) {
-	const changed: Record<string, [string, string]> = {};
-	for (const leaf of target.texts) {
-		if (!leaf.key.startsWith("ui.")) continue;
-		const value = resolve(saved.texts[leaf.key], leaf.initial);
-		if (value.ja !== leaf.initial.ja || value.en !== leaf.initial.en) changed[leaf.key.slice(3)] = [value.ja, value.en];
-	}
-	return changed;
 }

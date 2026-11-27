@@ -1,4 +1,3 @@
-import { editable } from "@/content/ui";
 import type { Lang } from "@/data/types";
 import { formatYen } from "@/lib/format";
 
@@ -90,5 +89,3 @@ export const strings = {
 } satisfies Record<Lang, unknown>;
 
 export const s = (lang: Lang) => strings[lang];
-
-editable("pricing", strings);

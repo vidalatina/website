@@ -23,7 +23,7 @@ if (!url) throw new Error("Give the site's address, such as http://localhost:432
 const origin = new URL(url).origin;
 
 /** Lists with a fixed set of entries, one per key in the code. Missing ones are always added. */
-const keyed = ["labels", "prices", "details", "photos"];
+const keyed = ["prices", "details", "photos"];
 
 interface SeedEntry {
 	id: string;
@@ -182,7 +182,7 @@ for (const slug of ours) {
 	// The code decides which entries a keyed list or a page's form has; editors decide for the others.
 	const fixed = keyed.includes(slug) || slug.startsWith("page_");
 	if (!fixed && (present.ja?.size || present.en?.size)) continue;
-	// Seed id to the entry's id on the site, to hang each translation on its Japanese entry.
+	// Seed id to the entry's id on the site, to hang each translation (events and news have them) on its Japanese entry.
 	const ids = new Map<string, string>();
 	for (const entry of seed.content[slug] ?? []) {
 		const already = present[entry.locale]?.get(entry.slug);

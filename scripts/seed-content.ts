@@ -3,6 +3,13 @@
  * prices, questions, page texts and contact details.
  * Run with `bun scripts/seed-content.ts` after changing a form below or the content in src/data/.
  * A seed only applies to a new, empty database; change a live site in the admin under Content Types.
+ *
+ * Events, news and the pages' texts have one entry per language, the way EmDash is built: each text is
+ * a plain field, so an editor types over it on the page, in the language of that page. The lists (prices,
+ * questions, photos, the weekly schedule, calendar changes) are one entry that holds both languages as
+ * two fields side by side (`name_ja`, `name_en`), all of them shared between languages
+ * (`translatable: false`), so nothing is entered twice. A list inside a page (steps, bullets) is shared
+ * the same way: each row holds both languages, so the two entries of a page cannot drift apart.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { pages, registry, slugOf } from "../src/content/registry";
@@ -10,12 +17,20 @@ import { startingEvents as events } from "../src/data/events";
 import { faq } from "../src/data/faq";
 import { site } from "../src/data/site";
 import { changeKinds, priceGroupNames, startingRegularNights, weekdays } from "../src/data/schedule";
-import type { Lang, VLEvent } from "../src/data/types";
+import type { L10n, Lang, VLEvent } from "../src/data/types";
 
 const seedPath = new URL("../seed/seed.json", import.meta.url);
 
 const styles = ["salsa", "bachata", "zouk", "kizomba", "social", "show"];
 const slotKinds = ["doors", "lesson", "party", "show", "other"];
+
+/** A text in both languages, as two fields next to each other. Only the Japanese can be required: empty English shows the Japanese. */
+const inTwo = (slug: string, ja: string, en: string, type: "string" | "text", options: { required?: boolean; searchable?: boolean } = {}) => [
+	{ slug: `${slug}_ja`, label: `${ja}(日本語) / ${en} (Japanese)`, type, translatable: false, ...options },
+	{ slug: `${slug}_en`, label: `${ja}(英語) / ${en} (English)`, type, translatable: false, ...(options.searchable ? { searchable: true } : {}) },
+];
+/** The values of such a pair of fields. */
+const two = (slug: string, text: L10n | undefined) => (text ? { [`${slug}_ja`]: text.ja, [`${slug}_en`]: text.en } : {});
 
 const slotsField = {
 	slug: "slots",
@@ -190,12 +205,12 @@ const changesCollection = {
 		"いつもと違う日を登録します。closed = お休み、private = 貸切、usual = いつもどおり(お知らせだけ表示)、studio = ホテルの金曜日をスタジオで開催、w-osaka / moxy = その日をホテルで開催。 / One-off changes to a date. closed = closed, private = private booking, usual = the usual night with a note, studio = a studio night on a hotel Friday, w-osaka / moxy = a hotel night on that date.",
 	icon: "calendar-x",
 	supports: ["drafts", "revisions"],
-	titleField: "note",
+	titleField: "note_ja",
 	dateField: "date",
 	admin: { listColumns: ["date", "change"] },
 	sortOrder: 2,
 	fields: [
-		{ slug: "note", label: "カレンダーに表示するお知らせ / Note shown on the calendar", type: "text", required: true },
+		...inTwo("note", "カレンダーに表示するお知らせ", "Note shown on the calendar", "text", { required: true }),
 		{ slug: "date", label: "日付(時刻は何でも可) / Date (any time)", type: "datetime", required: true, indexed: true, translatable: false },
 		{
 			slug: "change",
@@ -218,11 +233,11 @@ const regularCollection = {
 		"毎週のレッスンとパーティーです。曜日と第何週かで決まります。登録のない曜日は定休日になります。料金は Prices の一覧から選びます。 / The classes and parties that come back every week, by weekday and week of the month. A weekday with no entry is closed. Prices are picked from the Prices list.",
 	icon: "calendar-dots",
 	supports: ["drafts", "revisions"],
-	titleField: "title",
+	titleField: "title_ja",
 	admin: { listColumns: ["weekday", "weeks", "venue"] },
 	sortOrder: 1,
 	fields: [
-		{ slug: "title", label: "名前 / Name", type: "string", required: true, searchable: true },
+		...inTwo("title", "名前", "Name", "string", { required: true, searchable: true }),
 		{
 			slug: "weekday",
 			label: "曜日 / Weekday",
@@ -268,7 +283,7 @@ const regularCollection = {
 			translatable: false,
 			validation: { options: ["walk-in", "recommended", "required"] },
 		},
-		{ slug: "note", label: "お知らせ / Note", type: "text" },
+		...inTwo("note", "お知らせ", "Note", "text"),
 	],
 };
 
@@ -280,13 +295,13 @@ const pricesCollection = {
 		"サイトに表示する料金です。文章の中に書かれた金額は Page texts と FAQ で直してください。 / The prices shown on the site. Amounts written inside sentences are changed under Page texts and FAQ.",
 	icon: "currency-jpy",
 	supports: ["drafts", "revisions", "search"],
-	titleField: "name",
+	titleField: "name_ja",
 	admin: { listColumns: ["amount", "place"] },
 	sortOrder: 3,
 	fields: [
-		{ slug: "name", label: "名前 / Name", type: "string", required: true, searchable: true },
+		...inTwo("name", "名前", "Name", "string", { required: true, searchable: true }),
 		{ slug: "amount", label: "金額(税込) / Amount (¥)", type: "integer", required: true, translatable: false, validation: { min: 0 } },
-		{ slug: "note", label: "補足 / Note", type: "string" },
+		...inTwo("note", "補足", "Note", "string"),
 		pageField,
 		placeField,
 		idField,
@@ -302,29 +317,15 @@ const faqCollection = {
 		"よくある質問。セクションでページが決まります: first-visit = はじめての方へ、classes = レッスン、events = イベント、venue-hire = レンタル。 / Questions and answers. The section decides where one shows: first-visit, classes, events or venue-hire.",
 	icon: "question",
 	supports: ["drafts", "revisions", "search"],
-	titleField: "question",
+	titleField: "question_ja",
 	admin: { listColumns: ["section", "order"] },
 	sortOrder: 4,
 	fields: [
-		{ slug: "question", label: "質問 / Question", type: "string", required: true, searchable: true },
-		{ slug: "answer", label: "答え / Answer", type: "text", required: true, searchable: true },
+		...inTwo("question", "質問", "Question", "string", { required: true, searchable: true }),
+		...inTwo("answer", "答え", "Answer", "text", { required: true, searchable: true }),
 		{ slug: "section", label: "セクション / Section", type: "select", required: true, translatable: false, indexed: true, validation: { options: sections } },
 		{ slug: "order", label: "並び順 / Order (small first)", type: "integer", translatable: false, indexed: true },
 	],
-};
-
-const labelsCollection = {
-	slug: "labels",
-	label: "Buttons and labels",
-	labelSingular: "Label",
-	description:
-		"ボタンやフォームの短い文言です。ふだんは変える必要はありません。検索して書きかえます。英語は右上の言語を EN に切りかえます。 / The short words on buttons and forms. They rarely need changing. Search for one and rewrite it; switch the language to EN for the English.",
-	icon: "text-aa",
-	supports: ["drafts", "revisions", "search"],
-	titleField: "text",
-	admin: { listColumns: ["place"] },
-	sortOrder: 30,
-	fields: [{ slug: "text", label: "テキスト / Text", type: "text", required: true, searchable: true }, placeField, idField],
 };
 
 const isLong = (text: { ja: string; en: string }) => text.ja.length > 40 || text.en.length > 80 || /\n/.test(text.ja + text.en);
@@ -336,8 +337,8 @@ const pageCollections = registry.forms.map((form, index) => ({
 	labelSingular: form.label,
 	description:
 		form.page === "site"
-			? "いくつかのページで使う文章です。 / Texts used on several pages."
-			: "このページの文章です。項目を開いて書きかえ、公開します。英語は右の Translations から EN を開きます。 / The texts of this page. Open the entry, rewrite and publish. For English, open EN under Translations on the right.",
+			? "いくつかのページで使う文章です。英語は右の Translations から EN を開きます。 / Texts used on several pages. For English, open EN under Translations on the right."
+			: "このページの文章です。サイトのページ上で文章をクリックして書きかえることもできます。英語は右の Translations から EN を開きます。 / The texts of this page. You can also click a text on the site's page and type over it. For English, open EN under Translations on the right.",
 	icon: "file-text",
 	group: "Pages",
 	urlPattern: "/{slug}",
@@ -348,18 +349,23 @@ const pageCollections = registry.forms.map((form, index) => ({
 		"columns" in leaf
 			? {
 					slug: leaf.field,
-					label: leaf.place,
+					label: `${leaf.place}(日本語と英語 / both languages)`,
 					type: "json",
 					widget: "field-kit:list",
+					// One list for both entries of the page: each row holds the two languages.
+					translatable: false,
 					options: {
 						itemLabel: "row",
-						summary: `{{${leaf.columns.find((column) => !column.shared)?.key ?? leaf.columns[0]?.key}}}`,
-						fields: leaf.columns.map((column) => ({
-							key: column.key,
-							label: column.label,
-							type: column.long ? "textarea" : "text",
-							...(column.long ? { rows: 3 } : {}),
-						})),
+						summary: `{{${leaf.columns.find((column) => !column.shared)?.key ?? "text"}_ja}}`,
+						fields: leaf.columns.flatMap((column) => {
+							const input = { type: column.long ? "textarea" : "text", ...(column.long ? { rows: 3 } : {}) };
+							return column.shared
+								? [{ key: column.key, label: column.label, type: "text" }]
+								: [
+										{ key: `${column.key}_ja`, label: `${column.label}(日本語)`, ...input },
+										{ key: `${column.key}_en`, label: `${column.label} (English)`, ...input },
+									];
+						}),
 					},
 				}
 			: { slug: leaf.field, label: leaf.place, type: isLong(leaf.initial) ? "text" : "string", searchable: true },
@@ -375,9 +381,7 @@ const pageEntries = Object.fromEntries(
 			locale: lang,
 			...(lang === "en" ? { translationOf: form.collection } : {}),
 			status: "published",
-			data: Object.fromEntries(
-				form.fields.map((leaf) => [leaf.field, "columns" in leaf ? leaf.initial[lang] : leaf.initial[lang]]),
-			),
+			data: Object.fromEntries(form.fields.map((leaf) => [leaf.field, "columns" in leaf ? leaf.initial : leaf.initial[lang]])),
 		})),
 	]),
 );
@@ -423,7 +427,7 @@ const photosCollection = {
 	fields: [
 		{ slug: "name", label: "名前 / Name", type: "string", required: true, translatable: false, searchable: true },
 		{ slug: "image", label: "写真(空欄=もとの写真) / Photo (blank = the original)", type: "image", translatable: false },
-		{ slug: "alt", label: "写真の説明(読み上げ用) / Description, read aloud to people who cannot see the photo", type: "text", searchable: true },
+		...inTwo("alt", "写真の説明(読み上げ用)", "Description, read aloud to people who cannot see the photo", "text", { searchable: true }),
 		idField,
 	],
 };
@@ -446,6 +450,15 @@ const detailsCollection = {
 	],
 };
 
+/** An entry that holds both languages itself. */
+const entry = (prefix: string, key: string, data: Record<string, unknown>) => ({
+	id: `${prefix}-${slugOf(key)}`,
+	slug: slugOf(key),
+	locale: "ja",
+	status: "published",
+	data,
+});
+
 /** An entry in Japanese, then its English translation, as `translationOf` requires. */
 const inBothLanguages = (prefix: string, key: string, data: (lang: Lang) => Record<string, unknown>) => {
 	const id = `${prefix}-${slugOf(key)}`;
@@ -455,19 +468,15 @@ const inBothLanguages = (prefix: string, key: string, data: (lang: Lang) => Reco
 	];
 };
 
-const labels = registry.texts
-	.filter((leaf) => !leaf.field)
-	.flatMap((leaf) => inBothLanguages("label", leaf.slug, (lang) => ({ text: leaf.initial[lang], place: leaf.place, key: leaf.key })));
-
-const prices = registry.prices.flatMap((leaf) =>
-	inBothLanguages("price", leaf.key, (lang) => ({
-		name: leaf.initial.label[lang],
+const prices = registry.prices.map((leaf) =>
+	entry("price", leaf.key, {
+		...two("name", leaf.initial.label),
 		amount: leaf.initial.amount,
-		...(leaf.initial.note ? { note: leaf.initial.note[lang] } : {}),
+		...two("note", leaf.initial.note),
 		page: leaf.page,
 		place: leaf.place,
 		key: leaf.key,
-	})),
+	}),
 );
 
 const details = registry.details.map((leaf) => ({
@@ -552,20 +561,20 @@ const posts = [
 );
 
 const questions = faq.flatMap((group) =>
-	group.items.flatMap((item, index) =>
-		inBothLanguages("faq", `${group.id}.${item.id}`, (lang) => ({
-			question: item.question[lang],
-			answer: item.answer[lang],
+	group.items.map((item, index) =>
+		entry("faq", `${group.id}.${item.id}`, {
+			...two("question", item.question),
+			...two("answer", item.answer),
 			section: group.id,
 			order: (index + 1) * 10,
-		})),
+		}),
 	),
 );
 
 const groupName = (group: string) => Object.entries(priceGroupNames).find(([, name]) => name === group)?.[0] ?? "none";
-const regular = startingRegularNights().flatMap((night) =>
-	inBothLanguages("regular", `${weekdays[night.weekday]}.${night.weeks.join("") || "every"}`, (lang) => ({
-		title: night.title[lang],
+const regular = startingRegularNights().map((night) =>
+	entry("regular", `${weekdays[night.weekday]}.${night.weeks.join("") || "every"}`, {
+		...two("title", night.title),
 		weekday: weekdays[night.weekday],
 		weeks: night.weeks.map(String),
 		venue: night.venue,
@@ -580,13 +589,11 @@ const regular = startingRegularNights().flatMap((night) =>
 		})),
 		price_group: night.prices ? groupName(night.prices) : "none",
 		booking: night.booking,
-		...(night.note ? { note: night.note[lang] } : {}),
-	})),
+		...two("note", night.note),
+	}),
 );
 
-const photoEntries = registry.photos.flatMap((leaf) =>
-	inBothLanguages("photo", leaf.key, (lang) => ({ name: leaf.name, alt: leaf.initial.alt[lang], key: leaf.key })),
-);
+const photoEntries = registry.photos.map((leaf) => entry("photo", leaf.key, { name: leaf.name, ...two("alt", leaf.initial.alt), key: leaf.key }));
 
 const ours = [
 	eventsCollection,
@@ -598,7 +605,6 @@ const ours = [
 	photosCollection,
 	...pageCollections,
 	detailsCollection,
-	labelsCollection,
 ];
 const seed = JSON.parse(readFileSync(seedPath, "utf8"));
 seed.defaultLocale = "ja";
@@ -618,8 +624,9 @@ delete seed.menus;
 seed.meta = { name: "Vida Latina", description: "Vida Latina, a Latin dance studio and bar in Awaza, Osaka." };
 delete seed.content.pages;
 delete seed.content.texts;
-seed.content = { ...seed.content, events: content, regular_nights: regular, prices, faq: questions, news: posts, photos: photoEntries, ...pageEntries, details, labels };
+delete seed.content.labels;
+seed.content = { ...seed.content, events: content, regular_nights: regular, prices, faq: questions, news: posts, photos: photoEntries, ...pageEntries, details };
 writeFileSync(seedPath, `${JSON.stringify(seed, null, "\t")}\n`);
 console.log(
-	`Wrote ${ours.length} forms: ${events.length} events, ${regular.length / 2} regular nights, ${registry.prices.length} prices, ${questions.length / 2} questions, ${registry.forms.length} page forms with ${registry.texts.filter((t) => t.field).length} texts and ${registry.lists.length} lists, ${labels.length / 2} labels, ${registry.photos.length} photos and ${details.length} contact details.`,
+	`Wrote ${ours.length} forms: ${events.length} events, ${regular.length} regular nights, ${prices.length} prices, ${questions.length} questions, ${registry.forms.length} page forms with ${registry.texts.length} texts and ${registry.lists.length} lists, ${photoEntries.length} photos and ${details.length} contact details.`,
 );

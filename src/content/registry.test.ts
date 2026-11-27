@@ -19,8 +19,6 @@ describe("registry", () => {
 	test("every entry has its own key, a known page and a place", () => {
 		const all = [...registry.texts, ...registry.prices, ...registry.details];
 		expect(new Set(all.map((leaf) => leaf.key)).size).toBe(all.length);
-		const labels = registry.texts.filter((leaf) => !leaf.field);
-		expect(new Set(labels.map((leaf) => leaf.slug)).size).toBe(labels.length);
 		for (const leaf of all) {
 			expect(pages, leaf.key).toContain(leaf.page);
 			expect(leaf.place, leaf.key).not.toBe("");
@@ -29,7 +27,7 @@ describe("registry", () => {
 
 	test("every page text and list is a field of its page's form", () => {
 		const placed = registry.forms.flatMap((form) => form.fields);
-		expect(placed).toHaveLength(registry.texts.filter((leaf) => leaf.field).length + registry.lists.length);
+		expect(placed).toHaveLength(registry.texts.length + registry.lists.length);
 		for (const form of registry.forms) {
 			const names = form.fields.map((leaf) => leaf.field);
 			expect(new Set(names).size, form.collection).toBe(names.length);
@@ -47,6 +45,10 @@ describe("registry", () => {
 		expect(keys).toContain("faq.classes.title");
 		expect(registry.prices.map((leaf) => leaf.key)).toContain("prices.tiers.twoClasses.two-classes");
 		expect(registry.details.map((leaf) => leaf.key)).toEqual(expect.arrayContaining(["site.phone", "site.email"]));
+	});
+
+	test("the short labels inside components are not offered for editing", () => {
+		expect(registry.texts.some((leaf) => leaf.key.startsWith("ui."))).toBe(false);
 	});
 
 	test("a price shared by several nights is listed once", () => {
@@ -79,11 +81,11 @@ describe("lists", () => {
 	test("rows can be added, removed and reordered, and the same array is kept", () => {
 		const before = hireEquipment;
 		const start = [...hireEquipment];
-		save({ lists: { [key]: { ja: [{ text: "ミラーボール" }, { text: start[0]?.ja }], en: [{ text: "Mirror ball" }] } } });
+		save({ lists: { [key]: [{ text_ja: "ミラーボール", text_en: "Mirror ball" }, { text_ja: start[0]?.ja }] } });
 		expect(hireEquipment).toBe(before);
 		// A row written in one language shows in both.
 		expect(hireEquipment).toEqual([{ ja: "ミラーボール", en: "Mirror ball" }, { ja: start[0]?.ja, en: start[0]?.ja }]);
-		save({ lists: { [key]: { ja: [], en: [] } } });
+		save({ lists: { [key]: [] } });
 		expect(hireEquipment).toEqual([]);
 		applyContent(nothing());
 		expect(hireEquipment).toEqual(start);
@@ -92,10 +94,10 @@ describe("lists", () => {
 	test("a list of steps keeps its columns, and empty rows are dropped", () => {
 		save({
 			lists: {
-				"copy.firstTime.evening.steps": {
-					ja: [{ time: "18:30", title: "受付", body: "料金を払います。" }, { time: "", title: " ", body: "" }],
-					en: [{ time: "ignored", title: "Reception", body: "" }],
-				},
+				"copy.firstTime.evening.steps": [
+					{ time: "18:30", title_ja: "受付", title_en: "Reception", body_ja: "料金を払います。", body_en: "" },
+					{ time: "19:00", title_ja: " ", title_en: "", body_ja: "" },
+				],
 			},
 		});
 		expect(copy.firstTime.evening.steps).toEqual([
@@ -104,8 +106,9 @@ describe("lists", () => {
 	});
 
 	test("the starting rows are what the form is seeded with", () => {
-		expect(list()?.initial.ja).toEqual(hireEquipment.map((item) => ({ text: item.ja })));
-		expect(list()?.initial.en[0]).toEqual({ text: hireEquipment[0]?.en });
+		expect(list()?.initial).toEqual(hireEquipment.map((item) => ({ text_ja: item.ja, text_en: item.en })));
+		const steps = registry.lists.find((leaf) => leaf.key === "copy.firstTime.evening.steps")?.initial[0];
+		expect(Object.keys(steps ?? {})).toEqual(expect.arrayContaining(["time", "title_ja", "title_en", "body_ja", "body_en"]));
 	});
 });
 

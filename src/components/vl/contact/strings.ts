@@ -1,4 +1,3 @@
-import { editable } from "@/content/ui";
 import type { Lang } from "@/data/types";
 import type {
 	ContactSubject,
@@ -426,5 +425,3 @@ const en: Strings = {
 
 export const strings: Record<Lang, Strings> = { ja, en };
 export type ContactStrings = Strings;
-
-editable("contact", strings);

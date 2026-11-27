@@ -1,5 +1,3 @@
-import { editable } from "@/content/ui";
-
 export const strings = {
 	ja: {
 		bookings: "ご予約:",
@@ -10,5 +8,3 @@ export const strings = {
 		enlarge: "Tap to enlarge",
 	},
 };
-
-editable("homeCards", strings);

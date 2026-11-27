@@ -9,8 +9,8 @@ import emdash from "emdash/astro";
 
 // Cloudflare keeps each rendered page and serves it to visitors without running the site or reading the
 // database. EmDash clears the kept pages when something is published: it clears by the name of the list
-// that changed, so every page is tagged with every list the site reads (labels and shared texts are on all
-// of them). An hour is the longest a page can stay behind if that clearing fails; after it, one more
+// that changed, so every page is tagged with every list the site reads (shared texts are on all of
+// them). An hour is the longest a page can stay behind if that clearing fails; after it, one more
 // visitor may get the old page while a new one is built. Pages that show today's date shorten this
 // themselves (see `keepUntilMidnight`). "all" is ours, to clear everything by hand.
 const lists = [
@@ -22,7 +22,6 @@ const lists = [
 	"news",
 	"photos",
 	"details",
-	"labels",
 	...["home", "schedule", "lessons", "events", "rental", "about", "access", "first_time", "site"].map((page) => `page_${page}`),
 ];
 const kept = { maxAge: 3600, swr: 3600, tags: [...lists, "emdash:settings", "all"] };

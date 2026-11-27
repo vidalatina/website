@@ -1,6 +1,6 @@
 import { env } from "cloudflare:workers";
 import { getSiteSettings } from "emdash";
-import { applyContent, applySocial, changedLabels, registry, type SavedContent, type SavedText } from "@/content/registry";
+import { applyContent, applySocial, registry, type SavedContent, type SavedText } from "@/content/registry";
 import { faq, type FaqGroup, type FaqItem } from "@/data/faq";
 import { type CalendarChange, changeKinds, priceGroupNames, type RegularNight, weekdays } from "@/data/schedule";
 import type { Lang } from "@/data/types";
@@ -16,7 +16,7 @@ interface Database {
 }
 
 /**
- * Every published entry of a collection, in both languages. An unknown collection gives none.
+ * Every published entry of a collection. An unknown collection gives none.
  *
  * This reads EmDash's content table directly instead of going through `getEmDashCollection()`. Building
  * 600 full entries on every refresh costs more processing time than a Cloudflare free plan allows per
@@ -31,7 +31,7 @@ async function rows(collection: string, drafts = false): Promise<Row[]> {
 		const { results } = await db
 			.prepare(`SELECT * FROM "ec_${collection}" WHERE status = 'published' AND deleted_at IS NULL`)
 			.all<Record<string, unknown> & { slug: string | null; locale: string; translation_group: string }>();
-		const list: Row[] = results.map((row) => ({ ...row, translationGroup: row.translation_group }));
+		const list: Row[] = results.map((row) => ({ ...row, translationGroup: row.translation_group ?? String(row.id) }));
 		if (!drafts) return list;
 		const pending = await db
 			.prepare(
@@ -55,26 +55,37 @@ async function rows(collection: string, drafts = false): Promise<Row[]> {
 	}
 }
 
-/** The two language versions of each entry, side by side. */
-function pairs(list: Row[]) {
-	const groups = new Map<string, Partial<Record<Lang, Row>>>();
+/**
+ * One row per entry of a list that holds both languages itself (prices, questions, photos, the weekly
+ * schedule, calendar changes, contact details). Every field of those is shared, so a translation added
+ * from the Translations panel is only a copy: the Japanese row stands for the entry, or whichever row
+ * there is.
+ */
+function entries(list: Row[]) {
+	const found = new Map<string, Row>();
 	for (const row of list) {
-		if (row.locale !== "ja" && row.locale !== "en") continue;
-		const group = groups.get(row.translationGroup) ?? {};
-		group[row.locale] = row;
-		groups.set(row.translationGroup, group);
+		const kept = found.get(row.translationGroup);
+		if (!kept || (kept.locale !== "ja" && row.locale === "ja")) found.set(row.translationGroup, row);
 	}
-	return [...groups.values()];
+	return [...found.values()];
 }
 
-const both = (pair: Partial<Record<Lang, Row>>, field: string): SavedText => ({
-	ja: text(pair.ja?.[field]),
-	en: text(pair.en?.[field]),
-});
+/** A list or rows field read straight from the table is still text. */
+const parsed = (value: unknown): unknown => {
+	if (typeof value !== "string") return value;
+	try {
+		return JSON.parse(value);
+	} catch {
+		return undefined;
+	}
+};
 
-/** Japanese and English of a field, each falling back to the other. */
-const either = (pair: Partial<Record<Lang, Row>>, field: string) => {
-	const { ja = "", en = "" } = both(pair, field);
+/** The two languages of a text kept as two fields: `question_ja` and `question_en`. */
+const both = (row: Row, field: string): SavedText => ({ ja: text(row[`${field}_ja`]), en: text(row[`${field}_en`]) });
+
+/** The same, each language falling back to the other. */
+const either = (row: Row, field: string) => {
+	const { ja = "", en = "" } = both(row, field);
 	return ja || en ? { ja: ja || en, en: en || ja } : undefined;
 };
 
@@ -82,12 +93,11 @@ const startingFaq = new Map(faq.map((group) => [group.id, group.items]));
 
 function applyFaq(list: Row[]) {
 	const items = new Map<FaqGroup["id"], (FaqItem & { order: number })[]>();
-	for (const pair of pairs(list)) {
-		const main = pair.ja ?? pair.en;
-		const question = either(pair, "question");
-		const answer = either(pair, "answer");
-		const group = faq.find((g) => g.id === main?.section);
-		if (!main?.slug || !question || !answer || !group) continue;
+	for (const main of entries(list)) {
+		const question = either(main, "question");
+		const answer = either(main, "answer");
+		const group = faq.find((g) => g.id === main.section);
+		if (!main.slug || !question || !answer || !group) continue;
 		const order = typeof main.order === "number" ? main.order : 1000;
 		items.set(group.id, [...(items.get(group.id) ?? []), { id: main.slug, question, answer, order }]);
 	}
@@ -110,13 +120,10 @@ export interface Editable {
 	draft?: boolean;
 }
 
-const editableFields: Record<string, string[]> = {
-	labels: ["text"],
-	details: ["value"],
-	prices: ["name", "note"],
-	faq: ["question", "answer"],
-	events: ["title", "summary", "organizer", "bring"],
-};
+/** Texts of the lists that can be typed over on the page. Events have one entry per language; the others hold both. */
+const eventFields = ["title", "summary", "organizer", "bring"];
+const listFields: Record<string, string[]> = { prices: ["name", "note"], faq: ["question", "answer"] };
+const langs: Lang[] = ["ja", "en"];
 // Only an editor in edit mode needs these two lists, so they are worked out when asked for,
 // from the rows of the last sync, not on every sync.
 let lastRows: Record<string, Row[]> = {};
@@ -129,61 +136,42 @@ export const getEditables = (lang: Lang) => {
 
 function toEditables(lists: Record<string, Row[]>) {
 	const found: Record<Lang, Editable[]> = { ja: [], en: [] };
-	for (const [collection, fields] of Object.entries(editableFields)) {
-		for (const row of lists[collection] ?? []) {
-			if ((row.locale !== "ja" && row.locale !== "en") || typeof row.id !== "string") continue;
-			for (const field of fields) {
-				const value = text(row[field]);
-				const page = collection === "events" ? "events" : text(row.page);
-				if (!value) continue;
-				// Contact details are written once and show in both languages.
-				const langs: Lang[] = collection === "details" ? ["ja", "en"] : [row.locale];
-				for (const lang of langs) found[lang].push({
-					text: value,
-					collection,
-					id: row.id,
-					field,
-					...(page ? { page } : {}),
-					...(row.hasDraft ? { draft: true } : {}),
-				});
-			}
+	const add = (lang: Lang, row: Row, collection: string, field: string, value: unknown, page?: string) => {
+		const words = text(value);
+		if (!words || typeof row.id !== "string") return;
+		found[lang].push({ text: words, collection, id: row.id, field, ...(page ? { page } : {}), ...(row.hasDraft ? { draft: true } : {}) });
+	};
+	for (const row of lists.events ?? []) {
+		if (row.locale !== "ja" && row.locale !== "en") continue;
+		for (const field of eventFields) add(row.locale, row, "events", field, row[field], "events");
+	}
+	// Contact details are written once and show in both languages.
+	for (const row of entries(lists.details ?? [])) for (const lang of langs) add(lang, row, "details", "value", row.value);
+	for (const [collection, fields] of Object.entries(listFields)) {
+		for (const row of entries(lists[collection] ?? [])) {
+			for (const field of fields) for (const lang of langs) add(lang, row, collection, `${field}_${lang}`, row[`${field}_${lang}`], text(row.page));
 		}
 	}
-	// Each page's own texts and the rows of its lists, from the page's form.
+	// Each page's own texts, from its entry in that language, and the rows of its lists.
 	for (const form of registry.forms) {
 		for (const row of lists[form.collection] ?? []) {
-			if ((row.locale !== "ja" && row.locale !== "en") || typeof row.id !== "string") continue;
-			const mark = (value: unknown, field: string) => {
-				const words = text(value);
-				if (!words) return;
-				found[row.locale as Lang].push({
-					text: words,
-					collection: form.collection,
-					id: row.id as string,
-					field,
-					page: form.page,
-					...(row.hasDraft ? { draft: true } : {}),
-				});
-			};
+			if (row.locale !== "ja" && row.locale !== "en") continue;
 			for (const leaf of form.fields) {
-				if (!leaf.field) continue;
 				if (!("columns" in leaf)) {
-					mark(row[leaf.field], leaf.field);
+					add(row.locale, row, form.collection, leaf.field, row[leaf.field], form.page);
 					continue;
 				}
-				const saved = parsed(row[leaf.field]);
-				for (const item of Array.isArray(saved) ? saved : []) {
-					for (const column of leaf.columns) if (!column.shared) mark((item as Record<string, unknown>)?.[column.key], leaf.field);
+				const rows = parsed(row[leaf.field]);
+				for (const item of Array.isArray(rows) ? (rows as Record<string, unknown>[]) : []) {
+					for (const column of leaf.columns) {
+						if (!column.shared) add(row.locale, row, form.collection, leaf.field, item?.[`${column.key}_${row.locale}`], form.page);
+					}
 				}
 			}
 		}
 	}
 	return found;
 }
-
-let labels: Record<string, [string, string]> = {};
-/** Component labels changed in the dashboard, for the browser (see src/content/ui.ts). */
-export const getChangedLabels = () => labels;
 
 const pagePaths: Record<string, string> = { schedule: "/schedule", lessons: "/lessons", rental: "/venue-hire" };
 const faqPaths: Record<string, string> = {
@@ -193,7 +181,6 @@ const faqPaths: Record<string, string> = {
 	"venue-hire": "/venue-hire",
 };
 const listPaths: Record<string, string> = {
-	labels: "/",
 	regular_nights: "/schedule",
 	calendar_changes: "/schedule?view=month",
 	photos: "/",
@@ -273,40 +260,28 @@ let calendarChanges: CalendarChange[] = [];
 export const getCalendarChanges = () => calendarChanges;
 
 function toChanges(list: Row[]): CalendarChange[] {
-	return pairs(list).flatMap((pair) => {
-		const main = pair.ja ?? pair.en;
-		const kind = changeKinds.find((k) => k === main?.change);
-		const date = main?.date instanceof Date || typeof main?.date === "string" ? main.date : undefined;
-		if (!main || !kind || !date) return [];
-		const note = either(pair, "note");
+	return entries(list).flatMap((main) => {
+		const kind = changeKinds.find((k) => k === main.change);
+		const date = main.date instanceof Date || typeof main.date === "string" ? main.date : undefined;
+		if (!kind || !date) return [];
+		const note = either(main, "note");
 		const volume = typeof main.volume === "number" && main.volume > 0 ? main.volume : undefined;
 		return [{ date: osakaDay(date), kind, ...(note ? { note } : {}), ...(volume ? { volume } : {}), ...(main.slug ? { slug: main.slug } : {}) }];
 	});
 }
-
-/** A list or rows field read straight from the table is still text. */
-const parsed = (value: unknown): unknown => {
-	if (typeof value !== "string") return value;
-	try {
-		return JSON.parse(value);
-	} catch {
-		return undefined;
-	}
-};
 
 let regularNights: RegularNight[] = [];
 /** The weekly schedule saved in the dashboard. Empty until the dashboard has one. */
 export const getRegularNights = () => regularNights;
 
 function toRegularNights(list: Row[]): RegularNight[] {
-	return pairs(list).flatMap((pair) => {
-		const main = pair.ja ?? pair.en;
-		const title = either(pair, "title");
-		const weekday = weekdays.findIndex((day) => day === main?.weekday);
-		if (!main || !title || weekday < 0) return [];
+	return entries(list).flatMap((main) => {
+		const title = either(main, "title");
+		const weekday = weekdays.findIndex((day) => day === main.weekday);
+		if (!title || weekday < 0) return [];
 		const weeks = parsed(main.weeks);
 		const styles = parsed(main.styles);
-		const note = either(pair, "note");
+		const note = either(main, "note");
 		const prices = priceGroupNames[text(main.price_group)];
 		return [
 			{
@@ -327,7 +302,6 @@ function toRegularNights(list: Row[]): RegularNight[] {
 
 /** The dashboard lists the pages read, in the order `load()` takes them apart. */
 const tables = () => [
-	"labels",
 	"prices",
 	"details",
 	"faq",
@@ -339,60 +313,53 @@ const tables = () => [
 ];
 
 async function load(drafts: boolean) {
-	const [texts, prices, details, questions, changes, events, regular, photos, ...formRows] = await Promise.all(
+	const [prices, details, questions, changes, events, regular, photos, ...formRows] = await Promise.all(
 		tables().map(
 			// Events are read by their own loader; here they only name what can be clicked.
 			(collection) => rows(collection, drafts && collection !== "events"),
 		),
 	);
-	const saved: SavedContent = { texts: {}, prices: {}, details: {}, photos: {} };
+	const saved: SavedContent = { texts: {}, lists: {}, prices: {}, details: {}, photos: {} };
 	const photoIds: Record<string, string> = {};
-	for (const pair of pairs(photos ?? [])) {
-		const main = pair.ja ?? pair.en;
-		const key = text(main?.key);
-		if (!main || !key || !saved.photos) continue;
+	for (const main of entries(photos ?? [])) {
+		const key = text(main.key);
+		if (!key || !saved.photos) continue;
 		const image = parsed(main.image);
 		const src = image && typeof image === "object" ? imageSrc(image as { src?: string }) : undefined;
 		const size = (image ?? {}) as { width?: number; height?: number };
-		saved.photos[key] = { ...(src ? { src, width: size.width, height: size.height } : {}), alt: both(pair, "alt") };
+		saved.photos[key] = { ...(src ? { src, width: size.width, height: size.height } : {}), alt: both(main, "alt") };
 		if (typeof main.id === "string") photoIds[key] = main.id;
 	}
-	for (const pair of pairs(texts ?? [])) {
-		const key = text((pair.ja ?? pair.en)?.key);
-		if (key) saved.texts[key] = both(pair, "text");
-	}
-	// A page's form is one entry: each of its fields is a text or a list of that page.
-	saved.lists = {};
+	// A page's form is one entry per language: each of its fields is a text or a list of that page.
 	const pageRows: Record<string, Row[]> = {};
 	registry.forms.forEach((form, index) => {
 		const list = formRows[index] ?? [];
 		pageRows[form.collection] = list;
-		const entry: Partial<Record<Lang, Row>> = {};
-		for (const row of list) if ((row.locale === "ja" || row.locale === "en") && !entry[row.locale]) entry[row.locale] = row;
-		if (!entry.ja && !entry.en) return;
+		const ja = list.find((row) => row.locale === "ja");
+		const en = list.find((row) => row.locale === "en");
+		// A list is one value shared by both entries. An edit not published yet sits on the entry it was made in.
+		const shared = [ja, en].find((row) => row?.hasDraft) ?? ja ?? en;
+		if (!shared) return;
 		for (const leaf of form.fields) {
-			if (!leaf.field) continue;
 			if ("columns" in leaf) {
-				if (saved.lists) saved.lists[leaf.key] = { ja: parsed(entry.ja?.[leaf.field]), en: parsed(entry.en?.[leaf.field]) };
+				if (saved.lists) saved.lists[leaf.key] = parsed(shared[leaf.field]);
 			} else {
-				saved.texts[leaf.key] = both(entry, leaf.field);
+				saved.texts[leaf.key] = { ja: text(ja?.[leaf.field]), en: text(en?.[leaf.field]) };
 			}
 		}
 	});
-	for (const pair of pairs(prices ?? [])) {
-		const main = pair.ja ?? pair.en;
-		const key = text(main?.key);
+	for (const main of entries(prices ?? [])) {
+		const key = text(main.key);
 		if (!key) continue;
 		saved.prices[key] = {
-			...(typeof main?.amount === "number" ? { amount: main.amount } : {}),
-			label: both(pair, "name"),
-			note: both(pair, "note"),
+			...(typeof main.amount === "number" ? { amount: main.amount } : {}),
+			label: both(main, "name"),
+			note: both(main, "note"),
 		};
 	}
-	for (const pair of pairs(details ?? [])) {
-		const main = pair.ja ?? pair.en;
-		const key = text(main?.key);
-		if (key) saved.details[key] = text(main?.value);
+	for (const main of entries(details ?? [])) {
+		const key = text(main.key);
+		if (key) saved.details[key] = text(main.value);
 	}
 	return {
 		saved,
@@ -402,7 +369,6 @@ async function load(drafts: boolean) {
 		photoIds,
 		rows: {
 			...pageRows,
-			labels: texts ?? [],
 			details: details ?? [],
 			prices: prices ?? [],
 			faq: questions ?? [],
@@ -468,7 +434,6 @@ function show(loaded: Loaded) {
 	applyContent(loaded.saved);
 	applySocial(loaded.brand.social);
 	applyFaq(loaded.questions);
-	labels = changedLabels(loaded.saved);
 	calendarChanges = loaded.changes;
 	regularNights = loaded.regular;
 	lastRows = loaded.rows;
