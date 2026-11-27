@@ -44,10 +44,11 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 					"バーの「Publish」を押すと公開されます。",
 				],
 				notes: [
-					"日付、時間、料金をクリックすると、その項目の入力画面が別のタブで開きます。",
+					"日付、時間、料金、一覧の行をクリックすると、その項目の入力画面が別のタブで開きます。",
 					"写真をクリックすると、入れかえやアップロードができます。",
 					"リンクやボタンの文字は、Edit mode のあいだはクリックすると編集になります。ふつうに見てまわるときはオフにしてください。",
-					"上のメニューと一番下のフッターは、ページ上では編集できません。Pages の Shared texts か、Buttons and labels でなおします。",
+					"英語ページでなおした文は英語だけ、日本語ページでなおした文は日本語だけが変わります。",
+					"上のメニューは、ページ上では編集できません。いくつかのページで使う文章は Pages の Shared texts でなおします。",
 				],
 			},
 			{
@@ -88,7 +89,7 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				steps: [
 					"「Add New」を押し、日付と「What changes」を選びます。",
 					"closed = お休み、private = 貸切、usual = いつもどおり(お知らせだけ表示)、studio = ホテルの金曜日をスタジオで開催、w-osaka / moxy = その日をホテルで開催。",
-					"カレンダーに表示するお知らせを書いて公開します。",
+					"カレンダーに表示するお知らせを日本語と英語で書いて公開します。",
 				],
 				notes: ["同じ日にイベントがある場合は、イベントが優先されます。"],
 			},
@@ -106,7 +107,8 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				title: "よくある質問を変える",
 				steps: [
 					"FAQ で質問を選んでなおすか、「Add New」で追加します。",
-					"「Section」で表示するページが決まります:first-visit、classes、events、venue-hire。",
+					"質問と答えには、日本語と英語の欄があります。片方が空のときは、もう片方の言語が両方のページに表示されます。",
+					"質問は「はじめての方へ」のページに出ます。「Section」でどの見出しの下に入るかが決まります:first-visit、classes。",
 					"「Order」の数字が小さいものから順に並びます。",
 				],
 			},
@@ -121,9 +123,9 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 					"英語は、右側の「Translations」で EN を開いて同じようにします。",
 				],
 				notes: [
-					"行を足したり消したりするときは、日本語と英語の両方でおこなってください。片方にしかない行は、もう片方のページにもその言語のまま表示されます。",
+					"一覧の行には日本語と英語の欄があり、両方の言語で共通です。行を足したり消したりするのは一度だけで、公開すると両方のページに反映されます。",
 					"いくつかのページで使う文章は「Shared texts」に入っています。",
-					"ボタンやフォームの短い文言は「Buttons and labels」にあります。ふだんは変える必要はありません。",
+					"ボタンやフォームの短い文言は管理画面にはありません。変えたいときはティボーに連絡してください。",
 					"電話番号とメールは Contact details でなおします。Instagram などのSNSは、管理者が Settings › Social で設定します。",
 				],
 			},
@@ -187,10 +189,11 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 					"Press Publish in the bar.",
 				],
 				notes: [
-					"Clicking a date, a time or a price opens its form in another tab.",
+					"Clicking a date, a time, a price or a row of a list opens its form in another tab.",
 					"Clicking a photo lets you replace it or upload a new one.",
 					"While Edit mode is on, clicking a link or a button edits its label. Turn it off to browse normally.",
-					"The top menu and the footer cannot be edited on the page. Change them under Pages › Shared texts or under Buttons and labels.",
+					"A sentence changed on the English page changes the English only, and one changed on the Japanese page the Japanese only.",
+					"The top menu cannot be edited on the page. Texts used on several pages are under Pages › Shared texts.",
 				],
 			},
 			{
@@ -231,7 +234,7 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				steps: [
 					"Press Add New, then pick the date and What changes.",
 					"closed = closed, private = private booking, usual = the usual night with a note, studio = a studio night on a hotel Friday, w-osaka / moxy = a hotel night on that date.",
-					"Write the note the calendar should show, and publish.",
+					"Write the note the calendar should show, in Japanese and in English, and publish.",
 				],
 				notes: ["If an event is on the same date, the event wins."],
 			},
@@ -249,7 +252,8 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				title: "Change the questions and answers",
 				steps: [
 					"Under FAQ, open a question to change it, or press Add New.",
-					"Section decides where it shows: first-visit, classes, events or venue-hire.",
+					"The question and the answer each have a Japanese and an English field. If one is empty, the other language shows on both pages.",
+					"Questions show on the First time page. Section decides which heading one sits under: first-visit or classes.",
 					"Questions are listed by Order, smallest number first.",
 				],
 			},
@@ -264,9 +268,9 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 					"For English, open EN under Translations on the right and do the same.",
 				],
 				notes: [
-					"Add or remove a row in both languages. A row that exists in one language only shows on the other page too, in that language.",
+					"Each row of a list has a Japanese and an English field and is shared by both languages. Add or remove a row once; after you publish, both pages follow.",
 					"Texts used on several pages are under Shared texts.",
-					"The short words on buttons and forms are under Buttons and labels. They rarely need changing.",
+					"The short words on buttons and forms are not in the dashboard. Ask Thibaut to change one.",
 					"Phone and email are under Contact details. Instagram and the other social accounts are set by an admin under Settings › Social.",
 				],
 			},

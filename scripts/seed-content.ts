@@ -314,7 +314,7 @@ const faqCollection = {
 	label: "FAQ",
 	labelSingular: "Question",
 	description:
-		"よくある質問。セクションでページが決まります: first-visit = はじめての方へ、classes = レッスン、events = イベント、venue-hire = レンタル。 / Questions and answers. The section decides where one shows: first-visit, classes, events or venue-hire.",
+		"よくある質問。「はじめての方へ」のページに出ます。セクションで見出しが決まります: first-visit = はじめての方、classes = レッスン。 / Questions and answers, shown on the First time page. The section decides the heading one sits under: first-visit or classes.",
 	icon: "question",
 	supports: ["drafts", "revisions", "search"],
 	titleField: "question_ja",

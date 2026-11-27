@@ -99,7 +99,7 @@ export interface Faq {
   question_en?: string;
   answer_ja: string;
   answer_en?: string;
-  section: "first-visit" | "classes" | "events" | "venue-hire";
+  section: "first-visit" | "classes";
   order?: number;
   createdAt: Date;
   updatedAt: Date;
@@ -499,8 +499,6 @@ export interface PageFirstTime {
   paying_body?: string;
   faq_first_visit_title?: string;
   faq_classes_title?: string;
-  faq_events_title?: string;
-  faq_venue_hire_title?: string;
   evening_lead?: string;
   practical_title?: string;
   faq_title?: string;

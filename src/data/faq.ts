@@ -7,7 +7,7 @@ export interface FaqItem {
 }
 
 export interface FaqGroup {
-	id: "first-visit" | "classes" | "events" | "venue-hire";
+	id: "first-visit" | "classes";
 	title: L10n;
 	items: FaqItem[];
 }
@@ -117,74 +117,6 @@ export const faq: FaqGroup[] = [
 				answer: {
 					ja: "プライベートレッスンには5回パック(5%オフ、有効期限6か月)と10回パック(10%オフ、有効期限12か月)があります。",
 					en: "For private lessons, yes: 5 lessons at 5% off (valid for 6 months) or 10 lessons at 10% off (valid for 12 months).",
-				},
-			},
-		],
-	},
-	{
-		id: "events",
-		title: { ja: "イベントについて", en: "Events" },
-		items: [
-			{
-				id: "event-booking",
-				question: { ja: "イベントは予約が必要ですか?", en: "Do events need a booking?" },
-				answer: {
-					ja: "イベントによって異なります。予約が必要なもの、予約すると前売り料金になるもの、満席になることがあるものがあります。当日入れないこともあるので、各イベントのページで確認してから、インスタグラムのDM、電話、メールでご予約ください。",
-					en: "It depends on the event. Some need a booking, some are cheaper booked in advance, and some fill up, so you cannot always count on getting in at the door. Check the event's page, then reserve by Instagram message, phone or email.",
-				},
-			},
-			{
-				id: "advance-price",
-				question: { ja: "前売り料金はどう支払いますか?", en: "How does the advance price work?" },
-				answer: {
-					ja: "ご予約いただくとお名前をリストに載せ、前売り料金が適用されます。お支払いは当日、会場で現金でお願いします。",
-					en: "Book ahead and your name goes on the list at the advance price. You pay in cash on the night.",
-				},
-			},
-			{
-				id: "hotel-nights",
-				question: { ja: "ホテルでのイベントの日、スタジオは開いていますか?", en: "Is the studio open on hotel nights?" },
-				answer: {
-					ja: "W大阪とモクシー大阪本町でのイベントの日は、阿波座のスタジオはお休みです。",
-					en: "No. On the nights at W Osaka and Moxy Osaka Honmachi, the Awaza studio is closed.",
-				},
-			},
-		],
-	},
-	{
-		id: "venue-hire",
-		title: { ja: "貸切・レンタルについて", en: "Venue rental" },
-		items: [
-			{
-				id: "hire-rates",
-				question: { ja: "レンタル料金はいくらですか?", en: "How much does it cost to rent the studio?" },
-				answer: {
-					ja: "2時間24,000円、3時間36,000円、半日(6時間)60,000円、1日(9時間)90,000円で、いずれも税込です。ご利用は2時間からです。ご来場の方お一人につき1ドリンク(500円)が加算されます。",
-					en: "Two hours are ¥24,000, three hours ¥36,000, a half day (6 hours) ¥60,000 and a full day (9 hours) ¥90,000, tax included. The minimum is two hours. One ¥500 drink per guest is added on top.",
-				},
-			},
-			{
-				id: "hire-capacity",
-				question: { ja: "何名まで入れますか?", en: "How many people fit?" },
-				answer: {
-					ja: "着席で40名、立席で80名です。メインフロアは80㎡で、10㎡の控室があります。",
-					en: "40 seated or 80 standing. The main room is 80 m², with a 10 m² dressing room.",
-				},
-			},
-			{
-				id: "hire-equipment",
-				question: { ja: "設備は使えますか?", en: "Is the equipment included?" },
-				answer: {
-					ja: "はい。照明、音響、ステージ、グランドピアノ、ドラムセット、バーカウンター、ダンス用の床、鏡張りの壁など、すべて料金に含まれます。ご希望があれば受付スタッフもご用意します。",
-					en: "Yes. Lighting, sound, the stage, grand piano, drum kit, bar counter, sprung floor and mirror wall are all included. Reception staff are available on request.",
-				},
-			},
-			{
-				id: "hire-enquire",
-				question: { ja: "どうやって申し込めばいいですか?", en: "How do I enquire?" },
-				answer: {
-					ja: "インスタグラムのDM、電話、メールで、希望の日付と時間、人数、イベントの内容、使いたい設備をお知らせください。",
-					en: "Send us the date and hours you want, the number of guests, the kind of event and the equipment you need, by Instagram message, phone or email.",
 				},
 			},
 		],

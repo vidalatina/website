@@ -176,9 +176,7 @@ function toEditables(lists: Record<string, Row[]>) {
 const pagePaths: Record<string, string> = { schedule: "/schedule", lessons: "/lessons", rental: "/venue-hire" };
 const faqPaths: Record<string, string> = {
 	"first-visit": "/first-time#faq",
-	classes: "/lessons",
-	events: "/first-time#faq",
-	"venue-hire": "/venue-hire",
+	classes: "/first-time#faq",
 };
 const listPaths: Record<string, string> = {
 	regular_nights: "/schedule",

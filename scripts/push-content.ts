@@ -12,6 +12,14 @@
  *   bun scripts/seed-content.ts
  *   bun scripts/push-content.ts http://localhost:4321
  *   bun scripts/push-content.ts https://example.com     (after `bunx emdash login --url https://example.com`)
+ *
+ * A run that was cut off can be run again: it picks up the forms, fields and fixed entries it missed.
+ * A list editors add to (events, FAQ, news, the weekly schedule) is only filled while it is empty, so
+ * a run cut off half way through one leaves it short. Before anyone has edited the site, finish it with
+ *
+ *   bun scripts/push-content.ts https://example.com --finish
+ *
+ * which adds and publishes every starting entry a list is missing, also one an editor removed on purpose.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -21,6 +29,7 @@ import { EmDashClient } from "emdash/client";
 const url = process.argv[2];
 if (!url) throw new Error("Give the site's address, such as http://localhost:4321");
 const origin = new URL(url).origin;
+const finish = process.argv.includes("--finish");
 
 /** Lists with a fixed set of entries, one per key in the code. Missing ones are always added. */
 const keyed = ["prices", "details", "photos"];
@@ -152,6 +161,13 @@ for (const slug of ours) {
 				console.log(`renamed the field: ${slug}.${field.slug}`);
 			}
 		}
+		// A form whose creation was cut off before its title and date fields were set.
+		const set = current as unknown as { titleField?: string; dateField?: string };
+		const unset = { ...(_title && !set.titleField ? { titleField: _title } : {}), ...(_date && !set.dateField ? { dateField: _date } : {}) };
+		if (Object.keys(unset).length) {
+			await patiently(`set ${slug} title`, () => request("PUT", `/schema/collections/${slug}`, unset));
+			console.log(`set the title field of the form: ${form.label}`);
+		}
 	}
 	const present: Record<string, Map<string, string>> = {
 		ja: isNew ? new Map() : await existing(slug, "ja"),
@@ -180,7 +196,7 @@ for (const slug of ours) {
 	}
 	// A list that editors add to and remove from only gets its starting entries while it is still empty.
 	// The code decides which entries a keyed list or a page's form has; editors decide for the others.
-	const fixed = keyed.includes(slug) || slug.startsWith("page_");
+	const fixed = finish || keyed.includes(slug) || slug.startsWith("page_");
 	if (!fixed && (present.ja?.size || present.en?.size)) continue;
 	// Seed id to the entry's id on the site, to hang each translation (events and news have them) on its Japanese entry.
 	const ids = new Map<string, string>();
@@ -211,9 +227,12 @@ for (const slug of ours) {
 					...(translationOf ? { translationOf } : {}),
 				}),
 			);
-			ids.set(entry.id, item.id);
+			// A request the site answered with an error can still have created the entry: find it by its slug.
+			const id = item?.id ?? (await existing(slug, entry.locale)).get(entry.slug);
+			if (!id) throw new Error(`add ${slug}/${entry.slug} went through, but the entry cannot be found`);
+			ids.set(entry.id, id);
 			// The API creates an entry as a draft; the site only reads published ones.
-			if (entry.status !== "draft") await patiently(`publish ${slug}/${entry.slug}`, () => api.publish(slug, item.id));
+			if (entry.status !== "draft") await patiently(`publish ${slug}/${entry.slug}`, () => api.publish(slug, id));
 		} catch (error) {
 			// One entry the site keeps refusing should not stop the rest; the next run picks it up.
 			failed.push(String(error instanceof Error ? error.message : error));
