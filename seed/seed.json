@@ -917,18 +917,6 @@
 					}
 				},
 				{
-					"slug": "places_title",
-					"label": "Places › Title",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "places_intro",
-					"label": "Places › Intro",
-					"type": "text",
-					"searchable": true
-				},
-				{
 					"slug": "about_title",
 					"label": "About › Title",
 					"type": "string",
@@ -1013,39 +1001,9 @@
 					"searchable": true
 				},
 				{
-					"slug": "main",
-					"label": "Main",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "seated",
-					"label": "Seated",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "standing",
-					"label": "Standing",
-					"type": "string",
-					"searchable": true
-				},
-				{
 					"slug": "first_lead",
 					"label": "First lead",
 					"type": "text",
-					"searchable": true
-				},
-				{
-					"slug": "studio_when",
-					"label": "Studio when",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "studio_hours",
-					"label": "Studio hours",
-					"type": "string",
 					"searchable": true
 				},
 				{
@@ -1055,27 +1013,9 @@
 					"searchable": true
 				},
 				{
-					"slug": "studio_where",
-					"label": "Studio where",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "w_osaka_when",
-					"label": "W osaka when",
-					"type": "string",
-					"searchable": true
-				},
-				{
 					"slug": "w_osaka_body",
 					"label": "W osaka body",
 					"type": "text",
-					"searchable": true
-				},
-				{
-					"slug": "moxy_when",
-					"label": "Moxy when",
-					"type": "string",
 					"searchable": true
 				},
 				{
@@ -1193,12 +1133,6 @@
 					"searchable": true
 				},
 				{
-					"slug": "group_prices_wednesday_title",
-					"label": "Group prices › Wednesday › Title",
-					"type": "string",
-					"searchable": true
-				},
-				{
 					"slug": "group_prices_wednesday_note",
 					"label": "Group prices › Wednesday › Note",
 					"type": "string",
@@ -1207,12 +1141,6 @@
 				{
 					"slug": "group_prices_thursday_day",
 					"label": "Group prices › Thursday › Day",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "group_prices_thursday_title",
-					"label": "Group prices › Thursday › Title",
 					"type": "string",
 					"searchable": true
 				},
@@ -1229,12 +1157,6 @@
 					"searchable": true
 				},
 				{
-					"slug": "group_prices_friday_title",
-					"label": "Group prices › Friday › Title",
-					"type": "string",
-					"searchable": true
-				},
-				{
 					"slug": "group_prices_friday_note",
 					"label": "Group prices › Friday › Note",
 					"type": "string",
@@ -1243,12 +1165,6 @@
 				{
 					"slug": "group_prices_saturday_day",
 					"label": "Group prices › Saturday › Day",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "group_prices_saturday_title",
-					"label": "Group prices › Saturday › Title",
 					"type": "string",
 					"searchable": true
 				},
@@ -1421,26 +1337,8 @@
 					"searchable": true
 				},
 				{
-					"slug": "lesson_packs_pack_5_note",
-					"label": "Lesson packs › Pack 5 › Note",
-					"type": "string",
-					"searchable": true
-				},
-				{
 					"slug": "lesson_packs_pack_10_label",
 					"label": "Lesson packs › Pack 10 › Label",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "lesson_packs_pack_10_note",
-					"label": "Lesson packs › Pack 10 › Note",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "private_lesson_large_group",
-					"label": "Private lesson large group",
 					"type": "string",
 					"searchable": true
 				},
@@ -1546,66 +1444,6 @@
 					"searchable": true
 				},
 				{
-					"slug": "request_title",
-					"label": "Request title",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "request_lead",
-					"label": "Request lead",
-					"type": "text",
-					"searchable": true
-				},
-				{
-					"slug": "videos_title",
-					"label": "Videos title",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "videos_lead",
-					"label": "Videos lead",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "zouk",
-					"label": "Zouk",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "bachata",
-					"label": "Bachata",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "faq_title",
-					"label": "Faq title",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "cta_title",
-					"label": "Cta title",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "cta_body",
-					"label": "Cta body",
-					"type": "text",
-					"searchable": true
-				},
-				{
-					"slug": "cta_primary",
-					"label": "Cta primary",
-					"type": "string",
-					"searchable": true
-				},
-				{
 					"slug": "price_note",
 					"label": "Price note",
 					"type": "string",
@@ -1672,98 +1510,8 @@
 					"searchable": true
 				},
 				{
-					"slug": "events_recurring_formats_open_stage_title",
-					"label": "Regular events › Open stage › Title",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "events_recurring_formats_open_stage_description",
-					"label": "Regular events › Open stage › Description",
-					"type": "text",
-					"searchable": true
-				},
-				{
-					"slug": "events_recurring_formats_potluck_title",
-					"label": "Regular events › Potluck › Title",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "events_recurring_formats_potluck_description",
-					"label": "Regular events › Potluck › Description",
-					"type": "text",
-					"searchable": true
-				},
-				{
-					"slug": "events_recurring_formats_ikigai_title",
-					"label": "Regular events › Ikigai › Title",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "events_recurring_formats_ikigai_description",
-					"label": "Regular events › Ikigai › Description",
-					"type": "text",
-					"searchable": true
-				},
-				{
-					"slug": "events_recurring_formats_hotel_nights_title",
-					"label": "Regular events › Hotel nights › Title",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "events_recurring_formats_hotel_nights_description",
-					"label": "Regular events › Hotel nights › Description",
-					"type": "text",
-					"searchable": true
-				},
-				{
-					"slug": "list_title",
-					"label": "List title",
-					"type": "string",
-					"searchable": true
-				},
-				{
 					"slug": "special_title",
 					"label": "Special title",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "formats_title",
-					"label": "Formats title",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "formats_lead",
-					"label": "Formats lead",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "cta_title",
-					"label": "Cta title",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "cta_body",
-					"label": "Cta body",
-					"type": "text",
-					"searchable": true
-				},
-				{
-					"slug": "cta_primary",
-					"label": "Cta primary",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "cta_secondary",
-					"label": "Cta secondary",
 					"type": "string",
 					"searchable": true
 				},
@@ -1824,18 +1572,6 @@
 				{
 					"slug": "lead",
 					"label": "Lead",
-					"type": "text",
-					"searchable": true
-				},
-				{
-					"slug": "enquire_title",
-					"label": "Enquire › Title",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "enquire_body",
-					"label": "Enquire › Body",
 					"type": "text",
 					"searchable": true
 				},
@@ -1990,12 +1726,6 @@
 					"searchable": true
 				},
 				{
-					"slug": "hire_specs_floor_label",
-					"label": "Hire specs › Floor › Label",
-					"type": "string",
-					"searchable": true
-				},
-				{
 					"slug": "hire_specs_floor_value",
 					"label": "Hire specs › Floor › Value",
 					"type": "string",
@@ -2025,57 +1755,8 @@
 					}
 				},
 				{
-					"slug": "party_package_title",
-					"label": "Party package › Title",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "party_package_summary",
-					"label": "Party package › Summary",
-					"type": "text",
-					"searchable": true
-				},
-				{
-					"slug": "party_package_includes",
-					"label": "Party package › Includes(日本語と英語 / both languages)",
-					"type": "json",
-					"widget": "field-kit:list",
-					"translatable": false,
-					"options": {
-						"itemLabel": "row",
-						"summary": "{{text_ja}}",
-						"fields": [
-							{
-								"key": "text_ja",
-								"label": "Text(日本語)",
-								"type": "textarea",
-								"rows": 3
-							},
-							{
-								"key": "text_en",
-								"label": "Text (English)",
-								"type": "textarea",
-								"rows": 3
-							}
-						]
-					}
-				},
-				{
-					"slug": "party_package_days",
-					"label": "Party package › Days",
-					"type": "string",
-					"searchable": true
-				},
-				{
 					"slug": "title",
 					"label": "Title",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "gallery_title",
-					"label": "Gallery title",
 					"type": "string",
 					"searchable": true
 				},
@@ -2092,25 +1773,13 @@
 					"searchable": true
 				},
 				{
-					"slug": "rooftop_title",
-					"label": "Rooftop title",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "rooftop_body",
-					"label": "Rooftop body",
-					"type": "text",
-					"searchable": true
-				},
-				{
-					"slug": "enquire_title_2",
+					"slug": "enquire_title",
 					"label": "Enquire title",
 					"type": "string",
 					"searchable": true
 				},
 				{
-					"slug": "enquire_body_2",
+					"slug": "enquire_body",
 					"label": "Enquire body",
 					"type": "text",
 					"searchable": true
@@ -2118,12 +1787,6 @@
 				{
 					"slug": "directly",
 					"label": "Directly",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "faq_title",
-					"label": "Faq title",
 					"type": "string",
 					"searchable": true
 				},
@@ -2208,12 +1871,6 @@
 				{
 					"slug": "standing_note",
 					"label": "Standing note",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "party_styles",
-					"label": "Party styles",
 					"type": "string",
 					"searchable": true
 				},
@@ -2340,225 +1997,9 @@
 					"searchable": true
 				},
 				{
-					"slug": "mission_title",
-					"label": "Mission › Title",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "mission_body",
-					"label": "Mission › Body",
-					"type": "text",
-					"searchable": true
-				},
-				{
-					"slug": "team_title",
-					"label": "Team › Title",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "team_members_lenny_name",
-					"label": "Team › Members › Lenny › Name",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "team_members_lenny_role",
-					"label": "Team › Members › Lenny › Role",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "team_members_lenny_bio",
-					"label": "Team › Members › Lenny › Bio",
-					"type": "text",
-					"searchable": true
-				},
-				{
-					"slug": "team_members_mio_name",
-					"label": "Team › Members › Mio › Name",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "team_members_mio_role",
-					"label": "Team › Members › Mio › Role",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "team_members_mio_bio",
-					"label": "Team › Members › Mio › Bio",
-					"type": "text",
-					"searchable": true
-				},
-				{
-					"slug": "team_members_na_ko_name",
-					"label": "Team › Members › Na ko › Name",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "team_members_na_ko_role",
-					"label": "Team › Members › Na ko › Role",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "team_members_na_ko_bio",
-					"label": "Team › Members › Na ko › Bio",
-					"type": "text",
-					"searchable": true
-				},
-				{
-					"slug": "team_members_vida_latina_dancers_name",
-					"label": "Team › Members › Vida latina dancers › Name",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "team_members_vida_latina_dancers_role",
-					"label": "Team › Members › Vida latina dancers › Role",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "team_members_vida_latina_dancers_bio",
-					"label": "Team › Members › Vida latina dancers › Bio",
-					"type": "text",
-					"searchable": true
-				},
-				{
-					"slug": "timeline",
-					"label": "Timeline(日本語と英語 / both languages)",
-					"type": "json",
-					"widget": "field-kit:list",
-					"translatable": false,
-					"options": {
-						"itemLabel": "row",
-						"summary": "{{text_ja}}",
-						"fields": [
-							{
-								"key": "date",
-								"label": "Date",
-								"type": "text"
-							},
-							{
-								"key": "text_ja",
-								"label": "Text(日本語)",
-								"type": "textarea",
-								"rows": 3
-							},
-							{
-								"key": "text_en",
-								"label": "Text (English)",
-								"type": "textarea",
-								"rows": 3
-							}
-						]
-					}
-				},
-				{
-					"slug": "press_0_outlet",
-					"label": "Press › 1 › Outlet",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "press_0_scans_press_osaka_nichinichi_article_alt",
-					"label": "Press › 1 › Scans › Press osaka nichinichi article › Alt",
-					"type": "text",
-					"searchable": true
-				},
-				{
-					"slug": "press_0_scans_press_osaka_nichinichi_masthead_alt",
-					"label": "Press › 1 › Scans › Press osaka nichinichi masthead › Alt",
-					"type": "text",
-					"searchable": true
-				},
-				{
-					"slug": "press_1_outlet",
-					"label": "Press › 2 › Outlet",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "press_2_outlet",
-					"label": "Press › 3 › Outlet",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "press_2_note",
-					"label": "Press › 3 › Note",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "press_3_outlet",
-					"label": "Press › 4 › Outlet",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "press_3_note",
-					"label": "Press › 4 › Note",
-					"type": "string",
-					"searchable": true
-				},
-				{
 					"slug": "lead",
 					"label": "Lead",
 					"type": "text",
-					"searchable": true
-				},
-				{
-					"slug": "archive",
-					"label": "Archive",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "videos_title",
-					"label": "Videos title",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "videos_lead",
-					"label": "Videos lead",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "salsa",
-					"label": "Salsa",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "zouk",
-					"label": "Zouk",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "bachata",
-					"label": "Bachata",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "follow_title",
-					"label": "Follow title",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "follow_lead",
-					"label": "Follow lead",
-					"type": "string",
 					"searchable": true
 				},
 				{
@@ -2582,12 +2023,6 @@
 				{
 					"slug": "cta_secondary",
 					"label": "Cta secondary",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "studio",
-					"label": "Studio",
 					"type": "string",
 					"searchable": true
 				},
@@ -2738,24 +2173,6 @@
 					"slug": "contact_lead",
 					"label": "Contact lead",
 					"type": "text",
-					"searchable": true
-				},
-				{
-					"slug": "hotels_title",
-					"label": "Hotels title",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "hotels_lead",
-					"label": "Hotels lead",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "map",
-					"label": "Map",
-					"type": "string",
 					"searchable": true
 				},
 				{
@@ -2967,77 +2384,9 @@
 					"searchable": true
 				},
 				{
-					"slug": "other_instagram",
-					"label": "Other instagram(日本語と英語 / both languages)",
-					"type": "json",
-					"widget": "field-kit:list",
-					"translatable": false,
-					"options": {
-						"itemLabel": "row",
-						"summary": "{{label_ja}}",
-						"fields": [
-							{
-								"key": "handle",
-								"label": "Handle",
-								"type": "text"
-							},
-							{
-								"key": "url",
-								"label": "Url",
-								"type": "text"
-							},
-							{
-								"key": "label_ja",
-								"label": "Label(日本語)",
-								"type": "text"
-							},
-							{
-								"key": "label_en",
-								"label": "Label (English)",
-								"type": "text"
-							}
-						]
-					}
-				},
-				{
 					"slug": "hours",
 					"label": "Hours",
 					"type": "text",
-					"searchable": true
-				},
-				{
-					"slug": "languages_spoken",
-					"label": "Languages › Spoken(日本語と英語 / both languages)",
-					"type": "json",
-					"widget": "field-kit:list",
-					"translatable": false,
-					"options": {
-						"itemLabel": "row",
-						"summary": "{{text_ja}}",
-						"fields": [
-							{
-								"key": "text_ja",
-								"label": "Text(日本語)",
-								"type": "text"
-							},
-							{
-								"key": "text_en",
-								"label": "Text (English)",
-								"type": "text"
-							}
-						]
-					}
-				},
-				{
-					"slug": "languages_classes",
-					"label": "Languages › Classes",
-					"type": "string",
-					"searchable": true
-				},
-				{
-					"slug": "languages_bar",
-					"label": "Languages › Bar",
-					"type": "string",
 					"searchable": true
 				},
 				{
@@ -5813,8 +5162,6 @@
 							"body_en": "When the class ends, the same floor becomes the party. Try out what you just learned."
 						}
 					],
-					"places_title": "踊れる場所は3つ",
-					"places_intro": "ふだんは阿波座のスタジオで。月に2回の金曜日は、W大阪のリビングルームとモクシー大阪本町に場所を移して、レッスンとパーティーを開いています。",
 					"about_title": "レニーとミオ",
 					"about_body": "チリ・サンティアゴ出身のレニーと、広島出身のミオ。2002年にブリスベンで出会ってペアで踊りはじめ、2011年に大阪へ。20年以上、教えることと舞台に立つことを続けてきました。",
 					"hire_title": "スタジオを貸し切る",
@@ -5829,17 +5176,9 @@
 					"about_link": "Vida Latinaについて",
 					"press": "大阪日日新聞(2024年)、テレビ番組「このへんトラベラー」(2012年)などで紹介されました。",
 					"hire_link": "貸し切りについて",
-					"main": "メインフロア",
-					"seated": "着席",
-					"standing": "立席",
 					"first_lead": "はじめての方も、おひとりの方も、流れはいつも同じです。",
-					"studio_when": "火曜〜土曜",
-					"studio_hours": "19:00から",
 					"studio_body": "水曜から土曜はレッスンのあとにパーティー。火曜はレッスンのないバータイムです。",
-					"studio_where": "ピオーニビル7階、阿波座駅2番出口から徒歩2分。",
-					"w_osaka_when": "月に1回の金曜日",
 					"w_osaka_body": "リビングルームで初心者向けサルサレッスン、そのあとDJパーティー。通常は第1金曜日です。",
-					"moxy_when": "第3金曜日",
 					"moxy_body": "ミオによる初心者向けのサルサとバチャータ、そのあとDJ Mioのパーティー。",
 					"hotel_hours": "19:00–23:00",
 					"hero_line": "ラテンバー＆ダンススクール｜阿波座",
@@ -5884,8 +5223,6 @@
 							"body_en": "When the class ends, the same floor becomes the party. Try out what you just learned."
 						}
 					],
-					"places_title": "Three places to dance",
-					"places_intro": "Most nights are at the studio in Awaza. On two Fridays a month the lesson and party move to a hotel: the Living Room at W Osaka, and Moxy Osaka Honmachi.",
 					"about_title": "Lenny and Mio",
 					"about_body": "Lenny is from Santiago, Chile, and Mio is from Hiroshima. They met in Brisbane in 2002, started dancing as a pair, and came to Osaka in 2011. They have been teaching and performing for more than twenty years.",
 					"hire_title": "Rent the studio",
@@ -5900,17 +5237,9 @@
 					"about_link": "About Vida Latina",
 					"press": "Featured in the Osaka Nichinichi Shimbun (2024) and on the TV programme Konohen Traveler (2012).",
 					"hire_link": "Renting the studio",
-					"main": "Main room",
-					"seated": "Seated",
-					"standing": "Standing",
 					"first_lead": "Whether it is your first time or you are coming on your own, the night always runs the same way.",
-					"studio_when": "Tuesday to Saturday",
-					"studio_hours": "From 19:00",
 					"studio_body": "A class then a party, Wednesday to Saturday. Tuesday is bar time, with no class.",
-					"studio_where": "Peony Building 7F, 2 minutes on foot from exit 2 of Awaza Station.",
-					"w_osaka_when": "One Friday a month",
 					"w_osaka_body": "A beginner salsa lesson in the Living Room, then a DJ party. Usually the 1st Friday.",
-					"moxy_when": "3rd Friday",
 					"moxy_body": "Beginner salsa and bachata with Mio, then a party with DJ Mio.",
 					"hotel_hours": "19:00–23:00",
 					"hero_line": "Latin Bar & Dance School, Awaza, Osaka",
@@ -5937,16 +5266,12 @@
 					"group_prices_tuesday_title": "バータイム&ラテンダンス・ソーシャル",
 					"group_prices_tuesday_note": "レッスンはありません。予約不要です。",
 					"group_prices_wednesday_day": "水曜日",
-					"group_prices_wednesday_title": "ズーク、サルサまたはバチャータ、パーティー",
 					"group_prices_wednesday_note": "20:00のレッスンはサルサとバチャータが週替わりです。",
 					"group_prices_thursday_day": "木曜日",
-					"group_prices_thursday_title": "サルサ(On1)またはバチャータ、パーティー",
 					"group_prices_thursday_note": "第1・3・5木曜はサルサ、第2・4木曜はバチャータです。",
 					"group_prices_friday_day": "金曜日(スタジオ)",
-					"group_prices_friday_title": "バチャータ、サルサ、パーティー",
 					"group_prices_friday_note": "月に2回の金曜日はホテルでのパーティーとなり、スタジオはお休みです。",
 					"group_prices_saturday_day": "土曜日",
-					"group_prices_saturday_title": "バチャータまたはサルサ、パーティー",
 					"group_prices_saturday_note": "バチャータとサルサが週替わりです。特別イベントになる土曜日もあります。",
 					"group_prices_w_osaka_day": "毎月1回の金曜日",
 					"group_prices_w_osaka_title": "W大阪 サルサ&ラテンダンスナイト",
@@ -5978,16 +5303,12 @@
 					"group_prices_tuesday_title": "Bar time and social dancing",
 					"group_prices_tuesday_note": "No class. No booking needed.",
 					"group_prices_wednesday_day": "Wednesday",
-					"group_prices_wednesday_title": "Zouk, then salsa or bachata, then party",
 					"group_prices_wednesday_note": "The 20:00 class alternates between salsa and bachata each week.",
 					"group_prices_thursday_day": "Thursday",
-					"group_prices_thursday_title": "Salsa On1 or bachata, then party",
 					"group_prices_thursday_note": "Salsa on the 1st, 3rd and 5th Thursdays, bachata on the 2nd and 4th.",
 					"group_prices_friday_day": "Friday at the studio",
-					"group_prices_friday_title": "Bachata, then salsa, then party",
 					"group_prices_friday_note": "On two Fridays a month the night moves to a hotel and the studio is closed.",
 					"group_prices_saturday_day": "Saturday",
-					"group_prices_saturday_title": "Bachata or salsa, then party",
 					"group_prices_saturday_note": "Bachata and salsa alternate each week. Some Saturdays are special events instead.",
 					"group_prices_w_osaka_day": "One Friday a month",
 					"group_prices_w_osaka_title": "W Osaka Salsa & Latin Dance Night",
@@ -6023,10 +5344,7 @@
 					"private_title": "プライベートレッスン",
 					"private_intro": "レニーとミオのふたりが、1時間つきっきりで教えます。ふたりそろって教わる機会はなかなかありません。どちらか1人を希望される場合も料金は同じです。",
 					"lesson_packs_pack_5_label": "5回パック",
-					"lesson_packs_pack_5_note": "5%オフ・有効期限6か月",
 					"lesson_packs_pack_10_label": "10回パック",
-					"lesson_packs_pack_10_note": "10%オフ・有効期限12か月",
-					"private_lesson_large_group": "5名以上の場合はお問い合わせください。",
 					"private_lesson_reasons": [
 						{
 							"text_ja": "自分のペースや都合のいい時間で習いたい",
@@ -6106,16 +5424,6 @@
 					"no_booking_body": "レッスンの夜は、初めての方もおひとりの方も歓迎です。パートナーを連れてくる必要はありません。料金は受付で現金でお支払いください。",
 					"schedule": "今月のスケジュールを見る",
 					"first_time": "はじめての方へ",
-					"request_title": "プライベートレッスンのご相談",
-					"request_lead": "ご希望のスタイル、人数、都合のいい日時を教えてください。内容をメッセージにまとめるので、インスタグラムのDMかメールでそのまま送れます。レニーとミオから折り返しご連絡します。",
-					"videos_title": "レニーとミオのダンス",
-					"videos_lead": "プライベートレッスンで教えるふたりの踊りです。",
-					"zouk": "レニーとミオのズーク",
-					"bachata": "レニーとミオのバチャータ",
-					"faq_title": "レッスンについてのご質問",
-					"cta_title": "今週のレッスンにどうぞ",
-					"cta_body": "予約はいりません。どの夜にどのレッスンがあるかをスケジュールで確かめて、阿波座のスタジオへお越しください。",
-					"cta_primary": "スケジュールを見る",
 					"price_note": "料金にはすべて1ドリンクが含まれます。",
 					"caption": "グループレッスンとパーティーの料金",
 					"hotel_note": "月に2回の金曜日は、ホテルで初心者向けのレッスンとパーティー。",
@@ -6136,10 +5444,7 @@
 					"private_title": "Private lessons",
 					"private_intro": "One hour with Lenny and Mio teaching together, which is rare. The price is the same if you would rather work with just one of them.",
 					"lesson_packs_pack_5_label": "5 lessons",
-					"lesson_packs_pack_5_note": "5% off, valid for 6 months",
 					"lesson_packs_pack_10_label": "10 lessons",
-					"lesson_packs_pack_10_note": "10% off, valid for 12 months",
-					"private_lesson_large_group": "For five or more people, ask us.",
 					"private_lesson_reasons": [
 						{
 							"text_ja": "自分のペースや都合のいい時間で習いたい",
@@ -6219,16 +5524,6 @@
 					"no_booking_body": "Beginners and people coming on their own are welcome on every class night, and you don't need to bring a partner. Pay in cash at the door.",
 					"schedule": "See this month's schedule",
 					"first_time": "Your first night",
-					"request_title": "Ask about a private lesson",
-					"request_lead": "Tell us the style, how many of you there are and when suits you. We turn it into a message you can send by Instagram or email, and Lenny and Mio will get back to you to agree a time.",
-					"videos_title": "Lenny and Mio dancing",
-					"videos_lead": "The two people who teach your private lesson.",
-					"zouk": "Lenny and Mio dancing zouk",
-					"bachata": "Lenny and Mio dancing bachata",
-					"faq_title": "Questions about classes",
-					"cta_title": "Come to a class night this week",
-					"cta_body": "No booking needed. Check which class is on which night, then come up to the studio in Awaza.",
-					"cta_primary": "See the schedule",
 					"price_note": "Every price includes one drink.",
 					"caption": "Group class and party prices",
 					"hotel_note": "Two Fridays a month, a beginner lesson and party at a hotel.",
@@ -6247,22 +5542,7 @@
 					"intro": "ステージとグランドピアノのあるこの部屋は、ときどき小さな劇場やライブハウスになります。コンサート、ショー、持ち寄りパーティー、子ども向けの人形劇まで。予約が必要なイベントもあるので、各ページでご確認ください。",
 					"hotel_nights_title": "ホテルでのラテンナイト",
 					"hotel_nights_intro": "月に2回の金曜日は、W大阪とモクシー大阪本町でレッスンとパーティーを開いています。どちらも初心者向けのレッスンから始まります。その日、阿波座のスタジオはお休みです。",
-					"events_recurring_formats_open_stage_title": "オープンステージ",
-					"events_recurring_formats_open_stage_description": "ダンサー、歌い手、演奏家なら、レベルを問わず誰でも出られるステージです。2026年は5月、8月、11月に開催しました。出演は1組約4分、エントリー3,500円(チャージと1ドリンク込み、2曲目は追加1,500円)。観覧は3,000円と別途ドリンク500円で、要予約です。お子さま料金もあります。",
-					"events_recurring_formats_potluck_title": "ラテン・ポットラック・パーティー",
-					"events_recurring_formats_potluck_description": "ほぼ毎月、土曜日に開く持ち寄りパーティー。主催は「Latin John」。食べ物と飲み物を持ってきて、ミニ・バチャータレッスンのあとは深夜0時まで踊ります。1ドリンク付き2,000円。",
-					"events_recurring_formats_ikigai_title": "IKIGAI",
-					"events_recurring_formats_ikigai_description": "ショーチーム Vida Latina Dancers(レニーとミオ、ディーン、Na-ko)による着席の舞台公演。定員20名で、短いステージが2部、そのあとパーティーです。2026年の3月、4月、5月に上演しました。",
-					"events_recurring_formats_hotel_nights_title": "ホテルでのラテンナイト",
-					"events_recurring_formats_hotel_nights_description": "月に2回の金曜日は、ホテルでレッスンとパーティー。W大阪のリビングルーム(通常は第1金曜日)と、モクシー大阪本町(第3金曜日)です。どちらも初心者向けレッスンから始まるので、初めての方も安心です。その日、阿波座のスタジオはお休みです。",
-					"list_title": "これからのイベント",
 					"special_title": "スペシャルイベント",
-					"formats_title": "くり返し開いているイベント",
-					"formats_lead": "決まった日付が出たら、上の一覧とInstagramでお知らせします。",
-					"cta_title": "この部屋で、あなたのイベントを",
-					"cta_body": "コンサート、発表会、ワークショップ、ショー。外部のアーティストや主催者の方にも、ステージとグランドピアノのあるこの部屋をお貸ししています。",
-					"cta_primary": "貸し切りについて",
-					"cta_secondary": "Instagramでメッセージ",
 					"w_osaka_title": "W大阪 サルサ&ラテンダンスナイト",
 					"w_osaka_when": "毎月1回の金曜日(通常は第1金曜日)",
 					"w_osaka_dress": "男性は長ズボンときちんとした靴でお越しください(きれいなスニーカーは可)。",
@@ -6281,22 +5561,7 @@
 					"intro": "With a stage and a grand piano, the room becomes a small theatre or a live house on some nights: concerts, shows, potluck parties, even a children's puppet show. Some events need a booking, so check each one before you come.",
 					"hotel_nights_title": "Hotel nights",
 					"hotel_nights_intro": "On two Fridays a month we teach and host the party at W Osaka and Moxy Osaka Honmachi. Both nights start with a beginner lesson. The Awaza studio is closed on those Fridays.",
-					"events_recurring_formats_open_stage_title": "Open Stage",
-					"events_recurring_formats_open_stage_description": "An open stage for dancers, singers and musicians of any level. In 2026 it ran in May, August and November. Each act gets about four minutes; entry is ¥3,500 with cover and one drink, and a second piece is ¥1,500 more. Audience tickets are ¥3,000 plus a ¥500 drink, booking essential, with prices for children.",
-					"events_recurring_formats_potluck_title": "Latin Potluck Party",
-					"events_recurring_formats_potluck_description": "A Saturday party most months, presented by Latin John. Bring food and drink, take a mini bachata class, then dance until midnight. ¥2,000 with one drink.",
-					"events_recurring_formats_ikigai_title": "IKIGAI",
-					"events_recurring_formats_ikigai_description": "A seated theatre show by the Vida Latina Dancers (Lenny and Mio, Dean and Na-ko), for 20 guests at most: two short stages, then a party. It ran in March, April and May 2026.",
-					"events_recurring_formats_hotel_nights_title": "Hotel nights",
-					"events_recurring_formats_hotel_nights_description": "On two Fridays a month the night moves to a hotel: the Living Room at W Osaka (usually the 1st Friday) and Moxy Osaka Honmachi (the 3rd Friday). Both start with a beginner lesson, so they are a good first night. The Awaza studio is closed on those Fridays.",
-					"list_title": "Coming up",
 					"special_title": "Special Events",
-					"formats_title": "Nights that come back",
-					"formats_lead": "When the next date is set, it appears in the list above and on Instagram first.",
-					"cta_title": "Put on your own night here",
-					"cta_body": "Concerts, recitals, workshops and shows: outside artists and organisers can rent this room, with its stage and grand piano.",
-					"cta_primary": "Renting the studio",
-					"cta_secondary": "Message us on Instagram",
 					"w_osaka_title": "W Osaka Salsa & Latin Dance Night",
 					"w_osaka_when": "One Friday a month, usually the 1st",
 					"w_osaka_dress": "Men should wear long trousers and proper shoes; clean sneakers are fine.",
@@ -6314,8 +5579,6 @@
 				"data": {
 					"headline": "ステージもピアノもバーも、まるごと貸し切りで。",
 					"lead": "阿波座のビル7階、80㎡のフロアと控室をまるごとお貸しします。照明、音響、グランドピアノ、ドラムセット、ダンス用の床と鏡張りの壁まで、すべて料金に含まれます。",
-					"enquire_title": "お問い合わせの方法",
-					"enquire_body": "インスタグラムのDM、電話、メールでご連絡ください。次の内容を書いていただくと、すぐにお返事できます。",
 					"enquire_checklist": [
 						{
 							"text_ja": "希望の日付",
@@ -6425,7 +5688,6 @@
 					"hire_specs_seated_value": "40名",
 					"hire_specs_standing_label": "立席",
 					"hire_specs_standing_value": "80名",
-					"hire_specs_floor_label": "階数",
 					"hire_specs_floor_value": "7階",
 					"hire_uses": [
 						{
@@ -6457,37 +5719,12 @@
 							"text_en": "Aerial shows"
 						}
 					],
-					"party_package_title": "貸切ラテンパーティー",
-					"party_package_summary": "お好きなスタイルで1時間のレッスン、そのあと2時間のパーティー。お仲間だけでスタジオを使えます。",
-					"party_package_includes": [
-						{
-							"text_ja": "1時間のダンスレッスン(サルサ、バチャータ、ブラジリアン・ズーク、キゾンバから選択)",
-							"text_en": "A one-hour lesson: salsa, bachata, Brazilian zouk or kizomba"
-						},
-						{
-							"text_ja": "2時間のパーティー",
-							"text_en": "A two-hour party"
-						},
-						{
-							"text_ja": "お一人様1ドリンク",
-							"text_en": "One drink each"
-						},
-						{
-							"text_ja": "音楽はハウスDJ、またはみなさんのSpotifyプレイリストで",
-							"text_en": "Music by the house DJ, or your own Spotify playlist"
-						}
-					],
-					"party_package_days": "月曜・火曜・木曜・土曜(日程はご相談ください)",
 					"title": "貸切・レンタル",
-					"gallery_title": "部屋の様子",
 					"rates_title": "レンタル料金",
 					"rates_lead": "照明、音響、ピアノなどの設備はすべて料金に含まれます。",
-					"rooftop_title": "屋上テラス",
-					"rooftop_body": "ビルの1つ上の階には屋上テラスがあり、これまでにピクニック形式のダンスパーティーを開いてきました。ご利用を希望される場合はご相談ください。",
-					"enquire_title_2": "空き状況を確認する",
-					"enquire_body_2": "フォームに答えると、そのまま送れるメッセージができあがります。直接ご連絡いただく場合も、次の内容を書いていただくとすぐにお返事できます。",
+					"enquire_title": "空き状況を確認する",
+					"enquire_body": "フォームに答えると、そのまま送れるメッセージができあがります。直接ご連絡いただく場合も、次の内容を書いていただくとすぐにお返事できます。",
 					"directly": "インスタグラムのDM、電話、メールでも受け付けています。",
-					"faq_title": "貸切・レンタルについてのご質問",
 					"booking": "空き状況を確認",
 					"label_short": "短時間",
 					"label_half_day": "半日",
@@ -6502,7 +5739,6 @@
 					"seated_note": "コンサート、発表会",
 					"standing_count": "80名",
 					"standing_note": "ダンスパーティー",
-					"party_styles": "サルサ、バチャータ、ブラジリアン・ズーク、キゾンバ",
 					"rules_title": "ご利用ルール",
 					"slideshow_label": "会場の写真",
 					"cash_only": "お支払いは現金のみです。",
@@ -6518,8 +5754,6 @@
 				"data": {
 					"headline": "The stage, the piano and the bar, all yours for the day.",
 					"lead": "Rent the whole 7th floor in Awaza: an 80 m² room and a dressing room. Lighting, sound, the grand piano, a drum kit, a sprung floor and a mirror wall are all included in the price.",
-					"enquire_title": "How to enquire",
-					"enquire_body": "Message us on Instagram, call or email. Include these and we can answer straight away:",
 					"enquire_checklist": [
 						{
 							"text_ja": "希望の日付",
@@ -6629,7 +5863,6 @@
 					"hire_specs_seated_value": "40 people",
 					"hire_specs_standing_label": "Standing",
 					"hire_specs_standing_value": "80 people",
-					"hire_specs_floor_label": "Floor",
 					"hire_specs_floor_value": "7th floor",
 					"hire_uses": [
 						{
@@ -6661,37 +5894,12 @@
 							"text_en": "Aerial shows"
 						}
 					],
-					"party_package_title": "Private Latin party",
-					"party_package_summary": "A one-hour lesson in the style your group chooses, then a two-hour party, with the studio to yourselves.",
-					"party_package_includes": [
-						{
-							"text_ja": "1時間のダンスレッスン(サルサ、バチャータ、ブラジリアン・ズーク、キゾンバから選択)",
-							"text_en": "A one-hour lesson: salsa, bachata, Brazilian zouk or kizomba"
-						},
-						{
-							"text_ja": "2時間のパーティー",
-							"text_en": "A two-hour party"
-						},
-						{
-							"text_ja": "お一人様1ドリンク",
-							"text_en": "One drink each"
-						},
-						{
-							"text_ja": "音楽はハウスDJ、またはみなさんのSpotifyプレイリストで",
-							"text_en": "Music by the house DJ, or your own Spotify playlist"
-						}
-					],
-					"party_package_days": "Monday, Tuesday, Thursday or Saturday, by arrangement",
 					"title": "Venue rental",
-					"gallery_title": "Inside the room",
 					"rates_title": "Rates",
 					"rates_lead": "Lighting, sound, the piano and everything else in the room are included.",
-					"rooftop_title": "The rooftop",
-					"rooftop_body": "One flight up there is a roof terrace, where we have held picnic-style dance parties. Ask us if you would like to use it for your event.",
-					"enquire_title_2": "Check availability",
-					"enquire_body_2": "Answer the form and we turn it into a message ready to send. If you write to us directly, include these and we can answer straight away:",
+					"enquire_title": "Check availability",
+					"enquire_body": "Answer the form and we turn it into a message ready to send. If you write to us directly, include these and we can answer straight away:",
 					"directly": "Or message us on Instagram, call or email.",
-					"faq_title": "Questions about renting the studio",
 					"booking": "Check availability",
 					"label_short": "Short rental",
 					"label_half_day": "Half day",
@@ -6706,7 +5914,6 @@
 					"seated_note": "Concerts and recitals",
 					"standing_count": "80",
 					"standing_note": "Dance parties",
-					"party_styles": "Salsa, bachata, Brazilian zouk or kizomba",
 					"rules_title": "House rules",
 					"slideshow_label": "Photos of the room",
 					"cash_only": "Payment is in cash only.",
@@ -6762,70 +5969,11 @@
 						}
 					],
 					"instructors_note": "Lenny & Mio は、日本のラテンダンス界を代表するアーティストとして知られています。トップアーティストのショーを間近で見られるのも、VIDA LATINA の魅力の一つです。",
-					"mission_title": "わたしたちが大切にしていること",
-					"mission_body": "ダンスで日本と世界の距離を近づけること。踊りを通して人が出会える場所をつくること。ダンサーを育て、アーティストと一緒に作品をつくり、舞台を届けること。",
-					"team_title": "メンバー",
-					"team_members_lenny_name": "レニー",
-					"team_members_lenny_role": "オーナー、インストラクター",
-					"team_members_lenny_bio": "チリ・サンティアゴ出身。ミオとともに20年以上プロとしてラテンダンスを教え、舞台に立っています。",
-					"team_members_mio_name": "ミオ",
-					"team_members_mio_role": "オーナー、インストラクター、DJ、ピアニスト",
-					"team_members_mio_bio": "広島出身。レニーと一緒に教えるほか、DJ Mioとしてパーティーの音楽をかけ、ピアノも弾きます。モクシーのラテンナイトではレッスンとDJを担当しています。",
-					"team_members_na_ko_name": "Na-ko",
-					"team_members_na_ko_role": "ダンサー、インストラクター",
-					"team_members_na_ko_bio": "ダンサーとしてミオと一緒にステージに立ち、インストラクターとしても活動しています。",
-					"team_members_vida_latina_dancers_name": "Vida Latina Dancers",
-					"team_members_vida_latina_dancers_role": "ショーチーム",
-					"team_members_vida_latina_dancers_bio": "レニーとミオ、ディーン、Na-koによるショーチーム。2026年には着席の舞台公演「IKIGAI」を上演しました。",
-					"timeline": [
-						{
-							"date": "2002",
-							"text_ja": "レニーとミオがオーストラリアのブリスベンで出会い、ペアで踊りはじめます。",
-							"text_en": "Lenny and Mio meet in Brisbane, Australia, and start dancing as a pair."
-						},
-						{
-							"date": "2005",
-							"text_ja": "ブリスベンにスタジオを開き、ダンサーを育てながら、ラテンダンスとアクロバットを組み合わせた舞台で各地をまわります。",
-							"text_en": "They open a studio in Brisbane, train dancers, and tour stage shows that mix Latin dance with acrobatics."
-						},
-						{
-							"date": "2011",
-							"text_ja": "日本へ移り、大阪・十三でスタジオを始めます。",
-							"text_en": "They move to Japan and open in Juso, Osaka."
-						},
-						{
-							"date": "2015-07-30",
-							"text_ja": "十三から、より広い阿波座の今のスペースへ移転します。",
-							"text_en": "The studio moves from Juso to its current, larger room in Awaza."
-						},
-						{
-							"date": "2026-10",
-							"text_ja": "24周年のアニバーサリーパーティーを開催しました。",
-							"text_en": "The 24th anniversary party."
-						}
-					],
-					"press_0_outlet": "大阪日日新聞",
-					"press_0_scans_press_osaka_nichinichi_article_alt": "週刊大阪日日新聞の記事「ラテンのリズムに身を任せて」。バーカウンターの前に立つミオとレニー、パーティーで踊る人たちの写真が載っています。",
-					"press_0_scans_press_osaka_nichinichi_masthead_alt": "週刊大阪日日新聞 2024年3月23日号(vol.612、キタ版)の題字。",
-					"press_1_outlet": "テレビ番組「このへんトラベラー」",
-					"press_2_outlet": "ダンスビュー誌",
-					"press_2_note": "十三にスタジオがあった頃の記事です。",
-					"press_3_outlet": "osaka.com",
-					"press_3_note": "掲載店として紹介されています。",
 					"lead": "レニーとミオは20年以上、ふたりでラテンダンスを教え、舞台に立ってきました。ブリスベンから大阪へ、そして阿波座の今の部屋へ。",
-					"archive": "鏡張りのスタジオでのレニーとミオ。2009年ごろのアーカイブ写真です。",
-					"videos_title": "レニーとミオのダンス",
-					"videos_lead": "ふたりが踊る3本の動画です。",
-					"salsa": "なんばHatchでのビクター・マヌエルのコンサートで踊ったサルサの即興",
-					"zouk": "レニーとミオのズーク",
-					"bachata": "レニーとミオのバチャータ",
-					"follow_title": "インスタグラム",
-					"follow_lead": "スケジュールやイベントの最新情報は、まずインスタグラムに載せています。",
 					"cta_title": "阿波座で会いましょう",
 					"cta_body": "火曜から土曜の夜、スタジオは開いています。初めての方もおひとりの方も、予約なしでどうぞ。",
 					"cta_primary": "スケジュールを見る",
 					"cta_secondary": "アクセス",
-					"studio": "スタジオ公式アカウント",
 					"about_title": "VIDA LATINA について"
 				}
 			},
@@ -6877,70 +6025,11 @@
 						}
 					],
 					"instructors_note": "Lenny and Mio are recognised among the top Latin artists in Japan, and their shows can be seen up close here at VIDA LATINA.",
-					"mission_title": "What we are here for",
-					"mission_body": "To bring Japan and the world closer through dance. To give people a place to meet by dancing. To train dancers, work with other artists, and put on shows.",
-					"team_title": "The people",
-					"team_members_lenny_name": "Lenny",
-					"team_members_lenny_role": "Co-owner and instructor",
-					"team_members_lenny_bio": "From Santiago, Chile. Has taught and performed Latin dance professionally with Mio for more than twenty years.",
-					"team_members_mio_name": "Mio",
-					"team_members_mio_role": "Co-owner, instructor, DJ and pianist",
-					"team_members_mio_bio": "From Hiroshima. Teaches with Lenny, plays the music at parties as DJ Mio, and plays piano. Teaches and DJs the Moxy nights.",
-					"team_members_na_ko_name": "Na-ko",
-					"team_members_na_ko_role": "Dancer and instructor",
-					"team_members_na_ko_bio": "Dances on stage with Mio and teaches.",
-					"team_members_vida_latina_dancers_name": "The Vida Latina Dancers",
-					"team_members_vida_latina_dancers_role": "Show team",
-					"team_members_vida_latina_dancers_bio": "The show team: Lenny and Mio, Dean and Na-ko. In 2026 they staged IKIGAI, a seated theatre show.",
-					"timeline": [
-						{
-							"date": "2002",
-							"text_ja": "レニーとミオがオーストラリアのブリスベンで出会い、ペアで踊りはじめます。",
-							"text_en": "Lenny and Mio meet in Brisbane, Australia, and start dancing as a pair."
-						},
-						{
-							"date": "2005",
-							"text_ja": "ブリスベンにスタジオを開き、ダンサーを育てながら、ラテンダンスとアクロバットを組み合わせた舞台で各地をまわります。",
-							"text_en": "They open a studio in Brisbane, train dancers, and tour stage shows that mix Latin dance with acrobatics."
-						},
-						{
-							"date": "2011",
-							"text_ja": "日本へ移り、大阪・十三でスタジオを始めます。",
-							"text_en": "They move to Japan and open in Juso, Osaka."
-						},
-						{
-							"date": "2015-07-30",
-							"text_ja": "十三から、より広い阿波座の今のスペースへ移転します。",
-							"text_en": "The studio moves from Juso to its current, larger room in Awaza."
-						},
-						{
-							"date": "2026-10",
-							"text_ja": "24周年のアニバーサリーパーティーを開催しました。",
-							"text_en": "The 24th anniversary party."
-						}
-					],
-					"press_0_outlet": "Osaka Nichinichi Shimbun",
-					"press_0_scans_press_osaka_nichinichi_article_alt": "The Weekly Osaka Nichinichi article, headlined in Japanese \"Give yourself to the Latin rhythm\", with photos of Mio and Lenny by the bar and of people dancing at a party.",
-					"press_0_scans_press_osaka_nichinichi_masthead_alt": "The masthead of the Weekly Osaka Nichinichi newspaper, 23 March 2024, vol. 612, Kita edition.",
-					"press_1_outlet": "Konohen Traveler (TV programme)",
-					"press_2_outlet": "Dance View magazine",
-					"press_2_note": "Written when the studio was still in Juso.",
-					"press_3_outlet": "osaka.com",
-					"press_3_note": "Listed as a venue.",
 					"lead": "Lenny and Mio have taught and performed Latin dance together for more than twenty years, from Brisbane to Osaka and then to this room in Awaza.",
-					"archive": "Lenny and Mio in a mirrored studio, an archive photo from around 2009.",
-					"videos_title": "Lenny and Mio dancing",
-					"videos_lead": "Three clips of the two of them dancing.",
-					"salsa": "Salsa improvisation at a Victor Manuelle concert at Namba Hatch",
-					"zouk": "Lenny and Mio dancing zouk",
-					"bachata": "Lenny and Mio dancing bachata",
-					"follow_title": "On Instagram",
-					"follow_lead": "The schedule and new events go up on Instagram first.",
 					"cta_title": "Come and meet us in Awaza",
 					"cta_body": "The studio is open Tuesday to Saturday evenings. Beginners and people coming on their own are welcome, with no booking needed.",
 					"cta_primary": "See the schedule",
 					"cta_secondary": "How to get here",
-					"studio": "The studio",
 					"about_title": "About VIDA LATINA"
 				}
 			}
@@ -6987,9 +6076,6 @@
 					"schedule_link": "日ごとのスケジュールを見る",
 					"contact_title": "お問い合わせ",
 					"contact_lead": "いちばん早くお返事できるのはインスタグラムのDMです。メッセージの下書きをこちらで用意することもできます。コピーしてDMに貼るか、そのままメールで送れます。",
-					"hotels_title": "ホテルでの夜の会場",
-					"hotels_lead": "月に2回の金曜日は、こちらのホテルでレッスンとパーティーを開いています。",
-					"map": "地図を開く",
 					"address_title": "住所・アクセス",
 					"form_title": "お問い合わせフォーム"
 				}
@@ -7036,9 +6122,6 @@
 					"schedule_link": "See the schedule night by night",
 					"contact_title": "Get in touch",
 					"contact_lead": "Instagram messages get the quickest reply. We can also draft a message for you to copy into Instagram or send by email.",
-					"hotels_title": "The hotel nights",
-					"hotels_lead": "On two Fridays a month the lesson and party happen at one of these hotels.",
-					"map": "Open map",
 					"address_title": "Address and access",
 					"form_title": "Contact form"
 				}
@@ -7154,49 +6237,7 @@
 				"data": {
 					"tagline": "大阪・阿波座のラテンバー＆ダンススクール",
 					"description": "サルサ、バチャータ、ズークのレッスンとパーティーを毎週開催。バー、小さな劇場、ライブ会場を兼ねたひとつの部屋です。初めての方もおひとりの方も歓迎します。",
-					"other_instagram": [
-						{
-							"handle": "@vidalatinadancers",
-							"url": "https://www.instagram.com/vidalatinadancers/",
-							"label_ja": "ショーチーム Vida Latina Dancers",
-							"label_en": "The Vida Latina Dancers show team"
-						},
-						{
-							"handle": "@lennyandmio",
-							"url": "https://www.instagram.com/lennyandmio/",
-							"label_ja": "レニー&ミオ",
-							"label_en": "Lenny and Mio"
-						},
-						{
-							"handle": "@mio_vidalatina",
-							"url": "https://www.instagram.com/mio_vidalatina/",
-							"label_ja": "ミオ",
-							"label_en": "Mio"
-						},
-						{
-							"handle": "@na_ko.latindance",
-							"url": "https://www.instagram.com/na_ko.latindance/",
-							"label_ja": "Na-ko",
-							"label_en": "Na-ko"
-						}
-					],
 					"hours": "火曜〜土曜の夜に営業。日曜・月曜は定休日です(祝日は営業することがあります)。",
-					"languages_spoken": [
-						{
-							"text_ja": "日本語",
-							"text_en": "Japanese"
-						},
-						{
-							"text_ja": "英語",
-							"text_en": "English"
-						},
-						{
-							"text_ja": "スペイン語",
-							"text_en": "Spanish"
-						}
-					],
-					"languages_classes": "レッスンは日本語と英語で行います。",
-					"languages_bar": "バータイムには、ネイティブスピーカーと英語やスペイン語で話せます。",
 					"title": "ページが見つかりません",
 					"lead": "お探しのページは移動したか、削除された可能性があります。今夜の営業やイベントは、こちらからどうぞ。",
 					"home": "ホームへ",
@@ -7236,49 +6277,7 @@
 				"data": {
 					"tagline": "Latin bar and dance school in Awaza, Osaka",
 					"description": "Weekly salsa, bachata and zouk classes with a party after each one, in a room that is also a bar, a small theatre and a live music venue. Beginners and people coming alone are welcome.",
-					"other_instagram": [
-						{
-							"handle": "@vidalatinadancers",
-							"url": "https://www.instagram.com/vidalatinadancers/",
-							"label_ja": "ショーチーム Vida Latina Dancers",
-							"label_en": "The Vida Latina Dancers show team"
-						},
-						{
-							"handle": "@lennyandmio",
-							"url": "https://www.instagram.com/lennyandmio/",
-							"label_ja": "レニー&ミオ",
-							"label_en": "Lenny and Mio"
-						},
-						{
-							"handle": "@mio_vidalatina",
-							"url": "https://www.instagram.com/mio_vidalatina/",
-							"label_ja": "ミオ",
-							"label_en": "Mio"
-						},
-						{
-							"handle": "@na_ko.latindance",
-							"url": "https://www.instagram.com/na_ko.latindance/",
-							"label_ja": "Na-ko",
-							"label_en": "Na-ko"
-						}
-					],
 					"hours": "Open Tuesday to Saturday evenings. Closed Sunday and Monday, though some public holidays are open.",
-					"languages_spoken": [
-						{
-							"text_ja": "日本語",
-							"text_en": "Japanese"
-						},
-						{
-							"text_ja": "英語",
-							"text_en": "English"
-						},
-						{
-							"text_ja": "スペイン語",
-							"text_en": "Spanish"
-						}
-					],
-					"languages_classes": "Classes are taught in English and Japanese.",
-					"languages_bar": "At bar time you can chat in English or Spanish with native speakers.",
 					"title": "Page not found",
 					"lead": "The page you were looking for has moved or no longer exists. The schedule and the coming events are a click away.",
 					"home": "Home",

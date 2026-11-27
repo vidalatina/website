@@ -68,13 +68,14 @@ describe("lists", () => {
 	const key = "prices.hireEquipment";
 	const list = () => registry.lists.find((leaf) => leaf.key === key);
 
-	test("bullets, steps and timelines are lists; prices and items picked by id are not", () => {
+	test("bullets and steps are lists; prices and items picked by id are not", () => {
 		const keys = registry.lists.map((leaf) => leaf.key);
-		expect(keys).toEqual(expect.arrayContaining([key, "copy.home.firstNight.steps", "site.timeline"]));
+		expect(keys).toEqual(expect.arrayContaining([key, "copy.home.firstNight.steps", "copy.firstTime.evening.steps"]));
 		expect(keys.some((k) => k.includes("tiers") || k.includes("groupPrices") || k.includes("hireSpecs"))).toBe(false);
-		expect(registry.lists.find((leaf) => leaf.key === "site.timeline")?.columns).toMatchObject([
-			{ key: "date", shared: true },
-			{ key: "text" },
+		expect(registry.lists.find((leaf) => leaf.key === "copy.firstTime.evening.steps")?.columns).toMatchObject([
+			{ key: "time", shared: true },
+			{ key: "title" },
+			{ key: "body" },
 		]);
 	});
 

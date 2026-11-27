@@ -9,7 +9,6 @@
  * pages keep reading `copy`, `site`, `tiers` and the rest as before.
  */
 import { copy } from "@/data/copy";
-import { recurringFormats } from "@/data/events";
 import { faq } from "@/data/faq";
 import { flyers, photos } from "@/data/photos";
 import * as prices from "@/data/prices";
@@ -187,6 +186,15 @@ const fieldName = (key: string) => {
 
 const isLong = (text: L10n) => text.ja.length > 40 || text.en.length > 80 || /\n/.test(text.ja + text.en);
 
+/** The names of the class nights come from the weekly schedule, and the room's floor is shown without a label. */
+const unshown = new Set([
+	"prices.groupPrices.wednesday.title",
+	"prices.groupPrices.thursday.title",
+	"prices.groupPrices.friday.title",
+	"prices.groupPrices.saturday.title",
+	"prices.hireSpecs.floor.label",
+]);
+
 const copyPages: Record<string, Page> = { hire: "rental", firstTime: "first-time" };
 const viewPages: Record<string, Page> = { firstTime: "first-time", notFound: "site", venueHire: "rental" };
 const pricePages: [RegExp, Page][] = [
@@ -221,6 +229,8 @@ function build(): Registry {
 		if (!target.ja || !target.en) return;
 		// The times of a class night in the price tables come from the weekly schedule.
 		if (/^prices\.groupPrices\.[^.]+\.times$/.test(path.join("."))) return;
+		// Texts the data needs but no page shows: a field for one would change nothing.
+		if (unshown.has(path.join("."))) return;
 		texts.push(
 			place_({
 				field: "",
@@ -366,11 +376,10 @@ function build(): Registry {
 	}
 
 	for (const [name, section] of Object.entries(site)) {
-		const page: Page = name === "timeline" || name === "press" ? "about" : name === "address" || name === "access" ? "access" : "site";
+		const page: Page = name === "address" || name === "access" ? "access" : "site";
 		walk(section, ["site", name], page, [name]);
 	}
 	walk(venues, ["venues"], "access", ["venues"]);
-	walk(recurringFormats, ["events", "recurringFormats"], "events", ["regular events"]);
 	for (const group of faq) walk(group.title, ["faq", group.id, "title"], "first-time", ["questions", group.id, "heading"]);
 
 	// The pages' own texts are kept as one table per language.

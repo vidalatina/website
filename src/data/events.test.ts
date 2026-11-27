@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { startingEvents as events, findEvent, recurringFormats, upcomingEvents } from "@/data/events";
+import { startingEvents as events, findEvent, upcomingEvents } from "@/data/events";
 
 const getEvent = (slug: string) => findEvent(events, slug);
 import type { L10n } from "@/data/types";
@@ -63,7 +63,7 @@ describe("events", () => {
 	});
 
 	test("every L10n string is filled in both languages", () => {
-		const strings = collectL10n({ events, recurringFormats });
+		const strings = collectL10n({ events });
 		expect(strings.length).toBeGreaterThan(80);
 		for (const [path, text] of strings) {
 			expect(text.ja.trim(), `${path}.ja`).not.toBe("");

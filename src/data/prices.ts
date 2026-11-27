@@ -188,11 +188,6 @@ export const privateLessonPrices: PriceTier[] = [
 	{ id: "4", label: { ja: "4名", en: "4 people" }, amount: 8000, note: { ja: "1名あたり・1時間", en: "Per person, per hour" } },
 ];
 
-export const privateLessonLargeGroup: L10n = {
-	ja: "5名以上の場合はお問い合わせください。",
-	en: "For five or more people, ask us.",
-};
-
 export const privateLessonTerms: L10n[] = [
 	{
 		ja: "レッスンは1時間。レニーとミオのふたりで教えます。",
@@ -215,7 +210,6 @@ export interface LessonPack {
 	discount: number;
 	validMonths: number;
 	label: L10n;
-	note: L10n;
 }
 
 export const lessonPacks: LessonPack[] = [
@@ -225,7 +219,6 @@ export const lessonPacks: LessonPack[] = [
 		discount: 0.05,
 		validMonths: 6,
 		label: { ja: "5回パック", en: "5 lessons" },
-		note: { ja: "5%オフ・有効期限6か月", en: "5% off, valid for 6 months" },
 	},
 	{
 		id: "pack-10",
@@ -233,7 +226,6 @@ export const lessonPacks: LessonPack[] = [
 		discount: 0.1,
 		validMonths: 12,
 		label: { ja: "10回パック", en: "10 lessons" },
-		note: { ja: "10%オフ・有効期限12か月", en: "10% off, valid for 12 months" },
 	},
 ];
 
@@ -326,25 +318,11 @@ export const hireUses: L10n[] = [
 /* Private Latin party package (from Instagram, November 2025). */
 
 export const partyPackage = {
-	title: { ja: "貸切ラテンパーティー", en: "Private Latin party" } satisfies L10n,
-	summary: {
-		ja: "お好きなスタイルで1時間のレッスン、そのあと2時間のパーティー。お仲間だけでスタジオを使えます。",
-		en: "A one-hour lesson in the style your group chooses, then a two-hour party, with the studio to yourselves.",
-	} satisfies L10n,
 	minPeople: 10,
 	perPerson: 3000,
 	lessonMinutes: 60,
 	partyMinutes: 120,
 	styles: ["salsa", "bachata", "zouk", "kizomba"] satisfies DanceStyle[],
-	includes: [
-		{ ja: "1時間のダンスレッスン(サルサ、バチャータ、ブラジリアン・ズーク、キゾンバから選択)", en: "A one-hour lesson: salsa, bachata, Brazilian zouk or kizomba" },
-		{ ja: "2時間のパーティー", en: "A two-hour party" },
-		{ ja: "お一人様1ドリンク", en: "One drink each" },
-		{
-			ja: "音楽はハウスDJ、またはみなさんのSpotifyプレイリストで",
-			en: "Music by the house DJ, or your own Spotify playlist",
-		},
-	] satisfies L10n[],
 	tiers: [
 		{
 			id: "per-person",
@@ -353,10 +331,6 @@ export const partyPackage = {
 			note: { ja: "1ドリンク付き・10名様から", en: "Includes one drink, minimum 10 people" },
 		},
 	] satisfies PriceTier[],
-	days: {
-		ja: "月曜・火曜・木曜・土曜(日程はご相談ください)",
-		en: "Monday, Tuesday, Thursday or Saturday, by arrangement",
-	} satisfies L10n,
 	showAddOn: [
 		{
 			id: "show-1",

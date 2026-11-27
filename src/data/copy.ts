@@ -56,13 +56,6 @@ export const copy = {
 				},
 			] satisfies CopyStep[],
 		},
-		places: {
-			title: { ja: "踊れる場所は3つ", en: "Three places to dance" },
-			intro: {
-				ja: "ふだんは阿波座のスタジオで。月に2回の金曜日は、W大阪のリビングルームとモクシー大阪本町に場所を移して、レッスンとパーティーを開いています。",
-				en: "Most nights are at the studio in Awaza. On two Fridays a month the lesson and party move to a hotel: the Living Room at W Osaka, and Moxy Osaka Honmachi.",
-			},
-		},
 		about: {
 			title: { ja: "レニーとミオ", en: "Lenny and Mio" },
 			body: {
@@ -123,11 +116,6 @@ export const copy = {
 			en: "Rent the whole 7th floor in Awaza: an 80 m² room and a dressing room. Lighting, sound, the grand piano, a drum kit, a sprung floor and a mirror wall are all included in the price.",
 		},
 		enquire: {
-			title: { ja: "お問い合わせの方法", en: "How to enquire" },
-			body: {
-				ja: "インスタグラムのDM、電話、メールでご連絡ください。次の内容を書いていただくと、すぐにお返事できます。",
-				en: "Message us on Instagram, call or email. Include these and we can answer straight away:",
-			},
 			checklist: [
 				{ ja: "希望の日付", en: "The date" },
 				{ ja: "利用時間", en: "The hours you need" },
@@ -211,58 +199,6 @@ export const copy = {
 				ja: "Lenny & Mio は、日本のラテンダンス界を代表するアーティストとして知られています。トップアーティストのショーを間近で見られるのも、VIDA LATINA の魅力の一つです。",
 				en: "Lenny and Mio are recognised among the top Latin artists in Japan, and their shows can be seen up close here at VIDA LATINA.",
 			},
-		},
-		mission: {
-			title: { ja: "わたしたちが大切にしていること", en: "What we are here for" },
-			body: {
-				ja: "ダンスで日本と世界の距離を近づけること。踊りを通して人が出会える場所をつくること。ダンサーを育て、アーティストと一緒に作品をつくり、舞台を届けること。",
-				en: "To bring Japan and the world closer through dance. To give people a place to meet by dancing. To train dancers, work with other artists, and put on shows.",
-			},
-		},
-		team: {
-			title: { ja: "メンバー", en: "The people" },
-			members: [
-				{
-					id: "lenny",
-					name: { ja: "レニー", en: "Lenny" },
-					role: { ja: "オーナー、インストラクター", en: "Co-owner and instructor" },
-					bio: {
-						ja: "チリ・サンティアゴ出身。ミオとともに20年以上プロとしてラテンダンスを教え、舞台に立っています。",
-						en: "From Santiago, Chile. Has taught and performed Latin dance professionally with Mio for more than twenty years.",
-					},
-					instagram: "https://www.instagram.com/lennyandmio/",
-				},
-				{
-					id: "mio",
-					name: { ja: "ミオ", en: "Mio" },
-					role: { ja: "オーナー、インストラクター、DJ、ピアニスト", en: "Co-owner, instructor, DJ and pianist" },
-					bio: {
-						ja: "広島出身。レニーと一緒に教えるほか、DJ Mioとしてパーティーの音楽をかけ、ピアノも弾きます。モクシーのラテンナイトではレッスンとDJを担当しています。",
-						en: "From Hiroshima. Teaches with Lenny, plays the music at parties as DJ Mio, and plays piano. Teaches and DJs the Moxy nights.",
-					},
-					instagram: "https://www.instagram.com/mio_vidalatina/",
-				},
-				{
-					id: "na-ko",
-					name: { ja: "Na-ko", en: "Na-ko" },
-					role: { ja: "ダンサー、インストラクター", en: "Dancer and instructor" },
-					bio: {
-						ja: "ダンサーとしてミオと一緒にステージに立ち、インストラクターとしても活動しています。",
-						en: "Dances on stage with Mio and teaches.",
-					},
-					instagram: "https://www.instagram.com/na_ko.latindance/",
-				},
-				{
-					id: "vida-latina-dancers",
-					name: { ja: "Vida Latina Dancers", en: "The Vida Latina Dancers" },
-					role: { ja: "ショーチーム", en: "Show team" },
-					bio: {
-						ja: "レニーとミオ、ディーン、Na-koによるショーチーム。2026年には着席の舞台公演「IKIGAI」を上演しました。",
-						en: "The show team: Lenny and Mio, Dean and Na-ko. In 2026 they staged IKIGAI, a seated theatre show.",
-					},
-					instagram: "https://www.instagram.com/vidalatinadancers/",
-				},
-			] satisfies TeamMember[],
 		},
 	},
 	access: {
