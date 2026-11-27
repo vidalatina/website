@@ -1,13 +1,16 @@
 /** The mockup's shared pieces (its .card, .btn, .tag and .date-badge), as class lists for React and Astro. */
-const focus = "outline-none focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
-export const card = "bg-card text-card-foreground border-border rounded-[14px] border p-[22px] shadow-(--shadow-card)";
+/** Keyboard focus on the page: a solid outline in the ring colour (berry on cream, gold on burgundy). */
+export const focus = "outline-none focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-export const button = `bg-wine text-on-wine border-wine hover:bg-wine-soft inline-flex min-h-12 items-center justify-center rounded-full border-[1.5px] px-[26px] py-3 text-center text-[15.5px] leading-[1.4] font-black no-underline ${focus}`;
+export const card = "bg-card text-card-foreground border-border rounded-lg border p-[22px] shadow-(--shadow-card)";
 
-export const goldButton = `bg-gold text-on-gold border-gold hover:bg-gold-soft hover:border-gold-soft inline-flex min-h-12 items-center justify-center rounded-full border-[1.5px] px-[26px] py-3 text-center text-[15.5px] leading-[1.4] font-black no-underline ${focus}`;
-
-export const ghostButton = `text-wine border-wine hover:bg-wine hover:text-on-wine dark:text-gold-soft dark:border-gold-soft dark:hover:bg-gold-soft dark:hover:text-on-gold inline-flex min-h-12 items-center justify-center rounded-full border-[1.5px] bg-transparent px-[26px] py-3 text-center text-[15.5px] leading-[1.4] font-black no-underline ${focus}`;
+/** The three buttons, for a link that should look like one. A real button uses `<Button>`. */
+export const button = cn(buttonVariants({ variant: "wine" }));
+export const goldButton = cn(buttonVariants());
+export const ghostButton = cn(buttonVariants({ variant: "line" }));
 
 export const tag = "bg-muted border-border text-foreground me-1.5 mb-2 inline-block rounded-full border px-[13px] py-1 text-[13.5px] font-bold";
 

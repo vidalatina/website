@@ -63,7 +63,7 @@ function DayColumn({
 				)}
 			>
 				{link ? (
-					<a href={link} className="outline-none after:absolute after:inset-0 after:rounded-[14px] hover:underline">
+					<a href={link} className="outline-none after:absolute after:inset-0 after:rounded-lg hover:underline">
 						{title}
 					</a>
 				) : (

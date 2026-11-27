@@ -3,7 +3,7 @@ import { Input } from "@ui-sdk/react/input";
 import { Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
 import { type ComponentProps, useId, useRef, useState } from "react";
 import { SectionHead } from "@/components/vl/home/SectionHead";
-import { button, card, ghostButton } from "@/components/vl/home/styles";
+import { button, card, focus, ghostButton } from "@/components/vl/home/styles";
 import type { Lang } from "@/data/types";
 import { formatMonth } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -45,7 +45,6 @@ export interface BoardTexts {
 
 type Filter = { kind: "month" | "search" | "category"; value: string } | undefined;
 
-const focus = "outline-none focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring";
 const widgetHead =
 	"font-display text-wine dark:text-gold-soft m-0 text-[clamp(21px,4.6vw,26px)] leading-[1.35] after:mt-2.5 after:block after:h-[3px] after:w-14 after:rounded-[2px] after:bg-gold";
 
@@ -115,7 +114,7 @@ export function NewsBoard({ lang, posts, texts }: { lang: Lang; posts: BoardPost
 					<div ref={listRef} className="scroll-mt-40">
 						<div aria-live="polite">
 							{filter ? (
-								<div className="bg-muted border-gold mb-[18px] flex flex-wrap items-center justify-between gap-x-3.5 gap-y-2.5 rounded-[14px] border-[1.5px] border-dashed px-4 py-3">
+								<div className="bg-muted border-gold mb-[18px] flex flex-wrap items-center justify-between gap-x-3.5 gap-y-2.5 rounded-lg border-[1.5px] border-dashed px-4 py-3">
 									<p className="m-0 font-black">{filterText}</p>
 									<button type="button" onClick={() => apply(undefined)} className={cn(ghostButton, "min-h-11 px-5 py-2 text-[14.5px]")}>
 										{texts.showAll}
@@ -255,7 +254,7 @@ function PostCard({ post, lang, readMore, category }: { post: BoardPost; lang: L
 	return (
 		<article
 			aria-labelledby={titleId}
-			className="bg-card border-border flex overflow-hidden rounded-[14px] border shadow-(--shadow-card) max-[640px]:flex-col"
+			className="bg-card border-border flex overflow-hidden rounded-lg border shadow-(--shadow-card) max-[640px]:flex-col"
 		>
 			{post.cover ? (
 				<div className="relative min-h-[216px] flex-[0_0_33%] bg-[#111] max-[640px]:h-[230px] max-[640px]:min-h-0 max-[640px]:flex-none">

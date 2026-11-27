@@ -101,7 +101,7 @@ const section = "pt-10 pb-2";
 				caption={{ ja: text.hotelCaption, en: text.hotelCaption }}
 				className="mt-8"
 			/>
-			<div class="bg-muted border-gold mt-[22px] rounded-[14px] border-[1.5px] border-dashed px-5 py-4">
+			<div class="bg-muted border-gold mt-[22px] rounded-lg border-[1.5px] border-dashed px-5 py-4">
 				<p class="m-0 font-bold">{text.noBookingTitle}</p>
 				<p class="m-0 mt-1">{text.noBookingBody}</p>
 			</div>
@@ -116,7 +116,7 @@ const section = "pt-10 pb-2";
 	<section id="private" aria-labelledby="private-title" class={section}>
 		<div class="shell">
 			<div class="grid items-center gap-[22px] min-[820px]:grid-cols-[1.05fr_0.95fr]">
-				<div class="border-border relative overflow-hidden rounded-[14px] border shadow-(--shadow-card)">
+				<div class="border-border relative overflow-hidden rounded-lg border shadow-(--shadow-card)">
 					<ZoomablePhoto client:visible lang={lang} photo={painting} loading="lazy" className="rounded-none" />
 					<span aria-hidden="true" class:list={[enlargeChip, "end-2.5 bottom-2.5"]}>{cardStrings[lang].enlarge}</span>
 				</div>

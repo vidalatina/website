@@ -107,7 +107,7 @@ export function PartyPackage({
 
 			<section
 				aria-labelledby={`${id}-title`}
-				className="bg-cream text-background flex flex-col gap-5 rounded-[14px] p-[22px] shadow-(--shadow-card) sm:p-[26px]"
+				className="bg-cream text-background flex flex-col gap-5 rounded-lg p-[22px] shadow-(--shadow-card) sm:p-[26px]"
 			>
 				<h3 id={`${id}-title`} className="font-display m-0 text-xl leading-[1.45]">
 					{str.estimateTitle}

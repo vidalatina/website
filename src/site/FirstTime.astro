@@ -68,7 +68,7 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 					<SectionHead lang={lang} id="evening-title" title={t(c.evening.title, lang)} />
 					<p class="m-0">{str.eveningLead}</p>
 				</div>
-				<div class="border-border relative mx-auto w-full max-w-[420px] overflow-hidden rounded-[14px] border shadow-(--shadow-card) min-[820px]:max-w-none">
+				<div class="border-border relative mx-auto w-full max-w-[420px] overflow-hidden rounded-lg border shadow-(--shadow-card) min-[820px]:max-w-none">
 					<ZoomablePhoto
 						client:visible
 						lang={lang}
@@ -159,7 +159,7 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 
 	<section aria-labelledby="cta-title" class={section}>
 		<div class="shell">
-			<div class="bg-muted border-gold rounded-[14px] border-[1.5px] border-dashed p-5 sm:p-6">
+			<div class="bg-muted border-gold rounded-lg border-[1.5px] border-dashed p-5 sm:p-6">
 				<h2 id="cta-title" class="font-display m-0 text-[21px] leading-[1.45]">{str.ctaTitle}</h2>
 				<p class="mt-1 mb-0">{str.ctaBody}</p>
 				<div class="mt-4 flex flex-wrap gap-3">

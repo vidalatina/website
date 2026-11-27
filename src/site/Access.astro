@@ -4,7 +4,7 @@ import { ContactChannels } from "@/components/vl/contact/ContactChannels";
 import { strings as contentStrings } from "@/components/vl/content/strings";
 import { PageHead } from "@/components/vl/events/PageHead";
 import { SectionHead } from "@/components/vl/home/SectionHead";
-import { card } from "@/components/vl/home/styles";
+import { card, focus } from "@/components/vl/home/styles";
 import { SocialLinks } from "@/components/vl/shell/SocialLinks";
 import { copy } from "@/data/copy";
 import { getPhoto } from "@/data/photos";
@@ -53,7 +53,6 @@ const check =
 	"relative border-t border-dashed py-2 ps-[30px] first:border-t-0 before:absolute before:start-0.5 before:top-[15px] before:h-2 before:w-3.5 before:-rotate-45 before:border-b-[3px] before:border-s-[3px] before:border-gold";
 const link =
 	"text-highlight font-bold underline underline-offset-2 outline-none focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring";
-const focus = "outline-none focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring";
 ---
 
 <Site lang={lang} path="/access" title={t(c.title, lang)} description={t(c.intro, lang)} image={introPhoto.src}>
@@ -121,7 +120,7 @@ const focus = "outline-none focus-visible:outline-[3px] focus-visible:outline-so
 		<div class="shell">
 			<SectionHead lang={lang} id="hours-title" title={text.openTitle} />
 			<p class="-mt-1.5 mb-[18px]">{text.openLead}</p>
-			<table class="bg-card border-border w-full border-separate border-spacing-0 overflow-hidden rounded-[14px] border shadow-(--shadow-card)">
+			<table class="bg-card border-border w-full border-separate border-spacing-0 overflow-hidden rounded-lg border shadow-(--shadow-card)">
 				<tbody>
 					{
 						week.map((row) => (

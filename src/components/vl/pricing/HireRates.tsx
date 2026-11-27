@@ -35,7 +35,7 @@ export function HireRates({ lang, rates, note, className }: HireRatesProps) {
 				{rates.map((rate) => (
 					<div
 						key={rate.id}
-						className="bg-wine text-on-wine flex flex-col items-center rounded-[14px] px-[22px] py-[26px] text-center shadow-(--shadow-card)"
+						className="bg-wine text-on-wine flex flex-col items-center rounded-lg px-[22px] py-[26px] text-center shadow-(--shadow-card)"
 					>
 						<dt className="flex flex-col items-center">
 							<span className="font-display text-[19px] leading-[1.45] font-bold">{str.hours(rate.hours)}</span>

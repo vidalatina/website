@@ -11,6 +11,7 @@ import {
 } from "@ui-sdk/react/carousel";
 import { useState } from "react";
 import { enlargeChip } from "@/components/vl/home/styles";
+import { goldFocus as focus } from "@/components/vl/shell/SiteHeader";
 import { strings as homeStrings } from "@/components/vl/home/strings";
 import type { Lang, Photo } from "@/data/types";
 import { cn } from "@/lib/utils";
@@ -25,7 +26,6 @@ export interface HireSlideshowProps {
 	className?: string;
 }
 
-const focus = "outline-none focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-gold";
 const arrow = cn(
 	"absolute top-1/2 z-[4] grid size-12 -translate-y-1/2 cursor-pointer place-items-center rounded-full border-[1.5px] border-[rgba(232,207,154,0.65)] bg-[rgba(43,5,12,0.78)] text-[#fdf3e3] hover:bg-[rgba(43,5,12,0.95)] [&>svg]:size-[22px]",
 	focus,
@@ -48,7 +48,7 @@ export function HireSlideshow({ lang, photos, label, className }: HireSlideshowP
 				page={page}
 				onPageChange={(next) => setPage(next)}
 				className={cn(
-					"border-border relative overflow-hidden rounded-[14px] border bg-[#160509] shadow-(--shadow-card) select-none",
+					"border-border relative overflow-hidden rounded-lg border bg-[#160509] shadow-(--shadow-card) select-none",
 					className,
 				)}
 			>

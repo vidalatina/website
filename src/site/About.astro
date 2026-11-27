@@ -51,7 +51,7 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 					<SectionHead lang={lang} id="story-title" title={text.aboutTitle} />
 					{c.story.map((p, i) => <p class:list={["text-pretty", i === 0 && "mt-0"]}>{t(p, lang)}</p>)}
 				</div>
-				<div class="border-border relative overflow-hidden rounded-[14px] border shadow-(--shadow-card)">
+				<div class="border-border relative overflow-hidden rounded-lg border shadow-(--shadow-card)">
 					<ZoomablePhoto
 						client:visible
 						lang={lang}
@@ -72,7 +72,7 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 			<SectionHead lang={lang} id="instructors-title" title={t(c.instructors.title, lang)} />
 			<div class="grid items-start gap-[22px] min-[820px]:grid-cols-[340px_1fr]">
 				<div
-					class="border-border relative mx-auto w-full max-w-[420px] overflow-hidden rounded-[14px] border shadow-(--shadow-card) min-[820px]:max-w-none"
+					class="border-border relative mx-auto w-full max-w-[420px] overflow-hidden rounded-lg border shadow-(--shadow-card) min-[820px]:max-w-none"
 				>
 					<ZoomablePhoto client:visible lang={lang} photo={portrait} loading="lazy" className="rounded-none" />
 					<span aria-hidden="true" class:list={[enlargeChip, "end-2.5 bottom-2.5"]}>{cardStrings[lang].enlarge}</span>
@@ -93,7 +93,7 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 	</section>
 	<section aria-labelledby="visit-title" class={section}>
 		<div class="shell">
-			<div class="bg-muted border-gold mt-2 rounded-[14px] border-[1.5px] border-dashed p-5 sm:p-6">
+			<div class="bg-muted border-gold mt-2 rounded-lg border-[1.5px] border-dashed p-5 sm:p-6">
 				<h2 id="visit-title" class="font-display m-0 text-[21px] leading-[1.45]">{text.ctaTitle}</h2>
 				<p class="mt-1">{text.ctaBody}</p>
 				<div class="mt-4 flex flex-wrap gap-3">
