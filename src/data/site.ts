@@ -1,22 +1,4 @@
-import type { L10n, Photo, Venue, VenueId } from "@/data/types";
-
-
-export interface TimelineEntry {
-	/** Year, or ISO date when the day is known. */
-	date: string;
-	text: L10n;
-}
-
-export interface PressEntry {
-	outlet: L10n;
-	/** ISO date, or "YYYY-MM" when only the month is known. Absent for a listing. */
-	date?: string;
-	note?: L10n;
-	/** Scans of a printed piece, shown in the photo viewer. */
-	scans?: Photo[];
-	/** A file or page to open instead, such as a PDF of the article. */
-	href?: string;
-}
+import type { L10n, Venue, VenueId } from "@/data/types";
 
 export interface SocialAccount {
 	handle: string;

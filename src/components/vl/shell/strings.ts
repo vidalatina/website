@@ -49,15 +49,10 @@ export const siteMenu: NavItem[] = [
 	{ path: "/access", label: { ja: "アクセス・お問い合わせ", en: "Contact & Access" } },
 ];
 
-/** The first link of the footer's list of pages. */
-export const homeNav: NavItem = { path: "/", label: { ja: "ホーム", en: "Home" } };
-
 export const firstTime: NavItem = {
 	path: "/first-time",
 	label: { ja: "はじめての方へ", en: "First time?" },
 };
-
-export const languageNames: Record<Lang, string> = { ja: "日本語", en: "English" };
 
 export const strings = {
 	ja: {

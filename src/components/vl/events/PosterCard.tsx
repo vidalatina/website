@@ -71,7 +71,7 @@ export function BookLine({
 }
 
 /** Every price of an event on one line, in the mockup's bold price colour. */
-export function PriceLine({ event, lang, className }: { event: VLEvent; lang: Lang; className?: string }) {
+function PriceLine({ event, lang, className }: { event: VLEvent; lang: Lang; className?: string }) {
 	if (!event.prices.length) return null;
 	const str = s(lang);
 	return (

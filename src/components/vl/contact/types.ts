@@ -11,14 +11,6 @@ export type ContactInfo = {
 	email: string;
 };
 
-/** What a "Message us" button is about. Pass the event title already in the page language. */
-export type MessageTopic =
-	| { kind: "general" }
-	| { kind: "event"; title: string; date: string }
-	| { kind: "private-lesson" }
-	| { kind: "venue-hire" }
-	| { kind: "party" };
-
 export type ReplyBy = "instagram" | "email" | "phone";
 
 export type EventType = "recital" | "concert" | "party" | "shoot" | "seminar" | "other";
@@ -28,11 +20,6 @@ export type Equipment = "lighting" | "sound" | "piano" | "dressing-room" | "rece
 /** Hire rates in yen, tax included, keyed by length. Shown beside each choice when given. */
 export type VenueRates = Partial<Record<Exclude<HireLength, "unsure">, number>>;
 
-export type GroupSize = "1" | "2" | "3" | "4" | "5+";
-/** Private lesson price per person, per hour, in yen, keyed by group size. "5+" is usually absent: ask. */
-export type LessonPrices = Partial<Record<GroupSize, number>>;
-export type Experience = "new" | "some" | "social" | "advanced";
-export type LessonGoal = "wedding" | "competition" | "catch-up" | "fun";
 
 export type PartyStyle = "salsa" | "bachata" | "zouk" | "kizomba";
 export type PartyMusic = "dj" | "playlist";
@@ -50,17 +37,6 @@ export interface VenueValues {
 	replyBy: ReplyBy | "";
 	replyTo: string;
 	notes: string;
-}
-
-export interface LessonValues {
-	style: string;
-	groupSize: GroupSize | "";
-	when: string;
-	experience: Experience | "";
-	goal: LessonGoal | "";
-	name: string;
-	replyBy: ReplyBy | "";
-	replyTo: string;
 }
 
 export interface PartyValues {

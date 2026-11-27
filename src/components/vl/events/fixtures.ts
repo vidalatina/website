@@ -1,7 +1,6 @@
 // Test fixtures modelled on real events in docs/content-inventory.md.
 import type { Photo, Venue, VLEvent } from "@/data/types";
 import type { HotelNightItem } from "./HotelNights";
-import type { RecurringFormat } from "./RecurringFormats";
 import type { TicketContact } from "./TicketPanel";
 
 export const contact: TicketContact = {
@@ -254,38 +253,5 @@ export const hotelNights: HotelNightItem[] = [
 			},
 		],
 		nextDate: "2026-12-18",
-	},
-];
-
-export const formats: RecurringFormat[] = [
-	{
-		id: "open-stage",
-		title: { ja: "オープンステージ", en: "Open Stage" },
-		body: {
-			ja: "ダンサー、歌い手、演奏家なら、レベルを問わずどなたでも出演できるショーです。1組およそ4分。",
-			en: "An open-mic show for dancers, singers and musicians of any level. About four minutes each.",
-		},
-		meta: {
-			ja: "出演 ¥3,500（1ドリンク込み）、観覧 ¥3,000＋1ドリンク ¥500、要予約",
-			en: "Performers ¥3,500 with a drink. Audience ¥3,000 plus a ¥500 drink, booking essential.",
-		},
-	},
-	{
-		id: "potluck",
-		title: { ja: "ラテン・ポットラック・パーティー", en: "Latin Potluck Party" },
-		body: {
-			ja: "食べ物と飲み物を持ち寄るパーティーです。ミニバチャータレッスンのあと、深夜まで踊ります。",
-			en: "Bring food and drink to share. A short bachata class, then dancing until midnight.",
-		},
-		meta: { ja: "ほぼ毎月土曜日、¥2,000（1ドリンク込み）", en: "Most months, on a Saturday. ¥2,000 with a drink." },
-	},
-	{
-		id: "ikigai",
-		title: { ja: "IKIGAI", en: "IKIGAI" },
-		body: {
-			ja: "VIDA LATINA Dancersによるシアター形式のショー。2回の短いステージのあと、パーティーになります。",
-			en: "A seated theatre show by the Vida Latina Dancers: two short stages, then a party.",
-		},
-		meta: { ja: "20名様まで、要予約", en: "20 guests, booking essential" },
 	},
 ];

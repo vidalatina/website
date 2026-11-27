@@ -19,5 +19,3 @@ export const dateBadge = "bg-wine text-on-wine mb-2.5 inline-block rounded-lg px
 /** "Tap to enlarge", over a photo that opens full size. */
 export const enlargeChip =
 	"pointer-events-none absolute z-[2] rounded-full bg-[rgba(43,5,12,0.82)] px-3 py-[5px] text-xs leading-normal font-bold tracking-[0.05em] text-[#fdf3e3] shadow-[0_4px_12px_rgba(0,0,0,0.3)]";
-
-export const accentText = "text-highlight font-black";

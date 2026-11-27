@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { Lang } from "@/data/types";
 import { strings } from "./strings";
-import type { ContactValues, LessonValues, PartyValues, ReplyBy, VenueValues } from "./types";
+import type { ContactValues, PartyValues, ReplyBy, VenueValues } from "./types";
 
 const patterns: Record<ReplyBy, RegExp> = {
 	instagram: /^@?[A-Za-z0-9._]{1,30}$/,
@@ -62,23 +62,6 @@ export function venueSchema(lang: Lang, today: string): z.ZodType<VenueValues, V
 			}
 			checkReply(v, lang, ctx);
 		}) as unknown as z.ZodType<VenueValues, VenueValues>;
-}
-
-export function lessonSchema(lang: Lang): z.ZodType<LessonValues, LessonValues> {
-	const e = strings[lang].errors;
-	return z
-		.object({
-			style: z.string().min(1, e.style),
-			groupSize: z.string().min(1, e.groupSize),
-			when: required(e.when),
-			experience: z.string().min(1, e.experience),
-			goal: z.string(),
-			...replyFields(lang),
-		})
-		.superRefine((v, ctx) => checkReply(v, lang, ctx)) as unknown as z.ZodType<
-		LessonValues,
-		LessonValues
-	>;
 }
 
 export function partySchema(lang: Lang, today: string): z.ZodType<PartyValues, PartyValues> {

@@ -1,8 +1,6 @@
 import { describe, expect, test } from "vitest";
 import {
-	composeLessonMessage,
 	composePartyMessage,
-	composeTopicMessage,
 	composeVenueMessage,
 	mailtoHref,
 	normalizeHandle,
@@ -62,27 +60,6 @@ describe("composeVenueMessage", () => {
 	});
 });
 
-test("composeLessonMessage names the style and leaves out an empty goal", () => {
-	const m = composeLessonMessage(
-		{
-			style: "zouk",
-			groupSize: "2",
-			when: "Tuesday after 18:00",
-			experience: "new",
-			goal: "",
-			name: "Sam",
-			replyBy: "phone",
-			replyTo: "090-1111-2222",
-		},
-		"en",
-		[{ id: "zouk", name: "Brazilian zouk" }],
-	);
-	expect(m.subject).toBe("Private lesson request, Brazilian zouk");
-	expect(m.body).toContain("Style: Brazilian zouk\nHow many people: 2 people\nDays and times: Tuesday after 18:00\nDance experience: New to dancing");
-	expect(m.body).not.toContain("What it is for");
-	expect(m.body).toContain("Please reply by phone: 090-1111-2222");
-});
-
 test("composePartyMessage includes the show choice", () => {
 	const values = {
 		date: "2026-12-05",
@@ -99,14 +76,6 @@ test("composePartyMessage includes the show choice", () => {
 	const ja = composePartyMessage(values, "ja");
 	expect(ja.body).toContain("ダンスショー：1曲お願いします");
 	expect(ja.body).toContain("人数：12名");
-});
-
-test("composeTopicMessage leaves blanks for the event booking", () => {
-	const m = composeTopicMessage({ kind: "event", title: "Gabriel Palatchi, solo piano", date: "2026-11-27" }, "en");
-	expect(m.body).toBe(
-		"Hello Vida Latina,\n\nI would like to book for Gabriel Palatchi, solo piano on Fri 27 November.\n\nNumber of people: \nName: ",
-	);
-	expect(composeTopicMessage({ kind: "general" }, "ja").body).toBe("Vida Latina ご担当者様\n\n");
 });
 
 test("mailtoHref encodes the subject and body", () => {

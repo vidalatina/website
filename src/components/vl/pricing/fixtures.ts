@@ -2,7 +2,6 @@
 import type { L10n, PriceTier } from "@/data/types";
 import type { GroupPriceGroup } from "./GroupPrices";
 import type { HireRate } from "./HireRates";
-import type { PartyPackageInfo } from "./PartyPackage";
 import type { LessonPack, PrivateLessonPrice } from "./PrivateLessons";
 
 export const wOsakaTiers: PriceTier[] = [
@@ -119,19 +118,4 @@ export const hireRates: HireRate[] = [
 export const hireNote: L10n = {
 	ja: "税込み。照明、音響、グランドピアノ、ドラムセット、バーカウンターも使えます。ご来場の方お一人につき1ドリンク（¥500）が別途かかります。受付スタッフもご相談ください。",
 	en: "Tax included, with the lighting, sound, grand piano, drum kit and bar. Each guest adds one ¥500 drink; further drinks are paid at the bar. Reception staff on request.",
-};
-
-export const party: PartyPackageInfo = {
-	perPerson: 3000,
-	minGuests: 10,
-	maxGuests: 80,
-	lessonHours: 1,
-	partyHours: 2,
-	days: { ja: "月・火・木・土曜日（ご相談ください）", en: "Monday, Tuesday, Thursday and Saturday, by arrangement" },
-	styles: {
-		ja: "サルサ、バチャータ、ブラジリアン・ズーク、キゾンバから",
-		en: "Salsa, bachata, Brazilian zouk or kizomba",
-	},
-	showPerDance: 5000,
-	maxShowDances: 2,
 };

@@ -5,15 +5,12 @@ import type { Lang } from "@/data/types";
 import { EventCard } from "./EventCard";
 import { EventCarousel } from "./EventCarousel";
 import { EventDetail } from "./EventDetail";
-import { EventList } from "./EventList";
 import {
 	contact,
 	flyer,
-	formats,
 	gozalo,
 	hotelNights,
 	ikigai,
-	jazzLounge,
 	palatchi,
 	palatchiOnSale,
 	studio,
@@ -21,7 +18,6 @@ import {
 	wNight,
 } from "./fixtures";
 import { HotelNights } from "./HotelNights";
-import { RecurringFormats } from "./RecurringFormats";
 import { PageHead } from "./PageHead";
 import { PosterCard } from "./PosterCard";
 import { TicketPanel } from "./TicketPanel";
@@ -109,68 +105,6 @@ describe("EventCard", () => {
 					<EventCard event={wNight} lang={lang} venue={venues["w-osaka"]} href="#" />
 				</li>
 			</ul>
-		));
-	});
-});
-
-describe("EventList", () => {
-	const all = [gozalo, palatchi, jazzLounge, wNight];
-
-	test("groups events by month, in date order, under month headings", async () => {
-		const screen = await render(
-			<EventList
-				events={all}
-				lang="en"
-				venues={venues}
-				photos={[flyer]}
-				hrefFor={(e) => `/en/events/${e.slug}`}
-			/>,
-		);
-		const headings = screen.getByRole("heading", { level: 2 }).elements();
-		expect(headings.map((h) => h.textContent)).toEqual(["November 2026", "December 2026"]);
-
-		const december = screen.getByRole("region", { name: "December 2026" });
-		const names = december
-			.getByRole("link")
-			.elements()
-			.map((a) => a.getAttribute("href"));
-		expect(names).toEqual([
-			"/en/events/2026-12-11-w-osaka",
-			"/en/events/2026-12-19-jazz-book-lounge",
-			"/en/events/2026-12-26-gozalo",
-		]);
-		expect(screen.getByRole("region", { name: "November 2026" }).getByRole("link").elements()).toHaveLength(1);
-	});
-
-	test("Japanese month headings read year then month", async () => {
-		const screen = await render(
-			<EventList events={all} lang="ja" venues={venues} hrefFor={(e) => `/events/${e.slug}`} />,
-		);
-		const headings = screen.getByRole("heading", { level: 2 }).elements();
-		expect(headings.map((h) => h.textContent)).toEqual(["2026年11月", "2026年12月"]);
-	});
-
-	test("an empty list says what to do instead", async () => {
-		const screen = await render(<EventList events={[]} lang="en" venues={venues} hrefFor={() => "#"} />);
-		await expect.element(screen.getByText(/Nothing is announced yet/)).toBeVisible();
-		expect(screen.container.querySelectorAll("a")).toHaveLength(0);
-
-		const custom = await render(
-			<EventList events={[]} lang="ja" venues={venues} hrefFor={() => "#"} emptyText="準備中です。" />,
-		);
-		await expect.element(custom.getByText("準備中です。")).toBeVisible();
-	});
-
-	test("screenshots", async () => {
-		await screenshots("event-list", (lang) => (
-			<div className="shell">
-				<EventList events={all} lang={lang} venues={venues} photos={[flyer]} hrefFor={() => "#"} />
-			</div>
-		));
-		await screenshots("event-list-empty", (lang) => (
-			<div className="shell">
-				<EventList events={[]} lang={lang} venues={venues} hrefFor={() => "#"} />
-			</div>
 		));
 	});
 });
@@ -307,27 +241,6 @@ describe("HotelNights", () => {
 		await screenshots("hotel-nights", (lang) => (
 			<div className="shell">
 				<HotelNights items={hotelNights} lang={lang} />
-			</div>
-		));
-	});
-});
-
-describe("RecurringFormats", () => {
-	test("lists each format with its title and practical line", async () => {
-		const screen = await render(<RecurringFormats items={formats} lang="ja" />);
-		const titles = screen.getByRole("heading", { level: 3 }).elements();
-		expect(titles.map((h) => h.textContent)).toEqual([
-			"オープンステージ",
-			"ラテン・ポットラック・パーティー",
-			"IKIGAI",
-		]);
-		await expect.element(screen.getByText("20名様まで、要予約")).toBeVisible();
-	});
-
-	test("screenshots", async () => {
-		await screenshots("recurring-formats", (lang) => (
-			<div className="shell">
-				<RecurringFormats items={formats} lang={lang} />
 			</div>
 		));
 	});

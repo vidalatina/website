@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, test, vi } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { afterEach, describe, expect, test } from "vitest";
+import { page } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import type { Lang } from "@/data/types";
 import {
@@ -9,7 +9,6 @@ import {
 	hireNote,
 	hireRates,
 	packs,
-	party,
 	privateNote,
 	privatePrices,
 	privateReasons,
@@ -18,7 +17,6 @@ import {
 } from "./fixtures";
 import { GroupPrices } from "./GroupPrices";
 import { HireRates } from "./HireRates";
-import { estimateParty, PartyPackage } from "./PartyPackage";
 import { PriceList } from "./PriceList";
 import { PrivateLessons } from "./PrivateLessons";
 
@@ -165,94 +163,6 @@ describe("HireRates", () => {
 		await screenshots("hire-rates", (lang) => (
 			<div className="shell">
 				<HireRates lang={lang} rates={hireRates} note={hireNote} />
-			</div>
-		));
-	});
-});
-
-describe("PartyPackage", () => {
-	test("estimate maths", () => {
-		expect(estimateParty(party, 10, 0).total).toBe(30000);
-		expect(estimateParty(party, 25, 1).total).toBe(80000);
-		expect(estimateParty(party, 80, 2).total).toBe(250000);
-		expect(estimateParty(party, 4, 0)).toEqual({ guests: 10, shows: 0, total: 30000 });
-		expect(estimateParty(party, 200, 5)).toEqual({ guests: 80, shows: 2, total: 250000 });
-	});
-
-	test("the guest count is a named number field that works from the keyboard", async () => {
-		const onEstimateChange = vi.fn();
-		const screen = await render(
-			<PartyPackage lang="en" pkg={party} requestHref="/en/contact" onEstimateChange={onEstimateChange} />,
-		);
-		const guests = screen.getByRole("textbox", { name: "Guests" });
-		const total = screen.getByRole("status", { name: "Estimated total" });
-		await expect.element(guests).toHaveValue("10");
-		await expect.element(guests).toHaveAccessibleDescription("10 to 80 people");
-		await expect.element(total).toHaveTextContent("¥30,000");
-		await expect.element(screen.getByRole("button", { name: "One guest fewer" })).toBeDisabled();
-
-		await userEvent.click(guests);
-		await userEvent.keyboard("{ArrowUp}");
-		await expect.element(total).toHaveTextContent("¥33,000");
-		expect(onEstimateChange).toHaveBeenLastCalledWith({ guests: 11, shows: 0, total: 33000 });
-
-		await userEvent.keyboard("{PageUp}");
-		await expect.element(guests).toHaveValue("21");
-		await expect.element(total).toHaveTextContent("¥63,000");
-
-		await userEvent.keyboard("{End}");
-		await expect.element(guests).toHaveValue("80");
-		await expect.element(total).toHaveTextContent("¥240,000");
-		await expect.element(screen.getByRole("button", { name: "One more guest" })).toBeDisabled();
-
-		await userEvent.keyboard("{Home}");
-		await expect.element(total).toHaveTextContent("¥30,000");
-
-		await userEvent.clear(guests);
-		await userEvent.type(guests, "4{Enter}");
-		await expect.element(guests).toHaveValue("10");
-		await expect.element(total).toHaveTextContent("¥30,000");
-
-		await userEvent.clear(guests);
-		await userEvent.type(guests, "36{Enter}");
-		await expect.element(total).toHaveTextContent("¥108,000");
-	});
-
-	test("the step buttons and show dances change the total", async () => {
-		const screen = await render(<PartyPackage lang="en" pkg={party} requestHref="/en/contact" />);
-		const total = screen.getByRole("status", { name: "Estimated total" });
-		await userEvent.click(screen.getByRole("button", { name: "One more guest" }));
-		await expect.element(total).toHaveTextContent("¥33,000");
-
-		const shows = screen.getByRole("radiogroup", { name: "Dance show" });
-		await expect.element(shows).toBeVisible();
-		await expect.element(screen.getByRole("radio", { name: "None" })).toBeChecked();
-
-		await userEvent.click(screen.getByRole("radio", { name: "None" }));
-		await userEvent.keyboard("{ArrowRight}");
-		await expect.element(screen.getByRole("radio", { name: "1 dance" })).toBeChecked();
-		await expect.element(screen.getByRole("radio", { name: "1 dance" })).toHaveFocus();
-		await expect.element(total).toHaveTextContent("¥38,000");
-
-		await userEvent.keyboard("{ArrowRight}");
-		await expect.element(total).toHaveTextContent("¥43,000");
-		await expect.element(screen.getByText("11 × ¥3,000, plus 2 dances × ¥5,000")).toBeVisible();
-
-		await expect.element(screen.getByRole("link", { name: "Ask about a date" })).toHaveAttribute("href", "/en/contact");
-	});
-
-	test("Japanese names", async () => {
-		const screen = await render(<PartyPackage lang="ja" pkg={party} requestHref="/contact" />);
-		await expect.element(screen.getByRole("textbox", { name: "人数" })).toHaveValue("10");
-		await expect.element(screen.getByRole("radiogroup", { name: "ダンスショー" })).toBeVisible();
-		await expect.element(screen.getByRole("button", { name: "1名増やす" })).toBeVisible();
-		await expect.element(screen.getByRole("status", { name: "合計の目安" })).toHaveTextContent("¥30,000");
-	});
-
-	test("screenshots", async () => {
-		await screenshots("party-package", (lang) => (
-			<div className="shell">
-				<PartyPackage lang={lang} pkg={party} requestHref="#" defaultGuests={24} />
 			</div>
 		));
 	});

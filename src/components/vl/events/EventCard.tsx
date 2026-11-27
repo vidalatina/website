@@ -18,7 +18,7 @@ export interface EventCardProps {
 }
 
 /** Small flags for the things that stop you just turning up. */
-export function EventFlags({ event, lang }: { event: VLEvent; lang: Lang }) {
+function EventFlags({ event, lang }: { event: VLEvent; lang: Lang }) {
 	const str = s(lang);
 	const flags: string[] = [];
 	if (event.booking === "required") flags.push(str.bookingRequired);

@@ -10,14 +10,6 @@ export interface CopyTimedStep extends CopyStep {
 	time: string;
 }
 
-export interface TeamMember {
-	id: string;
-	name: L10n;
-	role: L10n;
-	bio: L10n;
-	instagram?: string;
-}
-
 export const copy = {
 	home: {
 		hero: {
