@@ -41,6 +41,10 @@ npm-debug.log*
 # Research downloads (large, re-fetchable)
 research/instagram/images/
 research/design/shots/
+research/muse-mockup/assets/
+
+# Originals Mio sent (large); resized copies go in public/photos
+VLNewWebsite/
 
 # Component test screenshots
 .screenshots/
