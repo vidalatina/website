@@ -113,8 +113,9 @@ const ja = {
 		length: "ご利用時間",
 		lengths: {
 			"2h": "2時間",
+			"3h": "3時間",
 			"6h": "半日（6時間）",
-			"12h": "1日（12時間）",
+			"9h": "1日（9時間）",
 			unsure: "まだ決まっていない",
 		} as Record<HireLength, string>,
 		guests: "人数",
@@ -294,8 +295,9 @@ const en: Strings = {
 		length: "How long",
 		lengths: {
 			"2h": "2 hours",
+			"3h": "3 hours",
 			"6h": "Half day, 6 hours",
-			"12h": "Full day, 12 hours",
+			"9h": "Full day, 9 hours",
 			unsure: "Not sure yet",
 		},
 		guests: "Number of guests",

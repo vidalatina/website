@@ -2081,7 +2081,8 @@
 							{
 								"key": "text",
 								"label": "Text",
-								"type": "text"
+								"type": "textarea",
+								"rows": 3
 							}
 						]
 					}
@@ -3269,7 +3270,7 @@
 				{
 					"slug": "paying_body",
 					"label": "Paying › Body",
-					"type": "string",
+					"type": "text",
 					"searchable": true
 				},
 				{
@@ -4974,7 +4975,7 @@
 				"data": {
 					"name": "2時間",
 					"amount": 24000,
-					"note": "この料金から。内容によって変わります。",
+					"note": "ご利用は2時間からです。",
 					"page": "rental",
 					"place": "Studio rental",
 					"key": "prices.hireRates.tiers.2h"
@@ -4989,10 +4990,37 @@
 				"data": {
 					"name": "2 hours",
 					"amount": 24000,
-					"note": "From this price, depending on your event",
+					"note": "The minimum rental is 2 hours.",
 					"page": "rental",
 					"place": "Studio rental",
 					"key": "prices.hireRates.tiers.2h"
+				}
+			},
+			{
+				"id": "price-prices-hire-rates-tiers-3h",
+				"slug": "prices-hire-rates-tiers-3h",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "3時間",
+					"amount": 36000,
+					"page": "rental",
+					"place": "Studio rental",
+					"key": "prices.hireRates.tiers.3h"
+				}
+			},
+			{
+				"id": "price-prices-hire-rates-tiers-3h-en",
+				"slug": "prices-hire-rates-tiers-3h",
+				"locale": "en",
+				"translationOf": "price-prices-hire-rates-tiers-3h",
+				"status": "published",
+				"data": {
+					"name": "3 hours",
+					"amount": 36000,
+					"page": "rental",
+					"place": "Studio rental",
+					"key": "prices.hireRates.tiers.3h"
 				}
 			},
 			{
@@ -5028,7 +5056,7 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"name": "1日(12時間)",
+					"name": "1日(9時間)",
 					"amount": 90000,
 					"page": "rental",
 					"place": "Studio rental",
@@ -5042,7 +5070,7 @@
 				"translationOf": "price-prices-hire-rates-tiers-full-day",
 				"status": "published",
 				"data": {
-					"name": "Full day (12 hours)",
+					"name": "Full day (9 hours)",
 					"amount": 90000,
 					"page": "rental",
 					"place": "Studio rental",
@@ -5357,7 +5385,7 @@
 				"status": "published",
 				"data": {
 					"question": "支払い方法は?",
-					"answer": "現在は当日、受付で現金でお支払いいただいています。",
+					"answer": "お支払いは現金のみです。当日、受付でお支払いください。",
 					"section": "first-visit",
 					"order": 50
 				}
@@ -5370,7 +5398,7 @@
 				"status": "published",
 				"data": {
 					"question": "How do I pay?",
-					"answer": "In cash at the door, on the night.",
+					"answer": "Cash only, at the door on the night.",
 					"section": "first-visit",
 					"order": 50
 				}
@@ -5632,7 +5660,7 @@
 				"status": "published",
 				"data": {
 					"question": "レンタル料金はいくらですか?",
-					"answer": "半日(6時間)60,000円、1日(12時間)90,000円で、いずれも税込です。2時間24,000円からのご利用もご相談いただけます。ご来場の方お一人につき1ドリンク(500円)が加算されます。",
+					"answer": "2時間24,000円、3時間36,000円、半日(6時間)60,000円、1日(9時間)90,000円で、いずれも税込です。ご利用は2時間からです。ご来場の方お一人につき1ドリンク(500円)が加算されます。",
 					"section": "venue-hire",
 					"order": 10
 				}
@@ -5645,7 +5673,7 @@
 				"status": "published",
 				"data": {
 					"question": "How much does it cost to rent the studio?",
-					"answer": "A half day (6 hours) is ¥60,000 and a full day (12 hours) is ¥90,000, tax included. Two hours start from ¥24,000. One ¥500 drink per guest is added on top.",
+					"answer": "Two hours are ¥24,000, three hours ¥36,000, a half day (6 hours) ¥60,000 and a full day (9 hours) ¥90,000, tax included. The minimum is two hours. One ¥500 drink per guest is added on top.",
 					"section": "venue-hire",
 					"order": 10
 				}
@@ -7489,6 +7517,9 @@
 						},
 						{
 							"text": "どちらか1人をご希望の場合も料金は同じです。"
+						},
+						{
+							"text": "キャンセルはご予約の48時間前までにお願いします。それ以降はデポジットをお返しできません。"
 						}
 					],
 					"private_styles": [
@@ -7581,6 +7612,9 @@
 						},
 						{
 							"text": "The price is the same if you ask for only one of them."
+						},
+						{
+							"text": "Cancel at least 48 hours before your lesson; after that the deposit is not refunded."
 						}
 					],
 					"private_styles": [
@@ -8271,7 +8305,7 @@
 					"languages_title": "言葉",
 					"languages_body": "レッスンは日本語と英語で行います。バータイムには、ネイティブスピーカーと英語やスペイン語でおしゃべりもできます。",
 					"paying_title": "お支払い",
-					"paying_body": "現在は当日、受付で現金でのお支払いです。料金にはすべて1ドリンクが含まれます。",
+					"paying_body": "お支払いは現金のみです。当日、受付でお支払いください。料金にはすべて1ドリンクが含まれます。",
 					"faq_first_visit_title": "はじめての方へ",
 					"faq_classes_title": "レッスンについて",
 					"faq_events_title": "イベントについて",
@@ -8317,7 +8351,7 @@
 					"languages_title": "Languages",
 					"languages_body": "Classes are taught in English and Japanese. At the bar you can chat in English or Spanish with native speakers.",
 					"paying_title": "Paying",
-					"paying_body": "For now it is cash at the door, on the night. Every price includes a drink.",
+					"paying_body": "Cash only, at the door on the night. Every price includes a drink.",
 					"faq_first_visit_title": "Your first visit",
 					"faq_classes_title": "Classes",
 					"faq_events_title": "Events",
@@ -10182,6 +10216,29 @@
 				}
 			},
 			{
+				"id": "label-ui-contact-venue-lengths-3h",
+				"slug": "ui-contact-venue-lengths-3h",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"text": "3時間",
+					"place": "Labels › Contact › Venue › Lengths › 3h",
+					"key": "ui.contact.venue.lengths.3h"
+				}
+			},
+			{
+				"id": "label-ui-contact-venue-lengths-3h-en",
+				"slug": "ui-contact-venue-lengths-3h",
+				"locale": "en",
+				"translationOf": "label-ui-contact-venue-lengths-3h",
+				"status": "published",
+				"data": {
+					"text": "3 hours",
+					"place": "Labels › Contact › Venue › Lengths › 3h",
+					"key": "ui.contact.venue.lengths.3h"
+				}
+			},
+			{
 				"id": "label-ui-contact-venue-lengths-6h",
 				"slug": "ui-contact-venue-lengths-6h",
 				"locale": "ja",
@@ -10205,26 +10262,26 @@
 				}
 			},
 			{
-				"id": "label-ui-contact-venue-lengths-12h",
-				"slug": "ui-contact-venue-lengths-12h",
+				"id": "label-ui-contact-venue-lengths-9h",
+				"slug": "ui-contact-venue-lengths-9h",
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"text": "1日（12時間）",
-					"place": "Labels › Contact › Venue › Lengths › 12h",
-					"key": "ui.contact.venue.lengths.12h"
+					"text": "1日（9時間）",
+					"place": "Labels › Contact › Venue › Lengths › 9h",
+					"key": "ui.contact.venue.lengths.9h"
 				}
 			},
 			{
-				"id": "label-ui-contact-venue-lengths-12h-en",
-				"slug": "ui-contact-venue-lengths-12h",
+				"id": "label-ui-contact-venue-lengths-9h-en",
+				"slug": "ui-contact-venue-lengths-9h",
 				"locale": "en",
-				"translationOf": "label-ui-contact-venue-lengths-12h",
+				"translationOf": "label-ui-contact-venue-lengths-9h",
 				"status": "published",
 				"data": {
-					"text": "Full day, 12 hours",
-					"place": "Labels › Contact › Venue › Lengths › 12h",
-					"key": "ui.contact.venue.lengths.12h"
+					"text": "Full day, 9 hours",
+					"place": "Labels › Contact › Venue › Lengths › 9h",
+					"key": "ui.contact.venue.lengths.9h"
 				}
 			},
 			{

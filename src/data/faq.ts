@@ -53,8 +53,8 @@ export const faq: FaqGroup[] = [
 				id: "payment",
 				question: { ja: "支払い方法は?", en: "How do I pay?" },
 				answer: {
-					ja: "現在は当日、受付で現金でお支払いいただいています。",
-					en: "In cash at the door, on the night.",
+					ja: "お支払いは現金のみです。当日、受付でお支払いください。",
+					en: "Cash only, at the door on the night.",
 				},
 			},
 			{
@@ -159,8 +159,8 @@ export const faq: FaqGroup[] = [
 				id: "hire-rates",
 				question: { ja: "レンタル料金はいくらですか?", en: "How much does it cost to rent the studio?" },
 				answer: {
-					ja: "半日(6時間)60,000円、1日(12時間)90,000円で、いずれも税込です。2時間24,000円からのご利用もご相談いただけます。ご来場の方お一人につき1ドリンク(500円)が加算されます。",
-					en: "A half day (6 hours) is ¥60,000 and a full day (12 hours) is ¥90,000, tax included. Two hours start from ¥24,000. One ¥500 drink per guest is added on top.",
+					ja: "2時間24,000円、3時間36,000円、半日(6時間)60,000円、1日(9時間)90,000円で、いずれも税込です。ご利用は2時間からです。ご来場の方お一人につき1ドリンク(500円)が加算されます。",
+					en: "Two hours are ¥24,000, three hours ¥36,000, a half day (6 hours) ¥60,000 and a full day (9 hours) ¥90,000, tax included. The minimum is two hours. One ¥500 drink per guest is added on top.",
 				},
 			},
 			{

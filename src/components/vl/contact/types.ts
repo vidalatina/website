@@ -22,7 +22,7 @@ export type MessageTopic =
 export type ReplyBy = "instagram" | "email" | "phone";
 
 export type EventType = "recital" | "concert" | "party" | "shoot" | "seminar" | "other";
-export type HireLength = "2h" | "6h" | "12h" | "unsure";
+export type HireLength = "2h" | "3h" | "6h" | "9h" | "unsure";
 export type Equipment = "lighting" | "sound" | "piano" | "dressing-room" | "reception";
 
 /** Hire rates in yen, tax included, keyed by length. Shown beside each choice when given. */

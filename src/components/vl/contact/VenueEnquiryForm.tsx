@@ -20,7 +20,7 @@ import type {
 } from "./types";
 
 const eventTypes: EventType[] = ["recital", "concert", "party", "shoot", "seminar", "other"];
-const lengths: HireLength[] = ["2h", "6h", "12h", "unsure"];
+const lengths: HireLength[] = ["2h", "3h", "6h", "9h", "unsure"];
 const equipment: Equipment[] = ["lighting", "sound", "piano", "dressing-room", "reception"];
 
 export const emptyVenueValues: VenueValues = {
@@ -40,7 +40,7 @@ export const emptyVenueValues: VenueValues = {
 export interface VenueEnquiryFormProps {
 	lang: Lang;
 	contact: ContactInfo;
-	/** Shown beside each length when given, such as `{ "6h": 60000, "12h": 90000 }`. */
+	/** Shown beside each length when given, such as `{ "6h": 60000, "9h": 90000 }`. */
 	rates?: VenueRates;
 	/** ISO date used to reject past dates. Defaults to today in Osaka. */
 	today?: string;

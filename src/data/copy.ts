@@ -286,8 +286,8 @@ export const copy = {
 		paying: {
 			title: { ja: "お支払い", en: "Paying" },
 			body: {
-				ja: "現在は当日、受付で現金でのお支払いです。料金にはすべて1ドリンクが含まれます。",
-				en: "For now it is cash at the door, on the night. Every price includes a drink.",
+				ja: "お支払いは現金のみです。当日、受付でお支払いください。料金にはすべて1ドリンクが含まれます。",
+				en: "Cash only, at the door on the night. Every price includes a drink.",
 			},
 		},
 	},

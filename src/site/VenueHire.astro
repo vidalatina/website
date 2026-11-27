@@ -44,9 +44,10 @@ const specs: VenueSpec[] = [
 	spec("standing", both("standingCount"), both("standingNote")),
 ];
 
-const hoursById: Record<string, number> = { "2h": 2, "half-day": 6, "full-day": 12 };
+const hoursById: Record<string, number> = { "2h": 2, "3h": 3, "half-day": 6, "full-day": 9 };
 const rateLabels: Record<string, L10n> = {
 	"2h": both("labelShort"),
+	"3h": both("labelShort"),
 	"half-day": both("labelHalfDay"),
 	"full-day": both("labelFullDay"),
 };
@@ -55,7 +56,6 @@ const rates: HireRate[] = hireRates.tiers.map((tier) => ({
 	label: rateLabels[tier.id],
 	hours: hoursById[tier.id],
 	amount: tier.amount,
-	from: tier.id === "2h",
 	note: tier.note,
 	edit: (tier as PriceTier).edit,
 }));
@@ -63,10 +63,12 @@ const ratesNote: L10n = {
 	ja: hireRates.notes.map((n) => n.ja).join(""),
 	en: hireRates.notes.map((n) => n.en).join(" "),
 };
+const amountOf = (id: string) => hireRates.tiers.find((tier) => tier.id === id)?.amount;
 const formRates: VenueRates = {
-	"2h": hireRates.tiers[0].amount,
-	"6h": hireRates.tiers[1].amount,
-	"12h": hireRates.tiers[2].amount,
+	"2h": amountOf("2h"),
+	"3h": amountOf("3h"),
+	"6h": amountOf("half-day"),
+	"9h": amountOf("full-day"),
 };
 
 const pkg: PartyPackageInfo = {

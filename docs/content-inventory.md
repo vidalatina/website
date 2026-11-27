@@ -117,7 +117,7 @@ The whole floor is rented out, with everything included.
 - **Space:** main room 80 m², dressing room 10 m² with dressing tables. 7th floor.
 - **Capacity:** 40 seated (concerts, recitals), 80 standing (dance parties).
 - **Equipment:** stage lighting, sound system, red-curtained stage, grand piano, drum kit, bar counter, a sprung dance floor built for dancers, a full mirror wall. The flyer also shows aerial silk rigging in use.
-- **Rates, tax included:** half day (6 hours) ¥60,000, full day (12 hours) ¥90,000. The Instagram bio adds "from ¥24,000 for 2 hours", which the website does not mention. Time slots are flexible.
+- **Rates, tax included (confirmed by Lenny, 26 November 2026; he will still check them with Mio):** 2 hours ¥24,000, 3 hours ¥36,000, 6 hours ¥60,000, 9 hours ¥90,000. The minimum is 2 hours. The old website said 12 hours for ¥90,000. Time slots are flexible.
 - **Drinks:** one ¥500 drink per guest is added on top. Further drinks are paid at the bar.
 - **Staff:** reception staff included on request.
 - **Used for:** recitals for dance and music schools, concerts, theatre, video and photo shoots, birthday and year-end parties, seminars, aerial shows.
@@ -208,7 +208,10 @@ Answered from our own experience as a regular (25 November 2026). Worth a quick 
 - **What to wear at the studio:** no hard rules. It is a dance night, so dressing for it is appreciated: a dress is lovely, jeans and a T-shirt are fine too.
 - **What to wear at W Osaka:** stricter. Men should wear long trousers, not shorts, and proper shoes. No running shoes; clean sneakers are fine.
 - **Trial lesson:** there is no trial price. The "trial lesson" wording on the media page just means a first visit at the normal price.
-- **Payment today:** cash at the door.
+- **Payment today:** cash only, for everything (confirmed by Lenny, 26 November 2026).
+- **Private lessons:** cancel at least 48 hours before, or the deposit is lost (confirmed by Lenny, 26 November 2026). The rule for venue hire is still open.
+- **Events:** every event has a booking price and a door price, unless it says booking only.
+- **Photos:** @tsumuri_f5's Open Stage photos may be used with credit.
 - **Advance booking discount:** some events have a cheaper pre-booked price, but it is most likely just a name on a list, with payment still made in person on the night.
 
 - **Walk-ins:** a first-timer can walk in to a regular class night without booking. Special events are different: they may require a booking or be full, so people cannot count on joining at the door.

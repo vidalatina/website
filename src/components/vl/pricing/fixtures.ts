@@ -113,7 +113,7 @@ export const privateNote: L10n = {
 
 export const hireRates: HireRate[] = [
 	{ id: "half", label: { ja: "半日", en: "Half day" }, hours: 6, amount: 60000 },
-	{ id: "full", label: { ja: "1日", en: "Full day" }, hours: 12, amount: 90000 },
+	{ id: "full", label: { ja: "1日", en: "Full day" }, hours: 9, amount: 90000 },
 ];
 
 export const hireNote: L10n = {

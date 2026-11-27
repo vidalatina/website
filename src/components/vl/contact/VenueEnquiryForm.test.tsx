@@ -17,7 +17,7 @@ afterEach(async () => {
 
 const startsWith = (text: string) => new RegExp(`^${text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`);
 
-const rates = { "2h": 24000, "6h": 60000, "12h": 90000 };
+const rates = { "2h": 24000, "3h": 36000, "6h": 60000, "9h": 90000 };
 const today = "2026-11-25";
 
 test("submitting empty shows specific errors and focuses the first invalid field", async () => {

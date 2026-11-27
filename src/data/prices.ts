@@ -202,6 +202,10 @@ export const privateLessonTerms: L10n[] = [
 		ja: "どちらか1人をご希望の場合も料金は同じです。",
 		en: "The price is the same if you ask for only one of them.",
 	},
+	{
+		ja: "キャンセルはご予約の48時間前までにお願いします。それ以降はデポジットをお返しできません。",
+		en: "Cancel at least 48 hours before your lesson; after that the deposit is not refunded.",
+	},
 ];
 
 export interface LessonPack {
@@ -261,10 +265,11 @@ export const hireRates = {
 			id: "2h",
 			label: { ja: "2時間", en: "2 hours" },
 			amount: 24000,
-			note: { ja: "この料金から。内容によって変わります。", en: "From this price, depending on your event" },
+			note: { ja: "ご利用は2時間からです。", en: "The minimum rental is 2 hours." },
 		},
+		{ id: "3h", label: { ja: "3時間", en: "3 hours" }, amount: 36000 },
 		{ id: "half-day", label: { ja: "半日(6時間)", en: "Half day (6 hours)" }, amount: 60000 },
-		{ id: "full-day", label: { ja: "1日(12時間)", en: "Full day (12 hours)" }, amount: 90000 },
+		{ id: "full-day", label: { ja: "1日(9時間)", en: "Full day (9 hours)" }, amount: 90000 },
 	] satisfies PriceTier[],
 	drinkPerGuest: 500,
 	notes: [
