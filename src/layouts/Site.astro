@@ -13,6 +13,7 @@ import type { Lang } from "@/data/types";
 import { href } from "@/lib/format";
 import { sharePicture, studioData } from "@/lib/structured-data";
 import "../styles/global.css";
+import fontsHref from "../styles/fonts.css?url";
 import bodyLatin from "@fontsource/zen-kaku-gothic-new/files/zen-kaku-gothic-new-latin-400-normal.woff2?url";
 import headingLatin from "@fontsource/shippori-mincho-b1/files/shippori-mincho-b1-latin-700-normal.woff2?url";
 
@@ -112,6 +113,29 @@ const editableJson = editing
 		<title>{fullTitle}</title>
 		{/* Preview deployments on workers.dev stay out of search results. */}
 		{noindex || missing || Astro.url.hostname.endsWith(".workers.dev") ? <meta name="robots" content="noindex, nofollow" /> : null}
+		{/* The font list is 130 KB. On a first visit it loads beside the page, so the page is drawn at once in the
+		    device's font and changes to the site's fonts a moment later, as it did anyway while the font files
+		    came in. Once the browser has the list, the script below makes the page wait for it again: it comes
+		    straight from the browser's store, and the page is drawn in the right fonts with no change to see. */}
+		<link
+			id="vl-fonts"
+			rel="stylesheet"
+			href={fontsHref}
+			media="print"
+			onload="this.media='all';try{localStorage.setItem('vl-fonts',this.getAttribute('href'))}catch(e){}"
+		/>
+		<script is:inline>
+			(function () {
+				var list = document.getElementById("vl-fonts");
+				try {
+					if (list && localStorage.getItem("vl-fonts") === list.getAttribute("href")) {
+						list.setAttribute("blocking", "render");
+						list.media = "all";
+					}
+				} catch (e) {}
+			})();
+		</script>
+		<noscript><link rel="stylesheet" href={fontsHref} /></noscript>
 		<link rel="preload" as="font" type="font/woff2" href={headingLatin} crossorigin />
 		<link rel="preload" as="font" type="font/woff2" href={bodyLatin} crossorigin />
 		{
