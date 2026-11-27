@@ -30,8 +30,8 @@ export const site = {
 	established: 2002,
 	url: "https://vidalatinajapan.com",
 	tagline: {
-		ja: "大阪・阿波座のラテンダンススタジオ&バー",
-		en: "Latin dance studio and bar in Awaza, Osaka",
+		ja: "大阪・阿波座のラテンバー＆ダンススクール",
+		en: "Latin bar and dance school in Awaza, Osaka",
 	} satisfies L10n,
 	description: {
 		ja: "サルサ、バチャータ、ズークのレッスンとパーティーを毎週開催。バー、小さな劇場、ライブ会場を兼ねたひとつの部屋です。初めての方もおひとりの方も歓迎します。",

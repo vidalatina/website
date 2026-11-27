@@ -28,6 +28,8 @@ test("footer lists contact channels and page links in English", async () => {
 	await expect.element(screen.getByRole("link", { name: "Vida Latina on Facebook" })).toHaveAttribute("href", contactFixture.facebookUrl);
 	await expect.element(screen.getByRole("link", { name: "YouTube Vida Latina Live" })).toHaveAttribute("href", contactFixture.youtubeUrl);
 	await expect.element(screen.getByText(contactFixture.address.en)).toBeVisible();
+	await expect.element(screen.getByRole("link", { name: "Open the map" })).toHaveAttribute("href", contactFixture.mapUrl);
+	await expect.element(screen.getByText(contactFixture.hours.en)).toBeVisible();
 
 	const nav = screen.getByRole("navigation", { name: "Footer" });
 	await expect.element(nav.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/en");

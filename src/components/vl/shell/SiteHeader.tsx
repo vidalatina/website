@@ -33,12 +33,13 @@ const other = (lang: Lang): Lang => (lang === "ja" ? "en" : "ja");
 
 /**
  * The burgundy band of the mockup: the wordmark, "EST. 2002", the language button and a row of pill links
- * with the current page in gold. On a phone the pills wrap onto several rows, as in the mockup.
+ * with the current page in gold. On a phone the pills wrap onto several rows, as in the mockup; there the
+ * band is a third of the screen, so it scrolls away with the page and only stays in place on wider screens.
  */
 export function SiteHeader({ lang, currentPath, altHref }: { lang: Lang; currentPath: string; altHref: string }) {
 	const s = strings[lang];
 	return (
-		<header className="bg-wine text-on-wine sticky top-0 z-40 shadow-[0_4px_18px_rgba(43,5,12,0.35)]">
+		<header className="bg-wine text-on-wine z-40 shadow-[0_4px_18px_rgba(43,5,12,0.35)] sm:sticky sm:top-0">
 			<div className="mx-auto max-w-[1060px] px-5 pt-3.5 pb-3">
 				<div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
 					<a

@@ -17,7 +17,16 @@ export function SiteFooter({ lang, site }: { lang: Lang; site: SiteContact }) {
 		<footer className="bg-wine-deep mt-[52px] text-[#f3e3cd]">
 			<div className="mx-auto max-w-[1060px] px-5 pt-9 pb-[30px] text-center">
 				<p className="font-wordmark text-on-wine text-[26px] leading-normal">VIDA LATINA</p>
-				<address className="my-1.5 text-[14.5px] not-italic">{site.address[lang]}</address>
+				<address className="my-1.5 text-[14.5px] not-italic">
+					<span>{site.address[lang]}</span>
+					<span aria-hidden="true"> ・ </span>
+					<a href={site.mapUrl} target="_blank" rel="noreferrer" className={link}>
+						{s.map}
+					</a>
+				</address>
+				<p className="my-1.5 text-[14.5px]">
+					{site.hours[lang]}
+				</p>
 				<p className="my-1.5 text-[14.5px]">
 					<a href={`mailto:${site.email}`} className={cn(link, "break-all")}>
 						{site.email}

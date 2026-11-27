@@ -24,8 +24,8 @@ export function PageIntro({ lang, title, lead, photo }: PageIntroProps) {
 							"font-display text-balance",
 							// Japanese glyphs are a full em wide: a width in ch (the width of "0") would hold only half as many.
 							lang === "ja"
-								? "max-w-[12em] text-[clamp(2.25rem,5.4vw,4.5rem)] leading-[1.15] [word-break:auto-phrase]"
-								: "max-w-[14ch] text-[clamp(3.25rem,9vw,8rem)] leading-[1]",
+								? "max-w-[14em] text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.2] [word-break:auto-phrase]"
+								: "max-w-[18ch] text-[clamp(2.5rem,5vw,4rem)] leading-[1.08]",
 						)}
 					>
 						{title}

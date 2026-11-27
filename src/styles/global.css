@@ -239,12 +239,12 @@
   }
   html {
     @apply font-sans scroll-smooth;
-    /* In-page links land below the sticky header: two rows of pills on a wide screen, up to four on a phone. */
-    scroll-padding-top: 10rem;
+    /* The header scrolls away on a phone and stays in place from 640px: in-page links land below it there. */
+    scroll-padding-top: 1rem;
   }
-  @media (max-width: 640px) {
+  @media (min-width: 640px) {
     html {
-      scroll-padding-top: 19.5rem;
+      scroll-padding-top: 10rem;
     }
   }
   body {

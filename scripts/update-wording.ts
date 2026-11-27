@@ -27,6 +27,9 @@ const replaced: Record<string, string> = {
 	"現在は当日、受付で現金でのお支払いです。料金にはすべて1ドリンクが含まれます。":
 		"お支払いは現金のみです。当日、受付でお支払いください。料金にはすべて1ドリンクが含まれます。",
 	"For now it is cash at the door, on the night. Every price includes a drink.": "Cash only, at the door on the night. Every price includes a drink.",
+	// The name Lenny and Mio use for the place in their mockup.
+	"大阪・阿波座のラテンダンススタジオ&バー": "大阪・阿波座のラテンバー＆ダンススクール",
+	"Latin dance studio and bar in Awaza, Osaka": "Latin bar and dance school in Awaza, Osaka",
 };
 
 /** Rows to add at the end of a list field: collection, field, then the row's text per language. */
