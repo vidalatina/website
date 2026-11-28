@@ -406,7 +406,15 @@ export function scheduleRows(rows: GroupPriceRow[], regular: RegularNight[]): Gr
 		const groups = [...new Set(nights.map((night) => night.prices))];
 		const group = groups.length === 1 ? groups[0] : undefined;
 		const styles = [...new Set(nights.flatMap((night) => night.styles))];
-		return { ...row, times, ...(styles.length ? { styles } : {}), ...(group ? { tiers: tiers[group] } : {}) };
+		// Two nights that alternate by week share a row; a click on its hours opens the first of them.
+		const slug = nights.find((night) => night.slug)?.slug;
+		return {
+			...row,
+			times,
+			...(styles.length ? { styles } : {}),
+			...(group ? { tiers: tiers[group] } : {}),
+			...(slug ? { edit: `regular_nights:${slug}` } : {}),
+		};
 	});
 }
 

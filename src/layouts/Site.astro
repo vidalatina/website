@@ -87,6 +87,30 @@ const pageNames: Record<string, string> = { "": "home", "venue-hire": "rental" }
 const section = path.split("/")[1] ?? "";
 const here = pageNames[section] ?? section;
 const rank = (page?: string) => (page === here ? 0 : page === "site" || !page ? 1 : 2);
+// The other pages' forms a page really draws texts from (the access form holds the address and the hours,
+// which several pages show). A text is found by its words, so without this a word such as "Tuesday" or
+// "Closed" was taken for another page's text that happens to read the same, and typing over it changed
+// that page instead. Checked by marking every text as a draft and seeing where the marks show up; a
+// page that starts showing another page's text needs that form added here.
+const alsoShows: Record<string, string[]> = {
+	home: ["access", "events", "rental"],
+	schedule: ["access"],
+	lessons: ["access", "schedule"],
+	events: ["access", "home"],
+	"first-time": ["access"],
+};
+// The access form's texts are in every page's footer, but in the page itself only where listed above.
+const footerOnly = (e: { page?: string }) => e.page === "access" && here !== "access" && !alsoShows[here]?.includes("access");
+// Texts of those forms that a page does not draw, though it has the same words from somewhere else
+// ("Blog" is the name of a page and the title of a section). Found by the same check.
+const notDrawn: Record<string, string[]> = {
+	home: ["page_site.title_2", "page_access.open_title", "page_access.contact_title", "page_rental.hire_rates_notes"],
+	schedule: ["page_access.closed"],
+	rental: ["page_rental.hire_specs_main_room_value", "page_rental.hire_specs_seated_value", "page_rental.hire_specs_standing_value"],
+};
+const drawnHere = (e: { collection: string; field: string; page?: string }) =>
+	!notDrawn[here]?.includes(`${e.collection}.${e.field}`) &&
+	(!e.collection.startsWith("page_") || !e.page || e.page === here || e.page === "site" || e.page === "access" || !!alsoShows[here]?.includes(e.page));
 const entriesJson = editing ? JSON.stringify(getEntryIds(lang)).replace(/</g, "\\u003c") : "{}";
 const photosJson = editing ? JSON.stringify(getPhotoEntries()).replace(/</g, "\\u003c") : "{}";
 const pendingRefs = editing
@@ -98,7 +122,9 @@ const pendingRefs = editing
 const isShared = (page?: string) => !page || page === "site" || page === "access";
 const editableJson = editing
 	? JSON.stringify(
-			[...getEditables(lang)].sort((a, b) => rank(a.page) - rank(b.page)).map((e) => ({ ...e, ...(isShared(e.page) ? { shared: true } : {}) })),
+			getEditables(lang)
+				.filter(drawnHere)
+				.sort((a, b) => rank(a.page) - rank(b.page)).map((e) => ({ ...e, ...(isShared(e.page) ? { shared: true } : {}), ...(footerOnly(e) ? { footerOnly: true } : {}) })),
 		).replace(/</g, "\\u003c")
 	: "";
 ---
@@ -253,7 +279,7 @@ const editableJson = editing
 							JSON.parse(data.textContent || "[]").forEach(function (entry) {
 								var key = tidy(entry.text);
 								if (key.length <= 1) return;
-								if (!known.has(key)) known.set(key, entry);
+								if (!entry.footerOnly && !known.has(key)) known.set(key, entry);
 								if (entry.shared && !shared.has(key)) shared.set(key, entry);
 							});
 							// Dates, timetables and amounts cannot be typed over, but they carry the entry they come from
@@ -281,6 +307,9 @@ const editableJson = editing
 								document.body.querySelectorAll("*").forEach(function (el) {
 									// Only an element that holds the whole text can be edited in place.
 									if (el.hasAttribute("data-emdash-ref")) return;
+									// Inside a timetable or an amount, the words belong to that entry: a row that happens to read
+									// the same as a text elsewhere ("Party") must not be taken for it.
+									if (el.closest("[data-vl-edit]")) return;
 									// A bullet dot or an icon beside the text is fine; an element with its own text inside is not.
 									for (var i = 0; i < el.children.length; i++) {
 										if ((el.children[i].textContent || "").trim()) return;
@@ -290,7 +319,9 @@ const editableJson = editing
 									var inFooter = !!el.closest("footer");
 									// The language switch names languages; it is not a text to edit.
 									if (el.closest("[role=group]")) return;
-									if (!inFooter && (!el.closest("main") || el.closest("nav, [role=dialog], [role=tablist]"))) return;
+									// The lists of page links, in the footer too, are labels from the code, not texts to edit.
+									if (el.closest("nav, [role=dialog], [role=tablist]")) return;
+									if (!inFooter && !el.closest("main")) return;
 									var entry = (inFooter ? shared : known).get(tidy(el.textContent || ""));
 									if (!entry) return;
 									// EmDash edits in place only an element with nothing but text in it. Beside a dot or an icon,

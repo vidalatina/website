@@ -75,6 +75,8 @@ export interface GroupPriceRow {
 	styles: DanceStyle[];
 	tiers: PriceTier[];
 	note?: L10n;
+	/** The weekly night its hours come from, as "collection:slug". Set when the dashboard has one. */
+	edit?: string;
 }
 
 export const groupPrices: GroupPriceRow[] = [

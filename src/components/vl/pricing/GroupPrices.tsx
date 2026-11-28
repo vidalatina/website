@@ -30,6 +30,8 @@ export interface GroupPriceGroup {
 	/** The night's flyer, on top of its card. */
 	poster?: Photo;
 	tiers: PriceTier[];
+	/** The weekly night the hours come from, as "collection:slug": in edit mode a click on them opens it. */
+	edit?: string;
 }
 
 export interface GroupPricesProps {
@@ -94,7 +96,7 @@ export function GroupPrices({ lang, rows, note, caption, className }: GroupPrice
 							) : null}
 							{group.note ? <p className="m-0 mt-2 text-[15px] leading-[1.6] font-bold">{t(group.note, lang)}</p> : null}
 							{group.slots?.length ? (
-								<ul className="m-0 mt-2.5 list-none p-0">
+								<ul data-vl-edit={group.edit ? `${group.edit}:slots` : undefined} className="m-0 mt-2.5 list-none p-0">
 									{group.slots.map((slot) => (
 										<li key={slot.time} className="border-border flex gap-3 border-t border-dashed py-[7px]">
 											<b className="text-highlight font-black whitespace-nowrap tabular-nums">{slot.time}</b>
@@ -103,7 +105,9 @@ export function GroupPrices({ lang, rows, note, caption, className }: GroupPrice
 									))}
 								</ul>
 							) : group.times ? (
-								<p className="text-muted-foreground m-0 mt-1 text-[15px] font-black">{t(group.times, lang)}</p>
+								<p data-vl-edit={group.edit ? `${group.edit}:slots` : undefined} className="text-muted-foreground m-0 mt-1 text-[15px] font-black">
+									{t(group.times, lang)}
+								</p>
 							) : null}
 							<table className="mt-3.5 w-full border-collapse text-left" aria-describedby={noteId}>
 								{caption ? (

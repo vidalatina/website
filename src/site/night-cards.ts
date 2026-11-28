@@ -37,6 +37,7 @@ export function nightCard(row: GroupPriceRow, options: { poster?: Photo; tiers?:
 		note: row.note,
 		slots,
 		times: row.times,
+		edit: row.edit,
 		poster: options.poster,
 		tiers: options.tiers ?? row.tiers,
 	};
