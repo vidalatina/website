@@ -221,6 +221,7 @@ export interface PageSchedule {
   lessons_link?: string;
   prices_note?: string;
   prices_caption?: string;
+  hotel_note?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -281,6 +282,7 @@ export interface PageEvent {
   w_osaka_dress?: string;
   moxy_title?: string;
   moxy_when?: string;
+  hotel_closed?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;

@@ -21,6 +21,8 @@ export interface HotelNightItem {
 	/** Said in red when the next one is off its usual Friday. */
 	moved?: L10n;
 	note?: L10n;
+	/** That the studio is closed that night, as the events page words it. */
+	closed?: L10n;
 	/** One line on what the night is. */
 	body?: L10n;
 	/** The next night's flyer, or a photo of the night. */
@@ -109,7 +111,7 @@ export function HotelNights({ items, lang, contact, className }: HotelNightsProp
 						<p className="my-1.5 font-bold">{t(item.venue.name, lang)}</p>
 						<p className="text-muted-foreground my-1.5 text-[14.5px]">{t(item.venue.address, lang)}</p>
 						{item.note ? <p className="my-1.5 text-[14.5px]">{t(item.note, lang)}</p> : null}
-						<p className="text-muted-foreground my-1.5 text-[14.5px]">{str.hotelClosed}</p>
+						<p className="text-muted-foreground my-1.5 text-[14.5px]">{item.closed ? t(item.closed, lang) : str.hotelClosed}</p>
 						<p className="mt-2 mb-0 flex flex-wrap gap-x-4 gap-y-1 text-[14.5px]">
 							<a href={item.venue.mapUrl} target="_blank" rel="noopener noreferrer" className={inlineLink}>
 								{str.map}

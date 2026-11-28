@@ -23,11 +23,13 @@ export interface HireRatesProps {
 	rates: HireRate[];
 	/** Drinks and what is included, such as "Each guest adds one ¥500 drink". */
 	note: L10n;
+	/** The same note sentence by sentence. Each one is a row in the dashboard, so each is shown as its own piece. */
+	notes?: L10n[];
 	className?: string;
 }
 
 /** Venue hire rates as the mockup's burgundy cards: the hours, the price, then a short note. */
-export function HireRates({ lang, rates, note, className }: HireRatesProps) {
+export function HireRates({ lang, rates, note, notes, className }: HireRatesProps) {
 	const str = s(lang);
 	return (
 		<div className={cn("flex flex-col gap-3.5", className)}>
@@ -38,7 +40,10 @@ export function HireRates({ lang, rates, note, className }: HireRatesProps) {
 						className="bg-wine text-on-wine flex flex-col items-center rounded-lg px-[22px] py-[26px] text-center shadow-(--shadow-card)"
 					>
 						<dt className="flex flex-col items-center">
-							<span className="font-display text-[19px] leading-[1.45] font-bold">{str.hours(rate.hours)}</span>
+							{/* The hours are worded here from a number; a click in edit mode opens the price they belong to. */}
+							<span data-vl-edit={rate.edit ? `${rate.edit}:name_ja` : undefined} className="font-display text-[19px] leading-[1.45] font-bold">
+								{str.hours(rate.hours)}
+							</span>
 							<span className="text-gold-soft text-[14.5px] leading-[1.55] font-bold">{t(rate.label, lang)}</span>
 						</dt>
 						<dd className="m-0 mt-2 flex flex-col items-center">
@@ -56,7 +61,16 @@ export function HireRates({ lang, rates, note, className }: HireRatesProps) {
 					</div>
 				))}
 			</dl>
-			<p className="m-0 text-pretty">{t(note, lang)}</p>
+			<p className="m-0 text-pretty">
+				{notes?.length
+					? notes.map((line, i) => (
+							<span key={line.en}>
+								{i > 0 && lang === "en" ? " " : ""}
+								<span>{t(line, lang)}</span>
+							</span>
+						))
+					: t(note, lang)}
+			</p>
 		</div>
 	);
 }

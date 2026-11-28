@@ -75,6 +75,7 @@ function hotelItem(
 						en: `In ${monthEn} it is on the ${ordinal(week)} Friday, ${dayOfMonth(next.date)} ${monthEn}.`,
 					},
 		note,
+		closed: both("hotelClosed"),
 		poster: (event && photoFor(event)) ?? getPhoto(fallback),
 		href: next.eventSlug ? toEvent(next.eventSlug) : undefined,
 	};

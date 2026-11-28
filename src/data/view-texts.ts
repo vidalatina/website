@@ -56,6 +56,7 @@ export const viewTexts = {
 			wOsakaDress: "男性は長ズボンときちんとした靴でお越しください(きれいなスニーカーは可)。",
 			moxyTitle: "モクシー ラテンダンスパーティー",
 			moxyWhen: "毎月第3金曜日",
+			hotelClosed: "この夜、阿波座のスタジオはお休みです。",
 		},
 		en: {
 			specialTitle: "Special Events",
@@ -64,6 +65,7 @@ export const viewTexts = {
 			wOsakaDress: "Men should wear long trousers and proper shoes; clean sneakers are fine.",
 			moxyTitle: "Moxy Latin Dance Party",
 			moxyWhen: "3rd Friday of the month",
+			hotelClosed: "The Awaza studio is closed that night.",
 		},
 	},
 	firstTime: {
@@ -190,6 +192,7 @@ export const viewTexts = {
 	},
 	schedule: {
 		ja: {
+			hotelNote: "この日、阿波座のスタジオはお休みです。",
 			title: "スケジュール",
 			lead: "今週と今月の営業日、時間、料金です。火曜から土曜の夜に営業し、月に2回の金曜日はホテルで踊ります。",
 			calendarTitle: "今週と今月",
@@ -204,6 +207,7 @@ export const viewTexts = {
 			pricesCaption: "曜日ごとのグループレッスン料金",
 		},
 		en: {
+			hotelNote: "The Awaza studio is closed tonight.",
 			title: "Schedule",
 			lead: "What is on this week and this month, with times and prices. We are open Tuesday to Saturday evenings, and two Fridays a month the night moves to a hotel.",
 			calendarTitle: "This week and this month",

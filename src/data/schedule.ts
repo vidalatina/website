@@ -1,5 +1,6 @@
 import { type GroupPriceRow, tiers } from "@/data/prices";
 import type { L10n, Night, PriceTier, Slot, VLEvent } from "@/data/types";
+import { viewTexts } from "@/data/view-texts";
 import { addDays, parseDay } from "@/lib/format";
 
 /* Building blocks */
@@ -26,9 +27,14 @@ const party = (start: string, end: string): Slot => ({
 	style: "social",
 });
 
+// The note under a hotel night, read from the schedule page's texts each time, so an edit in the dashboard shows.
 const studioClosedForHotel: L10n = {
-	ja: "この日、阿波座のスタジオはお休みです。",
-	en: "The Awaza studio is closed tonight.",
+	get ja() {
+		return viewTexts.schedule.ja.hotelNote;
+	},
+	get en() {
+		return viewTexts.schedule.en.hotelNote;
+	},
 };
 
 const base = (date: string): Omit<Night, "title" | "status"> => ({

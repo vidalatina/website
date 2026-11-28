@@ -57,6 +57,7 @@ function DayColumn({
 			</div>
 
 			<h3
+				data-vl-edit={open && night.edit ? `${night.edit}:title` : undefined}
 				className={cn(
 					"font-display m-0 text-[17px] leading-[1.45] text-balance",
 					open ? "text-wine dark:text-gold-soft" : "text-muted-foreground",

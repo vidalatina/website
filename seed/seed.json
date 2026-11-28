@@ -1205,6 +1205,12 @@
 					"searchable": true
 				},
 				{
+					"slug": "hotel_note",
+					"label": "Hotel note",
+					"type": "string",
+					"searchable": true
+				},
+				{
 					"slug": "title",
 					"label": "Title",
 					"type": "string",
@@ -1559,6 +1565,12 @@
 				{
 					"slug": "moxy_when",
 					"label": "Moxy when",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "hotel_closed",
+					"label": "Hotel closed",
 					"type": "string",
 					"searchable": true
 				}
@@ -5257,6 +5269,7 @@
 					"group_prices_w_osaka_note": "通常は第1金曜日ですが、ホテルの都合で変わる月があります。",
 					"group_prices_moxy_day": "第3金曜日",
 					"group_prices_moxy_title": "モクシー ラテンダンスパーティー",
+					"hotel_note": "この日、阿波座のスタジオはお休みです。",
 					"title": "スケジュール",
 					"lead": "今週と今月の営業日、時間、料金です。火曜から土曜の夜に営業し、月に2回の金曜日はホテルで踊ります。",
 					"calendar_title": "今週と今月",
@@ -5294,6 +5307,7 @@
 					"group_prices_w_osaka_note": "Usually the 1st Friday, though the hotel sometimes moves it.",
 					"group_prices_moxy_day": "3rd Friday",
 					"group_prices_moxy_title": "Moxy Latin Dance Party",
+					"hotel_note": "The Awaza studio is closed tonight.",
 					"title": "Schedule",
 					"lead": "What is on this week and this month, with times and prices. We are open Tuesday to Saturday evenings, and two Fridays a month the night moves to a hotel.",
 					"calendar_title": "This week and this month",
@@ -5512,7 +5526,8 @@
 					"w_osaka_when": "毎月1回の金曜日(通常は第1金曜日)",
 					"w_osaka_dress": "男性は長ズボンときちんとした靴でお越しください(きれいなスニーカーは可)。",
 					"moxy_title": "モクシー ラテンダンスパーティー",
-					"moxy_when": "毎月第3金曜日"
+					"moxy_when": "毎月第3金曜日",
+					"hotel_closed": "この夜、阿波座のスタジオはお休みです。"
 				}
 			},
 			{
@@ -5531,7 +5546,8 @@
 					"w_osaka_when": "One Friday a month, usually the 1st",
 					"w_osaka_dress": "Men should wear long trousers and proper shoes; clean sneakers are fine.",
 					"moxy_title": "Moxy Latin Dance Party",
-					"moxy_when": "3rd Friday of the month"
+					"moxy_when": "3rd Friday of the month",
+					"hotel_closed": "The Awaza studio is closed that night."
 				}
 			}
 		],
