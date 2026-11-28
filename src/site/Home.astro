@@ -144,7 +144,7 @@ const twoHours: PriceTier | undefined = hireRates.tiers[0];
 const spec = (id: string) => hireSpecs.find((s) => s.id === id);
 const specTags = ["main-room", "dressing-room", "seated", "standing"].flatMap((id) => {
 	const s = spec(id);
-	return s ? [`${t(s.label, lang)} ${t(s.value, lang)}`] : [];
+	return s ? [{ label: t(s.label, lang), value: t(s.value, lang) }] : [];
 });
 
 const section = "pt-10 pb-2";
@@ -360,7 +360,12 @@ const inlineLink =
 								</li>
 							) : null
 						}
-						{specTags.map((text) => <li class={tag}>{text}</li>)}
+						{/* The name and the figure are two texts of the rental form: apart, each can be typed over. */}
+						{specTags.map((spec) => (
+							<li class={tag}>
+								<span>{spec.label}</span> <span>{spec.value}</span>
+							</li>
+						))}
 					</ul>
 					{hireRates.notes[0] ? <p class="text-muted-foreground m-0 text-sm">{t(hireRates.notes[0], lang)}</p> : null}
 					<div class="mt-4 flex flex-wrap gap-3">

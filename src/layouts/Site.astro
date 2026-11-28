@@ -104,7 +104,16 @@ const footerOnly = (e: { page?: string }) => e.page === "access" && here !== "ac
 // Texts of those forms that a page does not draw, though it has the same words from somewhere else
 // ("Blog" is the name of a page and the title of a section). Found by the same check.
 const notDrawn: Record<string, string[]> = {
-	home: ["page_site.title_2", "page_access.open_title", "page_access.contact_title", "page_rental.hire_rates_notes"],
+	home: [
+		"page_site.title_2",
+		"page_access.open_title",
+		"page_access.contact_title",
+		"page_rental.hire_rates_notes",
+		// The rental page words its sizes a second time; the home page draws the first set.
+		"page_rental.main_room_size",
+		"page_rental.seated_count",
+		"page_rental.standing_count",
+	],
 	schedule: ["page_access.closed"],
 	rental: ["page_rental.hire_specs_main_room_value", "page_rental.hire_specs_seated_value", "page_rental.hire_specs_standing_value"],
 };
@@ -236,6 +245,12 @@ const editableJson = editing
 						html body:has(#emdash-toolbar[data-edit-mode="true"]) [data-emdash-ref]:hover {
 							background-color: revert-layer;
 							border-radius: revert-layer;
+						}
+						/* EmDash rings an editable element from the outside, and a picture inside a rounded, clipped frame
+						   (the ones that enlarge) lost its ring to the frame. A picture is ringed on the inside instead. */
+						html body:has(#emdash-toolbar[data-edit-mode="true"]) img[data-emdash-ref]:hover {
+							outline: 3px solid rgba(59, 130, 246, 0.85);
+							outline-offset: -3px;
 						}
 						body [data-emdash-editing] {
 							background-color: var(--background) !important;
