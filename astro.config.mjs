@@ -10,9 +10,12 @@ import emdash from "emdash/astro";
 // Cloudflare keeps each rendered page and serves it to visitors without running the site or reading the
 // database. EmDash clears the kept pages when something is published: it clears by the name of the list
 // that changed, so every page is tagged with every list the site reads (shared texts are on all of
-// them). An hour is the longest a page can stay behind if that clearing fails; after it, one more
-// visitor may get the old page while a new one is built. Pages that show today's date shorten this
-// themselves (see `keepUntilMidnight`). "all" is ours, to clear everything by hand.
+// them). A day is the longest a page can stay behind if that clearing fails; for a day after it, one
+// more visitor may get the old page while a new one is built. It is a day and not an hour because few
+// people visit: a page that had run out was rendered for whoever clicked it next, and that visitor
+// waited up to a second when Cloudflare had to start the Worker for it. Pages that show today's date
+// run out at midnight (see `keepUntilMidnight`). "all" is ours, to clear everything by hand. A deploy
+// empties the store, so `bun run deploy` ends by asking for every page (scripts/fill-store.ts).
 const lists = [
 	"events",
 	"regular_nights",
@@ -24,7 +27,7 @@ const lists = [
 	"details",
 	...["home", "schedule", "lessons", "events", "rental", "about", "access", "first_time", "site"].map((page) => `page_${page}`),
 ];
-const kept = { maxAge: 3600, swr: 3600, tags: [...lists, "emdash:settings", "all"] };
+const kept = { maxAge: 86_400, swr: 86_400, tags: [...lists, "emdash:settings", "all"] };
 const pages = ["", "/schedule", "/lessons", "/events", "/events/[slug]", "/venue-hire", "/about", "/access", "/first-time", "/news", "/news/[slug]"];
 const routeRules = Object.fromEntries(pages.flatMap((page) => [[page || "/", kept], [`/en${page}`, kept]]));
 

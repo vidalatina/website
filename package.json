@@ -11,7 +11,7 @@
     "dev": "bun scripts/size-photos.ts && astro dev",
     "build": "bun scripts/size-photos.ts && astro build",
     "preview": "astro preview",
-    "deploy": "bun run build && wrangler deploy",
+    "deploy": "bun run build && wrangler deploy && bun scripts/fill-store.ts https://vidalatina.vidalatina.workers.dev",
     "typecheck": "astro check",
     "test": "vitest run --browser.headless",
     "test:watch": "vitest"

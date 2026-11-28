@@ -11,8 +11,40 @@ type Row = Record<string, unknown> & { slug: string | null; locale: string; tran
 
 const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
 
+interface Statement {
+	all: <T>() => Promise<{ results: T[] }>;
+}
 interface Database {
-	prepare: (sql: string) => { all: <T>() => Promise<{ results: T[] }> };
+	prepare: (sql: string) => Statement;
+	/** Every statement in one trip to the database. One that fails, fails them all. */
+	batch: <T>(statements: Statement[]) => Promise<{ results: T[] }[]>;
+}
+
+type TableRow = Record<string, unknown> & { slug: string | null; locale: string; translation_group: string };
+interface Pending {
+	id: string;
+	data: string;
+}
+
+const publishedSql = (collection: string) => `SELECT * FROM "ec_${collection}" WHERE status = 'published' AND deleted_at IS NULL`;
+const pendingSql = (collection: string) =>
+	`SELECT e.id AS id, r.data AS data FROM "ec_${collection}" e JOIN revisions r ON r.id = e.draft_revision_id
+	 WHERE e.status = 'published' AND e.deleted_at IS NULL
+	 AND (e.live_revision_id IS NULL OR e.draft_revision_id != e.live_revision_id)`;
+
+/** A table's rows as the site reads them, with the unpublished edits laid over them when there are any. */
+function toRows(results: TableRow[], pending: Pending[] = []): Row[] {
+	const edits = new Map(pending.map((row) => [row.id, row.data]));
+	return results.map((found) => {
+		const row: Row = { ...found, translationGroup: found.translation_group ?? String(found.id) };
+		const edit = edits.get(String(row.id));
+		if (!edit) return row;
+		try {
+			return { ...row, ...(JSON.parse(edit) as Record<string, unknown>), hasDraft: true };
+		} catch {
+			return row;
+		}
+	});
 }
 
 /**
@@ -28,30 +60,41 @@ async function rows(collection: string, drafts = false): Promise<Row[]> {
 	const db = (env as unknown as { DB?: Database }).DB;
 	if (!db || !/^[a-z_]+$/.test(collection)) return [];
 	try {
-		const { results } = await db
-			.prepare(`SELECT * FROM "ec_${collection}" WHERE status = 'published' AND deleted_at IS NULL`)
-			.all<Record<string, unknown> & { slug: string | null; locale: string; translation_group: string }>();
-		const list: Row[] = results.map((row) => ({ ...row, translationGroup: row.translation_group ?? String(row.id) }));
-		if (!drafts) return list;
-		const pending = await db
-			.prepare(
-				`SELECT e.id AS id, r.data AS data FROM "ec_${collection}" e JOIN revisions r ON r.id = e.draft_revision_id
-				 WHERE e.status = 'published' AND e.deleted_at IS NULL
-				 AND (e.live_revision_id IS NULL OR e.draft_revision_id != e.live_revision_id)`,
-			)
-			.all<{ id: string; data: string }>();
-		const edits = new Map(pending.results.map((row) => [row.id, row.data]));
-		return list.map((row) => {
-			const edit = edits.get(String(row.id));
-			if (!edit) return row;
-			try {
-				return { ...row, ...(JSON.parse(edit) as Record<string, unknown>), hasDraft: true };
-			} catch {
-				return row;
-			}
-		});
+		const { results } = await db.prepare(publishedSql(collection)).all<TableRow>();
+		if (!drafts) return toRows(results);
+		const pending = await db.prepare(pendingSql(collection)).all<Pending>();
+		return toRows(results, pending.results);
 	} catch {
 		return [];
+	}
+}
+
+/**
+ * The same for several collections, in the order asked, in one trip to the database.
+ *
+ * Asked one by one, sixteen lists are sixteen trips, and they queue up at the database with EmDash's own
+ * reads: on a Worker that had just started, a page took a second to arrive. A batch is all or nothing,
+ * though, so if it fails (a list that does not exist yet, on a site still being set up) each list is
+ * asked on its own, and a missing one gives none.
+ */
+async function rowsOfAll(lists: { collection: string; drafts: boolean }[]): Promise<Row[][]> {
+	const db = (env as unknown as { DB?: Database }).DB;
+	if (!db) return lists.map(() => []);
+	try {
+		if (lists.some((list) => !/^[a-z_]+$/.test(list.collection))) throw new Error("Not a list's name.");
+		const answers = await db.batch<TableRow | Pending>(
+			lists.flatMap((list) => [
+				db.prepare(publishedSql(list.collection)),
+				...(list.drafts ? [db.prepare(pendingSql(list.collection))] : []),
+			]),
+		);
+		let next = 0;
+		return lists.map((list) => {
+			const results = answers[next++]?.results as TableRow[];
+			return toRows(results, list.drafts ? (answers[next++]?.results as Pending[]) : undefined);
+		});
+	} catch {
+		return Promise.all(lists.map((list) => rows(list.collection, list.drafts)));
 	}
 }
 
@@ -311,11 +354,9 @@ const tables = () => [
 ];
 
 async function load(drafts: boolean) {
-	const [prices, details, questions, changes, events, regular, photos, ...formRows] = await Promise.all(
-		tables().map(
-			// Events are read by their own loader; here they only name what can be clicked.
-			(collection) => rows(collection, drafts && collection !== "events"),
-		),
+	const [prices, details, questions, changes, events, regular, photos, ...formRows] = await rowsOfAll(
+		// Events are read by their own loader; here they only name what can be clicked.
+		tables().map((collection) => ({ collection, drafts: drafts && collection !== "events" })),
 	);
 	const saved: SavedContent = { texts: {}, lists: {}, prices: {}, details: {}, photos: {} };
 	const photoIds: Record<string, string> = {};
