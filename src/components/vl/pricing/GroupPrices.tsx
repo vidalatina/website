@@ -1,9 +1,9 @@
-import { sizedPhoto } from "@/lib/photo-sizes";
 import { useId } from "react";
 import { Price } from "@/components/vl/common";
+import { Poster } from "@/components/vl/events/PosterCard";
 import { card } from "@/components/vl/home/styles";
 import type { L10n, Lang, Photo, PriceTier } from "@/data/types";
-import { t } from "@/lib/format";
+import { plain, t } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { s } from "./strings";
 
@@ -56,7 +56,7 @@ export function GroupPrices({ lang, rows, note, caption, className }: GroupPrice
 	const counts = new Map<string, number>();
 	for (const group of rows)
 		for (const tier of group.tiers)
-			if (tier.note) counts.set(t(tier.note, lang), (counts.get(t(tier.note, lang)) ?? 0) + 1);
+			if (tier.note) counts.set(plain(t(tier.note, lang)), (counts.get(plain(t(tier.note, lang))) ?? 0) + 1);
 	const [commonNote, uses] = [...counts].sort((x, y) => y[1] - x[1])[0] ?? [];
 	const repeated = uses !== undefined && uses > 1 ? commonNote : undefined;
 	return (
@@ -66,22 +66,13 @@ export function GroupPrices({ lang, rows, note, caption, className }: GroupPrice
 			</p>
 			<div className="grid gap-[18px] min-[720px]:grid-cols-2">
 				{rows.map((group) => {
-					const notes = group.tiers.map((tier) => (tier.note ? t(tier.note, lang) : "")).filter((n) => n && n !== repeated);
+					const notes = group.tiers.map((tier) => (tier.note ? t(tier.note, lang) : "")).filter((n) => n && plain(n) !== repeated);
 					// A note every tier of the card shares is said once under its prices.
-					const shared = notes.length === group.tiers.length && notes.every((n) => n === notes[0]) ? notes[0] : undefined;
+					const shared = notes.length === group.tiers.length && notes.every((n) => plain(n) === plain(notes[0] ?? "")) ? notes[0] : undefined;
 					return (
 						<article key={group.id} aria-labelledby={`${noteId}-${group.id}`} className={cn(card, "flex flex-col")}>
-							{group.poster ? (
-								<img
-									src={group.poster.src}
-									{...sizedPhoto(group.poster.src, "(min-width: 768px) 340px, 100vw")}
-									width={group.poster.width}
-									height={group.poster.height}
-									alt={t(group.poster.alt, lang)}
-									loading="lazy"
-									className="mb-3.5 h-auto w-full rounded-[10px] bg-[#111]"
-								/>
-							) : null}
+							{/* Opens full size like the events' flyers: the page must start this component in the browser (`client:visible`). */}
+							{group.poster ? <Poster photo={group.poster} lang={lang} className="-mt-1" /> : null}
 							<h3
 								id={`${noteId}-${group.id}`}
 								className="font-display text-wine dark:text-gold-soft m-0 text-[21px] leading-[1.45]"
@@ -126,7 +117,7 @@ export function GroupPrices({ lang, rows, note, caption, className }: GroupPrice
 										<tr key={tier.id} className="border-border border-t border-dashed align-baseline">
 											<th scope="row" className="py-[7px] pe-4 font-normal">
 												{t(tier.label, lang)}
-												{tier.note && !shared && t(tier.note, lang) !== repeated ? (
+												{tier.note && !shared && plain(t(tier.note, lang)) !== repeated ? (
 													<span className="text-muted-foreground block text-[13.5px] font-bold">{t(tier.note, lang)}</span>
 												) : null}
 											</th>

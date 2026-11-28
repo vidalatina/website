@@ -4,6 +4,7 @@ import { viewTexts } from "@/data/view-texts";
 import { PhotoGallery } from "@/components/vl/content";
 import { ZoomablePhoto } from "@/components/vl/content/PhotoViewer";
 import { s as eventStrings } from "@/components/vl/events/strings";
+import { Poster } from "@/components/vl/events/PosterCard";
 import { EventNoticeCard } from "@/components/vl/home/EventNoticeCard";
 import { SectionHead } from "@/components/vl/home/SectionHead";
 import { strings as cardStrings } from "@/components/vl/home/strings";
@@ -238,18 +239,8 @@ const inlineLink =
 						<p class="mt-8 mb-[18px]">{str.scheduleHint}</p>
 						<div class={grid2}>
 							{calendars.map(({ photo, caption }) => (
-								<article class:list={[card, "relative"]}>
-									<ZoomablePhoto
-										client:visible
-										lang={lang}
-										photo={photo}
-										loading="lazy"
-										sizes="(min-width: 760px) 490px, 100vw"
-										className="mb-3.5 rounded-[10px] bg-[#111]"
-									/>
-									<span aria-hidden="true" class:list={[enlargeChip, "top-3 end-4"]}>
-										{cardStrings[lang].enlarge}
-									</span>
+								<article class={card}>
+									<Poster client:visible photo={photo} lang={lang} className="-mt-1" />
 									<h3 class="font-display m-0 text-xl leading-[1.45]">{caption}</h3>
 								</article>
 							))}
@@ -382,18 +373,9 @@ const inlineLink =
 			<div class={grid2}>
 				{
 					hotels.map((hotel) => (
-						<article class:list={[card, "relative flex flex-col"]}>
-							<ZoomablePhoto
-								client:visible
-								lang={lang}
-								photo={hotel.poster}
-								loading="lazy"
-								sizes="(min-width: 760px) 490px, 100vw"
-								className="mb-3.5 rounded-[10px] bg-[#111]"
-							/>
-							<span aria-hidden="true" class:list={[enlargeChip, "top-3 end-4"]}>
-								{cardStrings[lang].enlarge}
-							</span>
+						<article class:list={[card, "flex flex-col"]}>
+							{/* The same flyer as on the events page: held to the window's height, so it opens and closes in view. */}
+							<Poster client:visible photo={hotel.poster} lang={lang} className="-mt-1" />
 							<p class="m-0">
 								<span class={dateBadge}>{hotel.when}</span>
 							</p>

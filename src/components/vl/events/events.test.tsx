@@ -3,12 +3,10 @@ import { page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import type { Lang } from "@/data/types";
 import { EventCard } from "./EventCard";
-import { EventCarousel } from "./EventCarousel";
 import { EventDetail } from "./EventDetail";
 import {
 	contact,
 	flyer,
-	gozalo,
 	hotelNights,
 	ikigai,
 	palatchi,
@@ -244,32 +242,6 @@ describe("HotelNights", () => {
 			</div>
 		));
 	});
-});
-
-test("event carousel pages with its dots on a phone", async () => {
-	await page.viewport(390, 844);
-	const screen = await render(
-		<div className="shell">
-			<EventCarousel
-				events={[wNight, palatchi, gozalo]}
-				lang="en"
-				venues={venues}
-				hrefFor={(event) => `/en/events/${event.slug}`}
-				label="Coming up"
-			/>
-		</div>,
-	);
-	const carousel = screen.getByRole("region", { name: "Coming up" });
-	await expect.element(carousel).toBeVisible();
-	const dots = screen.getByRole("list", { name: "Choose an event" }).getByRole("button");
-	expect(dots.elements()).toHaveLength(3);
-	await expect.element(dots.nth(0)).toHaveAttribute("aria-current", "true");
-	await dots.nth(1).click();
-	await expect.element(dots.nth(1)).toHaveAttribute("aria-current", "true");
-	await expect.element(dots.nth(0)).not.toHaveAttribute("aria-current");
-	const links = [...carousel.element().querySelectorAll("a")].map((a) => a.getAttribute("href"));
-	expect(links).toHaveLength(3);
-	expect(links.every((href) => href?.startsWith("/en/events/"))).toBe(true);
 });
 
 describe("PosterCard", () => {

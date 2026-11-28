@@ -15,11 +15,25 @@ export const inlineLink =
 export const titleLink =
 	"text-foreground hover:text-highlight underline-offset-4 outline-none hover:underline focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-/** A flyer that opens full size, with the mockup's "Tap to enlarge" chip in its corner. */
+/**
+ * A flyer that opens full size, with the mockup's "Tap to enlarge" chip in its corner.
+ *
+ * A tall flyer (9:16) is held to the height of the window below the header and centred, a little narrower
+ * than its card. Taller than the window, it could not be scrolled fully into view when it opens and closes,
+ * so it grew from and shrank back to a spot that was partly off the screen. The 12rem are the page's
+ * `scroll-padding-top` from 640px (the header) plus the picture's own `scroll-my-4`; 3rem on a phone.
+ */
 export function Poster({ photo, lang, className }: { photo: Photo; lang: Lang; className?: string }) {
 	return (
-		<div className={cn("relative mb-3.5", className)}>
-			<ZoomablePhoto lang={lang} photo={photo} loading="lazy" sizes="(min-width: 760px) 490px, 100vw" className="rounded-[10px] bg-[#111]" />
+		<div className={cn("relative mx-auto mb-3.5 w-fit max-w-full", className)}>
+			<ZoomablePhoto
+				lang={lang}
+				photo={photo}
+				loading="lazy"
+				sizes="(min-width: 760px) 490px, 100vw"
+				className="w-fit max-w-full rounded-[10px] bg-[#111]"
+				imgClassName="max-h-[max(20rem,calc(100svh-3rem))] w-auto max-w-full sm:max-h-[max(20rem,calc(100svh-12rem))]"
+			/>
 			<span aria-hidden="true" className={cn(enlargeChip, "end-3 top-3")}>
 				{cardStrings[lang].enlarge}
 			</span>

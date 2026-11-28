@@ -91,7 +91,8 @@ const section = "pt-10 pb-2";
 			<SectionHead lang={lang} id="group-title" title={t(c.group.title, lang)} />
 			<p class="text-highlight -mt-2 mb-2 text-[17.5px] font-black">{text.taughtBy}</p>
 			<p class="mt-0 mb-5 max-w-[46rem]">{t(c.group.intro, lang)}</p>
-			<GroupPrices lang={lang} rows={studioRows} note={{ ja: text.priceNote, en: text.priceNote }} caption={{ ja: text.caption, en: text.caption }} />
+			{/* In the browser, so that Tuesday's flyer opens full size. */}
+			<GroupPrices client:visible lang={lang} rows={studioRows} note={{ ja: text.priceNote, en: text.priceNote }} caption={{ ja: text.caption, en: text.caption }} />
 			<GroupPrices
 				lang={lang}
 				rows={hotelRows}

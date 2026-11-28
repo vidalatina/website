@@ -164,7 +164,7 @@ export function ZoomablePhoto({
 				index={0}
 				aria-label={`${s.openPhoto}: ${photo.alt[lang]}`}
 				className={cn(
-					"focus-visible:ring-ring block w-full scroll-my-4 cursor-zoom-in overflow-hidden rounded-lg focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none",
+					"focus-visible:ring-ring block w-full scroll-my-4 overflow-hidden rounded-lg focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none",
 					className,
 				)}
 			>
