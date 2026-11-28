@@ -1923,29 +1923,10 @@
 					"searchable": true
 				},
 				{
-					"slug": "story",
-					"label": "Story(日本語と英語 / both languages)",
-					"type": "json",
-					"widget": "field-kit:list",
-					"translatable": false,
-					"options": {
-						"itemLabel": "row",
-						"summary": "{{text_ja}}",
-						"fields": [
-							{
-								"key": "text_ja",
-								"label": "Text(日本語)",
-								"type": "textarea",
-								"rows": 3
-							},
-							{
-								"key": "text_en",
-								"label": "Text (English)",
-								"type": "textarea",
-								"rows": 3
-							}
-						]
-					}
+					"slug": "history",
+					"label": "History",
+					"type": "text",
+					"searchable": true
 				},
 				{
 					"slug": "instructors_title",
@@ -1966,29 +1947,10 @@
 					"searchable": true
 				},
 				{
-					"slug": "instructors_bio",
-					"label": "Instructors › Bio(日本語と英語 / both languages)",
-					"type": "json",
-					"widget": "field-kit:list",
-					"translatable": false,
-					"options": {
-						"itemLabel": "row",
-						"summary": "{{text_ja}}",
-						"fields": [
-							{
-								"key": "text_ja",
-								"label": "Text(日本語)",
-								"type": "textarea",
-								"rows": 3
-							},
-							{
-								"key": "text_en",
-								"label": "Text (English)",
-								"type": "textarea",
-								"rows": 3
-							}
-						]
-					}
+					"slug": "instructors_profile",
+					"label": "Instructors › Profile",
+					"type": "text",
+					"searchable": true
 				},
 				{
 					"slug": "instructors_note",
@@ -5929,45 +5891,11 @@
 				"status": "published",
 				"data": {
 					"title": "Vida Latina について",
-					"story": [
-						{
-							"text_ja": "レニーはチリのサンティアゴ出身、ミオは広島出身です。ふたりは2002年にオーストラリアのブリスベンで出会い、ペアで踊りはじめました。",
-							"text_en": "Lenny grew up in Santiago, Chile, and Mio in Hiroshima. They met in Brisbane, Australia, in 2002 and started dancing as a pair."
-						},
-						{
-							"text_ja": "2005年にブリスベンでスタジオを開き、ダンサーを育てながら、ラテンダンスとアクロバットを組み合わせた舞台で各地をまわりました。",
-							"text_en": "In 2005 they opened a studio in Brisbane, trained dancers, and toured stage shows that mixed Latin dance with acrobatics."
-						},
-						{
-							"text_ja": "2011年に日本へ移り、大阪・十三でスタジオを始めます。2015年7月30日、より広い阿波座の今の部屋へ。ここはスタジオであり、バーであり、小さな劇場とライブ会場でもあります。2026年10月には24周年を迎えました。",
-							"text_en": "In 2011 they moved to Japan and opened in Juso, Osaka. On 30 July 2015 they moved to the larger room in Awaza where they are now. It is a studio, a bar, a small theatre and a live music venue in one. In October 2026 they celebrated 24 years."
-						}
-					],
+					"history": "レニーはチリのサンティアゴ出身、ミオは広島出身です。ふたりは2002年にオーストラリアのブリスベンで出会い、ペアで踊りはじめました。\n\n2005年にブリスベンでスタジオを開き、ダンサーを育てながら、ラテンダンスとアクロバットを組み合わせた舞台で各地をまわりました。\n\n2011年に日本へ移り、大阪・十三でスタジオを始めます。2015年7月30日、より広い阿波座の今の部屋へ。ここはスタジオであり、バーであり、小さな劇場とライブ会場でもあります。2026年10月には24周年を迎えました。",
 					"instructors_title": "インストラクター",
 					"instructors_name": "Lenny & Mio（レニー＆ミオ）",
 					"instructors_roles": "Salsa & Latin Dancers / Choreographers / Instructors",
-					"instructors_bio": [
-						{
-							"text_ja": "南米チリ・サンティアゴ出身のレニーと、広島出身のミオ。2002年、オーストラリア・ブリスベンで出会い、ダンスパートナーとしての活動をスタート。2005年に同地でラテンダンスカンパニー VIDA LATINA（ヴィダ・ラティーナ） を設立し、スタジオをオープン。2011年には活動拠点を日本へ移し、大阪にスタジオを開設した。",
-							"text_en": "Lenny, originally from Santiago, Chile, and Mio, from Hiroshima, Japan, met in Brisbane, Australia, in 2002 and began their journey as dance partners. In 2005, they founded VIDA LATINA and opened their first studio in Brisbane. In 2011, they relocated their base to Japan and opened their studio in Osaka."
-						},
-						{
-							"text_ja": "サルサをはじめとする多彩なラテンダンスをベースに、アクロバットを取り入れたダイナミックで躍動感あふれるパフォーマンスを得意とし、独自のスタイルでダンスショーの振付・演出・制作を手がける。これまでオーストラリア、ニュージーランド、マレーシア、シンガポール、日本など、国内外のさまざまな都市でショーやワークショップを開催し、多くのダンサーを育成してきた。",
-							"text_en": "Combining a wide range of Latin dance styles with dynamic acrobatics, Lenny & Mio are known for their energetic performances, distinctive choreography, and captivating stage presence. As choreographers, performers, and instructors, they have created and produced numerous dance shows, trained dancers, and presented workshops and performances in cities across Australia, New Zealand, Malaysia, Singapore, Japan, and beyond."
-						},
-						{
-							"text_ja": "日本を代表するサルサバンド「オルケスタ・デ・ラ・ルス」の30周年記念ライブや、世界的なサルサシンガー、ビクトル・マヌエルの日本公演にもダンサーとして出演。",
-							"text_en": "Their performance credits include the 30th anniversary concert of Japan’s leading salsa band, Orquesta de la Luz, and the Japanese tour of internationally acclaimed salsa singer Víctor Manuelle."
-						},
-						{
-							"text_ja": "現在は大阪を拠点に、ダンスレッスンやパフォーマンス、アーティストとのコラボレーション、イベントやショーのプロデュースなど幅広く活動している。また、ライブハウス＆多目的アートスペース VIDA LATINA の運営・クリエイティブプロデュースにも携わり、ダンスと音楽、アートを通じて人々が出会い、新たなライフスタイルを楽しめる場を創造している。",
-							"text_en": "Based in Osaka, Lenny & Mio continue to share their passion for Latin dance through classes, live performances, artist collaborations, and the production of dance shows and events. They also manage and creatively direct VIDA LATINA, a live music venue and multipurpose arts space that brings together dance, music, and art."
-						},
-						{
-							"text_ja": "オーストラリアで培った国際的な経験と独自の表現力を生かし、ラテンダンスの魅力をより多くの人々へ届けるとともに、ダンスを通じた人と人とのつながり、新しい文化やコミュニティの創出を目指している。",
-							"text_en": "Through their international experience and unique artistic expression, Lenny & Mio aim to introduce more people to the joy of Latin dance, create opportunities for meaningful connections, and inspire a vibrant lifestyle through dance and culture."
-						}
-					],
+					"instructors_profile": "南米チリ・サンティアゴ出身のレニーと、広島出身のミオ。2002年、オーストラリア・ブリスベンで出会い、ダンスパートナーとしての活動をスタート。2005年に同地でラテンダンスカンパニー VIDA LATINA（ヴィダ・ラティーナ） を設立し、スタジオをオープン。2011年には活動拠点を日本へ移し、大阪にスタジオを開設した。\n\nサルサをはじめとする多彩なラテンダンスをベースに、アクロバットを取り入れたダイナミックで躍動感あふれるパフォーマンスを得意とし、独自のスタイルでダンスショーの振付・演出・制作を手がける。これまでオーストラリア、ニュージーランド、マレーシア、シンガポール、日本など、国内外のさまざまな都市でショーやワークショップを開催し、多くのダンサーを育成してきた。\n\n日本を代表するサルサバンド「オルケスタ・デ・ラ・ルス」の30周年記念ライブや、世界的なサルサシンガー、ビクトル・マヌエルの日本公演にもダンサーとして出演。\n\n現在は大阪を拠点に、ダンスレッスンやパフォーマンス、アーティストとのコラボレーション、イベントやショーのプロデュースなど幅広く活動している。また、ライブハウス＆多目的アートスペース VIDA LATINA の運営・クリエイティブプロデュースにも携わり、ダンスと音楽、アートを通じて人々が出会い、新たなライフスタイルを楽しめる場を創造している。\n\nオーストラリアで培った国際的な経験と独自の表現力を生かし、ラテンダンスの魅力をより多くの人々へ届けるとともに、ダンスを通じた人と人とのつながり、新しい文化やコミュニティの創出を目指している。",
 					"instructors_note": "Lenny & Mio は、日本のラテンダンス界を代表するアーティストとして知られています。トップアーティストのショーを間近で見られるのも、VIDA LATINA の魅力の一つです。",
 					"lead": "レニーとミオは20年以上、ふたりでラテンダンスを教え、舞台に立ってきました。ブリスベンから大阪へ、そして阿波座の今の部屋へ。",
 					"cta_title": "阿波座で会いましょう",
@@ -5985,45 +5913,11 @@
 				"status": "published",
 				"data": {
 					"title": "About Vida Latina",
-					"story": [
-						{
-							"text_ja": "レニーはチリのサンティアゴ出身、ミオは広島出身です。ふたりは2002年にオーストラリアのブリスベンで出会い、ペアで踊りはじめました。",
-							"text_en": "Lenny grew up in Santiago, Chile, and Mio in Hiroshima. They met in Brisbane, Australia, in 2002 and started dancing as a pair."
-						},
-						{
-							"text_ja": "2005年にブリスベンでスタジオを開き、ダンサーを育てながら、ラテンダンスとアクロバットを組み合わせた舞台で各地をまわりました。",
-							"text_en": "In 2005 they opened a studio in Brisbane, trained dancers, and toured stage shows that mixed Latin dance with acrobatics."
-						},
-						{
-							"text_ja": "2011年に日本へ移り、大阪・十三でスタジオを始めます。2015年7月30日、より広い阿波座の今の部屋へ。ここはスタジオであり、バーであり、小さな劇場とライブ会場でもあります。2026年10月には24周年を迎えました。",
-							"text_en": "In 2011 they moved to Japan and opened in Juso, Osaka. On 30 July 2015 they moved to the larger room in Awaza where they are now. It is a studio, a bar, a small theatre and a live music venue in one. In October 2026 they celebrated 24 years."
-						}
-					],
+					"history": "Lenny grew up in Santiago, Chile, and Mio in Hiroshima. They met in Brisbane, Australia, in 2002 and started dancing as a pair.\n\nIn 2005 they opened a studio in Brisbane, trained dancers, and toured stage shows that mixed Latin dance with acrobatics.\n\nIn 2011 they moved to Japan and opened in Juso, Osaka. On 30 July 2015 they moved to the larger room in Awaza where they are now. It is a studio, a bar, a small theatre and a live music venue in one. In October 2026 they celebrated 24 years.",
 					"instructors_title": "Instructors",
 					"instructors_name": "Lenny & Mio",
 					"instructors_roles": "Salsa & Latin Dancers | Choreographers | Instructors",
-					"instructors_bio": [
-						{
-							"text_ja": "南米チリ・サンティアゴ出身のレニーと、広島出身のミオ。2002年、オーストラリア・ブリスベンで出会い、ダンスパートナーとしての活動をスタート。2005年に同地でラテンダンスカンパニー VIDA LATINA（ヴィダ・ラティーナ） を設立し、スタジオをオープン。2011年には活動拠点を日本へ移し、大阪にスタジオを開設した。",
-							"text_en": "Lenny, originally from Santiago, Chile, and Mio, from Hiroshima, Japan, met in Brisbane, Australia, in 2002 and began their journey as dance partners. In 2005, they founded VIDA LATINA and opened their first studio in Brisbane. In 2011, they relocated their base to Japan and opened their studio in Osaka."
-						},
-						{
-							"text_ja": "サルサをはじめとする多彩なラテンダンスをベースに、アクロバットを取り入れたダイナミックで躍動感あふれるパフォーマンスを得意とし、独自のスタイルでダンスショーの振付・演出・制作を手がける。これまでオーストラリア、ニュージーランド、マレーシア、シンガポール、日本など、国内外のさまざまな都市でショーやワークショップを開催し、多くのダンサーを育成してきた。",
-							"text_en": "Combining a wide range of Latin dance styles with dynamic acrobatics, Lenny & Mio are known for their energetic performances, distinctive choreography, and captivating stage presence. As choreographers, performers, and instructors, they have created and produced numerous dance shows, trained dancers, and presented workshops and performances in cities across Australia, New Zealand, Malaysia, Singapore, Japan, and beyond."
-						},
-						{
-							"text_ja": "日本を代表するサルサバンド「オルケスタ・デ・ラ・ルス」の30周年記念ライブや、世界的なサルサシンガー、ビクトル・マヌエルの日本公演にもダンサーとして出演。",
-							"text_en": "Their performance credits include the 30th anniversary concert of Japan’s leading salsa band, Orquesta de la Luz, and the Japanese tour of internationally acclaimed salsa singer Víctor Manuelle."
-						},
-						{
-							"text_ja": "現在は大阪を拠点に、ダンスレッスンやパフォーマンス、アーティストとのコラボレーション、イベントやショーのプロデュースなど幅広く活動している。また、ライブハウス＆多目的アートスペース VIDA LATINA の運営・クリエイティブプロデュースにも携わり、ダンスと音楽、アートを通じて人々が出会い、新たなライフスタイルを楽しめる場を創造している。",
-							"text_en": "Based in Osaka, Lenny & Mio continue to share their passion for Latin dance through classes, live performances, artist collaborations, and the production of dance shows and events. They also manage and creatively direct VIDA LATINA, a live music venue and multipurpose arts space that brings together dance, music, and art."
-						},
-						{
-							"text_ja": "オーストラリアで培った国際的な経験と独自の表現力を生かし、ラテンダンスの魅力をより多くの人々へ届けるとともに、ダンスを通じた人と人とのつながり、新しい文化やコミュニティの創出を目指している。",
-							"text_en": "Through their international experience and unique artistic expression, Lenny & Mio aim to introduce more people to the joy of Latin dance, create opportunities for meaningful connections, and inspire a vibrant lifestyle through dance and culture."
-						}
-					],
+					"instructors_profile": "Lenny, originally from Santiago, Chile, and Mio, from Hiroshima, Japan, met in Brisbane, Australia, in 2002 and began their journey as dance partners. In 2005, they founded VIDA LATINA and opened their first studio in Brisbane. In 2011, they relocated their base to Japan and opened their studio in Osaka.\n\nCombining a wide range of Latin dance styles with dynamic acrobatics, Lenny & Mio are known for their energetic performances, distinctive choreography, and captivating stage presence. As choreographers, performers, and instructors, they have created and produced numerous dance shows, trained dancers, and presented workshops and performances in cities across Australia, New Zealand, Malaysia, Singapore, Japan, and beyond.\n\nTheir performance credits include the 30th anniversary concert of Japan’s leading salsa band, Orquesta de la Luz, and the Japanese tour of internationally acclaimed salsa singer Víctor Manuelle.\n\nBased in Osaka, Lenny & Mio continue to share their passion for Latin dance through classes, live performances, artist collaborations, and the production of dance shows and events. They also manage and creatively direct VIDA LATINA, a live music venue and multipurpose arts space that brings together dance, music, and art.\n\nThrough their international experience and unique artistic expression, Lenny & Mio aim to introduce more people to the joy of Latin dance, create opportunities for meaningful connections, and inspire a vibrant lifestyle through dance and culture.",
 					"instructors_note": "Lenny and Mio are recognised among the top Latin artists in Japan, and their shows can be seen up close here at VIDA LATINA.",
 					"lead": "Lenny and Mio have taught and performed Latin dance together for more than twenty years, from Brisbane to Osaka and then to this room in Awaza.",
 					"cta_title": "Come and meet us in Awaza",

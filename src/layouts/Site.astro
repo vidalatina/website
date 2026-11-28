@@ -205,7 +205,9 @@ const editableJson = editing
 						   with a background of its own, the tint replaces that background and the words vanish. So on
 						   hover an element keeps its own look (the blue outline still shows it can be edited), and while
 						   it is being typed in it is plain light text on dark, readable on every panel. */
-						body:has(#emdash-toolbar[data-edit-mode="true"]) [data-emdash-ref]:hover {
+						/* "html" in front makes this rule the stronger one: EmDash's own comes later on the page with the
+						   same selector, and would win otherwise. */
+						html body:has(#emdash-toolbar[data-edit-mode="true"]) [data-emdash-ref]:hover {
 							background-color: revert-layer;
 							border-radius: revert-layer;
 						}
@@ -220,6 +222,23 @@ const editableJson = editing
 					<script type="application/json" id="vl-editables" set:html={editableJson} />
 					<script type="application/json" id="vl-entries" set:html={entriesJson} />
 					<script type="application/json" id="vl-photos" set:html={photosJson} />
+					<script is:inline>
+						// Visitors get kept pages, and a kept page has no edit mode. So while editing, a link to another
+						// page of the site asks for it fresh ("?_edit"), and edit mode carries on there.
+						document.addEventListener(
+							"click",
+							function (event) {
+								var link = event.target && event.target.closest && event.target.closest("a[href]");
+								if (!link || link.origin !== location.origin || link.pathname.indexOf("/_emdash") === 0) return;
+								if (link.pathname === location.pathname && link.hash) return;
+								var to = new URL(link.href);
+								if (to.searchParams.has("_edit")) return;
+								to.searchParams.set("_edit", "1");
+								link.href = to.toString();
+							},
+							true,
+						);
+					</script>
 					<script is:inline>
 						// In edit mode, mark each text that comes from the dashboard so a click edits it in place.
 						(function () {

@@ -341,11 +341,9 @@ export interface PageAbout {
   slug: string | null;
   status: string;
   title?: string;
-  story?: unknown;
   instructors_title?: string;
   instructors_name?: string;
   instructors_roles?: string;
-  instructors_bio?: unknown;
   instructors_note?: string;
   lead?: string;
   cta_title?: string;
@@ -353,6 +351,8 @@ export interface PageAbout {
   cta_primary?: string;
   cta_secondary?: string;
   about_title?: string;
+  history?: string;
+  instructors_profile?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
