@@ -190,44 +190,36 @@ export const privateLessonPrices: PriceTier[] = [
 	{ id: "4", label: { ja: "4名", en: "4 people" }, amount: 8000, note: { ja: "1名あたり・1時間", en: "Per person, per hour" } },
 ];
 
-export const privateLessonTerms: L10n[] = [
-	{
-		ja: "レッスンは1時間。レニーとミオのふたりで教えます。",
-		en: "Each lesson is one hour, taught by Lenny and Mio together.",
-	},
-	{
-		ja: "どちらか1人をご希望の場合も料金は同じです。",
-		en: "The price is the same if you ask for only one of them.",
-	},
-	{
-		ja: "キャンセルはご予約の48時間前までにお願いします。それ以降はデポジットをお返しできません。",
-		en: "Cancel at least 48 hours before your lesson; after that the deposit is not refunded.",
-	},
-];
+/* One text, so it is typed over on the page as a whole. */
+export const privateLessonRules: L10n = {
+	ja: "レッスンは1時間。レニーとミオのふたりで教えます。どちらか1人をご希望の場合も料金は同じです。キャンセルはご予約の48時間前までにお願いします。それ以降はデポジットをお返しできません。",
+	en: "Each lesson is one hour, taught by Lenny and Mio together. The price is the same if you ask for only one of them. Cancel at least 48 hours before your lesson; after that the deposit is not refunded.",
+};
 
 export interface LessonPack {
 	id: string;
 	lessons: number;
-	/** Fraction off the per-lesson price, such as 0.05. */
-	discount: number;
-	validMonths: number;
 	label: L10n;
+	/** How long the pack can be used, as the page words it. */
+	validity: L10n;
+	/** What it saves, as the page words it. */
+	saving: L10n;
 }
 
 export const lessonPacks: LessonPack[] = [
 	{
 		id: "pack-5",
 		lessons: 5,
-		discount: 0.05,
-		validMonths: 6,
 		label: { ja: "5回パック", en: "5 lessons" },
+		validity: { ja: "有効期限6か月", en: "Valid for 6 months" },
+		saving: { ja: "5%オフ", en: "5% off" },
 	},
 	{
 		id: "pack-10",
 		lessons: 10,
-		discount: 0.1,
-		validMonths: 12,
 		label: { ja: "10回パック", en: "10 lessons" },
+		validity: { ja: "有効期限12か月", en: "Valid for 12 months" },
+		saving: { ja: "10%オフ", en: "10% off" },
 	},
 ];
 

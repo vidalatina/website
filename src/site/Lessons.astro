@@ -20,7 +20,7 @@ import {
 	lessonPacks,
 	privateLessonPrices,
 	privateLessonReasons,
-	privateLessonTerms,
+	privateLessonRules,
 	privateStyles,
 } from "@/data/prices";
 import { site } from "@/data/site";
@@ -50,22 +50,20 @@ const studioRows = rows.filter((row) => !isHotel(row.id));
 const hotelRows = rows.filter((row) => isHotel(row.id));
 
 const lessonPrices: PrivateLessonPrice[] = [
-	...privateLessonPrices.map((tier) => ({ people: Number(tier.id), amount: tier.amount, edit: tier.edit })),
-	{ people: 5, orMore: true },
+	// The name of a row is the price's own name from the dashboard, so typing over it on the page sticks.
+	...privateLessonPrices.map((tier) => ({ people: Number(tier.id), amount: tier.amount, edit: tier.edit, label: tier.label })),
+	{ people: 5, orMore: true, label: c.private.largeGroup, ask: c.private.largeGroupPrice },
 ];
 
 const packs: LessonPack[] = lessonPacks.map((pack) => ({
 	id: pack.id,
 	label: pack.label,
 	lessons: pack.lessons,
-	discountPercent: Math.round(pack.discount * 100),
-	validity: { ja: `有効期限${pack.validMonths}か月`, en: `Valid for ${pack.validMonths} months` },
+	saving: pack.saving,
+	validity: pack.validity,
 }));
 
-const terms: L10n = {
-	ja: privateLessonTerms.map((x) => x.ja).join(""),
-	en: privateLessonTerms.map((x) => x.en).join(" "),
-};
+const terms: L10n = privateLessonRules;
 
 const introPhoto = getPhoto("lesson-mio-teaching");
 const painting = getPhoto("lesson-floor-painting");

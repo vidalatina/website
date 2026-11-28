@@ -15,6 +15,10 @@ export interface PrivateLessonPrice {
 	edit?: string;
 	/** Marks the row as "N or more". */
 	orMore?: boolean;
+	/** The row's name as the dashboard has it ("2 people"). Without one it is worded from `people`. */
+	label?: L10n;
+	/** What stands in place of an amount ("Ask us"), when the dashboard has a text for it. */
+	ask?: L10n;
 }
 
 export interface LessonPack {
@@ -22,7 +26,10 @@ export interface LessonPack {
 	/** "5 lessons" */
 	label: L10n;
 	lessons: number;
-	discountPercent: number;
+	/** The saving as a number, worded by the component. */
+	discountPercent?: number;
+	/** The saving as the dashboard words it ("5% off"); shown in place of the number. */
+	saving?: L10n;
 	/** "Valid for 6 months" */
 	validity: L10n;
 	payUrl?: string;
@@ -69,7 +76,7 @@ export function PrivateLessons({
 						{prices.map((row) => (
 							<tr key={row.people} className="border-border border-t border-dashed align-baseline">
 								<th scope="row" className="py-[7px] pe-4 font-normal">
-									{row.orMore ? str.peopleOrMore(row.people) : str.people(row.people)}
+									{row.label ? t(row.label, lang) : row.orMore ? str.peopleOrMore(row.people) : str.people(row.people)}
 								</th>
 								<td className="py-[7px] text-end">
 									{row.amount !== undefined ? (
@@ -80,7 +87,7 @@ export function PrivateLessons({
 											className="text-highlight font-sans text-[16.5px] font-black"
 										/>
 									) : (
-										<span className="text-highlight font-bold">{str.ask}</span>
+										<span className="text-highlight font-bold">{row.ask ? t(row.ask, lang) : str.ask}</span>
 									)}
 								</td>
 							</tr>
@@ -104,7 +111,9 @@ export function PrivateLessons({
 									<span className="text-muted-foreground text-[13.5px] font-bold">{t(pack.validity, lang)}</span>
 								</span>
 								<span className="flex items-center gap-5">
-									<span className="text-highlight text-[16.5px] font-black">{str.packDiscount(pack.discountPercent)}</span>
+									<span className="text-highlight text-[16.5px] font-black">
+										{pack.saving ? t(pack.saving, lang) : pack.discountPercent !== undefined ? str.packDiscount(pack.discountPercent) : null}
+									</span>
 									{pack.payUrl ? (
 										<a href={pack.payUrl} className={payLink}>
 											{str.buy}

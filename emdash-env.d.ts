@@ -242,7 +242,6 @@ export interface PageLesson {
   lesson_packs_pack_5_label?: string;
   lesson_packs_pack_10_label?: string;
   private_lesson_reasons?: unknown;
-  private_lesson_terms?: unknown;
   private_styles?: unknown;
   taught_by?: string;
   no_booking_title?: string;
@@ -253,6 +252,13 @@ export interface PageLesson {
   caption?: string;
   hotel_note?: string;
   hotel_caption?: string;
+  private_large_group?: string;
+  private_large_group_price?: string;
+  lesson_packs_pack_5_validity?: string;
+  lesson_packs_pack_5_saving?: string;
+  lesson_packs_pack_10_validity?: string;
+  lesson_packs_pack_10_saving?: string;
+  private_lesson_rules?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;

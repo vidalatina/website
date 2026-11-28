@@ -82,6 +82,9 @@ export const copy = {
 				ja: "レニーとミオのふたりが、1時間つきっきりで教えます。ふたりそろって教わる機会はなかなかありません。どちらか1人を希望される場合も料金は同じです。",
 				en: "One hour with Lenny and Mio teaching together, which is rare. The price is the same if you would rather work with just one of them.",
 			},
+			/* The last row of the price table: a bigger group has no fixed price. */
+			largeGroup: { ja: "5名以上", en: "5 or more" },
+			largeGroupPrice: { ja: "お問い合わせください", en: "Ask us" },
 		},
 	},
 	events: {

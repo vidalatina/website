@@ -1331,14 +1331,50 @@
 					"searchable": true
 				},
 				{
+					"slug": "private_large_group",
+					"label": "Private › Large group",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "private_large_group_price",
+					"label": "Private › Large group price",
+					"type": "string",
+					"searchable": true
+				},
+				{
 					"slug": "lesson_packs_pack_5_label",
 					"label": "Lesson packs › Pack 5 › Label",
 					"type": "string",
 					"searchable": true
 				},
 				{
+					"slug": "lesson_packs_pack_5_validity",
+					"label": "Lesson packs › Pack 5 › Validity",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "lesson_packs_pack_5_saving",
+					"label": "Lesson packs › Pack 5 › Saving",
+					"type": "string",
+					"searchable": true
+				},
+				{
 					"slug": "lesson_packs_pack_10_label",
 					"label": "Lesson packs › Pack 10 › Label",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "lesson_packs_pack_10_validity",
+					"label": "Lesson packs › Pack 10 › Validity",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "lesson_packs_pack_10_saving",
+					"label": "Lesson packs › Pack 10 › Saving",
 					"type": "string",
 					"searchable": true
 				},
@@ -1366,29 +1402,10 @@
 					}
 				},
 				{
-					"slug": "private_lesson_terms",
-					"label": "Private lesson terms(日本語と英語 / both languages)",
-					"type": "json",
-					"widget": "field-kit:list",
-					"translatable": false,
-					"options": {
-						"itemLabel": "row",
-						"summary": "{{text_ja}}",
-						"fields": [
-							{
-								"key": "text_ja",
-								"label": "Text(日本語)",
-								"type": "textarea",
-								"rows": 3
-							},
-							{
-								"key": "text_en",
-								"label": "Text (English)",
-								"type": "textarea",
-								"rows": 3
-							}
-						]
-					}
+					"slug": "private_lesson_rules",
+					"label": "Private lesson rules",
+					"type": "text",
+					"searchable": true
 				},
 				{
 					"slug": "private_styles",
@@ -5305,8 +5322,14 @@
 					"group_intro": "水曜はズークとサルサまたはバチャータ、木曜と土曜はサルサかバチャータ、金曜はバチャータとサルサ。初心者の方も、予約なしでそのままお越しください。",
 					"private_title": "プライベートレッスン",
 					"private_intro": "レニーとミオのふたりが、1時間つきっきりで教えます。ふたりそろって教わる機会はなかなかありません。どちらか1人を希望される場合も料金は同じです。",
+					"private_large_group": "5名以上",
+					"private_large_group_price": "お問い合わせください",
 					"lesson_packs_pack_5_label": "5回パック",
+					"lesson_packs_pack_5_validity": "有効期限6か月",
+					"lesson_packs_pack_5_saving": "5%オフ",
 					"lesson_packs_pack_10_label": "10回パック",
+					"lesson_packs_pack_10_validity": "有効期限12か月",
+					"lesson_packs_pack_10_saving": "10%オフ",
 					"private_lesson_reasons": [
 						{
 							"text_ja": "自分のペースや都合のいい時間で習いたい",
@@ -5337,20 +5360,7 @@
 							"text_en": "You want to teach professionally"
 						}
 					],
-					"private_lesson_terms": [
-						{
-							"text_ja": "レッスンは1時間。レニーとミオのふたりで教えます。",
-							"text_en": "Each lesson is one hour, taught by Lenny and Mio together."
-						},
-						{
-							"text_ja": "どちらか1人をご希望の場合も料金は同じです。",
-							"text_en": "The price is the same if you ask for only one of them."
-						},
-						{
-							"text_ja": "キャンセルはご予約の48時間前までにお願いします。それ以降はデポジットをお返しできません。",
-							"text_en": "Cancel at least 48 hours before your lesson; after that the deposit is not refunded."
-						}
-					],
+					"private_lesson_rules": "レッスンは1時間。レニーとミオのふたりで教えます。どちらか1人をご希望の場合も料金は同じです。キャンセルはご予約の48時間前までにお願いします。それ以降はデポジットをお返しできません。",
 					"private_styles": [
 						{
 							"text_ja": "サルサ(On1)",
@@ -5405,8 +5415,14 @@
 					"group_intro": "Zouk and then salsa or bachata on Wednesdays, salsa or bachata on Thursdays and Saturdays, bachata and salsa on Fridays. Beginners are welcome, and you don't need to book: just come.",
 					"private_title": "Private lessons",
 					"private_intro": "One hour with Lenny and Mio teaching together, which is rare. The price is the same if you would rather work with just one of them.",
+					"private_large_group": "5 or more",
+					"private_large_group_price": "Ask us",
 					"lesson_packs_pack_5_label": "5 lessons",
+					"lesson_packs_pack_5_validity": "Valid for 6 months",
+					"lesson_packs_pack_5_saving": "5% off",
 					"lesson_packs_pack_10_label": "10 lessons",
+					"lesson_packs_pack_10_validity": "Valid for 12 months",
+					"lesson_packs_pack_10_saving": "10% off",
 					"private_lesson_reasons": [
 						{
 							"text_ja": "自分のペースや都合のいい時間で習いたい",
@@ -5437,20 +5453,7 @@
 							"text_en": "You want to teach professionally"
 						}
 					],
-					"private_lesson_terms": [
-						{
-							"text_ja": "レッスンは1時間。レニーとミオのふたりで教えます。",
-							"text_en": "Each lesson is one hour, taught by Lenny and Mio together."
-						},
-						{
-							"text_ja": "どちらか1人をご希望の場合も料金は同じです。",
-							"text_en": "The price is the same if you ask for only one of them."
-						},
-						{
-							"text_ja": "キャンセルはご予約の48時間前までにお願いします。それ以降はデポジットをお返しできません。",
-							"text_en": "Cancel at least 48 hours before your lesson; after that the deposit is not refunded."
-						}
-					],
+					"private_lesson_rules": "Each lesson is one hour, taught by Lenny and Mio together. The price is the same if you ask for only one of them. Cancel at least 48 hours before your lesson; after that the deposit is not refunded.",
 					"private_styles": [
 						{
 							"text_ja": "サルサ(On1)",
