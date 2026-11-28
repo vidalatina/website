@@ -173,7 +173,6 @@ export interface PageHome {
   hotel_hours?: string;
   hero_line?: string;
   schedule_title?: string;
-  schedule_hint?: string;
   schedule_page?: string;
   lessons_title?: string;
   lessons_link?: string;
