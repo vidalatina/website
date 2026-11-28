@@ -1,3 +1,4 @@
+import { stripMarks } from "@/content/marks";
 import type { L10n, Lang } from "@/data/types";
 
 export const t = (text: L10n, lang: Lang) => text[lang];
@@ -55,6 +56,13 @@ export const keepUntilMidnight = (now: Date = new Date()) => {
 	const left = 86_400 - (osaka.getUTCHours() * 3600 + osaka.getUTCMinutes() * 60 + osaka.getUTCSeconds());
 	return { maxAge: left, swr: 0 };
 };
+
+/**
+ * A text's words, to compare two texts or to count the same one. In edit mode a text ends with an
+ * invisible mark that says which entry it comes from (content/marks.ts), so two notes that read the same
+ * are not the same string. Show the text itself, compare `plain()` of it.
+ */
+export const plain = stripMarks;
 
 /** Site paths: Japanese at the root, English under /en. */
 export const href = (path: string, lang: Lang) => {

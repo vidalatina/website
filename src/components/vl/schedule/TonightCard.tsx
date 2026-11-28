@@ -2,7 +2,7 @@ import { useId } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { Price, StyleDot, styleName } from "@/components/vl/common";
 import type { Lang, Night, Venue } from "@/data/types";
-import { t, weekday } from "@/lib/format";
+import { plain, t, weekday } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { findVenue, isHotelNight, shortDate, slotTime } from "./helpers";
 import { strings } from "./strings";
@@ -53,7 +53,7 @@ function NightFacts({ night, lang, venues }: { night: Night; lang: Lang; venues:
 	const hotel = isHotelNight(venues, night);
 	// A note every tier shares (one drink) is said once under the prices.
 	const notes = night.prices.map((tier) => (tier.note ? t(tier.note, lang) : ""));
-	const sharedNote = notes.length > 1 && notes[0] !== "" && notes.every((n) => n === notes[0]) ? notes[0] : undefined;
+	const sharedNote = notes.length > 1 && notes[0] !== "" && notes.every((n) => plain(n) === plain(notes[0] ?? "")) ? notes[0] : undefined;
 	return (
 		<div className="flex flex-col gap-5 sm:gap-7">
 			{hotel && venue ? (

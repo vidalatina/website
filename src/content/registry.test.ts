@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test } from "vitest";
-import { applyContent, applySocial, pages, registry, type SavedContent } from "@/content/registry";
+import { markOf, stripMarks } from "@/content/marks";
+import { applyContent, applySocial, type Marker, pages, registry, type SavedContent } from "@/content/registry";
 import { copy } from "@/data/copy";
 import { faq } from "@/data/faq";
 import { groupPrices, hireEquipment, partyPackage, tiers } from "@/data/prices";
@@ -207,5 +208,46 @@ describe("applyContent", () => {
 		save({ texts: { "faq.classes.title": { en: "About the classes" } } });
 		expect(faq.find((group) => group.id === "classes")?.title.en).toBe("About the classes");
 		expect(registry.texts.filter((leaf) => leaf.key.startsWith("faq.")).every((leaf) => leaf.key.endsWith(".title"))).toBe(true);
+	});
+});
+
+describe("marks for edit mode", () => {
+	test("a mark draws nothing, survives trimming and comes off again", () => {
+		for (const n of [0, 1, 3, 4, 357, 5000]) {
+			const marked = `Party only${markOf(n)}`;
+			expect(marked.trim()).toBe(marked);
+			expect(stripMarks(marked)).toBe("Party only");
+		}
+		expect(new Set([0, 1, 2, 3, 4, 5, 16, 17].map(markOf)).size).toBe(8);
+		expect(stripMarks("No mark here")).toBe("No mark here");
+	});
+
+	test("with a marker every text, list row, price name and note and shown detail is marked, and the links are not", () => {
+		const seen: string[] = [];
+		const mark: Marker = (ref, text) => {
+			seen.push(`${ref.kind}:${ref.leaf.key}`);
+			return { ja: `${text.ja}${markOf(seen.length)}`, en: `${text.en}${markOf(seen.length)}` };
+		};
+		const list = registry.lists[0];
+		const column = list?.columns.find((c) => !c.shared);
+		if (!list || !column) throw new Error("The registry has no list with a text column.");
+		applyContent(
+			{ ...nothing(), lists: { [list.key]: [{ [`${column.key}_ja`]: "一行", [`${column.key}_en`]: "One row" }] } },
+			registry,
+			mark,
+		);
+		expect(copy.home.hero.headline.en).not.toBe(stripMarks(copy.home.hero.headline.en));
+		expect(stripMarks(copy.home.hero.headline.en)).toBe(registry.texts.find((leaf) => leaf.key === "copy.home.hero.headline")?.initial.en);
+		expect(seen).toContain(`list:${list.key}`);
+		expect(seen.filter((entry) => entry.startsWith("text:"))).toHaveLength(registry.texts.length);
+		expect(stripMarks(tiers.barTime[0]?.label.en ?? "")).not.toBe(tiers.barTime[0]?.label.en);
+		expect(site.phone).not.toBe(stripMarks(site.phone));
+		expect(site.phoneHref).toBe(stripMarks(site.phoneHref));
+		expect(site.emailHref).toBe(stripMarks(site.emailHref));
+		// Without a marker, the next page gets the plain texts back.
+		applyContent(nothing());
+		expect(copy.home.hero.headline.en).toBe(stripMarks(copy.home.hero.headline.en));
+		expect(site.phone).toBe(stripMarks(site.phone));
+		expect(tiers.barTime[0]?.label.en).toBe(stripMarks(tiers.barTime[0]?.label.en ?? ""));
 	});
 });

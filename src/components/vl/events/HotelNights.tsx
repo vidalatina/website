@@ -1,7 +1,7 @@
 import type { BookingContact } from "@/components/vl/home/EventNoticeCard";
 import { card, dateBadge } from "@/components/vl/home/styles";
 import type { L10n, Lang, Photo, PriceTier, Slot, Venue } from "@/data/types";
-import { formatDay, formatYen, t } from "@/lib/format";
+import { formatDay, formatYen, plain, t } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { BookLine, inlineLink, Poster, titleLink } from "./PosterCard";
 import { s } from "./strings";
@@ -88,7 +88,8 @@ export function HotelNights({ items, lang, contact, className }: HotelNightsProp
 					</ul>
 
 					<h4 className="text-muted-foreground mt-3 mb-0 text-sm font-bold">{str.prices}</h4>
-					<ul className="m-0 list-none p-0">
+					{/* A hotel night that is an event shows that event's own prices: a click opens the event. */}
+					<ul data-vl-edit={item.edit?.startsWith("events:") ? `${item.edit}:prices` : undefined} className="m-0 list-none p-0">
 						{item.prices.map((tier) => (
 							<li key={tier.id} className={cn(row, "justify-between")}>
 								<span>{t(tier.label, lang)}</span>
@@ -103,7 +104,7 @@ export function HotelNights({ items, lang, contact, className }: HotelNightsProp
 					</ul>
 					{item.prices.some((tier) => tier.note) ? (
 						<p className="text-muted-foreground mt-2 mb-0 text-[13.5px] font-bold">
-							{[...new Set(item.prices.flatMap((tier) => (tier.note ? [t(tier.note, lang)] : [])))].join(" ")}
+							{[...new Map(item.prices.flatMap((tier) => (tier.note ? [[plain(t(tier.note, lang)), t(tier.note, lang)] as const] : []))).values()].join(" ")}
 						</p>
 					) : null}
 

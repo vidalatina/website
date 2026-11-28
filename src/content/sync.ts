@@ -1,9 +1,10 @@
 import { env } from "cloudflare:workers";
 import { getSiteSettings } from "emdash";
-import { applyContent, applySocial, registry, type SavedContent, type SavedText } from "@/content/registry";
+import { markOf } from "@/content/marks";
+import { applyContent, applySocial, type Marker, registry, type SavedContent, type SavedText } from "@/content/registry";
 import { faq, type FaqGroup, type FaqItem } from "@/data/faq";
 import { type CalendarChange, changeKinds, priceGroupNames, type RegularNight, weekdays } from "@/data/schedule";
-import type { Lang } from "@/data/types";
+import type { L10n, Lang, VLEvent } from "@/data/types";
 import { bookings, danceStyles, imageSrc, oneOf, osakaDay, toSlots, venues } from "@/lib/event-records";
 import { refreshContact } from "@/site/shared";
 
@@ -134,14 +135,16 @@ const either = (row: Row, field: string) => {
 
 const startingFaq = new Map(faq.map((group) => [group.id, group.items]));
 
-function applyFaq(list: Row[]) {
+function applyFaq(list: Row[], marks?: Marks) {
 	const items = new Map<FaqGroup["id"], (FaqItem & { order: number })[]>();
 	for (const main of entries(list)) {
-		const question = either(main, "question");
-		const answer = either(main, "answer");
+		const asked = either(main, "question");
+		const answered = either(main, "answer");
 		const group = faq.find((g) => g.id === main.section);
-		if (!main.slug || !question || !answer || !group) continue;
+		if (!main.slug || !asked || !answered || !group) continue;
 		const order = typeof main.order === "number" ? main.order : 1000;
+		const question = marks ? marks.add("faq", both2(main.id, "question"), asked) : asked;
+		const answer = marks ? marks.add("faq", both2(main.id, "answer"), answered) : answered;
 		items.set(group.id, [...(items.get(group.id) ?? []), { id: main.slug, question, answer, order }]);
 	}
 	// With no questions saved at all, the dashboard has not been filled yet: keep the starting ones.
@@ -151,69 +154,129 @@ function applyFaq(list: Row[]) {
 	}
 }
 
-/** A text on the page and the dashboard entry and field it comes from. */
-export interface Editable {
-	text: string;
+/*
+ * Edit mode: which entry each text on the page comes from.
+ *
+ * With drafts shown, every text is written into the content with a mark at its end (see marks.ts), and
+ * the page is given the list the marks are numbers into. The list is made anew each time the drafts are
+ * put into the content, so a number means the same thing for the whole of one page.
+ */
+
+/** The entry and the field a text is saved in. */
+interface MarkTarget {
+	id: string;
+	field: string;
+}
+type MarkTargets = Partial<Record<Lang, MarkTarget>>;
+
+/** What the page's script needs to turn a mark into EmDash's `data-emdash-ref`, and the words to expect there. */
+export interface MarkDef {
 	collection: string;
 	id: string;
 	field: string;
-	/** The page the entry belongs to, when it has one. */
-	page?: string;
-	/** True when the text shown is an edit that has not been published yet. */
-	draft?: boolean;
+	text: string;
 }
 
-/** Texts of the lists that can be typed over on the page. Events have one entry per language; the others hold both. */
-const eventFields = ["title", "summary", "organizer", "bring"];
-const listFields: Record<string, string[]> = { prices: ["name", "note"], faq: ["question", "answer"] };
-const langs: Lang[] = ["ja", "en"];
-// Only an editor in edit mode needs these two lists, so they are worked out when asked for,
-// from the rows of the last sync, not on every sync.
-let lastRows: Record<string, Row[]> = {};
-let editables: Record<Lang, Editable[]> | undefined;
-/** What an editor can change by clicking it on the page, in one language. */
-export const getEditables = (lang: Lang) => {
-	editables ??= toEditables(lastRows);
-	return editables[lang];
-};
+interface Marks {
+	/** Starts the list again: the content is about to be written afresh. */
+	reset: () => void;
+	/** Lists a text and returns it marked. A language without an entry gets the mark too; it names nothing. */
+	add: (collection: string, targets: MarkTargets, text: L10n) => L10n;
+	/** The marker `applyContent()` calls for the pages' texts, list rows, prices and details. */
+	marker: Marker;
+	defs: (lang: Lang) => (MarkDef | null)[];
+}
 
-function toEditables(lists: Record<string, Row[]>) {
-	const found: Record<Lang, Editable[]> = { ja: [], en: [] };
-	const add = (lang: Lang, row: Row, collection: string, field: string, value: unknown, page?: string) => {
-		const words = text(value);
-		if (!words || typeof row.id !== "string") return;
-		found[lang].push({ text: words, collection, id: row.id, field, ...(page ? { page } : {}), ...(row.hasDraft ? { draft: true } : {}) });
+/** The same entry in both languages, its texts kept as `<field>_ja` and `<field>_en`. */
+const both2 = (id: unknown, field: string): MarkTargets =>
+	typeof id === "string" ? { ja: { id, field: `${field}_ja` }, en: { id, field: `${field}_en` } } : {};
+
+const formOf = new Map(registry.forms.flatMap((form) => form.fields.map((leaf) => [leaf.key, form] as const)));
+
+function createMarks(lists: Record<string, Row[]>): Marks {
+	const listed: { collection: string; targets: MarkTargets; text: L10n }[] = [];
+	const add: Marks["add"] = (collection, targets, text) => {
+		const mark = markOf(listed.length);
+		listed.push({ collection, targets, text });
+		return { ja: text.ja + mark, en: text.en + mark };
 	};
-	for (const row of lists.events ?? []) {
-		if (row.locale !== "ja" && row.locale !== "en") continue;
-		for (const field of eventFields) add(row.locale, row, "events", field, row[field], "events");
-	}
-	// Contact details are written once and show in both languages.
-	for (const row of entries(lists.details ?? [])) for (const lang of langs) add(lang, row, "details", "value", row.value);
-	for (const [collection, fields] of Object.entries(listFields)) {
-		for (const row of entries(lists[collection] ?? [])) {
-			for (const field of fields) for (const lang of langs) add(lang, row, collection, `${field}_${lang}`, row[`${field}_${lang}`], text(row.page));
-		}
-	}
-	// Each page's own texts, from its entry in that language, and the rows of its lists.
-	for (const form of registry.forms) {
+	const idOf = (collection: string) =>
+		new Map(entries(lists[collection] ?? []).flatMap((row) => (typeof row.id === "string" && text(row.key) ? [[text(row.key), row.id] as const] : [])));
+	const priceIds = idOf("prices");
+	const detailIds = idOf("details");
+	/** A page's form has one entry per language, and a text is the same field in both. */
+	const inForm = (key: string, field: string): [string, MarkTargets] | undefined => {
+		const form = formOf.get(key);
+		if (!form) return undefined;
+		const targets: MarkTargets = {};
 		for (const row of lists[form.collection] ?? []) {
-			if (row.locale !== "ja" && row.locale !== "en") continue;
-			for (const leaf of form.fields) {
-				if (!("columns" in leaf)) {
-					add(row.locale, row, form.collection, leaf.field, row[leaf.field], form.page);
-					continue;
-				}
-				const rows = parsed(row[leaf.field]);
-				for (const item of Array.isArray(rows) ? (rows as Record<string, unknown>[]) : []) {
-					for (const column of leaf.columns) {
-						if (!column.shared) add(row.locale, row, form.collection, leaf.field, item?.[`${column.key}_${row.locale}`], form.page);
-					}
-				}
+			if ((row.locale === "ja" || row.locale === "en") && typeof row.id === "string") targets[row.locale] = { id: row.id, field };
+		}
+		return [form.collection, targets];
+	};
+	return {
+		reset: () => void listed.splice(0),
+		add,
+		marker: (ref, value) => {
+			if (ref.kind === "text" || ref.kind === "list") {
+				const found = inForm(ref.leaf.key, ref.leaf.field);
+				return found ? add(found[0], found[1], value) : value;
 			}
+			if (ref.kind === "price") return add("prices", both2(priceIds.get(ref.leaf.key), ref.part), value);
+			const id = detailIds.get(ref.leaf.key);
+			// A detail is written once and shows in both languages.
+			return add("details", id ? { ja: { id, field: "value" }, en: { id, field: "value" } } : {}, value);
+		},
+		defs: (lang) =>
+			listed.map(({ collection, targets, text: words }) => {
+				const target = targets[lang];
+				return target ? { collection, id: target.id, field: target.field, text: words[lang] } : null;
+			}),
+	};
+}
+
+// Only an editor in edit mode needs what follows, so it is worked out when asked for, from the rows of
+// the last sync, not on every sync.
+let lastRows: Record<string, Row[]> = {};
+/** The marks in the content right now: set while an editor's page is rendered, with the drafts. */
+let marks: Marks | undefined;
+
+/** What each mark on the page stands for, in one language. Empty outside edit mode. */
+export const getMarkDefs = (lang: Lang) => marks?.defs(lang) ?? [];
+
+/** The texts of an event that can be typed over on the page. An event has one entry per language. */
+const eventFields = ["title", "summary", "organizer", "bring"] as const;
+
+/**
+ * In edit mode, marks the texts of the events a page has just loaded. Events come through their own
+ * loader (`loadEvents()`), not through the content the sync writes, so it calls this itself.
+ */
+export function markEvents(events: VLEvent[]) {
+	if (!marks) return;
+	const ids = getEntryIds("ja").events ?? {};
+	const idsEn = getEntryIds("en").events ?? {};
+	for (const event of events) {
+		for (const field of eventFields) {
+			const value = event[field];
+			if (!value) continue;
+			const ja = ids[event.slug];
+			const en = idsEn[event.slug];
+			event[field] = marks.add("events", { ...(ja ? { ja: { id: ja, field } } : {}), ...(en ? { en: { id: en, field } } : {}) }, value);
 		}
 	}
-	return found;
+}
+
+/** The entries with an edit that is not published yet, in one language: the toolbar offers to publish them. */
+export function getPendingEntries(lang: Lang): { collection: string; id: string }[] {
+	const found = new Map<string, { collection: string; id: string }>();
+	for (const [collection, list] of Object.entries(lastRows)) {
+		// A page's form has an entry per language; the lists hold both languages in one entry.
+		const mine = collection.startsWith("page_") ? list.filter((row) => row.locale === lang) : entries(list);
+		for (const row of mine) {
+			if (row.hasDraft && typeof row.id === "string") found.set(`${collection}/${row.id}`, { collection, id: row.id });
+		}
+	}
+	return [...found.values()];
 }
 
 const pagePaths: Record<string, string> = { schedule: "/schedule", lessons: "/lessons", rental: "/venue-hire" };
@@ -402,6 +465,10 @@ async function load(drafts: boolean) {
 	}
 	return {
 		saved,
+		// With drafts this is an editor's page: its texts are marked with the entry they come from.
+		marks: drafts
+			? createMarks({ ...pageRows, prices: prices ?? [], details: details ?? [] })
+			: undefined,
 		questions: questions ?? [],
 		changes: toChanges(changes ?? []),
 		regular: toRegularNights(regular ?? []),
@@ -470,15 +537,17 @@ async function contentStamp(): Promise<string> {
 
 function show(loaded: Loaded) {
 	if (showing === loaded) return;
-	applyContent(loaded.saved);
+	// The rows first: marking the content looks entries up in them.
+	lastRows = loaded.rows;
+	entryIds = undefined;
+	marks = loaded.marks;
+	marks?.reset();
+	applyContent(loaded.saved, registry, marks?.marker);
 	applySocial(loaded.brand.social);
-	applyFaq(loaded.questions);
+	applyFaq(loaded.questions, marks);
 	calendarChanges = loaded.changes;
 	regularNights = loaded.regular;
-	lastRows = loaded.rows;
 	branding = loaded.brand;
-	editables = undefined;
-	entryIds = undefined;
 	photoEntries = loaded.photoIds;
 	refreshContact();
 	showing = loaded;

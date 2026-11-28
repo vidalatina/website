@@ -1,4 +1,5 @@
 import { defineMiddleware } from "astro:middleware";
+import { stripMarks } from "@/content/marks";
 import { syncContent } from "@/content/sync";
 
 const unavailable = {
@@ -40,7 +41,9 @@ export const onRequest = defineMiddleware(async (context, next) => {
 			context.cache?.set(false);
 			return unavailablePage(path === "/en" || path.startsWith("/en/") ? "en" : "ja");
 		}
-		return new Response(html, response);
+		// The content is shared by all requests, so a page rendered while an editor's page was being rendered
+		// could carry that page's marks (see marks.ts). They draw nothing, but they are not for visitors.
+		return new Response(stripMarks(html), response);
 	}
 
 	// An editor in edit mode also sees edits that are not published yet. The content is shared by all

@@ -65,8 +65,11 @@ export interface ListLeaf extends Leaf {
 	columns: ListColumn[];
 	/** The rows the list starts with. */
 	initial: ListRow[];
-	/** Rebuilds the list from the saved rows. With nothing saved, the starting list comes back. */
-	apply: (saved: unknown) => void;
+	/**
+	 * Rebuilds the list from the saved rows. With nothing saved, the starting list comes back.
+	 * `mark` is for edit mode: it is given each text of a saved row and returns it marked (see marks.ts).
+	 */
+	apply: (saved: unknown, mark?: (text: L10n) => L10n) => void;
 }
 
 /** A page's form in the dashboard: its texts and lists, in the order the code holds them. */
@@ -97,6 +100,8 @@ export interface DetailLeaf extends Leaf {
 	initial: string;
 	/** Returns false when the value cannot be used, and leaves the current one in place. */
 	set: (value: string) => boolean;
+	/** For a detail the pages write out as it is (the phone number): replaces the words shown, not the link. */
+	show?: (text: string) => void;
 }
 
 export interface PhotoLeaf {
@@ -292,7 +297,7 @@ function build(): Registry {
 				place: placeOf(place),
 				columns,
 				initial,
-				apply: (saved) => {
+				apply: (saved, mark) => {
 					if (!Array.isArray(saved)) return void target.splice(0, target.length, ...structuredClone(starting));
 					const items: unknown[] = [];
 					for (const row of saved as unknown[]) {
@@ -301,7 +306,9 @@ function build(): Registry {
 						const both = (name: string): L10n | undefined => {
 							const ja = cell(row as Record<string, unknown>, `${name}_ja`);
 							const en = cell(row as Record<string, unknown>, `${name}_en`);
-							return ja || en ? { ja: ja || en, en: en || ja } : undefined;
+							if (!ja && !en) return undefined;
+							const text = { ja: ja || en, en: en || ja };
+							return mark ? mark(text) : text;
 						};
 						if (plain) {
 							const text = both("text");
@@ -441,6 +448,9 @@ function buildDetails(): DetailLeaf[] {
 				site.phoneHref = `tel:+81${digits.slice(1)}`;
 				return true;
 			},
+			show: (text) => {
+				site.phone = text;
+			},
 		},
 		{
 			key: "site.email",
@@ -454,6 +464,9 @@ function buildDetails(): DetailLeaf[] {
 				site.email = email;
 				site.emailHref = `mailto:${email}`;
 				return true;
+			},
+			show: (text) => {
+				site.email = text;
 			},
 		},
 		{
@@ -549,19 +562,34 @@ const resolve = (saved: SavedText | undefined, initial: L10n): L10n => {
 	return { ja: ja || initial.ja, en: en || initial.en };
 };
 
+/** What a text is, for the marker of edit mode: a page's text, a row of a list, a price's name or note, a detail. */
+export type MarkRef =
+	| { kind: "text"; leaf: TextLeaf }
+	| { kind: "list"; leaf: ListLeaf }
+	| { kind: "price"; leaf: PriceLeaf; part: "name" | "note" }
+	| { kind: "detail"; leaf: DetailLeaf };
+
+/** Given a text as the page will show it, returns it with the mark of its dashboard entry (see marks.ts). */
+export type Marker = (ref: MarkRef, text: L10n) => L10n;
+
 /**
  * Puts the values saved in the dashboard into the site's content. Every value is written on each
  * call, saved or not, so an entry that was removed or unpublished goes back to the starting wording.
+ * With `mark`, for an editor in edit mode, each text is written with the mark of its entry.
  */
-export function applyContent(saved: SavedContent, target: Registry = registry) {
-	for (const leaf of target.texts) leaf.set(resolve(saved.texts[leaf.key], leaf.initial));
-	for (const leaf of target.lists) leaf.apply(saved.lists?.[leaf.key]);
+export function applyContent(saved: SavedContent, target: Registry = registry, mark?: Marker) {
+	for (const leaf of target.texts) {
+		const text = resolve(saved.texts[leaf.key], leaf.initial);
+		leaf.set(mark ? mark({ kind: "text", leaf }, text) : text);
+	}
+	for (const leaf of target.lists) leaf.apply(saved.lists?.[leaf.key], mark && ((text) => mark({ kind: "list", leaf }, text)));
 
 	for (const leaf of target.prices) {
 		const entry = saved.prices[leaf.key];
 		const amount = entry?.amount;
 		leaf.tier.amount = typeof amount === "number" && Number.isFinite(amount) && amount >= 0 ? amount : leaf.initial.amount;
-		const label = resolve(entry?.label, leaf.initial.label);
+		const named = resolve(entry?.label, leaf.initial.label);
+		const label = mark ? mark({ kind: "price", leaf, part: "name" }, named) : named;
 		leaf.tier.label.ja = label.ja;
 		leaf.tier.label.en = label.en;
 		// A saved price decides its own note, so clearing the note removes it. English falls back to Japanese.
@@ -571,13 +599,15 @@ export function applyContent(saved: SavedContent, target: Registry = registry) {
 				? { ja: own.ja || own.en, en: own.en || own.ja }
 				: undefined
 			: leaf.initial.note && { ...leaf.initial.note };
-		if (note) leaf.tier.note = note;
+		if (note) leaf.tier.note = mark ? mark({ kind: "price", leaf, part: "note" }, note) : note;
 		else delete leaf.tier.note;
 	}
 
 	for (const leaf of target.details) {
 		const value = saved.details[leaf.key]?.trim();
-		if (!value || !leaf.set(value)) leaf.set(leaf.initial);
+		const used = value && leaf.set(value) ? value : leaf.initial;
+		if (used !== value) leaf.set(leaf.initial);
+		if (mark && leaf.show) leaf.show(mark({ kind: "detail", leaf }, { ja: used, en: used }).ja);
 	}
 
 	for (const leaf of target.photos) {
