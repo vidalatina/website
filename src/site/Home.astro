@@ -236,8 +236,7 @@ const inlineLink =
 			{
 				calendars.length ? (
 					<>
-						<p class="mt-8 mb-[18px]">{str.scheduleHint}</p>
-						<div class={grid2}>
+						<div class:list={[grid2, "mt-8"]}>
 							{calendars.map(({ photo, caption }) => (
 								<article class={card}>
 									<Poster client:visible photo={photo} lang={lang} className="-mt-1" />

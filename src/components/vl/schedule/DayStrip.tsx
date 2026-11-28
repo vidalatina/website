@@ -1,4 +1,5 @@
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
+import { useEffect, useRef } from "react";
 import { StyleDot } from "@/components/vl/common";
 import type { Lang, Night, Venue } from "@/data/types";
 import { dayOfMonth, formatDay, t, weekday } from "@/lib/format";
@@ -45,15 +46,43 @@ export function DayStrip({
 }: DayStripProps) {
 	const s = strings[lang];
 	const initial = nights.some((n) => n.date === today) ? today : nights[0]?.date;
+	const strip = useRef<HTMLDivElement>(null);
+	// On a phone the week is wider than the screen, and the day on show (today, on arrival) can be past
+	// its edge: on a Sunday the strip opened on Monday to Friday. The chosen day is brought to the middle
+	// of the strip, by moving the strip only, never the page.
+	const centre = () => {
+		const list = strip.current?.querySelector<HTMLElement>("[role=tablist]");
+		const day = list?.querySelector<HTMLElement>("[data-selected]");
+		if (!list || !day || !list.clientWidth) return;
+		const room = list.getBoundingClientRect();
+		const place = day.getBoundingClientRect();
+		list.scrollLeft += place.left - room.left - (list.clientWidth - place.width) / 2;
+	};
+	useEffect(() => {
+		const list = strip.current?.querySelector<HTMLElement>("[role=tablist]");
+		if (!list) return;
+		centre();
+		// The strip can start out hidden, behind "Tonight": it has no width until its tab is opened.
+		let width = list.clientWidth;
+		const watch = new ResizeObserver(() => {
+			if (!width && list.clientWidth) centre();
+			width = list.clientWidth;
+		});
+		watch.observe(list);
+		return () => watch.disconnect();
+	}, []);
 	return (
 		<Tabs
 			defaultValue={value === undefined ? initial : undefined}
 			value={value}
 			onValueChange={(next) => {
 				if (next) onValueChange?.(next);
+				// Once the newly chosen day is marked as such.
+				requestAnimationFrame(centre);
 			}}
 			className={cn("flex flex-col gap-4", className)}
 		>
+			<div ref={strip} className="contents">
 			<TabsList
 				aria-label={s.daysLabel}
 				className="-mx-5 flex snap-x scroll-px-5 gap-2 overflow-x-auto px-5 py-1.5 [scrollbar-width:none]"
@@ -96,6 +125,7 @@ export function DayStrip({
 					);
 				})}
 			</TabsList>
+			</div>
 			{nights.map((night) => (
 				<TabsPanel key={night.date} value={night.date} className={cn(card, "outline-none focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring")}>
 					<NightDetail night={night} lang={lang} venues={venues} eventHref={eventHref} />

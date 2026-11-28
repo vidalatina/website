@@ -1043,12 +1043,6 @@
 					"searchable": true
 				},
 				{
-					"slug": "schedule_hint",
-					"label": "Schedule hint",
-					"type": "string",
-					"searchable": true
-				},
-				{
 					"slug": "schedule_page",
 					"label": "Schedule page",
 					"type": "string",
@@ -5174,7 +5168,6 @@
 					"hotel_hours": "19:00–23:00",
 					"hero_line": "ラテンバー＆ダンススクール｜阿波座",
 					"schedule_title": "今月のスケジュール",
-					"schedule_hint": "カレンダーをタップすると拡大表示されます。",
 					"schedule_page": "スケジュールのページを見る",
 					"lessons_title": "レッスン＆パーティー",
 					"lessons_link": "レッスン案内を見る",
@@ -5235,7 +5228,6 @@
 					"hotel_hours": "19:00–23:00",
 					"hero_line": "Latin Bar & Dance School, Awaza, Osaka",
 					"schedule_title": "Monthly Schedule",
-					"schedule_hint": "Tap a calendar to enlarge it.",
 					"schedule_page": "Open the full schedule",
 					"lessons_title": "Lessons & Party",
 					"lessons_link": "See lessons",
