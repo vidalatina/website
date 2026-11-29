@@ -14,7 +14,6 @@ export const photos = {
 	room: photo("room-stage-red-curtain", 1999, 1332, "Performers in front of the red curtain at Open Stage", "赤いカーテンの前に並ぶオープンステージの出演者"),
 	floor: photo("floor-social-bar", 1500, 2000, "Couples dancing on the wooden floor, the bar behind them", "木のフロアで踊るペアたちと奥のバーカウンター"),
 	bar: photo("room-bar-counter", 1799, 1198, "The bar counter, warmly lit", "暖かな照明のバーカウンター"),
-	lenny: photo("lenny-mio-w-osaka", 1440, 1788, "Lenny and Mio in a dance hold at W Osaka", "W大阪でホールドを組むレニーとミオ"),
 	mio: photo("mio-grand-piano", 1333, 1777, "Mio playing the grand piano", "グランドピアノを弾くミオ"),
 	samba: photo("stage-samba-show", 1279, 1600, "The samba show at the 24th anniversary party", "24周年パーティーのサンバショー"),
 	wOsaka: photo("hotel-w-osaka-night", 2000, 1500, "The Living Room at W Osaka full of dancing couples", "大勢のペアが踊るW大阪のリビングルーム"),
