@@ -117,9 +117,14 @@ export function HireSlideshow({ lang, photos, label, className, viewTransition =
 									// The box is a size container, so the photo inside can be sized from it (see the `<img>`).
 									className={cn("relative block aspect-[4/3] max-h-[max(16rem,calc(100svh-5rem))] w-full [container-type:size] sm:max-h-[max(18rem,calc(100svh-12rem))]", insetFocus)}
 								>
-									{({ imageRef }) => (
+									{({ imageRef, morphRef }) => (
 										<img
-											ref={imageRef}
+											// The viewer grows the photo out of this element and shrinks it back into it (`morphRef`). Left
+											// to itself it aims at the whole button, which is wider than the photo on a low window.
+											ref={(node) => {
+												imageRef(node);
+												morphRef(node);
+											}}
 											src={photo.src}
 											{...sizedPhoto(photo.src, "(min-width: 1060px) 1020px, 100vw")}
 											width={photo.width}
