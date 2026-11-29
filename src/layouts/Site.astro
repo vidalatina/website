@@ -83,9 +83,10 @@ const brand = getBranding();
 const editing = !!Astro.locals.user && Astro.cookies.get("emdash-edit-mode")?.value === "true";
 const entriesJson = editing ? JSON.stringify(getEntryIds(lang)).replace(/</g, "\\u003c") : "{}";
 const photosJson = editing ? JSON.stringify(getPhotoEntries()).replace(/</g, "\\u003c") : "{}";
-const pendingRefs = editing
-	? getPendingEntries(lang).map((e) => JSON.stringify({ collection: e.collection, id: e.id, status: "published", hasDraft: true }))
-	: [];
+// The entries with an unpublished edit. The script below offers to publish only those whose texts this
+// page shows: the toolbar's Publish publishes every entry it is told of, so telling it of all of them
+// would publish other pages' drafts too.
+const pendingJson = editing ? JSON.stringify(getPendingEntries(lang)).replace(/</g, "\\u003c") : "[]";
 // In edit mode every text ends with an invisible mark, a number into this list (see content/marks.ts).
 const marksJson = editing ? JSON.stringify(getMarkDefs(lang)).replace(/</g, "\\u003c") : "";
 ---
@@ -210,8 +211,7 @@ const marksJson = editing ? JSON.stringify(getMarkDefs(lang)).replace(/</g, "\\u
 							border-radius: revert-layer !important;
 						}
 					</style>
-					{/* An entry with an unpublished edit, so the toolbar offers to publish it after a reload too. */}
-					{pendingRefs.map((ref) => <span hidden data-emdash-ref={ref} />)}
+					<script type="application/json" id="vl-pending" set:html={pendingJson} />
 					<script type="application/json" id="vl-marks" set:html={marksJson} />
 					<script type="application/json" id="vl-entries" set:html={entriesJson} />
 					<script type="application/json" id="vl-photos" set:html={photosJson} />
@@ -341,6 +341,38 @@ const marksJson = editing ? JSON.stringify(getMarkDefs(lang)).replace(/</g, "\\u
 								});
 								found.forEach(function (numbers, el) {
 									if (numbers.length === 1) offer(el, defs[numbers[0]]);
+									numbers.forEach(function (n) {
+										if (defs[n]) shown.add(defs[n].collection + "/" + defs[n].id);
+									});
+								});
+								document.querySelectorAll("[data-emdash-ref]").forEach(function (el) {
+									try {
+										var ref = JSON.parse(el.getAttribute("data-emdash-ref") || "{}");
+										if (ref.collection && ref.id) shown.add(ref.collection + "/" + ref.id);
+									} catch (e) {}
+								});
+								offerPublish();
+							}
+							// The toolbar's Publish publishes every entry it is told has an unpublished edit. It is told
+							// only of the entries this page shows a text of, so publishing here leaves other pages' drafts
+							// alone. A hidden element is read when the toolbar starts; the event reaches it after that, for
+							// a text a component in the browser shows later.
+							var pending = JSON.parse((document.getElementById("vl-pending") || {}).textContent || "[]");
+							var shown = new Set();
+							var offered = new Set();
+							function offerPublish() {
+								pending.forEach(function (entry) {
+									var key = entry.collection + "/" + entry.id;
+									if (offered.has(key) || !shown.has(key)) return;
+									offered.add(key);
+									var ref = document.createElement("span");
+									ref.hidden = true;
+									ref.setAttribute(
+										"data-emdash-ref",
+										JSON.stringify({ collection: entry.collection, id: entry.id, status: "published", hasDraft: true }),
+									);
+									document.body.appendChild(ref);
+									document.dispatchEvent(new CustomEvent("emdash:content-changed", { detail: { collection: entry.collection, id: entry.id } }));
 								});
 							}
 							mark();
