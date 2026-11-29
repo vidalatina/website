@@ -590,30 +590,16 @@ export const monthCalendars: Record<string, string> = {
 
 /** Which photos to use where. */
 export const photoRoles: {
-	hero: string;
-	heroPortrait: string;
 	heroPainting: string;
 	partyNight: string;
 	roomView: string;
-	floor: string[];
-	lesson: string[];
 	room: string[];
-	stage: string[];
-	hotel: string[];
-	rooftop?: string;
 	about: string[];
 } = {
-	hero: "lenny-mio-salsa-studio",
-	heroPortrait: "lenny-mio-bachata-red-curtain",
 	heroPainting: "hero-painting",
 	partyNight: "party-night-floor",
 	roomView: "room-stage-view",
-	floor: ["floor-social-bar", "floor-social-couples", "floor-w-osaka-couples", "floor-moxy-honmachi"],
-	lesson: ["lesson-rueda-circle", "lesson-mio-teaching"],
 	room: ["room-stage-red-curtain", "room-stage-piano-concert", "room-bar-counter", "mio-grand-piano"],
-	stage: ["stage-latin-flamenco-band", "stage-samba-show", "stage-dance-show-floor"],
-	hotel: ["hotel-w-osaka-night", "hotel-moxy-dancers"],
-	rooftop: "rooftop-sunset",
 	about: ["lenny-mio-w-osaka", "lenny-mio-moxy"],
 };
 
