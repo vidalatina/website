@@ -131,6 +131,21 @@ describe("GroupPrices", () => {
 		expect(plainCard.firstElementChild?.tagName).toBe("H3");
 	});
 
+	test("a line break typed into a night's note shows as a second line", async () => {
+		await page.viewport(390, 844);
+		const twoLines: GroupPriceGroup = {
+			...(groupRows[1] as GroupPriceGroup),
+			note: { ja: "19:00 ズーク、20:00 サルサ\n19:00 ズーク、20:00 バチャータ", en: "Zouk and salsa\nZouk and bachata" },
+		};
+		const oneLine: GroupPriceGroup = { ...twoLines, id: "one-line", note: { ja: "ズークとサルサ", en: "Zouk and salsa" } };
+		const screen = await render(<GroupPrices lang="en" rows={[twoLines, oneLine]} note={groupNote} />);
+		const [broken, single] = screen.getByText(/^Zouk and salsa/).elements() as HTMLElement[];
+		expect(broken?.textContent).toBe("Zouk and salsa\nZouk and bachata");
+		const lineHeight = Number.parseFloat(getComputedStyle(broken as HTMLElement).lineHeight);
+		expect(Math.round((broken?.getBoundingClientRect().height ?? 0) / lineHeight)).toBe(2);
+		expect(Math.round((single?.getBoundingClientRect().height ?? 0) / lineHeight)).toBe(1);
+	});
+
 	test("screenshots", async () => {
 		await screenshots("group-prices-poster", (lang) => (
 			<div className="shell">

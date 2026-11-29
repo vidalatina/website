@@ -25,7 +25,7 @@ export interface GroupPriceGroup {
 	name?: L10n;
 	/** Where it is, when not at the studio. */
 	venue?: L10n;
-	/** A line about the night, such as which weeks have which class. */
+	/** A line about the night, such as which weeks have which class. A line break in it shows as one. */
 	note?: L10n;
 	/** The night's flyer, under its name and note, above its hours. */
 	poster?: Photo;
@@ -83,7 +83,8 @@ export function GroupPrices({ lang, rows, note, caption, className }: GroupPrice
 							{group.venue ? (
 								<p className="text-muted-foreground m-0 mt-0.5 text-[14.5px] font-bold">{t(group.venue, lang)}</p>
 							) : null}
-							{group.note ? <p className="m-0 mt-2 text-[15px] leading-[1.6] font-bold">{t(group.note, lang)}</p> : null}
+							{/* A line break the editor types into the note shows as one. */}
+							{group.note ? <p className="m-0 mt-2 text-[15px] leading-[1.6] font-bold whitespace-pre-line">{t(group.note, lang)}</p> : null}
 							{/* The night's flyer sits under its words, above its hours and prices. It opens full size like the
 							    events' flyers: the page must start this component in the browser (`client:visible`). */}
 							{group.poster ? <Poster photo={group.poster} lang={lang} className="mt-3.5 mb-2.5" /> : null}

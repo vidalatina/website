@@ -1117,7 +1117,7 @@
 				{
 					"slug": "group_prices_tuesday_note",
 					"label": "Group prices › Tuesday › Note",
-					"type": "string",
+					"type": "text",
 					"searchable": true
 				},
 				{
@@ -1129,7 +1129,7 @@
 				{
 					"slug": "group_prices_wednesday_note",
 					"label": "Group prices › Wednesday › Note",
-					"type": "string",
+					"type": "text",
 					"searchable": true
 				},
 				{
@@ -1141,7 +1141,7 @@
 				{
 					"slug": "group_prices_thursday_note",
 					"label": "Group prices › Thursday › Note",
-					"type": "string",
+					"type": "text",
 					"searchable": true
 				},
 				{
@@ -1153,7 +1153,7 @@
 				{
 					"slug": "group_prices_friday_note",
 					"label": "Group prices › Friday › Note",
-					"type": "string",
+					"type": "text",
 					"searchable": true
 				},
 				{
@@ -1183,7 +1183,7 @@
 				{
 					"slug": "group_prices_w_osaka_note",
 					"label": "Group prices › W osaka › Note",
-					"type": "string",
+					"type": "text",
 					"searchable": true
 				},
 				{

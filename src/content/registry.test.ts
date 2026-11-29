@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "vitest";
 import { markOf, stripMarks } from "@/content/marks";
-import { applyContent, applySocial, type Marker, pages, registry, type SavedContent } from "@/content/registry";
+import { applyContent, applySocial, isLongText, type Marker, pages, registry, type SavedContent } from "@/content/registry";
 import { copy } from "@/data/copy";
 import { faq } from "@/data/faq";
 import { groupPrices, hireEquipment, partyPackage, tiers } from "@/data/prices";
@@ -24,6 +24,17 @@ describe("registry", () => {
 			expect(pages, leaf.key).toContain(leaf.page);
 			expect(leaf.place, leaf.key).not.toBe("");
 		}
+	});
+
+	test("a class night's note gets a box of several lines, so an editor can break it, and keeps its field name", () => {
+		for (const night of ["wednesday", "thursday"]) {
+			const leaf = registry.texts.find((text) => text.key === `prices.groupPrices.${night}.note`);
+			expect(leaf?.field).toBe(`group_prices_${night}_note`);
+			expect(leaf && isLongText(leaf), night).toBe(true);
+		}
+		// A short text elsewhere stays one line.
+		const day = registry.texts.find((text) => text.key === "prices.groupPrices.wednesday.day");
+		expect(day && isLongText(day)).toBe(false);
 	});
 
 	test("every page text and list is a field of its page's form", () => {

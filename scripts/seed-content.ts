@@ -12,7 +12,7 @@
  * the same way: each row holds both languages, so the two entries of a page cannot drift apart.
  */
 import { readFileSync, writeFileSync } from "node:fs";
-import { pages, registry, slugOf } from "../src/content/registry";
+import { isLongText, pages, registry, slugOf } from "../src/content/registry";
 import { startingEvents as events } from "../src/data/events";
 import { faq } from "../src/data/faq";
 import { site } from "../src/data/site";
@@ -328,8 +328,6 @@ const faqCollection = {
 	],
 };
 
-const isLong = (text: { ja: string; en: string }) => text.ja.length > 40 || text.en.length > 80 || /\n/.test(text.ja + text.en);
-
 /** One form per page: its texts and lists as fields, in the order the code holds them. */
 const pageCollections = registry.forms.map((form, index) => ({
 	slug: form.collection,
@@ -371,7 +369,7 @@ const pageCollections = registry.forms.map((form, index) => ({
 						}),
 					},
 				}
-			: { slug: leaf.field, label: leaf.place, type: isLong(leaf.initial) ? "text" : "string", searchable: true },
+			: { slug: leaf.field, label: leaf.place, type: isLongText(leaf) ? "text" : "string", searchable: true },
 	),
 }));
 

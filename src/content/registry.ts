@@ -191,6 +191,17 @@ const fieldName = (key: string) => {
 
 const isLong = (text: L10n) => text.ja.length > 40 || text.en.length > 80 || /\n/.test(text.ja + text.en);
 
+/**
+ * Texts whose box in the dashboard has several lines although the wording in code fits on one, so an editor
+ * can break them: the note under a class night (the studio wants Wednesday's and Thursday's on two lines).
+ * Their field keeps its name; only its box changes.
+ */
+const multiline = [/^prices\.groupPrices\.[^.]+\.note$/];
+
+/** Whether a page text gets a box of several lines (a `text` field) rather than one line (`string`). */
+export const isLongText = (leaf: Pick<TextLeaf, "key" | "initial">) =>
+	isLong(leaf.initial) || multiline.some((pattern) => pattern.test(leaf.key));
+
 /** The names of the class nights come from the weekly schedule, and the room's floor is shown without a label. */
 const unshown = new Set([
 	"prices.groupPrices.wednesday.title",
