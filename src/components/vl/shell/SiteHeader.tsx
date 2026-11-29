@@ -31,6 +31,50 @@ export function LogoMark({ className }: { className?: string }) {
 
 const other = (lang: Lang): Lang => (lang === "ja" ? "en" : "ja");
 
+const iconProps = {
+	viewBox: "0 0 24 24",
+	fill: "none",
+	stroke: "currentColor",
+	strokeWidth: 2,
+	strokeLinecap: "round",
+	strokeLinejoin: "round",
+	"aria-hidden": true,
+	className: "size-5",
+} as const;
+
+/**
+ * Switches between the light and the dark look. The header is plain HTML, not run in the browser: the layout's
+ * head script (lib/theme.js) handles the press. Which icon and name show comes from CSS (`dark:`), so they
+ * are right before any script runs: a moon to go dark on the light page, a sun to go light on the dark one.
+ */
+export function ThemeToggle({ lang }: { lang: Lang }) {
+	const s = strings[lang];
+	return (
+		<button
+			type="button"
+			data-vl-theme-toggle=""
+			className={cn(
+				"text-on-wine border-on-wine/35 hover:border-gold-soft hover:text-gold-soft grid size-11 flex-none cursor-pointer place-items-center rounded-full border-[1.5px] transition-colors duration-150 motion-reduce:transition-none",
+				goldFocus,
+			)}
+		>
+			<span className="grid place-items-center dark:hidden">
+				<svg {...iconProps}>
+					<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
+				</svg>
+				<span className="sr-only">{s.toDark}</span>
+			</span>
+			<span className="hidden place-items-center dark:grid">
+				<svg {...iconProps}>
+					<circle cx="12" cy="12" r="4" />
+					<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+				</svg>
+				<span className="sr-only">{s.toLight}</span>
+			</span>
+		</button>
+	);
+}
+
 /**
  * The burgundy band of the mockup: the wordmark, "EST. 2002", the language button and a row of pill links
  * with the current page in gold. On a phone the pills wrap onto several rows, as in the mockup; there the
@@ -73,6 +117,7 @@ export function SiteHeader({ lang, currentPath, altHref }: { lang: Lang; current
 								{s.switchParen}
 							</span>
 						</a>
+						<ThemeToggle lang={lang} />
 					</div>
 				</div>
 				<nav aria-label={s.primaryNav} className="mt-3">

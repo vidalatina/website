@@ -14,6 +14,7 @@ import { href } from "@/lib/format";
 import { sharePicture, studioData } from "@/lib/structured-data";
 import "../styles/global.css";
 import fontsHref from "../styles/fonts.css?url";
+import themeScript from "../lib/theme.js?raw";
 import bodyLatin from "@fontsource/zen-kaku-gothic-new/files/zen-kaku-gothic-new-latin-400-normal.woff2?url";
 import headingLatin from "@fontsource/shippori-mincho-b1/files/shippori-mincho-b1-latin-700-normal.woff2?url";
 
@@ -98,6 +99,9 @@ const marksJson = editing ? JSON.stringify(getMarkDefs(lang)).replace(/</g, "\\u
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<meta name="theme-color" content="#660033" />
 		<meta name="color-scheme" content="light dark" />
+		{/* The visitor's light or dark choice, on <html> before anything is drawn; kept through page swaps. Every
+		    visitor gets the same stored page, so this is decided in the browser only (lib/theme.js). */}
+		<script is:inline set:html={themeScript} />
 		<title>{fullTitle}</title>
 		{/* Preview deployments on workers.dev stay out of search results. */}
 		{noindex || missing || Astro.url.hostname.endsWith(".workers.dev") ? <meta name="robots" content="noindex, nofollow" /> : null}

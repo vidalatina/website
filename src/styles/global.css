@@ -12,8 +12,30 @@
 @import "shadcn/tailwind.css";
 /* The fonts are in fonts.css, which the layout loads without holding up a first visit. */
 
-/* Light by default, dark when the device asks for it, as in Lenny's mockup. */
-@custom-variant dark (@media (prefers-color-scheme: dark));
+/* Light by default and dark when the device asks for it, as in Lenny's mockup, unless the visitor picked one
+   with the header's theme button: the layout's head script then sets data-theme="light" or "dark" on <html>.
+   `dark` (and its opposite, `light`) follow that rule everywhere: in utilities, and through `@variant dark`
+   in this file. Nothing here may use the media query on its own. */
+@custom-variant dark {
+    &:where([data-theme="dark"], [data-theme="dark"] *) {
+        @slot;
+    }
+    @media (prefers-color-scheme: dark) {
+        &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+            @slot;
+        }
+    }
+}
+@custom-variant light {
+    &:where([data-theme="light"], [data-theme="light"] *) {
+        @slot;
+    }
+    @media not (prefers-color-scheme: dark) {
+        &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+            @slot;
+        }
+    }
+}
 
 @theme inline {
     --font-heading: var(--font-sans);
@@ -136,8 +158,9 @@
     --style-show: var(--wine);
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
+/* The dark page: the device asks for it, or the visitor chose it. */
+:root {
+    @variant dark {
         color-scheme: dark;
         --background: #221114;
         --foreground: #f6ead6;
@@ -193,8 +216,8 @@
 
 /* On the light page a cream panel is burgundy: the same, except `cream` and `background` keep their roles. */
 @layer base {
-@media (prefers-color-scheme: light) {
-    .bg-cream {
+.bg-cream {
+    @variant light {
         color: var(--foreground);
         --foreground: var(--on-wine);
         --muted-foreground: #e3cdb4;
@@ -303,8 +326,8 @@
     text-wrap: balance;
     margin-top: 1.5em;
   }
-  @media (prefers-color-scheme: dark) {
-    .vl-prose :is(h2, h3, h4) {
+  .vl-prose :is(h2, h3, h4) {
+    @variant dark {
       color: var(--gold-soft);
     }
   }
