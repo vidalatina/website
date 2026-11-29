@@ -25,23 +25,25 @@ type TableRow = Record<string, unknown> & { slug: string | null; locale: string;
 interface Pending {
 	id: string;
 	data: string;
+	draft_at: string;
 }
 
 const publishedSql = (collection: string) => `SELECT * FROM "ec_${collection}" WHERE status = 'published' AND deleted_at IS NULL`;
 const pendingSql = (collection: string) =>
-	`SELECT e.id AS id, r.data AS data FROM "ec_${collection}" e JOIN revisions r ON r.id = e.draft_revision_id
+	`SELECT e.id AS id, r.data AS data, r.created_at AS draft_at FROM "ec_${collection}" e JOIN revisions r ON r.id = e.draft_revision_id
 	 WHERE e.status = 'published' AND e.deleted_at IS NULL
 	 AND (e.live_revision_id IS NULL OR e.draft_revision_id != e.live_revision_id)`;
 
 /** A table's rows as the site reads them, with the unpublished edits laid over them when there are any. */
 function toRows(results: TableRow[], pending: Pending[] = []): Row[] {
-	const edits = new Map(pending.map((row) => [row.id, row.data]));
+	const edits = new Map(pending.map((row) => [row.id, row]));
 	return results.map((found) => {
 		const row: Row = { ...found, translationGroup: found.translation_group ?? String(found.id) };
 		const edit = edits.get(String(row.id));
 		if (!edit) return row;
 		try {
-			return { ...row, ...(JSON.parse(edit) as Record<string, unknown>), hasDraft: true };
+			// The published values stay beside the draft, so a list can tell whether the draft changed it.
+			return { ...row, ...(JSON.parse(edit.data) as Record<string, unknown>), hasDraft: true, draftAt: edit.draft_at, published: found };
 		} catch {
 			return row;
 		}
@@ -123,6 +125,9 @@ const parsed = (value: unknown): unknown => {
 		return undefined;
 	}
 };
+
+/** Whether two stored values hold the same list: a draft holds it parsed, a table row as text. */
+const same = (a: unknown, b: unknown) => JSON.stringify(parsed(a) ?? null) === JSON.stringify(parsed(b) ?? null);
 
 /** The two languages of a text kept as two fields: `question_ja` and `question_en`. */
 const both = (row: Row, field: string): SavedText => ({ ja: text(row[`${field}_ja`]), en: text(row[`${field}_en`]) });
@@ -439,12 +444,19 @@ async function load(drafts: boolean) {
 		pageRows[form.collection] = list;
 		const ja = list.find((row) => row.locale === "ja");
 		const en = list.find((row) => row.locale === "en");
-		// A list is one value shared by both entries. An edit not published yet sits on the entry it was made in.
-		const shared = [ja, en].find((row) => row?.hasDraft) ?? ja ?? en;
-		if (!shared) return;
+		// A list is one value shared by both entries. An edit not published yet sits on the entry it was made
+		// in, and the other entry's draft can still hold the old list: take the copy whose draft changed it,
+		// the newest if both did.
+		const listFrom = (field: string) =>
+			[ja, en]
+				.filter((row): row is Row => !!row?.hasDraft && same(row[field], (row.published as Row | undefined)?.[field]) === false)
+				.sort((a, b) => String(b.draftAt ?? "").localeCompare(String(a.draftAt ?? "")))[0] ??
+			ja ??
+			en;
+		if (!ja && !en) return;
 		for (const leaf of form.fields) {
 			if ("columns" in leaf) {
-				if (saved.lists) saved.lists[leaf.key] = parsed(shared[leaf.field]);
+				if (saved.lists) saved.lists[leaf.key] = parsed(listFrom(leaf.field)?.[leaf.field]);
 			} else {
 				saved.texts[leaf.key] = { ja: text(ja?.[leaf.field]), en: text(en?.[leaf.field]) };
 			}
