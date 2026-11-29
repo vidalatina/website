@@ -86,6 +86,13 @@ describe("registry", () => {
 		expect(schedule?.fields.slice(firstPrice).every((leaf) => leaf.key.startsWith("prices."))).toBe(true);
 	});
 
+	test("the Venue Hire form is named after the page, and keeps its collection", () => {
+		const form = registry.forms.find((entry) => entry.page === "rental");
+		expect(form?.label).toBe("Venue hire");
+		expect(form?.collection).toBe("page_rental");
+		expect(form?.slug).toBe("venue-hire");
+	});
+
 	test("every page text and list is a field of its page's form", () => {
 		const placed = registry.forms.flatMap((form) => form.fields);
 		expect(placed).toHaveLength(registry.texts.length + registry.lists.length);

@@ -293,7 +293,7 @@ const pricesCollection = {
 	label: "Prices",
 	labelSingular: "Price",
 	description:
-		"サイトに表示する料金です。文章の中に書かれた金額は Page texts と FAQ で直してください。 / The prices shown on the site. Amounts written inside sentences are changed under Page texts and FAQ. One entry per price, with a Japanese and an English field for each text: fill both. Do not add or remove entries: the pages pick each price by its slug.",
+		"サイトに表示する料金です。文章の中に書かれた金額は Pages と FAQ で直してください。 / The prices shown on the site. Amounts written inside sentences are changed under Pages and FAQ. One entry per price, with a Japanese and an English field for each text: fill both. Do not add or remove entries: the pages pick each price by its slug.",
 	icon: "currency-jpy",
 	supports: ["drafts", "revisions", "search"],
 	titleField: "name_ja",

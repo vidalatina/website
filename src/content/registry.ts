@@ -176,7 +176,7 @@ const formNames: Record<Page, { slug: string; label: string }> = {
 	schedule: { slug: "schedule", label: "Schedule" },
 	lessons: { slug: "lessons", label: "Lessons" },
 	events: { slug: "events", label: "Events page" },
-	rental: { slug: "venue-hire", label: "Rental" },
+	rental: { slug: "venue-hire", label: "Venue hire" },
 	about: { slug: "about", label: "About" },
 	access: { slug: "access", label: "Access" },
 	"first-time": { slug: "first-time", label: "First time" },
