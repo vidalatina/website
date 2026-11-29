@@ -375,6 +375,30 @@ export const photos: Photo[] = [
 			en: "A Yamaha speaker hung from the ceiling, next to the red curtain and the party lights.",
 		},
 	},
+
+	// The room in use, for the venue hire slideshow: sent by Lenny, 29 Nov 2026
+	{
+		// venue-new-party-crowd-2024-10-19.heic, taken 19 October 2024
+		id: "room-party-crowd",
+		src: "/photos/room-party-crowd.jpg",
+		width: 2400,
+		height: 1800,
+		alt: {
+			ja: "色とりどりのライトの下、踊ったり話したりする人でいっぱいの店内。壁沿いに緑のLEDが光り、奥にはボトルの並ぶバーが見えます。",
+			en: "The room full of people dancing and talking under coloured lights, with green LED strips along the walls and the bar and its bottles at the back.",
+		},
+	},
+	{
+		// venue-new-dinner-concert-2024-11-12.heic, taken 12 November 2024
+		id: "room-dinner-concert",
+		src: "/photos/room-dinner-concert.jpg",
+		width: 2400,
+		height: 1800,
+		alt: {
+			ja: "木のテーブルと赤いベルベットの椅子で食事を楽しむお客さん。奥の赤いステージカーテンの前には、ドラムやマイク、譜面台などバンドの楽器が並んでいます。",
+			en: "Guests eating at wooden tables on red velvet chairs, with a band's drums, microphones and music stands set up in front of the red stage curtain.",
+		},
+	},
 	{
 		// VLNewWebsite media-generation-instructors-photo-club-backgro-0-….WEBP, the portrait in Lenny's mockup
 		id: "lenny-mio-club",
@@ -399,6 +423,8 @@ export const hireSlideshow: string[] = [
 	"room-dressing-room",
 	"room-sound-desk",
 	"room-speaker",
+	"room-dinner-concert",
+	"room-party-crowd",
 	"stage-dance-show-floor",
 ];
 

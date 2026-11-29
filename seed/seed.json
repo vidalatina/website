@@ -4930,6 +4930,30 @@
 				}
 			},
 			{
+				"id": "photo-photos-room-party-crowd",
+				"slug": "photos-room-party-crowd",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Room party crowd",
+					"alt_ja": "色とりどりのライトの下、踊ったり話したりする人でいっぱいの店内。壁沿いに緑のLEDが光り、奥にはボトルの並ぶバーが見えます。",
+					"alt_en": "The room full of people dancing and talking under coloured lights, with green LED strips along the walls and the bar and its bottles at the back.",
+					"key": "photos.room-party-crowd"
+				}
+			},
+			{
+				"id": "photo-photos-room-dinner-concert",
+				"slug": "photos-room-dinner-concert",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Room dinner concert",
+					"alt_ja": "木のテーブルと赤いベルベットの椅子で食事を楽しむお客さん。奥の赤いステージカーテンの前には、ドラムやマイク、譜面台などバンドの楽器が並んでいます。",
+					"alt_en": "Guests eating at wooden tables on red velvet chairs, with a band's drums, microphones and music stands set up in front of the red stage curtain.",
+					"key": "photos.room-dinner-concert"
+				}
+			},
+			{
 				"id": "photo-photos-lenny-mio-club",
 				"slug": "photos-lenny-mio-club",
 				"locale": "ja",

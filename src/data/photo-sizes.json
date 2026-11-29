@@ -130,6 +130,13 @@
 		1200,
 		1600
 	],
+	"/photos/room-dinner-concert.jpg": [
+		480,
+		800,
+		1200,
+		1600,
+		2400
+	],
 	"/photos/room-dressing-room.jpg": [
 		480,
 		800,
@@ -141,6 +148,13 @@
 		800,
 		1200,
 		1600
+	],
+	"/photos/room-party-crowd.jpg": [
+		480,
+		800,
+		1200,
+		1600,
+		2400
 	],
 	"/photos/room-piano-view.jpg": [
 		480,
