@@ -1,5 +1,5 @@
 import type { DanceStyle, Lang } from "@/data/types";
-import { dayOfMonth, formatYen, parseDay, weekday } from "@/lib/format";
+import { formatYen } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 const styleNames: Record<DanceStyle, Record<Lang, string>> = {
@@ -46,40 +46,6 @@ export function StyleTag({
 			<StyleDot style={style} />
 			{styleName(style, lang)}
 		</span>
-	);
-}
-
-const dateSizes = {
-	sm: { num: "text-3xl", day: "text-xs" },
-	md: { num: "text-5xl", day: "text-sm" },
-	lg: { num: "text-7xl sm:text-8xl", day: "text-base" },
-	xl: { num: "text-[5.5rem] sm:text-[9rem] lg:text-[12rem]", day: "text-lg sm:text-2xl" },
-} as const;
-
-/**
- * The site's signature: a date set like a concert poster, "11.27" with the
- * weekday small beside it. Renders a <time> so it reads correctly aloud.
- */
-export function DateMark({
-	date,
-	lang,
-	size = "md",
-	className,
-}: {
-	date: string;
-	lang: Lang;
-	size?: keyof typeof dateSizes;
-	className?: string;
-}) {
-	const month = parseDay(date).getUTCMonth() + 1;
-	const s = dateSizes[size];
-	return (
-		<time dateTime={date} className={cn("inline-flex items-baseline gap-[0.18em] leading-none", className)}>
-			<span className={cn("font-display tabular-nums", s.num, "leading-[0.85]")}>
-				{month}.{dayOfMonth(date)}
-			</span>
-			<span className={cn("text-muted-foreground font-medium", s.day)}>{weekday(date, lang)}</span>
-		</time>
 	);
 }
 

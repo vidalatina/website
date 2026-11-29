@@ -164,46 +164,6 @@ export const wNight: VLEvent = {
 	booking: "recommended",
 };
 
-export const jazzLounge: VLEvent = {
-	slug: "2026-12-19-jazz-book-lounge",
-	title: { ja: "Jazz Book Lounge Vol.1", en: "Jazz Book Lounge Vol. 1" },
-	date: "2026-12-19",
-	venue: "studio",
-	styles: ["social"],
-	kind: "party",
-	summary: {
-		ja: "ジャズDJの音楽を聴きながら、好きな本を読む夜。そのあとは深夜まで交流タイムです。",
-		en: "A reading lounge with a jazz DJ, then social time until midnight.",
-	},
-	body: { ja: "", en: "" },
-	slots: [
-		{ start: "18:00", end: "22:00", label: { ja: "リーディングラウンジ", en: "Reading lounge" }, kind: "other" },
-		{ start: "22:00", end: "24:00", label: { ja: "交流タイム", en: "Social time" }, kind: "party" },
-	],
-	prices: [
-		{ id: "advance", label: { ja: "予約", en: "Booked" }, amount: 2000 },
-		{ id: "door", label: { ja: "当日", en: "At the door" }, amount: 2500 },
-	],
-	booking: "recommended",
-};
-
-export const gozalo: VLEvent = {
-	slug: "2026-12-26-gozalo",
-	title: { ja: "Gozalo ラテン＆フラメンコ・トリオ", en: "Gozalo, Latin and flamenco trio" },
-	date: "2026-12-26",
-	venue: "studio",
-	styles: ["show"],
-	kind: "concert",
-	summary: { ja: "ラテンとフラメンコのトリオのライブ。", en: "A Latin and flamenco trio, live." },
-	body: { ja: "", en: "" },
-	slots: [
-		{ start: "18:30", label: { ja: "開場", en: "Doors open" }, kind: "doors" },
-		{ start: "19:00", label: { ja: "開演", en: "Start" }, kind: "show" },
-	],
-	prices: [{ id: "cover", label: { ja: "チャージ", en: "Cover" }, amount: 3000 }],
-	booking: "recommended",
-};
-
 export const hotelNights: HotelNightItem[] = [
 	{
 		id: "w-osaka",

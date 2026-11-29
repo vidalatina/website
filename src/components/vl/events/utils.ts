@@ -1,4 +1,4 @@
-import type { Lang, PriceTier, Slot } from "@/data/types";
+import type { Lang, Slot } from "@/data/types";
 import { s } from "./strings";
 
 /** A night runs past midnight: "00:30" comes after "23:00", until six in the morning. */
@@ -27,13 +27,6 @@ export const timesLine = (slots: Slot[], lang: Lang) => {
 	if (start && end) return `${start}–${end}`;
 	if (start) return lang === "ja" ? `${start}〜` : `${str.from} ${start}`;
 	return "";
-};
-
-export const lowestPrice = (prices: PriceTier[]) => {
-	const open = prices.filter((tier) => !tier.soldOut);
-	const pool = open.length ? open : prices;
-	if (!pool.length) return undefined;
-	return Math.min(...pool.map((tier) => tier.amount));
 };
 
 export const paragraphs = (text: string) =>

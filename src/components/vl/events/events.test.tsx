@@ -5,7 +5,6 @@ import { featuredBanners, splitFeatured, startingEvents, upcomingEvents } from "
 import { getPhoto } from "@/data/photos";
 import { venues as siteVenues } from "@/data/site";
 import type { Lang } from "@/data/types";
-import { EventCard } from "./EventCard";
 import { EventDetail } from "./EventDetail";
 import {
 	contact,
@@ -64,52 +63,6 @@ async function screenshots(name: string, ui: (lang: Lang) => React.ReactNode) {
 		}
 	}
 }
-
-describe("EventCard", () => {
-	test("the whole card is one link, named by its date and title", async () => {
-		const screen = await render(
-			<ul>
-				<li>
-					<EventCard event={palatchi} lang="en" venue={studio} photo={flyer} href="/en/events/palatchi" />
-				</li>
-			</ul>,
-		);
-		const links = screen.getByRole("link").elements();
-		expect(links).toHaveLength(1);
-		const link = screen.getByRole("link", { name: "11.27 Fri Gabriel Palatchi, solo piano" });
-		await expect.element(link).toHaveAttribute("href", "/en/events/palatchi");
-		await expect.element(link).toHaveAccessibleDescription(/Doors 19:00, start 20:00/);
-		await expect.element(screen.getByText("from ¥4,000")).toBeVisible();
-
-		await userEvent.tab();
-		await expect.element(link).toHaveFocus();
-		expect(getComputedStyle(link.element()).outlineStyle).toBe("solid");
-	});
-
-	test("flags booking and capacity, in Japanese too", async () => {
-		const screen = await render(<EventCard event={ikigai} lang="ja" venue={studio} href="/events/ikigai" />);
-		await expect.element(screen.getByText("要予約")).toBeVisible();
-		await expect.element(screen.getByText("20名様まで")).toBeVisible();
-		await expect.element(screen.getByText("開場 17:00　開演 18:00")).toBeVisible();
-		await expect.element(screen.getByText("¥3,500")).toBeVisible();
-	});
-
-	test("screenshots", async () => {
-		await screenshots("event-card", (lang) => (
-			<ul className="divide-border max-w-5xl divide-y">
-				<li>
-					<EventCard event={palatchi} lang={lang} venue={studio} photo={flyer} href="#" />
-				</li>
-				<li>
-					<EventCard event={ikigai} lang={lang} venue={studio} href="#" />
-				</li>
-				<li>
-					<EventCard event={wNight} lang={lang} venue={venues["w-osaka"]} href="#" />
-				</li>
-			</ul>
-		));
-	});
-});
 
 describe("TicketPanel", () => {
 	test("with no payment link, offers one reserve-by-message action plus email and phone", async () => {
