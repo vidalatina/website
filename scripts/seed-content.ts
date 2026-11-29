@@ -12,6 +12,7 @@
  * the same way: each row holds both languages, so the two entries of a page cannot drift apart.
  */
 import { readFileSync, writeFileSync } from "node:fs";
+import { fieldLabel } from "../src/content/labels";
 import { isLongText, pages, registry, rowsOf, slugOf } from "../src/content/registry";
 import { startingEvents as events } from "../src/data/events";
 import { faq } from "../src/data/faq";
@@ -350,7 +351,7 @@ const pageCollections = registry.forms.map((form, index) => ({
 		"columns" in leaf
 			? {
 					slug: leaf.field,
-					label: `${leaf.place}(日本語と英語 / both languages)`,
+					label: `${leaf.label.ja}(日英共通) / ${leaf.label.en} (both languages)`,
 					type: "json",
 					widget: "field-kit:list",
 					// One list for both entries of the page: each row holds the two languages.
@@ -361,17 +362,17 @@ const pageCollections = registry.forms.map((form, index) => ({
 						fields: leaf.columns.flatMap((column) => {
 							const input = { type: column.long ? "textarea" : "text", ...(column.long ? { rows: 3 } : {}) };
 							return column.shared
-								? [{ key: column.key, label: column.label, type: "text" }]
+								? [{ key: column.key, label: fieldLabel(column.label), type: "text" }]
 								: [
-										{ key: `${column.key}_ja`, label: `${column.label}(日本語)`, ...input },
-										{ key: `${column.key}_en`, label: `${column.label} (English)`, ...input },
+										{ key: `${column.key}_ja`, label: `${column.label.ja}(日本語) / ${column.label.en} (Japanese)`, ...input },
+										{ key: `${column.key}_en`, label: `${column.label.ja}(英語) / ${column.label.en} (English)`, ...input },
 									];
 						}),
 					},
 				}
 			: {
 					slug: leaf.field,
-					label: leaf.place,
+					label: fieldLabel(leaf.label),
 					searchable: true,
 					// A box as tall as the starting wording needs (EmDash's own default is ten lines).
 					...(isLongText(leaf) ? { type: "text", options: { rows: rowsOf(leaf.initial) } } : { type: "string" }),

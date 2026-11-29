@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test } from "vitest";
 import { markOf, stripMarks } from "@/content/marks";
+import { isNamed } from "@/content/labels";
 import { applyContent, applySocial, isLongText, type Marker, pages, registry, rowsOf, type SavedContent } from "@/content/registry";
 import { copy } from "@/data/copy";
 import { faq } from "@/data/faq";
@@ -43,6 +44,25 @@ describe("registry", () => {
 		const history = registry.texts.find((text) => text.key === "copy.about.history");
 		expect(history && rowsOf(history.initial)).toBe(8);
 		expect(rowsOf({ ja: "一行目\n二行目\n三行目", en: "One\nTwo\nThree" })).toBe(4);
+	});
+
+	test("every field of the page forms is named in Japanese and English from the dictionary, not from its key", () => {
+		for (const leaf of [...registry.texts, ...registry.lists]) {
+			expect(isNamed(leaf.key, leaf.page), leaf.key).toBe(true);
+			expect(leaf.label.ja, leaf.key).toMatch(/[ぁ-んァ-ヶ一-龠]/);
+			expect(leaf.label.en, leaf.key).toMatch(/^[A-Z0-9]/);
+		}
+		const label = (key: string) => registry.texts.find((text) => text.key === key)?.label;
+		expect(label("prices.groupPrices.wednesday.note")).toEqual({ ja: "水曜日の補足", en: "Wednesday: note" });
+		expect(label("views.schedule.title")).toEqual({ ja: "ページタイトル", en: "Page title" });
+		expect(label("views.home.lessonsLink")).toEqual({ ja: "レッスンへのリンク", en: "Link to Lessons" });
+	});
+
+	test("no two fields of a form share a name", () => {
+		for (const form of registry.forms) {
+			const names = form.fields.map((leaf) => `${leaf.label.ja} / ${leaf.label.en}`);
+			expect(new Set(names).size, `${form.collection}: ${names.filter((name, i) => names.indexOf(name) !== i)}`).toBe(names.length);
+		}
 	});
 
 	test("every page text and list is a field of its page's form", () => {

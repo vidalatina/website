@@ -865,13 +865,13 @@
 			"fields": [
 				{
 					"slug": "hero_headline",
-					"label": "Hero › Headline",
+					"label": "レッスン＆パーティーのキャッチコピー / Lessons & Party: catchphrase",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "hero_lead",
-					"label": "Hero › Lead",
+					"label": "レッスン＆パーティーの本文 / Lessons & Party: text",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -880,13 +880,13 @@
 				},
 				{
 					"slug": "first_night_title",
-					"label": "First night › Title",
+					"label": "はじめての夜の見出し / Your first night: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "first_night_steps",
-					"label": "First night › Steps(日本語と英語 / both languages)",
+					"label": "はじめての夜の手順(日英共通) / Your first night: steps (both languages)",
 					"type": "json",
 					"widget": "field-kit:list",
 					"translatable": false,
@@ -896,23 +896,23 @@
 						"fields": [
 							{
 								"key": "title_ja",
-								"label": "Title(日本語)",
+								"label": "見出し(日本語) / Heading (Japanese)",
 								"type": "text"
 							},
 							{
 								"key": "title_en",
-								"label": "Title (English)",
+								"label": "見出し(英語) / Heading (English)",
 								"type": "text"
 							},
 							{
 								"key": "body_ja",
-								"label": "Body(日本語)",
+								"label": "本文(日本語) / Text (Japanese)",
 								"type": "textarea",
 								"rows": 3
 							},
 							{
 								"key": "body_en",
-								"label": "Body (English)",
+								"label": "本文(英語) / Text (English)",
 								"type": "textarea",
 								"rows": 3
 							}
@@ -921,13 +921,13 @@
 				},
 				{
 					"slug": "about_title",
-					"label": "About › Title",
+					"label": "ふたりの紹介の見出し / About Lenny and Mio: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "about_body",
-					"label": "About › Body",
+					"label": "ふたりの紹介の本文 / About Lenny and Mio: text",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -936,13 +936,13 @@
 				},
 				{
 					"slug": "hire_title",
-					"label": "Hire › Title",
+					"label": "会場貸出の見出し / Venue Hire: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "hire_body",
-					"label": "Hire › Body",
+					"label": "会場貸出の本文 / Venue Hire: text",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -951,55 +951,55 @@
 				},
 				{
 					"slug": "message_us",
-					"label": "Message us",
+					"label": "InstagramのDMへのリンク / Link to an Instagram message",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "how_to_get",
-					"label": "How to get",
+					"label": "行き方へのリンク / Link to directions",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "event_details",
-					"label": "Event details",
+					"label": "今夜のイベントへのリンク / Link to tonight's event",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "events_title",
-					"label": "Events title",
+					"label": "イベントの見出し / Events: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "events_lead",
-					"label": "Events lead",
+					"label": "イベントのリード文 / Events: intro",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "all_events",
-					"label": "All events",
+					"label": "イベント一覧へのリンク / Link to all events",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "gallery_title",
-					"label": "Gallery title",
+					"label": "写真ギャラリーの見出し / Photo gallery: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "about_link",
-					"label": "About link",
+					"label": "紹介ページへのリンク / Link to About",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "press",
-					"label": "Press",
+					"label": "メディア掲載 / Press mentions",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1008,13 +1008,13 @@
 				},
 				{
 					"slug": "hire_link",
-					"label": "Hire link",
+					"label": "会場貸出へのリンク / Link to Venue Hire",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "first_lead",
-					"label": "First lead",
+					"label": "はじめての夜のリード文 / Your first night: intro",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1023,13 +1023,13 @@
 				},
 				{
 					"slug": "studio_body",
-					"label": "Studio body",
+					"label": "スタジオの紹介文 / Studio: description",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "w_osaka_body",
-					"label": "W osaka body",
+					"label": "W大阪の紹介文 / W Osaka: description",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1038,67 +1038,67 @@
 				},
 				{
 					"slug": "moxy_body",
-					"label": "Moxy body",
+					"label": "モクシーの紹介文 / Moxy: description",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "hotel_hours",
-					"label": "Hotel hours",
+					"label": "ホテルの夜の時間 / Hotel nights: hours",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "hero_line",
-					"label": "Hero line",
+					"label": "店名の下の一行 / Line under the name",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "schedule_title",
-					"label": "Schedule title",
+					"label": "スケジュールの見出し / Schedule: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "schedule_page",
-					"label": "Schedule page",
+					"label": "スケジュールへのリンク / Link to Schedule",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "lessons_title",
-					"label": "Lessons title",
+					"label": "レッスン＆パーティーの見出し / Lessons & Party: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "lessons_link",
-					"label": "Lessons link",
+					"label": "レッスンへのリンク / Link to Lessons",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "hotels_title",
-					"label": "Hotels title",
+					"label": "ホテルイベントの見出し / Hotel nights: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "first_points",
-					"label": "First points",
+					"label": "はじめての夜の要点 / Your first night: key points",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "first_link",
-					"label": "First link",
+					"label": "はじめての方のページへのリンク / Link to First time",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "contact_title",
-					"label": "Contact title",
+					"label": "アクセス・お問い合わせの見出し / Contact & Access: heading",
 					"searchable": true,
 					"type": "string"
 				}
@@ -1122,19 +1122,19 @@
 			"fields": [
 				{
 					"slug": "group_prices_tuesday_day",
-					"label": "Group prices › Tuesday › Day",
+					"label": "火曜日の曜日名 / Tuesday: day name",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "group_prices_tuesday_title",
-					"label": "Group prices › Tuesday › Title",
+					"label": "火曜日の見出し / Tuesday: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "group_prices_tuesday_note",
-					"label": "Group prices › Tuesday › Note",
+					"label": "火曜日の補足 / Tuesday: note",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1143,13 +1143,13 @@
 				},
 				{
 					"slug": "group_prices_wednesday_day",
-					"label": "Group prices › Wednesday › Day",
+					"label": "水曜日の曜日名 / Wednesday: day name",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "group_prices_wednesday_note",
-					"label": "Group prices › Wednesday › Note",
+					"label": "水曜日の補足 / Wednesday: note",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1158,13 +1158,13 @@
 				},
 				{
 					"slug": "group_prices_thursday_day",
-					"label": "Group prices › Thursday › Day",
+					"label": "木曜日の曜日名 / Thursday: day name",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "group_prices_thursday_note",
-					"label": "Group prices › Thursday › Note",
+					"label": "木曜日の補足 / Thursday: note",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1173,13 +1173,13 @@
 				},
 				{
 					"slug": "group_prices_friday_day",
-					"label": "Group prices › Friday › Day",
+					"label": "金曜日の曜日名 / Friday: day name",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "group_prices_friday_note",
-					"label": "Group prices › Friday › Note",
+					"label": "金曜日の補足 / Friday: note",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1188,13 +1188,13 @@
 				},
 				{
 					"slug": "group_prices_saturday_day",
-					"label": "Group prices › Saturday › Day",
+					"label": "土曜日の曜日名 / Saturday: day name",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "group_prices_saturday_note",
-					"label": "Group prices › Saturday › Note",
+					"label": "土曜日の補足 / Saturday: note",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1203,19 +1203,19 @@
 				},
 				{
 					"slug": "group_prices_w_osaka_day",
-					"label": "Group prices › W osaka › Day",
+					"label": "W大阪の日程 / W Osaka: when",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "group_prices_w_osaka_title",
-					"label": "Group prices › W osaka › Title",
+					"label": "W大阪の見出し / W Osaka: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "group_prices_w_osaka_note",
-					"label": "Group prices › W osaka › Note",
+					"label": "W大阪の補足 / W Osaka: note",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1224,31 +1224,31 @@
 				},
 				{
 					"slug": "group_prices_moxy_day",
-					"label": "Group prices › Moxy › Day",
+					"label": "モクシーの日程 / Moxy: when",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "group_prices_moxy_title",
-					"label": "Group prices › Moxy › Title",
+					"label": "モクシーの見出し / Moxy: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "hotel_note",
-					"label": "Hotel note",
+					"label": "ホテルの夜のカレンダーの補足 / Hotel nights: note on the calendar",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "title",
-					"label": "Title",
+					"label": "ページタイトル / Page title",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "lead",
-					"label": "Lead",
+					"label": "ページのリード文 / Page intro",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1257,25 +1257,25 @@
 				},
 				{
 					"slug": "calendar_title",
-					"label": "Calendar title",
+					"label": "カレンダーの見出し / Calendar: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "legend",
-					"label": "Legend",
+					"label": "カレンダーの色の説明 / Calendar: colour key",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "prices_title",
-					"label": "Prices title",
+					"label": "料金の見出し / Prices: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "prices_lead",
-					"label": "Prices lead",
+					"label": "料金のリード文 / Prices: intro",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1284,13 +1284,13 @@
 				},
 				{
 					"slug": "events_title",
-					"label": "Events title",
+					"label": "イベントの見出し / Events: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "events_body",
-					"label": "Events body",
+					"label": "イベントの本文 / Events: text",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1299,25 +1299,25 @@
 				},
 				{
 					"slug": "events_link",
-					"label": "Events link",
+					"label": "イベント一覧へのリンク / Link to Events",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "lessons_link",
-					"label": "Lessons link",
+					"label": "レッスンへのリンク / Link to Lessons",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "prices_note",
-					"label": "Prices note",
+					"label": "料金の補足 / Prices: note",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "prices_caption",
-					"label": "Prices caption",
+					"label": "料金表の名前(読み上げ用) / Prices: table name, read aloud",
 					"searchable": true,
 					"type": "string"
 				}
@@ -1341,13 +1341,13 @@
 			"fields": [
 				{
 					"slug": "title",
-					"label": "Title",
+					"label": "ページタイトル / Page title",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "intro",
-					"label": "Intro",
+					"label": "ページのリード文 / Page intro",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1356,13 +1356,13 @@
 				},
 				{
 					"slug": "group_title",
-					"label": "Group › Title",
+					"label": "グループレッスンの見出し / Group classes: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "group_intro",
-					"label": "Group › Intro",
+					"label": "グループレッスンのリード文 / Group classes: intro",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1371,13 +1371,13 @@
 				},
 				{
 					"slug": "private_title",
-					"label": "Private › Title",
+					"label": "プライベートレッスンの見出し / Private lessons: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "private_intro",
-					"label": "Private › Intro",
+					"label": "プライベートレッスンのリード文 / Private lessons: intro",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1386,55 +1386,55 @@
 				},
 				{
 					"slug": "private_large_group",
-					"label": "Private › Large group",
+					"label": "プライベートレッスンの大人数の欄 / Private lessons: large group",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "private_large_group_price",
-					"label": "Private › Large group price",
+					"label": "プライベートレッスンの大人数の料金 / Private lessons: large group price",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "lesson_packs_pack_5_label",
-					"label": "Lesson packs › Pack 5 › Label",
+					"label": "5回パックの名前 / 5-lesson pack: name",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "lesson_packs_pack_5_validity",
-					"label": "Lesson packs › Pack 5 › Validity",
+					"label": "5回パックの有効期限 / 5-lesson pack: valid for",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "lesson_packs_pack_5_saving",
-					"label": "Lesson packs › Pack 5 › Saving",
+					"label": "5回パックの割引 / 5-lesson pack: saving",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "lesson_packs_pack_10_label",
-					"label": "Lesson packs › Pack 10 › Label",
+					"label": "10回パックの名前 / 10-lesson pack: name",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "lesson_packs_pack_10_validity",
-					"label": "Lesson packs › Pack 10 › Validity",
+					"label": "10回パックの有効期限 / 10-lesson pack: valid for",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "lesson_packs_pack_10_saving",
-					"label": "Lesson packs › Pack 10 › Saving",
+					"label": "10回パックの割引 / 10-lesson pack: saving",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "private_lesson_reasons",
-					"label": "Private lesson reasons(日本語と英語 / both languages)",
+					"label": "プライベートレッスンをおすすめする方(日英共通) / Private lessons: who they suit (both languages)",
 					"type": "json",
 					"widget": "field-kit:list",
 					"translatable": false,
@@ -1444,12 +1444,12 @@
 						"fields": [
 							{
 								"key": "text_ja",
-								"label": "Text(日本語)",
+								"label": "項目(日本語) / Item (Japanese)",
 								"type": "text"
 							},
 							{
 								"key": "text_en",
-								"label": "Text (English)",
+								"label": "項目(英語) / Item (English)",
 								"type": "text"
 							}
 						]
@@ -1457,7 +1457,7 @@
 				},
 				{
 					"slug": "private_lesson_rules",
-					"label": "Private lesson rules",
+					"label": "プライベートレッスンのきまり / Private lessons: rules",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1466,7 +1466,7 @@
 				},
 				{
 					"slug": "private_styles",
-					"label": "Private styles(日本語と英語 / both languages)",
+					"label": "プライベートレッスンのダンス(日英共通) / Private lessons: dance styles (both languages)",
 					"type": "json",
 					"widget": "field-kit:list",
 					"translatable": false,
@@ -1476,12 +1476,12 @@
 						"fields": [
 							{
 								"key": "text_ja",
-								"label": "Text(日本語)",
+								"label": "項目(日本語) / Item (Japanese)",
 								"type": "text"
 							},
 							{
 								"key": "text_en",
-								"label": "Text (English)",
+								"label": "項目(英語) / Item (English)",
 								"type": "text"
 							}
 						]
@@ -1489,19 +1489,19 @@
 				},
 				{
 					"slug": "taught_by",
-					"label": "Taught by",
+					"label": "グループレッスンの講師 / Group classes: teachers",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "no_booking_title",
-					"label": "No booking title",
+					"label": "予約不要の案内の見出し / No booking needed: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "no_booking_body",
-					"label": "No booking body",
+					"label": "予約不要の案内の本文 / No booking needed: text",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1510,37 +1510,37 @@
 				},
 				{
 					"slug": "schedule",
-					"label": "Schedule",
+					"label": "スケジュールへのリンク / Link to Schedule",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "first_time",
-					"label": "First time",
+					"label": "はじめての方のページへのリンク / Link to First time",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "price_note",
-					"label": "Price note",
+					"label": "料金表の補足 / Prices: note",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "caption",
-					"label": "Caption",
+					"label": "料金表の名前(読み上げ用) / Prices: table name, read aloud",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "hotel_note",
-					"label": "Hotel note",
+					"label": "ホテルの夜の料金の補足 / Hotel night prices: note",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "hotel_caption",
-					"label": "Hotel caption",
+					"label": "ホテルの夜の料金表の名前(読み上げ用) / Hotel night prices: table name, read aloud",
 					"searchable": true,
 					"type": "string"
 				}
@@ -1564,13 +1564,13 @@
 			"fields": [
 				{
 					"slug": "title",
-					"label": "Title",
+					"label": "ページタイトル / Page title",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "intro",
-					"label": "Intro",
+					"label": "ページのリード文 / Page intro",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1579,13 +1579,13 @@
 				},
 				{
 					"slug": "hotel_nights_title",
-					"label": "Hotel nights › Title",
+					"label": "ホテルの夜の見出し / Hotel nights: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "hotel_nights_intro",
-					"label": "Hotel nights › Intro",
+					"label": "ホテルの夜のリード文 / Hotel nights: intro",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1594,49 +1594,49 @@
 				},
 				{
 					"slug": "special_title",
-					"label": "Special title",
+					"label": "スペシャルイベントの見出し / Special events: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "featured_title",
-					"label": "Featured title",
+					"label": "注目のイベントの見出し / Featured event: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "w_osaka_title",
-					"label": "W osaka title",
+					"label": "W大阪の見出し / W Osaka: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "w_osaka_when",
-					"label": "W osaka when",
+					"label": "W大阪の日程 / W Osaka: when",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "w_osaka_dress",
-					"label": "W osaka dress",
+					"label": "W大阪の服装 / W Osaka: dress code",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "moxy_title",
-					"label": "Moxy title",
+					"label": "モクシーの見出し / Moxy: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "moxy_when",
-					"label": "Moxy when",
+					"label": "モクシーの日程 / Moxy: when",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "hotel_closed",
-					"label": "Hotel closed",
+					"label": "ホテルの夜のスタジオ休業のお知らせ / Hotel nights: studio closed",
 					"searchable": true,
 					"type": "string"
 				}
@@ -1660,7 +1660,7 @@
 			"fields": [
 				{
 					"slug": "lead",
-					"label": "Lead",
+					"label": "ページのリード文 / Page intro",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1669,7 +1669,7 @@
 				},
 				{
 					"slug": "enquire_checklist",
-					"label": "Enquire › Checklist(日本語と英語 / both languages)",
+					"label": "お問い合わせの確認事項(日英共通) / Enquiries: checklist (both languages)",
 					"type": "json",
 					"widget": "field-kit:list",
 					"translatable": false,
@@ -1679,12 +1679,12 @@
 						"fields": [
 							{
 								"key": "text_ja",
-								"label": "Text(日本語)",
+								"label": "項目(日本語) / Item (Japanese)",
 								"type": "text"
 							},
 							{
 								"key": "text_en",
-								"label": "Text (English)",
+								"label": "項目(英語) / Item (English)",
 								"type": "text"
 							}
 						]
@@ -1692,7 +1692,7 @@
 				},
 				{
 					"slug": "facilities_note",
-					"label": "Facilities note",
+					"label": "設備の補足 / Equipment: note",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1701,7 +1701,7 @@
 				},
 				{
 					"slug": "rules",
-					"label": "Rules(日本語と英語 / both languages)",
+					"label": "ご利用ルール(日英共通) / House rules (both languages)",
 					"type": "json",
 					"widget": "field-kit:list",
 					"translatable": false,
@@ -1711,13 +1711,13 @@
 						"fields": [
 							{
 								"key": "text_ja",
-								"label": "Text(日本語)",
+								"label": "項目(日本語) / Item (Japanese)",
 								"type": "textarea",
 								"rows": 3
 							},
 							{
 								"key": "text_en",
-								"label": "Text (English)",
+								"label": "項目(英語) / Item (English)",
 								"type": "textarea",
 								"rows": 3
 							}
@@ -1726,7 +1726,7 @@
 				},
 				{
 					"slug": "hire_equipment",
-					"label": "Hire equipment(日本語と英語 / both languages)",
+					"label": "設備(日英共通) / Equipment (both languages)",
 					"type": "json",
 					"widget": "field-kit:list",
 					"translatable": false,
@@ -1736,12 +1736,12 @@
 						"fields": [
 							{
 								"key": "text_ja",
-								"label": "Text(日本語)",
+								"label": "項目(日本語) / Item (Japanese)",
 								"type": "text"
 							},
 							{
 								"key": "text_en",
-								"label": "Text (English)",
+								"label": "項目(英語) / Item (English)",
 								"type": "text"
 							}
 						]
@@ -1749,7 +1749,7 @@
 				},
 				{
 					"slug": "hire_rates_notes",
-					"label": "Hire rates › Notes(日本語と英語 / both languages)",
+					"label": "料金の補足(日英共通) / Rates: notes (both languages)",
 					"type": "json",
 					"widget": "field-kit:list",
 					"translatable": false,
@@ -1759,13 +1759,13 @@
 						"fields": [
 							{
 								"key": "text_ja",
-								"label": "Text(日本語)",
+								"label": "項目(日本語) / Item (Japanese)",
 								"type": "textarea",
 								"rows": 3
 							},
 							{
 								"key": "text_en",
-								"label": "Text (English)",
+								"label": "項目(英語) / Item (English)",
 								"type": "textarea",
 								"rows": 3
 							}
@@ -1774,61 +1774,61 @@
 				},
 				{
 					"slug": "hire_specs_main_room_label",
-					"label": "Hire specs › Main room › Label",
+					"label": "メインフロアの名前 / Main room: name",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "hire_specs_main_room_value",
-					"label": "Hire specs › Main room › Value",
+					"label": "メインフロアのホームでの表示 / Main room: shown on Home",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "hire_specs_dressing_room_label",
-					"label": "Hire specs › Dressing room › Label",
+					"label": "控室の名前 / Dressing room: name",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "hire_specs_dressing_room_value",
-					"label": "Hire specs › Dressing room › Value",
+					"label": "控室のホームでの表示 / Dressing room: shown on Home",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "hire_specs_seated_label",
-					"label": "Hire specs › Seated › Label",
+					"label": "着席の名前 / Seated: name",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "hire_specs_seated_value",
-					"label": "Hire specs › Seated › Value",
+					"label": "着席のホームでの表示 / Seated: shown on Home",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "hire_specs_standing_label",
-					"label": "Hire specs › Standing › Label",
+					"label": "立席の名前 / Standing: name",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "hire_specs_standing_value",
-					"label": "Hire specs › Standing › Value",
+					"label": "立席のホームでの表示 / Standing: shown on Home",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "hire_specs_floor_value",
-					"label": "Hire specs › Floor › Value",
+					"label": "メインフロアの階 / Main room: floor",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "hire_uses",
-					"label": "Hire uses(日本語と英語 / both languages)",
+					"label": "使い方の例(日英共通) / Uses (both languages)",
 					"type": "json",
 					"widget": "field-kit:list",
 					"translatable": false,
@@ -1838,12 +1838,12 @@
 						"fields": [
 							{
 								"key": "text_ja",
-								"label": "Text(日本語)",
+								"label": "項目(日本語) / Item (Japanese)",
 								"type": "text"
 							},
 							{
 								"key": "text_en",
-								"label": "Text (English)",
+								"label": "項目(英語) / Item (English)",
 								"type": "text"
 							}
 						]
@@ -1851,31 +1851,31 @@
 				},
 				{
 					"slug": "title",
-					"label": "Title",
+					"label": "ページタイトル / Page title",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "rates_title",
-					"label": "Rates title",
+					"label": "料金の見出し / Rates: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "rates_lead",
-					"label": "Rates lead",
+					"label": "料金のリード文 / Rates: intro",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "enquire_title",
-					"label": "Enquire title",
+					"label": "お問い合わせの見出し / Enquiries: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "enquire_body",
-					"label": "Enquire body",
+					"label": "お問い合わせの本文 / Enquiries: text",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1884,115 +1884,115 @@
 				},
 				{
 					"slug": "directly",
-					"label": "Directly",
+					"label": "お問い合わせの直接連絡の案内 / Enquiries: other ways to reach us",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "booking",
-					"label": "Booking",
+					"label": "画面下の予約ボタン / Booking button at the bottom",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "label_short",
-					"label": "Label short",
+					"label": "短時間の料金名 / Short rental: rate name",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "label_half_day",
-					"label": "Label half day",
+					"label": "半日の料金名 / Half day: rate name",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "label_full_day",
-					"label": "Label full day",
+					"label": "1日の料金名 / Full day: rate name",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "specs_title",
-					"label": "Specs title",
+					"label": "スペースの見出し / The room: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "equipment_title",
-					"label": "Equipment title",
+					"label": "設備の見出し / Equipment: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "uses_title",
-					"label": "Uses title",
+					"label": "使い方の例の見出し / Uses: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "main_room_size",
-					"label": "Main room size",
+					"label": "メインフロアの広さ / Main room: size",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "dressing_room_size",
-					"label": "Dressing room size",
+					"label": "控室の広さ / Dressing room: size",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "dressing_room_note",
-					"label": "Dressing room note",
+					"label": "控室の補足 / Dressing room: note",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "seated_count",
-					"label": "Seated count",
+					"label": "着席の人数 / Seated: capacity",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "seated_note",
-					"label": "Seated note",
+					"label": "着席の補足 / Seated: note",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "standing_count",
-					"label": "Standing count",
+					"label": "立席の人数 / Standing: capacity",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "standing_note",
-					"label": "Standing note",
+					"label": "立席の補足 / Standing: note",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "rules_title",
-					"label": "Rules title",
+					"label": "ご利用ルールの見出し / House rules: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "slideshow_label",
-					"label": "Slideshow label",
+					"label": "写真スライドの名前(読み上げ用) / Slideshow: name, read aloud",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "cash_only",
-					"label": "Cash only",
+					"label": "お支払い方法の案内 / Payment note",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "form_link",
-					"label": "Form link",
+					"label": "お問い合わせフォームへのリンク / Link to the contact form",
 					"searchable": true,
 					"type": "string"
 				}
@@ -2016,13 +2016,13 @@
 			"fields": [
 				{
 					"slug": "title",
-					"label": "Title",
+					"label": "ページタイトル / Page title",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "history",
-					"label": "History",
+					"label": "ストーリーの本文 / Our story: text",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2031,19 +2031,19 @@
 				},
 				{
 					"slug": "instructors_title",
-					"label": "Instructors › Title",
+					"label": "インストラクターの見出し / Instructors: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "instructors_name",
-					"label": "Instructors › Name",
+					"label": "インストラクターの名前 / Instructors: name",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "instructors_roles",
-					"label": "Instructors › Roles",
+					"label": "インストラクターの肩書き / Instructors: roles",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2052,7 +2052,7 @@
 				},
 				{
 					"slug": "instructors_profile",
-					"label": "Instructors › Profile",
+					"label": "インストラクターのプロフィール / Instructors: profile",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2061,7 +2061,7 @@
 				},
 				{
 					"slug": "instructors_note",
-					"label": "Instructors › Note",
+					"label": "インストラクターの補足 / Instructors: note",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2070,7 +2070,7 @@
 				},
 				{
 					"slug": "lead",
-					"label": "Lead",
+					"label": "ページのリード文 / Page intro",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2079,13 +2079,13 @@
 				},
 				{
 					"slug": "cta_title",
-					"label": "Cta title",
+					"label": "ページ下の案内の見出し / Closing box: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "cta_body",
-					"label": "Cta body",
+					"label": "ページ下の案内の本文 / Closing box: text",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2094,19 +2094,19 @@
 				},
 				{
 					"slug": "cta_primary",
-					"label": "Cta primary",
+					"label": "ページ下の案内のメインボタン / Closing box: main button",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "cta_secondary",
-					"label": "Cta secondary",
+					"label": "ページ下の案内のサブボタン / Closing box: second button",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "about_title",
-					"label": "About title",
+					"label": "ストーリーの見出し / Our story: heading",
 					"searchable": true,
 					"type": "string"
 				}
@@ -2130,13 +2130,13 @@
 			"fields": [
 				{
 					"slug": "title",
-					"label": "Title",
+					"label": "ページタイトル / Page title",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "intro",
-					"label": "Intro",
+					"label": "ページのリード文 / Page intro",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2145,13 +2145,13 @@
 				},
 				{
 					"slug": "directions_title",
-					"label": "Directions › Title",
+					"label": "行き方の見出し / Directions: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "directions_steps",
-					"label": "Directions › Steps(日本語と英語 / both languages)",
+					"label": "行き方の手順(日英共通) / Directions: steps (both languages)",
 					"type": "json",
 					"widget": "field-kit:list",
 					"translatable": false,
@@ -2161,12 +2161,12 @@
 						"fields": [
 							{
 								"key": "text_ja",
-								"label": "Text(日本語)",
+								"label": "項目(日本語) / Item (Japanese)",
 								"type": "text"
 							},
 							{
 								"key": "text_en",
-								"label": "Text (English)",
+								"label": "項目(英語) / Item (English)",
 								"type": "text"
 							}
 						]
@@ -2174,55 +2174,55 @@
 				},
 				{
 					"slug": "address",
-					"label": "Address",
+					"label": "スタジオの住所 / Studio address",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "access",
-					"label": "Access",
+					"label": "駅からの道順 / From the station",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "venues_studio_name",
-					"label": "Venues › Studio › Name",
+					"label": "スタジオの名前 / Studio: name",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "venues_w_osaka_name",
-					"label": "Venues › W osaka › Name",
+					"label": "W大阪の名前 / W Osaka: name",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "venues_w_osaka_address",
-					"label": "Venues › W osaka › Address",
+					"label": "W大阪の住所 / W Osaka: address",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "venues_moxy_honmachi_name",
-					"label": "Venues › Moxy honmachi › Name",
+					"label": "モクシー大阪本町の名前 / Moxy Osaka Honmachi: name",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "venues_moxy_honmachi_address",
-					"label": "Venues › Moxy honmachi › Address",
+					"label": "モクシー大阪本町の住所 / Moxy Osaka Honmachi: address",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "open_title",
-					"label": "Open title",
+					"label": "営業日の見出し / Opening days: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "open_lead",
-					"label": "Open lead",
+					"label": "営業日のリード文 / Opening days: intro",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2231,31 +2231,31 @@
 				},
 				{
 					"slug": "closed",
-					"label": "Closed",
+					"label": "定休日の表示 / Closed-day label",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "friday_note",
-					"label": "Friday note",
+					"label": "金曜日の補足 / Fridays: note",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "schedule_link",
-					"label": "Schedule link",
+					"label": "スケジュールへのリンク / Link to Schedule",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "contact_title",
-					"label": "Contact title",
+					"label": "お問い合わせの見出し / Contact: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "contact_lead",
-					"label": "Contact lead",
+					"label": "お問い合わせのリード文 / Contact: intro",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2264,13 +2264,13 @@
 				},
 				{
 					"slug": "address_title",
-					"label": "Address title",
+					"label": "住所・アクセスの見出し / Address and access: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "form_title",
-					"label": "Form title",
+					"label": "お問い合わせフォームの見出し / Contact form: heading",
 					"searchable": true,
 					"type": "string"
 				}
@@ -2294,13 +2294,13 @@
 			"fields": [
 				{
 					"slug": "headline",
-					"label": "Headline",
+					"label": "ページタイトル / Page title",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "lead",
-					"label": "Lead",
+					"label": "ページのリード文 / Page intro",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2309,13 +2309,13 @@
 				},
 				{
 					"slug": "evening_title",
-					"label": "Evening › Title",
+					"label": "ある夜の流れの見出し / An evening: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "evening_steps",
-					"label": "Evening › Steps(日本語と英語 / both languages)",
+					"label": "ある夜の流れの時間割(日英共通) / An evening: timeline (both languages)",
 					"type": "json",
 					"widget": "field-kit:list",
 					"translatable": false,
@@ -2325,28 +2325,28 @@
 						"fields": [
 							{
 								"key": "time",
-								"label": "Time",
+								"label": "時刻 / Time",
 								"type": "text"
 							},
 							{
 								"key": "title_ja",
-								"label": "Title(日本語)",
+								"label": "見出し(日本語) / Heading (Japanese)",
 								"type": "text"
 							},
 							{
 								"key": "title_en",
-								"label": "Title (English)",
+								"label": "見出し(英語) / Heading (English)",
 								"type": "text"
 							},
 							{
 								"key": "body_ja",
-								"label": "Body(日本語)",
+								"label": "本文(日本語) / Text (Japanese)",
 								"type": "textarea",
 								"rows": 3
 							},
 							{
 								"key": "body_en",
-								"label": "Body (English)",
+								"label": "本文(英語) / Text (English)",
 								"type": "textarea",
 								"rows": 3
 							}
@@ -2355,13 +2355,13 @@
 				},
 				{
 					"slug": "wear_title",
-					"label": "Wear › Title",
+					"label": "服装の見出し / What to wear: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "wear_body",
-					"label": "Wear › Body",
+					"label": "服装の本文 / What to wear: text",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2370,13 +2370,13 @@
 				},
 				{
 					"slug": "languages_title",
-					"label": "Languages › Title",
+					"label": "言葉の見出し / Languages: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "languages_body",
-					"label": "Languages › Body",
+					"label": "言葉の本文 / Languages: text",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2385,13 +2385,13 @@
 				},
 				{
 					"slug": "paying_title",
-					"label": "Paying › Title",
+					"label": "お支払いの見出し / Paying: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "paying_body",
-					"label": "Paying › Body",
+					"label": "お支払いの本文 / Paying: text",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2400,19 +2400,19 @@
 				},
 				{
 					"slug": "faq_first_visit_title",
-					"label": "Questions › First visit › Heading",
+					"label": "よくある質問・はじめての方の見出し / FAQ, first visit: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "faq_classes_title",
-					"label": "Questions › Classes › Heading",
+					"label": "よくある質問・レッスンの見出し / FAQ, classes: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "evening_lead",
-					"label": "Evening lead",
+					"label": "ある夜の流れのリード文 / An evening: intro",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2421,25 +2421,25 @@
 				},
 				{
 					"slug": "practical_title",
-					"label": "Practical title",
+					"label": "知っておくことの見出し / Good to know: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "faq_title",
-					"label": "Faq title",
+					"label": "よくある質問の見出し / FAQ: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "cta_title",
-					"label": "Cta title",
+					"label": "ページ下の案内の見出し / Closing box: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "cta_body",
-					"label": "Cta body",
+					"label": "ページ下の案内の本文 / Closing box: text",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2448,13 +2448,13 @@
 				},
 				{
 					"slug": "cta_primary",
-					"label": "Cta primary",
+					"label": "ページ下の案内のメインボタン / Closing box: main button",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "cta_secondary",
-					"label": "Cta secondary",
+					"label": "ページ下の案内のサブボタン / Closing box: second button",
 					"searchable": true,
 					"type": "string"
 				}
@@ -2477,13 +2477,13 @@
 			"fields": [
 				{
 					"slug": "tagline",
-					"label": "Tagline",
+					"label": "キャッチコピー(タブ・検索結果) / Tagline (browser tab, search results)",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "description",
-					"label": "Description",
+					"label": "サイトの説明(検索結果) / Site description (search results)",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2492,7 +2492,7 @@
 				},
 				{
 					"slug": "hours",
-					"label": "Hours",
+					"label": "営業日の案内 / Opening days",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2501,13 +2501,13 @@
 				},
 				{
 					"slug": "title",
-					"label": "Title",
+					"label": "見つからないページの見出し / Page not found: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "lead",
-					"label": "Lead",
+					"label": "見つからないページのリード文 / Page not found: intro",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2516,97 +2516,97 @@
 				},
 				{
 					"slug": "home",
-					"label": "Home",
+					"label": "見つからないページのホームへのリンク / Page not found: link to Home",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "schedule",
-					"label": "Schedule",
+					"label": "見つからないページのスケジュールへのリンク / Page not found: link to Schedule",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "events",
-					"label": "Events",
+					"label": "見つからないページのイベントへのリンク / Page not found: link to Events",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "other",
-					"label": "Other",
+					"label": "見つからないページの別の言語へのリンク / Page not found: link to the other language",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "title_2",
-					"label": "Title",
+					"label": "ブログのページタイトル / Blog: page title",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "lead_2",
-					"label": "Lead",
+					"label": "ブログのリード文 / Blog: intro",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "empty",
-					"label": "Empty",
+					"label": "ブログの記事がないときの文 / Blog: when there are no posts",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "back",
-					"label": "Back",
+					"label": "ブログ一覧に戻るリンク / Blog: back to all posts",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "home_title",
-					"label": "Home title",
+					"label": "ホームのブログ欄の見出し / Home: blog heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "all",
-					"label": "All",
+					"label": "ブログの全記事の表示名 / Blog: all posts",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "categories",
-					"label": "Categories",
+					"label": "ブログのカテゴリーの見出し / Blog: categories heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "showing_category",
-					"label": "Showing category",
+					"label": "ブログのカテゴリー別の見出し / Blog: heading for one category",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "category_announcement",
-					"label": "Category announcement",
+					"label": "カテゴリー名(お知らせ) / Category name: announcements",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "category_report",
-					"label": "Category report",
+					"label": "カテゴリー名(レポート) / Category name: reports",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "other_language",
-					"label": "Other language",
+					"label": "ブログの別の言語の記事の案内 / Blog: post in the other language",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "preview",
-					"label": "Preview",
+					"label": "ブログのプレビューの案内 / Blog: preview notice",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2615,61 +2615,61 @@
 				},
 				{
 					"slug": "list_title",
-					"label": "List title",
+					"label": "ブログの記事一覧の見出し / Blog: list heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "read_more",
-					"label": "Read more",
+					"label": "ブログの「続きを読む」 / Blog: read more",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "recent",
-					"label": "Recent",
+					"label": "ブログの最近の投稿の見出し / Blog: recent posts heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "archives",
-					"label": "Archives",
+					"label": "ブログのアーカイブの見出し / Blog: archives heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "search",
-					"label": "Search",
+					"label": "ブログの検索の見出し / Blog: search heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "search_placeholder",
-					"label": "Search placeholder",
+					"label": "ブログの検索欄のヒント / Blog: search box hint",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "show_all",
-					"label": "Show all",
+					"label": "ブログの「すべて表示」 / Blog: show all",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "showing_month",
-					"label": "Showing month",
+					"label": "ブログの月別の見出し / Blog: heading for one month",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "showing_search",
-					"label": "Showing search",
+					"label": "ブログの検索結果の見出し / Blog: heading for search results",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "no_match",
-					"label": "No match",
+					"label": "ブログの該当なしの文 / Blog: no results",
 					"searchable": true,
 					"type": "string"
 				}

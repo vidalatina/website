@@ -15,6 +15,7 @@ import * as prices from "@/data/prices";
 import { site, venues } from "@/data/site";
 import type { L10n, Lang, Photo } from "@/data/types";
 import { viewTexts } from "@/data/view-texts";
+import { columnLabels, labelOf } from "./labels";
 
 export const pages = [
 	"home",
@@ -40,6 +41,8 @@ interface Leaf {
 export interface TextLeaf extends Leaf {
 	/** Its field in the page's form, which has one entry per language. */
 	field: string;
+	/** The field's name in the dashboard, in both languages: "水曜日の補足" and "Wednesday: note" (see labels.ts). */
+	label: L10n;
 	initial: L10n;
 	set: (value: L10n) => void;
 }
@@ -51,7 +54,7 @@ export interface TextLeaf extends Leaf {
  */
 export interface ListColumn {
 	key: string;
-	label: string;
+	label: L10n;
 	shared?: boolean;
 	long?: boolean;
 }
@@ -62,6 +65,8 @@ export type ListRow = Record<string, string>;
 export interface ListLeaf extends Leaf {
 	/** Its field in the page's form. */
 	field: string;
+	/** The field's name in the dashboard, in both languages (see labels.ts). */
+	label: L10n;
 	columns: ListColumn[];
 	/** The rows the list starts with. */
 	initial: ListRow[];
@@ -245,6 +250,7 @@ function build(): Registry {
 		for (let n = 2; names.has(name); n++) name = `${base.slice(0, 57)}_${n}`;
 		names.add(name);
 		leaf.field = name;
+		leaf.label = labelOf(leaf.key, leaf.page);
 		byPage.get(leaf.page)?.push(leaf);
 		return leaf;
 	};
@@ -258,6 +264,7 @@ function build(): Registry {
 		texts.push(
 			place_({
 				field: "",
+				label: { ja: "", en: "" },
 				key: path.join("."),
 				page,
 				place: placeOf(place),
@@ -284,12 +291,13 @@ function build(): Registry {
 		const names = plain ? ["text"] : [...new Set(sample.flatMap((item) => Object.keys(item)))];
 		const kind = (name: string) => sample.map((item) => item[name]).find((value) => value !== undefined);
 		const columns: ListColumn[] = plain
-			? [{ key: "text", label: "Text", long: (target as L10n[]).some(isLong) }]
+			? [{ key: "text", label: columnLabels.text as L10n, long: (target as L10n[]).some(isLong) }]
 			: names.map((name) => {
 					const value = kind(name);
+					const label = columnLabels[name] ?? { ja: words(name), en: words(name) };
 					return isL10n(value)
-						? { key: name, label: words(name), long: sample.some((item) => isL10n(item[name]) && isLong(item[name] as L10n)) }
-						: { key: name, label: words(name), shared: true };
+						? { key: name, label, long: sample.some((item) => isL10n(item[name]) && isLong(item[name] as L10n)) }
+						: { key: name, label, shared: true };
 				});
 		const numeric = new Set(names.filter((name) => typeof kind(name) === "number"));
 		const starting = structuredClone(target);
@@ -311,6 +319,7 @@ function build(): Registry {
 		lists.push(
 			place_({
 				field: "",
+				label: { ja: "", en: "" },
 				key: path.join("."),
 				page,
 				place: placeOf(place),
@@ -418,6 +427,7 @@ function build(): Registry {
 			texts.push(
 				place_({
 					field: "",
+					label: { ja: "", en: "" },
 					key: `views.${view}.${name}`,
 					page: asPage(view, viewPages),
 					place: words(name),
