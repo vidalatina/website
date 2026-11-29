@@ -15,7 +15,7 @@ const counterOf = (container: HTMLElement) => () =>
 	container.querySelector("[data-slot=carousel] > span:nth-of-type(2)")?.textContent;
 
 test("the slideshow is a named carousel that pages with its buttons, dots and arrow keys", async () => {
-	const screen = await render(<HireSlideshow lang="en" photos={slides} label="Photos of the room" />);
+	const screen = await render(<HireSlideshow viewTransition={false} lang="en" photos={slides} label="Photos of the room" />);
 	const carousel = screen.getByRole("region", { name: "Photos of the room" });
 	await expect.element(carousel).toBeVisible();
 	const counter = counterOf(screen.container);
@@ -39,7 +39,7 @@ test("the slideshow is a named carousel that pages with its buttons, dots and ar
 });
 
 test("pressing a photo opens it full size", async () => {
-	const screen = await render(<HireSlideshow lang="ja" photos={slides} label="会場の写真" />);
+	const screen = await render(<HireSlideshow viewTransition={false} lang="ja" photos={slides} label="会場の写真" />);
 	await screen.getByRole("button", { name: `写真を拡大: ${photos.room.alt.ja}` }).click();
 	await expect.element(screen.getByRole("dialog", { name: "会場の写真" })).toBeVisible();
 	await userEvent.keyboard("{Escape}");
@@ -47,7 +47,7 @@ test("pressing a photo opens it full size", async () => {
 });
 
 test("the viewer opens on the photo pressed, and the slideshow is on the viewer's photo when it closes", async () => {
-	const screen = await render(<HireSlideshow lang="en" photos={twelve} label="Photos of the room" />);
+	const screen = await render(<HireSlideshow viewTransition={false} lang="en" photos={twelve} label="Photos of the room" />);
 	const counter = counterOf(screen.container);
 	const viewer = screen.getByRole("dialog", { name: "Photos of the room" });
 	const open = async (n: number) => {

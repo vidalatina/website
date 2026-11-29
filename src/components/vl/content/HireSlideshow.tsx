@@ -17,6 +17,8 @@ export interface HireSlideshowProps {
 	/** Names the carousel, such as "Photos of the room". */
 	label: string;
 	className?: string;
+	/** Tests turn the morph off: it crashes headless Chromium inside the Vitest frame. */
+	viewTransition?: boolean;
 }
 
 const arrow = cn(
@@ -36,7 +38,7 @@ const plugins = [WheelGesturesPlugin()];
  * The mockup's photo slideshow of the room: one photo at a time, arrows, a counter and dots. It does not move on
  * its own. Pressing a photo opens it full size in the photo viewer.
  */
-export function HireSlideshow({ lang, photos, label, className }: HireSlideshowProps) {
+export function HireSlideshow({ lang, photos, label, className, viewTransition = true }: HireSlideshowProps) {
 	const s = strings[lang];
 	const [api, setApi] = useState<CarouselApi>();
 	// The photo on show, from 0. The slideshow and the viewer share it, so the viewer opens on the photo that is
@@ -67,7 +69,20 @@ export function HireSlideshow({ lang, photos, label, className }: HireSlideshowP
 		return Math.min(gap, total - gap) <= 2;
 	};
 	return (
-		<Lightbox.Root awaitImageDecode={false} viewTransition={false} loop count={total} value={current} onValueChange={showInViewer}>
+		<Lightbox.Root
+			awaitImageDecode={false}
+			// The photo grows out of its slide and shrinks back into it, as the site's other pictures do. The slideshow
+			// follows the viewer, so the slide it shrinks into is always the photo that was on show.
+			viewTransition={viewTransition}
+			loop
+			count={total}
+			value={current}
+			onValueChange={showInViewer}
+			scrollTriggerIntoView={[
+				{ type: "onOpenComplete", behavior: "instant", block: "nearest" },
+				{ type: "onClose", behavior: "instant", block: "nearest" },
+			]}
+		>
 			<Carousel
 				aria-label={label}
 				opts={{ loop: true }}
@@ -103,17 +118,20 @@ export function HireSlideshow({ lang, photos, label, className }: HireSlideshowP
 									// where the header scrolls away.
 									className={cn("relative block aspect-[4/3] max-h-[max(16rem,calc(100svh-5rem))] w-full sm:max-h-[max(18rem,calc(100svh-12rem))]", insetFocus)}
 								>
-									<img
-										src={photo.src}
-										{...sizedPhoto(photo.src, "(min-width: 1060px) 1020px, 100vw")}
-										width={photo.width}
-										height={photo.height}
-										alt={photo.alt[lang]}
-										loading={near(i) ? "eager" : "lazy"}
-										decoding="async"
-										draggable={false}
-										className="absolute inset-0 size-full object-contain"
-									/>
+									{({ imageRef }) => (
+										<img
+											ref={imageRef}
+											src={photo.src}
+											{...sizedPhoto(photo.src, "(min-width: 1060px) 1020px, 100vw")}
+											width={photo.width}
+											height={photo.height}
+											alt={photo.alt[lang]}
+											loading={near(i) ? "eager" : "lazy"}
+											decoding="async"
+											draggable={false}
+											className="absolute inset-0 size-full object-contain"
+										/>
+									)}
 								</Lightbox.Trigger>
 							</CarouselItem>
 						))}
