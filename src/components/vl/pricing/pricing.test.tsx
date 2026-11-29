@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { render } from "vitest-browser-react";
+import { flyer } from "@/components/vl/events/fixtures";
 import type { Lang } from "@/data/types";
 import {
 	doorTiers,
@@ -15,7 +16,7 @@ import {
 	privateStyles,
 	wOsakaTiers,
 } from "./fixtures";
-import { GroupPrices } from "./GroupPrices";
+import { type GroupPriceGroup, GroupPrices } from "./GroupPrices";
 import { HireRates } from "./HireRates";
 import { PriceList } from "./PriceList";
 import { PrivateLessons } from "./PrivateLessons";
@@ -97,7 +98,45 @@ describe("GroupPrices", () => {
 		expect(screen.getByText("¥2,000").elements()).toHaveLength(2);
 	});
 
+	const withPoster: GroupPriceGroup = {
+		id: "tue-poster",
+		title: { ja: "火曜日", en: "Tuesday" },
+		name: { ja: "バータイム＆ソーシャルダンス", en: "Bar Time and Social Dance" },
+		venue: { ja: "Vida Latina スタジオ", en: "Vida Latina studio" },
+		note: { ja: "レッスンなし、予約不要", en: "No class, no booking" },
+		slots: [{ time: "19:00–23:00", label: { ja: "バータイム", en: "Bar time" } }],
+		poster: flyer,
+		tiers: [{ id: "tue-bar", label: { ja: "バータイム", en: "Bar and social dancing" }, amount: 1500 }],
+	};
+
+	test("a night with a flyer says its day, name, venue and note first, then the flyer, then its hours and prices", async () => {
+		const screen = await render(<GroupPrices lang="en" rows={[withPoster, ...groupRows]} note={groupNote} />);
+		const card = screen.getByRole("article").first().element();
+		const order = [
+			screen.getByRole("heading", { name: "Tuesday" }).element(),
+			screen.getByText("Bar Time and Social Dance").element(),
+			screen.getByText("Vida Latina studio").element(),
+			screen.getByText("No class, no booking").element(),
+			card.querySelector("img") as Element,
+			screen.getByText("19:00–23:00").element(),
+			screen.getByRole("table").first().element(),
+		];
+		for (const [i, el] of order.entries()) {
+			expect(card.contains(el)).toBe(true);
+			if (i > 0) expect(order[i - 1]?.compareDocumentPosition(el) ?? 0).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+		}
+		// The heading still opens a card without a flyer.
+		const plainCard = screen.getByRole("article").nth(1).element();
+		expect(plainCard.querySelector("img")).toBeNull();
+		expect(plainCard.firstElementChild?.tagName).toBe("H3");
+	});
+
 	test("screenshots", async () => {
+		await screenshots("group-prices-poster", (lang) => (
+			<div className="shell">
+				<GroupPrices lang={lang} rows={[withPoster, groupRows[1] as GroupPriceGroup]} note={groupNote} />
+			</div>
+		));
 		await screenshots("group-prices", (lang) => (
 			<div className="shell">
 				<GroupPrices lang={lang} rows={groupRows} note={groupNote} />

@@ -27,7 +27,7 @@ export interface GroupPriceGroup {
 	venue?: L10n;
 	/** A line about the night, such as which weeks have which class. */
 	note?: L10n;
-	/** The night's flyer, on top of its card. */
+	/** The night's flyer, under its name and note, above its hours. */
 	poster?: Photo;
 	tiers: PriceTier[];
 	/** The weekly night the hours come from, as "collection:slug": in edit mode a click on them opens it. */
@@ -71,8 +71,6 @@ export function GroupPrices({ lang, rows, note, caption, className }: GroupPrice
 					const shared = notes.length === group.tiers.length && notes.every((n) => plain(n) === plain(notes[0] ?? "")) ? notes[0] : undefined;
 					return (
 						<article key={group.id} aria-labelledby={`${noteId}-${group.id}`} className={cn(card, "flex flex-col")}>
-							{/* Opens full size like the events' flyers: the page must start this component in the browser (`client:visible`). */}
-							{group.poster ? <Poster photo={group.poster} lang={lang} className="-mt-1" /> : null}
 							<h3
 								id={`${noteId}-${group.id}`}
 								className="font-display text-wine dark:text-gold-soft m-0 text-[21px] leading-[1.45]"
@@ -86,6 +84,9 @@ export function GroupPrices({ lang, rows, note, caption, className }: GroupPrice
 								<p className="text-muted-foreground m-0 mt-0.5 text-[14.5px] font-bold">{t(group.venue, lang)}</p>
 							) : null}
 							{group.note ? <p className="m-0 mt-2 text-[15px] leading-[1.6] font-bold">{t(group.note, lang)}</p> : null}
+							{/* The night's flyer sits under its words, above its hours and prices. It opens full size like the
+							    events' flyers: the page must start this component in the browser (`client:visible`). */}
+							{group.poster ? <Poster photo={group.poster} lang={lang} className="mt-3.5 mb-2.5" /> : null}
 							{group.slots?.length ? (
 								<ul data-vl-edit={group.edit ? `${group.edit}:slots` : undefined} className="m-0 mt-2.5 list-none p-0">
 									{group.slots.map((slot) => (
