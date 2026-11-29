@@ -3801,50 +3801,6 @@
 				}
 			},
 			{
-				"id": "price-prices-party-package-tiers-per-person",
-				"slug": "prices-party-package-tiers-per-person",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name_ja": "お一人様",
-					"name_en": "Per person",
-					"amount": 3000,
-					"note_ja": "1ドリンク付き・10名様から",
-					"note_en": "Includes one drink, minimum 10 people",
-					"page": "rental",
-					"place": "Private party",
-					"key": "prices.partyPackage.tiers.per-person"
-				}
-			},
-			{
-				"id": "price-prices-party-package-show-add-on-show-1",
-				"slug": "prices-party-package-show-add-on-show-1",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name_ja": "レニー&ミオのダンスショー(1曲)",
-					"name_en": "Dance show by Lenny and Mio, one dance",
-					"amount": 5000,
-					"page": "rental",
-					"place": "Private party, dance show",
-					"key": "prices.partyPackage.showAddOn.show-1"
-				}
-			},
-			{
-				"id": "price-prices-party-package-show-add-on-show-2",
-				"slug": "prices-party-package-show-add-on-show-2",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name_ja": "レニー&ミオのダンスショー(2曲)",
-					"name_en": "Dance show by Lenny and Mio, two dances",
-					"amount": 10000,
-					"page": "rental",
-					"place": "Private party, dance show",
-					"key": "prices.partyPackage.showAddOn.show-2"
-				}
-			},
-			{
 				"id": "price-prices-private-lesson-prices-1",
 				"slug": "prices-private-lesson-prices-1",
 				"locale": "ja",
@@ -4111,17 +4067,6 @@
 					"name": "スタジオのGoogleマップのリンク / Google Maps link to the studio",
 					"value": "https://maps.app.goo.gl/z4k4pq2cYW6G7FsY7",
 					"key": "site.mapUrl"
-				}
-			},
-			{
-				"id": "detail-prices-party-package-min-people",
-				"slug": "prices-party-package-min-people",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "貸切パーティーの最少人数 / Private party: smallest group",
-					"value": "10",
-					"key": "prices.partyPackage.minPeople"
 				}
 			}
 		],
@@ -4552,30 +4497,6 @@
 		],
 		"photos": [
 			{
-				"id": "photo-photos-lenny-mio-salsa-studio",
-				"slug": "photos-lenny-mio-salsa-studio",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "Lenny mio salsa studio",
-					"alt_ja": "鏡張りのスタジオでサルサのポーズをとるレニーとミオ。レニーは黒いレースのトップス、ミオは赤いスパンコールのドレス姿で、二人の姿が鏡に映っています。",
-					"alt_en": "Lenny and Mio in a salsa pose in a mirrored studio, Lenny in a black lace top and Mio in a red sequinned dress, their reflection behind them.",
-					"key": "photos.lenny-mio-salsa-studio"
-				}
-			},
-			{
-				"id": "photo-photos-lenny-mio-bachata-red-curtain",
-				"slug": "photos-lenny-mio-bachata-red-curtain",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "Lenny mio bachata red curtain",
-					"alt_ja": "VIDA LATINAの赤いベルベットのカーテンの前で、体を寄せ合ってバチャータを踊るレニーとミオ。ミオは赤い水玉のスカートに赤い花の髪飾りをつけています。",
-					"alt_en": "Lenny and Mio dancing bachata in a close hold in front of the red velvet curtain at Vida Latina, Mio in a red polka-dot skirt with a red flower in her hair.",
-					"key": "photos.lenny-mio-bachata-red-curtain"
-				}
-			},
-			{
 				"id": "photo-photos-lenny-mio-w-osaka",
 				"slug": "photos-lenny-mio-w-osaka",
 				"locale": "ja",
@@ -4645,18 +4566,6 @@
 					"alt_ja": "モクシー大阪本町の天井の高いラウンジで、ラテンダンスパーティーを楽しむペアたち。",
 					"alt_en": "Couples dancing at the Latin dance party in the high-ceilinged lounge of Moxy Osaka Honmachi.",
 					"key": "photos.floor-moxy-honmachi"
-				}
-			},
-			{
-				"id": "photo-photos-lesson-rueda-circle",
-				"slug": "photos-lesson-rueda-circle",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "Lesson rueda circle",
-					"alt_ja": "モクシー大阪本町でのビギナーレッスン。ピンクのドレスのミオが参加者と組み、みんなで輪になってパートナーチェンジをしながら練習しています。",
-					"alt_en": "A beginners' lesson at Moxy Osaka Honmachi: Mio, in a pink dress, partners a student while the class practises in a circle, changing partners.",
-					"key": "photos.lesson-rueda-circle"
 				}
 			},
 			{

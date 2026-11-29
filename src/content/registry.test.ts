@@ -3,7 +3,7 @@ import { markOf, stripMarks } from "@/content/marks";
 import { applyContent, applySocial, isLongText, type Marker, pages, registry, type SavedContent } from "@/content/registry";
 import { copy } from "@/data/copy";
 import { faq } from "@/data/faq";
-import { groupPrices, hireEquipment, partyPackage, tiers } from "@/data/prices";
+import { groupPrices, hireEquipment, tiers } from "@/data/prices";
 import { site, venues } from "@/data/site";
 import { viewTexts } from "@/data/view-texts";
 
@@ -177,18 +177,12 @@ describe("applyContent", () => {
 		expect(tiers.barTime[0]?.amount).toBe(1500);
 	});
 
-	test("the party calculator follows the per-person price", () => {
-		save({ prices: { "prices.partyPackage.tiers.per-person": { amount: 3300 } } });
-		expect(partyPackage.perPerson).toBe(3300);
-	});
-
 	test("contact details update their links", () => {
 		save({ details: { "site.phone": "06-1234-5678", "site.email": "hello@example.com" } });
 		expect(site).toMatchObject({
 			phone: "06-1234-5678",
 			phoneHref: "tel:+81612345678",
 			email: "hello@example.com",
-			emailHref: "mailto:hello@example.com",
 		});
 	});
 
@@ -254,7 +248,6 @@ describe("marks for edit mode", () => {
 		expect(stripMarks(tiers.barTime[0]?.label.en ?? "")).not.toBe(tiers.barTime[0]?.label.en);
 		expect(site.phone).not.toBe(stripMarks(site.phone));
 		expect(site.phoneHref).toBe(stripMarks(site.phoneHref));
-		expect(site.emailHref).toBe(stripMarks(site.emailHref));
 		// Without a marker, the next page gets the plain texts back.
 		applyContent(nothing());
 		expect(copy.home.hero.headline.en).toBe(stripMarks(copy.home.hero.headline.en));

@@ -10,7 +10,7 @@ const photo = (id: string, width: number, height: number, en: string, ja: string
 });
 
 export const photos = {
-	dancing: photo("lenny-mio-salsa-studio", 1440, 959, "Lenny and Mio in a salsa pose in the mirrored studio", "鏡張りのスタジオでサルサのポーズをとるレニーとミオ"),
+	dancing: photo("lenny-mio-w-osaka", 1440, 1788, "Lenny and Mio in a dance hold in the lounge at W Osaka", "W大阪のラウンジでダンスホールドを組むレニーとミオ"),
 	room: photo("room-stage-red-curtain", 1999, 1332, "Performers in front of the red curtain at Open Stage", "赤いカーテンの前に並ぶオープンステージの出演者"),
 	floor: photo("floor-social-bar", 1500, 2000, "Couples dancing on the wooden floor, the bar behind them", "木のフロアで踊るペアたちと奥のバーカウンター"),
 	bar: photo("room-bar-counter", 1799, 1198, "The bar counter, warmly lit", "暖かな照明のバーカウンター"),
@@ -18,7 +18,7 @@ export const photos = {
 	samba: photo("stage-samba-show", 1279, 1600, "The samba show at the 24th anniversary party", "24周年パーティーのサンバショー"),
 	wOsaka: photo("hotel-w-osaka-night", 2000, 1500, "The Living Room at W Osaka full of dancing couples", "大勢のペアが踊るW大阪のリビングルーム"),
 	band: photo("stage-latin-flamenco-band", 1474, 1107, "A Latin and flamenco band on the stage", "ステージで演奏するラテン&フラメンコバンド"),
-	curtain: photo("lenny-mio-bachata-red-curtain", 1125, 2000, "Lenny and Mio dancing bachata by the red curtain", "赤いカーテンの前でバチャータを踊るレニーとミオ"),
+	curtain: photo("lenny-mio-club", 1280, 1904, "Mio and Lenny hand in hand in a club with green lights", "緑のライトが光るクラブで手を取り合うミオとレニー"),
 };
 
 const out = "../../../../.screenshots/content";

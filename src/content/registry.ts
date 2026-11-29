@@ -157,8 +157,6 @@ const priceGroups: Record<string, string> = {
 	"tiers.wOsaka": "W Osaka night",
 	"tiers.moxy": "Moxy night",
 	"hireRates.tiers": "Studio rental",
-	"partyPackage.tiers": "Private party",
-	"partyPackage.showAddOn": "Private party, dance show",
 	privateLessonPrices: "Private lessons, per person per hour",
 };
 
@@ -216,7 +214,7 @@ const viewPages: Record<string, Page> = { firstTime: "first-time", notFound: "si
 const pricePages: [RegExp, Page][] = [
 	[/^(tiers|groupPrices)/, "schedule"],
 	[/^(private|lessonPacks)/, "lessons"],
-	[/^(hire|partyPackage)/, "rental"],
+	[/^hire/, "rental"],
 ];
 const asPage = (name: string, map: Record<string, Page>): Page =>
 	map[name] ?? (pages.includes(name as Page) ? (name as Page) : "site");
@@ -473,7 +471,6 @@ function buildDetails(): DetailLeaf[] {
 				const email = value.trim();
 				if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return false;
 				site.email = email;
-				site.emailHref = `mailto:${email}`;
 				return true;
 			},
 			show: (text) => {
@@ -491,19 +488,6 @@ function buildDetails(): DetailLeaf[] {
 				if (!url) return false;
 				site.mapUrl = url;
 				venues.studio.mapUrl = url;
-				return true;
-			},
-		},
-		{
-			key: "prices.partyPackage.minPeople",
-			page: "rental",
-			place: "Private party: smallest group",
-			label: { ja: "貸切パーティーの最少人数", en: "Private party: smallest group" },
-			initial: String(prices.partyPackage.minPeople),
-			set: (value) => {
-				const people = Number(value);
-				if (!Number.isInteger(people) || people < 1) return false;
-				prices.partyPackage.minPeople = people;
 				return true;
 			},
 		},
@@ -631,8 +615,4 @@ export function applyContent(saved: SavedContent, target: Registry = registry, m
 		leaf.photo.alt.ja = alt.ja;
 		leaf.photo.alt.en = alt.en;
 	}
-
-	// The party calculator multiplies by the per-person price, which is one of the prices above.
-	const perPerson = prices.partyPackage.tiers[0]?.amount;
-	if (typeof perPerson === "number") prices.partyPackage.perPerson = perPerson;
 }

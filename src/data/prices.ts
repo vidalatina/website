@@ -308,33 +308,3 @@ export const hireUses: L10n[] = [
 	{ ja: "セミナー", en: "Seminars" },
 	{ ja: "エアリアルショー", en: "Aerial shows" },
 ];
-
-/* Private Latin party package (from Instagram, November 2025). */
-
-export const partyPackage = {
-	minPeople: 10,
-	perPerson: 3000,
-	lessonMinutes: 60,
-	partyMinutes: 120,
-	styles: ["salsa", "bachata", "zouk", "kizomba"] satisfies DanceStyle[],
-	tiers: [
-		{
-			id: "per-person",
-			label: { ja: "お一人様", en: "Per person" },
-			amount: 3000,
-			note: { ja: "1ドリンク付き・10名様から", en: "Includes one drink, minimum 10 people" },
-		},
-	] satisfies PriceTier[],
-	showAddOn: [
-		{
-			id: "show-1",
-			label: { ja: "レニー&ミオのダンスショー(1曲)", en: "Dance show by Lenny and Mio, one dance" },
-			amount: 5000,
-		},
-		{
-			id: "show-2",
-			label: { ja: "レニー&ミオのダンスショー(2曲)", en: "Dance show by Lenny and Mio, two dances" },
-			amount: 10000,
-		},
-	] satisfies PriceTier[],
-};

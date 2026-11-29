@@ -16,7 +16,6 @@ export const site = {
 	phone: "090-8574-3272",
 	phoneHref: "tel:+819085743272",
 	email: "vidalatinajapan@hotmail.com",
-	emailHref: "mailto:vidalatinajapan@hotmail.com",
 	instagram: {
 		handle: "@vidalatinajapan",
 		url: "https://www.instagram.com/vidalatinajapan/",

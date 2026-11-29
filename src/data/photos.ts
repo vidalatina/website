@@ -8,28 +8,6 @@ import type { Photo } from "./types";
 export const photos: Photo[] = [
 	// Lenny and Mio
 	{
-		// miotakagi_jp DSZCgYmke6a (archive photo, around 2009)
-		id: "lenny-mio-salsa-studio",
-		src: "/photos/lenny-mio-salsa-studio.jpg",
-		width: 1440,
-		height: 959,
-		alt: {
-			ja: "鏡張りのスタジオでサルサのポーズをとるレニーとミオ。レニーは黒いレースのトップス、ミオは赤いスパンコールのドレス姿で、二人の姿が鏡に映っています。",
-			en: "Lenny and Mio in a salsa pose in a mirrored studio, Lenny in a black lace top and Mio in a red sequinned dress, their reflection behind them.",
-		},
-	},
-	{
-		// lennyandmio DQI2SlAieaU (video cover)
-		id: "lenny-mio-bachata-red-curtain",
-		src: "/photos/lenny-mio-bachata-red-curtain.jpg",
-		width: 1125,
-		height: 2000,
-		alt: {
-			ja: "VIDA LATINAの赤いベルベットのカーテンの前で、体を寄せ合ってバチャータを踊るレニーとミオ。ミオは赤い水玉のスカートに赤い花の髪飾りをつけています。",
-			en: "Lenny and Mio dancing bachata in a close hold in front of the red velvet curtain at Vida Latina, Mio in a red polka-dot skirt with a red flower in her hair.",
-		},
-	},
-	{
 		// vidalatinajapan DcuyJzmGdEP
 		id: "lenny-mio-w-osaka",
 		src: "/photos/lenny-mio-w-osaka.jpg",
@@ -99,17 +77,6 @@ export const photos: Photo[] = [
 	},
 
 	// Group lessons
-	{
-		// vidalatinajapan DacK6HZmZiY
-		id: "lesson-rueda-circle",
-		src: "/photos/lesson-rueda-circle.jpg",
-		width: 1350,
-		height: 1800,
-		alt: {
-			ja: "モクシー大阪本町でのビギナーレッスン。ピンクのドレスのミオが参加者と組み、みんなで輪になってパートナーチェンジをしながら練習しています。",
-			en: "A beginners' lesson at Moxy Osaka Honmachi: Mio, in a pink dress, partners a student while the class practises in a circle, changing partners.",
-		},
-	},
 	{
 		// From Lenny and Mio's mockup (research/muse-mockup/assets/dance-lesson-venue.webp): a painting, not a photo.
 		id: "lesson-floor-painting",
