@@ -394,7 +394,7 @@ const newsCollection = {
 	label: "Blog",
 	labelSingular: "Post",
 	description:
-		"ブログ記事やお知らせです。見出し、写真、リンクを自由に入れられます。公開すると /news に並びます。 / Blog posts and announcements, with headings, photos and links as you like. A published post appears under /news.",
+		"ブログ記事やお知らせです。見出し、写真、リンクを自由に入れられます。日本語で作成し、右の「Translations」から英語版を追加します。スラッグ（URL）は日本語版と英語版で同じ英語にしてください（例：christmas-party-2026）。公開すると /news に並びます。 / Blog posts and announcements, with headings, photos and links as you like. Write in Japanese, then add English from the Translations panel: the two are separate entries. Give both the same slug, in English words joined by hyphens (christmas-party-2026): the language button links a post to the other language by its slug. A published post appears under /news.",
 	icon: "newspaper",
 	urlPattern: "/news/{slug}",
 	supports: ["drafts", "revisions", "preview", "scheduling", "search", "seo"],

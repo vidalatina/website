@@ -173,8 +173,11 @@ for (const slug of ours) {
 		ja: isNew ? new Map() : await existing(slug, "ja"),
 		en: isNew ? new Map() : await existing(slug, "en"),
 	};
-	// A page's form is one entry per language. A text added to the code later is a new, empty field in it:
-	// fill those in, so the form shows what the page shows. Fields that hold something are left alone.
+	// A page's form is one entry per language. A text added to the code later is a new field in it, with
+	// nothing stored (null): fill those in, so the form shows what the page shows. A field an editor
+	// emptied holds "" and is left alone. So is an entry with unpublished changes: filling it ends with a
+	// publish, which would publish the editor's unfinished work too (on 29 Nov it did). The next run, once
+	// the editor has published, fills it.
 	if (slug.startsWith("page_")) {
 		for (const entry of seed.content[slug] ?? []) {
 			const id = present[entry.locale]?.get(entry.slug);
@@ -182,8 +185,13 @@ for (const slug of ours) {
 			try {
 				const item = await patiently(`read ${slug}/${entry.slug}`, () => api.get(slug, id));
 				const current = item.data as Record<string, unknown>;
-				const blank = Object.entries(entry.data).filter(([field]) => current[field] == null || current[field] === "");
+				const blank = Object.entries(entry.data).filter(([field]) => current[field] == null);
 				if (!blank.length) continue;
+				const { draftRevisionId, liveRevisionId } = item as { draftRevisionId?: string | null; liveRevisionId?: string | null };
+				if (draftRevisionId && draftRevisionId !== liveRevisionId) {
+					console.log(`left ${blank.length} new fields of ${slug} (${entry.locale}) empty: it has unpublished changes. Run again once they are published.`);
+					continue;
+				}
 				await patiently(`fill ${slug}/${entry.slug}`, () =>
 					api.update(slug, id, { data: Object.fromEntries(blank), _rev: (item as { _rev?: string })._rev }),
 				);
