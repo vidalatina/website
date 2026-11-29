@@ -1,6 +1,6 @@
 ---
 import { ContactChannels } from "@/components/vl/contact/ContactChannels";
-import { RoomPhotos } from "@/components/vl/content/RoomPhotos";
+import { HireSlideshow } from "@/components/vl/content/HireSlideshow";
 import { type VenueSpec, VenueFacilities, VenueSpecs } from "@/components/vl/content/VenueSpecs";
 import { PageHead } from "@/components/vl/events/PageHead";
 import { SectionHead } from "@/components/vl/home/SectionHead";
@@ -97,7 +97,7 @@ const bullet =
 		<div class="shell">
 			<SectionHead lang={lang} id="space-title" title={s.specsTitle} />
 			<VenueSpecs lang={lang} specs={specs} />
-			<RoomPhotos client:visible lang={lang} photos={slides} label={s.slideshowLabel} className="mt-[18px]" />
+			<HireSlideshow client:visible lang={lang} photos={slides} label={s.slideshowLabel} className="mt-[18px]" />
 		</div>
 	</section>
 
