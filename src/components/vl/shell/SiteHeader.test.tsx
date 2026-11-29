@@ -34,7 +34,7 @@ test("English header: the mockup's seven pills under /en, the current one marked
 
 	const expected: [string, string][] = [
 		["Home", "/en"],
-		["Lessons", "/en/lessons"],
+		["Lessons & Prices", "/en/lessons"],
 		["Events", "/en/events"],
 		["Venue Hire", "/en/venue-hire"],
 		["About", "/en/about"],
@@ -66,6 +66,7 @@ test("Japanese header links live at the root; a page inside a section marks its 
 	const nav = screen.getByRole("navigation", { name: "メインメニュー" });
 
 	await expect.element(nav.getByRole("link", { name: "ホーム" })).toHaveAttribute("href", "/");
+	await expect.element(nav.getByRole("link", { name: "レッスンと料金" })).toHaveAttribute("href", "/lessons");
 	await expect.element(nav.getByRole("link", { name: "会場貸出" })).toHaveAttribute("href", "/venue-hire");
 	await expect.element(nav.getByRole("link", { name: "ブログ" })).toHaveAttribute("href", "/news");
 	await expect.element(nav.getByRole("link", { name: "アクセス・お問い合わせ" })).toHaveAttribute("href", "/access");
@@ -88,6 +89,16 @@ test("on a phone the pills wrap onto rows, as in the mockup, without a horizonta
 	const pills = screen.getByRole("navigation").getByRole("link").elements();
 	for (const pill of pills) expect(pill.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
 	await page.screenshot({ path: `${shots}/header-ja-phone.png` });
+});
+
+test.each(["ja", "en"] as const)("at 375px wide each pill fits on one line (%s)", async (lang) => {
+	await page.viewport(375, 812);
+	const screen = await render(<Page lang={lang} path="/lessons" alt="/" />);
+	expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(375);
+	const pills = screen.getByRole("navigation").getByRole("link").elements();
+	// A label broken inside its pill would make the pill taller than one line of text.
+	for (const pill of pills) expect(pill.getBoundingClientRect().height).toBeLessThan(48);
+	await page.screenshot({ path: `${shots}/header-${lang}-375.png` });
 });
 
 test("a pill shows a gold outline when focused from the keyboard", async () => {

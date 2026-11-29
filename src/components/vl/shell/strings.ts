@@ -41,7 +41,7 @@ export const secondaryNav: NavItem[] = [
  */
 export const siteMenu: NavItem[] = [
 	{ path: "/", label: { ja: "ホーム", en: "Home" } },
-	{ path: "/lessons", label: { ja: "レッスン", en: "Lessons" } },
+	{ path: "/lessons", label: { ja: "レッスンと料金", en: "Lessons & Prices" } },
 	{ path: "/events", label: { ja: "イベント", en: "Events" } },
 	{ path: "/venue-hire", label: { ja: "会場貸出", en: "Venue Hire" } },
 	{ path: "/about", label: { ja: "私たちについて", en: "About" } },

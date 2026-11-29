@@ -33,6 +33,7 @@ test("footer lists contact channels and page links in English", async () => {
 
 	const nav = screen.getByRole("navigation", { name: "Footer" });
 	await expect.element(nav.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/en");
+	await expect.element(nav.getByRole("link", { name: "Lessons & Prices" })).toHaveAttribute("href", "/en/lessons");
 	await expect.element(nav.getByRole("link", { name: "Venue Hire" })).toHaveAttribute("href", "/en/venue-hire");
 	// The two pages without a header pill are reachable from here.
 	await expect.element(nav.getByRole("link", { name: "Schedule" })).toHaveAttribute("href", "/en/schedule");
@@ -46,6 +47,7 @@ test("footer in Japanese on a phone", async () => {
 	const screen = await render(<SiteFooter lang="ja" site={contactFixture} />);
 	const nav = screen.getByRole("navigation", { name: "フッターメニュー" });
 	await expect.element(nav.getByRole("link", { name: "ホーム" })).toHaveAttribute("href", "/");
+	await expect.element(nav.getByRole("link", { name: "レッスンと料金" })).toHaveAttribute("href", "/lessons");
 	await expect.element(nav.getByRole("link", { name: "アクセス・お問い合わせ" })).toHaveAttribute("href", "/access");
 	await expect.element(nav.getByRole("link", { name: "はじめての方へ" })).toHaveAttribute("href", "/first-time");
 	await expect.element(screen.getByText(contactFixture.address.ja)).toBeVisible();
