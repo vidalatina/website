@@ -866,20 +866,23 @@
 				{
 					"slug": "hero_headline",
 					"label": "Hero › Headline",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "hero_lead",
 					"label": "Hero › Lead",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 7
+					}
 				},
 				{
 					"slug": "first_night_title",
 					"label": "First night › Title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "first_night_steps",
@@ -919,170 +922,185 @@
 				{
 					"slug": "about_title",
 					"label": "About › Title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "about_body",
 					"label": "About › Body",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 6
+					}
 				},
 				{
 					"slug": "hire_title",
 					"label": "Hire › Title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "hire_body",
 					"label": "Hire › Body",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 5
+					}
 				},
 				{
 					"slug": "message_us",
 					"label": "Message us",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "how_to_get",
 					"label": "How to get",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "event_details",
 					"label": "Event details",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "events_title",
 					"label": "Events title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "events_lead",
 					"label": "Events lead",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "all_events",
 					"label": "All events",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "gallery_title",
 					"label": "Gallery title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "about_link",
 					"label": "About link",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "press",
 					"label": "Press",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 4
+					}
 				},
 				{
 					"slug": "hire_link",
 					"label": "Hire link",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "first_lead",
 					"label": "First lead",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 4
+					}
 				},
 				{
 					"slug": "studio_body",
 					"label": "Studio body",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "w_osaka_body",
 					"label": "W osaka body",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 3
+					}
 				},
 				{
 					"slug": "moxy_body",
 					"label": "Moxy body",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "hotel_hours",
 					"label": "Hotel hours",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "hero_line",
 					"label": "Hero line",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "schedule_title",
 					"label": "Schedule title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "schedule_page",
 					"label": "Schedule page",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "lessons_title",
 					"label": "Lessons title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "lessons_link",
 					"label": "Lessons link",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "hotels_title",
 					"label": "Hotels title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "first_points",
 					"label": "First points",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "first_link",
 					"label": "First link",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "contact_title",
 					"label": "Contact title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				}
 			]
 		},
@@ -1105,176 +1123,203 @@
 				{
 					"slug": "group_prices_tuesday_day",
 					"label": "Group prices › Tuesday › Day",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "group_prices_tuesday_title",
 					"label": "Group prices › Tuesday › Title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "group_prices_tuesday_note",
 					"label": "Group prices › Tuesday › Note",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 3
+					}
 				},
 				{
 					"slug": "group_prices_wednesday_day",
 					"label": "Group prices › Wednesday › Day",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "group_prices_wednesday_note",
 					"label": "Group prices › Wednesday › Note",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 3
+					}
 				},
 				{
 					"slug": "group_prices_thursday_day",
 					"label": "Group prices › Thursday › Day",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "group_prices_thursday_note",
 					"label": "Group prices › Thursday › Note",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 3
+					}
 				},
 				{
 					"slug": "group_prices_friday_day",
 					"label": "Group prices › Friday › Day",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "group_prices_friday_note",
 					"label": "Group prices › Friday › Note",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 3
+					}
 				},
 				{
 					"slug": "group_prices_saturday_day",
 					"label": "Group prices › Saturday › Day",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "group_prices_saturday_note",
 					"label": "Group prices › Saturday › Note",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 3
+					}
 				},
 				{
 					"slug": "group_prices_w_osaka_day",
 					"label": "Group prices › W osaka › Day",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "group_prices_w_osaka_title",
 					"label": "Group prices › W osaka › Title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "group_prices_w_osaka_note",
 					"label": "Group prices › W osaka › Note",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 3
+					}
 				},
 				{
 					"slug": "group_prices_moxy_day",
 					"label": "Group prices › Moxy › Day",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "group_prices_moxy_title",
 					"label": "Group prices › Moxy › Title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "hotel_note",
 					"label": "Hotel note",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "title",
 					"label": "Title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "lead",
 					"label": "Lead",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 5
+					}
 				},
 				{
 					"slug": "calendar_title",
 					"label": "Calendar title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "legend",
 					"label": "Legend",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "prices_title",
 					"label": "Prices title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "prices_lead",
 					"label": "Prices lead",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 4
+					}
 				},
 				{
 					"slug": "events_title",
 					"label": "Events title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "events_body",
 					"label": "Events body",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 4
+					}
 				},
 				{
 					"slug": "events_link",
 					"label": "Events link",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "lessons_link",
 					"label": "Lessons link",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "prices_note",
 					"label": "Prices note",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "prices_caption",
 					"label": "Prices caption",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				}
 			]
 		},
@@ -1297,86 +1342,95 @@
 				{
 					"slug": "title",
 					"label": "Title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "intro",
 					"label": "Intro",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 4
+					}
 				},
 				{
 					"slug": "group_title",
 					"label": "Group › Title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "group_intro",
 					"label": "Group › Intro",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 6
+					}
 				},
 				{
 					"slug": "private_title",
 					"label": "Private › Title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "private_intro",
 					"label": "Private › Intro",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 5
+					}
 				},
 				{
 					"slug": "private_large_group",
 					"label": "Private › Large group",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "private_large_group_price",
 					"label": "Private › Large group price",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "lesson_packs_pack_5_label",
 					"label": "Lesson packs › Pack 5 › Label",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "lesson_packs_pack_5_validity",
 					"label": "Lesson packs › Pack 5 › Validity",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "lesson_packs_pack_5_saving",
 					"label": "Lesson packs › Pack 5 › Saving",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "lesson_packs_pack_10_label",
 					"label": "Lesson packs › Pack 10 › Label",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "lesson_packs_pack_10_validity",
 					"label": "Lesson packs › Pack 10 › Validity",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "lesson_packs_pack_10_saving",
 					"label": "Lesson packs › Pack 10 › Saving",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "private_lesson_reasons",
@@ -1404,8 +1458,11 @@
 				{
 					"slug": "private_lesson_rules",
 					"label": "Private lesson rules",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 6
+					}
 				},
 				{
 					"slug": "private_styles",
@@ -1433,56 +1490,59 @@
 				{
 					"slug": "taught_by",
 					"label": "Taught by",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "no_booking_title",
 					"label": "No booking title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "no_booking_body",
 					"label": "No booking body",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 5
+					}
 				},
 				{
 					"slug": "schedule",
 					"label": "Schedule",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "first_time",
 					"label": "First time",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "price_note",
 					"label": "Price note",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "caption",
 					"label": "Caption",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "hotel_note",
 					"label": "Hotel note",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "hotel_caption",
 					"label": "Hotel caption",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				}
 			]
 		},
@@ -1505,74 +1565,80 @@
 				{
 					"slug": "title",
 					"label": "Title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "intro",
 					"label": "Intro",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 6
+					}
 				},
 				{
 					"slug": "hotel_nights_title",
 					"label": "Hotel nights › Title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "hotel_nights_intro",
 					"label": "Hotel nights › Intro",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 5
+					}
 				},
 				{
 					"slug": "special_title",
 					"label": "Special title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "featured_title",
 					"label": "Featured title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "w_osaka_title",
 					"label": "W osaka title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "w_osaka_when",
 					"label": "W osaka when",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "w_osaka_dress",
 					"label": "W osaka dress",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "moxy_title",
 					"label": "Moxy title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "moxy_when",
 					"label": "Moxy when",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "hotel_closed",
 					"label": "Hotel closed",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				}
 			]
 		},
@@ -1595,8 +1661,11 @@
 				{
 					"slug": "lead",
 					"label": "Lead",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 5
+					}
 				},
 				{
 					"slug": "enquire_checklist",
@@ -1624,8 +1693,11 @@
 				{
 					"slug": "facilities_note",
 					"label": "Facilities note",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 5
+					}
 				},
 				{
 					"slug": "rules",
@@ -1703,56 +1775,56 @@
 				{
 					"slug": "hire_specs_main_room_label",
 					"label": "Hire specs › Main room › Label",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "hire_specs_main_room_value",
 					"label": "Hire specs › Main room › Value",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "hire_specs_dressing_room_label",
 					"label": "Hire specs › Dressing room › Label",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "hire_specs_dressing_room_value",
 					"label": "Hire specs › Dressing room › Value",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "hire_specs_seated_label",
 					"label": "Hire specs › Seated › Label",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "hire_specs_seated_value",
 					"label": "Hire specs › Seated › Value",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "hire_specs_standing_label",
 					"label": "Hire specs › Standing › Label",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "hire_specs_standing_value",
 					"label": "Hire specs › Standing › Value",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "hire_specs_floor_value",
 					"label": "Hire specs › Floor › Value",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "hire_uses",
@@ -1780,146 +1852,149 @@
 				{
 					"slug": "title",
 					"label": "Title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "rates_title",
 					"label": "Rates title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "rates_lead",
 					"label": "Rates lead",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "enquire_title",
 					"label": "Enquire title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "enquire_body",
 					"label": "Enquire body",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 5
+					}
 				},
 				{
 					"slug": "directly",
 					"label": "Directly",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "booking",
 					"label": "Booking",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "label_short",
 					"label": "Label short",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "label_half_day",
 					"label": "Label half day",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "label_full_day",
 					"label": "Label full day",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "specs_title",
 					"label": "Specs title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "equipment_title",
 					"label": "Equipment title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "uses_title",
 					"label": "Uses title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "main_room_size",
 					"label": "Main room size",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "dressing_room_size",
 					"label": "Dressing room size",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "dressing_room_note",
 					"label": "Dressing room note",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "seated_count",
 					"label": "Seated count",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "seated_note",
 					"label": "Seated note",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "standing_count",
 					"label": "Standing count",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "standing_note",
 					"label": "Standing note",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "rules_title",
 					"label": "Rules title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "slideshow_label",
 					"label": "Slideshow label",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "cash_only",
 					"label": "Cash only",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "form_link",
 					"label": "Form link",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				}
 			]
 		},
@@ -1942,80 +2017,98 @@
 				{
 					"slug": "title",
 					"label": "Title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "history",
 					"label": "History",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 8
+					}
 				},
 				{
 					"slug": "instructors_title",
 					"label": "Instructors › Title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "instructors_name",
 					"label": "Instructors › Name",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "instructors_roles",
 					"label": "Instructors › Roles",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 4
+					}
 				},
 				{
 					"slug": "instructors_profile",
 					"label": "Instructors › Profile",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 8
+					}
 				},
 				{
 					"slug": "instructors_note",
 					"label": "Instructors › Note",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 6
+					}
 				},
 				{
 					"slug": "lead",
 					"label": "Lead",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 5
+					}
 				},
 				{
 					"slug": "cta_title",
 					"label": "Cta title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "cta_body",
 					"label": "Cta body",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 4
+					}
 				},
 				{
 					"slug": "cta_primary",
 					"label": "Cta primary",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "cta_secondary",
 					"label": "Cta secondary",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "about_title",
 					"label": "About title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				}
 			]
 		},
@@ -2038,20 +2131,23 @@
 				{
 					"slug": "title",
 					"label": "Title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "intro",
 					"label": "Intro",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 6
+					}
 				},
 				{
 					"slug": "directions_title",
 					"label": "Directions › Title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "directions_steps",
@@ -2079,98 +2175,104 @@
 				{
 					"slug": "address",
 					"label": "Address",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "access",
 					"label": "Access",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "venues_studio_name",
 					"label": "Venues › Studio › Name",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "venues_w_osaka_name",
 					"label": "Venues › W osaka › Name",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "venues_w_osaka_address",
 					"label": "Venues › W osaka › Address",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "venues_moxy_honmachi_name",
 					"label": "Venues › Moxy honmachi › Name",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "venues_moxy_honmachi_address",
 					"label": "Venues › Moxy honmachi › Address",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "open_title",
 					"label": "Open title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "open_lead",
 					"label": "Open lead",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 4
+					}
 				},
 				{
 					"slug": "closed",
 					"label": "Closed",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "friday_note",
 					"label": "Friday note",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "schedule_link",
 					"label": "Schedule link",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "contact_title",
 					"label": "Contact title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "contact_lead",
 					"label": "Contact lead",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 5
+					}
 				},
 				{
 					"slug": "address_title",
 					"label": "Address title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "form_title",
 					"label": "Form title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				}
 			]
 		},
@@ -2193,20 +2295,23 @@
 				{
 					"slug": "headline",
 					"label": "Headline",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "lead",
 					"label": "Lead",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 5
+					}
 				},
 				{
 					"slug": "evening_title",
 					"label": "Evening › Title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "evening_steps",
@@ -2251,92 +2356,107 @@
 				{
 					"slug": "wear_title",
 					"label": "Wear › Title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "wear_body",
 					"label": "Wear › Body",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 7
+					}
 				},
 				{
 					"slug": "languages_title",
 					"label": "Languages › Title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "languages_body",
 					"label": "Languages › Body",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 4
+					}
 				},
 				{
 					"slug": "paying_title",
 					"label": "Paying › Title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "paying_body",
 					"label": "Paying › Body",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 4
+					}
 				},
 				{
 					"slug": "faq_first_visit_title",
 					"label": "Questions › First visit › Heading",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "faq_classes_title",
 					"label": "Questions › Classes › Heading",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "evening_lead",
 					"label": "Evening lead",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 4
+					}
 				},
 				{
 					"slug": "practical_title",
 					"label": "Practical title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "faq_title",
 					"label": "Faq title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "cta_title",
 					"label": "Cta title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "cta_body",
 					"label": "Cta body",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 4
+					}
 				},
 				{
 					"slug": "cta_primary",
 					"label": "Cta primary",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "cta_secondary",
 					"label": "Cta secondary",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				}
 			]
 		},
@@ -2358,188 +2478,200 @@
 				{
 					"slug": "tagline",
 					"label": "Tagline",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "description",
 					"label": "Description",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 6
+					}
 				},
 				{
 					"slug": "hours",
 					"label": "Hours",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 4
+					}
 				},
 				{
 					"slug": "title",
 					"label": "Title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "lead",
 					"label": "Lead",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 4
+					}
 				},
 				{
 					"slug": "home",
 					"label": "Home",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "schedule",
 					"label": "Schedule",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "events",
 					"label": "Events",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "other",
 					"label": "Other",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "title_2",
 					"label": "Title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "lead_2",
 					"label": "Lead",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "empty",
 					"label": "Empty",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "back",
 					"label": "Back",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "home_title",
 					"label": "Home title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "all",
 					"label": "All",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "categories",
 					"label": "Categories",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "showing_category",
 					"label": "Showing category",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "category_announcement",
 					"label": "Category announcement",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "category_report",
 					"label": "Category report",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "other_language",
 					"label": "Other language",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "preview",
 					"label": "Preview",
+					"searchable": true,
 					"type": "text",
-					"searchable": true
+					"options": {
+						"rows": 3
+					}
 				},
 				{
 					"slug": "list_title",
 					"label": "List title",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "read_more",
 					"label": "Read more",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "recent",
 					"label": "Recent",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "archives",
 					"label": "Archives",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "search",
 					"label": "Search",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "search_placeholder",
 					"label": "Search placeholder",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "show_all",
 					"label": "Show all",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "showing_month",
 					"label": "Showing month",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "showing_search",
 					"label": "Showing search",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "no_match",
 					"label": "No match",
-					"type": "string",
-					"searchable": true
+					"searchable": true,
+					"type": "string"
 				}
 			]
 		},

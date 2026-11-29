@@ -12,7 +12,7 @@
  * the same way: each row holds both languages, so the two entries of a page cannot drift apart.
  */
 import { readFileSync, writeFileSync } from "node:fs";
-import { isLongText, pages, registry, slugOf } from "../src/content/registry";
+import { isLongText, pages, registry, rowsOf, slugOf } from "../src/content/registry";
 import { startingEvents as events } from "../src/data/events";
 import { faq } from "../src/data/faq";
 import { site } from "../src/data/site";
@@ -369,7 +369,13 @@ const pageCollections = registry.forms.map((form, index) => ({
 						}),
 					},
 				}
-			: { slug: leaf.field, label: leaf.place, type: isLongText(leaf) ? "text" : "string", searchable: true },
+			: {
+					slug: leaf.field,
+					label: leaf.place,
+					searchable: true,
+					// A box as tall as the starting wording needs (EmDash's own default is ten lines).
+					...(isLongText(leaf) ? { type: "text", options: { rows: rowsOf(leaf.initial) } } : { type: "string" }),
+				},
 	),
 }));
 

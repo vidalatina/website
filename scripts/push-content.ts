@@ -4,7 +4,8 @@
  * - a form (collection) the site does not have yet is created, and an empty list gets its starting entries;
  * - page texts, prices and contact details that have no entry yet get one.
  *
- * - the names and help texts of our forms and fields follow the code, since editors do not change those.
+ * - the names and help texts of our forms and fields follow the code, since editors do not change those; so do
+ *   the height of a text box (`options.rows`) and whether it has one line or several (`string` or `text`).
  *
  * Existing entries are never changed, and nothing is deleted. A seed only fills a new database,
  * so run this after adding a form or a text to a site that is already set up:
@@ -72,6 +73,12 @@ function client() {
 		},
 	});
 }
+
+/** A value as JSON with its keys in order, to compare settings the site may hand back in another order. */
+const stable = (value: unknown): string =>
+	JSON.stringify(value ?? null, (_key, inner) =>
+		inner && typeof inner === "object" && !Array.isArray(inner) ? Object.fromEntries(Object.entries(inner).sort(([a], [b]) => a.localeCompare(b))) : inner,
+	);
 
 const api = client();
 // The typed methods cover creating; setting a form's title and date fields needs the plain request.
@@ -150,16 +157,23 @@ for (const slug of ours) {
 			console.log(`updated the form: ${form.label}`);
 		}
 		for (const field of fields) {
-			const existing = current.fields.find((f) => f.slug === field.slug);
+			const existing = current.fields.find((f) => f.slug === field.slug) as (Record<string, unknown> & { label: string; type: string }) | undefined;
 			if (!existing) {
 				await patiently(`add ${slug}.${field.slug}`, () => api.createField(slug, field as Parameters<typeof api.createField>[1]));
 				console.log(`added the field: ${slug}.${field.slug}`);
-			} else if (existing.label !== field.label) {
-				await patiently(`rename ${slug}.${field.slug}`, () =>
-					request("PUT", `/schema/collections/${slug}/fields/${field.slug}`, { label: field.label }),
-				);
-				console.log(`renamed the field: ${slug}.${field.slug}`);
+				continue;
 			}
+			// A field's name, its widget's settings (a box's height, a list's columns) and whether its box has one
+			// line or several follow the code. The type only ever moves between `string` and `text`, which EmDash
+			// changes in place because both keep plain text: the values stay as they are.
+			const change: Record<string, unknown> = {};
+			if (existing.label !== field.label) change.label = field.label;
+			if (stable(existing.options) !== stable(field.options)) change.options = field.options ?? {};
+			const texts = ["string", "text"];
+			if (existing.type !== field.type && texts.includes(existing.type) && texts.includes(String(field.type))) change.type = field.type;
+			if (!Object.keys(change).length) continue;
+			await patiently(`update ${slug}.${field.slug}`, () => request("PUT", `/schema/collections/${slug}/fields/${field.slug}`, change));
+			console.log(`updated the field: ${slug}.${field.slug} (${Object.keys(change).join(", ")})`);
 		}
 		// A form whose creation was cut off before its title and date fields were set.
 		const set = current as unknown as { titleField?: string; dateField?: string };

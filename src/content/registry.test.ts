@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "vitest";
 import { markOf, stripMarks } from "@/content/marks";
-import { applyContent, applySocial, isLongText, type Marker, pages, registry, type SavedContent } from "@/content/registry";
+import { applyContent, applySocial, isLongText, type Marker, pages, registry, rowsOf, type SavedContent } from "@/content/registry";
 import { copy } from "@/data/copy";
 import { faq } from "@/data/faq";
 import { groupPrices, hireEquipment, tiers } from "@/data/prices";
@@ -35,6 +35,14 @@ describe("registry", () => {
 		// A short text elsewhere stays one line.
 		const day = registry.texts.find((text) => text.key === "prices.groupPrices.wednesday.day");
 		expect(day && isLongText(day)).toBe(false);
+	});
+
+	test("a page text's box is as tall as its wording, from three lines up to eight", () => {
+		const note = registry.texts.find((text) => text.key === "prices.groupPrices.wednesday.note");
+		expect(note && rowsOf(note.initial)).toBe(3);
+		const history = registry.texts.find((text) => text.key === "copy.about.history");
+		expect(history && rowsOf(history.initial)).toBe(8);
+		expect(rowsOf({ ja: "一行目\n二行目\n三行目", en: "One\nTwo\nThree" })).toBe(4);
 	});
 
 	test("every page text and list is a field of its page's form", () => {

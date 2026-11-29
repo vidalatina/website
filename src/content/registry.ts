@@ -200,6 +200,16 @@ const multiline = [/^prices\.groupPrices\.[^.]+\.note$/];
 export const isLongText = (leaf: Pick<TextLeaf, "key" | "initial">) =>
 	isLong(leaf.initial) || multiline.some((pattern) => pattern.test(leaf.key));
 
+/**
+ * How many lines a page text's box has in the dashboard (a `text` field's `options.rows`; EmDash's default is
+ * ten): the lines its starting wording takes at a phone's width, plus one to grow into, between three and eight.
+ */
+export const rowsOf = (text: L10n) => {
+	const lines = (value: string, perLine: number) =>
+		value.split("\n").reduce((sum, paragraph) => sum + Math.max(1, Math.ceil(paragraph.length / perLine)), 0);
+	return Math.min(8, Math.max(3, Math.max(lines(text.ja, 22), lines(text.en, 45)) + 1));
+};
+
 /** The names of the class nights come from the weekly schedule, and the room's floor is shown without a label. */
 const unshown = new Set([
 	"prices.groupPrices.wednesday.title",
