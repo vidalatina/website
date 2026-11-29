@@ -345,7 +345,8 @@ const pageCollections = registry.forms.map((form, index) => ({
 	// push-content leaves addresses alone: change a live site's with PUT /schema/collections/<slug>.
 	...(form.page === "site" ? {} : { urlPattern: form.page === "home" ? "/" : "/{slug}" }),
 	supports: ["drafts", "revisions", "search"],
-	titleField: form.fields.find((leaf) => !("columns" in leaf))?.field,
+	// Each entry is titled by the page's own title, in its language ("Schedule", "スケジュール").
+	titleField: form.titleField,
 	sortOrder: 10 + index,
 	fields: form.fields.map((leaf) =>
 		"columns" in leaf

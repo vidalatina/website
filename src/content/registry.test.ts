@@ -65,6 +65,27 @@ describe("registry", () => {
 		}
 	});
 
+	test("each page's entries are titled by the page's title, which comes first in its form, then its intro", () => {
+		const titles = Object.fromEntries(registry.forms.map((form) => [form.page, form.titleField]));
+		expect(titles).toEqual({
+			home: "hero_line",
+			schedule: "title",
+			lessons: "title",
+			events: "title",
+			rental: "title",
+			about: "title",
+			access: "title",
+			"first-time": "headline",
+			site: "tagline",
+		});
+		for (const form of registry.forms) expect(form.fields[0]?.field, form.collection).toBe(form.titleField);
+		const schedule = registry.forms.find((form) => form.page === "schedule");
+		expect(schedule?.fields.slice(0, 2).map((leaf) => leaf.field)).toEqual(["title", "lead"]);
+		// The price cards' texts come after the page's own.
+		const firstPrice = schedule?.fields.findIndex((leaf) => leaf.key.startsWith("prices.")) ?? -1;
+		expect(schedule?.fields.slice(firstPrice).every((leaf) => leaf.key.startsWith("prices."))).toBe(true);
+	});
+
 	test("every page text and list is a field of its page's form", () => {
 		const placed = registry.forms.flatMap((form) => form.fields);
 		expect(placed).toHaveLength(registry.texts.length + registry.lists.length);

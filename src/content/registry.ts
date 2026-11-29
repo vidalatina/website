@@ -15,7 +15,7 @@ import * as prices from "@/data/prices";
 import { site, venues } from "@/data/site";
 import type { L10n, Lang, Photo } from "@/data/types";
 import { viewTexts } from "@/data/view-texts";
-import { columnLabels, labelOf } from "./labels";
+import { columnLabels, labelOf, pageRole } from "./labels";
 
 export const pages = [
 	"home",
@@ -85,6 +85,12 @@ export interface PageForm {
 	/** The slug of the form's one entry, which is also where "View published" goes. */
 	slug: string;
 	label: string;
+	/**
+	 * The field an entry is titled by in the dashboard (its list, its breadcrumb): the page's own title, so the
+	 * English Schedule entry reads "Schedule", not the first price card's day.
+	 */
+	titleField: string;
+	/** Its texts and lists: the page's title and intro first, then its own texts, then those from shared data. */
 	fields: (TextLeaf | ListLeaf)[];
 }
 
@@ -190,6 +196,19 @@ const fieldName = (key: string) => {
 		.toLowerCase();
 	if (!/^[a-z]/.test(name) || reserved.has(name)) name = `t_${name}`;
 	return name.length > 60 ? name.slice(0, 60) : name;
+};
+
+/** The text each page's entries are titled by. The home page's title is the wordmark, so the line under it. */
+const titleKeys: Record<Page, string> = {
+	home: "views.home.heroLine",
+	schedule: "views.schedule.title",
+	lessons: "copy.lessons.title",
+	events: "copy.events.title",
+	rental: "views.venueHire.title",
+	about: "copy.about.title",
+	access: "copy.access.title",
+	"first-time": "copy.firstTime.headline",
+	site: "site.tagline",
 };
 
 const isLong = (text: L10n) => text.ja.length > 40 || text.en.length > 80 || /\n/.test(text.ja + text.en);
@@ -449,12 +468,25 @@ function build(): Registry {
 		initial: { ...photo, alt: { ...photo.alt } },
 	}));
 
-	const forms: PageForm[] = pages.map((page) => ({
-		page,
-		collection: `page_${page.replace(/-/g, "_")}`,
-		...formNames[page],
-		fields: byPage.get(page) ?? [],
-	}));
+	const forms: PageForm[] = pages.map((page) => {
+		const fields = byPage.get(page) ?? [];
+		const title = fields.find((leaf) => leaf.key === titleKeys[page]);
+		if (!title || "columns" in title) throw new Error(`The ${page} form has no title text ${titleKeys[page]}`);
+		// The page's title and intro, then the texts the page holds itself, then those it shows from shared data
+		// (prices, contact details, venues, questions). Within each, the order the code holds them.
+		const own = (leaf: TextLeaf | ListLeaf) => /^(copy|views)\./.test(leaf.key) || (page === "site" && leaf.key.startsWith("site."));
+		const rank = (leaf: TextLeaf | ListLeaf) => (leaf === title ? 0 : pageRole(leaf.key) === "lead" ? 1 : own(leaf) ? 2 : 3);
+		return {
+			page,
+			collection: `page_${page.replace(/-/g, "_")}`,
+			...formNames[page],
+			titleField: title.field,
+			fields: fields
+				.map((leaf, index) => ({ leaf, index }))
+				.sort((a, b) => rank(a.leaf) - rank(b.leaf) || a.index - b.index)
+				.map(({ leaf }) => leaf),
+		};
+	});
 
 	return { texts, lists, forms, prices: priceLeaves, details: buildDetails(), photos: photoLeaves };
 }

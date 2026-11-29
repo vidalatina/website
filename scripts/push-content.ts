@@ -5,7 +5,8 @@
  * - page texts, prices and contact details that have no entry yet get one.
  *
  * - the names and help texts of our forms and fields follow the code, since editors do not change those; so do
- *   the height of a text box (`options.rows`) and whether it has one line or several (`string` or `text`).
+ *   the height of a text box (`options.rows`), whether it has one line or several (`string` or `text`), the
+ *   order of a form's fields, and the field each entry is titled by.
  *
  * Existing entries are never changed, and nothing is deleted. A seed only fills a new database,
  * so run this after adding a form or a text to a site that is already set up:
@@ -156,11 +157,13 @@ for (const slug of ours) {
 			await patiently(`update ${slug}`, () => request("PUT", `/schema/collections/${slug}`, wording));
 			console.log(`updated the form: ${form.label}`);
 		}
+		let grew = false;
 		for (const field of fields) {
 			const existing = current.fields.find((f) => f.slug === field.slug) as (Record<string, unknown> & { label: string; type: string }) | undefined;
 			if (!existing) {
 				await patiently(`add ${slug}.${field.slug}`, () => api.createField(slug, field as Parameters<typeof api.createField>[1]));
 				console.log(`added the field: ${slug}.${field.slug}`);
+				grew = true;
 				continue;
 			}
 			// A field's name, its widget's settings (a box's height, a list's columns) and whether its box has one
@@ -175,11 +178,20 @@ for (const slug of ours) {
 			await patiently(`update ${slug}.${field.slug}`, () => request("PUT", `/schema/collections/${slug}/fields/${field.slug}`, change));
 			console.log(`updated the field: ${slug}.${field.slug} (${Object.keys(change).join(", ")})`);
 		}
-		// A form whose creation was cut off before its title and date fields were set.
+		// The order of the fields in the form follows the code. A field the code no longer has stays, at the end.
+		const order = fields.map((field) => String(field.slug));
+		const now = grew ? (await patiently(`read ${slug}`, () => api.collection(slug))).fields : current.fields;
+		const shown = [...now].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0)).map((field) => field.slug);
+		const wanted = [...order, ...shown.filter((field) => !order.includes(field))];
+		if (shown.join() !== wanted.join()) {
+			await patiently(`reorder ${slug}`, () => request("POST", `/schema/collections/${slug}/fields/reorder`, { fieldSlugs: wanted }));
+			console.log(`put the fields in order: ${form.label}`);
+		}
+		// The field an entry is titled by, and the one its date comes from, follow the code too.
 		const set = current as unknown as { titleField?: string; dateField?: string };
-		const unset = { ...(_title && !set.titleField ? { titleField: _title } : {}), ...(_date && !set.dateField ? { dateField: _date } : {}) };
-		if (Object.keys(unset).length) {
-			await patiently(`set ${slug} title`, () => request("PUT", `/schema/collections/${slug}`, unset));
+		const moved = { ...(_title && set.titleField !== _title ? { titleField: _title } : {}), ...(_date && set.dateField !== _date ? { dateField: _date } : {}) };
+		if (Object.keys(moved).length) {
+			await patiently(`set ${slug} title`, () => request("PUT", `/schema/collections/${slug}`, moved));
 			console.log(`set the title field of the form: ${form.label}`);
 		}
 	}

@@ -860,9 +860,15 @@
 				"revisions",
 				"search"
 			],
-			"titleField": "hero_headline",
+			"titleField": "hero_line",
 			"sortOrder": 10,
 			"fields": [
+				{
+					"slug": "hero_line",
+					"label": "店名の下の一行 / Line under the name",
+					"searchable": true,
+					"type": "string"
+				},
 				{
 					"slug": "hero_headline",
 					"label": "レッスン＆パーティーのキャッチコピー / Lessons & Party: catchphrase",
@@ -1049,12 +1055,6 @@
 					"type": "string"
 				},
 				{
-					"slug": "hero_line",
-					"label": "店名の下の一行 / Line under the name",
-					"searchable": true,
-					"type": "string"
-				},
-				{
 					"slug": "schedule_title",
 					"label": "スケジュールの見出し / Schedule: heading",
 					"searchable": true,
@@ -1117,9 +1117,96 @@
 				"revisions",
 				"search"
 			],
-			"titleField": "group_prices_tuesday_day",
+			"titleField": "title",
 			"sortOrder": 11,
 			"fields": [
+				{
+					"slug": "title",
+					"label": "ページタイトル / Page title",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "lead",
+					"label": "ページのリード文 / Page intro",
+					"searchable": true,
+					"type": "text",
+					"options": {
+						"rows": 5
+					}
+				},
+				{
+					"slug": "hotel_note",
+					"label": "ホテルの夜のカレンダーの補足 / Hotel nights: note on the calendar",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "calendar_title",
+					"label": "カレンダーの見出し / Calendar: heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "legend",
+					"label": "カレンダーの色の説明 / Calendar: colour key",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "prices_title",
+					"label": "料金の見出し / Prices: heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "prices_lead",
+					"label": "料金のリード文 / Prices: intro",
+					"searchable": true,
+					"type": "text",
+					"options": {
+						"rows": 4
+					}
+				},
+				{
+					"slug": "events_title",
+					"label": "イベントの見出し / Events: heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "events_body",
+					"label": "イベントの本文 / Events: text",
+					"searchable": true,
+					"type": "text",
+					"options": {
+						"rows": 4
+					}
+				},
+				{
+					"slug": "events_link",
+					"label": "イベント一覧へのリンク / Link to Events",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "lessons_link",
+					"label": "レッスンへのリンク / Link to Lessons",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "prices_note",
+					"label": "料金の補足 / Prices: note",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "prices_caption",
+					"label": "料金表の名前(読み上げ用) / Prices: table name, read aloud",
+					"searchable": true,
+					"type": "string"
+				},
 				{
 					"slug": "group_prices_tuesday_day",
 					"label": "火曜日の曜日名 / Tuesday: day name",
@@ -1233,93 +1320,6 @@
 					"label": "モクシーの見出し / Moxy: heading",
 					"searchable": true,
 					"type": "string"
-				},
-				{
-					"slug": "hotel_note",
-					"label": "ホテルの夜のカレンダーの補足 / Hotel nights: note on the calendar",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "title",
-					"label": "ページタイトル / Page title",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "lead",
-					"label": "ページのリード文 / Page intro",
-					"searchable": true,
-					"type": "text",
-					"options": {
-						"rows": 5
-					}
-				},
-				{
-					"slug": "calendar_title",
-					"label": "カレンダーの見出し / Calendar: heading",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "legend",
-					"label": "カレンダーの色の説明 / Calendar: colour key",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "prices_title",
-					"label": "料金の見出し / Prices: heading",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "prices_lead",
-					"label": "料金のリード文 / Prices: intro",
-					"searchable": true,
-					"type": "text",
-					"options": {
-						"rows": 4
-					}
-				},
-				{
-					"slug": "events_title",
-					"label": "イベントの見出し / Events: heading",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "events_body",
-					"label": "イベントの本文 / Events: text",
-					"searchable": true,
-					"type": "text",
-					"options": {
-						"rows": 4
-					}
-				},
-				{
-					"slug": "events_link",
-					"label": "イベント一覧へのリンク / Link to Events",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "lessons_link",
-					"label": "レッスンへのリンク / Link to Lessons",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "prices_note",
-					"label": "料金の補足 / Prices: note",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "prices_caption",
-					"label": "料金表の名前(読み上げ用) / Prices: table name, read aloud",
-					"searchable": true,
-					"type": "string"
 				}
 			]
 		},
@@ -1393,6 +1393,63 @@
 				{
 					"slug": "private_large_group_price",
 					"label": "プライベートレッスンの大人数の料金 / Private lessons: large group price",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "taught_by",
+					"label": "グループレッスンの講師 / Group classes: teachers",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "no_booking_title",
+					"label": "予約不要の案内の見出し / No booking needed: heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "no_booking_body",
+					"label": "予約不要の案内の本文 / No booking needed: text",
+					"searchable": true,
+					"type": "text",
+					"options": {
+						"rows": 5
+					}
+				},
+				{
+					"slug": "schedule",
+					"label": "スケジュールへのリンク / Link to Schedule",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "first_time",
+					"label": "はじめての方のページへのリンク / Link to First time",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "price_note",
+					"label": "料金表の補足 / Prices: note",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "caption",
+					"label": "料金表の名前(読み上げ用) / Prices: table name, read aloud",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "hotel_note",
+					"label": "ホテルの夜の料金の補足 / Hotel night prices: note",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "hotel_caption",
+					"label": "ホテルの夜の料金表の名前(読み上げ用) / Hotel night prices: table name, read aloud",
 					"searchable": true,
 					"type": "string"
 				},
@@ -1486,63 +1543,6 @@
 							}
 						]
 					}
-				},
-				{
-					"slug": "taught_by",
-					"label": "グループレッスンの講師 / Group classes: teachers",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "no_booking_title",
-					"label": "予約不要の案内の見出し / No booking needed: heading",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "no_booking_body",
-					"label": "予約不要の案内の本文 / No booking needed: text",
-					"searchable": true,
-					"type": "text",
-					"options": {
-						"rows": 5
-					}
-				},
-				{
-					"slug": "schedule",
-					"label": "スケジュールへのリンク / Link to Schedule",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "first_time",
-					"label": "はじめての方のページへのリンク / Link to First time",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "price_note",
-					"label": "料金表の補足 / Prices: note",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "caption",
-					"label": "料金表の名前(読み上げ用) / Prices: table name, read aloud",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "hotel_note",
-					"label": "ホテルの夜の料金の補足 / Hotel night prices: note",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "hotel_caption",
-					"label": "ホテルの夜の料金表の名前(読み上げ用) / Hotel night prices: table name, read aloud",
-					"searchable": true,
-					"type": "string"
 				}
 			]
 		},
@@ -1655,9 +1655,15 @@
 				"revisions",
 				"search"
 			],
-			"titleField": "lead",
+			"titleField": "title",
 			"sortOrder": 14,
 			"fields": [
+				{
+					"slug": "title",
+					"label": "ページタイトル / Page title",
+					"searchable": true,
+					"type": "string"
+				},
 				{
 					"slug": "lead",
 					"label": "ページのリード文 / Page intro",
@@ -1723,137 +1729,6 @@
 							}
 						]
 					}
-				},
-				{
-					"slug": "hire_equipment",
-					"label": "設備(日英共通) / Equipment (both languages)",
-					"type": "json",
-					"widget": "field-kit:list",
-					"translatable": false,
-					"options": {
-						"itemLabel": "row",
-						"summary": "{{text_ja}}",
-						"fields": [
-							{
-								"key": "text_ja",
-								"label": "項目(日本語) / Item (Japanese)",
-								"type": "text"
-							},
-							{
-								"key": "text_en",
-								"label": "項目(英語) / Item (English)",
-								"type": "text"
-							}
-						]
-					}
-				},
-				{
-					"slug": "hire_rates_notes",
-					"label": "料金の補足(日英共通) / Rates: notes (both languages)",
-					"type": "json",
-					"widget": "field-kit:list",
-					"translatable": false,
-					"options": {
-						"itemLabel": "row",
-						"summary": "{{text_ja}}",
-						"fields": [
-							{
-								"key": "text_ja",
-								"label": "項目(日本語) / Item (Japanese)",
-								"type": "textarea",
-								"rows": 3
-							},
-							{
-								"key": "text_en",
-								"label": "項目(英語) / Item (English)",
-								"type": "textarea",
-								"rows": 3
-							}
-						]
-					}
-				},
-				{
-					"slug": "hire_specs_main_room_label",
-					"label": "メインフロアの名前 / Main room: name",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "hire_specs_main_room_value",
-					"label": "メインフロアのホームでの表示 / Main room: shown on Home",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "hire_specs_dressing_room_label",
-					"label": "控室の名前 / Dressing room: name",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "hire_specs_dressing_room_value",
-					"label": "控室のホームでの表示 / Dressing room: shown on Home",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "hire_specs_seated_label",
-					"label": "着席の名前 / Seated: name",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "hire_specs_seated_value",
-					"label": "着席のホームでの表示 / Seated: shown on Home",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "hire_specs_standing_label",
-					"label": "立席の名前 / Standing: name",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "hire_specs_standing_value",
-					"label": "立席のホームでの表示 / Standing: shown on Home",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "hire_specs_floor_value",
-					"label": "メインフロアの階 / Main room: floor",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "hire_uses",
-					"label": "使い方の例(日英共通) / Uses (both languages)",
-					"type": "json",
-					"widget": "field-kit:list",
-					"translatable": false,
-					"options": {
-						"itemLabel": "row",
-						"summary": "{{text_ja}}",
-						"fields": [
-							{
-								"key": "text_ja",
-								"label": "項目(日本語) / Item (Japanese)",
-								"type": "text"
-							},
-							{
-								"key": "text_en",
-								"label": "項目(英語) / Item (English)",
-								"type": "text"
-							}
-						]
-					}
-				},
-				{
-					"slug": "title",
-					"label": "ページタイトル / Page title",
-					"searchable": true,
-					"type": "string"
 				},
 				{
 					"slug": "rates_title",
@@ -1995,6 +1870,131 @@
 					"label": "お問い合わせフォームへのリンク / Link to the contact form",
 					"searchable": true,
 					"type": "string"
+				},
+				{
+					"slug": "hire_equipment",
+					"label": "設備(日英共通) / Equipment (both languages)",
+					"type": "json",
+					"widget": "field-kit:list",
+					"translatable": false,
+					"options": {
+						"itemLabel": "row",
+						"summary": "{{text_ja}}",
+						"fields": [
+							{
+								"key": "text_ja",
+								"label": "項目(日本語) / Item (Japanese)",
+								"type": "text"
+							},
+							{
+								"key": "text_en",
+								"label": "項目(英語) / Item (English)",
+								"type": "text"
+							}
+						]
+					}
+				},
+				{
+					"slug": "hire_rates_notes",
+					"label": "料金の補足(日英共通) / Rates: notes (both languages)",
+					"type": "json",
+					"widget": "field-kit:list",
+					"translatable": false,
+					"options": {
+						"itemLabel": "row",
+						"summary": "{{text_ja}}",
+						"fields": [
+							{
+								"key": "text_ja",
+								"label": "項目(日本語) / Item (Japanese)",
+								"type": "textarea",
+								"rows": 3
+							},
+							{
+								"key": "text_en",
+								"label": "項目(英語) / Item (English)",
+								"type": "textarea",
+								"rows": 3
+							}
+						]
+					}
+				},
+				{
+					"slug": "hire_specs_main_room_label",
+					"label": "メインフロアの名前 / Main room: name",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "hire_specs_main_room_value",
+					"label": "メインフロアのホームでの表示 / Main room: shown on Home",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "hire_specs_dressing_room_label",
+					"label": "控室の名前 / Dressing room: name",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "hire_specs_dressing_room_value",
+					"label": "控室のホームでの表示 / Dressing room: shown on Home",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "hire_specs_seated_label",
+					"label": "着席の名前 / Seated: name",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "hire_specs_seated_value",
+					"label": "着席のホームでの表示 / Seated: shown on Home",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "hire_specs_standing_label",
+					"label": "立席の名前 / Standing: name",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "hire_specs_standing_value",
+					"label": "立席のホームでの表示 / Standing: shown on Home",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "hire_specs_floor_value",
+					"label": "メインフロアの階 / Main room: floor",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "hire_uses",
+					"label": "使い方の例(日英共通) / Uses (both languages)",
+					"type": "json",
+					"widget": "field-kit:list",
+					"translatable": false,
+					"options": {
+						"itemLabel": "row",
+						"summary": "{{text_ja}}",
+						"fields": [
+							{
+								"key": "text_ja",
+								"label": "項目(日本語) / Item (Japanese)",
+								"type": "text"
+							},
+							{
+								"key": "text_en",
+								"label": "項目(英語) / Item (English)",
+								"type": "text"
+							}
+						]
+					}
 				}
 			]
 		},
@@ -2019,6 +2019,15 @@
 					"label": "ページタイトル / Page title",
 					"searchable": true,
 					"type": "string"
+				},
+				{
+					"slug": "lead",
+					"label": "ページのリード文 / Page intro",
+					"searchable": true,
+					"type": "text",
+					"options": {
+						"rows": 5
+					}
 				},
 				{
 					"slug": "history",
@@ -2066,15 +2075,6 @@
 					"type": "text",
 					"options": {
 						"rows": 6
-					}
-				},
-				{
-					"slug": "lead",
-					"label": "ページのリード文 / Page intro",
-					"searchable": true,
-					"type": "text",
-					"options": {
-						"rows": 5
 					}
 				},
 				{
@@ -2173,48 +2173,6 @@
 					}
 				},
 				{
-					"slug": "address",
-					"label": "スタジオの住所 / Studio address",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "access",
-					"label": "駅からの道順 / From the station",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "venues_studio_name",
-					"label": "スタジオの名前 / Studio: name",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "venues_w_osaka_name",
-					"label": "W大阪の名前 / W Osaka: name",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "venues_w_osaka_address",
-					"label": "W大阪の住所 / W Osaka: address",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "venues_moxy_honmachi_name",
-					"label": "モクシー大阪本町の名前 / Moxy Osaka Honmachi: name",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "venues_moxy_honmachi_address",
-					"label": "モクシー大阪本町の住所 / Moxy Osaka Honmachi: address",
-					"searchable": true,
-					"type": "string"
-				},
-				{
 					"slug": "open_title",
 					"label": "営業日の見出し / Opening days: heading",
 					"searchable": true,
@@ -2271,6 +2229,48 @@
 				{
 					"slug": "form_title",
 					"label": "お問い合わせフォームの見出し / Contact form: heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "address",
+					"label": "スタジオの住所 / Studio address",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "access",
+					"label": "駅からの道順 / From the station",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "venues_studio_name",
+					"label": "スタジオの名前 / Studio: name",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "venues_w_osaka_name",
+					"label": "W大阪の名前 / W Osaka: name",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "venues_w_osaka_address",
+					"label": "W大阪の住所 / W Osaka: address",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "venues_moxy_honmachi_name",
+					"label": "モクシー大阪本町の名前 / Moxy Osaka Honmachi: name",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "venues_moxy_honmachi_address",
+					"label": "モクシー大阪本町の住所 / Moxy Osaka Honmachi: address",
 					"searchable": true,
 					"type": "string"
 				}
@@ -2399,18 +2399,6 @@
 					}
 				},
 				{
-					"slug": "faq_first_visit_title",
-					"label": "よくある質問・はじめての方の見出し / FAQ, first visit: heading",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "faq_classes_title",
-					"label": "よくある質問・レッスンの見出し / FAQ, classes: heading",
-					"searchable": true,
-					"type": "string"
-				},
-				{
 					"slug": "evening_lead",
 					"label": "ある夜の流れのリード文 / An evening: intro",
 					"searchable": true,
@@ -2455,6 +2443,18 @@
 				{
 					"slug": "cta_secondary",
 					"label": "ページ下の案内のサブボタン / Closing box: second button",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "faq_first_visit_title",
+					"label": "よくある質問・はじめての方の見出し / FAQ, first visit: heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "faq_classes_title",
+					"label": "よくある質問・レッスンの見出し / FAQ, classes: heading",
 					"searchable": true,
 					"type": "string"
 				}
@@ -5200,6 +5200,7 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
+					"hero_line": "ラテンバー＆ダンススクール｜阿波座",
 					"hero_headline": "8時に習って、9時にはもう踊っている。",
 					"hero_lead": "大阪・阿波座のビル7階にある、ラテンダンスのスタジオ兼バーです。1時間のレッスンのあと、同じフロアがそのままパーティーになります。レッスンは水曜から土曜、火曜はバータイム。初めての方も、おひとりの方も歓迎です。",
 					"first_night_title": "はじめての夜",
@@ -5242,7 +5243,6 @@
 					"w_osaka_body": "リビングルームで初心者向けサルサレッスン、そのあとDJパーティー。通常は第1金曜日です。",
 					"moxy_body": "ミオによる初心者向けのサルサとバチャータ、そのあとDJ Mioのパーティー。",
 					"hotel_hours": "19:00–23:00",
-					"hero_line": "ラテンバー＆ダンススクール｜阿波座",
 					"schedule_title": "今月のスケジュール",
 					"schedule_page": "スケジュールのページを見る",
 					"lessons_title": "レッスン＆パーティー",
@@ -5260,6 +5260,7 @@
 				"translationOf": "page_home",
 				"status": "published",
 				"data": {
+					"hero_line": "Latin Bar & Dance School, Awaza, Osaka",
 					"hero_headline": "Learn it at eight. Dance it by nine.",
 					"hero_lead": "A Latin dance studio and bar on the 7th floor of a building in Awaza, Osaka. You take a one-hour class, then the same floor turns into a party. Classes run Wednesday to Saturday, with bar time on Tuesday. Beginners and people on their own are welcome.",
 					"first_night_title": "Your first night",
@@ -5302,7 +5303,6 @@
 					"w_osaka_body": "A beginner salsa lesson in the Living Room, then a DJ party. Usually the 1st Friday.",
 					"moxy_body": "Beginner salsa and bachata with Mio, then a party with DJ Mio.",
 					"hotel_hours": "19:00–23:00",
-					"hero_line": "Latin Bar & Dance School, Awaza, Osaka",
 					"schedule_title": "Monthly Schedule",
 					"schedule_page": "Open the full schedule",
 					"lessons_title": "Lessons & Party",
@@ -5321,6 +5321,19 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
+					"title": "スケジュール",
+					"lead": "今週と今月の営業日、時間、料金です。火曜から土曜の夜に営業し、月に2回の金曜日はホテルで踊ります。",
+					"hotel_note": "この日、阿波座のスタジオはお休みです。",
+					"calendar_title": "今週と今月",
+					"legend": "色はダンスの種類を表しています。",
+					"prices_title": "レッスンの夜の料金",
+					"prices_lead": "通常のレッスンの夜は予約不要です。7階まで上がって、受付で現金でお支払いください。",
+					"events_title": "特別なイベントは予約が必要なことがあります",
+					"events_body": "ライブやショー、ホテルでのパーティーは、それぞれのページで予約の要否をご確認ください。",
+					"events_link": "イベント一覧を見る",
+					"lessons_link": "レッスンと料金の詳細",
+					"prices_note": "料金にはすべて1ドリンクが含まれます。",
+					"prices_caption": "曜日ごとのグループレッスン料金",
 					"group_prices_tuesday_day": "火曜日",
 					"group_prices_tuesday_title": "バータイム&ラテンダンス・ソーシャル",
 					"group_prices_tuesday_note": "レッスンはありません。予約不要です。",
@@ -5336,20 +5349,7 @@
 					"group_prices_w_osaka_title": "W大阪 サルサ&ラテンダンスナイト",
 					"group_prices_w_osaka_note": "通常は第1金曜日ですが、ホテルの都合で変わる月があります。",
 					"group_prices_moxy_day": "第3金曜日",
-					"group_prices_moxy_title": "モクシー ラテンダンスパーティー",
-					"hotel_note": "この日、阿波座のスタジオはお休みです。",
-					"title": "スケジュール",
-					"lead": "今週と今月の営業日、時間、料金です。火曜から土曜の夜に営業し、月に2回の金曜日はホテルで踊ります。",
-					"calendar_title": "今週と今月",
-					"legend": "色はダンスの種類を表しています。",
-					"prices_title": "レッスンの夜の料金",
-					"prices_lead": "通常のレッスンの夜は予約不要です。7階まで上がって、受付で現金でお支払いください。",
-					"events_title": "特別なイベントは予約が必要なことがあります",
-					"events_body": "ライブやショー、ホテルでのパーティーは、それぞれのページで予約の要否をご確認ください。",
-					"events_link": "イベント一覧を見る",
-					"lessons_link": "レッスンと料金の詳細",
-					"prices_note": "料金にはすべて1ドリンクが含まれます。",
-					"prices_caption": "曜日ごとのグループレッスン料金"
+					"group_prices_moxy_title": "モクシー ラテンダンスパーティー"
 				}
 			},
 			{
@@ -5359,6 +5359,19 @@
 				"translationOf": "page_schedule",
 				"status": "published",
 				"data": {
+					"title": "Schedule",
+					"lead": "What is on this week and this month, with times and prices. We are open Tuesday to Saturday evenings, and two Fridays a month the night moves to a hotel.",
+					"hotel_note": "The Awaza studio is closed tonight.",
+					"calendar_title": "This week and this month",
+					"legend": "The colours mark the dance styles.",
+					"prices_title": "Prices for class nights",
+					"prices_lead": "Regular class nights need no booking. Come up to the 7th floor and pay in cash at the door.",
+					"events_title": "Special events may need a booking",
+					"events_body": "For concerts, shows and the hotel nights, check each event's page to see whether you need to book.",
+					"events_link": "See all events",
+					"lessons_link": "More about lessons and prices",
+					"prices_note": "Every price includes one drink.",
+					"prices_caption": "Group class prices by night",
 					"group_prices_tuesday_day": "Tuesday",
 					"group_prices_tuesday_title": "Bar time and social dancing",
 					"group_prices_tuesday_note": "No class. No booking needed.",
@@ -5374,20 +5387,7 @@
 					"group_prices_w_osaka_title": "W Osaka Salsa & Latin Dance Night",
 					"group_prices_w_osaka_note": "Usually the 1st Friday, though the hotel sometimes moves it.",
 					"group_prices_moxy_day": "3rd Friday",
-					"group_prices_moxy_title": "Moxy Latin Dance Party",
-					"hotel_note": "The Awaza studio is closed tonight.",
-					"title": "Schedule",
-					"lead": "What is on this week and this month, with times and prices. We are open Tuesday to Saturday evenings, and two Fridays a month the night moves to a hotel.",
-					"calendar_title": "This week and this month",
-					"legend": "The colours mark the dance styles.",
-					"prices_title": "Prices for class nights",
-					"prices_lead": "Regular class nights need no booking. Come up to the 7th floor and pay in cash at the door.",
-					"events_title": "Special events may need a booking",
-					"events_body": "For concerts, shows and the hotel nights, check each event's page to see whether you need to book.",
-					"events_link": "See all events",
-					"lessons_link": "More about lessons and prices",
-					"prices_note": "Every price includes one drink.",
-					"prices_caption": "Group class prices by night"
+					"group_prices_moxy_title": "Moxy Latin Dance Party"
 				}
 			}
 		],
@@ -5406,6 +5406,15 @@
 					"private_intro": "レニーとミオのふたりが、1時間つきっきりで教えます。ふたりそろって教わる機会はなかなかありません。どちらか1人を希望される場合も料金は同じです。",
 					"private_large_group": "5名以上",
 					"private_large_group_price": "お問い合わせください",
+					"taught_by": "担当：Lenny & Mio",
+					"no_booking_title": "予約はいりません。そのまま7階へどうぞ。",
+					"no_booking_body": "レッスンの夜は、初めての方もおひとりの方も歓迎です。パートナーを連れてくる必要はありません。料金は受付で現金でお支払いください。",
+					"schedule": "今月のスケジュールを見る",
+					"first_time": "はじめての方へ",
+					"price_note": "料金にはすべて1ドリンクが含まれます。",
+					"caption": "グループレッスンとパーティーの料金",
+					"hotel_note": "月に2回の金曜日は、ホテルで初心者向けのレッスンとパーティー。",
+					"hotel_caption": "ホテルでのレッスンとパーティーの料金",
 					"lesson_packs_pack_5_label": "5回パック",
 					"lesson_packs_pack_5_validity": "有効期限6か月",
 					"lesson_packs_pack_5_saving": "5%オフ",
@@ -5472,16 +5481,7 @@
 							"text_ja": "ラテンフィットネス",
 							"text_en": "Latin fitness"
 						}
-					],
-					"taught_by": "担当：Lenny & Mio",
-					"no_booking_title": "予約はいりません。そのまま7階へどうぞ。",
-					"no_booking_body": "レッスンの夜は、初めての方もおひとりの方も歓迎です。パートナーを連れてくる必要はありません。料金は受付で現金でお支払いください。",
-					"schedule": "今月のスケジュールを見る",
-					"first_time": "はじめての方へ",
-					"price_note": "料金にはすべて1ドリンクが含まれます。",
-					"caption": "グループレッスンとパーティーの料金",
-					"hotel_note": "月に2回の金曜日は、ホテルで初心者向けのレッスンとパーティー。",
-					"hotel_caption": "ホテルでのレッスンとパーティーの料金"
+					]
 				}
 			},
 			{
@@ -5499,6 +5499,15 @@
 					"private_intro": "One hour with Lenny and Mio teaching together, which is rare. The price is the same if you would rather work with just one of them.",
 					"private_large_group": "5 or more",
 					"private_large_group_price": "Ask us",
+					"taught_by": "Taught by Lenny & Mio",
+					"no_booking_title": "No booking needed. Just come up to the 7th floor.",
+					"no_booking_body": "Beginners and people coming on their own are welcome on every class night, and you don't need to bring a partner. Pay in cash at the door.",
+					"schedule": "See this month's schedule",
+					"first_time": "Your first night",
+					"price_note": "Every price includes one drink.",
+					"caption": "Group class and party prices",
+					"hotel_note": "Two Fridays a month, a beginner lesson and party at a hotel.",
+					"hotel_caption": "Hotel night prices",
 					"lesson_packs_pack_5_label": "5 lessons",
 					"lesson_packs_pack_5_validity": "Valid for 6 months",
 					"lesson_packs_pack_5_saving": "5% off",
@@ -5565,16 +5574,7 @@
 							"text_ja": "ラテンフィットネス",
 							"text_en": "Latin fitness"
 						}
-					],
-					"taught_by": "Taught by Lenny & Mio",
-					"no_booking_title": "No booking needed. Just come up to the 7th floor.",
-					"no_booking_body": "Beginners and people coming on their own are welcome on every class night, and you don't need to bring a partner. Pay in cash at the door.",
-					"schedule": "See this month's schedule",
-					"first_time": "Your first night",
-					"price_note": "Every price includes one drink.",
-					"caption": "Group class and party prices",
-					"hotel_note": "Two Fridays a month, a beginner lesson and party at a hotel.",
-					"hotel_caption": "Hotel night prices"
+					]
 				}
 			}
 		],
@@ -5628,6 +5628,7 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
+					"title": "貸切・レンタル",
 					"lead": "阿波座のビル7階、80㎡のフロアと控室をまるごとお貸しします。照明、音響、グランドピアノ、ドラムセット、ダンス用の床と鏡張りの壁まで、すべて料金に含まれます。",
 					"enquire_checklist": [
 						{
@@ -5674,6 +5675,29 @@
 							"text_en": "In the dressing room, bottled drinks only, such as plastic bottles."
 						}
 					],
+					"rates_title": "レンタル料金",
+					"rates_lead": "照明、音響、ピアノなどの設備はすべて料金に含まれます。",
+					"enquire_title": "空き状況を確認する",
+					"enquire_body": "フォームに答えると、そのまま送れるメッセージができあがります。直接ご連絡いただく場合も、次の内容を書いていただくとすぐにお返事できます。",
+					"directly": "インスタグラムのDM、電話、メールでも受け付けています。",
+					"booking": "空き状況を確認",
+					"label_short": "短時間",
+					"label_half_day": "半日",
+					"label_full_day": "1日",
+					"specs_title": "スペースと設備",
+					"equipment_title": "設備",
+					"uses_title": "こんな使い方ができます",
+					"main_room_size": "80㎡",
+					"dressing_room_size": "10㎡",
+					"dressing_room_note": "ドレッサー付き",
+					"seated_count": "40名",
+					"seated_note": "コンサート、発表会",
+					"standing_count": "80名",
+					"standing_note": "ダンスパーティー",
+					"rules_title": "ご利用ルール",
+					"slideshow_label": "会場の写真",
+					"cash_only": "お支払いは現金のみです。",
+					"form_link": "お問い合わせフォームへ",
 					"hire_equipment": [
 						{
 							"text_ja": "赤いカーテンのステージ",
@@ -5768,31 +5792,7 @@
 							"text_ja": "エアリアルショー",
 							"text_en": "Aerial shows"
 						}
-					],
-					"title": "貸切・レンタル",
-					"rates_title": "レンタル料金",
-					"rates_lead": "照明、音響、ピアノなどの設備はすべて料金に含まれます。",
-					"enquire_title": "空き状況を確認する",
-					"enquire_body": "フォームに答えると、そのまま送れるメッセージができあがります。直接ご連絡いただく場合も、次の内容を書いていただくとすぐにお返事できます。",
-					"directly": "インスタグラムのDM、電話、メールでも受け付けています。",
-					"booking": "空き状況を確認",
-					"label_short": "短時間",
-					"label_half_day": "半日",
-					"label_full_day": "1日",
-					"specs_title": "スペースと設備",
-					"equipment_title": "設備",
-					"uses_title": "こんな使い方ができます",
-					"main_room_size": "80㎡",
-					"dressing_room_size": "10㎡",
-					"dressing_room_note": "ドレッサー付き",
-					"seated_count": "40名",
-					"seated_note": "コンサート、発表会",
-					"standing_count": "80名",
-					"standing_note": "ダンスパーティー",
-					"rules_title": "ご利用ルール",
-					"slideshow_label": "会場の写真",
-					"cash_only": "お支払いは現金のみです。",
-					"form_link": "お問い合わせフォームへ"
+					]
 				}
 			},
 			{
@@ -5802,6 +5802,7 @@
 				"translationOf": "page_rental",
 				"status": "published",
 				"data": {
+					"title": "Venue rental",
 					"lead": "Rent the whole 7th floor in Awaza: an 80 m² room and a dressing room. Lighting, sound, the grand piano, a drum kit, a sprung floor and a mirror wall are all included in the price.",
 					"enquire_checklist": [
 						{
@@ -5848,6 +5849,29 @@
 							"text_en": "In the dressing room, bottled drinks only, such as plastic bottles."
 						}
 					],
+					"rates_title": "Rates",
+					"rates_lead": "Lighting, sound, the piano and everything else in the room are included.",
+					"enquire_title": "Check availability",
+					"enquire_body": "Answer the form and we turn it into a message ready to send. If you write to us directly, include these and we can answer straight away:",
+					"directly": "Or message us on Instagram, call or email.",
+					"booking": "Check availability",
+					"label_short": "Short rental",
+					"label_half_day": "Half day",
+					"label_full_day": "Full day",
+					"specs_title": "The room",
+					"equipment_title": "What's in the room",
+					"uses_title": "What people rent it for",
+					"main_room_size": "80 m²",
+					"dressing_room_size": "10 m²",
+					"dressing_room_note": "With dressing tables",
+					"seated_count": "40",
+					"seated_note": "Concerts and recitals",
+					"standing_count": "80",
+					"standing_note": "Dance parties",
+					"rules_title": "House rules",
+					"slideshow_label": "Photos of the room",
+					"cash_only": "Payment is in cash only.",
+					"form_link": "Send an enquiry",
 					"hire_equipment": [
 						{
 							"text_ja": "赤いカーテンのステージ",
@@ -5942,31 +5966,7 @@
 							"text_ja": "エアリアルショー",
 							"text_en": "Aerial shows"
 						}
-					],
-					"title": "Venue rental",
-					"rates_title": "Rates",
-					"rates_lead": "Lighting, sound, the piano and everything else in the room are included.",
-					"enquire_title": "Check availability",
-					"enquire_body": "Answer the form and we turn it into a message ready to send. If you write to us directly, include these and we can answer straight away:",
-					"directly": "Or message us on Instagram, call or email.",
-					"booking": "Check availability",
-					"label_short": "Short rental",
-					"label_half_day": "Half day",
-					"label_full_day": "Full day",
-					"specs_title": "The room",
-					"equipment_title": "What's in the room",
-					"uses_title": "What people rent it for",
-					"main_room_size": "80 m²",
-					"dressing_room_size": "10 m²",
-					"dressing_room_note": "With dressing tables",
-					"seated_count": "40",
-					"seated_note": "Concerts and recitals",
-					"standing_count": "80",
-					"standing_note": "Dance parties",
-					"rules_title": "House rules",
-					"slideshow_label": "Photos of the room",
-					"cash_only": "Payment is in cash only.",
-					"form_link": "Send an enquiry"
+					]
 				}
 			}
 		],
@@ -5978,13 +5978,13 @@
 				"status": "published",
 				"data": {
 					"title": "Vida Latina について",
+					"lead": "レニーとミオは20年以上、ふたりでラテンダンスを教え、舞台に立ってきました。ブリスベンから大阪へ、そして阿波座の今の部屋へ。",
 					"history": "レニーはチリのサンティアゴ出身、ミオは広島出身です。ふたりは2002年にオーストラリアのブリスベンで出会い、ペアで踊りはじめました。\n\n2005年にブリスベンでスタジオを開き、ダンサーを育てながら、ラテンダンスとアクロバットを組み合わせた舞台で各地をまわりました。\n\n2011年に日本へ移り、大阪・十三でスタジオを始めます。2015年7月30日、より広い阿波座の今の部屋へ。ここはスタジオであり、バーであり、小さな劇場とライブ会場でもあります。2026年10月には24周年を迎えました。",
 					"instructors_title": "インストラクター",
 					"instructors_name": "Lenny & Mio（レニー＆ミオ）",
 					"instructors_roles": "Salsa & Latin Dancers / Choreographers / Instructors",
 					"instructors_profile": "南米チリ・サンティアゴ出身のレニーと、広島出身のミオ。2002年、オーストラリア・ブリスベンで出会い、ダンスパートナーとしての活動をスタート。2005年に同地でラテンダンスカンパニー VIDA LATINA（ヴィダ・ラティーナ） を設立し、スタジオをオープン。2011年には活動拠点を日本へ移し、大阪にスタジオを開設した。\n\nサルサをはじめとする多彩なラテンダンスをベースに、アクロバットを取り入れたダイナミックで躍動感あふれるパフォーマンスを得意とし、独自のスタイルでダンスショーの振付・演出・制作を手がける。これまでオーストラリア、ニュージーランド、マレーシア、シンガポール、日本など、国内外のさまざまな都市でショーやワークショップを開催し、多くのダンサーを育成してきた。\n\n日本を代表するサルサバンド「オルケスタ・デ・ラ・ルス」の30周年記念ライブや、世界的なサルサシンガー、ビクトル・マヌエルの日本公演にもダンサーとして出演。\n\n現在は大阪を拠点に、ダンスレッスンやパフォーマンス、アーティストとのコラボレーション、イベントやショーのプロデュースなど幅広く活動している。また、ライブハウス＆多目的アートスペース VIDA LATINA の運営・クリエイティブプロデュースにも携わり、ダンスと音楽、アートを通じて人々が出会い、新たなライフスタイルを楽しめる場を創造している。\n\nオーストラリアで培った国際的な経験と独自の表現力を生かし、ラテンダンスの魅力をより多くの人々へ届けるとともに、ダンスを通じた人と人とのつながり、新しい文化やコミュニティの創出を目指している。",
 					"instructors_note": "Lenny & Mio は、日本のラテンダンス界を代表するアーティストとして知られています。トップアーティストのショーを間近で見られるのも、VIDA LATINA の魅力の一つです。",
-					"lead": "レニーとミオは20年以上、ふたりでラテンダンスを教え、舞台に立ってきました。ブリスベンから大阪へ、そして阿波座の今の部屋へ。",
 					"cta_title": "阿波座で会いましょう",
 					"cta_body": "火曜から土曜の夜、スタジオは開いています。初めての方もおひとりの方も、予約なしでどうぞ。",
 					"cta_primary": "スケジュールを見る",
@@ -6000,13 +6000,13 @@
 				"status": "published",
 				"data": {
 					"title": "About Vida Latina",
+					"lead": "Lenny and Mio have taught and performed Latin dance together for more than twenty years, from Brisbane to Osaka and then to this room in Awaza.",
 					"history": "Lenny grew up in Santiago, Chile, and Mio in Hiroshima. They met in Brisbane, Australia, in 2002 and started dancing as a pair.\n\nIn 2005 they opened a studio in Brisbane, trained dancers, and toured stage shows that mixed Latin dance with acrobatics.\n\nIn 2011 they moved to Japan and opened in Juso, Osaka. On 30 July 2015 they moved to the larger room in Awaza where they are now. It is a studio, a bar, a small theatre and a live music venue in one. In October 2026 they celebrated 24 years.",
 					"instructors_title": "Instructors",
 					"instructors_name": "Lenny & Mio",
 					"instructors_roles": "Salsa & Latin Dancers | Choreographers | Instructors",
 					"instructors_profile": "Lenny, originally from Santiago, Chile, and Mio, from Hiroshima, Japan, met in Brisbane, Australia, in 2002 and began their journey as dance partners. In 2005, they founded VIDA LATINA and opened their first studio in Brisbane. In 2011, they relocated their base to Japan and opened their studio in Osaka.\n\nCombining a wide range of Latin dance styles with dynamic acrobatics, Lenny & Mio are known for their energetic performances, distinctive choreography, and captivating stage presence. As choreographers, performers, and instructors, they have created and produced numerous dance shows, trained dancers, and presented workshops and performances in cities across Australia, New Zealand, Malaysia, Singapore, Japan, and beyond.\n\nTheir performance credits include the 30th anniversary concert of Japan’s leading salsa band, Orquesta de la Luz, and the Japanese tour of internationally acclaimed salsa singer Víctor Manuelle.\n\nBased in Osaka, Lenny & Mio continue to share their passion for Latin dance through classes, live performances, artist collaborations, and the production of dance shows and events. They also manage and creatively direct VIDA LATINA, a live music venue and multipurpose arts space that brings together dance, music, and art.\n\nThrough their international experience and unique artistic expression, Lenny & Mio aim to introduce more people to the joy of Latin dance, create opportunities for meaningful connections, and inspire a vibrant lifestyle through dance and culture.",
 					"instructors_note": "Lenny and Mio are recognised among the top Latin artists in Japan, and their shows can be seen up close here at VIDA LATINA.",
-					"lead": "Lenny and Mio have taught and performed Latin dance together for more than twenty years, from Brisbane to Osaka and then to this room in Awaza.",
 					"cta_title": "Come and meet us in Awaza",
 					"cta_body": "The studio is open Tuesday to Saturday evenings. Beginners and people coming on their own are welcome, with no booking needed.",
 					"cta_primary": "See the schedule",
@@ -6043,13 +6043,6 @@
 							"text_en": "Take the lift to the 7th floor."
 						}
 					],
-					"address": "〒550-0012 大阪市西区立売堀4丁目3-16 ピオーニビル7F",
-					"access": "大阪メトロ阿波座駅2番出口から徒歩2分",
-					"venues_studio_name": "Vida Latina スタジオ(阿波座)",
-					"venues_w_osaka_name": "W大阪",
-					"venues_w_osaka_address": "大阪市中央区南船場4-1-3 W大阪 リビングルーム",
-					"venues_moxy_honmachi_name": "モクシー大阪本町",
-					"venues_moxy_honmachi_address": "大阪市中央区瓦町2-2-9 モクシー大阪本町",
 					"open_title": "営業日",
 					"open_lead": "火曜から土曜の夜に営業しています。日曜と月曜は定休日ですが、祝日は営業することがあります。",
 					"closed": "定休日",
@@ -6058,7 +6051,14 @@
 					"contact_title": "お問い合わせ",
 					"contact_lead": "いちばん早くお返事できるのはインスタグラムのDMです。メッセージの下書きをこちらで用意することもできます。コピーしてDMに貼るか、そのままメールで送れます。",
 					"address_title": "住所・アクセス",
-					"form_title": "お問い合わせフォーム"
+					"form_title": "お問い合わせフォーム",
+					"address": "〒550-0012 大阪市西区立売堀4丁目3-16 ピオーニビル7F",
+					"access": "大阪メトロ阿波座駅2番出口から徒歩2分",
+					"venues_studio_name": "Vida Latina スタジオ(阿波座)",
+					"venues_w_osaka_name": "W大阪",
+					"venues_w_osaka_address": "大阪市中央区南船場4-1-3 W大阪 リビングルーム",
+					"venues_moxy_honmachi_name": "モクシー大阪本町",
+					"venues_moxy_honmachi_address": "大阪市中央区瓦町2-2-9 モクシー大阪本町"
 				}
 			},
 			{
@@ -6089,13 +6089,6 @@
 							"text_en": "Take the lift to the 7th floor."
 						}
 					],
-					"address": "Peony Building 7F, 4-3-16 Itachibori, Nishi-ku, Osaka 550-0012",
-					"access": "2 minutes on foot from exit 2 of Awaza Station (Osaka Metro)",
-					"venues_studio_name": "Vida Latina studio, Awaza",
-					"venues_w_osaka_name": "W Osaka",
-					"venues_w_osaka_address": "Living Room, W Osaka, 4-1-3 Minami Semba, Chuo-ku, Osaka",
-					"venues_moxy_honmachi_name": "Moxy Osaka Honmachi",
-					"venues_moxy_honmachi_address": "Moxy Osaka Honmachi, 2-2-9 Kawaramachi, Chuo-ku, Osaka",
 					"open_title": "Opening days",
 					"open_lead": "Open Tuesday to Saturday evenings. Closed Sunday and Monday, though some public holidays are open.",
 					"closed": "Closed",
@@ -6104,7 +6097,14 @@
 					"contact_title": "Get in touch",
 					"contact_lead": "Instagram messages get the quickest reply. We can also draft a message for you to copy into Instagram or send by email.",
 					"address_title": "Address and access",
-					"form_title": "Contact form"
+					"form_title": "Contact form",
+					"address": "Peony Building 7F, 4-3-16 Itachibori, Nishi-ku, Osaka 550-0012",
+					"access": "2 minutes on foot from exit 2 of Awaza Station (Osaka Metro)",
+					"venues_studio_name": "Vida Latina studio, Awaza",
+					"venues_w_osaka_name": "W Osaka",
+					"venues_w_osaka_address": "Living Room, W Osaka, 4-1-3 Minami Semba, Chuo-ku, Osaka",
+					"venues_moxy_honmachi_name": "Moxy Osaka Honmachi",
+					"venues_moxy_honmachi_address": "Moxy Osaka Honmachi, 2-2-9 Kawaramachi, Chuo-ku, Osaka"
 				}
 			}
 		],
@@ -6147,15 +6147,15 @@
 					"languages_body": "レッスンは日本語と英語で行います。バータイムには、ネイティブスピーカーと英語やスペイン語でおしゃべりもできます。",
 					"paying_title": "お支払い",
 					"paying_body": "お支払いは現金のみです。当日、受付でお支払いください。料金にはすべて1ドリンクが含まれます。",
-					"faq_first_visit_title": "はじめての方へ",
-					"faq_classes_title": "レッスンについて",
 					"evening_lead": "木曜日のサルサやバチャータの夜を例にすると、こんな流れです。水曜と金曜は19:00からレッスンが2つ続きます。",
 					"practical_title": "知っておくと安心なこと",
 					"faq_title": "よくある質問",
 					"cta_title": "今週の夜を見てみる",
 					"cta_body": "どの夜も、はじめての方向けに基本から教えます。予約はいりません。気になることがあれば、先にメッセージをどうぞ。",
 					"cta_primary": "今週のスケジュール",
-					"cta_secondary": "Instagramでメッセージ"
+					"cta_secondary": "Instagramでメッセージ",
+					"faq_first_visit_title": "はじめての方へ",
+					"faq_classes_title": "レッスンについて"
 				}
 			},
 			{
@@ -6197,15 +6197,15 @@
 					"languages_body": "Classes are taught in English and Japanese. At the bar you can chat in English or Spanish with native speakers.",
 					"paying_title": "Paying",
 					"paying_body": "Cash only, at the door on the night. Every price includes a drink.",
-					"faq_first_visit_title": "Your first visit",
-					"faq_classes_title": "Classes",
 					"evening_lead": "Take a Thursday salsa or bachata night as an example. On Wednesdays and Fridays there are two classes in a row from 19:00.",
 					"practical_title": "Good to know",
 					"faq_title": "Questions",
 					"cta_title": "Pick a night this week",
 					"cta_body": "Every class starts from the basics, and there is nothing to book. If you want to ask something first, send us a message.",
 					"cta_primary": "See this week",
-					"cta_secondary": "Message us on Instagram"
+					"cta_secondary": "Message us on Instagram",
+					"faq_first_visit_title": "Your first visit",
+					"faq_classes_title": "Classes"
 				}
 			}
 		],
