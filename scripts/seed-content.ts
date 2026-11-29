@@ -64,7 +64,8 @@ const eventsCollection = {
 	supports: ["drafts", "revisions", "preview", "scheduling", "search"],
 	titleField: "title",
 	dateField: "date",
-	admin: { listColumns: ["date", "venue", "kind"] },
+	// The list has its own Date column, which shows this form's date field: listing the date again only took room.
+	admin: { listColumns: ["venue", "kind"] },
 	sortOrder: 0,
 	fields: [
 		{ slug: "title", label: "タイトル / Title", type: "string", required: true, searchable: true },

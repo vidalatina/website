@@ -36,7 +36,6 @@
 			"dateField": "date",
 			"admin": {
 				"listColumns": [
-					"date",
 					"venue",
 					"kind"
 				]
