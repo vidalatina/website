@@ -1,8 +1,5 @@
 import type { L10n, Lang } from "@/data/types";
 
-/** Instagram cannot pre-fill a message, but this opens the DM thread directly. */
-export const MESSAGE_URL = "https://ig.me/m/vidalatinajapan";
-
 export interface SiteContact {
 	phone: string;
 	phoneHref: string;
@@ -21,13 +18,6 @@ export interface NavItem {
 	path: string;
 	label: L10n;
 }
-
-/** The three ways in: a class, a night out, the room for your own event. */
-export const primaryNav: NavItem[] = [
-	{ path: "/lessons", label: { ja: "レッスン", en: "Take a class" } },
-	{ path: "/events", label: { ja: "イベント", en: "What's on" } },
-	{ path: "/venue-hire", label: { ja: "貸切・レンタル", en: "Rent the studio" } },
-];
 
 export const secondaryNav: NavItem[] = [
 	{ path: "/schedule", label: { ja: "スケジュール", en: "Schedule" } },

@@ -78,23 +78,3 @@ export function Price({
 		</span>
 	);
 }
-
-/** Section heading: a display-face h2 with an optional lead paragraph. */
-export function SectionHeading({
-	title,
-	lead,
-	as: Tag = "h2",
-	className,
-}: {
-	title: string;
-	lead?: string;
-	as?: "h1" | "h2" | "h3";
-	className?: string;
-}) {
-	return (
-		<div className={cn("max-w-2xl", className)}>
-			<Tag className="font-display text-4xl leading-[1.05] text-balance sm:text-5xl">{title}</Tag>
-			{lead ? <p className="text-muted-foreground mt-4 text-lg text-pretty">{lead}</p> : null}
-		</div>
-	);
-}

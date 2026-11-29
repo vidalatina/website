@@ -1,11 +1,5 @@
 import type { L10n, Venue, VenueId } from "@/data/types";
 
-export interface SocialAccount {
-	handle: string;
-	url: string;
-	label: L10n;
-}
-
 export const site = {
 	name: "Vida Latina",
 	fullName: "Vida Latina Dance Co.",

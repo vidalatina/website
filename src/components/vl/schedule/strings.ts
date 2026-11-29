@@ -14,7 +14,6 @@ interface ScheduleStrings {
 	closedNote: string;
 	nextOpen: string;
 	booking: Record<Booking, string>;
-	bookingShort: Record<Booking, string>;
 	hotelNotice: (venue: string, tonight: boolean) => string;
 	hotelShort: string;
 	studioClosed: string;
@@ -34,7 +33,6 @@ interface ScheduleStrings {
 	daysLabel: string;
 	viewLabel: string;
 	legend: string;
-	calendarLabel: (month: string) => string;
 	chooseDay: string;
 }
 
@@ -57,11 +55,6 @@ export const strings: Record<Lang, ScheduleStrings> = {
 			recommended: "ご予約をおすすめします。",
 			required: "ご予約が必要です。",
 		},
-		bookingShort: {
-			"walk-in": "予約不要",
-			recommended: "予約推奨",
-			required: "要予約",
-		},
 		hotelNotice: (venue, tonight) =>
 			`${tonight ? "今夜" : "この日"}は${venue}で開催します。阿波座のスタジオはお休みです。`,
 		hotelShort: "ホテル",
@@ -82,7 +75,6 @@ export const strings: Record<Lang, ScheduleStrings> = {
 		daysLabel: "日付を選ぶ",
 		viewLabel: "表示の切り替え",
 		legend: "ダンススタイル",
-		calendarLabel: (month) => `${month}のスケジュール`,
 		chooseDay: "日付を選ぶと、その日の詳細が表示されます。",
 	},
 	en: {
@@ -102,11 +94,6 @@ export const strings: Record<Lang, ScheduleStrings> = {
 			"walk-in": "No booking needed, just come.",
 			recommended: "Booking recommended.",
 			required: "Booking required.",
-		},
-		bookingShort: {
-			"walk-in": "No booking needed",
-			recommended: "Booking recommended",
-			required: "Booking required",
 		},
 		hotelNotice: (venue, tonight) =>
 			`${tonight ? "Tonight" : "This night"} is at ${venue}. The Awaza studio is closed.`,
@@ -128,7 +115,6 @@ export const strings: Record<Lang, ScheduleStrings> = {
 		daysLabel: "Choose a day",
 		viewLabel: "Schedule view",
 		legend: "Dance styles",
-		calendarLabel: (month) => `Schedule for ${month}`,
 		chooseDay: "Choose a day to see what is on.",
 	},
 };
