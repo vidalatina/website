@@ -33,8 +33,15 @@ export function FeaturedEvent({
 			)}
 		>
 			{/* The words beside the banner run taller than it: the heading takes the room that leaves above the banner. */}
-			<div className="flex h-full min-w-0 flex-col gap-7 min-[900px]:gap-3.5">
-				<h3 className="font-display text-highlight m-0 text-[clamp(18px,4vw,21px)] leading-[1.4] tracking-[0.06em]">{heading}</h3>
+			<div className="flex h-full min-w-0 flex-col gap-3.5">
+				{/* On a phone the banner has no free corner (its title, the prices and the two names fill them), so the
+				    "Tap to enlarge" chip sits beside the heading, above the banner. On a desktop it is in the corner. */}
+				<div className="flex items-center justify-between gap-3">
+					<h3 className="font-display text-highlight m-0 text-[clamp(18px,4vw,21px)] leading-[1.4] tracking-[0.06em]">{heading}</h3>
+					<span aria-hidden="true" className={cn(enlargeChip, "static flex-none min-[900px]:hidden")}>
+						{cardStrings[details.lang].enlarge}
+					</span>
+				</div>
 				<div className="relative min-[900px]:my-auto">
 					<ZoomablePhoto
 						lang={details.lang}
@@ -43,8 +50,7 @@ export function FeaturedEvent({
 						sizes="(min-width: 1060px) 570px, (min-width: 900px) 56vw, 100vw"
 						className="rounded-[10px] bg-[#111]"
 					/>
-					{/* Stacked, the banner's title comes close to its top right corner: the chip sits on the edge, above it. */}
-					<span aria-hidden="true" className={cn(enlargeChip, "-top-[18px] end-2 min-[900px]:end-3 min-[900px]:top-3")}>
+					<span aria-hidden="true" className={cn(enlargeChip, "end-3 top-3 max-[899px]:hidden")}>
 						{cardStrings[details.lang].enlarge}
 					</span>
 				</div>
