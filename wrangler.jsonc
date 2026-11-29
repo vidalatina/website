@@ -6,6 +6,13 @@
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-02-24",
 	"compatibility_flags": ["nodejs_compat"],
+	// The database runs in Japan (D1 "APAC"). Without this, Cloudflare sometimes ran the Worker in Seattle
+	// for visitors in Japan, and every query then crossed the Pacific: an admin read took 590 ms instead
+	// of 90 ms. Tokyo measured slightly faster than Osaka.
+	"placement": { "region": "aws:ap-northeast-1" },
+	// Workers Paid allows up to 30 s of CPU per request. The heaviest request seen uses about 0.3 s, so this
+	// stops a runaway one well before it costs anything.
+	"limits": { "cpu_ms": 2000 },
 	// Kept here, not in the dashboard: a deploy replaces the dashboard's settings with these.
 	// Logs and traces (with D1 queries) are kept for a few days; Issues groups the errors.
 	"observability": {
