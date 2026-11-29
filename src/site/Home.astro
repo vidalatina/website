@@ -140,7 +140,8 @@ const floor = [
 const painting = getPhoto(photoRoles.heroPainting);
 const partyNight = getPhoto(photoRoles.partyNight);
 const room = getPhoto(photoRoles.roomView);
-const lenny = getPhoto(photoRoles.about[0]);
+// The portrait the About page shows beside the instructors.
+const portrait = getPhoto("lenny-mio-club");
 const twoHours: PriceTier | undefined = hireRates.tiers[0];
 const spec = (id: string) => hireSpecs.find((s) => s.id === id);
 const specTags = ["main-room", "dressing-room", "seated", "standing"].flatMap((id) => {
@@ -417,11 +418,11 @@ const inlineLink =
 			<SectionHead lang={lang} id="about-title" title={t(copy.home.about.title, lang)} />
 			<div class:list={[card, "grid items-start gap-[22px] min-[820px]:grid-cols-[280px_1fr]"]}>
 				<img
-					src={lenny.src}
-					{...sizedPhotoAttrs(lenny.src, "(min-width: 820px) 280px, 340px")}
-					width={lenny.width}
-					height={lenny.height}
-					alt={t(lenny.alt, lang)}
+					src={portrait.src}
+					{...sizedPhotoAttrs(portrait.src, "(min-width: 820px) 280px, 340px")}
+					width={portrait.width}
+					height={portrait.height}
+					alt={t(portrait.alt, lang)}
 					loading="lazy"
 					class="mx-auto aspect-[4/5] w-full max-w-[340px] rounded-[10px] object-cover"
 				/>
