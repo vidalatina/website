@@ -399,7 +399,6 @@ export const hireSlideshow: string[] = [
 	"room-dressing-room",
 	"room-sound-desk",
 	"room-speaker",
-	"room-stage-piano-concert",
 	"stage-dance-show-floor",
 ];
 
