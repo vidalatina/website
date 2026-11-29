@@ -22,7 +22,7 @@
 			"slug": "events",
 			"label": "Events",
 			"labelSingular": "Event",
-			"description": "イベント。日本語で作成し、右の「Translations」から英語版を追加します。 / Special events. Write in Japanese, then add English from the Translations panel. Japanese and English are separate entries: when a date, time or price changes, change both and publish each.",
+			"description": "イベント。日本語で作成し、右の「Translations」から英語版を追加します。スラッグ（URL）は日本語版と英語版で同じ英語にしてください（例：christmas-party-2026）。 / Special events. Write in Japanese, then add English from the Translations panel. Japanese and English are separate entries: when a date, time or price changes, change both and publish each. Give both the same slug, in English words joined by hyphens (christmas-party-2026): the language button links an event to the other language by its slug.",
 			"icon": "calendar",
 			"urlPattern": "/events/{slug}",
 			"supports": [
