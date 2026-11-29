@@ -13,43 +13,6 @@ export type ContactInfo = {
 
 export type ReplyBy = "instagram" | "email" | "phone";
 
-export type EventType = "recital" | "concert" | "party" | "shoot" | "seminar" | "other";
-export type HireLength = "2h" | "3h" | "6h" | "9h" | "unsure";
-export type Equipment = "lighting" | "sound" | "piano" | "dressing-room" | "reception";
-
-/** Hire rates in yen, tax included, keyed by length. Shown beside each choice when given. */
-export type VenueRates = Partial<Record<Exclude<HireLength, "unsure">, number>>;
-
-
-export type PartyStyle = "salsa" | "bachata" | "zouk" | "kizomba";
-export type PartyMusic = "dj" | "playlist";
-export type ShowAddOn = "0" | "1" | "2";
-
-export interface VenueValues {
-	eventType: EventType | "";
-	date: string;
-	startTime: string;
-	length: HireLength | "";
-	guests: string;
-	layout: "seated" | "standing" | "";
-	equipment: Equipment[];
-	name: string;
-	replyBy: ReplyBy | "";
-	replyTo: string;
-	notes: string;
-}
-
-export interface PartyValues {
-	date: string;
-	guests: string;
-	style: PartyStyle | "";
-	music: PartyMusic | "";
-	show: ShowAddOn;
-	name: string;
-	replyBy: ReplyBy | "";
-	replyTo: string;
-}
-
 export type ContactSubject = "lessons" | "event" | "hire" | "private" | "other";
 
 export interface ContactValues {
