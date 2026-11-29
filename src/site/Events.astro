@@ -125,11 +125,9 @@ const section = "pt-10 pb-2";
 			{
 				featured ? (
 					<div class="mb-[30px]">
-						<h3 class="font-display text-foreground m-0 mb-3.5 text-[clamp(19px,4.2vw,23px)] leading-[1.4] tracking-[0.06em]">
-							{str.featuredTitle}
-						</h3>
 						<FeaturedEvent
 							client:visible
+							heading={str.featuredTitle}
 							event={featured.event}
 							lang={lang}
 							href={toEvent(featured.event.slug)}

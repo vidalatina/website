@@ -309,6 +309,7 @@ describe("FeaturedEvent", () => {
 		const screen = await render(
 			<div>
 				<FeaturedEvent
+					heading="FEATURED EVENT"
 					event={featured.event}
 					lang="en"
 					href={`/en/events/${nye}`}
@@ -341,7 +342,7 @@ describe("FeaturedEvent", () => {
 		const banner = getPhoto(featuredBanners[nye]);
 		await screenshots("featured", (lang) => (
 			<div className="shell py-6">
-				<FeaturedEvent event={event} lang={lang} href={`/events/${nye}`} banner={banner} venue={siteVenues[event.venue]} contact={bookingContact} />
+				<FeaturedEvent heading="FEATURED EVENT" event={event} lang={lang} href={`/events/${nye}`} banner={banner} venue={siteVenues[event.venue]} contact={bookingContact} />
 			</div>
 		));
 		for (const [width, beside] of [
@@ -352,7 +353,7 @@ describe("FeaturedEvent", () => {
 			await page.viewport(width, 900);
 			const screen = await render(
 				<div className="shell">
-					<FeaturedEvent event={event} lang="en" href={`/events/${nye}`} banner={banner} venue={siteVenues[event.venue]} contact={bookingContact} />
+					<FeaturedEvent heading="FEATURED EVENT" event={event} lang="en" href={`/events/${nye}`} banner={banner} venue={siteVenues[event.venue]} contact={bookingContact} />
 				</div>,
 			);
 			const img = screen.getByRole("img").element() as HTMLImageElement;
