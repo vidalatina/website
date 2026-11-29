@@ -6,6 +6,15 @@
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-02-24",
 	"compatibility_flags": ["nodejs_compat"],
+	// Kept here, not in the dashboard: a deploy replaces the dashboard's settings with these.
+	// Logs and traces (with D1 queries) are kept for a few days; Issues groups the errors.
+	"observability": {
+		"enabled": true,
+		"head_sampling_rate": 1,
+		"logs": { "enabled": true, "invocation_logs": true },
+		"traces": { "enabled": true },
+		"issues": { "enabled": true },
+	},
 	"d1_databases": [
 		{
 			"binding": "DB",
