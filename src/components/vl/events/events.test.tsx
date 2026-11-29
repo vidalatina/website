@@ -278,7 +278,7 @@ describe("FeaturedEvent", () => {
 		const title = screen.getByRole("link", { name: "New Year's Eve Latin Party", exact: true });
 		await expect.element(title).toHaveAttribute("href", `/en/events/${nye}`);
 		expect(title.elements()).toHaveLength(1);
-		await expect.element(screen.getByRole("button", { name: /Banner for Moxy Osaka Honmachi's Countdown to 2027/ })).toBeVisible();
+		await expect.element(screen.getByRole("button", { name: /Banner for Countdown to 2027/ })).toBeVisible();
 		const article = title.element().closest("article");
 		expect(article?.querySelector("time[datetime='2026-12-31']")?.textContent).toBe("12/31 (Thu)");
 		// The marked texts each stay alone in their element; what is worded from numbers opens the entry.

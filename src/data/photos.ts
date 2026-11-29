@@ -452,9 +452,10 @@ export const flyers: Record<string, Photo> = {
 		src: "/flyers/nye-moxy-banner.jpg",
 		width: 1536,
 		height: 1024,
+		// Kept short: the viewer shows it under the picture, and the event's times and prices are text beside it.
 		alt: {
-			ja: "モクシー大阪本町「COUNTDOWN TO 2027」ニューイヤーズイブ・ラテンパーティーのバナー。2026年12月31日（木）20:00〜01:00。レニー&ミオのダンスショー、ライブシンガーITZEL。20:00〜21:00 サルサ&バチャータ レッスン、21:00〜22:00 パーティー、22:00 ダンスショー、22:45・23:30・00:15 ライブシンギング、深夜のカウントダウン。ビュッフェ+1ドリンク付き。一般のお客様3,500円、ホテル宿泊者2,500円、180分飲み放題プラン+2,000円。",
-			en: "Banner for Moxy Osaka Honmachi's Countdown to 2027, a New Year's Eve Latin party on Thursday 31 December 2026, 20:00 to 01:00, with a dance show by Lenny and Mio and live singer Itzel. 20:00 to 21:00 salsa and bachata lesson, 21:00 to 22:00 party, 22:00 dance show, live singing at 22:45, 23:30 and 00:15, and the midnight countdown. Buffet and one drink included. General admission ¥3,500, Moxy hotel guests ¥2,500, all-you-can-drink plan (180 minutes) ¥2,000 more.",
+			ja: "モクシー大阪本町「COUNTDOWN TO 2027」ニューイヤーズイブ・ラテンパーティーのバナー。2026年12月31日（木）20:00〜01:00。",
+			en: "Banner for Countdown to 2027, the New Year's Eve Latin Party at Moxy Osaka Honmachi, Thursday 31 December 2026, 20:00 to 01:00.",
 		},
 	},
 	potluck: {
