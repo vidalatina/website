@@ -314,6 +314,32 @@ const inlineLink =
 		</div>
 	</section>
 
+	<section aria-labelledby="first-title" class={section}>
+		<div class="shell">
+			<div class="bg-muted border-gold rounded-lg border-[1.5px] border-dashed p-5 sm:p-6">
+				<h2 id="first-title" class="font-display m-0 text-[21px] leading-[1.45]">{t(copy.home.firstNight.title, lang)}</h2>
+				<p class="text-highlight mt-1 mb-0 text-lg font-black">{str.firstPoints}</p>
+				<p class="mt-1">{str.firstLead}</p>
+				<ol class="m-0 mt-3 grid list-none gap-3 p-0 min-[720px]:grid-cols-3">
+					{
+						steps.map((step, i) => (
+							<li class="bg-card border-border rounded-[10px] border p-4">
+								<p class="font-display text-highlight m-0 text-2xl leading-none" aria-hidden="true">
+									{i + 1}
+								</p>
+								<h3 class="mt-2 mb-1 text-base font-bold">{step.title}</h3>
+								<p class="m-0 text-[15px]">{step.body}</p>
+							</li>
+						))
+					}
+				</ol>
+				<div class="mt-4 flex flex-wrap gap-3">
+					<a href={h(firstTime.path)} class={button}>{str.firstLink}</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
 	<section aria-labelledby="floor-title" class={section}>
 		<div class="shell">
 			<SectionHead lang={lang} id="floor-title" title={str.galleryTitle} />
@@ -432,32 +458,6 @@ const inlineLink =
 					<div class="mt-4 flex flex-wrap gap-3">
 						<a href={h("/about")} class={ghostButton}>{str.aboutLink}</a>
 					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section aria-labelledby="first-title" class={section}>
-		<div class="shell">
-			<div class="bg-muted border-gold rounded-lg border-[1.5px] border-dashed p-5 sm:p-6">
-				<h2 id="first-title" class="font-display m-0 text-[21px] leading-[1.45]">{t(copy.home.firstNight.title, lang)}</h2>
-				<p class="text-highlight mt-1 mb-0 text-lg font-black">{str.firstPoints}</p>
-				<p class="mt-1">{str.firstLead}</p>
-				<ol class="m-0 mt-3 grid list-none gap-3 p-0 min-[720px]:grid-cols-3">
-					{
-						steps.map((step, i) => (
-							<li class="bg-card border-border rounded-[10px] border p-4">
-								<p class="font-display text-highlight m-0 text-2xl leading-none" aria-hidden="true">
-									{i + 1}
-								</p>
-								<h3 class="mt-2 mb-1 text-base font-bold">{step.title}</h3>
-								<p class="m-0 text-[15px]">{step.body}</p>
-							</li>
-						))
-					}
-				</ol>
-				<div class="mt-4 flex flex-wrap gap-3">
-					<a href={h(firstTime.path)} class={button}>{str.firstLink}</a>
 				</div>
 			</div>
 		</div>
