@@ -1,6 +1,9 @@
 import { afterEach, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
+import { featuredBanners, splitFeatured, startingEvents, upcomingEvents } from "@/data/events";
+import { getPhoto } from "@/data/photos";
+import { venues as siteVenues } from "@/data/site";
 import type { Lang } from "@/data/types";
 import { EventCard } from "./EventCard";
 import { EventDetail } from "./EventDetail";
@@ -15,6 +18,7 @@ import {
 	venues,
 	wNight,
 } from "./fixtures";
+import { FeaturedEvent } from "./FeaturedEvent";
 import { HotelNights } from "./HotelNights";
 import { PageHead } from "./PageHead";
 import { PosterCard } from "./PosterCard";
@@ -264,6 +268,101 @@ describe("PosterCard", () => {
 			<PosterCard event={wNight} lang="ja" href="/events/w" venue={venues["w-osaka"]} contact={bookingContact} />,
 		);
 		expect(screen.container.textContent).toContain(`会場: ${venues["w-osaka"].name.ja}`);
+	});
+});
+
+describe("FeaturedEvent", () => {
+	const nye = "new-years-eve-latin-party-2026";
+
+	test("the first upcoming event with a banner is featured, and left out of the rest", () => {
+		const { featured, rest } = splitFeatured(upcomingEvents(startingEvents, "2026-11-30"));
+		expect(featured?.event.slug).toBe(nye);
+		expect(featured?.bannerId).toBe(featuredBanners[nye]);
+		expect(rest.map((event) => event.slug)).not.toContain(nye);
+		expect(rest.length).toBe(upcomingEvents(startingEvents, "2026-11-30").length - 1);
+	});
+
+	test("it is still featured on the night itself, and gone the day after", () => {
+		expect(splitFeatured(upcomingEvents(startingEvents, "2026-12-31")).featured?.event.slug).toBe(nye);
+		const after = splitFeatured(upcomingEvents(startingEvents, "2027-01-01"));
+		expect(after.featured).toBeUndefined();
+		expect(after.rest).toEqual([]);
+	});
+
+	test("with no banner among the events, nothing is featured and the list is whole", () => {
+		const list = upcomingEvents(startingEvents, "2026-11-30").filter((event) => event.slug !== nye);
+		const { featured, rest } = splitFeatured(list);
+		expect(featured).toBeUndefined();
+		expect(rest).toEqual(list);
+	});
+
+	test("every featured banner is a known landscape picture", () => {
+		for (const id of Object.values(featuredBanners)) {
+			const banner = getPhoto(id);
+			expect(banner.width).toBeGreaterThan(banner.height);
+		}
+	});
+
+	test("shows the event once, with the banner and what its poster card shows", async () => {
+		const { featured, rest } = splitFeatured(upcomingEvents(startingEvents, "2026-11-30"));
+		if (!featured) throw new Error("no featured event");
+		const screen = await render(
+			<div>
+				<FeaturedEvent
+					event={featured.event}
+					lang="en"
+					href={`/en/events/${nye}`}
+					banner={getPhoto(featured.bannerId)}
+					venue={siteVenues[featured.event.venue]}
+					contact={bookingContact}
+				/>
+				{rest.map((event) => (
+					<PosterCard key={event.slug} event={event} lang="en" href={`/en/events/${event.slug}`} contact={bookingContact} />
+				))}
+			</div>,
+		);
+		const title = screen.getByRole("link", { name: "New Year's Eve Latin Party", exact: true });
+		await expect.element(title).toHaveAttribute("href", `/en/events/${nye}`);
+		expect(title.elements()).toHaveLength(1);
+		await expect.element(screen.getByRole("button", { name: /Banner for Moxy Osaka Honmachi's Countdown to 2027/ })).toBeVisible();
+		const article = title.element().closest("article");
+		expect(article?.querySelector("time[datetime='2026-12-31']")?.textContent).toBe("12/31 (Thu)");
+		// The marked texts each stay alone in their element; what is worded from numbers opens the entry.
+		expect(article?.querySelector(`[data-vl-edit='events:${nye}:summary']`)?.textContent).toBe(featured.event.summary.en);
+		expect(article?.querySelector(`[data-vl-edit='events:${nye}:prices']`)?.textContent).toContain("¥3,500");
+		expect(article?.querySelector(`[data-vl-edit='events:${nye}:slots']`)).not.toBeNull();
+		expect(article?.textContent).toContain("Venue: Moxy Osaka Honmachi");
+		expect(article?.textContent).toContain("Bookings & enquiries:");
+	});
+
+	test("the banner sits beside the words on a desktop and above them on a phone, never cropped", async () => {
+		const event = startingEvents.find((item) => item.slug === nye);
+		if (!event) throw new Error("no event");
+		const banner = getPhoto(featuredBanners[nye]);
+		await screenshots("featured", (lang) => (
+			<div className="shell py-6">
+				<FeaturedEvent event={event} lang={lang} href={`/events/${nye}`} banner={banner} venue={siteVenues[event.venue]} contact={bookingContact} />
+			</div>
+		));
+		for (const [width, beside] of [
+			[1280, true],
+			[820, false],
+			[375, false],
+		] as const) {
+			await page.viewport(width, 900);
+			const screen = await render(
+				<div className="shell">
+					<FeaturedEvent event={event} lang="en" href={`/events/${nye}`} banner={banner} venue={siteVenues[event.venue]} contact={bookingContact} />
+				</div>,
+			);
+			const img = screen.getByRole("img").element() as HTMLImageElement;
+			const words = screen.getByRole("link", { name: "New Year's Eve Latin Party", exact: true }).element();
+			const pic = img.getBoundingClientRect();
+			const text = words.getBoundingClientRect();
+			expect(text.left >= pic.right, `beside at ${width}px`).toBe(beside);
+			expect(Math.abs(pic.width / pic.height - banner.width / banner.height)).toBeLessThan(0.02);
+			await screen.unmount();
+		}
 	});
 });
 

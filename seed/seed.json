@@ -1533,6 +1533,12 @@
 					"searchable": true
 				},
 				{
+					"slug": "featured_title",
+					"label": "Featured title",
+					"type": "string",
+					"searchable": true
+				},
+				{
 					"slug": "w_osaka_title",
 					"label": "W osaka title",
 					"type": "string",
@@ -5026,6 +5032,18 @@
 				}
 			},
 			{
+				"id": "photo-photos-nye-moxy-banner",
+				"slug": "photos-nye-moxy-banner",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Nye moxy banner",
+					"alt_ja": "モクシー大阪本町「COUNTDOWN TO 2027」ニューイヤーズイブ・ラテンパーティーのバナー。2026年12月31日（木）20:00〜01:00。レニー&ミオのダンスショー、ライブシンガーITZEL。20:00〜21:00 サルサ&バチャータ レッスン、21:00〜22:00 パーティー、22:00 ダンスショー、22:45・23:30・00:15 ライブシンギング、深夜のカウントダウン。ビュッフェ+1ドリンク付き。一般のお客様3,500円、ホテル宿泊者2,500円、180分飲み放題プラン+2,000円。",
+					"alt_en": "Banner for Moxy Osaka Honmachi's Countdown to 2027, a New Year's Eve Latin party on Thursday 31 December 2026, 20:00 to 01:00, with a dance show by Lenny and Mio and live singer Itzel. 20:00 to 21:00 salsa and bachata lesson, 21:00 to 22:00 party, 22:00 dance show, live singing at 22:45, 23:30 and 00:15, and the midnight countdown. Buffet and one drink included. General admission ¥3,500, Moxy hotel guests ¥2,500, all-you-can-drink plan (180 minutes) ¥2,000 more.",
+					"key": "photos.nye-moxy-banner"
+				}
+			},
+			{
 				"id": "photo-photos-potluck",
 				"slug": "photos-potluck",
 				"locale": "ja",
@@ -5531,6 +5549,7 @@
 					"hotel_nights_title": "ホテルでのラテンナイト",
 					"hotel_nights_intro": "月に2回の金曜日は、W大阪とモクシー大阪本町でレッスンとパーティーを開いています。どちらも初心者向けのレッスンから始まります。その日、阿波座のスタジオはお休みです。",
 					"special_title": "スペシャルイベント",
+					"featured_title": "注目のイベント",
 					"w_osaka_title": "W大阪 サルサ&ラテンダンスナイト",
 					"w_osaka_when": "毎月1回の金曜日(通常は第1金曜日)",
 					"w_osaka_dress": "男性は長ズボンときちんとした靴でお越しください(きれいなスニーカーは可)。",
@@ -5551,6 +5570,7 @@
 					"hotel_nights_title": "Hotel nights",
 					"hotel_nights_intro": "On two Fridays a month we teach and host the party at W Osaka and Moxy Osaka Honmachi. Both nights start with a beginner lesson. The Awaza studio is closed on those Fridays.",
 					"special_title": "Special Events",
+					"featured_title": "FEATURED EVENT",
 					"w_osaka_title": "W Osaka Salsa & Latin Dance Night",
 					"w_osaka_when": "One Friday a month, usually the 1st",
 					"w_osaka_dress": "Men should wear long trousers and proper shoes; clean sneakers are fine.",

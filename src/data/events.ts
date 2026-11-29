@@ -316,6 +316,29 @@ export const startingEvents: VLEvent[] = [
 export const findEvent = (events: VLEvent[], slug: string) =>
 	events.find((event) => event.slug === slug || event.aliases?.includes(slug));
 
+/**
+ * The events that get the "Featured event" block on the events page, by slug, with the photo id of their
+ * landscape banner (in `flyers`, src/data/photos.ts). Set here by hand for each featured event: it is
+ * always something unique, so it is not a dashboard setting. An event drops out of the block on its own
+ * once its date has passed.
+ */
+export const featuredBanners: Record<string, string> = {
+	"new-years-eve-latin-party-2026": "nye-moxy-banner",
+};
+
+/**
+ * Splits the upcoming special events (soonest first) into the featured one, the first that has a banner,
+ * and the rest. With no banner among them, nothing is featured and the rest is the whole list.
+ */
+export function splitFeatured(events: VLEvent[]): {
+	featured?: { event: VLEvent; bannerId: string };
+	rest: VLEvent[];
+} {
+	const event = events.find((item) => featuredBanners[item.slug]);
+	if (!event) return { rest: events };
+	return { featured: { event, bannerId: featuredBanners[event.slug] }, rest: events.filter((item) => item !== event) };
+}
+
 /** Events on or after `from` (ISO date), soonest first. */
 export const upcomingEvents = (events: VLEvent[], from: string, limit?: number) => {
 	const list = events.filter((event) => event.date >= from).sort((a, b) => a.date.localeCompare(b.date));

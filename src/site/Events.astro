@@ -2,11 +2,12 @@
 import { viewTexts } from "@/data/view-texts";
 import { HotelNights, type HotelNightItem } from "@/components/vl/events";
 import { PageHead } from "@/components/vl/events/PageHead";
+import { FeaturedEvent } from "@/components/vl/events/FeaturedEvent";
 import { PosterCard } from "@/components/vl/events/PosterCard";
 import { SectionHead } from "@/components/vl/home/SectionHead";
 import { card } from "@/components/vl/home/styles";
 import { copy } from "@/data/copy";
-import { upcomingEvents } from "@/data/events";
+import { splitFeatured, upcomingEvents } from "@/data/events";
 import { getPhoto } from "@/data/photos";
 import { getCalendarChanges, getRegularNights } from "@/content/sync";
 import { createSchedule } from "@/data/schedule";
@@ -86,7 +87,9 @@ const hotelItems = [
 	hotelItem("moxy", "moxy-honmachi", both("moxyTitle"), 3, both("moxyWhen"), homeBoth("moxyBody"), "hotel-moxy-dancers"),
 ].filter((item) => item !== undefined);
 
-const special = list.filter((event) => !hotelSlugs.has(event.slug));
+// The first special event with a banner (set in code, in `featuredBanners`) is shown on its own above the
+// others, and not again in the list.
+const { featured, rest: special } = splitFeatured(list.filter((event) => !hotelSlugs.has(event.slug)));
 
 const str = viewTexts.events[lang];
 const evStr = eventStrings(lang);
@@ -120,6 +123,24 @@ const section = "pt-10 pb-2";
 		<div class="shell">
 			<SectionHead lang={lang} id="special-title" title={str.specialTitle} />
 			{
+				featured ? (
+					<div class="mb-[30px]">
+						<h3 class="font-display text-foreground m-0 mb-3.5 text-[clamp(19px,4.2vw,23px)] leading-[1.4] tracking-[0.06em]">
+							{str.featuredTitle}
+						</h3>
+						<FeaturedEvent
+							client:visible
+							event={featured.event}
+							lang={lang}
+							href={toEvent(featured.event.slug)}
+							banner={getPhoto(featured.bannerId)}
+							venue={venues[featured.event.venue]}
+							contact={contact}
+						/>
+					</div>
+				) : null
+			}
+			{
 				special.length ? (
 					<ul role="list" class="m-0 grid list-none gap-[18px] p-0 min-[720px]:grid-cols-2">
 						{special.map((event) => (
@@ -137,7 +158,7 @@ const section = "pt-10 pb-2";
 							</li>
 						))}
 					</ul>
-				) : (
+				) : featured ? null : (
 					<p class={card}>{evStr.emptyList}</p>
 				)
 			}

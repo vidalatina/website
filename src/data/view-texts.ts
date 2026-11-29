@@ -51,6 +51,7 @@ export const viewTexts = {
 	events: {
 		ja: {
 			specialTitle: "スペシャルイベント",
+			featuredTitle: "注目のイベント",
 			wOsakaTitle: "W大阪 サルサ&ラテンダンスナイト",
 			wOsakaWhen: "毎月1回の金曜日(通常は第1金曜日)",
 			wOsakaDress: "男性は長ズボンときちんとした靴でお越しください(きれいなスニーカーは可)。",
@@ -60,6 +61,7 @@ export const viewTexts = {
 		},
 		en: {
 			specialTitle: "Special Events",
+			featuredTitle: "FEATURED EVENT",
 			wOsakaTitle: "W Osaka Salsa & Latin Dance Night",
 			wOsakaWhen: "One Friday a month, usually the 1st",
 			wOsakaDress: "Men should wear long trousers and proper shoes; clean sneakers are fine.",
