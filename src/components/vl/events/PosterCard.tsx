@@ -104,30 +104,42 @@ function PriceLine({ event, lang, className }: { event: VLEvent; lang: Lang; cla
 	);
 }
 
+export interface PosterDetailsProps {
+	event: VLEvent;
+	lang: Lang;
+	href: string;
+	/** Named on the card when the event is away from the studio. */
+	venue?: Venue;
+	contact: BookingContact;
+	children?: ReactNode;
+}
+
 /**
  * A special event as the mockup's poster card: the flyer, the date badge, the title (a link to the event's
  * page), the summary, times and prices, and how to book.
  */
 export function PosterCard({
-	event,
-	lang,
-	href,
 	photo,
-	venue,
-	contact,
-	children,
 	className,
-}: {
-	event: VLEvent;
-	lang: Lang;
-	href: string;
+	...details
+}: PosterDetailsProps & {
 	photo?: Photo;
-	/** Named on the card when the event is away from the studio. */
-	venue?: Venue;
-	contact: BookingContact;
-	children?: ReactNode;
 	className?: string;
 }) {
+	return (
+		<article className={cn(card, "flex flex-col", className)}>
+			{photo ? <Poster photo={photo} lang={details.lang} className="-mt-1" /> : null}
+			<PosterDetails {...details} />
+		</article>
+	);
+}
+
+/**
+ * The words of a poster card, below its flyer: the date badge, the title, the summary, times and prices, and
+ * how to book. The featured event shows the same, beside its banner. Place it in a flex column: the booking
+ * line keeps to the bottom.
+ */
+export function PosterDetails({ event, lang, href, venue, contact, children }: PosterDetailsProps) {
 	const str = s(lang);
 	const times = timesLine(event.slots, lang);
 	const notes = [
@@ -136,8 +148,7 @@ export function PosterCard({
 	].filter(Boolean);
 
 	return (
-		<article className={cn(card, "flex flex-col", className)}>
-			{photo ? <Poster photo={photo} lang={lang} className="-mt-1" /> : null}
+		<>
 			<p className="m-0">
 				<DateBadge date={event.date} lang={lang} edit={`events:${event.slug}:date`} />
 			</p>
@@ -169,6 +180,6 @@ export function PosterCard({
 				</a>
 			</p>
 			<BookLine lang={lang} contact={contact} label={event.booking === "walk-in" ? str.enquiries : str.bookAndAsk} />
-		</article>
+		</>
 	);
 }
