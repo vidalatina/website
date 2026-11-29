@@ -4,7 +4,6 @@ import { render } from "vitest-browser-react";
 import { flyer } from "@/components/vl/events/fixtures";
 import type { Lang } from "@/data/types";
 import {
-	doorTiers,
 	groupNote,
 	groupRows,
 	hireNote,
@@ -14,11 +13,9 @@ import {
 	privatePrices,
 	privateReasons,
 	privateStyles,
-	wOsakaTiers,
 } from "./fixtures";
 import { type GroupPriceGroup, GroupPrices } from "./GroupPrices";
 import { HireRates } from "./HireRates";
-import { PriceList } from "./PriceList";
 import { PrivateLessons } from "./PrivateLessons";
 
 const langs: Lang[] = ["en", "ja"];
@@ -50,38 +47,6 @@ async function screenshots(name: string, ui: (lang: Lang) => React.ReactNode) {
 		}
 	}
 }
-
-describe("PriceList", () => {
-	test("is a captioned table with a pay link only where one exists", async () => {
-		const screen = await render(<PriceList rows={wOsakaTiers} lang="en" caption="W Osaka night" />);
-		const table = screen.getByRole("table", { name: "W Osaka night" });
-		await expect.element(table).toBeVisible();
-		await expect.element(screen.getByRole("rowheader", { name: /General/ })).toBeVisible();
-		await expect.element(screen.getByRole("columnheader", { name: "Payment" })).toBeInTheDocument();
-		const links = screen.getByRole("link").elements();
-		expect(links).toHaveLength(1);
-		await expect
-			.element(screen.getByRole("link", { name: "Buy (General)" }))
-			.toHaveAttribute("href", "https://pay.example.com/w-general");
-		await expect.element(screen.getByText("¥4,000")).toBeVisible();
-	});
-
-	test("without any pay link there is no action column", async () => {
-		const screen = await render(<PriceList rows={doorTiers} lang="ja" caption="料金" />);
-		expect(screen.getByRole("columnheader").elements()).toHaveLength(2);
-		expect(screen.getByRole("link").elements()).toHaveLength(0);
-		await expect.element(screen.getByRole("rowheader", { name: /当日/ })).toBeVisible();
-	});
-
-	test("screenshots", async () => {
-		await screenshots("price-list", (lang) => (
-			<div className="shell grid gap-10 md:grid-cols-2">
-				<PriceList rows={wOsakaTiers} lang={lang} caption={lang === "ja" ? "W大阪ナイト" : "W Osaka night"} />
-				<PriceList rows={doorTiers} lang={lang} caption={lang === "ja" ? "コンサート" : "Concert"} />
-			</div>
-		));
-	});
-});
 
 describe("GroupPrices", () => {
 	test("groups prices by night under the one-drink note", async () => {

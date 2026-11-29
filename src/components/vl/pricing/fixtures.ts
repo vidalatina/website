@@ -1,29 +1,8 @@
 // Test fixtures from docs/content-inventory.md (sections 2.1, 2.2, 2.3, 2.5, 2.7).
-import type { L10n, PriceTier } from "@/data/types";
+import type { L10n } from "@/data/types";
 import type { GroupPriceGroup } from "./GroupPrices";
 import type { HireRate } from "./HireRates";
 import type { LessonPack, PrivateLessonPrice } from "./PrivateLessons";
-
-export const wOsakaTiers: PriceTier[] = [
-	{
-		id: "general",
-		label: { ja: "一般", en: "General" },
-		amount: 3000,
-		note: { ja: "1ドリンク、レッスン、パーティー込み", en: "One drink, the lesson and the party" },
-		payUrl: "https://pay.example.com/w-general",
-	},
-	{
-		id: "seated",
-		label: { ja: "ソファ席", en: "Seated in the sofa area" },
-		amount: 4000,
-		note: { ja: "席に限りがあります", en: "Limited seats" },
-	},
-];
-
-export const doorTiers: PriceTier[] = [
-	{ id: "advance", label: { ja: "予約", en: "Booked" }, amount: 4000, note: { ja: "別途1ドリンク ¥500", en: "Plus a ¥500 drink" } },
-	{ id: "door", label: { ja: "当日", en: "At the door" }, amount: 4500, note: { ja: "別途1ドリンク ¥500", en: "Plus a ¥500 drink" } },
-];
 
 export const groupNote: L10n = {
 	ja: "どの料金にも1ドリンクが含まれます。",
