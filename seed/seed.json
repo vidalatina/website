@@ -1583,15 +1583,9 @@
 				"revisions",
 				"search"
 			],
-			"titleField": "headline",
+			"titleField": "lead",
 			"sortOrder": 14,
 			"fields": [
-				{
-					"slug": "headline",
-					"label": "Headline",
-					"type": "string",
-					"searchable": true
-				},
 				{
 					"slug": "lead",
 					"label": "Lead",
@@ -5549,7 +5543,6 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"headline": "ステージもピアノもバーも、まるごと貸し切りで。",
 					"lead": "阿波座のビル7階、80㎡のフロアと控室をまるごとお貸しします。照明、音響、グランドピアノ、ドラムセット、ダンス用の床と鏡張りの壁まで、すべて料金に含まれます。",
 					"enquire_checklist": [
 						{
@@ -5724,7 +5717,6 @@
 				"translationOf": "page_rental",
 				"status": "published",
 				"data": {
-					"headline": "The stage, the piano and the bar, all yours for the day.",
 					"lead": "Rent the whole 7th floor in Awaza: an 80 m² room and a dressing room. Lighting, sound, the grand piano, a drum kit, a sprung floor and a mirror wall are all included in the price.",
 					"enquire_checklist": [
 						{
