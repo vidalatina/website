@@ -78,10 +78,8 @@ export function HireSlideshow({ lang, photos, label, className, viewTransition =
 			count={total}
 			value={current}
 			onValueChange={showInViewer}
-			scrollTriggerIntoView={[
-				{ type: "onOpenComplete", behavior: "instant", block: "nearest" },
-				{ type: "onClose", behavior: "instant", block: "nearest" },
-			]}
+			// Brought into view while the viewer covers the page, so nothing moves in sight when it closes.
+			scrollTriggerIntoView={[{ type: "onOpenComplete", behavior: "instant", block: "nearest" }]}
 		>
 			<Carousel
 				aria-label={label}
@@ -116,7 +114,8 @@ export function HireSlideshow({ lang, photos, label, className, viewTransition =
 									// The box is cut shorter on a low window, so the whole slideshow, counter and dots too, fits below the
 									// header: 12rem are the page's `scroll-padding-top` from 640px (the header) and a margin; 5rem on a phone,
 									// where the header scrolls away.
-									className={cn("relative block aspect-[4/3] max-h-[max(16rem,calc(100svh-5rem))] w-full sm:max-h-[max(18rem,calc(100svh-12rem))]", insetFocus)}
+									// The box is a size container, so the photo inside can be sized from it (see the `<img>`).
+									className={cn("relative block aspect-[4/3] max-h-[max(16rem,calc(100svh-5rem))] w-full [container-type:size] sm:max-h-[max(18rem,calc(100svh-12rem))]", insetFocus)}
 								>
 									{({ imageRef }) => (
 										<img
@@ -129,7 +128,11 @@ export function HireSlideshow({ lang, photos, label, className, viewTransition =
 											loading={near(i) ? "eager" : "lazy"}
 											decoding="async"
 											draggable={false}
-											className="absolute inset-0 size-full object-contain"
+											// The picture element is exactly as large as the photo that is seen, centred in its box, with
+											// no empty bands of its own (as `object-contain` would leave): the viewer grows the photo out
+											// of this element and shrinks it back into it, so the two must have the same shape.
+											style={{ width: `min(100cqw, calc(100cqh * ${photo.width} / ${photo.height}))` }}
+											className="absolute inset-0 m-auto h-auto max-w-none"
 										/>
 									)}
 								</Lightbox.Trigger>
