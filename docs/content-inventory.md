@@ -8,7 +8,7 @@ Collected 25 November 2026. This is everything Vida Latina currently publishes a
 | --- | --- | --- |
 | vidalatinajapan.com | All 8 live pages: home (Japanese and English), lessons, events, venue hire, about, contact, links, media | Hand-written static HTML, mostly Japanese. `shop.html` and `subpage.html` are linked but return 404. No sitemap or robots.txt. |
 | Flyer images on the site | November and December 2026 schedule calendars, venue hire collage | The weekly timetable exists only as images, so it was read off the flyers. |
-| Instagram @vidalatinajapan | Profile plus the 200 most recent posts (26 September 2025 to 23 November 2026), via Apify `apify/instagram-scraper` | Saved in `research/instagram/`: `posts.json` (captions and stats), `images/` (every image, full size, not committed to git), and `index.html`, a local gallery for browsing them. 145 posts are the studio's own; 55 are collaborator posts shown on its grid (Mio, the puppet theatre, guest artists). |
+| Instagram @vidalatinajapan | Profile plus the 200 most recent posts (26 September 2025 to 23 November 2026), via Apify `apify/instagram-scraper` | Saved outside git in `research/instagram/`: `posts.json` (captions and stats), `images/` (every image, full size), and `index.html`, a local gallery for browsing them. 145 posts are the studio's own; 55 are collaborator posts shown on its grid (Mio, the puppet theatre, guest artists). |
 | Earlier Claude artifact | Text only (English and Japanese copy) | Its copy is a cleaned-up version of the same site and Instagram facts. Images ignored as requested. |
 
 Not fetched: Facebook page and events, YouTube channel, the three old blogs, the other Instagram accounts.
@@ -303,4 +303,4 @@ A reasonable first version: structured events and schedule on the site, DM, emai
 
 ## 10. Next step
 
-Design research is written up in `docs/design-research.md`: references from Japan and abroad, the patterns to adopt, and a proposed visual direction.
+Design research (references from Japan and abroad, the patterns to adopt, a proposed visual direction) is kept outside git, in `research/design-research.md`.

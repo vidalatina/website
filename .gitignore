@@ -38,10 +38,8 @@ Thumbs.db
 *.log
 npm-debug.log*
 
-# Research downloads (large, re-fetchable)
-research/instagram/images/
-research/design/shots/
-research/muse-mockup/assets/
+# Design research, the Instagram scrape and the mockup: kept on the maintainer's disk, not published
+research/
 
 # Originals Mio sent (large); resized copies go in public/photos
 VLNewWebsite/
