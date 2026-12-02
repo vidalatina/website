@@ -12,7 +12,6 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  # Never cancel a run on main half way through a deploy.
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
@@ -68,60 +67,3 @@ jobs:
           name: test-screenshots
           path: src/**/__screenshots__
           if-no-files-found: ignore
-
-  # Every push to main that passes goes live, Renovate's merges included.
-  deploy:
-    name: Deploy
-    needs: [check, test]
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    runs-on: blacksmith-4vcpu-ubuntu-2404
-    timeout-minutes: 15
-    environment:
-      name: production
-      url: https://vidalatina.vidalatina.workers.dev
-    # One migration at a time per database (EmDash's migration lock waits only 10 s).
-    concurrency:
-      group: deploy-production
-      cancel-in-progress: false
-    env:
-      # Needs Workers Scripts, D1, Workers KV and R2 edit on the studio's account (wrangler.jsonc).
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: 3093595b67d33d40e2cde2a13fcf5b97
-      # From `emdash migrate --status --wrangler-config wrangler.jsonc`: the vidalatina D1 database
-      # (a953c6b1-…). Change it only after checking a new target by hand; it stops a migration from
-      # running against the wrong database.
-      EMDASH_TARGET_FINGERPRINT: 5f64959cfd8b0ad0f11568d39a1f4dd48976062937175e849141c771167aca87
-      SITE_URL: https://vidalatina.vidalatina.workers.dev
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - name: Setup
-        uses: ./.github/actions/setup
-
-      # Also writes .emdash/migrations.json, which the migration steps read.
-      - name: Build
-        run: bun run build
-
-      - name: Show migration status
-        run: bunx emdash migrate --status --wrangler-config wrangler.jsonc
-
-      # Before the deploy: on Cloudflare the Worker cannot finish large migrations itself and
-      # would leave a stuck lock (see AGENTS.md).
-      - name: Apply EmDash migrations
-        run: >-
-          bunx emdash migrate --wrangler-config wrangler.jsonc
-          --expected-target-fingerprint "$EMDASH_TARGET_FINGERPRINT"
-
-      - name: Deploy the Worker
-        run: bunx wrangler deploy
-
-      - name: Check migrations
-        run: bunx emdash migrate --check --wrangler-config wrangler.jsonc
-
-      # A deploy empties the page store. This fills the data centre nearest the runner, so
-      # visitors in Japan may still get a freshly rendered page the first time.
-      - name: Fill the page store
-        run: bun scripts/fill-store.ts "$SITE_URL"
