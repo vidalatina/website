@@ -247,6 +247,7 @@ export const viewTexts = {
 			rulesTitle: "ご利用ルール",
 			slideshowLabel: "会場の写真",
 			cashOnly: "お支払いは現金のみです。",
+			spacemarketLink: "会場貸出のご予約はこちら(スペースマーケット)",
 			formLink: "お問い合わせフォームへ",
 		},
 		en: {
@@ -273,6 +274,7 @@ export const viewTexts = {
 			rulesTitle: "House rules",
 			slideshowLabel: "Photos of the room",
 			cashOnly: "Payment is in cash only.",
+			spacemarketLink: "Book the venue on Spacemarket",
 			formLink: "Send an enquiry",
 		},
 	},

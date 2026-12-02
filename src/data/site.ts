@@ -37,6 +37,8 @@ export const site = {
 		en: "2 minutes on foot from exit 2 of Awaza Station (Osaka Metro)",
 	} satisfies L10n,
 	mapUrl: "https://maps.app.goo.gl/z4k4pq2cYW6G7FsY7",
+	/** The studio's listing on Spacemarket, where the room can be booked. */
+	spacemarketUrl: "https://www.spacemarket.com/p/BKRe87NGw-Mhzy_p",
 	mapEmbedUrl: "https://www.google.com/maps?q=VIDA+LATINA&ll=34.6802052,135.488328&z=17&output=embed",
 	hours: {
 		ja: "火曜〜土曜の夜に営業。日曜・月曜は定休日です(祝日は営業することがあります)。",

@@ -4,7 +4,7 @@ import { HireSlideshow } from "@/components/vl/content/HireSlideshow";
 import { type VenueSpec, VenueFacilities, VenueSpecs } from "@/components/vl/content/VenueSpecs";
 import { PageHead } from "@/components/vl/events/PageHead";
 import { SectionHead } from "@/components/vl/home/SectionHead";
-import { card, ghostButton } from "@/components/vl/home/styles";
+import { button, card, ghostButton } from "@/components/vl/home/styles";
 import { type HireRate, HireRates } from "@/components/vl/pricing/HireRates";
 import { copy } from "@/data/copy";
 import { viewTexts } from "@/data/view-texts";
@@ -40,7 +40,6 @@ const specs: VenueSpec[] = [
 	spec("standing", both("standingCount"), both("standingNote")),
 ];
 
-const hoursById: Record<string, number> = { "2h": 2, "3h": 3, "half-day": 6, "full-day": 9 };
 const rateLabels: Record<string, L10n> = {
 	"2h": both("labelShort"),
 	"3h": both("labelShort"),
@@ -49,8 +48,8 @@ const rateLabels: Record<string, L10n> = {
 };
 const rates: HireRate[] = hireRates.tiers.map((tier) => ({
 	id: tier.id,
+	name: tier.label,
 	label: rateLabels[tier.id],
-	hours: hoursById[tier.id],
 	amount: tier.amount,
 	note: tier.note,
 	edit: (tier as PriceTier).edit,
@@ -68,6 +67,9 @@ const accounts = {
 	facebookUrl: site.facebook.url,
 	youtubeUrl: site.youtube.url,
 };
+
+// Lenny asked for the listing three times down the page, so nobody misses it.
+const spacemarket = { href: site.spacemarketUrl, target: "_blank", rel: "noopener noreferrer", class: button };
 
 const section = "scroll-mt-4 pt-10 pb-2 sm:scroll-mt-40";
 const bullet =
@@ -90,6 +92,7 @@ const bullet =
 			<p class="-mt-1.5 mb-[18px]">{s.ratesLead}</p>
 			<HireRates lang={lang} rates={rates} note={ratesNote} notes={hireRates.notes} />
 			<p class="m-0 mt-1.5 font-bold">{s.cashOnly}</p>
+			<p class="m-0 mt-[18px]"><a {...spacemarket}>{s.spacemarketLink}</a></p>
 		</div>
 	</section>
 
@@ -98,6 +101,7 @@ const bullet =
 			<SectionHead lang={lang} id="space-title" title={s.specsTitle} />
 			<VenueSpecs lang={lang} specs={specs} />
 			<HireSlideshow client:visible lang={lang} photos={slides} label={s.slideshowLabel} className="mt-[18px]" />
+			<p class="m-0 mt-[18px]"><a {...spacemarket}>{s.spacemarketLink}</a></p>
 		</div>
 	</section>
 
@@ -138,6 +142,7 @@ const bullet =
 					<a href={`${href("/access", lang)}#message`} class={ghostButton}>{s.formLink}</a>
 				</p>
 			</div>
+			<p class="m-0 mt-[18px]"><a {...spacemarket}>{s.spacemarketLink}</a></p>
 		</div>
 	</section>
 

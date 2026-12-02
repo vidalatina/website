@@ -2,13 +2,13 @@ import { Price } from "@/components/vl/common";
 import type { L10n, Lang } from "@/data/types";
 import { t } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { s } from "./strings";
 
 export interface HireRate {
 	id: string;
+	/** The hours, as the price is named in the dashboard: "12 hours". */
+	name: L10n;
 	/** "Half day", "Full day". */
 	label: L10n;
-	hours: number;
 	/** Yen, tax included. */
 	amount: number;
 	/** Shows the amount as a starting price ("from ¥24,000"). */
@@ -30,7 +30,6 @@ export interface HireRatesProps {
 
 /** Venue hire rates as the mockup's burgundy cards: the hours, the price, then a short note. */
 export function HireRates({ lang, rates, note, notes, className }: HireRatesProps) {
-	const str = s(lang);
 	return (
 		<div className={cn("flex flex-col gap-3.5", className)}>
 			<dl className="m-0 grid gap-[18px] min-[560px]:grid-cols-2 min-[900px]:grid-cols-4">
@@ -40,10 +39,8 @@ export function HireRates({ lang, rates, note, notes, className }: HireRatesProp
 						className="bg-wine text-on-wine flex flex-col items-center rounded-lg px-[22px] py-[26px] text-center shadow-(--shadow-card)"
 					>
 						<dt className="flex flex-col items-center">
-							{/* The hours are worded here from a number; a click in edit mode opens the price they belong to. */}
-							<span data-vl-edit={rate.edit ? `${rate.edit}:name_ja` : undefined} className="font-display text-[19px] leading-[1.45] font-bold">
-								{str.hours(rate.hours)}
-							</span>
+							{/* The price's own name, whole and alone, so an editor types over it in place. */}
+							<span className="font-display text-[19px] leading-[1.45] font-bold">{t(rate.name, lang)}</span>
 							<span className="text-gold-soft text-[14.5px] leading-[1.55] font-bold">{t(rate.label, lang)}</span>
 						</dt>
 						<dd className="m-0 mt-2 flex flex-col items-center">

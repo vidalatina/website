@@ -543,6 +543,19 @@ function buildDetails(): DetailLeaf[] {
 				return true;
 			},
 		},
+		{
+			key: "site.spacemarketUrl",
+			page: "site",
+			place: "Spacemarket link on the Venue Hire page",
+			label: { ja: "スペースマーケットのリンク(会場貸出)", en: "Spacemarket link (Venue hire)" },
+			initial: site.spacemarketUrl,
+			set: (value) => {
+				const url = webAddress(value);
+				if (!url) return false;
+				site.spacemarketUrl = url;
+				return true;
+			},
+		},
 	];
 }
 

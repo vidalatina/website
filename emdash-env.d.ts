@@ -322,6 +322,7 @@ export interface PageRental {
   rules_title?: string;
   slideshow_label?: string;
   cash_only?: string;
+  spacemarket_link?: string;
   form_link?: string;
   hire_equipment?: unknown;
   hire_rates_notes?: unknown;

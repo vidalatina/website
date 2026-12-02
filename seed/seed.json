@@ -1770,19 +1770,19 @@
 				},
 				{
 					"slug": "label_short",
-					"label": "短時間の料金名 / Short rental: rate name",
+					"label": "短時間の料金の小見出し / Short rental: line under the hours",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "label_half_day",
-					"label": "半日の料金名 / Half day: rate name",
+					"label": "半日の料金の小見出し / Half day: line under the hours",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "label_full_day",
-					"label": "1日の料金名 / Full day: rate name",
+					"label": "1日の料金の小見出し / Full day: line under the hours",
 					"searchable": true,
 					"type": "string"
 				},
@@ -1861,6 +1861,12 @@
 				{
 					"slug": "cash_only",
 					"label": "お支払い方法の案内 / Payment note",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "spacemarket_link",
+					"label": "スペースマーケットのボタン / Spacemarket button",
 					"searchable": true,
 					"type": "string"
 				},
@@ -3909,8 +3915,8 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"name_ja": "半日(6時間)",
-					"name_en": "Half day (6 hours)",
+					"name_ja": "6時間",
+					"name_en": "6 hours",
 					"amount": 60000,
 					"page": "rental",
 					"place": "Studio rental",
@@ -3923,8 +3929,8 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"name_ja": "1日(9時間)",
-					"name_en": "Full day (9 hours)",
+					"name_ja": "12時間",
+					"name_en": "12 hours",
 					"amount": 90000,
 					"page": "rental",
 					"place": "Studio rental",
@@ -4198,6 +4204,17 @@
 					"name": "スタジオのGoogleマップのリンク / Google Maps link to the studio",
 					"value": "https://maps.app.goo.gl/z4k4pq2cYW6G7FsY7",
 					"key": "site.mapUrl"
+				}
+			},
+			{
+				"id": "detail-site-spacemarket-url",
+				"slug": "site-spacemarket-url",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "スペースマーケットのリンク(会場貸出) / Spacemarket link (Venue hire)",
+					"value": "https://www.spacemarket.com/p/BKRe87NGw-Mhzy_p",
+					"key": "site.spacemarketUrl"
 				}
 			}
 		],
@@ -5696,6 +5713,7 @@
 					"rules_title": "ご利用ルール",
 					"slideshow_label": "会場の写真",
 					"cash_only": "お支払いは現金のみです。",
+					"spacemarket_link": "会場貸出のご予約はこちら(スペースマーケット)",
 					"form_link": "お問い合わせフォームへ",
 					"hire_equipment": [
 						{
@@ -5870,6 +5888,7 @@
 					"rules_title": "House rules",
 					"slideshow_label": "Photos of the room",
 					"cash_only": "Payment is in cash only.",
+					"spacemarket_link": "Book the venue on Spacemarket",
 					"form_link": "Send an enquiry",
 					"hire_equipment": [
 						{

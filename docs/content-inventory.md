@@ -117,7 +117,8 @@ The whole floor is rented out, with everything included.
 - **Space:** main room 80 m², dressing room 10 m² with dressing tables. 7th floor.
 - **Capacity:** 40 seated (concerts, recitals), 80 standing (dance parties).
 - **Equipment:** stage lighting, sound system, red-curtained stage, grand piano, drum kit, bar counter, a sprung dance floor built for dancers, a full mirror wall. The flyer also shows aerial silk rigging in use.
-- **Rates, tax included (confirmed by Lenny, 26 November 2026; he will still check them with Mio):** 2 hours ¥24,000, 3 hours ¥36,000, 6 hours ¥60,000, 9 hours ¥90,000. The minimum is 2 hours. The old website said 12 hours for ¥90,000. Time slots are flexible.
+- **Rates, tax included (confirmed by Lenny, 26 November 2026; he will still check them with Mio):** 2 hours ¥24,000, 3 hours ¥36,000, 6 hours ¥60,000, 12 hours ¥90,000 (the full day is 12 hours, not 9: corrected by Lenny on 2 December 2026). The minimum is 2 hours. The old website said 12 hours for ¥90,000. Time slots are flexible.
+- **Online booking:** the studio's Spacemarket listing, https://www.spacemarket.com/p/BKRe87NGw-Mhzy_p (from Lenny, 2 December 2026; the old site's rental page links to it three times).
 - **Drinks:** one ¥500 drink per guest is added on top. Further drinks are paid at the bar.
 - **Staff:** reception staff included on request.
 - **Used for:** recitals for dance and music schools, concerts, theatre, video and photo shoots, birthday and year-end parties, seminars, aerial shows.

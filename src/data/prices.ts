@@ -254,8 +254,8 @@ export const hireRates = {
 			note: { ja: "ご利用は2時間からです。", en: "The minimum rental is 2 hours." },
 		},
 		{ id: "3h", label: { ja: "3時間", en: "3 hours" }, amount: 36000 },
-		{ id: "half-day", label: { ja: "半日(6時間)", en: "Half day (6 hours)" }, amount: 60000 },
-		{ id: "full-day", label: { ja: "1日(9時間)", en: "Full day (9 hours)" }, amount: 90000 },
+		{ id: "half-day", label: { ja: "6時間", en: "6 hours" }, amount: 60000 },
+		{ id: "full-day", label: { ja: "12時間", en: "12 hours" }, amount: 90000 },
 	] satisfies PriceTier[],
 	drinkPerGuest: 500,
 	notes: [

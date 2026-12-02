@@ -184,11 +184,12 @@ const whole: Record<string, Words> = {
 	"prices.hireSpecs.floor.value": w("メインフロアの階", "Main room: floor"),
 	"views.venueHire.booking": w("画面下の予約ボタン", "Booking button at the bottom"),
 	"views.venueHire.directly": w("お問い合わせの直接連絡の案内", "Enquiries: other ways to reach us"),
-	"views.venueHire.labelShort": w("短時間の料金名", "Short rental: rate name"),
-	"views.venueHire.labelHalfDay": w("半日の料金名", "Half day: rate name"),
-	"views.venueHire.labelFullDay": w("1日の料金名", "Full day: rate name"),
+	"views.venueHire.labelShort": w("短時間の料金の小見出し", "Short rental: line under the hours"),
+	"views.venueHire.labelHalfDay": w("半日の料金の小見出し", "Half day: line under the hours"),
+	"views.venueHire.labelFullDay": w("1日の料金の小見出し", "Full day: line under the hours"),
 	"views.venueHire.slideshowLabel": w("写真スライドの名前(読み上げ用)", "Slideshow: name, read aloud"),
 	"views.venueHire.cashOnly": w("お支払い方法の案内", "Payment note"),
+	"views.venueHire.spacemarketLink": w("スペースマーケットのボタン", "Spacemarket button"),
 
 	// First time. Its steps are a timeline of one evening.
 	"copy.firstTime.evening.steps": w("ある夜の流れの時間割", "An evening: timeline"),
