@@ -1,0 +1,55 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "labels": ["dependencies"],
+  "rangeStrategy": "bump",
+  "prHourlyLimit": 0,
+  "timezone": "Asia/Tokyo",
+  "platformAutomerge": false,
+  "minimumReleaseAge": "1 day",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["* 0-11 * * 2"],
+    "automerge": true
+  },
+  "packageRules": [
+    {
+      "description": "Update and auto-merge non-major dependencies weekly, once CI passes",
+      "matchUpdateTypes": ["patch", "minor"],
+      "schedule": ["* 0-11 * * 1"],
+      "automerge": true
+    },
+    {
+      "description": "Require manual review for major updates",
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    },
+    {
+      "description": "Group non-major dependencies",
+      "groupName": "non-major dependencies",
+      "matchDepTypes": ["dependencies", "devDependencies"],
+      "matchUpdateTypes": ["patch", "minor"]
+    },
+    {
+      "description": "Group EmDash packages; take their fixes without the one-day wait",
+      "groupName": "emdash",
+      "matchPackageNames": ["emdash", "@emdash-cms/**"],
+      "minimumReleaseAge": "0 days"
+    },
+    {
+      "description": "Group Astro packages",
+      "groupName": "astro",
+      "matchPackageNames": ["astro", "@astrojs/**"]
+    },
+    {
+      "description": "Group React packages",
+      "groupName": "react",
+      "matchPackageNames": ["react", "react-dom", "@types/react", "@types/react-dom"]
+    },
+    {
+      "description": "Group Vitest and Playwright",
+      "groupName": "test tools",
+      "matchPackageNames": ["vitest", "@vitest/**", "vitest-browser-react", "playwright"]
+    }
+  ]
+}
