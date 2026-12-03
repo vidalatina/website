@@ -1,4 +1,5 @@
 ---
+import { isEditing } from "@/content/editing";
 import { viewTexts } from "@/data/view-texts";
 import { ZoomablePhoto } from "@/components/vl/content/PhotoViewer";
 import { PageHead } from "@/components/vl/events/PageHead";
@@ -22,7 +23,7 @@ const c = copy.about;
 // The story and the profile are one text each. Visitors get it as paragraphs. An editor in edit mode gets it
 // as one element of plain text, which is the only shape EmDash lets someone type over on the page; there a
 // blank line shows as a slightly wider gap.
-const editing = !!Astro.locals.user && Astro.cookies.get("emdash-edit-mode")?.value === "true";
+const editing = isEditing(Astro);
 
 const text = viewTexts.about[lang];
 const social = {
