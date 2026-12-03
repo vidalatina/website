@@ -183,6 +183,19 @@ const marksJson = editing ? JSON.stringify(getMarkDefs(lang)).replace(/</g, "\\u
 		{/* EmDash puts its "Edit" button on the page with a script that runs once per load. After a swap the
 		    button is gone with the old page, so the script is run again for a signed-in editor. */}
 		<script is:inline set:html={toolbarScript} />
+		{/* Cloudflare Web Analytics (the studio's account): visits, no cookies, so no consent banner. Visitors only:
+		    a signed-in editor's visits are not counted. It sits in the head, which a page swap keeps, so it loads
+		    once; "spa" makes it count each swapped page as a visit. */}
+		{
+			Astro.locals.user ? null : (
+				<script
+					is:inline
+					defer
+					src="https://static.cloudflareinsights.com/beacon.min.js"
+					data-cf-beacon='{"token": "e2b40f99aef743d5bff4651f5f3e5773", "spa": true}'
+				/>
+			)
+		}
 	</head>
 	<body class="flex min-h-dvh flex-col">
 		<EmDashBodyStart page={pageCtx} />
