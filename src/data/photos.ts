@@ -1,3 +1,4 @@
+import dimensions from "./photo-dimensions.json";
 import type { Photo } from "./types";
 
 /*
@@ -570,6 +571,17 @@ export const photoRoles: {
 	room: ["room-stage-red-curtain", "room-stage-piano-concert", "room-bar-counter", "mio-grand-piano"],
 	about: ["lenny-mio-w-osaka", "lenny-mio-moxy"],
 };
+
+/**
+ * The pixel size of one of the site's own pictures (in public/photos or public/flyers), found by its address.
+ * A picture picked in the dashboard from the site's files is saved without one, and a page must know a
+ * picture's shape before the file arrives, or the picture opens from nothing and pushes the page down.
+ * scripts/size-photos.ts reads the sizes from the files themselves.
+ */
+export function sizeOf(src: string): { width: number; height: number } | undefined {
+	const [width, height] = (dimensions as Record<string, number[] | undefined>)[src] ?? [];
+	return width && height ? { width, height } : undefined;
+}
 
 /** Finds a photo or flyer by id. Throws on an unknown id. */
 export function getPhoto(id: string): Photo {

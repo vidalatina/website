@@ -1,4 +1,5 @@
 import { getEmDashCollection, getTranslations } from "emdash";
+import { sizeOf } from "@/data/photos";
 import type { Lang } from "@/data/types";
 import { imageSrc } from "@/lib/event-records";
 import { href, osakaDay } from "@/lib/format";
@@ -44,7 +45,10 @@ const day = (value: Date | string | null | undefined) =>
 export function coverOf(record: Pick<NewsRecord, "cover" | "title">) {
 	const src = record.cover ? imageSrc(record.cover) : undefined;
 	if (!record.cover || !src) return undefined;
-	return { src, width: record.cover.width ?? 1600, height: record.cover.height ?? 1000, alt: record.cover.alt || record.title };
+	// Saved without a size (one of the site's own pictures, picked in the dashboard): its size from the photo list.
+	const { width, height } =
+		record.cover.width && record.cover.height ? { width: record.cover.width, height: record.cover.height } : (sizeOf(src) ?? { width: 1600, height: 1000 });
+	return { src, width, height, alt: record.cover.alt || record.title };
 }
 
 /**

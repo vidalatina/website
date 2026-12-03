@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { ZoomablePhoto } from "@/components/vl/content/PhotoViewer";
 import type { BookingContact } from "@/components/vl/home/EventNoticeCard";
 import { strings as cardStrings } from "@/components/vl/home/strings";
@@ -22,17 +22,29 @@ export const titleLink =
  * than its card. Taller than the window, it could not be scrolled fully into view when it opens and closes,
  * so it grew from and shrank back to a spot that was partly off the screen. The 12rem are the page's
  * `scroll-padding-top` from 640px (the header) plus the picture's own `scroll-my-4`; 3rem on a phone.
+ *
+ * The frame is given its width from the flyer's shape (`--ratio`): the card's width, the width at which the
+ * flyer is as tall as allowed, or 490px from 760px up (the width `sizes` gives it), whichever is least. Its height follows from the picture's `width` and
+ * `height`. Sized by the picture itself (`w-auto` in a `w-fit` frame), the frame was nothing until the file
+ * came in, then opened to the flyer's full height and pushed the page down, and the chip jumped across. The
+ * height limit stays on the picture too, should a flyer's saved size not be its real shape.
  */
 export function Poster({ photo, lang, className }: { photo: Photo; lang: Lang; className?: string }) {
 	return (
-		<div className={cn("relative mx-auto mb-3.5 w-fit max-w-full", className)}>
+		<div
+			style={{ "--ratio": photo.width / photo.height } as CSSProperties}
+			className={cn(
+				"relative mx-auto mb-3.5 w-[min(100%,calc(max(20rem,100svh-3rem)*var(--ratio)))] sm:w-[min(100%,calc(max(20rem,100svh-12rem)*var(--ratio)))] min-[760px]:w-[min(100%,490px,calc(max(20rem,100svh-12rem)*var(--ratio)))]",
+				className,
+			)}
+		>
 			<ZoomablePhoto
 				lang={lang}
 				photo={photo}
 				loading="lazy"
 				sizes="(min-width: 760px) 490px, 100vw"
-				className="w-fit max-w-full rounded-[10px] bg-[#111]"
-				imgClassName="max-h-[max(20rem,calc(100svh-3rem))] w-auto max-w-full sm:max-h-[max(20rem,calc(100svh-12rem))]"
+				className="rounded-[10px] bg-[#111]"
+				imgClassName="max-h-[max(20rem,calc(100svh-3rem))] object-contain sm:max-h-[max(20rem,calc(100svh-12rem))]"
 			/>
 			<span aria-hidden="true" className={cn(enlargeChip, "end-3 top-3")}>
 				{cardStrings[lang].enlarge}

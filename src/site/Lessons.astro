@@ -115,8 +115,12 @@ const section = "pt-10 pb-2";
 	<section id="private" aria-labelledby="private-title" class={section}>
 		<div class="shell">
 			<div class="grid items-center gap-[22px] min-[820px]:grid-cols-[1.05fr_0.95fr]">
-				<div class="border-border relative overflow-hidden rounded-lg border shadow-(--shadow-card)">
-					<ZoomablePhoto client:visible lang={lang} photo={painting} loading="lazy" className="rounded-none" />
+				{/* The frame has the painting's shape itself, before the picture inside it is read (see the party night on Home.astro). */}
+				<div
+					class="border-border relative box-content overflow-hidden rounded-lg border shadow-(--shadow-card)"
+					style={`aspect-ratio:${painting.width}/${painting.height}`}
+				>
+					<ZoomablePhoto client:visible lang={lang} photo={painting} loading="lazy" className="h-full rounded-none" imgClassName="h-full object-cover" />
 					<span aria-hidden="true" class:list={[enlargeChip, "end-2.5 bottom-2.5"]}>{cardStrings[lang].enlarge}</span>
 				</div>
 				<div>

@@ -63,14 +63,15 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 						)
 					}
 				</div>
-				<div class="border-border relative overflow-hidden rounded-lg border shadow-(--shadow-card)">
+				{/* The frame is 300px tall itself, before the picture inside it is read (see the party night on Home.astro). */}
+				<div class="border-border relative box-content h-[300px] overflow-hidden rounded-lg border shadow-(--shadow-card)">
 					<ZoomablePhoto
 						client:visible
 						lang={lang}
 						photo={painting}
 						loading="lazy"
-						className="rounded-none"
-						imgClassName="h-[300px] object-cover"
+						className="h-full rounded-none"
+						imgClassName="h-full object-cover"
 					/>
 					<span aria-hidden="true" class:list={[enlargeChip, "end-2.5 bottom-2.5"]}>{cardStrings[lang].enlarge}</span>
 				</div>

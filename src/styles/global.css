@@ -12,6 +12,107 @@
 @import "shadcn/tailwind.css";
 /* The fonts are in fonts.css, which the layout loads without holding up a first visit. */
 
+/* Stand-ins for the site's fonts while their files load. A first visit is drawn before the font list has come
+   (see Site.astro), in the device's fonts, and changes to the site's fonts a moment later; so does any visit
+   while the font files are still on their way. Each stand-in is made to take the same room as the font it
+   stands in for, so a line breaks at the same place before and after and nothing below it moves:
+
+   - Latin letters: Zen Kaku's are 12 to 19% narrower than Hiragino's, so an English paragraph lost a line
+     when the fonts came and everything under it jumped up. They are drawn with Arial or Georgia, which every
+     iPhone, Mac and Windows PC has, scaled to the width of the site's own (`size-adjust`, fitted per weight
+     over the English text of every page). Each face takes every letter and digit, and a sign only where it
+     comes closer to the site's font than the Japanese font does: Japanese fonts draw ¥, /, ×, + and the like
+     wide, as the site's fonts do. Digits have faces of their own, scaled apart (fitted over the digits of
+     every page): Zen Kaku's are narrow and of different widths (it has no tabular figures, so
+     `tabular-nums` changes nothing in it), Arial's all 0.56em, and a phone number or an address ran a line
+     longer.
+   - Japanese: every Japanese font draws a character the same width, but Hiragino pulls kana together in
+     pairs (kerning), which the site's fonts do not, so a line of Japanese ran 0.5% shorter and could wrap
+     one character later. These faces turn that kerning off ("kern" 0), and only for the stand-in: the site's
+     fonts keep their own kerning of Latin letters.
+   - All of them take the site's fonts' line metrics (ascent 1.16em, descent 0.29em), so text sits at the same
+     height in its line and a line without a set height is as tall.
+
+   The Japanese faces come first and the digits last: for a character several faces cover, the face declared
+   last wins. A device with none of the fonts named skips the face, as before. */
+@font-face {
+    font-family: "Zen Kaku Gothic New Fallback";
+    src: local("Hiragino Kaku Gothic ProN W3"), local("HiraKakuProN-W3"), local("Hiragino Sans W3"), local("HiraginoSans-W3"), local("Yu Gothic Regular"), local("YuGothic-Regular"), local("Meiryo"), local("Noto Sans CJK JP Regular"), local("NotoSansCJKjp-Regular"), local("Noto Sans JP Regular"), local("NotoSansJP-Regular");
+    font-weight: 100 599;
+    font-feature-settings: "kern" 0;
+    ascent-override: 116.00%;
+    descent-override: 29.00%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Zen Kaku Gothic New Fallback";
+    src: local("Hiragino Kaku Gothic ProN W6"), local("HiraKakuProN-W6"), local("Hiragino Sans W6"), local("HiraginoSans-W6"), local("Yu Gothic Bold"), local("YuGothic-Bold"), local("Meiryo Bold"), local("Meiryo-Bold"), local("Noto Sans CJK JP Bold"), local("NotoSansCJKjp-Bold"), local("Noto Sans JP Bold"), local("NotoSansJP-Bold");
+    font-weight: 600 1000;
+    font-feature-settings: "kern" 0;
+    ascent-override: 116.00%;
+    descent-override: 29.00%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Shippori Mincho B1 Fallback";
+    src: local("Hiragino Mincho ProN W6"), local("HiraMinProN-W6"), local("Hiragino Mincho ProN W3"), local("HiraMinProN-W3"), local("Yu Mincho Demibold"), local("YuMincho-Demibold"), local("Yu Mincho Regular"), local("YuMincho-Regular"), local("Noto Serif CJK JP Bold"), local("NotoSerifCJKjp-Bold"), local("Noto Serif JP Bold"), local("NotoSerifJP-Bold");
+    font-weight: 100 1000;
+    font-feature-settings: "kern" 0;
+    ascent-override: 116.00%;
+    descent-override: 29.00%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Zen Kaku Gothic New Fallback";
+    src: local("Arial"), local("ArialMT");
+    font-weight: 100 599;
+    unicode-range: U+0020-0023, U+0025-0026, U+0028-002A, U+002C, U+0030-0039, U+003B-003C, U+003E-003F, U+0041-005B, U+005D, U+005F-007A, U+007C, U+007E, U+00A0, U+00A6, U+00A8-00A9, U+00AB, U+00AD-00AE, U+00B0, U+00B2, U+00B4-00B5, U+00B8-00B9, U+00BB-00BC, U+00C0-00D6, U+00D8-00F6, U+00F8-00FF;
+    size-adjust: 98.59%;
+    ascent-override: 117.66%;
+    descent-override: 29.41%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Zen Kaku Gothic New Fallback";
+    src: local("Arial Bold"), local("Arial-BoldMT");
+    font-weight: 600 1000;
+    unicode-range: U+0020-0023, U+0025-0026, U+002E, U+0030-0039, U+003C, U+003E-005B, U+005D-007A, U+007C, U+007E, U+00A0-00A1, U+00A6, U+00A8-00A9, U+00AD-00AE, U+00B0, U+00B2, U+00B4-00B5, U+00B8-00B9, U+00BF-00D6, U+00D8-00F6, U+00F8-00FF;
+    size-adjust: 92.09%;
+    ascent-override: 125.96%;
+    descent-override: 31.49%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Shippori Mincho B1 Fallback";
+    src: local("Georgia Bold"), local("Georgia-Bold");
+    font-weight: 100 1000;
+    unicode-range: U+0020, U+0022, U+0024, U+0027-002C, U+002E-0039, U+003C-005F, U+0061-007A, U+007C, U+007E, U+00A0, U+00A2, U+00A6, U+00A9-00AA, U+00AC-00AD, U+00B0, U+00BA-00BB, U+00BF-00D6, U+00D8-00F6, U+00F8-00FF;
+    size-adjust: 96.87%;
+    ascent-override: 119.75%;
+    descent-override: 29.94%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Zen Kaku Gothic New Fallback";
+    src: local("Arial"), local("ArialMT");
+    font-weight: 100 599;
+    unicode-range: U+0030-0039;
+    size-adjust: 84.12%;
+    ascent-override: 137.90%;
+    descent-override: 34.47%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Zen Kaku Gothic New Fallback";
+    src: local("Arial Bold"), local("Arial-BoldMT");
+    font-weight: 600 1000;
+    unicode-range: U+0030-0039;
+    size-adjust: 84.79%;
+    ascent-override: 136.81%;
+    descent-override: 34.20%;
+    line-gap-override: 0%;
+}
+
 /* Light by default and dark when the device asks for it, as in Lenny's mockup, unless the visitor picked one
    with the header's theme button: the layout's head script then sets data-theme="light" or "dark" on <html>.
    `dark` (and its opposite, `light`) follow that rule everywhere: in utilities, and through `@variant dark`
@@ -39,8 +140,8 @@
 
 @theme inline {
     --font-heading: var(--font-sans);
-    --font-sans: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
-    --font-display: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif;
+    --font-sans: 'Zen Kaku Gothic New', 'Zen Kaku Gothic New Fallback', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+    --font-display: 'Shippori Mincho B1', 'Shippori Mincho B1 Fallback', 'Hiragino Mincho ProN', serif;
     --font-wordmark: 'Times New Roman', Times, serif;
     --color-wine: var(--wine);
     --color-wine-deep: var(--wine-deep);
