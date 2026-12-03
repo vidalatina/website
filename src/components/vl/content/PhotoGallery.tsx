@@ -95,7 +95,6 @@ export function PhotoGallery({ lang, photos, title, id, limit = 12, morph = true
 				loop
 				morphTo="closest"
 				viewTransition={morph}
-				count={total}
 				awaitImageDecode={false}
 				scrollTriggerIntoView={[
 					{ type: "onOpenComplete", behavior: "instant", block: "nearest" },
@@ -133,7 +132,7 @@ export function PhotoGallery({ lang, photos, title, id, limit = 12, morph = true
 									className="col-start-(--c3) row-start-(--s3) row-end-(--e3) min-h-0 min-w-0 p-1 sm:p-1.5 lg:col-start-(--c4) lg:row-start-(--s4) lg:row-end-(--e4)"
 								>
 									<Lightbox.Trigger
-										index={i}
+										itemId={p.id}
 										// Closing the viewer on a photo that has no tile shrinks it into this one, which shows a
 										// different photo under the "+N": the two are dissolved into each other.
 										crossfade={last ? "both" : undefined}
