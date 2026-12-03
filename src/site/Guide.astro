@@ -148,6 +148,20 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				notes: ["公開した記事は /news に並び、新しい3件はトップページにも表示されます。", "英語版がない記事は、英語ページにも日本語のまま表示されます。"],
 			},
 			{
+				id: "calendars",
+				title: "月間カレンダーを入れかえる",
+				lead: "トップページのスケジュールの下には、Monthly calendars にある今月と、それ以降の月のカレンダーが表示されます。",
+				steps: [
+					"新しい月のカレンダーができたら、Monthly calendars で「Add New」を押します。",
+					"「見出し」に月(例:2027年1月)を書き、「年月」でその月の日付(何日でも可。例:2027年1月1日)を選び、「カレンダーの画像」に画像を入れ、「画像の説明」にその月の主な予定を書いて公開します。",
+					"英語は、右側の「Translations」で EN の「Translate」を押し、見出しと説明を英語にして公開します。年月と画像は日英共通です。",
+				],
+				notes: [
+					"月が終わると、そのカレンダーは自動で表示されなくなります。消す必要はありません。",
+					"来月のカレンダーを先に公開しておくと、今月のものと並んで表示されます。",
+				],
+			},
+			{
 				id: "photos",
 				title: "写真を入れかえる",
 				steps: [
@@ -165,7 +179,7 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				title: "知っておくと安心なこと",
 				notes: [
 					"公開した内容は、30秒ほどでお客さまの画面に反映されます。",
-					"質問、毎週のスケジュール、カレンダーの変更、イベントは、消したり非公開にしたりするとサイトから消えます。料金と写真は、もとの内容に戻ります。",
+					"質問、毎週のスケジュール、カレンダーの変更、月間カレンダー、イベントは、消したり非公開にしたりするとサイトから消えます。料金と写真は、もとの内容に戻ります。",
 					"ページの文章を空にすると、サイトでもその文は空のままになります。ページの入力画面そのものは消せません。",
 					"まちがえて公開しても、右側の「Revisions」から前の内容に戻せます。",
 					"ページの追加やデザインの変更は、ティボーに連絡してください。",
@@ -302,6 +316,20 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				notes: ["A published post appears under /news, and the three newest show on the home page.", "A post with no English version shows in Japanese on the English pages too."],
 			},
 			{
+				id: "calendars",
+				title: "Change the monthly calendars",
+				lead: "Under the schedule, the home page shows this month's calendar from Monthly calendars, and any later month's.",
+				steps: [
+					"When a new month's calendar is ready, open Monthly calendars and press Add New.",
+					"Write the month in Heading (January 2027), pick any day of that month in Month and year (1 January 2027, for example), put the picture in Calendar picture, describe the month's main dates in Description, and publish.",
+					"For English, press Translate next to EN under Translations on the right, write the heading and description in English and publish. The month and year and the picture are shared by both languages.",
+				],
+				notes: [
+					"When its month is over, a calendar stops showing by itself. There is no need to delete it.",
+					"Publish next month's calendar early and it shows beside this month's.",
+				],
+			},
+			{
 				id: "photos",
 				title: "Replace a photo",
 				steps: [
@@ -319,7 +347,7 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				title: "Good to know",
 				notes: [
 					"Visitors see a published change within about 30 seconds.",
-					"A question, a weekly night, a calendar change or an event you delete or unpublish disappears from the site. A price or a photo goes back to the original.",
+					"A question, a weekly night, a calendar change, a monthly calendar or an event you delete or unpublish disappears from the site. A price or a photo goes back to the original.",
 					"A page text you empty stays empty on the site. A page's form itself cannot be deleted.",
 					"If you publish a mistake, Revisions on the right brings back an earlier version.",
 					"For new pages or design changes, ask Thibaut.",

@@ -542,6 +542,58 @@
 			]
 		},
 		{
+			"slug": "month_calendars",
+			"label": "Monthly calendars",
+			"labelSingular": "Monthly calendar",
+			"description": "トップページのスケジュールの下に表示する、印刷用の月間カレンダーです。「年月」が今月以降のカレンダーが、月の順に表示されます。月が終わると自動で表示されなくなるので、消す必要はありません。新しい月は、できしだい「Add New」で追加してください。年月と画像は日英共通です。英語の見出しと説明は、右の Translations から EN を開いて書きます(英語がないときは日本語を表示します)。 / The printed monthly calendars shown under the schedule on the home page. Every published calendar whose Month and year is this month or later shows, in month order; once its month is over it stops showing by itself, so there is no need to delete it. Add a new month with Add New as soon as it is ready. The month and year and the picture are shared by both languages; for the English heading and description, open EN under Translations on the right (without one, the English page shows the Japanese).",
+			"icon": "calendar-blank",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"titleField": "title",
+			"dateField": "month",
+			"admin": {
+				"listColumns": [
+					"month"
+				]
+			},
+			"sortOrder": 3,
+			"fields": [
+				{
+					"slug": "title",
+					"label": "見出し(例:2027年1月) / Heading (e.g. January 2027)",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "month",
+					"label": "年月(その月の何日でも可) / Month and year (pick any day of it)",
+					"type": "datetime",
+					"required": true,
+					"indexed": true,
+					"translatable": false
+				},
+				{
+					"slug": "image",
+					"label": "カレンダーの画像 / Calendar picture",
+					"type": "image",
+					"required": true,
+					"translatable": false
+				},
+				{
+					"slug": "alt",
+					"label": "画像の説明(読み上げ用) / Description, read aloud to people who cannot see the picture",
+					"type": "text",
+					"searchable": true,
+					"options": {
+						"rows": 3
+					}
+				}
+			]
+		},
+		{
 			"slug": "prices",
 			"label": "Prices",
 			"labelSingular": "Price",
@@ -559,7 +611,7 @@
 					"place"
 				]
 			},
-			"sortOrder": 3,
+			"sortOrder": 4,
 			"fields": [
 				{
 					"slug": "name",
@@ -639,7 +691,7 @@
 					"order"
 				]
 			},
-			"sortOrder": 4,
+			"sortOrder": 5,
 			"fields": [
 				{
 					"slug": "question",
@@ -694,7 +746,7 @@
 				"seo"
 			],
 			"titleField": "title",
-			"sortOrder": 6,
+			"sortOrder": 7,
 			"fields": [
 				{
 					"slug": "title",
@@ -754,7 +806,7 @@
 				"search"
 			],
 			"titleField": "name",
-			"sortOrder": 5,
+			"sortOrder": 6,
 			"fields": [
 				{
 					"slug": "name",
@@ -6916,72 +6968,6 @@
 				}
 			},
 			{
-				"id": "photo-photos-calendar-2026-11",
-				"slug": "photos-calendar-2026-11",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "Calendar 2026 11",
-					"image": {
-						"src": "/flyers/calendar-2026-11.jpg",
-						"width": 1206,
-						"height": 1507
-					},
-					"alt": "Vida Latina 2026年11月のスケジュールカレンダー。レッスン、パーティー、W大阪、モクシー、ガブリエル・パラッチのピアノライブなど11月の全日程。",
-					"key": "photos.calendar-2026-11"
-				}
-			},
-			{
-				"id": "photo-photos-calendar-2026-11-en",
-				"slug": "photos-calendar-2026-11",
-				"locale": "en",
-				"translationOf": "photo-photos-calendar-2026-11",
-				"status": "published",
-				"data": {
-					"name": "Calendar 2026 11",
-					"image": {
-						"src": "/flyers/calendar-2026-11.jpg",
-						"width": 1206,
-						"height": 1507
-					},
-					"alt": "Vida Latina's schedule calendar for November 2026: every class, party, hotel night and the Gabriel Palatchi piano live.",
-					"key": "photos.calendar-2026-11"
-				}
-			},
-			{
-				"id": "photo-photos-calendar-2026-12",
-				"slug": "photos-calendar-2026-12",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "Calendar 2026 12",
-					"image": {
-						"src": "/flyers/calendar-2026-12.jpg",
-						"width": 1485,
-						"height": 1856
-					},
-					"alt": "Vida Latina 2026年12月のスケジュールカレンダー。レッスン、パーティー、W大阪、モクシー、ジャズ・ブック・ラウンジ、パペットショー、Gozaloのライブ、大晦日パーティーなど12月の全日程。",
-					"key": "photos.calendar-2026-12"
-				}
-			},
-			{
-				"id": "photo-photos-calendar-2026-12-en",
-				"slug": "photos-calendar-2026-12",
-				"locale": "en",
-				"translationOf": "photo-photos-calendar-2026-12",
-				"status": "published",
-				"data": {
-					"name": "Calendar 2026 12",
-					"image": {
-						"src": "/flyers/calendar-2026-12.jpg",
-						"width": 1485,
-						"height": 1856
-					},
-					"alt": "Vida Latina's schedule calendar for December 2026: every class and party, the hotel nights, Jazz Book Lounge, the puppet show, Gozalo live and the New Year's Eve party.",
-					"key": "photos.calendar-2026-12"
-				}
-			},
-			{
 				"id": "photo-photos-venue-hire",
 				"slug": "photos-venue-hire",
 				"locale": "ja",
@@ -8348,6 +8334,41 @@
 							]
 						}
 					]
+				}
+			}
+		],
+		"month_calendars": [
+			{
+				"id": "calendar-2026-12",
+				"slug": "2026-12",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"title": "2026年12月",
+					"month": "2026-12-01T12:00:00+09:00",
+					"image": {
+						"src": "/flyers/calendar-2026-12.jpg",
+						"width": 1485,
+						"height": 1856
+					},
+					"alt": "Vida Latina 2026年12月のスケジュールカレンダー。レッスン、パーティー、W大阪、モクシー、ジャズ・ブック・ラウンジ、パペットショー、Gozaloのライブ、大晦日パーティーなど12月の全日程。"
+				}
+			},
+			{
+				"id": "calendar-2026-12-en",
+				"slug": "2026-12",
+				"locale": "en",
+				"translationOf": "calendar-2026-12",
+				"status": "published",
+				"data": {
+					"title": "December 2026",
+					"month": "2026-12-01T12:00:00+09:00",
+					"image": {
+						"src": "/flyers/calendar-2026-12.jpg",
+						"width": 1485,
+						"height": 1856
+					},
+					"alt": "Vida Latina's schedule calendar for December 2026: every class and party, the hotel nights, Jazz Book Lounge, the puppet show, Gozalo live and the New Year's Eve party."
 				}
 			}
 		]

@@ -1,5 +1,5 @@
 import dimensions from "./photo-dimensions.json";
-import type { Photo } from "./types";
+import type { L10n, Photo } from "./types";
 
 /*
  * Photographs curated from Vida Latina's own Instagram accounts
@@ -519,26 +519,6 @@ export const flyers: Record<string, Photo> = {
 			en: "Poster for Salsa Night at Moxy Osaka Honmachi on Friday 18 December: a beginner salsa and bachata lesson, then a salsa night with DJ Mio.",
 		},
 	},
-	"calendar-2026-11": {
-		id: "calendar-2026-11",
-		src: "/flyers/calendar-2026-11.jpg",
-		width: 1206,
-		height: 1507,
-		alt: {
-			ja: "Vida Latina 2026年11月のスケジュールカレンダー。レッスン、パーティー、W大阪、モクシー、ガブリエル・パラッチのピアノライブなど11月の全日程。",
-			en: "Vida Latina's schedule calendar for November 2026: every class, party, hotel night and the Gabriel Palatchi piano live.",
-		},
-	},
-	"calendar-2026-12": {
-		id: "calendar-2026-12",
-		src: "/flyers/calendar-2026-12.jpg",
-		width: 1485,
-		height: 1856,
-		alt: {
-			ja: "Vida Latina 2026年12月のスケジュールカレンダー。レッスン、パーティー、W大阪、モクシー、ジャズ・ブック・ラウンジ、パペットショー、Gozaloのライブ、大晦日パーティーなど12月の全日程。",
-			en: "Vida Latina's schedule calendar for December 2026: every class and party, the hotel nights, Jazz Book Lounge, the puppet show, Gozalo live and the New Year's Eve party.",
-		},
-	},
 	"venue-hire": {
 		id: "venue-hire",
 		src: "/flyers/venue-hire.jpg",
@@ -551,11 +531,21 @@ export const flyers: Record<string, Photo> = {
 	},
 };
 
-/** The printed schedule of each month ("2026-11"), shown beside the live calendar on the home page. */
-export const monthCalendars: Record<string, string> = {
-	"2026-11": "calendar-2026-11",
-	"2026-12": "calendar-2026-12",
-};
+/**
+ * The printed calendar the dashboard's "Monthly calendars" list starts with (scripts/seed-content.ts). From
+ * then on the list alone decides what the home page shows: editors add, replace and remove calendars there.
+ */
+export const startingCalendars: { month: string; src: string; title: L10n; alt: L10n }[] = [
+	{
+		month: "2026-12",
+		src: "/flyers/calendar-2026-12.jpg",
+		title: { ja: "2026年12月", en: "December 2026" },
+		alt: {
+			ja: "Vida Latina 2026年12月のスケジュールカレンダー。レッスン、パーティー、W大阪、モクシー、ジャズ・ブック・ラウンジ、パペットショー、Gozaloのライブ、大晦日パーティーなど12月の全日程。",
+			en: "Vida Latina's schedule calendar for December 2026: every class and party, the hotel nights, Jazz Book Lounge, the puppet show, Gozalo live and the New Year's Eve party.",
+		},
+	},
+];
 
 /** Which photos to use where. */
 export const photoRoles: {
