@@ -9,13 +9,18 @@ import { SiteFooter } from "@/components/vl/shell/SiteFooter";
 import { SiteHeader } from "@/components/vl/shell/SiteHeader";
 import { SkipLink } from "@/components/vl/shell/SkipLink";
 import type { SiteContact } from "@/components/vl/shell/strings";
+import { copy } from "@/data/copy";
+import { flyers, photos } from "@/data/photos";
 import { site } from "@/data/site";
 import type { Lang } from "@/data/types";
+import { viewTexts } from "@/data/view-texts";
 import { href } from "@/lib/format";
-import { sharePicture, studioData } from "@/lib/structured-data";
+import { crumbData, sharePicture, studioData } from "@/lib/structured-data";
 import "../styles/global.css";
 import fontsHref from "../styles/fonts.css?url";
 import themeScript from "../lib/theme.js?raw";
+import toolbarScript from "../lib/toolbar-after-swap.js?raw";
+import editScript from "../lib/edit-mode.js?raw";
 import bodyLatin from "@fontsource/zen-kaku-gothic-new/files/zen-kaku-gothic-new-latin-400-normal.woff2?url";
 import headingLatin from "@fontsource/shippori-mincho-b1/files/shippori-mincho-b1-latin-700-normal.woff2?url";
 
@@ -36,19 +41,41 @@ interface Props {
 	missing?: boolean;
 	/** Keeps the page out of search engines: for pages meant for the studio, not for visitors. */
 	noindex?: boolean;
+	/**
+	 * The page's address in each language it is written in, such as `{ ja: "/news/natsu" }`, when that is
+	 * not simply `path` in both: a news post without a translation, or one whose translation has its own
+	 * address. Search engines are told of those languages only, and a page showing a post in the other
+	 * language names the written one as the original.
+	 */
+	languages?: Partial<Record<Lang, string>>;
 }
 
-const { lang, path, title, description, image, booking, noindex, jsonLd = [], article, missing } = Astro.props;
+const { lang, path, title, description, image, booking, noindex, jsonLd = [], article, missing, languages } = Astro.props;
 const otherLang: Lang = lang === "ja" ? "en" : "ja";
 const origin = Astro.url.origin;
 
 const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline[lang]}`;
 const metaDescription = description ?? site.description[lang];
-const canonical = `${origin}${href(path, lang)}`;
-const altHref = href(path, otherLang);
+const written = languages ?? { ja: href(path, "ja"), en: href(path, "en") };
+const canonical = `${origin}${written[lang] ?? written[otherLang] ?? href(path, lang)}`;
+// The language button always leads somewhere: a post in one language only is shown on both sites.
+const altHref = written[otherLang] ?? href(path, otherLang);
+const alternates = (["ja", "en"] as const).flatMap((code) => (written[code] ? [{ code: code as string, to: written[code] }] : []));
+if (alternates[0]) alternates.push({ code: "x-default", to: alternates[0].to });
 // A page without a picture of its own is shared with the picture of the room.
 const ogImage = new URL(image ?? sharePicture, origin).href;
-const structured = [studioData(lang, origin), ...jsonLd].map((data) => JSON.stringify(data).replace(/</g, "\\u003c"));
+// One of the site's own pictures says how large it is, so a shared link can lay itself out before it loads.
+const ogSize = [...photos, ...Object.values(flyers)].find((photo) => photo.src === (image ?? sharePicture));
+// The way down to this page: the home page, the list an event or a post belongs to, then the page itself.
+const lists = [
+	{ under: "/events/", name: copy.events.title[lang], path: "/events" },
+	{ under: "/news/", name: viewTexts.news[lang].title, path: "/news" },
+];
+const trail =
+	missing || path === "/" || !title
+		? []
+		: [{ name: site.name, path: "/" }, ...lists.filter((list) => path.startsWith(list.under)), { name: title, path }];
+const structured = [studioData(lang, origin), ...(trail.length ? [crumbData(lang, origin, trail)] : []), ...jsonLd].map((data) => JSON.stringify(data).replace(/</g, "\\u003c"));
 
 const contact: SiteContact = {
 	phone: site.phone,
@@ -142,37 +169,20 @@ const marksJson = editing ? JSON.stringify(getMarkDefs(lang)).replace(/</g, "\\u
 		{brand.logo ? <style is:inline set:html={`:root{--vl-logo:url(${JSON.stringify(brand.logo)})}`} /> : null}
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		{
-			missing ? null : (
-				<>
-				<link rel="alternate" hreflang="ja" href={`${origin}${href(path, "ja")}`} />
-				<link rel="alternate" hreflang="en" href={`${origin}${href(path, "en")}`} />
-				<link rel="alternate" hreflang="x-default" href={`${origin}${href(path, "ja")}`} />
-				</>
-			)
+			missing ? null : alternates.map(({ code, to }) => <link rel="alternate" hreflang={code} href={`${origin}${to}`} />)
 		}
 		<meta property="og:locale" content={lang === "ja" ? "ja_JP" : "en_US"} />
 		<meta property="og:locale:alternate" content={lang === "ja" ? "en_US" : "ja_JP"} />
 		<EmDashHead page={pageCtx} />
+		{ogSize ? <meta property="og:image:width" content={String(ogSize.width)} /> : null}
+		{ogSize ? <meta property="og:image:height" content={String(ogSize.height)} /> : null}
 		{structured.map((data) => <script is:inline type="application/ld+json" set:html={data} />)}
 		{/* A link swaps the page in place instead of loading it afresh. An editor in edit mode gets a freshly
 		    loaded page each time: the script that marks the editable texts runs once per load. */}
 		{editing ? null : <ClientRouter />}
 		{/* EmDash puts its "Edit" button on the page with a script that runs once per load. After a swap the
 		    button is gone with the old page, so the script is run again for a signed-in editor. */}
-		<script is:inline>
-			var loaded = false;
-			document.addEventListener("astro:page-load", function () {
-				// The first time is the load itself, where EmDash's script has just run.
-				if (!loaded) return void (loaded = true);
-				if (document.getElementById("emdash-toolbar-bootstrap") || document.getElementById("emdash-toolbar")) return;
-				document.querySelectorAll("body script:not([src]):not([type])").forEach(function (old) {
-					if (old.textContent.indexOf("emdash-toolbar-bootstrap") < 0) return;
-					var fresh = document.createElement("script");
-					fresh.textContent = old.textContent;
-					old.replaceWith(fresh);
-				});
-			});
-		</script>
+		<script is:inline set:html={toolbarScript} />
 	</head>
 	<body class="flex min-h-dvh flex-col">
 		<EmDashBodyStart page={pageCtx} />
@@ -226,179 +236,7 @@ const marksJson = editing ? JSON.stringify(getMarkDefs(lang)).replace(/</g, "\\u
 					<script type="application/json" id="vl-marks" set:html={marksJson} />
 					<script type="application/json" id="vl-entries" set:html={entriesJson} />
 					<script type="application/json" id="vl-photos" set:html={photosJson} />
-					<script is:inline>
-						// Visitors get kept pages, and a kept page has no edit mode. So while editing, a link to another
-						// page of the site asks for it fresh ("?_edit"), and edit mode carries on there.
-						document.addEventListener(
-							"click",
-							function (event) {
-								var link = event.target && event.target.closest && event.target.closest("a[href]");
-								if (!link || link.origin !== location.origin || link.pathname.indexOf("/_emdash") === 0) return;
-								if (link.pathname === location.pathname && link.hash) return;
-								var to = new URL(link.href);
-								if (to.searchParams.has("_edit")) return;
-								to.searchParams.set("_edit", "1");
-								link.href = to.toString();
-							},
-							true,
-						);
-					</script>
-					<script is:inline>
-						// In edit mode, mark each text that comes from the dashboard so a click edits it in place.
-						(function () {
-							var data = document.getElementById("vl-marks");
-							if (!data) return;
-							var tidy = function (s) {
-								return s.replace(/\s+/g, " ").trim();
-							};
-							// Each text ends with an invisible mark: a number into this list, which names the entry and the
-							// field the text is saved in, and the words to expect (content/marks.ts).
-							var defs = JSON.parse(data.textContent || "[]");
-							var MARK = /\u2063([\u200B\u200C\u200D\u2060]+)\u2063/g;
-							var DIGIT = { "\u200B": 0, "\u200C": 1, "\u200D": 2, "\u2060": 3 };
-							function numberOf(run) {
-								var n = 0;
-								for (var i = 0; i < run.length; i++) n = n * 4 + DIGIT[run[i]];
-								return n;
-							}
-							// Dates, timetables and amounts cannot be typed over, but they carry the entry they come from
-							// (data-vl-edit="collection:slug:field"), so a click opens that entry in the dashboard.
-							var ids = JSON.parse((document.getElementById("vl-entries") || {}).textContent || "{}");
-							function markEntries() {
-								document.body.querySelectorAll("[data-vl-edit]:not([data-emdash-ref])").forEach(function (el) {
-									var part = (el.getAttribute("data-vl-edit") || "").split(":");
-									var id = (ids[part[0]] || {})[part[1]];
-									if (!id || !part[2]) return;
-									el.setAttribute("data-emdash-ref", JSON.stringify({ collection: part[0], id: id, field: part[2] }));
-								});
-							}
-							// A photo of the site is found by its address; a click offers to replace it.
-							var photos = JSON.parse((document.getElementById("vl-photos") || {}).textContent || "{}");
-							function markPhotos() {
-								document.querySelectorAll("main img:not([data-emdash-ref])").forEach(function (img) {
-									var id = photos[img.getAttribute("src") || ""];
-									if (id) img.setAttribute("data-emdash-ref", JSON.stringify({ collection: "photos", id: id, field: "image" }));
-								});
-							}
-							// A component that runs in the browser is left alone until it has started (Astro then drops
-							// `ssr`): it compares the page with its own copy of the texts, marks and all.
-							function waiting(el) {
-								return !!el.closest("astro-island[ssr]");
-							}
-							// A text is also written into links, labels and descriptions; the mark has no business there.
-							function cleanAttributes() {
-								document.querySelectorAll("a[href], img[alt], [aria-label], [title], [placeholder], meta[content]").forEach(function (el) {
-									if (waiting(el)) return;
-									["href", "alt", "aria-label", "title", "placeholder", "content"].forEach(function (name) {
-										var value = el.getAttribute(name);
-										if (value && value.indexOf("\u2063") >= 0) el.setAttribute(name, value.replace(MARK, ""));
-									});
-								});
-								if (document.title.indexOf("\u2063") >= 0) document.title = document.title.replace(MARK, "");
-							}
-							// Offers the element for editing, when it holds the marked text and nothing else.
-							function offer(el, def) {
-								if (!def || el.hasAttribute("data-emdash-ref")) return;
-								// Inside a timetable or an amount, a click opens that entry; its words are not edited one by one.
-								if (el.closest("[data-vl-edit]")) return;
-								// A bullet dot or an icon beside the text is fine; an element with its own text inside is not.
-								for (var i = 0; i < el.children.length; i++) {
-									if ((el.children[i].textContent || "").trim()) return;
-								}
-								// The page's own content and the footer. The top bar and the menus stay as they are, so
-								// an editor can still move between pages.
-								if (!el.closest("footer") && !el.closest("main")) return;
-								// The language switch names languages; it is not a text to edit.
-								if (el.closest("[role=group]")) return;
-								// The lists of page links, in the footer too, are labels from the code, not texts to edit.
-								if (el.closest("nav, [role=dialog], [role=tablist]")) return;
-								// Typing over the element saves all of its words. So it must show the text whole and alone:
-								// not cut short, not worded into a sentence with a number, not beside another text.
-								if (tidy(el.textContent || "") !== tidy(def.text)) return;
-								// EmDash edits in place only an element with nothing but text in it. Beside a dot or an icon,
-								// the words get a wrapper of their own to be that element.
-								if (el.children.length) {
-									var words = Array.prototype.filter.call(el.childNodes, function (node) {
-										return node.nodeType === 3 && node.data.trim();
-									});
-									if (words.length !== 1) return;
-									var wrapper = document.createElement("span");
-									el.replaceChild(wrapper, words[0]);
-									wrapper.appendChild(words[0]);
-									el = wrapper;
-								}
-								el.setAttribute("data-emdash-ref", JSON.stringify({ collection: def.collection, id: def.id, field: def.field }));
-								// An emptied text is left out of the page for visitors. In edit mode it is still there, empty,
-								// and says so, so it can be clicked and written again.
-								if (!tidy(el.textContent || "")) {
-									el.setAttribute("data-vl-empty", document.documentElement.lang === "en" ? "Empty: click to write" : "空欄:クリックして入力");
-								}
-							}
-							function mark() {
-								markEntries();
-								markPhotos();
-								cleanAttributes();
-								var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-								var marked = [];
-								while (walker.nextNode()) {
-									if (walker.currentNode.data.indexOf("\u2063") >= 0) marked.push(walker.currentNode);
-								}
-								// The marks an element's own words carry. One mark: one text, which may be offered.
-								var found = new Map();
-								marked.forEach(function (node) {
-									var el = node.parentElement;
-									if (!el || el.tagName === "SCRIPT" || el.tagName === "STYLE" || waiting(el)) return;
-									var numbers = found.get(el) || [];
-									node.data = node.data.replace(MARK, function (_, run) {
-										numbers.push(numberOf(run));
-										return "";
-									});
-									found.set(el, numbers);
-								});
-								found.forEach(function (numbers, el) {
-									if (numbers.length === 1) offer(el, defs[numbers[0]]);
-									numbers.forEach(function (n) {
-										if (defs[n]) shown.add(defs[n].collection + "/" + defs[n].id);
-									});
-								});
-								document.querySelectorAll("[data-emdash-ref]").forEach(function (el) {
-									try {
-										var ref = JSON.parse(el.getAttribute("data-emdash-ref") || "{}");
-										if (ref.collection && ref.id) shown.add(ref.collection + "/" + ref.id);
-									} catch (e) {}
-								});
-								offerPublish();
-							}
-							// The toolbar's Publish publishes every entry it is told has an unpublished edit. It is told
-							// only of the entries this page shows a text of, so publishing here leaves other pages' drafts
-							// alone. A hidden element is read when the toolbar starts; the event reaches it after that, for
-							// a text a component in the browser shows later.
-							var pending = JSON.parse((document.getElementById("vl-pending") || {}).textContent || "[]");
-							var shown = new Set();
-							var offered = new Set();
-							function offerPublish() {
-								pending.forEach(function (entry) {
-									var key = entry.collection + "/" + entry.id;
-									if (offered.has(key) || !shown.has(key)) return;
-									offered.add(key);
-									var ref = document.createElement("span");
-									ref.hidden = true;
-									ref.setAttribute(
-										"data-emdash-ref",
-										JSON.stringify({ collection: entry.collection, id: entry.id, status: "published", hasDraft: true }),
-									);
-									document.body.appendChild(ref);
-									document.dispatchEvent(new CustomEvent("emdash:content-changed", { detail: { collection: entry.collection, id: entry.id } }));
-								});
-							}
-							mark();
-							var timer;
-							new MutationObserver(function () {
-								clearTimeout(timer);
-								timer = setTimeout(mark, 300);
-							}).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["ssr"] });
-						})();
-					</script>
+					<script is:inline set:html={editScript} />
 				</>
 			) : null
 		}

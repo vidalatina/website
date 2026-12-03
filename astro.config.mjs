@@ -7,6 +7,7 @@ import { fieldKitPlugin } from "@emdash-cms/plugin-field-kit";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import emdash from "emdash/astro";
+import { entryPages, lists, publicPages } from "./src/site/routes.ts";
 
 // Cloudflare keeps each rendered page and serves it to visitors without running the site or reading the
 // database. EmDash clears the kept pages when something is published: it clears by the name of the list
@@ -17,20 +18,14 @@ import emdash from "emdash/astro";
 // waited up to a second when Cloudflare had to start the Worker for it. Pages that show today's date
 // run out at midnight (see `keepUntilMidnight`). "all" is ours, to clear everything by hand. A deploy
 // empties the store, so `bun run deploy` ends by asking for every page (scripts/fill-store.ts).
-const lists = [
-	"events",
-	"regular_nights",
-	"calendar_changes",
-	"prices",
-	"faq",
-	"news",
-	"photos",
-	"details",
-	...["home", "schedule", "lessons", "events", "rental", "about", "access", "first_time", "site"].map((page) => `page_${page}`),
-];
+// The pages and the lists are named in src/site/routes.ts.
 const kept = { maxAge: 86_400, swr: 86_400, tags: [...lists, "emdash:settings", "all"] };
-const pages = ["", "/schedule", "/lessons", "/events", "/events/[slug]", "/venue-hire", "/about", "/access", "/first-time", "/news", "/news/[slug]"];
-const routeRules = Object.fromEntries(pages.flatMap((page) => [[page || "/", kept], [`/en${page}`, kept]]));
+const pages = [...publicPages, ...entryPages].map((page) => (page === "/" ? "" : page));
+const routeRules = {
+	...Object.fromEntries(pages.flatMap((page) => [[page || "/", kept], [`/en${page}`, kept]])),
+	// The list of pages for search engines is built from the events and the posts: kept and cleared like a page.
+	"/sitemap.xml": kept,
+};
 
 export default defineConfig({
 	output: "server",

@@ -15,19 +15,11 @@ import * as prices from "@/data/prices";
 import { site, venues } from "@/data/site";
 import type { L10n, Lang, Photo } from "@/data/types";
 import { viewTexts } from "@/data/view-texts";
+import { formCollection, pageForms } from "@/site/routes";
 import { columnLabels, labelOf, pageRole } from "./labels";
 
-export const pages = [
-	"home",
-	"schedule",
-	"lessons",
-	"events",
-	"rental",
-	"about",
-	"access",
-	"first-time",
-	"site",
-] as const;
+/** The pages with a form, named in `src/site/routes.ts`. */
+export const pages = pageForms;
 export type Page = (typeof pages)[number];
 
 interface Leaf {
@@ -90,6 +82,8 @@ export interface PageForm {
 	/** The slug of the form's one entry, which is also where "View published" goes. */
 	slug: string;
 	label: string;
+	/** Its name in Japanese, as the site's menu has it: the "Page texts" list shows both. */
+	labelJa: string;
 	/**
 	 * The field an entry is titled by in the dashboard (its list, its breadcrumb): the page's own title, so the
 	 * English Schedule entry reads "Schedule", not the first price card's day.
@@ -176,16 +170,16 @@ const priceGroups: Record<string, string> = {
 	privateLessonPrices: "Private lessons, per person per hour",
 };
 
-const formNames: Record<Page, { slug: string; label: string }> = {
-	home: { slug: "home", label: "Home" },
-	schedule: { slug: "schedule", label: "Schedule" },
-	lessons: { slug: "lessons", label: "Lessons" },
-	events: { slug: "events", label: "Events page" },
-	rental: { slug: "venue-hire", label: "Venue hire" },
-	about: { slug: "about", label: "About" },
-	access: { slug: "access", label: "Access" },
-	"first-time": { slug: "first-time", label: "First time" },
-	site: { slug: "shared", label: "Shared texts" },
+const formNames: Record<Page, { slug: string; label: string; labelJa: string }> = {
+	home: { slug: "home", label: "Home", labelJa: "ホーム" },
+	schedule: { slug: "schedule", label: "Schedule", labelJa: "スケジュール" },
+	lessons: { slug: "lessons", label: "Lessons", labelJa: "レッスンと料金" },
+	events: { slug: "events", label: "Events page", labelJa: "イベント" },
+	rental: { slug: "venue-hire", label: "Venue hire", labelJa: "会場貸出" },
+	about: { slug: "about", label: "About", labelJa: "私たちについて" },
+	access: { slug: "access", label: "Access", labelJa: "アクセス・お問い合わせ" },
+	"first-time": { slug: "first-time", label: "First time", labelJa: "はじめての方へ" },
+	site: { slug: "shared", label: "Shared texts", labelJa: "共通の文章" },
 };
 
 // Names an entry table already uses for its own columns.
@@ -490,7 +484,7 @@ function build(): Registry {
 		for (const leaf of fields) if (!("columns" in leaf) && (rank(leaf) < 2 || alsoRequired.has(leaf.key))) leaf.required = true;
 		return {
 			page,
-			collection: `page_${page.replace(/-/g, "_")}`,
+			collection: formCollection(page),
 			...formNames[page],
 			titleField: title.field,
 			fields: fields

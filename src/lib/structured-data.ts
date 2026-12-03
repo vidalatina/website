@@ -22,7 +22,8 @@ const businessId = (origin: string) => `${origin}/#studio`;
 export function studioData(lang: Lang, origin: string) {
 	return {
 		"@context": "https://schema.org",
-		"@type": "LocalBusiness",
+		// A kind of local business: a place people go out to, which the studio is on every night it opens.
+		"@type": "EntertainmentBusiness",
 		"@id": businessId(origin),
 		name: site.name,
 		alternateName: site.fullName,
@@ -35,8 +36,8 @@ export function studioData(lang: Lang, origin: string) {
 		address: { "@type": "PostalAddress", ...postal[lang], postalCode: "550-0012", addressCountry: "JP" },
 		...(geo ? { geo: { "@type": "GeoCoordinates", latitude: Number(geo[1]), longitude: Number(geo[2]) } } : {}),
 		hasMap: site.mapUrl,
-		// The evenings it opens; the hours differ by night and are on the schedule page.
-		openingHours: "Tu,We,Th,Fr,Sa",
+		// No opening hours: they differ by night, and days without times are not a value search engines read.
+		// The schedule page has them.
 		sameAs: [site.instagram.url, site.facebook.url, site.youtube.url],
 	};
 }
@@ -93,6 +94,20 @@ export function questionData(items: { question: string; answer: string }[]) {
 			"@type": "Question",
 			name: item.question,
 			acceptedAnswer: { "@type": "Answer", text: item.answer },
+		})),
+	};
+}
+
+/** The way down to a page from the home page, as a search result shows it above the page's title. */
+export function crumbData(lang: Lang, origin: string, trail: { name: string; path: string }[]) {
+	return {
+		"@context": "https://schema.org",
+		"@type": "BreadcrumbList",
+		itemListElement: trail.map((crumb, index) => ({
+			"@type": "ListItem",
+			position: index + 1,
+			name: crumb.name,
+			item: `${origin}${href(crumb.path, lang)}`,
 		})),
 	};
 }

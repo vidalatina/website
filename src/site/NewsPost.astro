@@ -8,7 +8,7 @@ import { site } from "@/data/site";
 import type { Lang } from "@/data/types";
 import { viewTexts } from "@/data/view-texts";
 import { href } from "@/lib/format";
-import { coverOf, dateOf } from "@/lib/news";
+import { coverOf, dateOf, newsAddresses } from "@/lib/news";
 import Site from "@/layouts/Site.astro";
 import NotFound from "@/site/NotFound.astro";
 
@@ -24,7 +24,7 @@ const { lang, slug, entry, isPreview } = Astro.props;
 const str = viewTexts.news[lang];
 
 const post = entry?.data as
-	| { title: string; summary?: string | null; body?: unknown; cover?: Parameters<typeof coverOf>[0]["cover"]; publishedAt?: Date | null; updatedAt?: Date | null; date?: Date | string | null; locale?: string }
+	| { id?: string; title: string; summary?: string | null; body?: unknown; cover?: Parameters<typeof coverOf>[0]["cover"]; publishedAt?: Date | null; updatedAt?: Date | null; date?: Date | string | null; locale?: string }
 	| undefined;
 const cover = post ? coverOf({ cover: post.cover, title: post.title }) : undefined;
 const date = post ? dateOf(post) : undefined;
@@ -38,12 +38,15 @@ const accounts = {
 	youtubeUrl: site.youtube.url,
 };
 const written: Lang = post?.locale === "en" ? "en" : post?.locale === "ja" ? "ja" : lang;
+// Where the post lives in each language it is written in. A draft has no address to tell anyone of.
+const addresses = post?.id && !isPreview ? await newsAddresses(post.id) : {};
+const languages = Object.keys(addresses).length ? addresses : undefined;
 const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 ---
 
 {
 	entry && post ? (
-		<Site lang={lang} path={`/news/${slug}`} title={post.title} description={post.summary ?? undefined} image={cover?.src} article={article}>
+		<Site lang={lang} path={`/news/${slug}`} title={post.title} description={post.summary ?? undefined} image={cover?.src} article={article} languages={languages}>
 			{isPreview ? (
 				<p role="status" class="bg-cream text-background px-5 py-3 text-center text-sm font-medium">
 					{str.preview}
@@ -63,7 +66,7 @@ const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 				{cover ? (
 					<img
 						src={cover.src}
-						{...sizedPhotoAttrs(cover.src, "(min-width: 840px) 800px, 100vw")}
+						{...sizedPhotoAttrs(cover.src, "(min-width: 840px) 800px, 100vw", cover.width)}
 						width={cover.width}
 						height={cover.height}
 						alt={cover.alt}

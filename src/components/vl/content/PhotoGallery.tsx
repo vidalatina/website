@@ -144,7 +144,7 @@ export function PhotoGallery({ lang, photos, title, id, limit = 12, morph = true
 												<img
 													ref={imageRef}
 													src={p.src}
-													{...sizedPhoto(p.src, "(min-width: 1060px) 250px, (min-width: 1024px) 25vw, 33vw")}
+													{...sizedPhoto(p.src, "(min-width: 1060px) 250px, (min-width: 1024px) 25vw, 33vw", p.width)}
 													width={p.width}
 													height={p.height}
 													alt={p.alt[lang]}

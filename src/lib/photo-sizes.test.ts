@@ -1,0 +1,29 @@
+import { expect, test } from "vitest";
+import { sizedPhoto, sizedPhotoAttrs } from "./photo-sizes";
+
+const upload = "/_emdash/api/media/file/01HXK5MZSN.jpg";
+
+test("one of the site's own pictures gets the copies made at build time", () => {
+	const { srcSet, sizes } = sizedPhoto("/photos/hero-painting.jpg", "50vw");
+	expect(srcSet).toContain("/sized/photos/hero-painting-480.webp 480w");
+	expect(sizes).toBe("50vw");
+});
+
+test("an uploaded picture gets copies from the image endpoint, none larger than itself, and itself last", () => {
+	const { srcSet, sizes } = sizedPhoto(upload, "100vw", 1400);
+	expect(srcSet?.split(", ")).toEqual([
+		"/_image?href=%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01HXK5MZSN.jpg&w=480&f=webp 480w",
+		"/_image?href=%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01HXK5MZSN.jpg&w=800&f=webp 800w",
+		"/_image?href=%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01HXK5MZSN.jpg&w=1200&f=webp 1200w",
+		`${upload} 1400w`,
+	]);
+	expect(sizes).toBe("100vw");
+	expect(sizedPhotoAttrs(upload, "100vw", 1400).srcset).toBe(srcSet);
+});
+
+test("a small upload, one of unknown width and a picture from elsewhere load from their address alone", () => {
+	expect(sizedPhoto(upload, "100vw", 400)).toEqual({});
+	expect(sizedPhoto(upload)).toEqual({});
+	expect(sizedPhoto("https://example.com/a.jpg", "100vw", 2000)).toEqual({});
+	expect(sizedPhoto(undefined)).toEqual({});
+});

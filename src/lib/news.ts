@@ -1,6 +1,7 @@
-import { getEmDashCollection } from "emdash";
+import { getEmDashCollection, getTranslations } from "emdash";
 import type { Lang } from "@/data/types";
 import { imageSrc } from "@/lib/event-records";
+import { href } from "@/lib/format";
 
 export interface NewsItem {
 	slug: string;
@@ -86,4 +87,22 @@ export async function loadNews(lang: Lang, limit = 50): Promise<NewsItem[]> {
 		// A site without the News list yet simply has no posts.
 		return [];
 	}
+}
+
+/**
+ * The address of a post in each language it is published in. A post written in one language only is shown
+ * on both sites, but it is one text: search engines are given the address in its own language. A
+ * translation can have an address of its own, so the other language is looked up, not assumed.
+ */
+export async function newsAddresses(id: string): Promise<Partial<Record<Lang, string>>> {
+	const found: Partial<Record<Lang, string>> = {};
+	try {
+		const { translations } = await getTranslations("news", id);
+		for (const { locale, slug, status } of translations) {
+			if ((locale === "ja" || locale === "en") && slug && status === "published") found[locale] = href(`/news/${slug}`, locale);
+		}
+	} catch {
+		// Without the answer the page names itself, as any other page does.
+	}
+	return found;
 }

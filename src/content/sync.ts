@@ -6,6 +6,7 @@ import { faq, type FaqGroup, type FaqItem } from "@/data/faq";
 import { type CalendarChange, changeKinds, priceGroupNames, type RegularNight, weekdays } from "@/data/schedule";
 import type { L10n, Lang, VLEvent } from "@/data/types";
 import { bookings, danceStyles, imageSrc, oneOf, osakaDay, toSlots, venues } from "@/lib/event-records";
+import { syncedLists } from "@/site/routes";
 import { refreshContact } from "@/site/shared";
 
 type Row = Record<string, unknown> & { slug: string | null; locale: string; translationGroup: string };
@@ -409,23 +410,26 @@ function toRegularNights(list: Row[]): RegularNight[] {
 	});
 }
 
-/** The dashboard lists the pages read, in the order `load()` takes them apart. */
-const tables = () => [
-	"prices",
-	"details",
-	"faq",
-	"calendar_changes",
-	"events",
-	"regular_nights",
-	"photos",
-	...registry.forms.map((form) => form.collection),
-];
+/** The dashboard lists the pages read (named in src/site/routes.ts), then each page's form. */
+const tables = (): string[] => [...syncedLists, ...registry.forms.map((form) => form.collection)];
 
 async function load(drafts: boolean) {
-	const [prices, details, questions, changes, events, regular, photos, ...formRows] = await rowsOfAll(
+	const names = tables();
+	const answers = await rowsOfAll(
 		// Events are read by their own loader; here they only name what can be clicked.
-		tables().map((collection) => ({ collection, drafts: drafts && collection !== "events" })),
+		names.map((collection) => ({ collection, drafts: drafts && collection !== "events" })),
 	);
+	const found = new Map(names.map((name, index) => [name, answers[index] ?? []]));
+	const listed = (name: (typeof syncedLists)[number]) => found.get(name) ?? [];
+	const [prices, details, questions, changes, events, regular, photos] = [
+		listed("prices"),
+		listed("details"),
+		listed("faq"),
+		listed("calendar_changes"),
+		listed("events"),
+		listed("regular_nights"),
+		listed("photos"),
+	];
 	const saved: SavedContent = { texts: {}, lists: {}, prices: {}, details: {}, photos: {} };
 	const photoIds: Record<string, string> = {};
 	for (const main of entries(photos ?? [])) {
@@ -439,8 +443,8 @@ async function load(drafts: boolean) {
 	}
 	// A page's form is one entry per language: each of its fields is a text or a list of that page.
 	const pageRows: Record<string, Row[]> = {};
-	registry.forms.forEach((form, index) => {
-		const list = formRows[index] ?? [];
+	registry.forms.forEach((form) => {
+		const list = found.get(form.collection) ?? [];
 		pageRows[form.collection] = list;
 		const ja = list.find((row) => row.locale === "ja");
 		const en = list.find((row) => row.locale === "en");

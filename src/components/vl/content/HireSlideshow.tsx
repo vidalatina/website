@@ -125,7 +125,7 @@ export function HireSlideshow({ lang, photos, label, className, viewTransition =
 												morphRef(node);
 											}}
 											src={photo.src}
-											{...sizedPhoto(photo.src, "(min-width: 1060px) 1020px, 100vw")}
+											{...sizedPhoto(photo.src, "(min-width: 1060px) 1020px, 100vw", photo.width)}
 											width={photo.width}
 											height={photo.height}
 											alt={photo.alt[lang]}
