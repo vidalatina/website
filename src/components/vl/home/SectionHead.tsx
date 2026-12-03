@@ -16,8 +16,6 @@ export function SectionHead({
 	lang?: Lang;
 	className?: string;
 }) {
-	// An emptied heading is left out, with its gold rule.
-	if (!title) return null;
 	return (
 		<div className={cn("mb-5 flex flex-col items-start after:mt-3 after:block after:h-[3px] after:w-14 after:rounded-[2px] after:bg-gold", className)}>
 			<h2 id={id} className="font-display text-wine dark:text-gold-soft m-0 text-[clamp(23px,5vw,30px)] leading-[1.35]">

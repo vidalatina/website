@@ -8,10 +8,7 @@
  * Edit `replaced`, `fields` and `added` below for each change, then run it once per site. They are empty
  * while every site was set up from the wording now in the code.
  */
-import { readFileSync } from "node:fs";
-import { homedir } from "node:os";
-import { join } from "node:path";
-import { EmDashClient } from "emdash/client";
+import { siteClient } from "./site-client";
 
 /**
  * Old wording to new wording, in either language, wherever it is saved: a field of a list
@@ -40,14 +37,7 @@ const added: { collection: string; field: string; row: Record<string, string> }[
 const collections = ["prices", "faq", "page_home", "page_schedule", "page_lessons", "page_events", "page_rental", "page_about", "page_access", "page_first_time", "page_site"];
 
 const origin = new URL(process.argv[2] ?? "").origin;
-function client() {
-	if (/^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(origin)) return new EmDashClient({ baseUrl: origin, devBypass: true });
-	const store = JSON.parse(readFileSync(join(homedir(), ".config", "emdash", "auth.json"), "utf8")) as Record<string, { accessToken: string; refreshToken?: string }>;
-	const saved = store[origin];
-	if (!saved) throw new Error(`Not signed in to ${origin}. Run: bunx emdash login --url ${origin}`);
-	return new EmDashClient({ baseUrl: origin, token: saved.accessToken, refreshToken: saved.refreshToken });
-}
-const api = client();
+const api = siteClient(origin);
 
 /** A small site on a free plan fails a request now and then; the same request passes a moment later. */
 async function patiently<T>(run: () => Promise<T>): Promise<T> {

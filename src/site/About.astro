@@ -114,8 +114,8 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 				<h2 id="visit-title" class="font-display m-0 text-[21px] leading-[1.45]">{text.ctaTitle}</h2>
 				<p class="mt-1">{text.ctaBody}</p>
 				<div class="mt-4 flex flex-wrap gap-3">
-					<a href={href("/schedule", lang)} class={button}>{text.ctaPrimary}</a>
-					<a href={href("/access", lang)} class={ghostButton}>{text.ctaSecondary}</a>
+					{text.ctaPrimary && <a href={href("/schedule", lang)} class={button}>{text.ctaPrimary}</a>}
+					{text.ctaSecondary && <a href={href("/access", lang)} class={ghostButton}>{text.ctaSecondary}</a>}
 				</div>
 			</div>
 		</div>

@@ -149,7 +149,7 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 						}
 					</ol>
 					<div class="mt-4 flex flex-wrap gap-3">
-						<a href={site.mapUrl} target="_blank" rel="noreferrer" class={button}>{mapText.openInMaps}</a>
+						{mapText.openInMaps && <a href={site.mapUrl} target="_blank" rel="noreferrer" class={button}>{mapText.openInMaps}</a>}
 					</div>
 				</div>
 				<div class="border-gold bg-muted min-h-[20rem] overflow-hidden rounded-[10px] border-[1.5px]">
@@ -171,8 +171,8 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 				<h2 id="cta-title" class="font-display m-0 text-[21px] leading-[1.45]">{str.ctaTitle}</h2>
 				<p class="mt-1 mb-0">{str.ctaBody}</p>
 				<div class="mt-4 flex flex-wrap gap-3">
-					<a href={h("/schedule")} class={button}>{str.ctaPrimary}</a>
-					<a href={site.instagram.dmUrl} rel="noopener" class={ghostButton}>{str.ctaSecondary}</a>
+					{str.ctaPrimary && <a href={h("/schedule")} class={button}>{str.ctaPrimary}</a>}
+					{str.ctaSecondary && <a href={site.instagram.dmUrl} rel="noopener" class={ghostButton}>{str.ctaSecondary}</a>}
 				</div>
 			</div>
 		</div>

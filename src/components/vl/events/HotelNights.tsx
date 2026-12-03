@@ -58,7 +58,7 @@ export function HotelNights({ items, lang, contact, className }: HotelNightsProp
 						</p>
 					) : null}
 					<h3 className="font-display m-0 mb-1.5 text-xl leading-[1.45]">
-						{item.href ? (
+						{item.href && t(item.title, lang) ? (
 							<a href={item.href} className={titleLink}>
 								{t(item.title, lang)}
 							</a>
@@ -114,11 +114,13 @@ export function HotelNights({ items, lang, contact, className }: HotelNightsProp
 						{item.note ? <p className="my-1.5 text-[14.5px]">{t(item.note, lang)}</p> : null}
 						<p className="text-muted-foreground my-1.5 text-[14.5px]">{item.closed ? t(item.closed, lang) : str.hotelClosed}</p>
 						<p className="mt-2 mb-0 flex flex-wrap gap-x-4 gap-y-1 text-[14.5px]">
-							<a href={item.venue.mapUrl} target="_blank" rel="noopener noreferrer" className={inlineLink}>
-								{str.map}
-								<span className="sr-only"> ({t(item.venue.name, lang)})</span>
-							</a>
-							{item.href ? (
+							{str.map ? (
+								<a href={item.venue.mapUrl} target="_blank" rel="noopener noreferrer" className={inlineLink}>
+									{str.map}
+									<span className="sr-only"> ({t(item.venue.name, lang)})</span>
+								</a>
+							) : null}
+							{item.href && str.nextDetails ? (
 								<a href={item.href} className={inlineLink}>
 									{str.nextDetails}
 									<span className="sr-only"> ({t(item.title, lang)})</span>

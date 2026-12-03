@@ -117,9 +117,11 @@ export function NewsBoard({ lang, posts, texts }: { lang: Lang; posts: BoardPost
 							{filter ? (
 								<div className="bg-muted border-gold mb-[18px] flex flex-wrap items-center justify-between gap-x-3.5 gap-y-2.5 rounded-lg border-[1.5px] border-dashed px-4 py-3">
 									<p className="m-0 font-black">{filterText}</p>
-									<button type="button" onClick={() => apply(undefined)} className={cn(ghostButton, "min-h-11 px-5 lift-2 text-[14.5px]")}>
-										{texts.showAll}
-									</button>
+									{texts.showAll ? (
+										<button type="button" onClick={() => apply(undefined)} className={cn(ghostButton, "min-h-11 px-5 lift-2 text-[14.5px]")}>
+											{texts.showAll}
+										</button>
+									) : null}
 								</div>
 							) : null}
 						</div>
@@ -225,9 +227,11 @@ export function NewsBoard({ lang, posts, texts }: { lang: Lang; posts: BoardPost
 										focus,
 									)}
 								/>
-								<Button type="submit" className={cn(button, "flex-none")}>
-									{texts.search}
-								</Button>
+								{texts.search ? (
+									<Button type="submit" className={cn(button, "flex-none")}>
+										{texts.search}
+									</Button>
+								) : null}
 							</form>
 						</section>
 					</aside>
@@ -289,14 +293,16 @@ function PostCard({ post, lang, readMore, category }: { post: BoardPost; lang: L
 					</p>
 				) : null}
 				{post.summary ? <p className="mt-2.5 mb-0">{post.summary}</p> : null}
-				<a
-					href={post.href}
-					lang={lang}
-					className={cn(button, "mt-4 self-end px-6 lift-2.5 text-[14.5px] max-[640px]:self-stretch")}
-				>
-					{readMore}
-					<span className="sr-only">: {post.title}</span>
-				</a>
+				{readMore ? (
+					<a
+						href={post.href}
+						lang={lang}
+						className={cn(button, "mt-4 self-end px-6 lift-2.5 text-[14.5px] max-[640px]:self-stretch")}
+					>
+						{readMore}
+						<span className="sr-only">: {post.title}</span>
+					</a>
+				) : null}
 			</div>
 		</article>
 	);

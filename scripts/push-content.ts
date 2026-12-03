@@ -23,10 +23,8 @@
  *
  * which adds and publishes every starting entry a list is missing, also one an editor removed on purpose.
  */
-import { readFileSync, writeFileSync } from "node:fs";
-import { homedir } from "node:os";
-import { join } from "node:path";
-import { EmDashClient } from "emdash/client";
+import { readFileSync } from "node:fs";
+import { siteClient } from "./site-client";
 
 const url = process.argv[2];
 if (!url) throw new Error("Give the site's address, such as http://localhost:4321");
@@ -57,23 +55,6 @@ const seed = JSON.parse(readFileSync(new URL("../seed/seed.json", import.meta.ur
 	content: Record<string, SeedEntry[]>;
 };
 
-function client() {
-	if (/^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(origin)) return new EmDashClient({ baseUrl: origin, devBypass: true });
-	const path = join(homedir(), ".config", "emdash", "auth.json");
-	const store = JSON.parse(readFileSync(path, "utf8")) as Record<string, { accessToken: string; refreshToken?: string; expiresAt?: string }>;
-	const saved = store[origin];
-	if (!saved) throw new Error(`Not signed in to ${origin}. Run: bunx emdash login --url ${origin}`);
-	return new EmDashClient({
-		baseUrl: origin,
-		token: saved.accessToken,
-		refreshToken: saved.refreshToken,
-		// Keep the CLI's stored sign-in current, so its next command does not start from an expired token.
-		onTokenRefresh: (accessToken, expiresIn) => {
-			store[origin] = { ...saved, accessToken, expiresAt: new Date(Date.now() + expiresIn * 1000).toISOString() };
-			writeFileSync(path, JSON.stringify(store, null, "\t"), { mode: 0o600 });
-		},
-	});
-}
 
 /** A value as JSON with its keys in order, to compare settings the site may hand back in another order. */
 const stable = (value: unknown): string =>
@@ -81,7 +62,7 @@ const stable = (value: unknown): string =>
 		inner && typeof inner === "object" && !Array.isArray(inner) ? Object.fromEntries(Object.entries(inner).sort(([a], [b]) => a.localeCompare(b))) : inner,
 	);
 
-const api = client();
+const api = siteClient(origin);
 // The typed methods cover creating; setting a form's title and date fields needs the plain request.
 const request = (method: string, path: string, body?: unknown) =>
 	(api as unknown as { request: (method: string, path: string, body?: unknown) => Promise<unknown> }).request(method, path, body);

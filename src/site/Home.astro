@@ -232,7 +232,7 @@ const inlineLink =
 				today={today}
 			/>
 			<div class="mt-4 flex flex-wrap gap-3">
-				<a href={h("/schedule")} class={ghostButton}>{str.schedulePage}</a>
+				{str.schedulePage && <a href={h("/schedule")} class={ghostButton}>{str.schedulePage}</a>}
 			</div>
 			{
 				calendars.length ? (
@@ -267,7 +267,7 @@ const inlineLink =
 				)
 			}
 			<div class="mt-4 flex flex-wrap gap-3">
-				<a href={h("/events")} class={button}>{str.allEvents}</a>
+				{str.allEvents && <a href={h("/events")} class={button}>{str.allEvents}</a>}
 			</div>
 		</div>
 	</section>
@@ -290,7 +290,7 @@ const inlineLink =
 						))}
 					</ul>
 					<div class="mt-4 flex flex-wrap gap-3">
-						<a href={h("/news")} class={button}>{newsText.all}</a>
+						{newsText.all && <a href={h("/news")} class={button}>{newsText.all}</a>}
 					</div>
 				</div>
 			</section>
@@ -304,7 +304,7 @@ const inlineLink =
 				<p class="font-display m-0 text-[21px] leading-[1.45]">{t(copy.home.hero.headline, lang)}</p>
 				<p class="mt-2.5">{t(copy.home.hero.lead, lang)}</p>
 				<div class="mt-4 flex flex-wrap gap-3">
-					<a href={h("/lessons")} class={button}>{str.lessonsLink}</a>
+					{str.lessonsLink && <a href={h("/lessons")} class={button}>{str.lessonsLink}</a>}
 				</div>
 			</div>
 			<div class="border-border relative overflow-hidden rounded-lg border shadow-(--shadow-card)">
@@ -334,7 +334,7 @@ const inlineLink =
 					}
 				</ol>
 				<div class="mt-4 flex flex-wrap gap-3">
-					<a href={h(firstTime.path)} class={button}>{str.firstLink}</a>
+					{str.firstLink && <a href={h(firstTime.path)} class={button}>{str.firstLink}</a>}
 				</div>
 			</div>
 		</div>
@@ -386,7 +386,7 @@ const inlineLink =
 					</ul>
 					{hireRates.notes[0] ? <p class="text-muted-foreground m-0 text-sm">{t(hireRates.notes[0], lang)}</p> : null}
 					<div class="mt-4 flex flex-wrap gap-3">
-						<a href={h("/venue-hire")} class={goldButton}>{str.hireLink}</a>
+						{str.hireLink && <a href={h("/venue-hire")} class={goldButton}>{str.hireLink}</a>}
 					</div>
 				</div>
 			</div>
@@ -456,7 +456,7 @@ const inlineLink =
 					<p class="mt-0">{t(copy.home.about.body, lang)}</p>
 					<p class="text-muted-foreground text-sm">{str.press}</p>
 					<div class="mt-4 flex flex-wrap gap-3">
-						<a href={h("/about")} class={ghostButton}>{str.aboutLink}</a>
+						{str.aboutLink && <a href={h("/about")} class={ghostButton}>{str.aboutLink}</a>}
 					</div>
 				</div>
 			</div>
@@ -505,7 +505,7 @@ const inlineLink =
 						<span>{evStr.email}</span>: <a href={`mailto:${site.email}`} class:list={[inlineLink, "break-all"]}>{site.email}</a>
 					</p>
 					<p class="my-1.5">
-						<a href={site.instagram.dmUrl} rel="noopener" class={inlineLink}>{str.messageUs}</a>
+						{str.messageUs && <a href={site.instagram.dmUrl} rel="noopener" class={inlineLink}>{str.messageUs}</a>}
 					</p>
 					<SocialLinks
 						lang={lang}
@@ -518,7 +518,7 @@ const inlineLink =
 						}}
 					/>
 					<div class="mt-5 flex flex-wrap gap-3">
-						<a href={h("/access")} class={button}>{str.howToGet}</a>
+						{str.howToGet && <a href={h("/access")} class={button}>{str.howToGet}</a>}
 					</div>
 				</div>
 			</div>
