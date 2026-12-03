@@ -5,9 +5,15 @@
  * the picture is wasted: none is asked for, and an address that is not a picture of the site gets none.
  */
 import fc from "fast-check";
-import { describe, test } from "vitest";
-import sizes from "@/data/photo-sizes.json";
+import { beforeAll, describe, test, vi } from "vitest";
+import dimensions from "@/data/photo-dimensions.json";
 import { sizedPhoto } from "@/lib/photo-sizes";
+
+// As built for the live site: `astro dev` (and so a test) offers the site's pictures no copies.
+beforeAll(() => {
+	vi.stubEnv("DEV", false);
+	return () => vi.unstubAllEnvs();
+});
 
 const widthsOf = (srcSet: string) => srcSet.split(", ").map((part) => Number(/ (\d+)w$/.exec(part)?.[1]));
 
@@ -30,19 +36,20 @@ describe("sizedPhoto", () => {
 	});
 
 	test("an address that is neither the site's picture nor an upload gets no copies", () => {
-		const known = new Set(Object.keys(sizes));
+		const known = new Set(Object.keys(dimensions));
 		fc.assert(
 			fc.property(fc.webUrl(), fc.integer({ min: 1, max: 6000 }), (src, width) => known.has(src) || sizedPhoto(src, "100vw", width).srcSet === undefined),
 		);
 	});
 
-	test("the site's own pictures list each copy once, narrowest first", () => {
+	test("the site's own pictures list each copy once, narrowest first, the picture's own width last", () => {
+		const measured = dimensions as Record<string, number[]>;
 		fc.assert(
-			fc.property(fc.constantFrom(...Object.keys(sizes)), (src) => {
+			fc.property(fc.constantFrom(...Object.keys(measured)), (src) => {
 				const { srcSet } = sizedPhoto(src);
-				if (!srcSet) return (sizes as Record<string, number[]>)[src]?.length === 0;
+				if (!srcSet) return false;
 				const widths = widthsOf(srcSet);
-				return widths.every((w, i) => i === 0 || w > (widths[i - 1] ?? 0));
+				return widths.at(-1) === measured[src]?.[0] && widths.every((w, i) => i === 0 || w > (widths[i - 1] ?? 0));
 			}),
 		);
 	});

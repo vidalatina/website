@@ -9,8 +9,8 @@
     "seed": "seed/seed.json"
   },
   "scripts": {
-    "dev": "bun scripts/measure-photos.ts && astro dev",
-    "build": "bun scripts/measure-photos.ts && astro build",
+    "dev": "astro dev",
+    "build": "astro build",
     "preview": "astro preview",
     "deploy": "bun run build && bun run deploy:live",
     "deploy:live": "emdash migrate --wrangler-config wrangler.jsonc --expected-target-fingerprint 5f64959cfd8b0ad0f11568d39a1f4dd48976062937175e849141c771167aca87 && wrangler deploy && bun scripts/fill-store.ts https://vidalatinajapan.com",

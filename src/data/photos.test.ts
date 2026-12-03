@@ -18,6 +18,14 @@ describe("the sizes of the site's pictures", () => {
 		},
 	);
 
+	// scripts/measure-photos.ts writes photo-dimensions.json; run it after adding, replacing or removing a picture.
+	it("lists every picture in public/photos and public/flyers, and no other", () => {
+		const inPublic = Object.keys(import.meta.glob("/public/{photos,flyers}/*.{jpg,jpeg,JPG,JPEG}")).map((path) =>
+			path.replace(/^\/public/, ""),
+		);
+		expect(Object.keys(files).sort(), "run: bun scripts/measure-photos.ts").toEqual(inPublic.sort());
+	});
+
 	it("finds a picture's size by its address, for one saved without a size", () => {
 		expect(sizeOf("/photos/anniversary-party.jpg")).toEqual({ width: 1279, height: 1600 });
 		expect(sizeOf("/_emdash/api/media/file/upload.jpg")).toBeUndefined();
