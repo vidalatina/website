@@ -8,6 +8,7 @@
 @source "../pages";
 @source "../layouts/Site.astro";
 @source "../components/vl/home/styles.ts";
+@source "../components/ui/button-variants.ts";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 /* The fonts are in fonts.css, which the layout loads without holding up a first visit. */

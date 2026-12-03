@@ -1,6 +1,6 @@
 import { CopyIcon, MailIcon, PhoneIcon } from "lucide-react";
 import { type Ref, useState } from "react";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
 import type { Lang } from "@/data/types";
 import { cn } from "@/lib/utils";
 import { mailtoHref } from "./compose";
