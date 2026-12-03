@@ -119,8 +119,8 @@ test("each trackpad swipe turns exactly one photo, round the ends too, even one 
 	const screen = await render(<HireSlideshow viewTransition={false} lang="en" photos={twelve} label="Photos of the room" />);
 	const counter = counterOf(screen.container);
 	const viewport = screen.container.querySelector("[data-slot=carousel-viewport]") as Element;
-	// Each swipe takes about two seconds, so start near the end rather than walking all twelve: four swipes in a
-	// row still cross from the last photo to the first, and one back crosses it the other way.
+	// Start near the end rather than walking all twelve: four swipes in a row still cross from the last photo to
+	// the first, and two back cross it the other way.
 	await screen.getByRole("tab", { name: "10 of 12" }).click();
 	await expect.poll(counter).toBe("10 / 12");
 	await new Promise((r) => setTimeout(r, PAUSE_MS));

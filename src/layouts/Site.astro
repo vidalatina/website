@@ -142,7 +142,7 @@ const marksJson = editing ? JSON.stringify(getMarkDefs(lang)).replace(/</g, "\\u
 			rel="stylesheet"
 			href={fontsHref}
 			media="print"
-			onload="this.media='all';try{localStorage.setItem('vl-fonts',this.getAttribute('href'))}catch(e){}"
+			onload="this.setAttribute('media','all');try{localStorage.setItem('vl-fonts',this.getAttribute('href'))}catch(e){}"
 		/>
 		<script is:inline>
 			(function () {
