@@ -1,6 +1,8 @@
 import { defineMiddleware } from "astro:middleware";
+import { isEditing } from "@/content/editing";
 import { stripMarks } from "@/content/marks";
 import { syncContent } from "@/content/sync";
+import { turns } from "@/content/turns";
 
 const unavailable = {
 	ja: { title: "ただいま表示できません", body: "少し時間をおいて、もう一度お試しください。" },
@@ -22,39 +24,43 @@ export const onRequest = defineMiddleware(async (context, next) => {
 	const isPage = context.request.method === "GET" && !path.startsWith("/_") && !/\.[a-z0-9]+$/i.test(path);
 	if (!isPage) return next();
 
-	const editing = !!context.locals.user && context.cookies.get("emdash-edit-mode")?.value === "true";
-	if (!editing) {
-		// Without the dashboard the page shows the wording in the code. That is fine to show, not to keep.
-		if (!(await syncContent())) context.cache?.set(false);
-		const response = await next();
-		if (response.status !== 200 || !response.headers.get("content-type")?.includes("text/html")) return response;
-		// Cloudflare keeps a rendered page for visitors (see `routeRules` in astro.config.mjs). A page whose
-		// rendering failed part way, say because the database refused a read, arrives cut off with status 200.
-		// It is read to the end here, so that such a page is neither kept nor shown.
-		let html = "";
-		try {
-			html = await response.text();
-		} catch (error) {
-			console.error("The page could not be rendered to the end.", error);
-		}
-		if (!html.trimEnd().endsWith("</html>")) {
-			context.cache?.set(false);
-			return unavailablePage(path === "/en" || path.startsWith("/en/") ? "en" : "ja");
-		}
-		// The content is shared by all requests, so a page rendered while an editor's page was being rendered
-		// could carry that page's marks (see marks.ts). They draw nothing, but they are not for visitors.
-		return new Response(stripMarks(html), response);
+	if (!isEditing(context)) {
+		// With the other visitors' pages, never while an editor's page has the drafts in the content (turns.ts).
+		return turns.together(async () => {
+			// Without the dashboard the page shows the wording in the code. That is fine to show, not to keep.
+			if (!(await syncContent())) context.cache?.set(false);
+			const response = await next();
+			if (response.status !== 200 || !response.headers.get("content-type")?.includes("text/html")) return response;
+			// Cloudflare keeps a rendered page for visitors (see `routeRules` in astro.config.mjs). A page whose
+			// rendering failed part way, say because the database refused a read, arrives cut off with status 200.
+			// It is read to the end here, so that such a page is neither kept nor shown.
+			let html = "";
+			try {
+				html = await response.text();
+			} catch (error) {
+				console.error("The page could not be rendered to the end.", error);
+			}
+			if (!html.trimEnd().endsWith("</html>")) {
+				context.cache?.set(false);
+				return unavailablePage(path === "/en" || path.startsWith("/en/") ? "en" : "ja");
+			}
+			// An editor's page has a mark at the end of every text (see marks.ts). The turns keep them out of a
+			// visitor's page; should one get through all the same, it draws nothing, but it is not for visitors.
+			return new Response(stripMarks(html), response);
+		});
 	}
 
 	// An editor in edit mode also sees edits that are not published yet. The content is shared by all
-	// requests, so the page is rendered to the end and the published content is put back straight after.
-	// EmDash keeps a page rendered for a signed-in editor out of the pages Cloudflare keeps.
-	await syncContent({ drafts: true });
-	try {
-		const response = await next();
-		const body = await response.arrayBuffer();
-		return new Response(body, response);
-	} finally {
-		await syncContent({ restore: true });
-	}
+	// requests, so the page is rendered alone and to the end, and the published content is put back
+	// straight after. EmDash keeps a page rendered for a signed-in editor out of the pages Cloudflare keeps.
+	return turns.alone(async () => {
+		await syncContent({ drafts: true });
+		try {
+			const response = await next();
+			const body = await response.arrayBuffer();
+			return new Response(body, response);
+		} finally {
+			await syncContent({ restore: true });
+		}
+	});
 });
