@@ -36,6 +36,21 @@ export default defineConfig({
 	adapter: cloudflare(),
 	cache: { provider: cacheCloudflare() },
 	routeRules,
+	// The old site (vidalatinajapan.com before the move) was plain .html files, and search engines and other
+	// sites still link to them. Each one moves for good to the page that took its place. Its press page and
+	// links page have no page of their own here: About tells the studio's story and lists the press.
+	redirects: {
+		"/index.html": "/",
+		"/eng_index.html": "/en",
+		"/dancelessons.html": "/lessons",
+		"/rental.html": "/venue-hire",
+		"/showevents.html": "/events",
+		"/aboutus.html": "/about",
+		"/contact.html": "/access",
+		"/media.html": "/about",
+		"/link.html": "/about",
+		"/images/Japan_DanceViewMagazine_Feb2012_weblarge.pdf": "/about",
+	},
 	// Japanese is served at /, English under /en. EmDash stores one entry per language for a translated event.
 	// A link is fetched when it is hovered or touched, so the next page is ready when the click lands. Safari
 	// does not keep the fetched page, so this helps Chrome, Edge and Android; it costs nothing elsewhere.
