@@ -4,7 +4,7 @@
  */
 import { site, venues } from "@/data/site";
 import type { Lang, Photo, VLEvent } from "@/data/types";
-import { href, t } from "@/lib/format";
+import { addDays, href, t } from "@/lib/format";
 
 /** The address of `site.address`, in the parts search engines ask for. Change both when the studio moves. */
 const postal = {
@@ -42,15 +42,36 @@ export function studioData(lang: Lang, origin: string) {
 	};
 }
 
-const clock = (time?: string) => (time && /^([01]\d|2[0-3]):[0-5]\d$/.test(time) ? time : undefined);
+/** Minutes after the start of the event's day: "20:30" is 1230, and "25:00" (1 am) is 1500. */
+const minutesOf = (time?: string) => {
+	const match = time ? /^([01]\d|2\d):([0-5]\d)$/.exec(time) : null;
+	return match ? Number(match[1]) * 60 + Number(match[2]) : undefined;
+};
+
+/**
+ * When an event starts and ends, in minutes after the start of its day. It ends when its last time row
+ * does; a row that ends at or before the start ("20:00 to 01:00") ends the next day.
+ */
+const spanOf = (slots: VLEvent["slots"]): { start?: number; end?: number } => {
+	const start = minutesOf(slots[0]?.start);
+	if (start === undefined || start >= 24 * 60) return {};
+	const ends = slots.flatMap((slot) => {
+		const end = minutesOf(slot.end);
+		return end === undefined ? [] : [end <= start ? end + 24 * 60 : end];
+	});
+	return { start, ...(ends.length ? { end: Math.max(...ends) } : {}) };
+};
 
 /** One event, with its date, place and prices. */
 export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Photo) {
 	const page = `${origin}${href(`/events/${event.slug}`, lang)}`;
 	const venue = venues[event.venue];
-	const start = clock(event.slots[0]?.start);
-	const end = clock(event.slots.at(-1)?.end);
-	const at = (time?: string) => (time ? `${event.date}T${time}:00+09:00` : event.date);
+	const { start, end } = spanOf(event.slots);
+	const two = (n: number) => String(n).padStart(2, "0");
+	const at = (minutes?: number) =>
+		minutes === undefined
+			? event.date
+			: `${addDays(event.date, Math.floor(minutes / 1440))}T${two(Math.floor((minutes % 1440) / 60))}:${two(minutes % 60)}:00+09:00`;
 	return {
 		"@context": "https://schema.org",
 		"@type": "Event",
@@ -58,7 +79,7 @@ export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Ph
 		description: t(event.summary, lang),
 		url: page,
 		startDate: at(start),
-		...(end ? { endDate: at(end) } : {}),
+		...(end !== undefined ? { endDate: at(end) } : {}),
 		eventStatus: "https://schema.org/EventScheduled",
 		eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
 		...(photo ? { image: new URL(photo.src, origin).href } : {}),

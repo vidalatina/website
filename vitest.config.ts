@@ -25,6 +25,7 @@ export default defineConfig({
 			"@ui-sdk/react/carousel",
 			"class-variance-authority",
 			"cn",
+			"fast-check",
 		],
 	},
 	test: {

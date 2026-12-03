@@ -46,9 +46,12 @@ export const imageSrc = (image: { src?: string; meta?: { storageKey?: unknown } 
 export const osakaDay = (value: Date | string) =>
 	new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo" }).format(new Date(value));
 
-/** "9:30" and "09:30" both become "09:30"; anything else is dropped. */
+/**
+ * "9:30" and "09:30" both become "09:30"; anything else is dropped. Hours run to 29, the way a Japanese
+ * timetable writes a night that goes past midnight ("25:00" for 1 am).
+ */
 const clock = (value: unknown) => {
-	const match = /^(\d{1,2})[:：](\d{2})$/.exec(text(value));
+	const match = /^([01]?\d|2\d)[:：]([0-5]\d)$/.exec(text(value));
 	return match ? `${match[1]?.padStart(2, "0")}:${match[2]}` : undefined;
 };
 
