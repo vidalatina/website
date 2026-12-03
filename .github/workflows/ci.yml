@@ -17,7 +17,7 @@ concurrency:
 jobs:
   check:
     name: Typecheck and build
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -36,7 +36,7 @@ jobs:
 
   test:
     name: Component tests
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -47,12 +47,14 @@ jobs:
       - name: Setup
         uses: ./.github/actions/setup
 
-      - name: Mount Playwright browser binaries
-        uses: useblacksmith/stickydisk@v1
+      # Blacksmith runners (blacksmith-4vcpu-ubuntu-2404, with useblacksmith/stickydisk for this cache)
+      # are the plan once Blacksmith has registered the org.
+      - name: Cache Playwright browser binaries
+        uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
-          key: ${{ github.repository }}-playwright-${{ runner.os }}
-          commit: on-change
+          key: playwright-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: playwright-${{ runner.os }}-
 
       - name: Install Playwright browsers
         run: bunx playwright install --only-shell chromium
