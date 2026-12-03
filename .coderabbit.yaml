@@ -11,9 +11,8 @@ reviews:
   auto_review:
     enabled: true
     drafts: false
-    # Renovate's updates merge themselves once CI passes; a review adds only noise.
-    ignore_usernames:
-      - renovate[bot]
+    # Pull requests by bots (Renovate) are skipped by default. Major updates
+    # wait for a person: ask for a review there with "@coderabbitai review".
   # Generated files: written by scripts, never edited by hand.
   path_filters:
     - "!bun.lock"
