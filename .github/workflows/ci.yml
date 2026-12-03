@@ -36,19 +36,15 @@ jobs:
       - name: Typecheck
         run: bun run typecheck
 
-      # scripts/size-photos.ts makes about 180 WebP copies, half the build's time. They only change with the
-      # pictures or the script, so they are kept. A fresh checkout gives the originals a newer date than the
-      # restored copies, and the script would make them again: an exact hit is dated now, so it skips them.
+      # scripts/size-photos.ts makes about 180 WebP copies, half the build's time. It keeps them in
+      # node_modules/.astro/sized-photos, named by a hash of each original, and copies them from there when they
+      # are kept: a picture added or changed is the only one made again, so an older cache is a good start.
       - name: Cache the smaller copies of the pictures
-        id: sized
         uses: actions/cache@v6
         with:
-          path: public/sized
+          path: node_modules/.astro/sized-photos
           key: sized-${{ hashFiles('public/photos/**', 'public/flyers/**', 'scripts/size-photos.ts') }}
-
-      - name: Mark the restored copies as up to date
-        if: steps.sized.outputs.cache-hit == 'true'
-        run: find public/sized -type f -exec touch {} +
+          restore-keys: sized-
 
       - name: Build
         run: bun run build
