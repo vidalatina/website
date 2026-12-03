@@ -28,7 +28,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
 		// With the other visitors' pages, never while an editor's page has the drafts in the content (turns.ts).
 		return turns.together(async () => {
 			// Without the dashboard the page shows the wording in the code. That is fine to show, not to keep.
-			if (!(await syncContent())) context.cache?.set(false);
+			const synced = await syncContent();
+			if (!synced) context.cache?.set(false);
 			const response = await next();
 			if (response.status !== 200 || !response.headers.get("content-type")?.includes("text/html")) return response;
 			// Cloudflare keeps a rendered page for visitors (see `routeRules` in astro.config.mjs). A page whose
@@ -46,7 +47,13 @@ export const onRequest = defineMiddleware(async (context, next) => {
 			}
 			// An editor's page has a mark at the end of every text (see marks.ts). The turns keep them out of a
 			// visitor's page; should one get through all the same, it draws nothing, but it is not for visitors.
-			return new Response(stripMarks(html), response);
+			const page = new Response(stripMarks(html), response);
+			// The browser may keep a visitor's page for five minutes. Links fetch the next page ahead
+			// (`prefetch` in astro.config.mjs), and without this the browser fetched it again on the tap.
+			// Cloudflare's own store follows its own header, set by `routeRules`. A visitor can see a
+			// page published in the last five minutes late; a reload asks for it afresh.
+			if (synced && !context.locals.user) page.headers.set("Cache-Control", "public, max-age=300");
+			return page;
 		});
 	}
 
