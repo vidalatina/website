@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# CodeRabbit reviews pull requests. It reads AGENTS.md as the project's rules
+# (on by default), so the rules live there, not here.
+language: en-US
+reviews:
+  profile: chill
+  high_level_summary: true
+  poem: false
+  sequence_diagrams: false
+  in_progress_fortune: false
+  auto_review:
+    enabled: true
+    drafts: false
+    # Renovate's updates merge themselves once CI passes; a review adds only noise.
+    ignore_usernames:
+      - renovate[bot]
+  # Generated files: written by scripts, never edited by hand.
+  path_filters:
+    - "!bun.lock"
+    - "!seed/seed.json"
+    - "!emdash-env.d.ts"
+    - "!worker-configuration.d.ts"
+    - "!src/data/photo-sizes.json"
+    - "!src/data/photo-dimensions.json"
+  path_instructions:
+    - path: "src/components/vl/**"
+      instructions: >-
+        Each editable text needs its own element, showing it whole and alone, or
+        edit mode cannot offer it for typing over. Texts compared or counted by
+        their words must go through plain() from src/lib/format.ts. Labels in
+        strings.ts are not editable in the admin. Use the shell utility for page
+        gutters, never the class container; an outline-none focus style needs
+        focus-visible:outline-solid next to it. Dark styles go through the dark:
+        variant, never the prefers-color-scheme media query alone. Every <img>
+        spreads sizedPhoto() and has its box before the file arrives.
+    - path: "src/data/**"
+      instructions: >-
+        Facts (prices, dates, times, claims) must come from
+        docs/content-inventory.md; flag any that look invented. A new text whose
+        words are not in src/content/labels.ts fails a test. A new form or text
+        needs scripts/seed-content.ts and push-content run afterwards.
+    - path: "src/content/**"
+      instructions: >-
+        sync.ts runs before every page render and reads the content tables with
+        plain SQL for CPU reasons; flag anything that hydrates entries through
+        getEmDashCollection() or adds per-request work. Edit mode swaps in drafts
+        on shared objects, so an editor's page must be rendered alone (turns.ts).
+    - path: "src/pages/**"
+      instructions: >-
+        Route files stay thin and render a view from src/site/ with a lang prop.
+        A 404 is decided in the page file before rendering. A new page needs a
+        line in src/site/routes.ts and both the Japanese and English route files.
+        Nothing on a page may depend on the request's address (pages are stored
+        by path); use siteOrigin for absolute links.
+    - path: "scripts/**"
+      instructions: >-
+        Scripts that write to a live site must never overwrite a value an editor
+        may have set, and must be safe to run again after being cut off.
