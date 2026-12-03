@@ -1,7 +1,13 @@
 import { sizedPhoto } from "@/lib/photo-sizes";
 import * as Lightbox from "@ramka/react/lightbox";
-import { CarouselIndicator, CarouselIndicatorGroup, CarouselNext, CarouselPrevious } from "@ui-sdk/react/carousel";
-import { useState } from "react";
+import {
+	CarouselIndicator,
+	CarouselIndicatorGroup,
+	CarouselNext,
+	CarouselPrevious,
+	createCarouselController,
+} from "@ui-sdk/react/carousel";
+import { useRef, useState } from "react";
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import { enlargeChip } from "@/components/vl/home/styles";
 import { goldFocus as focus } from "@/components/vl/shell/SiteHeader";
@@ -40,6 +46,9 @@ export function HireSlideshow({ lang, photos, label, className, viewTransition =
 	// The photo on show, from 0. The slideshow and the viewer share it, so the viewer opens on the photo that is
 	// pressed, and the slideshow is on the photo the viewer was on when it closes.
 	const [current, setCurrent] = useState(0);
+	const [carousel] = useState(createCarouselController);
+	// The page the carousel is moving to on its own (a button, a dot, a key, the viewer), until it comes to rest.
+	const heading = useRef<number | null>(null);
 	const page = current + 1;
 	const total = photos.length;
 	// A photo that starts downloading and decoding as it slides in makes the swipe stutter. The two photos to
@@ -56,15 +65,33 @@ export function HireSlideshow({ lang, photos, label, className, viewTransition =
 			viewTransition={viewTransition}
 			loop
 			value={photos[current]?.id}
-			onValueChange={(_, { index }) => setCurrent(index)}
+			onValueChange={(_, { index }) => {
+				setCurrent(index);
+				carousel.setPage(index + 1);
+			}}
 			// Brought into view while the viewer covers the page, so nothing moves in sight when it closes.
 			scrollTriggerIntoView={[{ type: "onOpenComplete", behavior: "instant", block: "nearest" }]}
 		>
 			<Carousel
 				aria-label={label}
 				loop
-				page={page}
-				onPageChange={(next) => setCurrent(next - 1)}
+				// The carousel keeps its own page: handed back as a controlled value, it scrolled to it again in the
+				// middle of a native swipe, and the photo sprang back. The viewer pages it through the controller.
+				controller={carousel}
+				onPageChange={(next) => {
+					heading.current = next;
+					setCurrent(next - 1);
+				}}
+				onPageChangeComplete={() => {
+					heading.current = null;
+				}}
+				// ui-sdk names the page of a native scroll (a trackpad, a finger on a phone) only once it has come to
+				// rest. The counter and dots follow the photo mostly in view instead, as the scroll goes.
+				onScrollCapture={() =>
+					requestAnimationFrame(() => {
+						if (heading.current === null) setCurrent(Math.round(carousel.getProgress() * total) % total);
+					})
+				}
 				className={cn(
 					"border-border relative overflow-hidden rounded-lg border bg-[#160509] shadow-(--shadow-card) select-none",
 					className,
@@ -158,7 +185,9 @@ export function HireSlideshow({ lang, photos, label, className, viewTransition =
 							aria-label={s.photoCount(i + 1, total)}
 							className={cn(
 								// Twelve dots fit on one row of a phone.
-								"grid h-7 w-5 cursor-pointer place-items-center rounded-full after:size-[11px] after:rounded-full after:border-[1.5px] after:border-[rgba(253,243,227,0.9)] after:bg-[rgba(43,5,12,0.45)] data-[selected]:after:border-gold-soft data-[selected]:after:bg-gold-soft",
+								"grid h-7 w-5 cursor-pointer place-items-center rounded-full after:size-[11px] after:rounded-full after:border-[1.5px] after:border-[rgba(253,243,227,0.9)] after:bg-[rgba(43,5,12,0.45)]",
+								// Gold from the counter's page, not ui-sdk's selection, which waits for a scroll to rest.
+								i + 1 === page && "after:border-gold-soft after:bg-gold-soft",
 								focus,
 							)}
 						/>

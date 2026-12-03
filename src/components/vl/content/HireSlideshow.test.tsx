@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { userEvent } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { HireSlideshow } from "./HireSlideshow";
 import { photos, shoot } from "./test-fixtures";
@@ -92,4 +92,59 @@ test("the viewer opens on the photo pressed, and the slideshow is on the viewer'
 	await open(7);
 	await close();
 	await expect.poll(counter).toBe("7 / 12");
+});
+
+// Runs `act`, then records `read()` on every frame for `ms`.
+async function everyFrame<T>(read: () => T, act: () => unknown, ms = 1500) {
+	const seen: T[] = [];
+	const end = performance.now() + ms;
+	act();
+	while (performance.now() < end) {
+		seen.push(read());
+		await new Promise((r) => requestAnimationFrame(r));
+	}
+	return seen;
+}
+
+test("a native scroll (a trackpad, a finger) moves the counter and the dot as it goes, and the photo never springs back", async () => {
+	await page.viewport(1280, 900);
+	const screen = await render(<HireSlideshow viewTransition={false} lang="en" photos={slides} label="Photos of the room" />);
+	const counter = counterOf(screen.container);
+	const viewport = screen.container.querySelector<HTMLElement>("[data-slot=carousel-viewport]");
+	// Out of view, the second slide is hidden from the accessibility tree.
+	const [first, second] = screen.container.querySelectorAll("[data-slot=carousel-item]");
+	await expect.element(first).toHaveAttribute("data-active");
+	const dots = [...screen.container.querySelectorAll("[data-slot=carousel-indicator]")];
+	// The gold dot, from 1: the one filled unlike the rest.
+	const gold = () => {
+		const fills = dots.map((dot) => getComputedStyle(dot, "::after").backgroundColor);
+		return fills.findIndex((f) => fills.filter((g) => g === f).length === 1) + 1;
+	};
+	const frames = await everyFrame(
+		() => ({
+			left: Math.round(second.getBoundingClientRect().left - (viewport?.getBoundingClientRect().left ?? 0)),
+			counter: counter(),
+			gold: gold(),
+			resting: second.hasAttribute("data-active"),
+		}),
+		() => viewport?.scrollBy({ left: viewport.clientWidth * 0.7, behavior: "smooth" }),
+	);
+	expect(frames.at(-1)).toEqual({ left: 0, counter: "2 / 4", gold: 2, resting: true });
+	// The counter and the dot turned together, before the carousel came to rest on the photo.
+	expect(frames.every((f) => Number(f.counter?.split(" / ")[0]) === f.gold)).toBe(true);
+	expect(frames.some((f) => f.counter === "2 / 4" && !f.resting)).toBe(true);
+	// The photo slid one way only, and never past its place.
+	for (let i = 1; i < frames.length; i++) {
+		expect(frames[i].left).toBeLessThanOrEqual(frames[i - 1].left);
+		expect(frames[i].left).toBeGreaterThanOrEqual(0);
+	}
+});
+
+test("a press on Next turns the counter at once, and it never shows the old photo again on the way", async () => {
+	const screen = await render(<HireSlideshow viewTransition={false} lang="en" photos={slides} label="Photos of the room" />);
+	const counter = counterOf(screen.container);
+	await expect.element(screen.getByRole("group", { name: "1 of 4" })).toHaveAttribute("data-active");
+	const next = screen.getByRole("button", { name: "Next photo" }).element() as HTMLElement;
+	const seen = await everyFrame(counter, () => next.click());
+	expect(seen.slice(1).every((c) => c === "2 / 4")).toBe(true);
 });
