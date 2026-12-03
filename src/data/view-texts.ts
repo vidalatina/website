@@ -1,6 +1,6 @@
 /**
  * The headings, leads and labels each page writes around its content, in both languages.
- * They can be changed in the dashboard under Page texts; what is written here is the starting wording
+ * They can be changed in the dashboard under Pages, in the page's form; what is written here is the starting wording
  * and what shows if an entry is removed.
  */
 export const viewTexts = {

@@ -83,6 +83,7 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 					"「Weeks」は第何週に開催するかです。空欄なら毎週になります。",
 					"「Prices」で、その夜に使う料金のグループを選びます。金額そのものは Prices でなおします。",
 					"料金表に出るレッスンの時間は、ここから自動で作られます。",
+					"名前とお知らせの英語は、右側の「Translations」で EN を開いてなおし、公開します。時刻や曜日などは日英共通で、公開すると英語にも写ります。",
 				],
 				notes: ["項目のない曜日は、カレンダーでは定休日になります。"],
 			},
@@ -93,7 +94,8 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				steps: [
 					"「Add New」を押し、日付と「What changes」を選びます。",
 					"closed = お休み、private = 貸切、usual = いつもどおり(お知らせだけ表示)、studio = ホテルの金曜日をスタジオで開催、w-osaka / moxy = その日をホテルで開催。",
-					"カレンダーに表示するお知らせを日本語と英語で書いて公開します。",
+					"カレンダーに表示するお知らせを日本語で書いて公開します。",
+					"英語は、右側の「Translations」で EN の「Translate」を押し、お知らせを英語に書きかえて公開します。英語がないときは、英語のページにも日本語のお知らせが出ます。",
 				],
 				notes: ["同じ日にイベントがある場合は、イベントが優先されます。"],
 			},
@@ -103,6 +105,7 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				steps: [
 					"Prices を開き、変えたい料金を選びます。",
 					"「Amount」の数字をなおして公開します。同じ料金を使うすべてのページに反映されます。",
+					"金額は日英共通です。名前と補足の英語は、右側の「Translations」で EN を開いてなおします。",
 				],
 				notes: ["文章の中に書かれた金額(FAQ の答えなど)は自動では変わりません。Pages と FAQ で、その文をなおしてください。"],
 			},
@@ -110,10 +113,11 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				id: "faq",
 				title: "よくある質問を変える",
 				steps: [
-					"FAQ で質問を選んでなおすか、「Add New」で追加します。",
-					"質問と答えには、日本語と英語の欄があります。片方が空のときは、もう片方の言語が両方のページに表示されます。",
+					"FAQ で質問を選んでなおすか、「Add New」で日本語の質問を追加して公開します。",
+					"英語は、右側の「Translations」で EN を開き(新しい質問なら「Translate」を押して)、英語に書きかえて公開します。英語がない質問は、英語のページにも日本語で表示されます。",
 					"質問は「はじめての方へ」のページに出ます。「Section」でどの見出しの下に入るかが決まります:first-visit、classes。",
 					"「Order」の数字が小さいものから順に並びます。",
+					"「Section」と「Order」は日本語と英語で共通です。どちらかで変えて公開すると、もう片方にも写ります。",
 				],
 			},
 			{
@@ -121,7 +125,7 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				title: "ページの文章を変える",
 				lead: "Pages には、ページごとにひとつずつ入力画面があります。文章はページに出てくる順に並んでいます。",
 				steps: [
-					"Pages から、なおしたいページ(Home、Lessons など)を選び、項目を開きます。",
+					"Pages から、なおしたいページ(Home、Lessons など)を選ぶと、その入力画面が開きます。",
 					"文章を書きかえて公開します。",
 					"箇条書きや手順は一覧になっています。「Add row」で行を足し、「×」で消し、矢印で順番を変えられます。",
 					"英語は、右側の「Translations」で EN を開いて同じようにします。",
@@ -149,7 +153,7 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				steps: [
 					"Photos を開き、入れかえたい写真の項目を選びます。",
 					"「Photo」に新しい画像をアップロードして公開します。",
-					"「Description」は、目の不自由な方のために読み上げられる説明文です。写真の内容に合わせてなおしてください。",
+					"「Description」は、目の不自由な方のために読み上げられる説明文です。写真の内容に合わせてなおしてください。英語の説明は、右側の「Translations」で EN を開いてなおします。",
 				],
 				notes: [
 					"「Photo」を空にすると、もとの写真に戻ります。",
@@ -232,6 +236,7 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 					"Weeks says which weeks of the month it runs on. Leave it empty for every week.",
 					"Prices picks which group of prices applies that night. The amounts themselves are under Prices.",
 					"The class times in the price tables are made from these entries automatically.",
+					"For the English name and note, open EN under Translations on the right, change them and publish. The times, the weekday and the rest are shared: publishing copies them to the English.",
 				],
 				notes: ["A weekday with no entry shows as closed on the calendar."],
 			},
@@ -242,7 +247,8 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				steps: [
 					"Press Add New, then pick the date and What changes.",
 					"closed = closed, private = private booking, usual = the usual night with a note, studio = a studio night on a hotel Friday, w-osaka / moxy = a hotel night on that date.",
-					"Write the note the calendar should show, in Japanese and in English, and publish.",
+					"Write the note the calendar should show in Japanese, and publish.",
+					"For English, press Translate next to EN under Translations on the right, rewrite the note in English and publish. Without it, the English pages show the Japanese note.",
 				],
 				notes: ["If an event is on the same date, the event wins."],
 			},
@@ -252,6 +258,7 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				steps: [
 					"Open Prices and pick the price.",
 					"Change the Amount and publish. Every page that uses that price follows.",
+					"The amount is shared by both languages. For the English name and note, open EN under Translations on the right.",
 				],
 				notes: ["Amounts written inside sentences, such as FAQ answers, do not follow. Change those sentences under Pages and FAQ."],
 			},
@@ -259,10 +266,11 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				id: "faq",
 				title: "Change the questions and answers",
 				steps: [
-					"Under FAQ, open a question to change it, or press Add New.",
-					"The question and the answer each have a Japanese and an English field. If one is empty, the other language shows on both pages.",
+					"Under FAQ, open a question to change it, or press Add New to add one in Japanese and publish it.",
+					"For English, open EN under Translations on the right (for a new question, press Translate), rewrite it in English and publish. A question with no English shows in Japanese on the English page.",
 					"Questions show on the First time page. Section decides which heading one sits under: first-visit or classes.",
 					"Questions are listed by Order, smallest number first.",
+					"Section and Order are shared by both languages: change them in either one and publish, and the other follows.",
 				],
 			},
 			{
@@ -270,7 +278,7 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				title: "Change the text of a page",
 				lead: "Pages has one form per page, with its texts in the order they appear.",
 				steps: [
-					"Under Pages, pick the page (Home, Lessons and so on) and open its entry.",
+					"Under Pages, pick the page (Home, Lessons and so on): its form opens.",
 					"Rewrite the text and publish.",
 					"Bullets and steps are lists: Add row adds one, × removes one, and the arrows change the order.",
 					"For English, open EN under Translations on the right and do the same.",
@@ -298,7 +306,7 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 				steps: [
 					"Open Photos and pick the photo you want to replace.",
 					"Upload the new image under Photo and publish.",
-					"Description is read aloud to people who cannot see the photo. Rewrite it to match the new picture.",
+					"Description is read aloud to people who cannot see the photo. Rewrite it to match the new picture; for the English one, open EN under Translations on the right.",
 				],
 				notes: [
 					"Clear Photo to go back to the original picture.",

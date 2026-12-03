@@ -2,6 +2,7 @@ import { env } from "cloudflare:workers";
 import { getSiteSettings } from "emdash";
 import { markOf } from "@/content/marks";
 import { applyContent, applySocial, type Marker, registry, type SavedContent, type SavedText } from "@/content/registry";
+import { eachEntry, eachLanguage, sharedOf, translated } from "@/content/translated";
 import { faq, type FaqGroup, type FaqItem } from "@/data/faq";
 import { type CalendarChange, changeKinds, priceGroupNames, type RegularNight, weekdays } from "@/data/schedule";
 import type { L10n, Lang, VLEvent } from "@/data/types";
@@ -103,10 +104,9 @@ async function rowsOfAll(lists: { collection: string; drafts: boolean }[]): Prom
 }
 
 /**
- * One row per entry of a list that holds both languages itself (prices, questions, photos, the weekly
- * schedule, calendar changes, contact details). Every field of those is shared, so a translation added
- * from the Translations panel is only a copy: the Japanese row stands for the entry, or whichever row
- * there is.
+ * One row per entry of a list that is the same in both languages (the contact details). A translation
+ * added from the Translations panel is only a copy: the Japanese row stands for the entry, or whichever
+ * row there is.
  */
 function entries(list: Row[]) {
 	const found = new Map<string, Row>();
@@ -130,27 +130,32 @@ const parsed = (value: unknown): unknown => {
 /** Whether two stored values hold the same list: a draft holds it parsed, a table row as text. */
 const same = (a: unknown, b: unknown) => JSON.stringify(parsed(a) ?? null) === JSON.stringify(parsed(b) ?? null);
 
-/** The two languages of a text kept as two fields: `question_ja` and `question_en`. */
-const both = (row: Row, field: string): SavedText => ({ ja: text(row[`${field}_ja`]), en: text(row[`${field}_en`]) });
+/** A text of an entry in each language: what the entry in that language holds, "" without one. */
+const textsOf = (rows: Partial<Record<Lang, Row>>, field: string): SavedText => ({ ja: text(rows.ja?.[field]), en: text(rows.en?.[field]) });
 
-/** The same, each language falling back to the other. */
-const either = (row: Row, field: string) => {
-	const { ja = "", en = "" } = both(row, field);
-	return ja || en ? { ja: ja || en, en: en || ja } : undefined;
-};
+/** The entries of a list with one entry per language, by their `key` (prices and photos are picked by it). */
+const byKey = (list: Row[]) =>
+	new Map(
+		translated(list).flatMap((rows) => {
+			const key = text((rows.ja ?? rows.en)?.key);
+			return key ? [[key, rows] as const] : [];
+		}),
+	);
 
 const startingFaq = new Map(faq.map((group) => [group.id, group.items]));
 
 function applyFaq(list: Row[], marks?: Marks) {
 	const items = new Map<FaqGroup["id"], (FaqItem & { order: number })[]>();
-	for (const main of entries(list)) {
-		const asked = either(main, "question");
-		const answered = either(main, "answer");
-		const group = faq.find((g) => g.id === main.section);
-		if (!main.slug || !asked || !answered || !group) continue;
+	for (const rows of translated(list)) {
+		// The section, the order and the slug are shared by both languages.
+		const main = sharedOf(rows, ["question", "answer"]);
+		const asked = eachLanguage(rows, "question");
+		const answered = eachLanguage(rows, "answer");
+		const group = faq.find((g) => g.id === main?.section);
+		if (!main?.slug || !asked || !answered || !group) continue;
 		const order = typeof main.order === "number" ? main.order : 1000;
-		const question = marks ? marks.add("faq", both2(main.id, "question"), asked) : asked;
-		const answer = marks ? marks.add("faq", both2(main.id, "answer"), answered) : answered;
+		const question = marks ? marks.add("faq", eachEntry(rows, "question"), asked) : asked;
+		const answer = marks ? marks.add("faq", eachEntry(rows, "answer"), answered) : answered;
 		items.set(group.id, [...(items.get(group.id) ?? []), { id: main.slug, question, answer, order }]);
 	}
 	// With no questions saved at all, the dashboard has not been filled yet: keep the starting ones.
@@ -193,10 +198,6 @@ interface Marks {
 	defs: (lang: Lang) => (MarkDef | null)[];
 }
 
-/** The same entry in both languages, its texts kept as `<field>_ja` and `<field>_en`. */
-const both2 = (id: unknown, field: string): MarkTargets =>
-	typeof id === "string" ? { ja: { id, field: `${field}_ja` }, en: { id, field: `${field}_en` } } : {};
-
 const formOf = new Map(registry.forms.flatMap((form) => form.fields.map((leaf) => [leaf.key, form] as const)));
 
 function createMarks(lists: Record<string, Row[]>): Marks {
@@ -206,10 +207,10 @@ function createMarks(lists: Record<string, Row[]>): Marks {
 		listed.push({ collection, targets, text });
 		return { ja: text.ja + mark, en: text.en + mark };
 	};
-	const idOf = (collection: string) =>
-		new Map(entries(lists[collection] ?? []).flatMap((row) => (typeof row.id === "string" && text(row.key) ? [[text(row.key), row.id] as const] : [])));
-	const priceIds = idOf("prices");
-	const detailIds = idOf("details");
+	const prices = byKey(lists.prices ?? []);
+	const detailIds = new Map(
+		entries(lists.details ?? []).flatMap((row) => (typeof row.id === "string" && text(row.key) ? [[text(row.key), row.id] as const] : [])),
+	);
 	/** A page's form has one entry per language, and a text is the same field in both. */
 	const inForm = (key: string, field: string): [string, MarkTargets] | undefined => {
 		const form = formOf.get(key);
@@ -228,7 +229,7 @@ function createMarks(lists: Record<string, Row[]>): Marks {
 				const found = inForm(ref.leaf.key, ref.leaf.field);
 				return found ? add(found[0], found[1], value) : value;
 			}
-			if (ref.kind === "price") return add("prices", both2(priceIds.get(ref.leaf.key), ref.part), value);
+			if (ref.kind === "price") return add("prices", eachEntry(prices.get(ref.leaf.key) ?? {}, ref.part), value);
 			const id = detailIds.get(ref.leaf.key);
 			// A detail is written once and shows in both languages.
 			return add("details", id ? { ja: { id, field: "value" }, en: { id, field: "value" } } : {}, value);
@@ -276,8 +277,8 @@ export function markEvents(events: VLEvent[]) {
 export function getPendingEntries(lang: Lang): { collection: string; id: string }[] {
 	const found = new Map<string, { collection: string; id: string }>();
 	for (const [collection, list] of Object.entries(lastRows)) {
-		// A page's form has an entry per language; the lists hold both languages in one entry.
-		const mine = collection.startsWith("page_") ? list.filter((row) => row.locale === lang) : entries(list);
+		// Every list has an entry per language, but the contact details, which are one entry for both.
+		const mine = collection === "details" ? entries(list) : list.filter((row) => row.locale === lang);
 		for (const row of mine) {
 			if (row.hasDraft && typeof row.id === "string") found.set(`${collection}/${row.id}`, { collection, id: row.id });
 		}
@@ -335,10 +336,10 @@ function toEntryIds(lists: Record<string, Row[]>) {
 	return found;
 }
 
-let photoEntries: Record<string, string> = {};
-/** The address each photo is served from right now, to the id of its dashboard entry. */
-export const getPhotoEntries = () =>
-	Object.fromEntries(registry.photos.flatMap((leaf) => (photoEntries[leaf.key] ? [[leaf.photo.src, photoEntries[leaf.key]]] : [])));
+let photoEntries: Record<Lang, Record<string, string>> = { ja: {}, en: {} };
+/** The address each photo is served from right now, to the id of its dashboard entry in the page's language. */
+export const getPhotoEntries = (lang: Lang) =>
+	Object.fromEntries(registry.photos.flatMap((leaf) => (photoEntries[lang][leaf.key] ? [[leaf.photo.src, photoEntries[lang][leaf.key]]] : [])));
 
 export interface Branding {
 	/** A logo set under Settings › General. Without one the site draws its own seal. */
@@ -370,11 +371,13 @@ let calendarChanges: CalendarChange[] = [];
 export const getCalendarChanges = () => calendarChanges;
 
 function toChanges(list: Row[]): CalendarChange[] {
-	return entries(list).flatMap((main) => {
+	return translated(list).flatMap((rows) => {
+		// The date, the change and the number are shared by both languages.
+		const main = sharedOf(rows, ["note"])!;
 		const kind = changeKinds.find((k) => k === main.change);
 		const date = main.date instanceof Date || typeof main.date === "string" ? main.date : undefined;
 		if (!kind || !date) return [];
-		const note = either(main, "note");
+		const note = eachLanguage(rows, "note");
 		const volume = typeof main.volume === "number" && main.volume > 0 ? main.volume : undefined;
 		return [{ date: osakaDay(date), kind, ...(note ? { note } : {}), ...(volume ? { volume } : {}), ...(main.slug ? { slug: main.slug } : {}) }];
 	});
@@ -385,13 +388,15 @@ let regularNights: RegularNight[] = [];
 export const getRegularNights = () => regularNights;
 
 function toRegularNights(list: Row[]): RegularNight[] {
-	return entries(list).flatMap((main) => {
-		const title = either(main, "title");
+	return translated(list).flatMap((rows) => {
+		// All but the name and the note is shared by both languages.
+		const main = sharedOf(rows, ["title", "note"])!;
+		const title = eachLanguage(rows, "title");
 		const weekday = weekdays.findIndex((day) => day === main.weekday);
 		if (!title || weekday < 0) return [];
 		const weeks = parsed(main.weeks);
 		const styles = parsed(main.styles);
-		const note = either(main, "note");
+		const note = eachLanguage(rows, "note");
 		const prices = priceGroupNames[text(main.price_group)];
 		return [
 			{
@@ -431,15 +436,20 @@ async function load(drafts: boolean) {
 		listed("photos"),
 	];
 	const saved: SavedContent = { texts: {}, lists: {}, prices: {}, details: {}, photos: {} };
-	const photoIds: Record<string, string> = {};
-	for (const main of entries(photos ?? [])) {
-		const key = text(main.key);
-		if (!key || !saved.photos) continue;
+	// Each photo's entry in each language, for a click on it in edit mode.
+	const photoIds: Record<Lang, Record<string, string>> = { ja: {}, en: {} };
+	for (const [key, rows] of byKey(photos ?? [])) {
+		// The photo is shared by both languages; its description is each language's own.
+		const main = sharedOf(rows, ["alt"])!;
+		if (!saved.photos) continue;
 		const image = parsed(main.image);
 		const src = image && typeof image === "object" ? imageSrc(image as { src?: string }) : undefined;
 		const size = (image ?? {}) as { width?: number; height?: number };
-		saved.photos[key] = { ...(src ? { src, width: size.width, height: size.height } : {}), alt: both(main, "alt") };
-		if (typeof main.id === "string") photoIds[key] = main.id;
+		saved.photos[key] = { ...(src ? { src, width: size.width, height: size.height } : {}), alt: textsOf(rows, "alt") };
+		for (const lang of ["ja", "en"] as const) {
+			const id = (rows[lang] ?? main).id;
+			if (typeof id === "string") photoIds[lang][key] = id;
+		}
 	}
 	// A page's form is one entry per language: each of its fields is a text or a list of that page.
 	const pageRows: Record<string, Row[]> = {};
@@ -468,13 +478,13 @@ async function load(drafts: boolean) {
 			}
 		}
 	});
-	for (const main of entries(prices ?? [])) {
-		const key = text(main.key);
-		if (!key) continue;
+	for (const [key, rows] of byKey(prices ?? [])) {
+		// The amount is shared by both languages; the name and the note are each language's own.
+		const amount = sharedOf(rows, ["name", "note"])?.amount;
 		saved.prices[key] = {
-			...(typeof main.amount === "number" ? { amount: main.amount } : {}),
-			label: both(main, "name"),
-			note: both(main, "note"),
+			...(typeof amount === "number" ? { amount } : {}),
+			label: textsOf(rows, "name"),
+			note: textsOf(rows, "note"),
 		};
 	}
 	for (const main of entries(details ?? [])) {

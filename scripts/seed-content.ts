@@ -4,12 +4,13 @@
  * Run with `bun scripts/seed-content.ts` after changing a form below or the content in src/data/.
  * A seed only applies to a new, empty database; change a live site in the admin under Content Types.
  *
- * Events, news and the pages' texts have one entry per language, the way EmDash is built: each text is
- * a plain field, so an editor types over it on the page, in the language of that page. The lists (prices,
- * questions, photos, the weekly schedule, calendar changes) are one entry that holds both languages as
- * two fields side by side (`name_ja`, `name_en`), all of them shared between languages
- * (`translatable: false`), so nothing is entered twice. A list inside a page (steps, bullets) is shared
- * the same way: each row holds both languages, so the two entries of a page cannot drift apart.
+ * Every form but the contact details has one entry per language, the way EmDash is built: the Japanese
+ * entry and its English translation. Each text is a plain field of its own entry, so an editor types over
+ * it on the page, in the language of that page; a value both languages share (an amount, a date, a photo,
+ * the order of a question) is `translatable: false`, and EmDash copies it to the other language on publish.
+ * A list inside an entry (a page's steps, a night's times) is shared the same way: each row holds both
+ * languages (`text_ja`, `text_en`), so the two entries cannot drift apart. The contact details are one
+ * entry each, the same in both languages.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { fieldLabel } from "../src/content/labels";
@@ -18,20 +19,12 @@ import { startingEvents as events } from "../src/data/events";
 import { faq } from "../src/data/faq";
 import { site } from "../src/data/site";
 import { changeKinds, priceGroupNames, startingRegularNights, weekdays } from "../src/data/schedule";
-import type { L10n, Lang, VLEvent } from "../src/data/types";
+import type { Lang, VLEvent } from "../src/data/types";
 
 const seedPath = new URL("../seed/seed.json", import.meta.url);
 
 const styles = ["salsa", "bachata", "zouk", "kizomba", "social", "show"];
 const slotKinds = ["doors", "lesson", "party", "show", "other"];
-
-/** A text in both languages, as two fields next to each other. Only the Japanese can be required: empty English shows the Japanese. */
-const inTwo = (slug: string, ja: string, en: string, type: "string" | "text", options: { required?: boolean; searchable?: boolean } = {}) => [
-	{ slug: `${slug}_ja`, label: `${ja}(日本語) / ${en} (Japanese)`, type, translatable: false, ...options },
-	{ slug: `${slug}_en`, label: `${ja}(英語) / ${en} (English)`, type, translatable: false, ...(options.searchable ? { searchable: true } : {}) },
-];
-/** The values of such a pair of fields. */
-const two = (slug: string, text: L10n | undefined) => (text ? { [`${slug}_ja`]: text.ja, [`${slug}_en`]: text.en } : {});
 
 const slotsField = {
 	slug: "slots",
@@ -204,15 +197,15 @@ const changesCollection = {
 	label: "Calendar changes",
 	labelSingular: "Calendar change",
 	description:
-		"いつもと違う日を登録します。closed = お休み、private = 貸切、usual = いつもどおり(お知らせだけ表示)、studio = ホテルの金曜日をスタジオで開催、w-osaka / moxy = その日をホテルで開催。 / One-off changes to a date. closed = closed, private = private booking, usual = the usual night with a note, studio = a studio night on a hotel Friday, w-osaka / moxy = a hotel night on that date. The note has a Japanese and an English field: fill both.",
+		"いつもと違う日を登録します。closed = お休み、private = 貸切、usual = いつもどおり(お知らせだけ表示)、studio = ホテルの金曜日をスタジオで開催、w-osaka / moxy = その日をホテルで開催。英語は右の Translations から EN を開き、それぞれ公開します。日英共通の項目は、公開すると英語にも写ります。 / One-off changes to a date. closed = closed, private = private booking, usual = the usual night with a note, studio = a studio night on a hotel Friday, w-osaka / moxy = a hotel night on that date. For English, open EN under Translations on the right, and publish each. Values both languages share are copied to the other language on publish. A change with no English shows its Japanese note on the English pages.",
 	icon: "calendar-x",
 	supports: ["drafts", "revisions"],
-	titleField: "note_ja",
+	titleField: "note",
 	dateField: "date",
 	admin: { listColumns: ["date", "change"] },
 	sortOrder: 2,
 	fields: [
-		...inTwo("note", "カレンダーに表示するお知らせ", "Note shown on the calendar", "text", { required: true }),
+		{ slug: "note", label: "カレンダーに表示するお知らせ / Note shown on the calendar", type: "text", required: true },
 		{ slug: "date", label: "日付(時刻は何でも可) / Date (any time)", type: "datetime", required: true, indexed: true, translatable: false },
 		{
 			slug: "change",
@@ -232,14 +225,14 @@ const regularCollection = {
 	label: "Weekly schedule",
 	labelSingular: "Regular night",
 	description:
-		"毎週のレッスンとパーティーです。曜日と第何週かで決まります。登録のない曜日は定休日になります。料金は Prices の一覧から選びます。 / The classes and parties that come back every week, by weekday and week of the month. A weekday with no entry is closed. Prices are picked from the Prices list. Each name has a Japanese and an English field: fill both.",
+		"毎週のレッスンとパーティーです。曜日と第何週かで決まります。登録のない曜日は定休日になります。料金は Prices の一覧から選びます。英語は右の Translations から EN を開き、それぞれ公開します。日英共通の項目は、公開すると英語にも写ります。 / The classes and parties that come back every week, by weekday and week of the month. A weekday with no entry is closed. Prices are picked from the Prices list. For English, open EN under Translations on the right, and publish each. Values both languages share are copied to the other language on publish. A night with no English shows its Japanese on the English pages.",
 	icon: "calendar-dots",
 	supports: ["drafts", "revisions"],
-	titleField: "title_ja",
+	titleField: "title",
 	admin: { listColumns: ["weekday", "weeks", "venue"] },
 	sortOrder: 1,
 	fields: [
-		...inTwo("title", "名前", "Name", "string", { required: true, searchable: true }),
+		{ slug: "title", label: "名前 / Name", type: "string", required: true, searchable: true },
 		{
 			slug: "weekday",
 			label: "曜日 / Weekday",
@@ -285,7 +278,7 @@ const regularCollection = {
 			translatable: false,
 			validation: { options: ["walk-in", "recommended", "required"] },
 		},
-		...inTwo("note", "お知らせ", "Note", "text"),
+		{ slug: "note", label: "お知らせ / Note", type: "text" },
 	],
 };
 
@@ -294,16 +287,16 @@ const pricesCollection = {
 	label: "Prices",
 	labelSingular: "Price",
 	description:
-		"サイトに表示する料金です。文章の中に書かれた金額は Pages と FAQ で直してください。 / The prices shown on the site. Amounts written inside sentences are changed under Pages and FAQ. One entry per price, with a Japanese and an English field for each text: fill both. Do not add or remove entries: the pages pick each price by its slug.",
+		"サイトに表示する料金です。文章の中に書かれた金額は Pages と FAQ で直してください。英語は右の Translations から EN を開き、それぞれ公開します。日英共通の項目は、公開すると英語にも写ります。金額は日英共通です。 / The prices shown on the site. Amounts written inside sentences are changed under Pages and FAQ. For English, open EN under Translations on the right, and publish each. Values both languages share are copied to the other language on publish. The amount is one of them. Do not add or remove entries: the pages pick each price by its slug.",
 	icon: "currency-jpy",
 	supports: ["drafts", "revisions", "search"],
-	titleField: "name_ja",
+	titleField: "name",
 	admin: { listColumns: ["amount", "place"] },
 	sortOrder: 3,
 	fields: [
-		...inTwo("name", "名前", "Name", "string", { required: true, searchable: true }),
+		{ slug: "name", label: "名前 / Name", type: "string", required: true, searchable: true },
 		{ slug: "amount", label: "金額(税込) / Amount (¥)", type: "integer", required: true, translatable: false, validation: { min: 0 } },
-		...inTwo("note", "補足", "Note", "string"),
+		{ slug: "note", label: "補足 / Note", type: "string" },
 		pageField,
 		placeField,
 		idField,
@@ -316,15 +309,16 @@ const faqCollection = {
 	label: "FAQ",
 	labelSingular: "Question",
 	description:
-		"よくある質問。「はじめての方へ」のページに出ます。セクションで見出しが決まります: first-visit = はじめての方、classes = レッスン。 / Questions and answers, shown on the First time page. The section decides the heading one sits under: first-visit or classes. One entry per question, with a Japanese and an English field for the question and the answer: fill both.",
+		"よくある質問。「はじめての方へ」のページに出ます。セクションで見出しが決まります: first-visit = はじめての方、classes = レッスン。質問ごとに日本語の入力欄があり、英語は右の Translations から EN を開きます。セクションと並び順は日英共通で、公開すると英語にも写ります。 / Questions and answers, shown on the First time page. The section decides the heading one sits under: first-visit or classes. Each question is a Japanese entry with its English translation: for English, open EN under Translations on the right, and publish each. The section and order are shared: publishing one language copies them to the other. A question without English shows its Japanese on the English page.",
 	icon: "question",
 	supports: ["drafts", "revisions", "search"],
-	titleField: "question_ja",
+	titleField: "question",
 	admin: { listColumns: ["section", "order"] },
 	sortOrder: 4,
 	fields: [
-		...inTwo("question", "質問", "Question", "string", { required: true, searchable: true }),
-		...inTwo("answer", "答え", "Answer", "text", { required: true, searchable: true }),
+		// One entry per language: the texts are the entry's own, the rest is shared by both languages.
+		{ slug: "question", label: "質問 / Question", type: "string", required: true, searchable: true },
+		{ slug: "answer", label: "答え / Answer", type: "text", required: true, searchable: true },
 		{ slug: "section", label: "セクション / Section", type: "select", required: true, translatable: false, indexed: true, validation: { options: sections } },
 		{ slug: "order", label: "並び順 / Order (small first)", type: "integer", translatable: false, indexed: true },
 	],
@@ -341,10 +335,11 @@ const pageCollections = registry.forms.map((form, index) => ({
 			: "このページの文章です。サイトのページ上で文章をクリックして書きかえることもできます。英語は右の Translations から EN を開きます。 / The texts of this page. You can also click a text on the site's page and type over it. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. A list (steps, bullets) is shared by both entries and holds both languages in each row. Do not add or remove entries.",
 	icon: "file-text",
 	group: "Pages",
-	// Out of the sidebar, the command palette and the dashboard's quick actions: a page form holds one entry
-	// per language, and its list screen's "Add New" invites a second one. The "Page texts" item
-	// (src/plugins/pages-menu.ts) opens the entries instead.
-	hidden: true,
+	// In the sidebar, whose item opens the entry itself, not EmDash's list (src/plugins/page-forms-admin.ts).
+	// Named, so push-content shows the forms on a site where they were hidden. A page form holds one entry
+	// per language: no "+ New" on the dashboard.
+	hidden: false,
+	admin: { quickCreate: false },
 	// The dashboard links an entry to this address. The home page lives at "/" (its slug would
 	// give "/home"), and the shared texts have no page of their own, so they get no link.
 	// push-content leaves addresses alone: change a live site's with PUT /schema/collections/<slug>.
@@ -437,7 +432,7 @@ const photosCollection = {
 	label: "Photos",
 	labelSingular: "Photo",
 	description:
-		"サイトで使っている写真です。「Photo」に画像を入れると、その写真に入れかわります。空欄にすると、もとの写真に戻ります。 / The photos the site uses. Put an image under Photo to replace one; clear it to go back to the original. The description of a photo (alt text) has a Japanese and an English field. Do not add or remove entries: the pages pick each photo by its slug.",
+		"サイトで使っている写真です。「Photo」に画像を入れると、その写真に入れかわります。空欄にすると、もとの写真に戻ります。写真の説明は、英語は右の Translations から EN を開いて書きます。写真は日英共通です。 / The photos the site uses. Put an image under Photo to replace one; clear it to go back to the original. The photo is shared by both languages; for the English description (alt text), open EN under Translations on the right. Do not add or remove entries: the pages pick each photo by its slug.",
 	icon: "image",
 	supports: ["drafts", "revisions", "search"],
 	titleField: "name",
@@ -445,7 +440,7 @@ const photosCollection = {
 	fields: [
 		{ slug: "name", label: "名前 / Name", type: "string", required: true, translatable: false, searchable: true },
 		{ slug: "image", label: "写真(空欄=もとの写真) / Photo (blank = the original)", type: "image", translatable: false },
-		...inTwo("alt", "写真の説明(読み上げ用)", "Description, read aloud to people who cannot see the photo", "text", { searchable: true }),
+		{ slug: "alt", label: "写真の説明(読み上げ用) / Description, read aloud to people who cannot see the photo", type: "text", searchable: true },
 		idField,
 	],
 };
@@ -457,8 +452,7 @@ const detailsCollection = {
 	description:
 		"電話番号、メール、地図のリンクなど。日本語と英語で共通です。SNSのアカウントは Settings › Social で設定します。 / Phone, email and the map link, the same in both languages. Social accounts are under Settings › Social. Do not add or remove entries: the site picks each detail by its slug.",
 	icon: "address-book",
-	// With the "Page texts" item (src/plugins/pages-menu.ts), which only shows in Content inside a folder
-	// that holds a visible collection.
+	// Beside the page forms: what the pages show, apart from the lists.
 	group: "Pages",
 	supports: ["revisions"],
 	titleField: "name",
@@ -471,15 +465,6 @@ const detailsCollection = {
 	],
 };
 
-/** An entry that holds both languages itself. */
-const entry = (prefix: string, key: string, data: Record<string, unknown>) => ({
-	id: `${prefix}-${slugOf(key)}`,
-	slug: slugOf(key),
-	locale: "ja",
-	status: "published",
-	data,
-});
-
 /** An entry in Japanese, then its English translation, as `translationOf` requires. */
 const inBothLanguages = (prefix: string, key: string, data: (lang: Lang) => Record<string, unknown>) => {
 	const id = `${prefix}-${slugOf(key)}`;
@@ -489,15 +474,15 @@ const inBothLanguages = (prefix: string, key: string, data: (lang: Lang) => Reco
 	];
 };
 
-const prices = registry.prices.map((leaf) =>
-	entry("price", leaf.key, {
-		...two("name", leaf.initial.label),
+const prices = registry.prices.flatMap((leaf) =>
+	inBothLanguages("price", leaf.key, (lang) => ({
+		name: leaf.initial.label[lang],
 		amount: leaf.initial.amount,
-		...two("note", leaf.initial.note),
+		...(leaf.initial.note ? { note: leaf.initial.note[lang] } : {}),
 		page: leaf.page,
 		place: leaf.place,
 		key: leaf.key,
-	}),
+	})),
 );
 
 const details = registry.details.map((leaf) => ({
@@ -582,20 +567,20 @@ const posts = [
 );
 
 const questions = faq.flatMap((group) =>
-	group.items.map((item, index) =>
-		entry("faq", `${group.id}.${item.id}`, {
-			...two("question", item.question),
-			...two("answer", item.answer),
+	group.items.flatMap((item, index) =>
+		inBothLanguages("faq", `${group.id}.${item.id}`, (lang) => ({
+			question: item.question[lang],
+			answer: item.answer[lang],
 			section: group.id,
 			order: (index + 1) * 10,
-		}),
+		})),
 	),
 );
 
 const groupName = (group: string) => Object.entries(priceGroupNames).find(([, name]) => name === group)?.[0] ?? "none";
-const regular = startingRegularNights().map((night) =>
-	entry("regular", `${weekdays[night.weekday]}.${night.weeks.join("") || "every"}`, {
-		...two("title", night.title),
+const regular = startingRegularNights().flatMap((night) =>
+	inBothLanguages("regular", `${weekdays[night.weekday]}.${night.weeks.join("") || "every"}`, (lang) => ({
+		title: night.title[lang],
 		weekday: weekdays[night.weekday],
 		weeks: night.weeks.map(String),
 		venue: night.venue,
@@ -610,11 +595,13 @@ const regular = startingRegularNights().map((night) =>
 		})),
 		price_group: night.prices ? groupName(night.prices) : "none",
 		booking: night.booking,
-		...two("note", night.note),
-	}),
+		...(night.note ? { note: night.note[lang] } : {}),
+	})),
 );
 
-const photoEntries = registry.photos.map((leaf) => entry("photo", leaf.key, { name: leaf.name, ...two("alt", leaf.initial.alt), key: leaf.key }));
+const photoEntries = registry.photos.flatMap((leaf) =>
+	inBothLanguages("photo", leaf.key, (lang) => ({ name: leaf.name, alt: leaf.initial.alt[lang], key: leaf.key })),
+);
 
 const ours = [
 	eventsCollection,

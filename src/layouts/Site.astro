@@ -111,7 +111,7 @@ const brand = getBranding();
 // A signed-in editor in edit mode gets the list of texts that can be changed by clicking them.
 const editing = isEditing(Astro);
 const entriesJson = editing ? JSON.stringify(getEntryIds(lang)).replace(/</g, "\\u003c") : "{}";
-const photosJson = editing ? JSON.stringify(getPhotoEntries()).replace(/</g, "\\u003c") : "{}";
+const photosJson = editing ? JSON.stringify(getPhotoEntries(lang)).replace(/</g, "\\u003c") : "{}";
 // The entries with an unpublished edit. The script below offers to publish only those whose texts this
 // page shows: the toolbar's Publish publishes every entry it is told of, so telling it of all of them
 // would publish other pages' drafts too.
