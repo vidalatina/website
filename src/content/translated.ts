@@ -6,6 +6,7 @@
  * Apart from sync.ts, which reads the database, so the tests can run it in a browser.
  */
 import type { Lang } from "@/data/types";
+import { textOf } from "@/lib/format";
 
 /** A table row as sync.ts reads it: what this needs of one. */
 export type TranslatedRow = Record<string, unknown> & { locale: string; translationGroup: string };
@@ -22,12 +23,10 @@ export function translated<T extends TranslatedRow>(list: T[]): Partial<Record<L
 	return [...groups.values()];
 }
 
-const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
-
 /** A text of an entry in both languages, each falling back to the other; nothing when both are empty. */
 export function eachLanguage(rows: Partial<Record<Lang, TranslatedRow>>, field: string) {
-	const ja = text(rows.ja?.[field]);
-	const en = text(rows.en?.[field]);
+	const ja = textOf(rows.ja?.[field]);
+	const en = textOf(rows.en?.[field]);
 	return ja || en ? { ja: ja || en, en: en || ja } : undefined;
 }
 

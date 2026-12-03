@@ -6,8 +6,7 @@
  */
 import fc from "fast-check";
 import { describe, test } from "vitest";
-import { osakaDay } from "@/lib/event-records";
-import { addDays, dayOfMonth, formatDay, href, keepUntilMidnight, parseDay, todayInOsaka } from "@/lib/format";
+import { addDays, dayOfMonth, formatDay, href, keepUntilMidnight, osakaDay, parseDay, todayInOsaka } from "@/lib/format";
 
 const DAY = 86_400_000;
 /** A calendar day between 1990 and 2090, written without the helpers under test. */

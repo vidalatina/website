@@ -1,7 +1,7 @@
 import { getEmDashCollection, getTranslations } from "emdash";
 import type { Lang } from "@/data/types";
 import { imageSrc } from "@/lib/event-records";
-import { href } from "@/lib/format";
+import { href, osakaDay } from "@/lib/format";
 
 export interface NewsItem {
 	slug: string;
@@ -38,7 +38,7 @@ interface NewsRecord {
 }
 
 const day = (value: Date | string | null | undefined) =>
-	value ? new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo" }).format(new Date(value)) : undefined;
+	value ? osakaDay(value) : undefined;
 
 /** The cover photo of a post in the shape the pages draw. */
 export function coverOf(record: Pick<NewsRecord, "cover" | "title">) {

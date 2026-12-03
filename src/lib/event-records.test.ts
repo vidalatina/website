@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
-import { type EventRecord, osakaDay, toEvents } from "@/lib/event-records";
+import { type EventRecord, toEvents } from "@/lib/event-records";
+import { osakaDay } from "@/lib/format";
 
 const ja: EventRecord = {
 	slug: "winter-party",

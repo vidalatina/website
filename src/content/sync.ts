@@ -6,13 +6,12 @@ import { eachEntry, eachLanguage, sharedOf, translated } from "@/content/transla
 import { faq, type FaqGroup, type FaqItem } from "@/data/faq";
 import { type CalendarChange, changeKinds, priceGroupNames, type RegularNight, weekdays } from "@/data/schedule";
 import type { L10n, Lang, VLEvent } from "@/data/types";
-import { bookings, danceStyles, imageSrc, oneOf, osakaDay, toSlots, venues } from "@/lib/event-records";
+import { bookings, danceStyles, imageSrc, oneOf, toSlots, venues } from "@/lib/event-records";
+import { osakaDay, textOf } from "@/lib/format";
 import { syncedLists } from "@/site/routes";
 import { refreshContact } from "@/site/shared";
 
 type Row = Record<string, unknown> & { slug: string | null; locale: string; translationGroup: string };
-
-const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
 
 interface Statement {
 	all: <T>() => Promise<{ results: T[] }>;
@@ -131,13 +130,13 @@ const parsed = (value: unknown): unknown => {
 const same = (a: unknown, b: unknown) => JSON.stringify(parsed(a) ?? null) === JSON.stringify(parsed(b) ?? null);
 
 /** A text of an entry in each language: what the entry in that language holds, "" without one. */
-const textsOf = (rows: Partial<Record<Lang, Row>>, field: string): SavedText => ({ ja: text(rows.ja?.[field]), en: text(rows.en?.[field]) });
+const textsOf = (rows: Partial<Record<Lang, Row>>, field: string): SavedText => ({ ja: textOf(rows.ja?.[field]), en: textOf(rows.en?.[field]) });
 
 /** The entries of a list with one entry per language, by their `key` (prices and photos are picked by it). */
 const byKey = (list: Row[]) =>
 	new Map(
 		translated(list).flatMap((rows) => {
-			const key = text((rows.ja ?? rows.en)?.key);
+			const key = textOf((rows.ja ?? rows.en)?.key);
 			return key ? [[key, rows] as const] : [];
 		}),
 	);
@@ -209,7 +208,7 @@ function createMarks(lists: Record<string, Row[]>): Marks {
 	};
 	const prices = byKey(lists.prices ?? []);
 	const detailIds = new Map(
-		entries(lists.details ?? []).flatMap((row) => (typeof row.id === "string" && text(row.key) ? [[text(row.key), row.id] as const] : [])),
+		entries(lists.details ?? []).flatMap((row) => (typeof row.id === "string" && textOf(row.key) ? [[textOf(row.key), row.id] as const] : [])),
 	);
 	/** A page's form has one entry per language, and a text is the same field in both. */
 	const inForm = (key: string, field: string): [string, MarkTargets] | undefined => {
@@ -308,7 +307,7 @@ export function whereShown(collection: string, slug: string): string | undefined
 	if (collection !== "prices" && collection !== "faq") return undefined;
 	const row = lastRows[collection]?.find((entry) => entry.slug === slug);
 	if (!row) return undefined;
-	return collection === "faq" ? faqPaths[text(row.section)] : (pagePaths[text(row.page)] ?? "/");
+	return collection === "faq" ? faqPaths[textOf(row.section)] : (pagePaths[textOf(row.page)] ?? "/");
 }
 
 type EntryIds = Record<string, Record<string, string>>;
@@ -397,7 +396,7 @@ function toRegularNights(list: Row[]): RegularNight[] {
 		const weeks = parsed(main.weeks);
 		const styles = parsed(main.styles);
 		const note = eachLanguage(rows, "note");
-		const prices = priceGroupNames[text(main.price_group)];
+		const prices = priceGroupNames[textOf(main.price_group)];
 		return [
 			{
 				weekday,
@@ -473,7 +472,7 @@ async function load(drafts: boolean) {
 				if (saved.lists) saved.lists[leaf.key] = parsed(listFrom(leaf.field)?.[leaf.field]);
 			} else {
 				// Nothing stored (null, or no entry in that language) is not the same as emptied (""): see SavedText.
-				const stored = (row: Row | undefined) => (typeof row?.[leaf.field] === "string" ? text(row[leaf.field]) : undefined);
+				const stored = (row: Row | undefined) => (typeof row?.[leaf.field] === "string" ? textOf(row[leaf.field]) : undefined);
 				saved.texts[leaf.key] = { ja: stored(ja), en: stored(en) };
 			}
 		}
@@ -488,8 +487,8 @@ async function load(drafts: boolean) {
 		};
 	}
 	for (const main of entries(details ?? [])) {
-		const key = text(main.key);
-		if (key) saved.details[key] = text(main.value);
+		const key = textOf(main.key);
+		if (key) saved.details[key] = textOf(main.value);
 	}
 	return {
 		saved,

@@ -1,3 +1,4 @@
+import { osakaDay, textOf } from "@/lib/format";
 import type { Booking, DanceStyle, L10n, Lang, Photo, PriceTier, Slot, VenueId, VLEvent } from "@/data/types";
 
 /** An event entry as the dashboard stores it. There is one per language. */
@@ -30,8 +31,6 @@ const slotKinds: Slot["kind"][] = ["doors", "lesson", "party", "show", "other"];
 export const oneOf = <T extends string>(options: T[], value: unknown, fallback: T): T =>
 	options.includes(value as T) ? (value as T) : fallback;
 
-const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
-
 const rows = (value: unknown): Record<string, unknown>[] =>
 	Array.isArray(value) ? value.filter((row) => row !== null && typeof row === "object") : [];
 
@@ -42,23 +41,19 @@ export const imageSrc = (image: { src?: string; meta?: { storageKey?: unknown } 
 	return typeof key === "string" && /^[A-Za-z0-9._-]+$/.test(key) ? `/_emdash/api/media/file/${key}` : undefined;
 };
 
-/** The calendar day in Osaka for a stored instant. */
-export const osakaDay = (value: Date | string) =>
-	new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo" }).format(new Date(value));
-
 /**
  * "9:30" and "09:30" both become "09:30"; anything else is dropped. Hours run to 29, the way a Japanese
  * timetable writes a night that goes past midnight ("25:00" for 1 am).
  */
 const clock = (value: unknown) => {
-	const match = /^([01]?\d|2\d)[:：]([0-5]\d)$/.exec(text(value));
+	const match = /^([01]?\d|2\d)[:：]([0-5]\d)$/.exec(textOf(value));
 	return match ? `${match[1]?.padStart(2, "0")}:${match[2]}` : undefined;
 };
 
 /** Both languages of a row's text; a missing English text shows the Japanese. */
 const both = (row: Record<string, unknown>, key: string): L10n | undefined => {
-	const ja = text(row[key]);
-	const en = text(row[`${key}_en`]);
+	const ja = textOf(row[key]);
+	const en = textOf(row[`${key}_en`]);
 	return ja || en ? { ja: ja || en, en: en || ja } : undefined;
 };
 
@@ -80,7 +75,7 @@ function toPrices(value: unknown): PriceTier[] {
 		const amount = Number(row.amount);
 		if (!label || !Number.isFinite(amount) || row.amount === "" || row.amount == null) return [];
 		const note = both(row, "note");
-		const payUrl = text(row.pay_url);
+		const payUrl = textOf(row.pay_url);
 		return [
 			{
 				id: `tier-${index + 1}`,
@@ -123,8 +118,8 @@ export function toEvents(records: EventRecord[], fallbackPhotos: Record<string, 
 		const ja = group.ja ?? main;
 		const en = group.en ?? main;
 		const say = (pick: (record: EventRecord) => string | null | undefined): L10n | undefined => {
-			const a = text(pick(ja));
-			const b = text(pick(en));
+			const a = textOf(pick(ja));
+			const b = textOf(pick(en));
 			return a || b ? { ja: a || b, en: b || a } : undefined;
 		};
 		const title = say((r) => r.title);
