@@ -866,6 +866,9 @@
 					"slug": "hero_line",
 					"label": "店名の下の一行 / Line under the name",
 					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "string"
 				},
@@ -1124,6 +1127,9 @@
 					"slug": "title",
 					"label": "ページタイトル / Page title",
 					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "string"
 				},
@@ -1131,6 +1137,9 @@
 					"slug": "lead",
 					"label": "ページのリード文 / Page intro",
 					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1345,6 +1354,9 @@
 					"slug": "title",
 					"label": "ページタイトル / Page title",
 					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "string"
 				},
@@ -1352,6 +1364,9 @@
 					"slug": "intro",
 					"label": "ページのリード文 / Page intro",
 					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1570,6 +1585,9 @@
 					"slug": "title",
 					"label": "ページタイトル / Page title",
 					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "string"
 				},
@@ -1577,6 +1595,9 @@
 					"slug": "intro",
 					"label": "ページのリード文 / Page intro",
 					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -1668,6 +1689,9 @@
 					"slug": "title",
 					"label": "ページタイトル / Page title",
 					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "string"
 				},
@@ -1675,6 +1699,9 @@
 					"slug": "lead",
 					"label": "ページのリード文 / Page intro",
 					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2032,6 +2059,9 @@
 					"slug": "title",
 					"label": "ページタイトル / Page title",
 					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "string"
 				},
@@ -2039,6 +2069,9 @@
 					"slug": "lead",
 					"label": "ページのリード文 / Page intro",
 					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2148,6 +2181,9 @@
 					"slug": "title",
 					"label": "ページタイトル / Page title",
 					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "string"
 				},
@@ -2155,6 +2191,9 @@
 					"slug": "intro",
 					"label": "ページのリード文 / Page intro",
 					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2314,6 +2353,9 @@
 					"slug": "headline",
 					"label": "ページタイトル / Page title",
 					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "string"
 				},
@@ -2321,6 +2363,9 @@
 					"slug": "lead",
 					"label": "ページのリード文 / Page intro",
 					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2499,6 +2544,9 @@
 					"slug": "tagline",
 					"label": "キャッチコピー(タブ・検索結果) / Tagline (browser tab, search results)",
 					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "string"
 				},
@@ -2506,6 +2554,9 @@
 					"slug": "description",
 					"label": "サイトの説明(検索結果) / Site description (search results)",
 					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2525,6 +2576,9 @@
 					"slug": "title",
 					"label": "見つからないページの見出し / Page not found: heading",
 					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "string"
 				},
@@ -2565,6 +2619,9 @@
 					"slug": "title_2",
 					"label": "ブログのページタイトル / Blog: page title",
 					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "string"
 				},
@@ -2572,6 +2629,9 @@
 					"slug": "lead_2",
 					"label": "ブログのリード文 / Blog: intro",
 					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "string"
 				},
