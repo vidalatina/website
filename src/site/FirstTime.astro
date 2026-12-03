@@ -76,14 +76,16 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 					<SectionHead lang={lang} id="evening-title" title={t(c.evening.title, lang)} />
 					<p class="m-0">{str.eveningLead}</p>
 				</div>
-				<div class="border-border relative mx-auto w-full max-w-[420px] overflow-hidden rounded-lg border shadow-(--shadow-card) min-[820px]:max-w-none">
+				{/* The frame is 4:3 inside its border itself, before the picture inside it is read (see the party night on
+				    Home.astro); `box-content`, so its width leaves room for the border. */}
+				<div class="border-border relative mx-auto box-content aspect-[4/3] w-[calc(100%-2px)] max-w-[418px] overflow-hidden rounded-lg border shadow-(--shadow-card) min-[820px]:max-w-none">
 					<ZoomablePhoto
 						client:visible
 						lang={lang}
 						photo={photo}
 						loading="lazy"
-						className="rounded-none"
-						imgClassName="aspect-[4/3] object-cover"
+						className="h-full rounded-none"
+						imgClassName="h-full object-cover"
 					/>
 					<span aria-hidden="true" class:list={[enlargeChip, "end-2.5 bottom-2.5"]}>{cardStrings[lang].enlarge}</span>
 				</div>

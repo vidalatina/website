@@ -1,3 +1,4 @@
+import { sizeOf } from "@/data/photos";
 import { osakaDay, textOf } from "@/lib/format";
 import type { Booking, DanceStyle, L10n, Lang, Photo, PriceTier, Slot, VenueId, VLEvent } from "@/data/types";
 
@@ -130,11 +131,14 @@ export function toEvents(records: EventRecord[], fallbackPhotos: Record<string, 
 		const flyerSrc = main.flyer ? imageSrc(main.flyer) : undefined;
 		const flyer = flyerSrc ? main.flyer : undefined;
 		if (flyer && flyerSrc) {
+			// Saved without a size (one of the site's own flyers, picked in the dashboard): its size from the photo list.
+			const { width, height } =
+				flyer.width && flyer.height ? { width: flyer.width, height: flyer.height } : (sizeOf(flyerSrc) ?? { width: 1200, height: 1500 });
 			photos.push({
 				id: `flyer:${slug}`,
 				src: flyerSrc,
-				width: flyer.width ?? 1200,
-				height: flyer.height ?? 1500,
+				width,
+				height,
 				alt: { ja: flyer.alt || title.ja, en: flyer.alt || title.en },
 			});
 		}

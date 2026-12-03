@@ -63,6 +63,8 @@ const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 				<p class="m-0 mb-[22px]" lang={lang}>
 					<a href={href("/news", lang)} class={ghostButton}><span aria-hidden="true">←&nbsp;</span>{str.back}</a>
 				</p>
+				{/* Its width comes from its shape (`--ratio`), up to 600px tall and 800px wide (as `sizes` says): sized by the picture itself, it took no room
+				    until the file came in, then pushed the post down. The height limit stays, should the saved size be wrong. */}
 				{cover ? (
 					<img
 						src={cover.src}
@@ -70,7 +72,8 @@ const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 						width={cover.width}
 						height={cover.height}
 						alt={cover.alt}
-						class="mx-auto mb-5 block h-auto max-h-[600px] w-auto max-w-full rounded-lg shadow-(--shadow-card)"
+						style={`--ratio:${cover.width / cover.height}`}
+						class="mx-auto mb-5 block h-auto max-h-[600px] w-[min(100%,calc(600px*var(--ratio)))] rounded-lg object-contain shadow-(--shadow-card) min-[840px]:w-[min(100%,800px,calc(600px*var(--ratio)))]"
 					/>
 				) : null}
 				<header class="max-w-[46rem]">

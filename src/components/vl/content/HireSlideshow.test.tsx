@@ -11,8 +11,9 @@ const twelve = Array.from({ length: 12 }, (_, i) => {
 	return { ...photo, id: `${photo.id}-${i}`, alt: { en: `${photo.alt.en} ${i + 1}`, ja: `${photo.alt.ja} ${i + 1}` } };
 });
 
+// The count on show: the chip also holds every count unseen, which keep it as wide as the widest.
 const counterOf = (container: HTMLElement) => () =>
-	container.querySelector("[data-slot=carousel] > span:nth-of-type(2)")?.textContent;
+	container.querySelector("[data-slot=carousel] > span:nth-of-type(2) > span:not(.invisible)")?.textContent;
 
 test("the slideshow is a named carousel that pages with its buttons, dots and arrow keys", async () => {
 	const screen = await render(<HireSlideshow viewTransition={false} lang="en" photos={slides} label="Photos of the room" />);

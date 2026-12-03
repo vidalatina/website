@@ -307,8 +307,15 @@ const inlineLink =
 					{str.lessonsLink && <a href={h("/lessons")} class={button}>{str.lessonsLink}</a>}
 				</div>
 			</div>
-			<div class="border-border relative overflow-hidden rounded-lg border shadow-(--shadow-card)">
-				<ZoomablePhoto client:visible lang={lang} photo={partyNight} loading="lazy" className="rounded-none" />
+			{/* The frame has the photo's shape itself (`box-content`: the shape of the space inside its border), so it
+			    is its full size before the picture inside it is read. A slow page is drawn while it is still coming in;
+			    sized by the picture, the frame was drawn small and then grew, and the words beside it, centred on it,
+			    moved down. */}
+			<div
+				class="border-border relative box-content overflow-hidden rounded-lg border shadow-(--shadow-card)"
+				style={`aspect-ratio:${partyNight.width}/${partyNight.height}`}
+			>
+				<ZoomablePhoto client:visible lang={lang} photo={partyNight} loading="lazy" className="h-full rounded-none" imgClassName="h-full object-cover" />
 				<span aria-hidden="true" class:list={[enlargeChip, "end-2.5 bottom-2.5"]}>{cardStrings[lang].enlarge}</span>
 			</div>
 		</div>

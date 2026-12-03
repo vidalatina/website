@@ -148,11 +148,21 @@ export function HireSlideshow({ lang, photos, label, className, viewTransition =
 				<span aria-hidden="true" className={cn(enlargeChip, "start-2.5 top-2.5 z-[4]")}>
 					{homeStrings[lang].enlarge}
 				</span>
+				{/* As wide as its widest wording from the start: every count is drawn unseen in the same cell. Sized by the
+				    count on show, it widened and narrowed from its right edge as the photos turned, since the site's
+				    font has no figures of one width (`tabular-nums` changes nothing in it): "10" is wider than "12". */}
 				<span
 					aria-hidden="true"
-					className={cn(chip, "end-2.5 top-2.5 px-3 py-1 text-[13px] tracking-[0.08em] tabular-nums")}
+					className={cn(chip, "end-2.5 top-2.5 grid px-3 py-1 text-end text-[13px] tracking-[0.08em] tabular-nums")}
 				>
-					{page} / {total}
+					{photos.map((photo, i) => (
+						<span key={photo.id} className="invisible col-start-1 row-start-1">
+							{i + 1} / {total}
+						</span>
+					))}
+					<span className="col-start-1 row-start-1">
+						{page} / {total}
+					</span>
 				</span>
 
 				<button type="button" aria-label={s.previous} onClick={() => api?.scrollPrev()} className={cn(arrow, "start-3")}>
