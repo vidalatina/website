@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import cloudflare from "@astrojs/cloudflare";
 import { cacheCloudflare } from "@astrojs/cloudflare/cache";
 import react from "@astrojs/react";
@@ -73,8 +74,12 @@ export default defineConfig({
 			// R2 is not enabled on the preview account yet. Building with EMDASH_NO_MEDIA=1 leaves out the media
 			// library (and the bucket binding) so the site can still be deployed; the pages do not use it.
 			...(process.env.EMDASH_NO_MEDIA ? {} : { storage: r2({ binding: "MEDIA" }) }),
-			// Row editors for the event times and prices.
-			plugins: [fieldKitPlugin()],
+			// Row editors for the event times and prices, and the dashboard's "Pages" item (one link per page and
+			// language, in place of the nine page forms, which are hidden from the sidebar).
+			plugins: [
+				fieldKitPlugin(),
+				{ id: "pages-menu", version: "0.1.0", entrypoint: fileURLToPath(new URL("./src/plugins/pages-menu.ts", import.meta.url)) },
+			],
 			// Visitors get kept pages, the same for everyone. An editor gets an "Edit" button on them, which
 			// reloads the page fresh with the editing toolbar.
 			toolbar: "client",

@@ -853,6 +853,7 @@
 			"description": "このページの文章です。サイトのページ上で文章をクリックして書きかえることもできます。英語は右の Translations から EN を開きます。 / The texts of this page. You can also click a text on the site's page and type over it. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. A list (steps, bullets) is shared by both entries and holds both languages in each row. Do not add or remove entries.",
 			"icon": "file-text",
 			"group": "Pages",
+			"hidden": true,
 			"urlPattern": "/",
 			"supports": [
 				"drafts",
@@ -1114,6 +1115,7 @@
 			"description": "このページの文章です。サイトのページ上で文章をクリックして書きかえることもできます。英語は右の Translations から EN を開きます。 / The texts of this page. You can also click a text on the site's page and type over it. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. A list (steps, bullets) is shared by both entries and holds both languages in each row. Do not add or remove entries.",
 			"icon": "file-text",
 			"group": "Pages",
+			"hidden": true,
 			"urlPattern": "/{slug}",
 			"supports": [
 				"drafts",
@@ -1341,6 +1343,7 @@
 			"description": "このページの文章です。サイトのページ上で文章をクリックして書きかえることもできます。英語は右の Translations から EN を開きます。 / The texts of this page. You can also click a text on the site's page and type over it. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. A list (steps, bullets) is shared by both entries and holds both languages in each row. Do not add or remove entries.",
 			"icon": "file-text",
 			"group": "Pages",
+			"hidden": true,
 			"urlPattern": "/{slug}",
 			"supports": [
 				"drafts",
@@ -1572,6 +1575,7 @@
 			"description": "このページの文章です。サイトのページ上で文章をクリックして書きかえることもできます。英語は右の Translations から EN を開きます。 / The texts of this page. You can also click a text on the site's page and type over it. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. A list (steps, bullets) is shared by both entries and holds both languages in each row. Do not add or remove entries.",
 			"icon": "file-text",
 			"group": "Pages",
+			"hidden": true,
 			"urlPattern": "/{slug}",
 			"supports": [
 				"drafts",
@@ -1676,6 +1680,7 @@
 			"description": "このページの文章です。サイトのページ上で文章をクリックして書きかえることもできます。英語は右の Translations から EN を開きます。 / The texts of this page. You can also click a text on the site's page and type over it. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. A list (steps, bullets) is shared by both entries and holds both languages in each row. Do not add or remove entries.",
 			"icon": "file-text",
 			"group": "Pages",
+			"hidden": true,
 			"urlPattern": "/{slug}",
 			"supports": [
 				"drafts",
@@ -2046,6 +2051,7 @@
 			"description": "このページの文章です。サイトのページ上で文章をクリックして書きかえることもできます。英語は右の Translations から EN を開きます。 / The texts of this page. You can also click a text on the site's page and type over it. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. A list (steps, bullets) is shared by both entries and holds both languages in each row. Do not add or remove entries.",
 			"icon": "file-text",
 			"group": "Pages",
+			"hidden": true,
 			"urlPattern": "/{slug}",
 			"supports": [
 				"drafts",
@@ -2168,6 +2174,7 @@
 			"description": "このページの文章です。サイトのページ上で文章をクリックして書きかえることもできます。英語は右の Translations から EN を開きます。 / The texts of this page. You can also click a text on the site's page and type over it. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. A list (steps, bullets) is shared by both entries and holds both languages in each row. Do not add or remove entries.",
 			"icon": "file-text",
 			"group": "Pages",
+			"hidden": true,
 			"urlPattern": "/{slug}",
 			"supports": [
 				"drafts",
@@ -2340,6 +2347,7 @@
 			"description": "このページの文章です。サイトのページ上で文章をクリックして書きかえることもできます。英語は右の Translations から EN を開きます。 / The texts of this page. You can also click a text on the site's page and type over it. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. A list (steps, bullets) is shared by both entries and holds both languages in each row. Do not add or remove entries.",
 			"icon": "file-text",
 			"group": "Pages",
+			"hidden": true,
 			"urlPattern": "/{slug}",
 			"supports": [
 				"drafts",
@@ -2532,6 +2540,7 @@
 			"description": "いくつかのページで使う文章です。英語は右の Translations から EN を開きます。 / Texts used on several pages. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. Do not add or remove entries.",
 			"icon": "file-text",
 			"group": "Pages",
+			"hidden": true,
 			"supports": [
 				"drafts",
 				"revisions",
@@ -2766,6 +2775,7 @@
 			"labelSingular": "Detail",
 			"description": "電話番号、メール、地図のリンクなど。日本語と英語で共通です。SNSのアカウントは Settings › Social で設定します。 / Phone, email and the map link, the same in both languages. Social accounts are under Settings › Social. Do not add or remove entries: the site picks each detail by its slug.",
 			"icon": "address-book",
+			"group": "Pages",
 			"supports": [
 				"revisions"
 			],
