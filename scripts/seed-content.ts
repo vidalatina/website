@@ -341,6 +341,10 @@ const pageCollections = registry.forms.map((form, index) => ({
 			: "このページの文章です。サイトのページ上で文章をクリックして書きかえることもできます。英語は右の Translations から EN を開きます。 / The texts of this page. You can also click a text on the site's page and type over it. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. A list (steps, bullets) is shared by both entries and holds both languages in each row. Do not add or remove entries.",
 	icon: "file-text",
 	group: "Pages",
+	// Out of the sidebar, the command palette and the dashboard's quick actions: a page form holds one entry
+	// per language, and its list screen's "Add New" invites a second one. The "Page texts" item
+	// (src/plugins/pages-menu.ts) opens the entries instead.
+	hidden: true,
 	// The dashboard links an entry to this address. The home page lives at "/" (its slug would
 	// give "/home"), and the shared texts have no page of their own, so they get no link.
 	// push-content leaves addresses alone: change a live site's with PUT /schema/collections/<slug>.
@@ -453,6 +457,9 @@ const detailsCollection = {
 	description:
 		"電話番号、メール、地図のリンクなど。日本語と英語で共通です。SNSのアカウントは Settings › Social で設定します。 / Phone, email and the map link, the same in both languages. Social accounts are under Settings › Social. Do not add or remove entries: the site picks each detail by its slug.",
 	icon: "address-book",
+	// With the "Page texts" item (src/plugins/pages-menu.ts), which only shows in Content inside a folder
+	// that holds a visible collection.
+	group: "Pages",
 	supports: ["revisions"],
 	titleField: "name",
 	admin: { listColumns: ["value"] },
