@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { siteMenu, strings } from "./strings";
 
 /** "page" on the page itself, "true" on a page inside its section (an event under /events). */
-export const currentState = (path: string, currentPath: string) => {
+const currentState = (path: string, currentPath: string) => {
 	if (currentPath === path) return "page" as const;
 	if (path !== "/" && currentPath.startsWith(`${path}/`)) return "true" as const;
 	return undefined;
@@ -47,7 +47,7 @@ const iconProps = {
  * head script (lib/theme.js) handles the press. Which icon and name show comes from CSS (`dark:`), so they
  * are right before any script runs: a moon to go dark on the light page, a sun to go light on the dark one.
  */
-export function ThemeToggle({ lang }: { lang: Lang }) {
+function ThemeToggle({ lang }: { lang: Lang }) {
 	const s = strings[lang];
 	return (
 		<button

@@ -17,7 +17,7 @@ export interface PageEntry {
 	locale?: string | null;
 }
 
-export const defaultLocale = "ja";
+const defaultLocale = "ja";
 const localeOf = (entry: { locale?: string | null }) => (entry.locale ?? defaultLocale).toLowerCase();
 
 export const isPageForm = (collection: string) => /^page_[a-z0-9_]+$/.test(collection);

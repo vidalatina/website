@@ -1,6 +1,6 @@
 import type { Lang } from "@/data/types";
 
-export const strings = {
+const strings = {
 	ja: {
 		item: "内容",
 		price: "料金",

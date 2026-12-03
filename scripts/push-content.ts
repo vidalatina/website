@@ -17,11 +17,7 @@
  *
  * A run that was cut off can be run again: it picks up the forms, fields and fixed entries it missed.
  * A list editors add to (events, FAQ, news, the weekly schedule) is only filled while it is empty, so
- * a run cut off half way through one leaves it short. Before anyone has edited the site, finish it with
- *
- *   bun scripts/push-content.ts https://example.com --finish
- *
- * which adds and publishes every starting entry a list is missing, also one an editor removed on purpose.
+ * a run cut off half way through one leaves it short: add the missing entries in the dashboard.
  */
 import { readFileSync } from "node:fs";
 import { siteClient } from "./site-client";
@@ -29,7 +25,6 @@ import { siteClient } from "./site-client";
 const url = process.argv[2];
 if (!url) throw new Error("Give the site's address, such as http://localhost:4321");
 const origin = new URL(url).origin;
-const finish = process.argv.includes("--finish");
 
 /** Lists with a fixed set of entries, one per key in the code. Missing ones are always added. */
 const keyed = ["prices", "details", "photos"];
@@ -67,7 +62,7 @@ const api = siteClient(origin);
 const request = (method: string, path: string, body?: unknown) =>
 	(api as unknown as { request: (method: string, path: string, body?: unknown) => Promise<unknown> }).request(method, path, body);
 
-/** A small site on a free plan refuses a request now and then; the same request passes a moment later. */
+/** The site refuses a request now and then (a 503 while the Worker is busy); the same request passes a moment later. */
 async function patiently<T>(what: string, run: () => Promise<T>): Promise<T> {
 	for (let attempt = 1; ; attempt++) {
 		try {
@@ -214,7 +209,7 @@ for (const slug of ours) {
 	}
 	// A list that editors add to and remove from only gets its starting entries while it is still empty.
 	// The code decides which entries a keyed list or a page's form has; editors decide for the others.
-	const fixed = finish || keyed.includes(slug) || slug.startsWith("page_");
+	const fixed = keyed.includes(slug) || slug.startsWith("page_");
 	if (!fixed && (present.ja?.size || present.en?.size)) continue;
 	// Seed id to the entry's id on the site, to hang each translation (events and news have them) on its Japanese entry.
 	const ids = new Map<string, string>();

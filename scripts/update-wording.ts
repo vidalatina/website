@@ -39,7 +39,7 @@ const collections = ["prices", "faq", "page_home", "page_schedule", "page_lesson
 const origin = new URL(process.argv[2] ?? "").origin;
 const api = siteClient(origin);
 
-/** A small site on a free plan fails a request now and then; the same request passes a moment later. */
+/** The site fails a request now and then (a 503 while the Worker is busy); the same request passes a moment later. */
 async function patiently<T>(run: () => Promise<T>): Promise<T> {
 	for (let attempt = 1; ; attempt++) {
 		try {
