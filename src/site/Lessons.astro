@@ -105,8 +105,8 @@ const section = "pt-10 pb-2";
 				<p class="m-0 mt-1">{text.noBookingBody}</p>
 			</div>
 			<div class="mt-4 flex flex-wrap gap-3">
-				<a href={`${href("/schedule", lang)}?view=month`} class={button}>{text.schedule}</a>
-				<a href={href("/first-time", lang)} class={ghostButton}>{text.firstTime}</a>
+				{text.schedule && <a href={`${href("/schedule", lang)}?view=month`} class={button}>{text.schedule}</a>}
+				{text.firstTime && <a href={href("/first-time", lang)} class={ghostButton}>{text.firstTime}</a>}
 			</div>
 		</div>
 	</section>

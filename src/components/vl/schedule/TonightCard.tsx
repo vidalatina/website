@@ -203,14 +203,14 @@ export function TonightCard({
 					<p className="text-cream/80 text-lg">{s.closedNote}</p>
 				)}
 
-				{primaryAction || secondaryAction ? (
+				{primaryAction?.label || secondaryAction?.label ? (
 					<div className="flex flex-wrap gap-3">
-						{primaryAction ? (
+						{primaryAction?.label ? (
 							<a href={primaryAction.href} className={cn(buttonVariants({ size: "lg" }), "h-12 px-6 text-base")}>
 								{primaryAction.label}
 							</a>
 						) : null}
-						{secondaryAction ? (
+						{secondaryAction?.label ? (
 							<a
 								href={secondaryAction.href}
 								className={cn(

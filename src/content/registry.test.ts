@@ -186,8 +186,27 @@ describe("applyContent", () => {
 		const start = { ...copy.home.hero.headline };
 		save({ texts: { "copy.home.hero.headline": { en: "Come and dance." } } });
 		expect(copy.home.hero.headline).toEqual({ ja: start.ja, en: "Come and dance." });
-		save({ texts: { "copy.home.hero.headline": { ja: " ", en: "" } } });
+		save({ texts: { "copy.home.hero.headline": { en: undefined } } });
 		expect(copy.home.hero.headline).toEqual(start);
+	});
+
+	test("an emptied text stays empty, so the page leaves it out; only a text with nothing stored shows the starting wording", () => {
+		const start = { ...copy.home.about.body };
+		save({ texts: { "copy.home.about.body": { ja: " ", en: "" } } });
+		expect(copy.home.about.body).toEqual({ ja: "", en: "" });
+		save({ texts: { "copy.home.about.body": { ja: "", en: undefined } } });
+		expect(copy.home.about.body).toEqual({ ja: "", en: start.en });
+		applyContent(nothing());
+		expect(copy.home.about.body).toEqual(start);
+	});
+
+	test("a page's title and intro are required, and keep the starting wording if the dashboard holds them empty", () => {
+		const required = registry.texts.filter((leaf) => leaf.required).map((leaf) => leaf.key);
+		expect(required).toEqual(expect.arrayContaining(["copy.lessons.title", "copy.lessons.intro", "site.description", "views.news.title"]));
+		expect(required).not.toContain("copy.home.about.body");
+		const start = { ...copy.lessons.title };
+		save({ texts: { "copy.lessons.title": { ja: "", en: "" } } });
+		expect(copy.lessons.title).toEqual(start);
 	});
 
 	test("page-level texts follow too", () => {

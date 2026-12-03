@@ -375,6 +375,8 @@ const pageCollections = registry.forms.map((form, index) => ({
 			: {
 					slug: leaf.field,
 					label: fieldLabel(leaf.label),
+					// The page's title and intro cannot be saved empty; any other text can, and the page leaves it out.
+					...(leaf.required ? { required: true } : {}),
 					searchable: true,
 					// A box as tall as the starting wording needs (EmDash's own default is ten lines).
 					...(isLongText(leaf) ? { type: "text", options: { rows: rowsOf(leaf.initial) } } : { type: "string" }),

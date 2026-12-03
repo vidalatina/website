@@ -153,9 +153,11 @@ export function PosterDetails({ event, lang, href, venue, contact, children }: P
 				<DateBadge date={event.date} lang={lang} edit={`events:${event.slug}:date`} />
 			</p>
 			<h3 className="font-display m-0 mb-1.5 text-xl leading-[1.45] [word-break:auto-phrase]">
-				<a href={href} className={titleLink}>
-					{t(event.title, lang)}
-				</a>
+				{t(event.title, lang) ? (
+					<a href={href} className={titleLink}>
+						{t(event.title, lang)}
+					</a>
+				) : null}
 			</h3>
 			<p className="my-1.5" data-vl-edit={`events:${event.slug}:summary`}>
 				{t(event.summary, lang)}
@@ -173,12 +175,14 @@ export function PosterDetails({ event, lang, href, venue, contact, children }: P
 			<PriceLine event={event} lang={lang} />
 			{notes.length ? <p className="my-1.5 font-bold">{notes.join(lang === "ja" ? "・" : " · ")}</p> : null}
 			{children}
-			<p className="mt-1.5 mb-3">
-				<a href={href} className={inlineLink}>
-					{str.details}
-					<span className="sr-only">: {t(event.title, lang)}</span>
-				</a>
-			</p>
+			{str.details ? (
+				<p className="mt-1.5 mb-3">
+					<a href={href} className={inlineLink}>
+						{str.details}
+						<span className="sr-only">: {t(event.title, lang)}</span>
+					</a>
+				</p>
+			) : null}
 			<BookLine lang={lang} contact={contact} label={event.booking === "walk-in" ? str.enquiries : str.bookAndAsk} />
 		</>
 	);

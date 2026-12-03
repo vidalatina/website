@@ -17,6 +17,9 @@ const focusRing =
 /** The page's main action, kept in reach of the thumb on phones. Pair it with BookingBarSpacer. */
 export function BookingBar({ lang, label, href, secondaryLabel, secondaryHref, note }: BookingBarProps) {
 	const external = (url: string) => /^https?:/.test(url);
+	const second = secondaryLabel && secondaryHref;
+	// A link whose label was emptied in the dashboard is left out; with neither link, so is the bar.
+	if (!label && !second) return null;
 	return (
 		<aside
 			aria-label={strings[lang].bookingBar}
@@ -25,17 +28,19 @@ export function BookingBar({ lang, label, href, secondaryLabel, secondaryHref, n
 			<div className="mx-auto flex max-w-xl flex-col gap-2 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
 				{note ? <p className="text-cream/80 text-center text-sm">{note}</p> : null}
 				<div className="flex gap-2">
-					<a
-						href={href}
-						rel={external(href) ? "noopener" : undefined}
-						className={cn(
-							"bg-primary text-primary-foreground hover:bg-primary/85 flex h-12 lift-0 min-w-0 flex-1 items-center justify-center rounded-full px-5 text-base font-semibold",
-							focusRing,
-						)}
-					>
-						<span className="truncate">{label}</span>
-					</a>
-					{secondaryLabel && secondaryHref ? (
+					{label ? (
+						<a
+							href={href}
+							rel={external(href) ? "noopener" : undefined}
+							className={cn(
+								"bg-primary text-primary-foreground hover:bg-primary/85 flex h-12 lift-0 min-w-0 flex-1 items-center justify-center rounded-full px-5 text-base font-semibold",
+								focusRing,
+							)}
+						>
+							<span className="truncate">{label}</span>
+						</a>
+					) : null}
+					{second ? (
 						<a
 							href={secondaryHref}
 							rel={external(secondaryHref) ? "noopener" : undefined}
