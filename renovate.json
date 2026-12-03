@@ -31,10 +31,11 @@
       "matchUpdateTypes": ["patch", "minor"]
     },
     {
-      "description": "Group EmDash packages; take their fixes without the one-day wait",
+      "description": "Group EmDash packages. A person merges them: the site reads EmDash's own tables and toolbar script, which a minor update may change, and main deploys itself. Pinned, so refreshing the lockfile cannot move them either",
       "groupName": "emdash",
       "matchPackageNames": ["emdash", "@emdash-cms/**"],
-      "minimumReleaseAge": "0 days"
+      "rangeStrategy": "pin",
+      "automerge": false
     },
     {
       "description": "Group Astro packages",

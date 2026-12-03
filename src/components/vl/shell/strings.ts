@@ -46,7 +46,7 @@ export const firstTime: NavItem = {
 
 export const strings = {
 	ja: {
-		home: "Vida Latina ホーム",
+		home: "ホーム",
 		brandTagline: "ラテンバー＆ダンススクール",
 		established: "EST. 2002",
 		switchShort: "Eng",
@@ -81,7 +81,7 @@ export const strings = {
 		copyright: "© Vida Latina Dance Co. Est. 2002",
 	},
 	en: {
-		home: "Vida Latina home",
+		home: "home",
 		brandTagline: "Latin Bar & Dance School",
 		established: "EST. 2002",
 		switchShort: "日本語",

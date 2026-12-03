@@ -52,7 +52,7 @@ test("English header: the mockup's seven pills under /en, the current one marked
 	expect(links[0]?.hasAttribute("aria-current")).toBe(false);
 	expect(getComputedStyle(links[2] as HTMLElement).backgroundColor).not.toBe(getComputedStyle(links[1] as HTMLElement).backgroundColor);
 
-	await expect.element(screen.getByRole("link", { name: "Vida Latina home" })).toHaveAttribute("href", "/en");
+	await expect.element(screen.getByRole("link", { name: "VIDA LATINA Latin Bar & Dance School, home" })).toHaveAttribute("href", "/en");
 	const language = screen.getByRole("link", { name: "日本語 (Japanese)" });
 	await expect.element(language).toHaveAttribute("href", "/events");
 	await expect.element(language).toHaveAttribute("lang", "ja");

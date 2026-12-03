@@ -88,7 +88,8 @@ export function SiteHeader({ lang, currentPath, altHref }: { lang: Lang; current
 				<div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
 					<a
 						href={href("/", lang)}
-						aria-label={s.home}
+						// Starts with the words on screen, so someone who speaks to their device can say what they see.
+						aria-label={`VIDA LATINA ${s.brandTagline}, ${s.home}`}
 						className={cn("font-wordmark text-on-wine block py-1 text-[30px] leading-[1.1] no-underline", goldFocus)}
 					>
 						VIDA LATINA

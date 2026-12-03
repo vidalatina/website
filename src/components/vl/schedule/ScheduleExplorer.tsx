@@ -25,8 +25,9 @@ export interface ScheduleExplorerProps {
 // Base UI keeps the outgoing panel mounted for a frame; without this the two stack and the page jumps.
 const panel = "text-base data-ending-style:hidden";
 // The cream pill is one element that slides between tabs; the tabs themselves stay clear so nothing cross-fades.
+// A tab that is not chosen is `text-muted-foreground`: the stock 60% ink is too pale to read on the strip.
 const trigger =
-	"z-10 h-10 lift-0 min-w-20 px-4 text-sm transition-colors duration-200 sm:min-w-24 sm:px-5 data-active:bg-transparent data-active:text-background data-active:hover:text-background dark:data-active:border-transparent dark:data-active:bg-transparent dark:data-active:text-background dark:data-active:hover:text-background motion-reduce:transition-none";
+	"z-10 h-10 lift-0 min-w-20 px-4 text-sm text-muted-foreground transition-colors duration-200 sm:min-w-24 sm:px-5 data-active:bg-transparent data-active:text-background data-active:hover:text-background dark:data-active:border-transparent dark:data-active:bg-transparent dark:data-active:text-background dark:data-active:hover:text-background motion-reduce:transition-none";
 const pill =
 	"bg-cream absolute top-(--active-tab-top) left-(--active-tab-left) h-(--active-tab-height) w-(--active-tab-width) rounded-xl transition-[left,width] duration-300 ease-out motion-reduce:transition-none";
 
