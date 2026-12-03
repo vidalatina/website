@@ -1,7 +1,7 @@
 /**
  * Asks a deployed site for every page in its sitemap, so Cloudflare has each one stored again.
  *
- *   bun scripts/fill-store.ts https://vidalatina.vidalatina.workers.dev
+ *   bun scripts/fill-store.ts https://vidalatinajapan.com
  *
  * A deploy empties Cloudflare's store of rendered pages. Few people visit, so without this a page stays
  * missing until someone clicks it, and that visitor waits for it to be rendered. `bun run deploy` runs this
