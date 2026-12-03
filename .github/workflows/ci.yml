@@ -17,7 +17,7 @@ concurrency:
 jobs:
   check:
     name: Typecheck and build
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -36,7 +36,7 @@ jobs:
 
   test:
     name: Component tests
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -47,8 +47,7 @@ jobs:
       - name: Setup
         uses: ./.github/actions/setup
 
-      # Blacksmith runners (blacksmith-4vcpu-ubuntu-2404, with useblacksmith/stickydisk for this cache)
-      # are the plan once Blacksmith has registered the org.
+      # On Blacksmith's runners actions/cache is served from their own cache, next to the runner.
       - name: Cache Playwright browser binaries
         uses: actions/cache@v5
         with:
