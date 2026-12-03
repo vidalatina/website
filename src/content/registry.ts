@@ -10,7 +10,7 @@
  */
 import { copy } from "@/data/copy";
 import { faq } from "@/data/faq";
-import { flyers, photos } from "@/data/photos";
+import { flyers, photos, sizeOf } from "@/data/photos";
 import * as prices from "@/data/prices";
 import { site, venues } from "@/data/site";
 import type { L10n, Lang, Photo } from "@/data/types";
@@ -688,7 +688,10 @@ export function applyContent(saved: SavedContent, target: Registry = registry, m
 
 	for (const leaf of target.photos) {
 		const entry = saved.photos?.[leaf.key];
-		const replaced = !!entry?.src;
+		// Each entry holds the file it shows, the site's own to start with (push-content fills it in). A site file
+		// that is no longer there (renamed or removed in the code since) gives way to the photo in the code.
+		const gone = !!entry?.src && /^\/(photos|flyers)\//.test(entry.src) && !sizeOf(entry.src);
+		const replaced = !!entry?.src && !gone;
 		leaf.photo.src = replaced && entry.src ? entry.src : leaf.initial.src;
 		leaf.photo.width = (replaced && entry.width) || leaf.initial.width;
 		leaf.photo.height = (replaced && entry.height) || leaf.initial.height;

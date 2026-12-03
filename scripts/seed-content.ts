@@ -188,7 +188,8 @@ const content = events.flatMap((event) => [
 	},
 ]);
 
-const idField = { slug: "key", label: "ID(変更しないでください) / ID (do not change)", type: "string", required: true, indexed: true, translatable: false };
+// The key the code picks the entry by. Editors never need it, so the dashboard does not show it (page-forms-admin.ts).
+const idField = { slug: "key", label: "ID(変更しないでください) / ID (do not change)", type: "string", required: true, indexed: true, translatable: false, widget: "page-forms:hidden" };
 const pageField = { slug: "page", label: "ページ / Page", type: "select", translatable: false, indexed: true, validation: { options: [...pages] } };
 const placeField = { slug: "place", label: "表示される場所 / Where it shows", type: "string", translatable: false, searchable: true };
 
@@ -432,14 +433,14 @@ const photosCollection = {
 	label: "Photos",
 	labelSingular: "Photo",
 	description:
-		"サイトで使っている写真です。「Photo」に画像を入れると、その写真に入れかわります。空欄にすると、もとの写真に戻ります。写真の説明は、英語は右の Translations から EN を開いて書きます。写真は日英共通です。 / The photos the site uses. Put an image under Photo to replace one; clear it to go back to the original. The photo is shared by both languages; for the English description (alt text), open EN under Translations on the right. Do not add or remove entries: the pages pick each photo by its slug.",
+		"サイトで使っている写真です。「Photo」には、いまサイトに出ている写真が入っています。「Replace」で別の画像に入れかえ、「Remove」でもとの写真に戻します。写真の説明は、英語は右の Translations から EN を開いて書きます。写真は日英共通です。 / The photos the site uses. Photo holds the picture the site shows now: Replace it with another image, or Remove it to go back to the original. The photo is shared by both languages; for the English description (alt text), open EN under Translations on the right. Do not add or remove entries: the pages pick each photo by its slug.",
 	icon: "image",
 	supports: ["drafts", "revisions", "search"],
 	titleField: "name",
 	sortOrder: 5,
 	fields: [
 		{ slug: "name", label: "名前 / Name", type: "string", required: true, translatable: false, searchable: true },
-		{ slug: "image", label: "写真(空欄=もとの写真) / Photo (blank = the original)", type: "image", translatable: false },
+		{ slug: "image", label: "写真(「Remove」でもとの写真に戻ります) / Photo (Remove goes back to the original)", type: "image", translatable: false },
 		{ slug: "alt", label: "写真の説明(読み上げ用) / Description, read aloud to people who cannot see the photo", type: "text", searchable: true },
 		idField,
 	],
@@ -599,8 +600,14 @@ const regular = startingRegularNights().flatMap((night) =>
 	})),
 );
 
+/** A photo's entry holds the site's own file to start with, so the form shows the picture the page shows. */
+export const startingImage = (leaf: (typeof registry.photos)[number]) => ({
+	src: leaf.initial.src,
+	width: leaf.initial.width,
+	height: leaf.initial.height,
+});
 const photoEntries = registry.photos.flatMap((leaf) =>
-	inBothLanguages("photo", leaf.key, (lang) => ({ name: leaf.name, alt: leaf.initial.alt[lang], key: leaf.key })),
+	inBothLanguages("photo", leaf.key, (lang) => ({ name: leaf.name, image: startingImage(leaf), alt: leaf.initial.alt[lang], key: leaf.key })),
 );
 
 const ours = [

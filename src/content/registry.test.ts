@@ -278,6 +278,26 @@ describe("applyContent", () => {
 		expect(site.youtube.url).toBe(start.youtube);
 	});
 
+	test("a photo's entry shows the file it holds: an upload, another of the site's files, or the original", () => {
+		const leaf = registry.photos[0]!;
+		const original = { ...leaf.initial };
+		save({ photos: { [leaf.key]: { src: "/_emdash/api/media/file/01ABC.jpg", width: 800, height: 600, alt: {} } } });
+		expect(leaf.photo).toMatchObject({ src: "/_emdash/api/media/file/01ABC.jpg", width: 800, height: 600 });
+		const other = registry.photos[1]!.initial.src;
+		save({ photos: { [leaf.key]: { src: other, alt: {} } } });
+		expect(leaf.photo.src).toBe(other);
+		save({ photos: { [leaf.key]: { src: original.src, width: original.width, height: original.height, alt: {} } } });
+		expect(leaf.photo).toMatchObject({ src: original.src, width: original.width, height: original.height });
+		save({ photos: { [leaf.key]: { alt: {} } } });
+		expect(leaf.photo.src).toBe(original.src);
+	});
+
+	test("a photo's entry that holds a site file no longer there shows the photo in the code", () => {
+		const leaf = registry.photos[0]!;
+		save({ photos: { [leaf.key]: { src: "/photos/renamed-since.jpg", width: 10, height: 10, alt: {} } } });
+		expect(leaf.photo).toMatchObject({ src: leaf.initial.src, width: leaf.initial.width, height: leaf.initial.height });
+	});
+
 	test("a contact detail that cannot be used keeps the starting one", () => {
 		save({ details: { "site.phone": "call me", "site.email": "not an email" } });
 		expect(site.phone).toBe("090-8574-3272");
