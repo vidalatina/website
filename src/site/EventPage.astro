@@ -7,6 +7,7 @@ import type { Lang } from "@/data/types";
 import type { EventPageData } from "@/lib/events";
 import { href, t } from "@/lib/format";
 import { eventData } from "@/lib/structured-data";
+import { originOf } from "@/lib/site-origin";
 import Site from "@/layouts/Site.astro";
 import NotFound from "@/site/NotFound.astro";
 import { ticketContact } from "@/site/shared";
@@ -54,7 +55,7 @@ const accounts = {
 			description={t(event.summary, lang)}
 			image={photo?.src}
 			booking={booking}
-			jsonLd={isPreview ? [] : [eventData(event, lang, Astro.url.origin, photo)]}
+			jsonLd={isPreview ? [] : [eventData(event, lang, originOf(Astro.url), photo)]}
 		>
 			{isPreview ? (
 				<p role="status" class="bg-cream text-background px-5 py-3 text-center text-sm font-medium">
