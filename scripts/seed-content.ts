@@ -376,7 +376,9 @@ const pageCollections = registry.forms.map((form, index) => ({
 					slug: leaf.field,
 					label: fieldLabel(leaf.label),
 					// The page's title and intro cannot be saved empty; any other text can, and the page leaves it out.
-					...(leaf.required ? { required: true } : {}),
+					// `required` only takes on a new site: EmDash will not change it on a field that exists. At least
+					// one character does the same on every site, and push-content keeps it in step.
+					...(leaf.required ? { required: true, validation: { minLength: 1 } } : {}),
 					searchable: true,
 					// A box as tall as the starting wording needs (EmDash's own default is ten lines).
 					...(isLongText(leaf) ? { type: "text", options: { rows: rowsOf(leaf.initial) } } : { type: "string" }),

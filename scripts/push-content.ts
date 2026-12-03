@@ -147,12 +147,14 @@ for (const slug of ours) {
 				grew = true;
 				continue;
 			}
-			// A field's name, whether it may be left empty, its widget's settings (a box's height, a list's columns)
+			// A field's name, whether it may be saved empty, its widget's settings (a box's height, a list's columns)
 			// and whether its box has one line or several follow the code. The type only ever moves between `string` and `text`, which EmDash
 			// changes in place because both keep plain text: the values stay as they are.
 			const change: Record<string, unknown> = {};
 			if (existing.label !== field.label) change.label = field.label;
-			if (!!existing.required !== !!field.required) change.required = !!field.required;
+			// Whether a text may be saved empty is its validation (at least one character): EmDash changes that in
+			// place, while `required` would need a content migration, so `required` is left as the field has it.
+			if (stable(existing.validation ?? null) !== stable(field.validation ?? null)) change.validation = field.validation ?? null;
 			if (stable(existing.options) !== stable(field.options)) change.options = field.options ?? {};
 			const texts = ["string", "text"];
 			if (existing.type !== field.type && texts.includes(existing.type) && texts.includes(String(field.type))) change.type = field.type;
