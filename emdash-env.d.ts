@@ -68,6 +68,22 @@ export interface CalendarChange {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface MonthCalendar {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  month: string;
+  image: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  alt?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface Price {
   id: string;
   slug: string | null;
@@ -487,6 +503,7 @@ declare module "emdash" {
     events: Event;
     regular_nights: RegularNight;
     calendar_changes: CalendarChange;
+    month_calendars: MonthCalendar;
     prices: Price;
     faq: Faq;
     photos: Photo;

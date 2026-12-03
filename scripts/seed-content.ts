@@ -18,6 +18,7 @@ import { isLongText, pages, registry, rowsOf, slugOf } from "../src/content/regi
 import { startingEvents as events } from "../src/data/events";
 import { faq } from "../src/data/faq";
 import { site } from "../src/data/site";
+import { sizeOf, startingCalendars } from "../src/data/photos";
 import { changeKinds, priceGroupNames, startingRegularNights, weekdays } from "../src/data/schedule";
 import type { Lang, VLEvent } from "../src/data/types";
 
@@ -221,6 +222,32 @@ const changesCollection = {
 	],
 };
 
+const calendarsCollection = {
+	slug: "month_calendars",
+	label: "Monthly calendars",
+	labelSingular: "Monthly calendar",
+	description:
+		"トップページのスケジュールの下に表示する、印刷用の月間カレンダーです。「年月」が今月以降のカレンダーが、月の順に表示されます。月が終わると自動で表示されなくなるので、消す必要はありません。新しい月は、できしだい「Add New」で追加してください。年月と画像は日英共通です。英語の見出しと説明は、右の Translations から EN を開いて書きます(英語がないときは日本語を表示します)。 / The printed monthly calendars shown under the schedule on the home page. Every published calendar whose Month and year is this month or later shows, in month order; once its month is over it stops showing by itself, so there is no need to delete it. Add a new month with Add New as soon as it is ready. The month and year and the picture are shared by both languages; for the English heading and description, open EN under Translations on the right (without one, the English page shows the Japanese).",
+	icon: "calendar-blank",
+	supports: ["drafts", "revisions"],
+	titleField: "title",
+	dateField: "month",
+	admin: { listColumns: ["month"] },
+	sortOrder: 3,
+	fields: [
+		{ slug: "title", label: "見出し(例:2027年1月) / Heading (e.g. January 2027)", type: "string", required: true, searchable: true },
+		{ slug: "month", label: "年月(その月の何日でも可) / Month and year (pick any day of it)", type: "datetime", required: true, indexed: true, translatable: false },
+		{ slug: "image", label: "カレンダーの画像 / Calendar picture", type: "image", required: true, translatable: false },
+		{
+			slug: "alt",
+			label: "画像の説明(読み上げ用) / Description, read aloud to people who cannot see the picture",
+			type: "text",
+			searchable: true,
+			options: { rows: 3 },
+		},
+	],
+};
+
 const regularCollection = {
 	slug: "regular_nights",
 	label: "Weekly schedule",
@@ -293,7 +320,7 @@ const pricesCollection = {
 	supports: ["drafts", "revisions", "search"],
 	titleField: "name",
 	admin: { listColumns: ["amount", "place"] },
-	sortOrder: 3,
+	sortOrder: 4,
 	fields: [
 		{ slug: "name", label: "名前 / Name", type: "string", required: true, searchable: true },
 		{ slug: "amount", label: "金額(税込) / Amount (¥)", type: "integer", required: true, translatable: false, validation: { min: 0 } },
@@ -315,7 +342,7 @@ const faqCollection = {
 	supports: ["drafts", "revisions", "search"],
 	titleField: "question",
 	admin: { listColumns: ["section", "order"] },
-	sortOrder: 4,
+	sortOrder: 5,
 	fields: [
 		// One entry per language: the texts are the entry's own, the rest is shared by both languages.
 		{ slug: "question", label: "質問 / Question", type: "string", required: true, searchable: true },
@@ -410,7 +437,7 @@ const newsCollection = {
 	urlPattern: "/news/{slug}",
 	supports: ["drafts", "revisions", "preview", "scheduling", "search", "seo"],
 	titleField: "title",
-	sortOrder: 6,
+	sortOrder: 7,
 	fields: [
 		{ slug: "title", label: "タイトル / Title", type: "string", required: true, searchable: true },
 		{ slug: "cover", label: "写真 / Cover photo", type: "image", translatable: false },
@@ -437,7 +464,7 @@ const photosCollection = {
 	icon: "image",
 	supports: ["drafts", "revisions", "search"],
 	titleField: "name",
-	sortOrder: 5,
+	sortOrder: 6,
 	fields: [
 		{ slug: "name", label: "名前 / Name", type: "string", required: true, translatable: false, searchable: true },
 		{ slug: "image", label: "写真(「Remove」でもとの写真に戻ります) / Photo (Remove goes back to the original)", type: "image", translatable: false },
@@ -610,10 +637,22 @@ const photoEntries = registry.photos.flatMap((leaf) =>
 	inBothLanguages("photo", leaf.key, (lang) => ({ name: leaf.name, image: startingImage(leaf), alt: leaf.initial.alt[lang], key: leaf.key })),
 );
 
+// The printed calendar the home page starts with; editors replace it each month.
+const calendars = startingCalendars.flatMap((calendar) =>
+	inBothLanguages("calendar", calendar.month, (lang) => ({
+		title: calendar.title[lang],
+		// Noon in Japan on the 1st, so the month survives any timezone conversion.
+		month: `${calendar.month}-01T12:00:00+09:00`,
+		image: { src: calendar.src, ...sizeOf(calendar.src) },
+		alt: calendar.alt[lang],
+	})),
+);
+
 const ours = [
 	eventsCollection,
 	regularCollection,
 	changesCollection,
+	calendarsCollection,
 	pricesCollection,
 	faqCollection,
 	newsCollection,
@@ -640,8 +679,8 @@ seed.meta = { name: "Vida Latina", description: "Vida Latina, a Latin dance stud
 delete seed.content.pages;
 delete seed.content.texts;
 delete seed.content.labels;
-seed.content = { ...seed.content, events: content, regular_nights: regular, prices, faq: questions, news: posts, photos: photoEntries, ...pageEntries, details };
+seed.content = { ...seed.content, events: content, regular_nights: regular, month_calendars: calendars, prices, faq: questions, news: posts, photos: photoEntries, ...pageEntries, details };
 writeFileSync(seedPath, `${JSON.stringify(seed, null, "\t")}\n`);
 console.log(
-	`Wrote ${ours.length} forms: ${events.length} events, ${regular.length} regular nights, ${prices.length} prices, ${questions.length} questions, ${registry.forms.length} page forms with ${registry.texts.length} texts and ${registry.lists.length} lists, ${photoEntries.length} photos and ${details.length} contact details.`,
+	`Wrote ${ours.length} forms: ${events.length} events, ${regular.length} regular nights, ${prices.length} prices, ${questions.length} questions, ${registry.forms.length} page forms with ${registry.texts.length} texts and ${registry.lists.length} lists, ${photoEntries.length} photos, ${calendars.length / 2} monthly calendar(s) and ${details.length} contact details.`,
 );

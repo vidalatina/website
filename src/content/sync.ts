@@ -5,7 +5,8 @@ import { applyContent, applySocial, type Marker, registry, type SavedContent, ty
 import { eachEntry, eachLanguage, sharedOf, translated } from "@/content/translated";
 import { faq, type FaqGroup, type FaqItem } from "@/data/faq";
 import { type CalendarChange, changeKinds, priceGroupNames, type RegularNight, weekdays } from "@/data/schedule";
-import type { L10n, Lang, VLEvent } from "@/data/types";
+import { sizeOf } from "@/data/photos";
+import type { L10n, Lang, Photo, VLEvent } from "@/data/types";
 import { bookings, danceStyles, imageSrc, oneOf, toSlots, venues } from "@/lib/event-records";
 import { osakaDay, textOf } from "@/lib/format";
 import { syncedLists } from "@/site/routes";
@@ -294,6 +295,7 @@ const listPaths: Record<string, string> = {
 	regular_nights: "/schedule",
 	calendar_changes: "/schedule?view=month",
 	photos: "/",
+	month_calendars: "/#schedule",
 	details: "/access",
 };
 
@@ -315,8 +317,8 @@ let entryIds: Record<Lang, EntryIds> | undefined;
 /** Collection and slug to entry id, in one language: what a `data-vl-edit` mark on the page resolves to. */
 export const getEntryIds = (lang: Lang) => {
 	if (!entryIds) {
-		const { prices = [], events = [], regular_nights = [], calendar_changes = [] } = lastRows;
-		entryIds = toEntryIds({ prices, events, regular_nights, calendar_changes });
+		const { prices = [], events = [], regular_nights = [], calendar_changes = [], month_calendars = [] } = lastRows;
+		entryIds = toEntryIds({ prices, events, regular_nights, calendar_changes, month_calendars });
 	}
 	return entryIds[lang];
 };
@@ -414,6 +416,53 @@ function toRegularNights(list: Row[]): RegularNight[] {
 	});
 }
 
+/** A printed calendar from the dashboard's "Monthly calendars" list, as the home page shows it. */
+export interface MonthCalendar {
+	slug: string;
+	/** The month it is for, as "2027-01". */
+	month: string;
+	title: L10n;
+	photo: Photo;
+}
+
+let monthCalendars: MonthCalendar[] = [];
+/** The printed calendars of a month and the months after it ("2027-01"), in month order. */
+export const getMonthCalendars = (from: string) => monthCalendars.filter((calendar) => calendar.month >= from);
+
+/**
+ * Every published calendar of the list, in month order (the oldest entry first within a month). Editors
+ * add a month's calendar when it is ready; the home page stops showing it once the month is over. An
+ * entry with no month or no picture is left out.
+ */
+function toCalendars(list: Row[], marks?: Marks): MonthCalendar[] {
+	return translated(list)
+		.flatMap((rows) => {
+			// The month and the picture are shared by both languages; the heading and the description are each language's own.
+			const main = sharedOf(rows, ["title", "alt"])!;
+			const heading = eachLanguage(rows, "title");
+			const image = parsed(main.image);
+			const src = image && typeof image === "object" ? imageSrc(image as { src?: string }) : undefined;
+			const date = main.month instanceof Date || typeof main.month === "string" ? main.month : undefined;
+			if (!heading || !src || !date) return [];
+			const saved = image as { width?: number; height?: number };
+			// Saved without a size (a picture of the site's own): its size from the photo list.
+			const size =
+				saved.width && saved.height ? { width: saved.width, height: saved.height } : (sizeOf(src) ?? { width: 1200, height: 1500 });
+			const slug = textOf(main.slug);
+			return [
+				{
+					slug,
+					month: osakaDay(date).slice(0, 7),
+					id: String(main.id ?? ""),
+					title: marks ? marks.add("month_calendars", eachEntry(rows, "title"), heading) : heading,
+					photo: { id: `calendar:${slug}`, src, ...size, alt: eachLanguage(rows, "alt") ?? heading },
+				},
+			];
+		})
+		.sort((a, b) => a.month.localeCompare(b.month) || a.id.localeCompare(b.id))
+		.map(({ id: _id, ...calendar }) => calendar);
+}
+
 /** The dashboard lists the pages read (named in src/site/routes.ts), then each page's form. */
 const tables = (): string[] => [...syncedLists, ...registry.forms.map((form) => form.collection)];
 
@@ -425,7 +474,7 @@ async function load(drafts: boolean) {
 	);
 	const found = new Map(names.map((name, index) => [name, answers[index] ?? []]));
 	const listed = (name: (typeof syncedLists)[number]) => found.get(name) ?? [];
-	const [prices, details, questions, changes, events, regular, photos] = [
+	const [prices, details, questions, changes, events, regular, photos, calendars] = [
 		listed("prices"),
 		listed("details"),
 		listed("faq"),
@@ -433,6 +482,7 @@ async function load(drafts: boolean) {
 		listed("events"),
 		listed("regular_nights"),
 		listed("photos"),
+		listed("month_calendars"),
 	];
 	const saved: SavedContent = { texts: {}, lists: {}, prices: {}, details: {}, photos: {} };
 	// Each photo's entry in each language, for a click on it in edit mode.
@@ -499,6 +549,7 @@ async function load(drafts: boolean) {
 		questions: questions ?? [],
 		changes: toChanges(changes ?? []),
 		regular: toRegularNights(regular ?? []),
+		calendars: calendars ?? [],
 		photoIds,
 		rows: {
 			...pageRows,
@@ -508,6 +559,7 @@ async function load(drafts: boolean) {
 			events: events ?? [],
 			regular_nights: regular ?? [],
 			calendar_changes: changes ?? [],
+			month_calendars: calendars ?? [],
 		},
 	};
 }
@@ -574,6 +626,7 @@ function show(loaded: Loaded) {
 	applyFaq(loaded.questions, marks);
 	calendarChanges = loaded.changes;
 	regularNights = loaded.regular;
+	monthCalendars = toCalendars(loaded.calendars, marks);
 	branding = loaded.brand;
 	photoEntries = loaded.photoIds;
 	refreshContact();

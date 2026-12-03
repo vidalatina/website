@@ -14,15 +14,15 @@ import { SocialLinks } from "@/components/vl/shell/SocialLinks";
 import { strings as shellStrings, firstTime } from "@/components/vl/shell/strings";
 import { copy } from "@/data/copy";
 import { upcomingEvents } from "@/data/events";
-import { getPhoto, monthCalendars, photoRoles } from "@/data/photos";
+import { getPhoto, photoRoles } from "@/data/photos";
 import { hireRates, hireSpecs } from "@/data/prices";
-import { getCalendarChanges, getRegularNights } from "@/content/sync";
+import { getCalendarChanges, getMonthCalendars, getRegularNights } from "@/content/sync";
 import { createSchedule } from "@/data/schedule";
 import { site, venues } from "@/data/site";
 import type { Lang, Night, Photo, PriceTier, VLEvent } from "@/data/types";
 import { loadEvents } from "@/lib/events";
 import { loadNews } from "@/lib/news";
-import { addDays, dayOfMonth, formatDay, formatMonth, formatYen, href, parseDay, t, keepUntilMidnight, todayInOsaka } from "@/lib/format";
+import { addDays, dayOfMonth, formatDay, formatYen, href, parseDay, t, keepUntilMidnight, todayInOsaka } from "@/lib/format";
 import Site from "@/layouts/Site.astro";
 import { ScheduleView } from "@/site/islands/ScheduleView";
 import { eventHref, venueList } from "@/site/shared";
@@ -52,16 +52,9 @@ const year = parseDay(today).getUTCFullYear();
 const month = parseDay(today).getUTCMonth() + 1;
 const monthNights = getMonth(year, month);
 
-// The printed calendars of this month and the next, when the studio has made them.
-const monthKey = (y: number, m: number) => `${y}-${String(m).padStart(2, "0")}`;
-const nextMonth = month === 12 ? { y: year + 1, m: 1 } : { y: year, m: month + 1 };
-const calendars = [
-	{ y: year, m: month },
-	nextMonth,
-].flatMap(({ y, m }) => {
-	const id = monthCalendars[monthKey(y, m)];
-	return id ? [{ photo: getPhoto(id), caption: formatMonth(y, m, lang) }] : [];
-});
+// The printed calendars from the dashboard's "Monthly calendars" list: this month's and any later one the
+// studio has published. The page is stored until midnight, so a month that is over drops off by itself.
+const calendars = getMonthCalendars(today.slice(0, 7));
 
 const str = viewTexts.home[lang];
 const shell = shellStrings[lang];
@@ -238,10 +231,13 @@ const inlineLink =
 				calendars.length ? (
 					<>
 						<div class:list={[grid2, "mt-8"]}>
-							{calendars.map(({ photo, caption }) => (
+							{calendars.map(({ slug, photo, title }) => (
 								<article class={card}>
-									<Poster client:visible photo={photo} lang={lang} className="-mt-1" />
-									<h3 class="font-display m-0 text-xl leading-[1.45]">{caption}</h3>
+									{/* In edit mode a click on the picture opens its entry, to replace it. */}
+									<div data-vl-edit={`month_calendars:${slug}:image`}>
+										<Poster client:visible photo={photo} lang={lang} className="-mt-1" />
+									</div>
+									<h3 class="font-display m-0 text-xl leading-[1.45]">{title[lang]}</h3>
 								</article>
 							))}
 						</div>
