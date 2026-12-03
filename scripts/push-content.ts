@@ -2,11 +2,12 @@
  * Brings a running site's dashboard up to date with seed/seed.json, without touching what editors changed:
  *
  * - a form (collection) the site does not have yet is created, and an empty list gets its starting entries;
- * - page texts, prices and contact details that have no entry yet get one.
+ * - page texts, prices and contact details that have no entry yet get one;
+ * - a page text added to the code later, and a photo's file, are filled in where the entry holds nothing.
  *
  * - the names and help texts of our forms and fields follow the code, since editors do not change those; so do
- *   the height of a text box (`options.rows`), whether it has one line or several (`string` or `text`), the
- *   order of a form's fields, and the field each entry is titled by.
+ *   the height of a text box (`options.rows`), whether it has one line or several (`string` or `text`), a field's
+ *   widget, the order of a form's fields, and the field each entry is titled by.
  *
  * Existing entries are never changed, and nothing is deleted. A seed only fills a new database,
  * so run this after adding a form or a text to a site that is already set up:
@@ -151,6 +152,7 @@ for (const slug of ours) {
 			// place, while `required` would need a content migration, so `required` is left as the field has it.
 			if (stable(existing.validation ?? null) !== stable(field.validation ?? null)) change.validation = field.validation ?? null;
 			if (stable(existing.options) !== stable(field.options)) change.options = field.options ?? {};
+			if ((existing.widget ?? null) !== (field.widget ?? null)) change.widget = field.widget ?? null;
 			const texts = ["string", "text"];
 			if (existing.type !== field.type && texts.includes(existing.type) && texts.includes(String(field.type))) change.type = field.type;
 			if (!Object.keys(change).length) continue;
@@ -179,18 +181,19 @@ for (const slug of ours) {
 		en: isNew ? new Map() : await existing(slug, "en"),
 	};
 	// A page's form is one entry per language. A text added to the code later is a new field in it, with
-	// nothing stored (null): fill those in, so the form shows what the page shows. A field an editor
+	// nothing stored (null): fill those in, so the form shows what the page shows. A photo's entry gets the
+	// file the site shows the same way, so its form shows the picture. A field an editor
 	// emptied holds "" and is left alone. So is an entry with unpublished changes: filling it ends with a
 	// publish, which would publish the editor's unfinished work too (on 29 Nov it did). The next run, once
 	// the editor has published, fills it.
-	if (slug.startsWith("page_")) {
+	if (slug.startsWith("page_") || slug === "photos") {
 		for (const entry of seed.content[slug] ?? []) {
 			const id = present[entry.locale]?.get(entry.slug);
 			if (!id) continue;
 			try {
 				const item = await patiently(`read ${slug}/${entry.slug}`, () => api.get(slug, id));
 				const current = item.data as Record<string, unknown>;
-				const blank = Object.entries(entry.data).filter(([field]) => current[field] == null);
+				const blank = Object.entries(entry.data).filter(([field]) => current[field] == null && (slug !== "photos" || field === "image"));
 				if (!blank.length) continue;
 				const { draftRevisionId, liveRevisionId } = item as { draftRevisionId?: string | null; liveRevisionId?: string | null };
 				if (draftRevisionId && draftRevisionId !== liveRevisionId) {

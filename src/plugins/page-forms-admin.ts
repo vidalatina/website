@@ -122,3 +122,12 @@ if (typeof document !== "undefined") {
 	new MutationObserver(queue).observe(document.documentElement, { childList: true, subtree: true });
 	addEventListener("popstate", queue);
 }
+
+/**
+ * Field widgets, named `page-forms:<name>` in a field's `widget` (scripts/seed-content.ts).
+ * - `hidden` draws nothing: for a value the code keeps and editors have no reason to see, such as the
+ *   key a photo, a price or a contact detail is picked by. It is still saved, and the API and agents read it.
+ */
+export const fields = {
+	hidden: () => null,
+};
