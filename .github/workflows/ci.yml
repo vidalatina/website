@@ -28,6 +28,11 @@ jobs:
       - name: Setup
         uses: ./.github/actions/setup
 
+      # The seed (written by scripts/seed-content.ts) sets up a new database; EmDash's validator checks its shape
+      # without touching one.
+      - name: Validate the seed file
+        run: bunx emdash seed seed/seed.json --validate
+
       - name: Typecheck
         run: bun run typecheck
 
