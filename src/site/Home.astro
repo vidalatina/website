@@ -163,7 +163,7 @@ const inlineLink =
 	<div class="bg-wine-deep relative overflow-hidden">
 		<img
 			src={painting.src}
-			{...sizedPhotoAttrs(painting.src, "(max-width: 640px) 150vw, 100vw")}
+			{...sizedPhotoAttrs(painting.src, "(max-width: 640px) 150vw, 100vw", painting.width)}
 			width={painting.width}
 			height={painting.height}
 			alt={t(painting.alt, lang)}
@@ -221,7 +221,7 @@ const inlineLink =
 		<div class="shell">
 			<SectionHead lang={lang} id="schedule-title" title={str.scheduleTitle} />
 			<ScheduleView
-				client:load
+				client:visible
 				tonight={{ night: tonight, isToday: true, nextOpen, primaryAction, secondaryAction }}
 				monthNights={monthNights}
 				weekNights={week}
@@ -445,7 +445,7 @@ const inlineLink =
 			<div class:list={[card, "grid items-start gap-[22px] min-[820px]:grid-cols-[280px_1fr]"]}>
 				<img
 					src={portrait.src}
-					{...sizedPhotoAttrs(portrait.src, "(min-width: 820px) 280px, 340px")}
+					{...sizedPhotoAttrs(portrait.src, "(min-width: 820px) 280px, 340px", portrait.width)}
 					width={portrait.width}
 					height={portrait.height}
 					alt={t(portrait.alt, lang)}

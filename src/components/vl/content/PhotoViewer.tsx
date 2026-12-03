@@ -64,7 +64,7 @@ export function PhotoViewer({ lang, photos, label }: PhotoViewerProps) {
 									<Lightbox.Media width={p.width} height={p.height} className="overflow-hidden rounded-xl">
 										<img
 											src={p.src}
-											{...sizedPhoto(p.src)}
+											{...sizedPhoto(p.src, undefined, p.width)}
 											width={p.width}
 											height={p.height}
 											alt={p.alt[lang]}
@@ -173,7 +173,7 @@ export function ZoomablePhoto({
 					<img
 						ref={imageRef}
 						src={photo.src}
-						{...sizedPhoto(photo.src, sizes)}
+						{...sizedPhoto(photo.src, sizes, photo.width)}
 						width={photo.width}
 						height={photo.height}
 						alt={photo.alt[lang]}

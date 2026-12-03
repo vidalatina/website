@@ -246,7 +246,7 @@ export function NewsBoard({ lang, posts, texts }: { lang: Lang; posts: BoardPost
 function Thumb({ post, className }: { post: BoardPost; className?: string }) {
 	return post.cover ? (
 		<div className={cn("relative overflow-hidden bg-[#111]", className)}>
-			<img src={post.cover.src} {...sizedPhoto(post.cover.src, "88px")} alt="" loading="lazy" className="absolute inset-0 size-full object-contain" />
+			<img src={post.cover.src} {...sizedPhoto(post.cover.src, "88px", post.cover.width)} alt="" loading="lazy" className="absolute inset-0 size-full object-contain" />
 		</div>
 	) : (
 		<div aria-hidden="true" className={cn("bg-muted border-border border", className)} />
@@ -265,7 +265,7 @@ function PostCard({ post, lang, readMore, category }: { post: BoardPost; lang: L
 				<div className="relative min-h-[216px] flex-[0_0_33%] bg-[#111] max-[640px]:h-[230px] max-[640px]:min-h-0 max-[640px]:flex-none">
 					<img
 						src={post.cover.src}
-						{...sizedPhoto(post.cover.src, "(min-width: 641px) 340px, 100vw")}
+						{...sizedPhoto(post.cover.src, "(min-width: 641px) 340px, 100vw", post.cover.width)}
 						width={post.cover.width}
 						height={post.cover.height}
 						alt={post.cover.alt}

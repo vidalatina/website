@@ -22,19 +22,6 @@ import { isPageForm, mayTrash, type PageEntry, refuseNew, refusePublish } from "
 const id = "pages-menu";
 const version = "0.1.0";
 
-/** The forms' Japanese names, as the site's menu has them; the registry's labels are English. */
-const japanese: Record<string, string> = {
-	home: "ホーム",
-	schedule: "スケジュール",
-	lessons: "レッスンと料金",
-	events: "イベント",
-	rental: "会場貸出",
-	about: "私たちについて",
-	access: "アクセス・お問い合わせ",
-	"first-time": "はじめての方へ",
-	site: "共通の文章",
-};
-
 type Listed = { id: string; locale?: string | null };
 
 async function page(ctx: RouteContext) {
@@ -60,7 +47,7 @@ async function page(ctx: RouteContext) {
 					]
 				: [];
 		});
-		blocks.push({ type: "divider" }, { type: "section", text: `${japanese[form.page] ?? form.label} / ${form.label}` });
+		blocks.push({ type: "divider" }, { type: "section", text: `${form.labelJa} / ${form.label}` });
 		blocks.push(links.length ? { type: "actions", elements: links } : { type: "context", text: "入力欄がまだありません / No entry yet" });
 	}
 	return { blocks };

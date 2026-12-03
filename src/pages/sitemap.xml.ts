@@ -9,8 +9,8 @@ import type { Lang } from "@/data/types";
 import { loadEvents } from "@/lib/events";
 import { href } from "@/lib/format";
 import { loadNews } from "@/lib/news";
+import { publicPages as pages } from "@/site/routes";
 
-const pages = ["/", "/schedule", "/lessons", "/events", "/venue-hire", "/about", "/news", "/access", "/first-time"];
 const langs: Lang[] = ["ja", "en"];
 const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -27,9 +27,10 @@ export const GET: APIRoute = async ({ url }) => {
 			return `<url><loc>${escape(url.origin + href(path, lang))}</loc>${links}</url>`;
 		}),
 	);
-	// A translated post can have an address of its own, so each language lists its posts by itself.
+	// A translated post can have an address of its own, so each language lists its posts by itself. A post
+	// written in one language only is shown on both sites; it is listed once, in its own language.
 	const news = langs.flatMap((lang, i) =>
-		(posts[i] ?? []).map(
+		(posts[i] ?? []).filter((post) => post.lang === lang).map(
 			(post) =>
 				`<url><loc>${escape(url.origin + href(`/news/${post.slug}`, lang))}</loc>${post.updated ? `<lastmod>${post.updated}</lastmod>` : ""}</url>`,
 		),
