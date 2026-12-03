@@ -3,8 +3,8 @@
  * the Japanese one and its English translation.
  *
  * EmDash has no form of that kind yet (a "single entry" collection is proposed upstream: emdash-cms/emdash
- * PR #4904). Until it has, the `page-forms` plugin keeps the rule with these functions: its save and delete
- * hooks refuse a second entry and the trashing of a page's entry, the site's middleware refuses "Duplicate"
+ * PR #4904). Until it has, the `page-forms` plugin keeps the rule with these functions: its hooks refuse a
+ * second entry and the trashing of a page's entry, the site's middleware refuses "Duplicate"
  * (EmDash runs no plugin hook before a copy), and the plugin's dashboard script opens a page form's entry
  * where EmDash would show its list.
  *
@@ -15,7 +15,6 @@
 export interface PageEntry {
 	id: string;
 	locale?: string | null;
-	status?: string;
 }
 
 export const defaultLocale = "ja";
@@ -40,18 +39,6 @@ export function refuseNew(entries: PageEntry[], locale: string | undefined, tran
 	const wanted = (locale ?? defaultLocale).toLowerCase();
 	if (!translationOf || entries.some((entry) => localeOf(entry) === wanted)) return messages.exists;
 	return undefined;
-}
-
-/**
- * Whether an entry may go to the trash. The page's own entry may not. An older copy beside it (made before
- * "Duplicate" was refused) may, and one entry in each language always stays.
- */
-export function mayTrash(entries: PageEntry[], id: string): boolean {
-	const entry = entries.find((found) => found.id === id);
-	// Not among the page's entries (already in the trash, being removed for good): nothing to protect.
-	if (!entry) return true;
-	const others = entries.filter((found) => found.id !== id && localeOf(found) === localeOf(entry));
-	return others.length > 0 && (entry.status !== "published" || others.some((other) => other.status === "published"));
 }
 
 /**

@@ -113,10 +113,6 @@ for (const slug of ours) {
 	const form = seed.collections.find((collection) => collection.slug === slug);
 	if (!form) continue;
 	const isNew = !have.has(slug);
-	// A list still holding both languages in one entry (`name_ja`, `name_en`) that the code reads one entry
-	// per language: migrate-translations.ts moves it. Adding its English entries now would fill them with
-	// the wording in the code, so its entries wait for that.
-	let unmoved = false;
 	if (isNew) {
 		const { fields, titleField, dateField, ...settings } = form;
 		await patiently(`create ${slug}`, () => api.createCollection(settings as Parameters<typeof api.createCollection>[0]));
@@ -135,7 +131,6 @@ for (const slug of ours) {
 		// Wording and list layout of a form we own.
 		const { fields, titleField: _title, dateField: _date, slug: _slug, urlPattern: _url, ...wording } = form;
 		const current = await patiently(`read ${slug}`, () => api.collection(slug));
-		unmoved = current.fields.some((field) => /_(ja|en)$/.test(field.slug) && !fields.some((wanted) => wanted.slug === field.slug));
 		const differs = Object.entries(wording).some(
 			([key, value]) => JSON.stringify((current as unknown as Record<string, unknown>)[key] ?? null) !== JSON.stringify(value ?? null),
 		);
@@ -183,10 +178,6 @@ for (const slug of ours) {
 			await patiently(`set ${slug} title`, () => request("PUT", `/schema/collections/${slug}`, moved));
 			console.log(`set the title field of the form: ${form.label}`);
 		}
-	}
-	if (unmoved) {
-		console.log(`left the entries of ${form.label} alone while it has its old _ja and _en fields: see scripts/migrate-translations.ts.`);
-		continue;
 	}
 	const present: Record<string, Map<string, string>> = {
 		ja: isNew ? new Map() : await existing(slug, "ja"),
