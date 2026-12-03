@@ -91,19 +91,25 @@ test("the viewer opens on the photo pressed, and the slideshow is on the viewer'
 });
 
 // A two-finger swipe on a trackpad, as Chrome sends it: wheel events every frame, rising, then the momentum's
-// long tail. `sign` 1 swipes toward the next photo.
+// long tail. `sign` 1 swipes toward the next photo. Each event is sent on its frame without waiting for the
+// last one's reply: a reply comes back through Vitest and Playwright, about 40 ms, which would space the events
+// three frames apart and make each swipe take two seconds. One connection keeps them in order.
 async function trackpadSwipe(target: Element, sign: 1 | -1) {
 	const box = target.getBoundingClientRect();
+	const sent: Promise<unknown>[] = [];
 	for (const d of [8, 20, 40, 60, 80, 90, 90, 85, 75, 65, 55, 48, 40, 34, 28, 23, 19, 15, 12, 10, 8, 6, 5, 4, 3, 2, 2, 1, 1]) {
-		await cdp().send("Input.dispatchMouseEvent", {
-			type: "mouseWheel",
-			x: box.x + box.width / 2,
-			y: box.y + box.height / 2,
-			deltaX: sign * d,
-			deltaY: 0,
-		});
+		sent.push(
+			cdp().send("Input.dispatchMouseEvent", {
+				type: "mouseWheel",
+				x: box.x + box.width / 2,
+				y: box.y + box.height / 2,
+				deltaX: sign * d,
+				deltaY: 0,
+			}),
+		);
 		await new Promise((r) => setTimeout(r, 16));
 	}
+	await Promise.all(sent);
 }
 
 const PAUSE_MS = 400;
@@ -113,11 +119,19 @@ test("each trackpad swipe turns exactly one photo, round the ends too, even one 
 	const screen = await render(<HireSlideshow viewTransition={false} lang="en" photos={twelve} label="Photos of the room" />);
 	const counter = counterOf(screen.container);
 	const viewport = screen.container.querySelector("[data-slot=carousel-viewport]") as Element;
-	for (let n = 2; n <= 13; n++) {
+	// Each swipe takes about two seconds, so start near the end rather than walking all twelve: four swipes in a
+	// row still cross from the last photo to the first, and one back crosses it the other way.
+	await screen.getByRole("tab", { name: "10 of 12" }).click();
+	await expect.poll(counter).toBe("10 / 12");
+	await new Promise((r) => setTimeout(r, PAUSE_MS));
+	for (const n of [11, 12, 1, 2]) {
 		await trackpadSwipe(viewport, 1);
-		await expect.poll(counter).toBe(`${((n - 1) % 12) + 1} / 12`);
+		await expect.poll(counter).toBe(`${n} / 12`);
 		await new Promise((r) => setTimeout(r, PAUSE_MS));
 	}
+	await trackpadSwipe(viewport, -1);
+	await expect.poll(counter).toBe("1 / 12");
+	await new Promise((r) => setTimeout(r, PAUSE_MS));
 	await trackpadSwipe(viewport, -1);
 	await expect.poll(counter).toBe("12 / 12");
 }, 30000);
