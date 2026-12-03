@@ -49,7 +49,7 @@ The project started from EmDash's marketing template. Its layout, blocks, styles
 - Search engines: `src/pages/sitemap.xml.ts` lists the main pages, events and news posts in both languages (it replaces EmDash's sitemap, which only knows collections with SEO turned on; a new page needs its path there). `src/lib/structured-data.ts` builds the JSON-LD: the studio as a local business on every page (the layout adds it), an event on its page and the questions on the first-time page (handed to the layout's `jsonLd` prop). A page without a picture is shared with `sharePicture`. Pages on `workers.dev` are `noindex` until the domain moves.
 - Agents edit content through EmDash's own MCP server at `/_emdash/api/mcp` (OAuth; the account's role limits what it can do). They see the forms as they are, so the form descriptions in `scripts/seed-content.ts` say what an agent must know: which forms hold both languages in one entry, which have one entry per language, and which entries must not be added or removed.
 - Hydrated components cannot take function props from Astro; wrap them in `src/site/islands/`.
-- Facts come from `docs/content-inventory.md`. Do not invent prices, dates or claims.
+- Facts come from `docs/content-inventory.md` (what the studio confirmed, and when; the dashboard holds the current wording). Do not invent prices, dates or claims. Open questions for the studio are GitHub issues labelled `question`.
 
 ## Key Files
 
