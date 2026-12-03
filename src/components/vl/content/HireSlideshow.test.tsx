@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { cdp, page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { HireSlideshow } from "./HireSlideshow";
 import { photos, shoot } from "./test-fixtures";
@@ -112,7 +112,7 @@ test("a native scroll (a trackpad, a finger) moves the counter and the dot as it
 	const counter = counterOf(screen.container);
 	const viewport = screen.container.querySelector<HTMLElement>("[data-slot=carousel-viewport]");
 	// Out of view, the second slide is hidden from the accessibility tree.
-	const [first, second] = screen.container.querySelectorAll("[data-slot=carousel-item]");
+	const [first, second] = screen.container.querySelectorAll<HTMLElement>("[data-slot=carousel-item]");
 	await expect.element(first).toHaveAttribute("data-active");
 	const dots = [...screen.container.querySelectorAll("[data-slot=carousel-indicator]")];
 	// The gold dot, from 1: the one filled unlike the rest.
@@ -147,4 +147,51 @@ test("a press on Next turns the counter at once, and it never shows the old phot
 	const next = screen.getByRole("button", { name: "Next photo" }).element() as HTMLElement;
 	const seen = await everyFrame(counter, () => next.click());
 	expect(seen.slice(1).every((c) => c === "2 / 4")).toBe(true);
+});
+
+// A two-finger swipe on a trackpad, as Chrome sends it: wheel events every frame, rising, then the momentum's
+// long tail. `sign` 1 swipes toward the next photo.
+async function trackpadSwipe(target: Element, sign: 1 | -1) {
+	const box = target.getBoundingClientRect();
+	for (const d of [8, 20, 40, 60, 80, 90, 90, 85, 75, 65, 55, 48, 40, 34, 28, 23, 19, 15, 12, 10, 8, 6, 5, 4, 3, 2, 2, 1, 1]) {
+		await cdp().send("Input.dispatchMouseEvent", {
+			type: "mouseWheel",
+			x: box.x + box.width / 2,
+			y: box.y + box.height / 2,
+			deltaX: sign * d,
+			deltaY: 0,
+		});
+		await new Promise((r) => setTimeout(r, 16));
+	}
+}
+
+test("each trackpad swipe turns exactly one photo, round the ends too, even one after another", async () => {
+	await page.viewport(1280, 900);
+	const screen = await render(<HireSlideshow viewTransition={false} lang="en" photos={twelve} label="Photos of the room" />);
+	const counter = counterOf(screen.container);
+	const viewport = screen.container.querySelector("[data-slot=carousel-viewport]") as Element;
+	const active = () =>
+		[...screen.container.querySelectorAll("[data-slot=carousel-item]")].findIndex((el) => el.hasAttribute("data-active")) + 1;
+	await expect.poll(active).toBe(1);
+	// Twelve swipes, each started as soon as the last one's fingers lifted: round the whole loop and back to 1.
+	for (let n = 2; n <= 13; n++) {
+		await trackpadSwipe(viewport, 1);
+		await expect.poll(counter).toBe(`${((n - 1) % 12) + 1} / 12`);
+	}
+	await expect.poll(active).toBe(1);
+	await trackpadSwipe(viewport, -1);
+	await expect.poll(active).toBe(12);
+	expect(counter()).toBe("12 / 12");
+}, 30000);
+
+test("a vertical swipe over the slideshow still scrolls the page", async () => {
+	const screen = await render(<HireSlideshow viewTransition={false} lang="en" photos={slides} label="Photos of the room" />);
+	const viewport = screen.container.querySelector("[data-slot=carousel-viewport]") as Element;
+	const wheel = (deltaX: number, deltaY: number) => {
+		const event = new WheelEvent("wheel", { deltaX, deltaY, bubbles: true, cancelable: true });
+		viewport.dispatchEvent(event);
+		return event.defaultPrevented;
+	};
+	expect(wheel(2, 40)).toBe(false);
+	expect(wheel(40, 2)).toBe(true);
 });

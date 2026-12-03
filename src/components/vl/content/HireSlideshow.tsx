@@ -7,7 +7,7 @@ import {
 	CarouselPrevious,
 	createCarouselController,
 } from "@ui-sdk/react/carousel";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import { enlargeChip } from "@/components/vl/home/styles";
 import { goldFocus as focus } from "@/components/vl/shell/SiteHeader";
@@ -51,6 +51,41 @@ export function HireSlideshow({ lang, photos, label, className, viewTransition =
 	const heading = useRef<number | null>(null);
 	const page = current + 1;
 	const total = photos.length;
+	const root = useRef<HTMLDivElement>(null);
+	// A two-finger swipe on a trackpad pages once, as a finger does on a phone. Left to the browser, a swipe that
+	// had not carried the photo halfway sprang back, and the carousel's loop could pull a photo back mid-momentum.
+	useEffect(() => {
+		const viewport = root.current?.querySelector("[data-slot=carousel-viewport]");
+		if (!viewport) return;
+		let last = 0;
+		let lastSize = 0;
+		let peak = 0;
+		let moved = 0;
+		let paged = false;
+		const onWheel = (event: Event) => {
+			const { deltaX, deltaY, timeStamp } = event as WheelEvent;
+			if (Math.abs(deltaX) <= Math.abs(deltaY)) return;
+			event.preventDefault();
+			const size = Math.abs(deltaX);
+			// A new swipe: after a pause, or deltas rising sharply out of the last swipe's dying momentum.
+			const fresh = timeStamp - last > 150 || (paged && size >= 6 && size > lastSize * 1.5 && lastSize <= peak / 3);
+			if (fresh) {
+				peak = 0;
+				moved = 0;
+				paged = false;
+			}
+			last = timeStamp;
+			lastSize = size;
+			peak = Math.max(peak, size);
+			moved += deltaX;
+			if (paged || Math.abs(moved) < 30) return;
+			paged = true;
+			if (moved > 0) carousel.next();
+			else carousel.previous();
+		};
+		viewport.addEventListener("wheel", onWheel, { passive: false });
+		return () => viewport.removeEventListener("wheel", onWheel);
+	}, [carousel]);
 	// A photo that starts downloading and decoding as it slides in makes the swipe stutter. The two photos to
 	// either side of the current one are fetched ahead, round the ends too; the rest wait.
 	const near = (index: number) => {
@@ -73,6 +108,7 @@ export function HireSlideshow({ lang, photos, label, className, viewTransition =
 			scrollTriggerIntoView={[{ type: "onOpenComplete", behavior: "instant", block: "nearest" }]}
 		>
 			<Carousel
+				ref={root}
 				aria-label={label}
 				loop
 				// The carousel keeps its own page: handed back as a controlled value, it scrolled to it again in the
