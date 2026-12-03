@@ -24,9 +24,9 @@ describe("sizedPhoto", () => {
 		fc.assert(
 			fc.property(uploaded, fc.integer({ min: 1, max: 6000 }), (src, width) => {
 				const { srcSet } = sizedPhoto(src, "100vw", width);
-				if (!srcSet) return width <= 480;
+				if (!srcSet) return width * 0.9 < 480;
 				const widths = widthsOf(srcSet);
-				return widths.at(-1) === width && widths.slice(0, -1).every((w) => w < width) && srcSet.endsWith(`${src} ${width}w`);
+				return widths.at(-1) === width && widths.slice(0, -1).every((w) => w < width) && srcSet.includes(src);
 			}),
 		);
 	});

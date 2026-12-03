@@ -39,6 +39,10 @@
 		},
 	],
 	"kv_namespaces": [{ "binding": "SESSION", "id": "49b158e2f9fa4f51a7ff45e90324a673" }],
+	// The pages' pictures are resized by the zone's Image Transformations (`imageService: "cloudflare"` in
+	// astro.config.mjs), and the adapter then adds no Images binding of its own. EmDash's `/_image` route still
+	// uses it for the dashboard's media thumbnails; without it, they would load the full-size originals.
+	"images": { "binding": "IMAGES" },
 	"r2_buckets": [
 		{
 			"binding": "MEDIA",

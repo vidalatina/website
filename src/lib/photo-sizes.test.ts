@@ -15,14 +15,10 @@ test("one of the site's own pictures gets copies from Cloudflare's Image Transfo
 	expect(sizes).toBe("50vw");
 });
 
-test("an uploaded picture gets copies from the image endpoint, none larger than itself, and itself last", () => {
+test("an uploaded picture gets copies narrower than itself, then itself at its own width", () => {
+	const copy = (w: number) => `/cdn-cgi/image/width=${w},quality=78,format=auto${upload}`;
 	const { srcSet, sizes } = sizedPhoto(upload, "100vw", 1400);
-	expect(srcSet?.split(", ")).toEqual([
-		"/_image?href=%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01HXK5MZSN.jpg&w=480&f=webp 480w",
-		"/_image?href=%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01HXK5MZSN.jpg&w=800&f=webp 800w",
-		"/_image?href=%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01HXK5MZSN.jpg&w=1200&f=webp 1200w",
-		`${upload} 1400w`,
-	]);
+	expect(srcSet?.split(", ")).toEqual([`${copy(480)} 480w`, `${copy(800)} 800w`, `${copy(1200)} 1200w`, `${copy(1400)} 1400w`]);
 	expect(sizes).toBe("100vw");
 	expect(sizedPhotoAttrs(upload, "100vw", 1400).srcset).toBe(srcSet);
 });
