@@ -8,17 +8,16 @@
  * - in the dashboard, its script (`page-forms-admin.ts`) opens a form's entry instead of its list and
  *   hides "Add New" and the way back to the list.
  *
- * Its id is still "pages-menu", the name it had when it drew a menu of the forms: EmDash keeps a plugin's
- * state under its id. Keep the id and version in step with `astro.config.mjs`.
+ * Keep its id and version in step with `astro.config.mjs`.
  */
 import type { PluginContext } from "emdash";
 import { ContentSaveRejectedError, definePlugin } from "emdash";
-import { isPageForm, mayTrash, type PageEntry, refuseNew } from "./page-guard";
+import { isPageForm, type PageEntry, refuseNew } from "./page-guard";
 
-const id = "pages-menu";
-const version = "0.2.0";
+const id = "page-forms";
+const version = "0.3.0";
 
-/** A page form's entries, in both languages, drafts included. It holds two; ten leaves room for older copies. */
+/** A page form's entries, in both languages, drafts included. It holds two. */
 async function entriesOf(ctx: PluginContext, collection: string): Promise<PageEntry[]> {
 	return ctx.content ? (await ctx.content.list(collection, { limit: 10 })).items : [];
 }
@@ -35,9 +34,10 @@ export function createPlugin() {
 				const reason = refuseNew(await entriesOf(ctx, event.collection), event.locale, event.translationOf);
 				if (reason) throw new ContentSaveRejectedError(reason);
 			},
-			"content:beforeDelete": async (event, ctx) => {
-				if (event.permanent || !isPageForm(event.collection)) return;
-				return mayTrash(await entriesOf(ctx, event.collection), event.id);
+			// A page's entry stays: the page would show the wording in the code without it. Removing one for
+			// good (from the trash) is not asked about, since nothing gets there.
+			"content:beforeDelete": async (event) => {
+				if (!event.permanent && isPageForm(event.collection)) return false;
 			},
 		},
 	});

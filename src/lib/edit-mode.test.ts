@@ -9,7 +9,7 @@ const defs = [
 	{ collection: "page_home", id: "home-en", field: "title", text: "Welcome" },
 	{ collection: "page_home", id: "home-en", field: "intro", text: "Come and dance" },
 	{ collection: "page_home", id: "home-en", field: "note", text: "A long note that the page cuts short" },
-	{ collection: "prices", id: "price-1", field: "name_en", text: "One class" },
+	{ collection: "prices", id: "price-1", field: "name", text: "One class" },
 	{ collection: "page_site", id: "site-en", field: "menu", text: "Lessons" },
 	{ collection: "page_home", id: "home-en", field: "bullet", text: "Bring shoes" },
 	{ collection: "page_home", id: "home-en", field: "gone", text: "" },

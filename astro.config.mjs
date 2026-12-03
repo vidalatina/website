@@ -74,8 +74,8 @@ export default defineConfig({
 			plugins: [
 				fieldKitPlugin(),
 				{
-					id: "pages-menu",
-					version: "0.2.0",
+					id: "page-forms",
+					version: "0.3.0",
 					entrypoint: fileURLToPath(new URL("./src/plugins/page-forms.ts", import.meta.url)),
 					adminEntry: fileURLToPath(new URL("./src/plugins/page-forms-admin.ts", import.meta.url)),
 				},

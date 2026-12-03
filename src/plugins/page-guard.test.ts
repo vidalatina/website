@@ -1,9 +1,8 @@
 import { describe, expect, test } from "vitest";
-import { editedForm, entryToOpen, isNewEntryLink, isPageForm, listedForm, mayTrash, refuseNew, refuseRequest } from "./page-guard";
+import { editedForm, entryToOpen, isNewEntryLink, isPageForm, listedForm, refuseNew, refuseRequest } from "./page-guard";
 
-const ja = { id: "ja", locale: "ja", status: "published" };
-const en = { id: "en", locale: "en", status: "published" };
-const copy = { id: "copy", locale: "ja", status: "draft" };
+const ja = { id: "ja", locale: "ja" };
+const en = { id: "en", locale: "en" };
 
 describe("a page form holds one entry per language", () => {
 	test("only the page forms are guarded", () => {
@@ -22,23 +21,9 @@ describe("a page form holds one entry per language", () => {
 		// An English entry that is not a translation would be a second, unrelated page.
 		expect(refuseNew([ja], "en")).toBeDefined();
 		// An entry without a language is in the default one, and so is a save that names none.
-		expect(refuseNew([{ id: "x", locale: null, status: "draft" }], undefined, "x")).toBeDefined();
+		expect(refuseNew([{ id: "x", locale: null }], undefined, "x")).toBeDefined();
 	});
 
-	test("the page's own entry cannot be trashed, published or not", () => {
-		expect(mayTrash([ja, en], "ja")).toBe(false);
-		expect(mayTrash([ja, { ...en, status: "draft" }], "en")).toBe(false);
-		expect(mayTrash([ja, en, copy], "ja")).toBe(false);
-	});
-
-	test("an older copy can be trashed, and one entry always stays", () => {
-		expect(mayTrash([ja, en, copy], "copy")).toBe(true);
-		const drafts = [{ ...ja, status: "draft" }, copy];
-		expect(mayTrash(drafts, "copy")).toBe(true);
-		expect(mayTrash([drafts[0]!], "ja")).toBe(false);
-		// An entry no longer listed is already in the trash.
-		expect(mayTrash([ja], "gone")).toBe(true);
-	});
 });
 
 describe("Duplicate is refused before EmDash sees it", () => {
