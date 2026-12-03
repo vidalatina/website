@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { renderToString } from "react-dom/server";
 import { render } from "vitest-browser-react";
 import type { Night } from "@/data/types";
 import { MonthCalendar } from "./MonthCalendar";
@@ -137,5 +138,52 @@ describe("ScheduleExplorer", () => {
 		await screen.getByRole("tab", { name: "Month" }).click();
 		await expect.element(screen.getByRole("grid", { name: /November 2026/ })).toBeVisible();
 		await expect.element(screen.getByRole("list", { name: "This week" })).not.toBeInTheDocument();
+	});
+	const explorer = (
+		<ScheduleExplorer
+			monthNights={novemberNights}
+			weekNights={weekNights}
+			year={2026}
+			month={11}
+			lang="en"
+			venues={venues}
+			today={TODAY}
+		/>
+	);
+	const cream = () => {
+		const probe = document.body.appendChild(document.createElement("div"));
+		probe.className = "bg-cream";
+		const colour = getComputedStyle(probe).backgroundColor;
+		probe.remove();
+		return colour;
+	};
+
+	test("before the script runs, the chosen tab wears the cream pill itself", async () => {
+		const host = document.body.appendChild(document.createElement("div"));
+		host.innerHTML = renderToString(explorer);
+		const indicator = host.querySelector<HTMLElement>("[data-slot=tabs-indicator]");
+		const week = host.querySelector<HTMLElement>("[role=tab][data-selected]");
+		expect(indicator && getComputedStyle(indicator).display).toBe("none");
+		expect(week?.textContent).toBe("Week");
+		expect(week && getComputedStyle(week).backgroundColor).toBe(cream());
+		host.remove();
+	});
+
+	test("once measured, the pill sits under the chosen tab and follows it", async () => {
+		const screen = await render(explorer);
+		const indicator = screen.container.querySelector<HTMLElement>("[data-slot=tabs-indicator]");
+		await expect.element(indicator).toHaveAttribute("data-visible");
+		const under = (name: string) => () => {
+			const tab = screen.getByRole("tab", { name }).element() as HTMLElement;
+			return [indicator?.offsetLeft, indicator?.offsetWidth, getComputedStyle(tab).backgroundColor].join(" ");
+		};
+		const tabBox = (name: string) => {
+			const tab = screen.getByRole("tab", { name }).element() as HTMLElement;
+			return [tab.offsetLeft, tab.offsetWidth, "rgba(0, 0, 0, 0)"].join(" ");
+		};
+		await expect.poll(under("Week")).toBe(tabBox("Week"));
+		expect(getComputedStyle(indicator as HTMLElement).backgroundColor).toBe(cream());
+		await screen.getByRole("tab", { name: "Month" }).click();
+		await expect.poll(under("Month")).toBe(tabBox("Month"));
 	});
 });

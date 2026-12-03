@@ -25,6 +25,10 @@ test("the slideshow is a named carousel that pages with its buttons, dots and ar
 	await screen.getByRole("button", { name: "Next photo" }).click();
 	await expect.poll(counter).toBe("2 / 4");
 	await expect.element(screen.getByRole("tab", { name: "2 of 4" })).toHaveAttribute("aria-selected", "true");
+	// The current dot is filled gold, the others are not.
+	const fill = (name: string) =>
+		getComputedStyle(screen.getByRole("tab", { name }).element(), "::after").backgroundColor;
+	expect(fill("2 of 4")).not.toBe(fill("1 of 4"));
 
 	await screen.getByRole("tab", { name: "4 of 4" }).click();
 	await expect.poll(counter).toBe("4 / 4");
