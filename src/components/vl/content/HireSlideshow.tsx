@@ -75,9 +75,8 @@ export function HireSlideshow({ lang, photos, label, className, viewTransition =
 			// follows the viewer, so the slide it shrinks into is always the photo that was on show.
 			viewTransition={viewTransition}
 			loop
-			count={total}
-			value={current}
-			onValueChange={showInViewer}
+			value={photos[current]?.id}
+			onValueChange={(_, { index }) => showInViewer(index)}
 			// Brought into view while the viewer covers the page, so nothing moves in sight when it closes.
 			scrollTriggerIntoView={[{ type: "onOpenComplete", behavior: "instant", block: "nearest" }]}
 		>
@@ -107,7 +106,7 @@ export function HireSlideshow({ lang, photos, label, className, viewTransition =
 								className="pl-0"
 							>
 								<Lightbox.Trigger
-									index={i}
+									itemId={photo.id}
 									aria-label={`${s.openPhoto}: ${photo.alt[lang]}`}
 									// Each photo sets its own 4:3 box and fills it, so the height never depends on the photos beside it:
 									// a tall photo used to stretch the whole slideshow.

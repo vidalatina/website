@@ -7,7 +7,7 @@ import { strings } from "./strings";
 
 export interface PhotoViewerProps {
 	lang: Lang;
-	/** In the same order as the `Lightbox.Trigger` indexes around it. */
+	/** Each one opened by the `Lightbox.Trigger` with its `id` as `itemId`. */
 	photos: Photo[];
 	/** Names the dialog. */
 	label: string;
@@ -50,6 +50,7 @@ export function PhotoViewer({ lang, photos, label }: PhotoViewerProps) {
 							className="h-full min-w-full flex-[0_0_100%] px-3 pt-[calc(4rem+env(safe-area-inset-top,0px))] pb-[calc(7rem+env(safe-area-inset-bottom,0px))] md:px-20"
 						>
 							<Lightbox.Item
+								itemId={p.id}
 								index={i}
 								aria-label={s.photoCount(i + 1, total)}
 								caption={
@@ -161,7 +162,7 @@ export function ZoomablePhoto({
 			]}
 		>
 			<Lightbox.Trigger
-				index={0}
+				itemId={photo.id}
 				aria-label={`${s.openPhoto}: ${photo.alt[lang]}`}
 				className={cn(
 					"focus-visible:ring-ring block w-full scroll-my-4 overflow-hidden rounded-lg focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none",
