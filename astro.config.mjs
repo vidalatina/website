@@ -69,11 +69,16 @@ export default defineConfig({
 			// R2 is not enabled on the preview account yet. Building with EMDASH_NO_MEDIA=1 leaves out the media
 			// library (and the bucket binding) so the site can still be deployed; the pages do not use it.
 			...(process.env.EMDASH_NO_MEDIA ? {} : { storage: r2({ binding: "MEDIA" }) }),
-			// Row editors for the event times and prices, and the dashboard's "Pages" item (one link per page and
-			// language, in place of the nine page forms, which are hidden from the sidebar).
+			// Row editors for the event times and prices, and the page forms' rule: one entry per language, opened
+			// straight from the sidebar (src/plugins/page-forms.ts).
 			plugins: [
 				fieldKitPlugin(),
-				{ id: "pages-menu", version: "0.1.0", entrypoint: fileURLToPath(new URL("./src/plugins/pages-menu.ts", import.meta.url)) },
+				{
+					id: "pages-menu",
+					version: "0.2.0",
+					entrypoint: fileURLToPath(new URL("./src/plugins/page-forms.ts", import.meta.url)),
+					adminEntry: fileURLToPath(new URL("./src/plugins/page-forms-admin.ts", import.meta.url)),
+				},
 			],
 			// Visitors get kept pages, the same for everyone. An editor gets an "Edit" button on them, which
 			// reloads the page fresh with the editing toolbar.

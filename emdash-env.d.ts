@@ -35,8 +35,7 @@ export interface RegularNight {
   id: string;
   slug: string | null;
   status: string;
-  title_ja: string;
-  title_en?: string;
+  title: string;
   weekday: "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday" | "monday";
   weeks?: ("1" | "2" | "3" | "4" | "5")[];
   venue: "studio" | "w-osaka" | "moxy-honmachi";
@@ -44,8 +43,7 @@ export interface RegularNight {
   slots?: unknown;
   price_group: "bar-time" | "two-classes" | "one-class" | "w-osaka" | "moxy" | "none";
   booking: "walk-in" | "recommended" | "required";
-  note_ja?: string;
-  note_en?: string;
+  note?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -58,8 +56,7 @@ export interface CalendarChange {
   id: string;
   slug: string | null;
   status: string;
-  note_ja: string;
-  note_en?: string;
+  note: string;
   date: string;
   change: "closed" | "private" | "usual" | "studio" | "w-osaka" | "moxy";
   volume?: number;
@@ -75,11 +72,9 @@ export interface Price {
   id: string;
   slug: string | null;
   status: string;
-  name_ja: string;
-  name_en?: string;
+  name: string;
   amount: number;
-  note_ja?: string;
-  note_en?: string;
+  note?: string;
   page?: "home" | "schedule" | "lessons" | "events" | "rental" | "about" | "access" | "first-time" | "site";
   place?: string;
   key: string;
@@ -95,10 +90,8 @@ export interface Faq {
   id: string;
   slug: string | null;
   status: string;
-  question_ja: string;
-  question_en?: string;
-  answer_ja: string;
-  answer_en?: string;
+  question: string;
+  answer: string;
   section: "first-visit" | "classes";
   order?: number;
   createdAt: Date;
@@ -115,8 +108,7 @@ export interface Photo {
   status: string;
   name: string;
   image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  alt_ja?: string;
-  alt_en?: string;
+  alt?: string;
   key: string;
   createdAt: Date;
   updatedAt: Date;

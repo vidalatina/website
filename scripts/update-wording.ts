@@ -12,7 +12,7 @@ import { siteClient } from "./site-client";
 
 /**
  * Old wording to new wording, in either language, wherever it is saved: a field of a list
- * (`answer_ja`), a page text or a row of a page's list.
+ * (`note`), a page text or a row of a page's list.
  *
  *   "1日(12時間)": "1日(9時間)",
  *   "Full day (12 hours)": "Full day (9 hours)",
@@ -69,7 +69,7 @@ function reworded(value: unknown): unknown {
 
 let changed = 0;
 for (const collection of collections) {
-	// A page has an entry per language. The lists have a Japanese one only, which holds both.
+	// Every form has an entry per language: each is read and replaced in its own language.
 	for (const locale of ["ja", "en"]) {
 		let cursor: string | undefined;
 		do {

@@ -286,13 +286,13 @@
 			"slug": "regular_nights",
 			"label": "Weekly schedule",
 			"labelSingular": "Regular night",
-			"description": "毎週のレッスンとパーティーです。曜日と第何週かで決まります。登録のない曜日は定休日になります。料金は Prices の一覧から選びます。 / The classes and parties that come back every week, by weekday and week of the month. A weekday with no entry is closed. Prices are picked from the Prices list. Each name has a Japanese and an English field: fill both.",
+			"description": "毎週のレッスンとパーティーです。曜日と第何週かで決まります。登録のない曜日は定休日になります。料金は Prices の一覧から選びます。英語は右の Translations から EN を開き、それぞれ公開します。日英共通の項目は、公開すると英語にも写ります。 / The classes and parties that come back every week, by weekday and week of the month. A weekday with no entry is closed. Prices are picked from the Prices list. For English, open EN under Translations on the right, and publish each. Values both languages share are copied to the other language on publish. A night with no English shows its Japanese on the English pages.",
 			"icon": "calendar-dots",
 			"supports": [
 				"drafts",
 				"revisions"
 			],
-			"titleField": "title_ja",
+			"titleField": "title",
 			"admin": {
 				"listColumns": [
 					"weekday",
@@ -303,18 +303,10 @@
 			"sortOrder": 1,
 			"fields": [
 				{
-					"slug": "title_ja",
-					"label": "名前(日本語) / Name (Japanese)",
+					"slug": "title",
+					"label": "名前 / Name",
 					"type": "string",
-					"translatable": false,
 					"required": true,
-					"searchable": true
-				},
-				{
-					"slug": "title_en",
-					"label": "名前(英語) / Name (English)",
-					"type": "string",
-					"translatable": false,
 					"searchable": true
 				},
 				{
@@ -480,16 +472,9 @@
 					}
 				},
 				{
-					"slug": "note_ja",
-					"label": "お知らせ(日本語) / Note (Japanese)",
-					"type": "text",
-					"translatable": false
-				},
-				{
-					"slug": "note_en",
-					"label": "お知らせ(英語) / Note (English)",
-					"type": "text",
-					"translatable": false
+					"slug": "note",
+					"label": "お知らせ / Note",
+					"type": "text"
 				}
 			]
 		},
@@ -497,13 +482,13 @@
 			"slug": "calendar_changes",
 			"label": "Calendar changes",
 			"labelSingular": "Calendar change",
-			"description": "いつもと違う日を登録します。closed = お休み、private = 貸切、usual = いつもどおり(お知らせだけ表示)、studio = ホテルの金曜日をスタジオで開催、w-osaka / moxy = その日をホテルで開催。 / One-off changes to a date. closed = closed, private = private booking, usual = the usual night with a note, studio = a studio night on a hotel Friday, w-osaka / moxy = a hotel night on that date. The note has a Japanese and an English field: fill both.",
+			"description": "いつもと違う日を登録します。closed = お休み、private = 貸切、usual = いつもどおり(お知らせだけ表示)、studio = ホテルの金曜日をスタジオで開催、w-osaka / moxy = その日をホテルで開催。英語は右の Translations から EN を開き、それぞれ公開します。日英共通の項目は、公開すると英語にも写ります。 / One-off changes to a date. closed = closed, private = private booking, usual = the usual night with a note, studio = a studio night on a hotel Friday, w-osaka / moxy = a hotel night on that date. For English, open EN under Translations on the right, and publish each. Values both languages share are copied to the other language on publish. A change with no English shows its Japanese note on the English pages.",
 			"icon": "calendar-x",
 			"supports": [
 				"drafts",
 				"revisions"
 			],
-			"titleField": "note_ja",
+			"titleField": "note",
 			"dateField": "date",
 			"admin": {
 				"listColumns": [
@@ -514,17 +499,10 @@
 			"sortOrder": 2,
 			"fields": [
 				{
-					"slug": "note_ja",
-					"label": "カレンダーに表示するお知らせ(日本語) / Note shown on the calendar (Japanese)",
+					"slug": "note",
+					"label": "カレンダーに表示するお知らせ / Note shown on the calendar",
 					"type": "text",
-					"translatable": false,
 					"required": true
-				},
-				{
-					"slug": "note_en",
-					"label": "カレンダーに表示するお知らせ(英語) / Note shown on the calendar (English)",
-					"type": "text",
-					"translatable": false
 				},
 				{
 					"slug": "date",
@@ -567,14 +545,14 @@
 			"slug": "prices",
 			"label": "Prices",
 			"labelSingular": "Price",
-			"description": "サイトに表示する料金です。文章の中に書かれた金額は Pages と FAQ で直してください。 / The prices shown on the site. Amounts written inside sentences are changed under Pages and FAQ. One entry per price, with a Japanese and an English field for each text: fill both. Do not add or remove entries: the pages pick each price by its slug.",
+			"description": "サイトに表示する料金です。文章の中に書かれた金額は Pages と FAQ で直してください。英語は右の Translations から EN を開き、それぞれ公開します。日英共通の項目は、公開すると英語にも写ります。金額は日英共通です。 / The prices shown on the site. Amounts written inside sentences are changed under Pages and FAQ. For English, open EN under Translations on the right, and publish each. Values both languages share are copied to the other language on publish. The amount is one of them. Do not add or remove entries: the pages pick each price by its slug.",
 			"icon": "currency-jpy",
 			"supports": [
 				"drafts",
 				"revisions",
 				"search"
 			],
-			"titleField": "name_ja",
+			"titleField": "name",
 			"admin": {
 				"listColumns": [
 					"amount",
@@ -584,18 +562,10 @@
 			"sortOrder": 3,
 			"fields": [
 				{
-					"slug": "name_ja",
-					"label": "名前(日本語) / Name (Japanese)",
+					"slug": "name",
+					"label": "名前 / Name",
 					"type": "string",
-					"translatable": false,
 					"required": true,
-					"searchable": true
-				},
-				{
-					"slug": "name_en",
-					"label": "名前(英語) / Name (English)",
-					"type": "string",
-					"translatable": false,
 					"searchable": true
 				},
 				{
@@ -609,16 +579,9 @@
 					}
 				},
 				{
-					"slug": "note_ja",
-					"label": "補足(日本語) / Note (Japanese)",
-					"type": "string",
-					"translatable": false
-				},
-				{
-					"slug": "note_en",
-					"label": "補足(英語) / Note (English)",
-					"type": "string",
-					"translatable": false
+					"slug": "note",
+					"label": "補足 / Note",
+					"type": "string"
 				},
 				{
 					"slug": "page",
@@ -661,14 +624,14 @@
 			"slug": "faq",
 			"label": "FAQ",
 			"labelSingular": "Question",
-			"description": "よくある質問。「はじめての方へ」のページに出ます。セクションで見出しが決まります: first-visit = はじめての方、classes = レッスン。 / Questions and answers, shown on the First time page. The section decides the heading one sits under: first-visit or classes. One entry per question, with a Japanese and an English field for the question and the answer: fill both.",
+			"description": "よくある質問。「はじめての方へ」のページに出ます。セクションで見出しが決まります: first-visit = はじめての方、classes = レッスン。質問ごとに日本語の入力欄があり、英語は右の Translations から EN を開きます。セクションと並び順は日英共通で、公開すると英語にも写ります。 / Questions and answers, shown on the First time page. The section decides the heading one sits under: first-visit or classes. Each question is a Japanese entry with its English translation: for English, open EN under Translations on the right, and publish each. The section and order are shared: publishing one language copies them to the other. A question without English shows its Japanese on the English page.",
 			"icon": "question",
 			"supports": [
 				"drafts",
 				"revisions",
 				"search"
 			],
-			"titleField": "question_ja",
+			"titleField": "question",
 			"admin": {
 				"listColumns": [
 					"section",
@@ -678,33 +641,17 @@
 			"sortOrder": 4,
 			"fields": [
 				{
-					"slug": "question_ja",
-					"label": "質問(日本語) / Question (Japanese)",
+					"slug": "question",
+					"label": "質問 / Question",
 					"type": "string",
-					"translatable": false,
 					"required": true,
 					"searchable": true
 				},
 				{
-					"slug": "question_en",
-					"label": "質問(英語) / Question (English)",
-					"type": "string",
-					"translatable": false,
-					"searchable": true
-				},
-				{
-					"slug": "answer_ja",
-					"label": "答え(日本語) / Answer (Japanese)",
+					"slug": "answer",
+					"label": "答え / Answer",
 					"type": "text",
-					"translatable": false,
 					"required": true,
-					"searchable": true
-				},
-				{
-					"slug": "answer_en",
-					"label": "答え(英語) / Answer (English)",
-					"type": "text",
-					"translatable": false,
 					"searchable": true
 				},
 				{
@@ -798,7 +745,7 @@
 			"slug": "photos",
 			"label": "Photos",
 			"labelSingular": "Photo",
-			"description": "サイトで使っている写真です。「Photo」に画像を入れると、その写真に入れかわります。空欄にすると、もとの写真に戻ります。 / The photos the site uses. Put an image under Photo to replace one; clear it to go back to the original. The description of a photo (alt text) has a Japanese and an English field. Do not add or remove entries: the pages pick each photo by its slug.",
+			"description": "サイトで使っている写真です。「Photo」に画像を入れると、その写真に入れかわります。空欄にすると、もとの写真に戻ります。写真の説明は、英語は右の Translations から EN を開いて書きます。写真は日英共通です。 / The photos the site uses. Put an image under Photo to replace one; clear it to go back to the original. The photo is shared by both languages; for the English description (alt text), open EN under Translations on the right. Do not add or remove entries: the pages pick each photo by its slug.",
 			"icon": "image",
 			"supports": [
 				"drafts",
@@ -823,17 +770,9 @@
 					"translatable": false
 				},
 				{
-					"slug": "alt_ja",
-					"label": "写真の説明(読み上げ用)(日本語) / Description, read aloud to people who cannot see the photo (Japanese)",
+					"slug": "alt",
+					"label": "写真の説明(読み上げ用) / Description, read aloud to people who cannot see the photo",
 					"type": "text",
-					"translatable": false,
-					"searchable": true
-				},
-				{
-					"slug": "alt_en",
-					"label": "写真の説明(読み上げ用)(英語) / Description, read aloud to people who cannot see the photo (English)",
-					"type": "text",
-					"translatable": false,
 					"searchable": true
 				},
 				{
@@ -853,7 +792,10 @@
 			"description": "このページの文章です。サイトのページ上で文章をクリックして書きかえることもできます。英語は右の Translations から EN を開きます。 / The texts of this page. You can also click a text on the site's page and type over it. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. A list (steps, bullets) is shared by both entries and holds both languages in each row. Do not add or remove entries.",
 			"icon": "file-text",
 			"group": "Pages",
-			"hidden": true,
+			"hidden": false,
+			"admin": {
+				"quickCreate": false
+			},
 			"urlPattern": "/",
 			"supports": [
 				"drafts",
@@ -1115,7 +1057,10 @@
 			"description": "このページの文章です。サイトのページ上で文章をクリックして書きかえることもできます。英語は右の Translations から EN を開きます。 / The texts of this page. You can also click a text on the site's page and type over it. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. A list (steps, bullets) is shared by both entries and holds both languages in each row. Do not add or remove entries.",
 			"icon": "file-text",
 			"group": "Pages",
-			"hidden": true,
+			"hidden": false,
+			"admin": {
+				"quickCreate": false
+			},
 			"urlPattern": "/{slug}",
 			"supports": [
 				"drafts",
@@ -1343,7 +1288,10 @@
 			"description": "このページの文章です。サイトのページ上で文章をクリックして書きかえることもできます。英語は右の Translations から EN を開きます。 / The texts of this page. You can also click a text on the site's page and type over it. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. A list (steps, bullets) is shared by both entries and holds both languages in each row. Do not add or remove entries.",
 			"icon": "file-text",
 			"group": "Pages",
-			"hidden": true,
+			"hidden": false,
+			"admin": {
+				"quickCreate": false
+			},
 			"urlPattern": "/{slug}",
 			"supports": [
 				"drafts",
@@ -1575,7 +1523,10 @@
 			"description": "このページの文章です。サイトのページ上で文章をクリックして書きかえることもできます。英語は右の Translations から EN を開きます。 / The texts of this page. You can also click a text on the site's page and type over it. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. A list (steps, bullets) is shared by both entries and holds both languages in each row. Do not add or remove entries.",
 			"icon": "file-text",
 			"group": "Pages",
-			"hidden": true,
+			"hidden": false,
+			"admin": {
+				"quickCreate": false
+			},
 			"urlPattern": "/{slug}",
 			"supports": [
 				"drafts",
@@ -1680,7 +1631,10 @@
 			"description": "このページの文章です。サイトのページ上で文章をクリックして書きかえることもできます。英語は右の Translations から EN を開きます。 / The texts of this page. You can also click a text on the site's page and type over it. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. A list (steps, bullets) is shared by both entries and holds both languages in each row. Do not add or remove entries.",
 			"icon": "file-text",
 			"group": "Pages",
-			"hidden": true,
+			"hidden": false,
+			"admin": {
+				"quickCreate": false
+			},
 			"urlPattern": "/{slug}",
 			"supports": [
 				"drafts",
@@ -2051,7 +2005,10 @@
 			"description": "このページの文章です。サイトのページ上で文章をクリックして書きかえることもできます。英語は右の Translations から EN を開きます。 / The texts of this page. You can also click a text on the site's page and type over it. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. A list (steps, bullets) is shared by both entries and holds both languages in each row. Do not add or remove entries.",
 			"icon": "file-text",
 			"group": "Pages",
-			"hidden": true,
+			"hidden": false,
+			"admin": {
+				"quickCreate": false
+			},
 			"urlPattern": "/{slug}",
 			"supports": [
 				"drafts",
@@ -2174,7 +2131,10 @@
 			"description": "このページの文章です。サイトのページ上で文章をクリックして書きかえることもできます。英語は右の Translations から EN を開きます。 / The texts of this page. You can also click a text on the site's page and type over it. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. A list (steps, bullets) is shared by both entries and holds both languages in each row. Do not add or remove entries.",
 			"icon": "file-text",
 			"group": "Pages",
-			"hidden": true,
+			"hidden": false,
+			"admin": {
+				"quickCreate": false
+			},
 			"urlPattern": "/{slug}",
 			"supports": [
 				"drafts",
@@ -2347,7 +2307,10 @@
 			"description": "このページの文章です。サイトのページ上で文章をクリックして書きかえることもできます。英語は右の Translations から EN を開きます。 / The texts of this page. You can also click a text on the site's page and type over it. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. A list (steps, bullets) is shared by both entries and holds both languages in each row. Do not add or remove entries.",
 			"icon": "file-text",
 			"group": "Pages",
-			"hidden": true,
+			"hidden": false,
+			"admin": {
+				"quickCreate": false
+			},
 			"urlPattern": "/{slug}",
 			"supports": [
 				"drafts",
@@ -2540,7 +2503,10 @@
 			"description": "いくつかのページで使う文章です。英語は右の Translations から EN を開きます。 / Texts used on several pages. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. Do not add or remove entries.",
 			"icon": "file-text",
 			"group": "Pages",
-			"hidden": true,
+			"hidden": false,
+			"admin": {
+				"quickCreate": false
+			},
 			"supports": [
 				"drafts",
 				"revisions",
@@ -3831,11 +3797,24 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"name_ja": "入場(バータイム)",
-					"name_en": "Entry (bar time)",
+					"name": "入場(バータイム)",
 					"amount": 1500,
-					"note_ja": "1ドリンク付き",
-					"note_en": "Includes one drink",
+					"note": "1ドリンク付き",
+					"page": "schedule",
+					"place": "Bar time",
+					"key": "prices.tiers.barTime.entry"
+				}
+			},
+			{
+				"id": "price-prices-tiers-bar-time-entry-en",
+				"slug": "prices-tiers-bar-time-entry",
+				"locale": "en",
+				"translationOf": "price-prices-tiers-bar-time-entry",
+				"status": "published",
+				"data": {
+					"name": "Entry (bar time)",
+					"amount": 1500,
+					"note": "Includes one drink",
 					"page": "schedule",
 					"place": "Bar time",
 					"key": "prices.tiers.barTime.entry"
@@ -3847,11 +3826,24 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"name_ja": "2レッスン+パーティー",
-					"name_en": "Two classes and party",
+					"name": "2レッスン+パーティー",
 					"amount": 3500,
-					"note_ja": "1ドリンク付き",
-					"note_en": "Includes one drink",
+					"note": "1ドリンク付き",
+					"page": "schedule",
+					"place": "Nights with two classes",
+					"key": "prices.tiers.twoClasses.two-classes"
+				}
+			},
+			{
+				"id": "price-prices-tiers-two-classes-two-classes-en",
+				"slug": "prices-tiers-two-classes-two-classes",
+				"locale": "en",
+				"translationOf": "price-prices-tiers-two-classes-two-classes",
+				"status": "published",
+				"data": {
+					"name": "Two classes and party",
+					"amount": 3500,
+					"note": "Includes one drink",
 					"page": "schedule",
 					"place": "Nights with two classes",
 					"key": "prices.tiers.twoClasses.two-classes"
@@ -3863,11 +3855,24 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"name_ja": "1レッスン+パーティー",
-					"name_en": "One class and party",
+					"name": "1レッスン+パーティー",
 					"amount": 3000,
-					"note_ja": "1ドリンク付き",
-					"note_en": "Includes one drink",
+					"note": "1ドリンク付き",
+					"page": "schedule",
+					"place": "Nights with two classes",
+					"key": "prices.tiers.twoClasses.one-class"
+				}
+			},
+			{
+				"id": "price-prices-tiers-two-classes-one-class-en",
+				"slug": "prices-tiers-two-classes-one-class",
+				"locale": "en",
+				"translationOf": "price-prices-tiers-two-classes-one-class",
+				"status": "published",
+				"data": {
+					"name": "One class and party",
+					"amount": 3000,
+					"note": "Includes one drink",
 					"page": "schedule",
 					"place": "Nights with two classes",
 					"key": "prices.tiers.twoClasses.one-class"
@@ -3879,11 +3884,24 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"name_ja": "パーティーのみ",
-					"name_en": "Party only",
+					"name": "パーティーのみ",
 					"amount": 2000,
-					"note_ja": "1ドリンク付き",
-					"note_en": "Includes one drink",
+					"note": "1ドリンク付き",
+					"page": "schedule",
+					"place": "Nights with two classes",
+					"key": "prices.tiers.twoClasses.party"
+				}
+			},
+			{
+				"id": "price-prices-tiers-two-classes-party-en",
+				"slug": "prices-tiers-two-classes-party",
+				"locale": "en",
+				"translationOf": "price-prices-tiers-two-classes-party",
+				"status": "published",
+				"data": {
+					"name": "Party only",
+					"amount": 2000,
+					"note": "Includes one drink",
 					"page": "schedule",
 					"place": "Nights with two classes",
 					"key": "prices.tiers.twoClasses.party"
@@ -3895,11 +3913,24 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"name_ja": "レッスン+パーティー",
-					"name_en": "Class and party",
+					"name": "レッスン+パーティー",
 					"amount": 3000,
-					"note_ja": "1ドリンク付き",
-					"note_en": "Includes one drink",
+					"note": "1ドリンク付き",
+					"page": "schedule",
+					"place": "Nights with one class",
+					"key": "prices.tiers.oneClass.class-party"
+				}
+			},
+			{
+				"id": "price-prices-tiers-one-class-class-party-en",
+				"slug": "prices-tiers-one-class-class-party",
+				"locale": "en",
+				"translationOf": "price-prices-tiers-one-class-class-party",
+				"status": "published",
+				"data": {
+					"name": "Class and party",
+					"amount": 3000,
+					"note": "Includes one drink",
 					"page": "schedule",
 					"place": "Nights with one class",
 					"key": "prices.tiers.oneClass.class-party"
@@ -3911,11 +3942,24 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"name_ja": "パーティーのみ",
-					"name_en": "Party only",
+					"name": "パーティーのみ",
 					"amount": 2000,
-					"note_ja": "1ドリンク付き",
-					"note_en": "Includes one drink",
+					"note": "1ドリンク付き",
+					"page": "schedule",
+					"place": "Nights with one class",
+					"key": "prices.tiers.oneClass.party"
+				}
+			},
+			{
+				"id": "price-prices-tiers-one-class-party-en",
+				"slug": "prices-tiers-one-class-party",
+				"locale": "en",
+				"translationOf": "price-prices-tiers-one-class-party",
+				"status": "published",
+				"data": {
+					"name": "Party only",
+					"amount": 2000,
+					"note": "Includes one drink",
 					"page": "schedule",
 					"place": "Nights with one class",
 					"key": "prices.tiers.oneClass.party"
@@ -3927,11 +3971,24 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"name_ja": "一般",
-					"name_en": "General",
+					"name": "一般",
 					"amount": 3000,
-					"note_ja": "レッスン、パーティー、1ドリンク、税・サービス料15%込み",
-					"note_en": "Lesson, party and one drink, with tax and the 15% service charge",
+					"note": "レッスン、パーティー、1ドリンク、税・サービス料15%込み",
+					"page": "schedule",
+					"place": "W Osaka night",
+					"key": "prices.tiers.wOsaka.general"
+				}
+			},
+			{
+				"id": "price-prices-tiers-w-osaka-general-en",
+				"slug": "prices-tiers-w-osaka-general",
+				"locale": "en",
+				"translationOf": "price-prices-tiers-w-osaka-general",
+				"status": "published",
+				"data": {
+					"name": "General",
+					"amount": 3000,
+					"note": "Lesson, party and one drink, with tax and the 15% service charge",
 					"page": "schedule",
 					"place": "W Osaka night",
 					"key": "prices.tiers.wOsaka.general"
@@ -3943,11 +4000,24 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"name_ja": "ソファ席",
-					"name_en": "Seat in the sofa area",
+					"name": "ソファ席",
 					"amount": 4000,
-					"note_ja": "レッスン、パーティー、1ドリンク、税・サービス料15%込み",
-					"note_en": "Lesson, party and one drink, with tax and the 15% service charge",
+					"note": "レッスン、パーティー、1ドリンク、税・サービス料15%込み",
+					"page": "schedule",
+					"place": "W Osaka night",
+					"key": "prices.tiers.wOsaka.sofa"
+				}
+			},
+			{
+				"id": "price-prices-tiers-w-osaka-sofa-en",
+				"slug": "prices-tiers-w-osaka-sofa",
+				"locale": "en",
+				"translationOf": "price-prices-tiers-w-osaka-sofa",
+				"status": "published",
+				"data": {
+					"name": "Seat in the sofa area",
+					"amount": 4000,
+					"note": "Lesson, party and one drink, with tax and the 15% service charge",
 					"page": "schedule",
 					"place": "W Osaka night",
 					"key": "prices.tiers.wOsaka.sofa"
@@ -3959,11 +4029,24 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"name_ja": "レッスン+パーティー",
-					"name_en": "Lesson and party",
+					"name": "レッスン+パーティー",
 					"amount": 2500,
-					"note_ja": "1ドリンク付き。お食事は別料金でご注文いただけます。",
-					"note_en": "Includes one drink. Food is available at extra cost.",
+					"note": "1ドリンク付き。お食事は別料金でご注文いただけます。",
+					"page": "schedule",
+					"place": "Moxy night",
+					"key": "prices.tiers.moxy.general"
+				}
+			},
+			{
+				"id": "price-prices-tiers-moxy-general-en",
+				"slug": "prices-tiers-moxy-general",
+				"locale": "en",
+				"translationOf": "price-prices-tiers-moxy-general",
+				"status": "published",
+				"data": {
+					"name": "Lesson and party",
+					"amount": 2500,
+					"note": "Includes one drink. Food is available at extra cost.",
 					"page": "schedule",
 					"place": "Moxy night",
 					"key": "prices.tiers.moxy.general"
@@ -3975,11 +4058,24 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"name_ja": "2時間",
-					"name_en": "2 hours",
+					"name": "2時間",
 					"amount": 24000,
-					"note_ja": "ご利用は2時間からです。",
-					"note_en": "The minimum rental is 2 hours.",
+					"note": "ご利用は2時間からです。",
+					"page": "rental",
+					"place": "Studio rental",
+					"key": "prices.hireRates.tiers.2h"
+				}
+			},
+			{
+				"id": "price-prices-hire-rates-tiers-2h-en",
+				"slug": "prices-hire-rates-tiers-2h",
+				"locale": "en",
+				"translationOf": "price-prices-hire-rates-tiers-2h",
+				"status": "published",
+				"data": {
+					"name": "2 hours",
+					"amount": 24000,
+					"note": "The minimum rental is 2 hours.",
 					"page": "rental",
 					"place": "Studio rental",
 					"key": "prices.hireRates.tiers.2h"
@@ -3991,8 +4087,21 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"name_ja": "3時間",
-					"name_en": "3 hours",
+					"name": "3時間",
+					"amount": 36000,
+					"page": "rental",
+					"place": "Studio rental",
+					"key": "prices.hireRates.tiers.3h"
+				}
+			},
+			{
+				"id": "price-prices-hire-rates-tiers-3h-en",
+				"slug": "prices-hire-rates-tiers-3h",
+				"locale": "en",
+				"translationOf": "price-prices-hire-rates-tiers-3h",
+				"status": "published",
+				"data": {
+					"name": "3 hours",
 					"amount": 36000,
 					"page": "rental",
 					"place": "Studio rental",
@@ -4005,8 +4114,21 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"name_ja": "6時間",
-					"name_en": "6 hours",
+					"name": "6時間",
+					"amount": 60000,
+					"page": "rental",
+					"place": "Studio rental",
+					"key": "prices.hireRates.tiers.half-day"
+				}
+			},
+			{
+				"id": "price-prices-hire-rates-tiers-half-day-en",
+				"slug": "prices-hire-rates-tiers-half-day",
+				"locale": "en",
+				"translationOf": "price-prices-hire-rates-tiers-half-day",
+				"status": "published",
+				"data": {
+					"name": "6 hours",
 					"amount": 60000,
 					"page": "rental",
 					"place": "Studio rental",
@@ -4019,8 +4141,21 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"name_ja": "12時間",
-					"name_en": "12 hours",
+					"name": "12時間",
+					"amount": 90000,
+					"page": "rental",
+					"place": "Studio rental",
+					"key": "prices.hireRates.tiers.full-day"
+				}
+			},
+			{
+				"id": "price-prices-hire-rates-tiers-full-day-en",
+				"slug": "prices-hire-rates-tiers-full-day",
+				"locale": "en",
+				"translationOf": "price-prices-hire-rates-tiers-full-day",
+				"status": "published",
+				"data": {
+					"name": "12 hours",
 					"amount": 90000,
 					"page": "rental",
 					"place": "Studio rental",
@@ -4033,11 +4168,24 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"name_ja": "1名",
-					"name_en": "1 person",
+					"name": "1名",
 					"amount": 15000,
-					"note_ja": "1名あたり・1時間",
-					"note_en": "Per person, per hour",
+					"note": "1名あたり・1時間",
+					"page": "lessons",
+					"place": "Private lessons, per person per hour",
+					"key": "prices.privateLessonPrices.1"
+				}
+			},
+			{
+				"id": "price-prices-private-lesson-prices-1-en",
+				"slug": "prices-private-lesson-prices-1",
+				"locale": "en",
+				"translationOf": "price-prices-private-lesson-prices-1",
+				"status": "published",
+				"data": {
+					"name": "1 person",
+					"amount": 15000,
+					"note": "Per person, per hour",
 					"page": "lessons",
 					"place": "Private lessons, per person per hour",
 					"key": "prices.privateLessonPrices.1"
@@ -4049,11 +4197,24 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"name_ja": "2名",
-					"name_en": "2 people",
+					"name": "2名",
 					"amount": 11000,
-					"note_ja": "1名あたり・1時間",
-					"note_en": "Per person, per hour",
+					"note": "1名あたり・1時間",
+					"page": "lessons",
+					"place": "Private lessons, per person per hour",
+					"key": "prices.privateLessonPrices.2"
+				}
+			},
+			{
+				"id": "price-prices-private-lesson-prices-2-en",
+				"slug": "prices-private-lesson-prices-2",
+				"locale": "en",
+				"translationOf": "price-prices-private-lesson-prices-2",
+				"status": "published",
+				"data": {
+					"name": "2 people",
+					"amount": 11000,
+					"note": "Per person, per hour",
 					"page": "lessons",
 					"place": "Private lessons, per person per hour",
 					"key": "prices.privateLessonPrices.2"
@@ -4065,11 +4226,24 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"name_ja": "3名",
-					"name_en": "3 people",
+					"name": "3名",
 					"amount": 9000,
-					"note_ja": "1名あたり・1時間",
-					"note_en": "Per person, per hour",
+					"note": "1名あたり・1時間",
+					"page": "lessons",
+					"place": "Private lessons, per person per hour",
+					"key": "prices.privateLessonPrices.3"
+				}
+			},
+			{
+				"id": "price-prices-private-lesson-prices-3-en",
+				"slug": "prices-private-lesson-prices-3",
+				"locale": "en",
+				"translationOf": "price-prices-private-lesson-prices-3",
+				"status": "published",
+				"data": {
+					"name": "3 people",
+					"amount": 9000,
+					"note": "Per person, per hour",
 					"page": "lessons",
 					"place": "Private lessons, per person per hour",
 					"key": "prices.privateLessonPrices.3"
@@ -4081,11 +4255,24 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"name_ja": "4名",
-					"name_en": "4 people",
+					"name": "4名",
 					"amount": 8000,
-					"note_ja": "1名あたり・1時間",
-					"note_en": "Per person, per hour",
+					"note": "1名あたり・1時間",
+					"page": "lessons",
+					"place": "Private lessons, per person per hour",
+					"key": "prices.privateLessonPrices.4"
+				}
+			},
+			{
+				"id": "price-prices-private-lesson-prices-4-en",
+				"slug": "prices-private-lesson-prices-4",
+				"locale": "en",
+				"translationOf": "price-prices-private-lesson-prices-4",
+				"status": "published",
+				"data": {
+					"name": "4 people",
+					"amount": 8000,
+					"note": "Per person, per hour",
 					"page": "lessons",
 					"place": "Private lessons, per person per hour",
 					"key": "prices.privateLessonPrices.4"
@@ -4099,10 +4286,21 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"question_ja": "予約は必要ですか?",
-					"question_en": "Do I need to book?",
-					"answer_ja": "通常のレッスンの夜は予約不要です。営業時間内に7階まで上がってきてください。特別イベントは予約が必要だったり、満席になったりすることがあるので、各イベントのページをご確認ください。",
-					"answer_en": "Not for a regular class night: just come up to the 7th floor. Special events are different. Some need a booking and some fill up, so check the event's page before you come.",
+					"question": "予約は必要ですか?",
+					"answer": "通常のレッスンの夜は予約不要です。営業時間内に7階まで上がってきてください。特別イベントは予約が必要だったり、満席になったりすることがあるので、各イベントのページをご確認ください。",
+					"section": "first-visit",
+					"order": 10
+				}
+			},
+			{
+				"id": "faq-first-visit-booking-en",
+				"slug": "first-visit-booking",
+				"locale": "en",
+				"translationOf": "faq-first-visit-booking",
+				"status": "published",
+				"data": {
+					"question": "Do I need to book?",
+					"answer": "Not for a regular class night: just come up to the 7th floor. Special events are different. Some need a booking and some fill up, so check the event's page before you come.",
 					"section": "first-visit",
 					"order": 10
 				}
@@ -4113,10 +4311,21 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"question_ja": "ひとりで行っても大丈夫ですか?",
-					"question_en": "Can I come on my own?",
-					"answer_ja": "もちろんです。おひとりで来る方はたくさんいます。レッスンからパーティーまで同じフロアで過ごすので、自然と知り合いができます。",
-					"answer_en": "Yes. Lots of people come on their own. The class and the party happen on the same floor, so by the end of the night you will know a few faces.",
+					"question": "ひとりで行っても大丈夫ですか?",
+					"answer": "もちろんです。おひとりで来る方はたくさんいます。レッスンからパーティーまで同じフロアで過ごすので、自然と知り合いができます。",
+					"section": "first-visit",
+					"order": 20
+				}
+			},
+			{
+				"id": "faq-first-visit-alone-en",
+				"slug": "first-visit-alone",
+				"locale": "en",
+				"translationOf": "faq-first-visit-alone",
+				"status": "published",
+				"data": {
+					"question": "Can I come on my own?",
+					"answer": "Yes. Lots of people come on their own. The class and the party happen on the same floor, so by the end of the night you will know a few faces.",
 					"section": "first-visit",
 					"order": 20
 				}
@@ -4127,10 +4336,21 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"question_ja": "まったくの初心者でも参加できますか?",
-					"question_en": "I have never danced. Can I still join?",
-					"answer_ja": "はい、初心者の方も大歓迎です。まずはレッスンから参加して、そのままパーティーで踊ってみてください。",
-					"answer_en": "Yes, beginners are welcome. Take the class first, then try it out at the party straight after.",
+					"question": "まったくの初心者でも参加できますか?",
+					"answer": "はい、初心者の方も大歓迎です。まずはレッスンから参加して、そのままパーティーで踊ってみてください。",
+					"section": "first-visit",
+					"order": 30
+				}
+			},
+			{
+				"id": "faq-first-visit-beginners-en",
+				"slug": "first-visit-beginners",
+				"locale": "en",
+				"translationOf": "faq-first-visit-beginners",
+				"status": "published",
+				"data": {
+					"question": "I have never danced. Can I still join?",
+					"answer": "Yes, beginners are welcome. Take the class first, then try it out at the party straight after.",
 					"section": "first-visit",
 					"order": 30
 				}
@@ -4141,10 +4361,21 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"question_ja": "体験レッスンはありますか?",
-					"question_en": "Is there a trial lesson?",
-					"answer_ja": "体験料金はありません。初回も通常料金で、どのレッスンにも参加できます。料金には1ドリンクが含まれます。",
-					"answer_en": "There is no trial price. Your first night is at the normal price, and you can join any class. Every price includes a drink.",
+					"question": "体験レッスンはありますか?",
+					"answer": "体験料金はありません。初回も通常料金で、どのレッスンにも参加できます。料金には1ドリンクが含まれます。",
+					"section": "first-visit",
+					"order": 40
+				}
+			},
+			{
+				"id": "faq-first-visit-trial-en",
+				"slug": "first-visit-trial",
+				"locale": "en",
+				"translationOf": "faq-first-visit-trial",
+				"status": "published",
+				"data": {
+					"question": "Is there a trial lesson?",
+					"answer": "There is no trial price. Your first night is at the normal price, and you can join any class. Every price includes a drink.",
 					"section": "first-visit",
 					"order": 40
 				}
@@ -4155,10 +4386,21 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"question_ja": "支払い方法は?",
-					"question_en": "How do I pay?",
-					"answer_ja": "お支払いは現金のみです。当日、受付でお支払いください。",
-					"answer_en": "Cash only, at the door on the night.",
+					"question": "支払い方法は?",
+					"answer": "お支払いは現金のみです。当日、受付でお支払いください。",
+					"section": "first-visit",
+					"order": 50
+				}
+			},
+			{
+				"id": "faq-first-visit-payment-en",
+				"slug": "first-visit-payment",
+				"locale": "en",
+				"translationOf": "faq-first-visit-payment",
+				"status": "published",
+				"data": {
+					"question": "How do I pay?",
+					"answer": "Cash only, at the door on the night.",
 					"section": "first-visit",
 					"order": 50
 				}
@@ -4169,10 +4411,21 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"question_ja": "どんな服装で行けばいいですか?",
-					"question_en": "What should I wear?",
-					"answer_ja": "スタジオでは決まりはありません。ダンスの夜なので、おしゃれをして来てくださるとうれしいですが、ジーンズとTシャツでも大丈夫です。W大阪では、男性は長ズボンときちんとした靴でお越しください(ショートパンツとランニングシューズは不可、きれいなスニーカーは可)。",
-					"answer_en": "At the studio there are no rules. It is a dance night, so dressing up is appreciated, but jeans and a T-shirt are fine too. W Osaka is stricter: men should wear long trousers and proper shoes. No shorts and no running shoes; clean sneakers are fine.",
+					"question": "どんな服装で行けばいいですか?",
+					"answer": "スタジオでは決まりはありません。ダンスの夜なので、おしゃれをして来てくださるとうれしいですが、ジーンズとTシャツでも大丈夫です。W大阪では、男性は長ズボンときちんとした靴でお越しください(ショートパンツとランニングシューズは不可、きれいなスニーカーは可)。",
+					"section": "first-visit",
+					"order": 60
+				}
+			},
+			{
+				"id": "faq-first-visit-wear-en",
+				"slug": "first-visit-wear",
+				"locale": "en",
+				"translationOf": "faq-first-visit-wear",
+				"status": "published",
+				"data": {
+					"question": "What should I wear?",
+					"answer": "At the studio there are no rules. It is a dance night, so dressing up is appreciated, but jeans and a T-shirt are fine too. W Osaka is stricter: men should wear long trousers and proper shoes. No shorts and no running shoes; clean sneakers are fine.",
 					"section": "first-visit",
 					"order": 60
 				}
@@ -4183,10 +4436,21 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"question_ja": "スタジオはどこですか?",
-					"question_en": "Where is the studio?",
-					"answer_ja": "大阪メトロ阿波座駅の2番出口から徒歩2分、ピオーニビルの7階です。",
-					"answer_en": "On the 7th floor of the Peony Building, 2 minutes on foot from exit 2 of Awaza Station on the Osaka Metro.",
+					"question": "スタジオはどこですか?",
+					"answer": "大阪メトロ阿波座駅の2番出口から徒歩2分、ピオーニビルの7階です。",
+					"section": "first-visit",
+					"order": 70
+				}
+			},
+			{
+				"id": "faq-first-visit-find-en",
+				"slug": "first-visit-find",
+				"locale": "en",
+				"translationOf": "faq-first-visit-find",
+				"status": "published",
+				"data": {
+					"question": "Where is the studio?",
+					"answer": "On the 7th floor of the Peony Building, 2 minutes on foot from exit 2 of Awaza Station on the Osaka Metro.",
 					"section": "first-visit",
 					"order": 70
 				}
@@ -4197,10 +4461,21 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"question_ja": "レッスンは何語ですか?",
-					"question_en": "What language are classes taught in?",
-					"answer_ja": "日本語と英語です。バータイムには、ネイティブスピーカーと英語やスペイン語で話すこともできます。",
-					"answer_en": "English and Japanese. At bar time you can also chat in English or Spanish with native speakers.",
+					"question": "レッスンは何語ですか?",
+					"answer": "日本語と英語です。バータイムには、ネイティブスピーカーと英語やスペイン語で話すこともできます。",
+					"section": "classes",
+					"order": 10
+				}
+			},
+			{
+				"id": "faq-classes-language-en",
+				"slug": "classes-language",
+				"locale": "en",
+				"translationOf": "faq-classes-language",
+				"status": "published",
+				"data": {
+					"question": "What language are classes taught in?",
+					"answer": "English and Japanese. At bar time you can also chat in English or Spanish with native speakers.",
 					"section": "classes",
 					"order": 10
 				}
@@ -4211,10 +4486,21 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"question_ja": "どんなダンスを習えますか?",
-					"question_en": "Which dances can I learn?",
-					"answer_ja": "グループレッスンはサルサ(On1)、バチャータ、ブラジリアン・ズークです。プライベートレッスンでは、キゾンバ、ブラジリアン・サンバ、レディーススタイリング、ラテンフィットネスも習えます。",
-					"answer_en": "Group classes cover salsa On1, bachata and Brazilian zouk. Private lessons add kizomba, Brazilian samba, ladies styling and Latin fitness.",
+					"question": "どんなダンスを習えますか?",
+					"answer": "グループレッスンはサルサ(On1)、バチャータ、ブラジリアン・ズークです。プライベートレッスンでは、キゾンバ、ブラジリアン・サンバ、レディーススタイリング、ラテンフィットネスも習えます。",
+					"section": "classes",
+					"order": 20
+				}
+			},
+			{
+				"id": "faq-classes-styles-en",
+				"slug": "classes-styles",
+				"locale": "en",
+				"translationOf": "faq-classes-styles",
+				"status": "published",
+				"data": {
+					"question": "Which dances can I learn?",
+					"answer": "Group classes cover salsa On1, bachata and Brazilian zouk. Private lessons add kizomba, Brazilian samba, ladies styling and Latin fitness.",
 					"section": "classes",
 					"order": 20
 				}
@@ -4225,10 +4511,21 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"question_ja": "誰が教えていますか?",
-					"question_en": "Who teaches?",
-					"answer_ja": "オーナーのレニーとミオです。ふたりは20年以上、プロとしてラテンダンスを教えています。",
-					"answer_en": "Lenny and Mio, who run the studio. They have taught Latin dance professionally for more than 20 years.",
+					"question": "誰が教えていますか?",
+					"answer": "オーナーのレニーとミオです。ふたりは20年以上、プロとしてラテンダンスを教えています。",
+					"section": "classes",
+					"order": 30
+				}
+			},
+			{
+				"id": "faq-classes-teachers-en",
+				"slug": "classes-teachers",
+				"locale": "en",
+				"translationOf": "faq-classes-teachers",
+				"status": "published",
+				"data": {
+					"question": "Who teaches?",
+					"answer": "Lenny and Mio, who run the studio. They have taught Latin dance professionally for more than 20 years.",
 					"section": "classes",
 					"order": 30
 				}
@@ -4239,10 +4536,21 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"question_ja": "プライベートレッスンの予約方法は?",
-					"question_en": "How do I book a private lesson?",
-					"answer_ja": "インスタグラムのDM、電話、メールでご希望の日時と人数をお知らせください。レニーとミオから折り返しご連絡します。",
-					"answer_en": "Send your preferred times and the number of people by Instagram message, phone or email. Lenny and Mio will get back to you to agree a time.",
+					"question": "プライベートレッスンの予約方法は?",
+					"answer": "インスタグラムのDM、電話、メールでご希望の日時と人数をお知らせください。レニーとミオから折り返しご連絡します。",
+					"section": "classes",
+					"order": 40
+				}
+			},
+			{
+				"id": "faq-classes-private-en",
+				"slug": "classes-private",
+				"locale": "en",
+				"translationOf": "faq-classes-private",
+				"status": "published",
+				"data": {
+					"question": "How do I book a private lesson?",
+					"answer": "Send your preferred times and the number of people by Instagram message, phone or email. Lenny and Mio will get back to you to agree a time.",
 					"section": "classes",
 					"order": 40
 				}
@@ -4253,10 +4561,21 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"question_ja": "回数券はありますか?",
-					"question_en": "Are there lesson packs?",
-					"answer_ja": "プライベートレッスンには5回パック(5%オフ、有効期限6か月)と10回パック(10%オフ、有効期限12か月)があります。",
-					"answer_en": "For private lessons, yes: 5 lessons at 5% off (valid for 6 months) or 10 lessons at 10% off (valid for 12 months).",
+					"question": "回数券はありますか?",
+					"answer": "プライベートレッスンには5回パック(5%オフ、有効期限6か月)と10回パック(10%オフ、有効期限12か月)があります。",
+					"section": "classes",
+					"order": 50
+				}
+			},
+			{
+				"id": "faq-classes-packs-en",
+				"slug": "classes-packs",
+				"locale": "en",
+				"translationOf": "faq-classes-packs",
+				"status": "published",
+				"data": {
+					"question": "Are there lesson packs?",
+					"answer": "For private lessons, yes: 5 lessons at 5% off (valid for 6 months) or 10 lessons at 10% off (valid for 12 months).",
 					"section": "classes",
 					"order": 50
 				}
@@ -4315,8 +4634,7 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"title_ja": "バータイム&ラテンダンス・ソーシャル",
-					"title_en": "Bar time and social dancing",
+					"title": "バータイム&ラテンダンス・ソーシャル",
 					"weekday": "tuesday",
 					"weeks": [],
 					"venue": "studio",
@@ -4335,8 +4653,36 @@
 					],
 					"price_group": "bar-time",
 					"booking": "walk-in",
-					"note_ja": "レッスンはありません。予約不要です。",
-					"note_en": "No class tonight. No booking needed."
+					"note": "レッスンはありません。予約不要です。"
+				}
+			},
+			{
+				"id": "regular-tuesday-every-en",
+				"slug": "tuesday-every",
+				"locale": "en",
+				"translationOf": "regular-tuesday-every",
+				"status": "published",
+				"data": {
+					"title": "Bar time and social dancing",
+					"weekday": "tuesday",
+					"weeks": [],
+					"venue": "studio",
+					"styles": [
+						"social"
+					],
+					"slots": [
+						{
+							"start": "19:00",
+							"end": "23:00",
+							"label": "バータイム&ソーシャルダンス",
+							"label_en": "Bar time and social dancing",
+							"kind": "party",
+							"style": "social"
+						}
+					],
+					"price_group": "bar-time",
+					"booking": "walk-in",
+					"note": "No class tonight. No booking needed."
 				}
 			},
 			{
@@ -4345,8 +4691,56 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"title_ja": "ズーク&サルサ、パーティー",
-					"title_en": "Zouk and salsa, then party",
+					"title": "ズーク&サルサ、パーティー",
+					"weekday": "wednesday",
+					"weeks": [
+						"1",
+						"3",
+						"5"
+					],
+					"venue": "studio",
+					"styles": [
+						"zouk",
+						"salsa"
+					],
+					"slots": [
+						{
+							"start": "19:00",
+							"end": "20:00",
+							"label": "ズーク",
+							"label_en": "Zouk",
+							"kind": "lesson",
+							"style": "zouk"
+						},
+						{
+							"start": "20:00",
+							"end": "21:00",
+							"label": "サルサ(On1)",
+							"label_en": "Salsa On1",
+							"kind": "lesson",
+							"style": "salsa"
+						},
+						{
+							"start": "21:00",
+							"end": "23:00",
+							"label": "パーティー",
+							"label_en": "Party",
+							"kind": "party",
+							"style": "social"
+						}
+					],
+					"price_group": "two-classes",
+					"booking": "walk-in"
+				}
+			},
+			{
+				"id": "regular-wednesday-135-en",
+				"slug": "wednesday-135",
+				"locale": "en",
+				"translationOf": "regular-wednesday-135",
+				"status": "published",
+				"data": {
+					"title": "Zouk and salsa, then party",
 					"weekday": "wednesday",
 					"weeks": [
 						"1",
@@ -4394,8 +4788,55 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"title_ja": "ズーク&バチャータ、パーティー",
-					"title_en": "Zouk and bachata, then party",
+					"title": "ズーク&バチャータ、パーティー",
+					"weekday": "wednesday",
+					"weeks": [
+						"2",
+						"4"
+					],
+					"venue": "studio",
+					"styles": [
+						"zouk",
+						"bachata"
+					],
+					"slots": [
+						{
+							"start": "19:00",
+							"end": "20:00",
+							"label": "ズーク",
+							"label_en": "Zouk",
+							"kind": "lesson",
+							"style": "zouk"
+						},
+						{
+							"start": "20:00",
+							"end": "21:00",
+							"label": "バチャータ",
+							"label_en": "Bachata",
+							"kind": "lesson",
+							"style": "bachata"
+						},
+						{
+							"start": "21:00",
+							"end": "23:00",
+							"label": "パーティー",
+							"label_en": "Party",
+							"kind": "party",
+							"style": "social"
+						}
+					],
+					"price_group": "two-classes",
+					"booking": "walk-in"
+				}
+			},
+			{
+				"id": "regular-wednesday-24-en",
+				"slug": "wednesday-24",
+				"locale": "en",
+				"translationOf": "regular-wednesday-24",
+				"status": "published",
+				"data": {
+					"title": "Zouk and bachata, then party",
 					"weekday": "wednesday",
 					"weeks": [
 						"2",
@@ -4442,8 +4883,47 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"title_ja": "サルサ(On1)レッスン&パーティー",
-					"title_en": "Salsa On1 class and party",
+					"title": "サルサ(On1)レッスン&パーティー",
+					"weekday": "thursday",
+					"weeks": [
+						"1",
+						"3",
+						"5"
+					],
+					"venue": "studio",
+					"styles": [
+						"salsa"
+					],
+					"slots": [
+						{
+							"start": "19:30",
+							"end": "20:30",
+							"label": "サルサ(On1)",
+							"label_en": "Salsa On1",
+							"kind": "lesson",
+							"style": "salsa"
+						},
+						{
+							"start": "20:30",
+							"end": "23:00",
+							"label": "パーティー",
+							"label_en": "Party",
+							"kind": "party",
+							"style": "social"
+						}
+					],
+					"price_group": "one-class",
+					"booking": "walk-in"
+				}
+			},
+			{
+				"id": "regular-thursday-135-en",
+				"slug": "thursday-135",
+				"locale": "en",
+				"translationOf": "regular-thursday-135",
+				"status": "published",
+				"data": {
+					"title": "Salsa On1 class and party",
 					"weekday": "thursday",
 					"weeks": [
 						"1",
@@ -4482,8 +4962,46 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"title_ja": "バチャータレッスン&パーティー",
-					"title_en": "Bachata class and party",
+					"title": "バチャータレッスン&パーティー",
+					"weekday": "thursday",
+					"weeks": [
+						"2",
+						"4"
+					],
+					"venue": "studio",
+					"styles": [
+						"bachata"
+					],
+					"slots": [
+						{
+							"start": "19:30",
+							"end": "20:30",
+							"label": "バチャータ",
+							"label_en": "Bachata",
+							"kind": "lesson",
+							"style": "bachata"
+						},
+						{
+							"start": "20:30",
+							"end": "23:00",
+							"label": "パーティー",
+							"label_en": "Party",
+							"kind": "party",
+							"style": "social"
+						}
+					],
+					"price_group": "one-class",
+					"booking": "walk-in"
+				}
+			},
+			{
+				"id": "regular-thursday-24-en",
+				"slug": "thursday-24",
+				"locale": "en",
+				"translationOf": "regular-thursday-24",
+				"status": "published",
+				"data": {
+					"title": "Bachata class and party",
 					"weekday": "thursday",
 					"weeks": [
 						"2",
@@ -4521,8 +5039,7 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"title_ja": "W大阪 サルサ&ラテンダンスナイト",
-					"title_en": "W Osaka Salsa & Latin Dance Night",
+					"title": "W大阪 サルサ&ラテンダンスナイト",
 					"weekday": "friday",
 					"weeks": [
 						"1"
@@ -4551,8 +5068,46 @@
 					],
 					"price_group": "w-osaka",
 					"booking": "recommended",
-					"note_ja": "この日、阿波座のスタジオはお休みです。",
-					"note_en": "The Awaza studio is closed tonight."
+					"note": "この日、阿波座のスタジオはお休みです。"
+				}
+			},
+			{
+				"id": "regular-friday-1-en",
+				"slug": "friday-1",
+				"locale": "en",
+				"translationOf": "regular-friday-1",
+				"status": "published",
+				"data": {
+					"title": "W Osaka Salsa & Latin Dance Night",
+					"weekday": "friday",
+					"weeks": [
+						"1"
+					],
+					"venue": "w-osaka",
+					"styles": [
+						"salsa"
+					],
+					"slots": [
+						{
+							"start": "19:00",
+							"end": "20:00",
+							"label": "初心者向けサルサレッスン",
+							"label_en": "Beginner salsa lesson",
+							"kind": "lesson",
+							"style": "salsa"
+						},
+						{
+							"start": "20:00",
+							"end": "23:00",
+							"label": "DJパーティー",
+							"label_en": "DJ party",
+							"kind": "party",
+							"style": "social"
+						}
+					],
+					"price_group": "w-osaka",
+					"booking": "recommended",
+					"note": "The Awaza studio is closed tonight."
 				}
 			},
 			{
@@ -4561,8 +5116,56 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"title_ja": "バチャータ&サルサ、パーティー",
-					"title_en": "Bachata and salsa, then party",
+					"title": "バチャータ&サルサ、パーティー",
+					"weekday": "friday",
+					"weeks": [
+						"2",
+						"4",
+						"5"
+					],
+					"venue": "studio",
+					"styles": [
+						"bachata",
+						"salsa"
+					],
+					"slots": [
+						{
+							"start": "19:00",
+							"end": "20:00",
+							"label": "バチャータ",
+							"label_en": "Bachata",
+							"kind": "lesson",
+							"style": "bachata"
+						},
+						{
+							"start": "20:00",
+							"end": "21:00",
+							"label": "サルサ(On1)",
+							"label_en": "Salsa On1",
+							"kind": "lesson",
+							"style": "salsa"
+						},
+						{
+							"start": "21:00",
+							"end": "24:00",
+							"label": "パーティー",
+							"label_en": "Party",
+							"kind": "party",
+							"style": "social"
+						}
+					],
+					"price_group": "two-classes",
+					"booking": "walk-in"
+				}
+			},
+			{
+				"id": "regular-friday-245-en",
+				"slug": "friday-245",
+				"locale": "en",
+				"translationOf": "regular-friday-245",
+				"status": "published",
+				"data": {
+					"title": "Bachata and salsa, then party",
 					"weekday": "friday",
 					"weeks": [
 						"2",
@@ -4610,8 +5213,7 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"title_ja": "モクシー ラテンダンスパーティー",
-					"title_en": "Moxy Latin Dance Party",
+					"title": "モクシー ラテンダンスパーティー",
 					"weekday": "friday",
 					"weeks": [
 						"3"
@@ -4649,8 +5251,55 @@
 					],
 					"price_group": "moxy",
 					"booking": "recommended",
-					"note_ja": "この日、阿波座のスタジオはお休みです。",
-					"note_en": "The Awaza studio is closed tonight."
+					"note": "この日、阿波座のスタジオはお休みです。"
+				}
+			},
+			{
+				"id": "regular-friday-3-en",
+				"slug": "friday-3",
+				"locale": "en",
+				"translationOf": "regular-friday-3",
+				"status": "published",
+				"data": {
+					"title": "Moxy Latin Dance Party",
+					"weekday": "friday",
+					"weeks": [
+						"3"
+					],
+					"venue": "moxy-honmachi",
+					"styles": [
+						"salsa",
+						"bachata"
+					],
+					"slots": [
+						{
+							"start": "19:00",
+							"end": "19:30",
+							"label": "初心者向けサルサ",
+							"label_en": "Beginner salsa",
+							"kind": "lesson",
+							"style": "salsa"
+						},
+						{
+							"start": "19:30",
+							"end": "20:00",
+							"label": "初心者向けバチャータ",
+							"label_en": "Beginner bachata",
+							"kind": "lesson",
+							"style": "bachata"
+						},
+						{
+							"start": "20:00",
+							"end": "23:00",
+							"label": "DJ Mioのパーティー",
+							"label_en": "Party with DJ Mio",
+							"kind": "party",
+							"style": "social"
+						}
+					],
+					"price_group": "moxy",
+					"booking": "recommended",
+					"note": "The Awaza studio is closed tonight."
 				}
 			},
 			{
@@ -4659,8 +5308,47 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"title_ja": "バチャータレッスン&パーティー",
-					"title_en": "Bachata class and party",
+					"title": "バチャータレッスン&パーティー",
+					"weekday": "saturday",
+					"weeks": [
+						"1",
+						"3",
+						"5"
+					],
+					"venue": "studio",
+					"styles": [
+						"bachata"
+					],
+					"slots": [
+						{
+							"start": "19:30",
+							"end": "20:30",
+							"label": "バチャータ",
+							"label_en": "Bachata",
+							"kind": "lesson",
+							"style": "bachata"
+						},
+						{
+							"start": "20:30",
+							"end": "24:00",
+							"label": "パーティー",
+							"label_en": "Party",
+							"kind": "party",
+							"style": "social"
+						}
+					],
+					"price_group": "one-class",
+					"booking": "walk-in"
+				}
+			},
+			{
+				"id": "regular-saturday-135-en",
+				"slug": "saturday-135",
+				"locale": "en",
+				"translationOf": "regular-saturday-135",
+				"status": "published",
+				"data": {
+					"title": "Bachata class and party",
 					"weekday": "saturday",
 					"weeks": [
 						"1",
@@ -4699,8 +5387,46 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"title_ja": "サルサ(On1)レッスン&パーティー",
-					"title_en": "Salsa On1 class and party",
+					"title": "サルサ(On1)レッスン&パーティー",
+					"weekday": "saturday",
+					"weeks": [
+						"2",
+						"4"
+					],
+					"venue": "studio",
+					"styles": [
+						"salsa"
+					],
+					"slots": [
+						{
+							"start": "19:30",
+							"end": "20:30",
+							"label": "サルサ(On1)",
+							"label_en": "Salsa On1",
+							"kind": "lesson",
+							"style": "salsa"
+						},
+						{
+							"start": "20:30",
+							"end": "24:00",
+							"label": "パーティー",
+							"label_en": "Party",
+							"kind": "party",
+							"style": "social"
+						}
+					],
+					"price_group": "one-class",
+					"booking": "walk-in"
+				}
+			},
+			{
+				"id": "regular-saturday-24-en",
+				"slug": "saturday-24",
+				"locale": "en",
+				"translationOf": "regular-saturday-24",
+				"status": "published",
+				"data": {
+					"title": "Salsa On1 class and party",
 					"weekday": "saturday",
 					"weeks": [
 						"2",
@@ -4741,8 +5467,19 @@
 				"status": "published",
 				"data": {
 					"name": "Lenny mio w osaka",
-					"alt_ja": "W大阪のラウンジで、ダンスのホールドを組んで笑顔を見せるレニーとミオ。ミオは黒いスパンコールのドレス、後ろには赤いソファが並んでいます。",
-					"alt_en": "Lenny and Mio smiling in a dance hold in the lounge at W Osaka, Mio in a black sequinned dress, red sofas behind them.",
+					"alt": "W大阪のラウンジで、ダンスのホールドを組んで笑顔を見せるレニーとミオ。ミオは黒いスパンコールのドレス、後ろには赤いソファが並んでいます。",
+					"key": "photos.lenny-mio-w-osaka"
+				}
+			},
+			{
+				"id": "photo-photos-lenny-mio-w-osaka-en",
+				"slug": "photos-lenny-mio-w-osaka",
+				"locale": "en",
+				"translationOf": "photo-photos-lenny-mio-w-osaka",
+				"status": "published",
+				"data": {
+					"name": "Lenny mio w osaka",
+					"alt": "Lenny and Mio smiling in a dance hold in the lounge at W Osaka, Mio in a black sequinned dress, red sofas behind them.",
 					"key": "photos.lenny-mio-w-osaka"
 				}
 			},
@@ -4753,8 +5490,19 @@
 				"status": "published",
 				"data": {
 					"name": "Lenny mio moxy",
-					"alt_ja": "大阪のホテルのロビーで寄り添って立つレニーとミオ。ミオはカラフルなストライプのドレス、レニーは黒いシャツ姿です。",
-					"alt_en": "Lenny and Mio standing arm in arm in an Osaka hotel lobby, Mio in a long multicoloured striped dress and Lenny in a black shirt.",
+					"alt": "大阪のホテルのロビーで寄り添って立つレニーとミオ。ミオはカラフルなストライプのドレス、レニーは黒いシャツ姿です。",
+					"key": "photos.lenny-mio-moxy"
+				}
+			},
+			{
+				"id": "photo-photos-lenny-mio-moxy-en",
+				"slug": "photos-lenny-mio-moxy",
+				"locale": "en",
+				"translationOf": "photo-photos-lenny-mio-moxy",
+				"status": "published",
+				"data": {
+					"name": "Lenny mio moxy",
+					"alt": "Lenny and Mio standing arm in arm in an Osaka hotel lobby, Mio in a long multicoloured striped dress and Lenny in a black shirt.",
 					"key": "photos.lenny-mio-moxy"
 				}
 			},
@@ -4765,8 +5513,19 @@
 				"status": "published",
 				"data": {
 					"name": "Floor social bar",
-					"alt_ja": "VIDA LATINAの木のダンスフロアで踊るペアたち。奥にはシャンデリアとバーカウンターがあり、カウンター前で何人かが談笑しています。",
-					"alt_en": "Couples dancing on the wooden floor at Vida Latina, with the chandelier and the bar counter behind them and a few people chatting at the bar.",
+					"alt": "VIDA LATINAの木のダンスフロアで踊るペアたち。奥にはシャンデリアとバーカウンターがあり、カウンター前で何人かが談笑しています。",
+					"key": "photos.floor-social-bar"
+				}
+			},
+			{
+				"id": "photo-photos-floor-social-bar-en",
+				"slug": "photos-floor-social-bar",
+				"locale": "en",
+				"translationOf": "photo-photos-floor-social-bar",
+				"status": "published",
+				"data": {
+					"name": "Floor social bar",
+					"alt": "Couples dancing on the wooden floor at Vida Latina, with the chandelier and the bar counter behind them and a few people chatting at the bar.",
 					"key": "photos.floor-social-bar"
 				}
 			},
@@ -4777,8 +5536,19 @@
 				"status": "published",
 				"data": {
 					"name": "Floor social couples",
-					"alt_ja": "青とピンクの照明に照らされたVIDA LATINAのフロアで、二組のペアがサルサを踊っています。",
-					"alt_en": "Two couples dancing salsa on the floor at Vida Latina under blue and pink lights.",
+					"alt": "青とピンクの照明に照らされたVIDA LATINAのフロアで、二組のペアがサルサを踊っています。",
+					"key": "photos.floor-social-couples"
+				}
+			},
+			{
+				"id": "photo-photos-floor-social-couples-en",
+				"slug": "photos-floor-social-couples",
+				"locale": "en",
+				"translationOf": "photo-photos-floor-social-couples",
+				"status": "published",
+				"data": {
+					"name": "Floor social couples",
+					"alt": "Two couples dancing salsa on the floor at Vida Latina under blue and pink lights.",
 					"key": "photos.floor-social-couples"
 				}
 			},
@@ -4789,8 +5559,19 @@
 				"status": "published",
 				"data": {
 					"name": "Floor w osaka couples",
-					"alt_ja": "W大阪のLIVING ROOMで開かれたサルサナイト。赤いドレスの女性とパートナーをはじめ、たくさんのペアがフロアいっぱいに踊っています。",
-					"alt_en": "A salsa night in the Living Room at W Osaka: a woman in a red dress and her partner in front, and many more couples dancing across the floor.",
+					"alt": "W大阪のLIVING ROOMで開かれたサルサナイト。赤いドレスの女性とパートナーをはじめ、たくさんのペアがフロアいっぱいに踊っています。",
+					"key": "photos.floor-w-osaka-couples"
+				}
+			},
+			{
+				"id": "photo-photos-floor-w-osaka-couples-en",
+				"slug": "photos-floor-w-osaka-couples",
+				"locale": "en",
+				"translationOf": "photo-photos-floor-w-osaka-couples",
+				"status": "published",
+				"data": {
+					"name": "Floor w osaka couples",
+					"alt": "A salsa night in the Living Room at W Osaka: a woman in a red dress and her partner in front, and many more couples dancing across the floor.",
 					"key": "photos.floor-w-osaka-couples"
 				}
 			},
@@ -4801,8 +5582,19 @@
 				"status": "published",
 				"data": {
 					"name": "Floor moxy honmachi",
-					"alt_ja": "モクシー大阪本町の天井の高いラウンジで、ラテンダンスパーティーを楽しむペアたち。",
-					"alt_en": "Couples dancing at the Latin dance party in the high-ceilinged lounge of Moxy Osaka Honmachi.",
+					"alt": "モクシー大阪本町の天井の高いラウンジで、ラテンダンスパーティーを楽しむペアたち。",
+					"key": "photos.floor-moxy-honmachi"
+				}
+			},
+			{
+				"id": "photo-photos-floor-moxy-honmachi-en",
+				"slug": "photos-floor-moxy-honmachi",
+				"locale": "en",
+				"translationOf": "photo-photos-floor-moxy-honmachi",
+				"status": "published",
+				"data": {
+					"name": "Floor moxy honmachi",
+					"alt": "Couples dancing at the Latin dance party in the high-ceilinged lounge of Moxy Osaka Honmachi.",
 					"key": "photos.floor-moxy-honmachi"
 				}
 			},
@@ -4813,8 +5605,19 @@
 				"status": "published",
 				"data": {
 					"name": "Lesson floor painting",
-					"alt_ja": "鏡の壁とパーティーライトに彩られたVida Latinaのフロアで踊るダンサーたちを描いた絵。",
-					"alt_en": "A painting of dancers on the Vida Latina floor, with the mirror wall and coloured party lights behind them.",
+					"alt": "鏡の壁とパーティーライトに彩られたVida Latinaのフロアで踊るダンサーたちを描いた絵。",
+					"key": "photos.lesson-floor-painting"
+				}
+			},
+			{
+				"id": "photo-photos-lesson-floor-painting-en",
+				"slug": "photos-lesson-floor-painting",
+				"locale": "en",
+				"translationOf": "photo-photos-lesson-floor-painting",
+				"status": "published",
+				"data": {
+					"name": "Lesson floor painting",
+					"alt": "A painting of dancers on the Vida Latina floor, with the mirror wall and coloured party lights behind them.",
 					"key": "photos.lesson-floor-painting"
 				}
 			},
@@ -4825,8 +5628,19 @@
 				"status": "published",
 				"data": {
 					"name": "Lesson mio teaching",
-					"alt_ja": "青いドレスのミオが輪の中心に立ち、まわりを囲む参加者にステップを説明しているレッスンの様子。",
-					"alt_en": "Mio, in a blue dress, standing in the middle of a circle of students and explaining a step during a lesson.",
+					"alt": "青いドレスのミオが輪の中心に立ち、まわりを囲む参加者にステップを説明しているレッスンの様子。",
+					"key": "photos.lesson-mio-teaching"
+				}
+			},
+			{
+				"id": "photo-photos-lesson-mio-teaching-en",
+				"slug": "photos-lesson-mio-teaching",
+				"locale": "en",
+				"translationOf": "photo-photos-lesson-mio-teaching",
+				"status": "published",
+				"data": {
+					"name": "Lesson mio teaching",
+					"alt": "Mio, in a blue dress, standing in the middle of a circle of students and explaining a step during a lesson.",
 					"key": "photos.lesson-mio-teaching"
 				}
 			},
@@ -4837,8 +5651,19 @@
 				"status": "published",
 				"data": {
 					"name": "Room stage red curtain",
-					"alt_ja": "赤いベルベットのカーテンの前に出演者が一列に並ぶ、オープンステージのフィナーレ。手前には丸いテーブル席の観客が見えます。",
-					"alt_en": "Performers lined up in front of the red velvet curtain at the end of Open Stage, with the audience at small round tables in the foreground.",
+					"alt": "赤いベルベットのカーテンの前に出演者が一列に並ぶ、オープンステージのフィナーレ。手前には丸いテーブル席の観客が見えます。",
+					"key": "photos.room-stage-red-curtain"
+				}
+			},
+			{
+				"id": "photo-photos-room-stage-red-curtain-en",
+				"slug": "photos-room-stage-red-curtain",
+				"locale": "en",
+				"translationOf": "photo-photos-room-stage-red-curtain",
+				"status": "published",
+				"data": {
+					"name": "Room stage red curtain",
+					"alt": "Performers lined up in front of the red velvet curtain at the end of Open Stage, with the audience at small round tables in the foreground.",
 					"key": "photos.room-stage-red-curtain"
 				}
 			},
@@ -4849,8 +5674,19 @@
 				"status": "published",
 				"data": {
 					"name": "Room stage piano concert",
-					"alt_ja": "赤いカーテンのステージでマイクを持って歌う歌手と、隣に置かれたグランドピアノ。客席の観客がライブを見守っています。",
-					"alt_en": "A singer at the microphone on the stage with the red curtain, the grand piano beside her and the audience watching from their seats.",
+					"alt": "赤いカーテンのステージでマイクを持って歌う歌手と、隣に置かれたグランドピアノ。客席の観客がライブを見守っています。",
+					"key": "photos.room-stage-piano-concert"
+				}
+			},
+			{
+				"id": "photo-photos-room-stage-piano-concert-en",
+				"slug": "photos-room-stage-piano-concert",
+				"locale": "en",
+				"translationOf": "photo-photos-room-stage-piano-concert",
+				"status": "published",
+				"data": {
+					"name": "Room stage piano concert",
+					"alt": "A singer at the microphone on the stage with the red curtain, the grand piano beside her and the audience watching from their seats.",
 					"key": "photos.room-stage-piano-concert"
 				}
 			},
@@ -4861,8 +5697,19 @@
 				"status": "published",
 				"data": {
 					"name": "Room bar counter",
-					"alt_ja": "ボトルが並ぶ棚と暖かな照明に照らされたVIDA LATINAのバーカウンター。帽子をかぶったスタッフがカウンター越しにお客様と話しています。",
-					"alt_en": "The bar counter at Vida Latina, warmly lit in front of shelves of bottles, with a bartender in a hat talking to a guest across the counter.",
+					"alt": "ボトルが並ぶ棚と暖かな照明に照らされたVIDA LATINAのバーカウンター。帽子をかぶったスタッフがカウンター越しにお客様と話しています。",
+					"key": "photos.room-bar-counter"
+				}
+			},
+			{
+				"id": "photo-photos-room-bar-counter-en",
+				"slug": "photos-room-bar-counter",
+				"locale": "en",
+				"translationOf": "photo-photos-room-bar-counter",
+				"status": "published",
+				"data": {
+					"name": "Room bar counter",
+					"alt": "The bar counter at Vida Latina, warmly lit in front of shelves of bottles, with a bartender in a hat talking to a guest across the counter.",
 					"key": "photos.room-bar-counter"
 				}
 			},
@@ -4873,8 +5720,19 @@
 				"status": "published",
 				"data": {
 					"name": "Mio grand piano",
-					"alt_ja": "赤いサテンのドレスを着て、VIDA LATINAのグランドピアノを弾くミオ。長い髪に赤い花を飾っています。",
-					"alt_en": "Mio in a red satin dress playing the grand piano at Vida Latina, a red flower in her long hair.",
+					"alt": "赤いサテンのドレスを着て、VIDA LATINAのグランドピアノを弾くミオ。長い髪に赤い花を飾っています。",
+					"key": "photos.mio-grand-piano"
+				}
+			},
+			{
+				"id": "photo-photos-mio-grand-piano-en",
+				"slug": "photos-mio-grand-piano",
+				"locale": "en",
+				"translationOf": "photo-photos-mio-grand-piano",
+				"status": "published",
+				"data": {
+					"name": "Mio grand piano",
+					"alt": "Mio in a red satin dress playing the grand piano at Vida Latina, a red flower in her long hair.",
 					"key": "photos.mio-grand-piano"
 				}
 			},
@@ -4885,8 +5743,19 @@
 				"status": "published",
 				"data": {
 					"name": "Stage latin flamenco band",
-					"alt_ja": "赤いカーテンのステージで演奏するラテン&フラメンコバンド。白いドレスのボーカル、ギター、カホンの三人です。",
-					"alt_en": "A Latin and flamenco band playing on the stage with the red curtain: a singer in a white gown, a guitarist and a cajón player.",
+					"alt": "赤いカーテンのステージで演奏するラテン&フラメンコバンド。白いドレスのボーカル、ギター、カホンの三人です。",
+					"key": "photos.stage-latin-flamenco-band"
+				}
+			},
+			{
+				"id": "photo-photos-stage-latin-flamenco-band-en",
+				"slug": "photos-stage-latin-flamenco-band",
+				"locale": "en",
+				"translationOf": "photo-photos-stage-latin-flamenco-band",
+				"status": "published",
+				"data": {
+					"name": "Stage latin flamenco band",
+					"alt": "A Latin and flamenco band playing on the stage with the red curtain: a singer in a white gown, a guitarist and a cajón player.",
 					"key": "photos.stage-latin-flamenco-band"
 				}
 			},
@@ -4897,8 +5766,19 @@
 				"status": "published",
 				"data": {
 					"name": "Stage samba show",
-					"alt_ja": "24周年記念パーティーのサンバショー。赤と青の羽根飾りの衣装を着たミオとNa-koが、レニーともう一人のダンサーと一緒に赤いカーテンの前に立っています。",
-					"alt_en": "The samba show at the 24th anniversary party: Mio and Na-ko in red and blue feathered costumes, with Lenny and another dancer, in front of the red curtain.",
+					"alt": "24周年記念パーティーのサンバショー。赤と青の羽根飾りの衣装を着たミオとNa-koが、レニーともう一人のダンサーと一緒に赤いカーテンの前に立っています。",
+					"key": "photos.stage-samba-show"
+				}
+			},
+			{
+				"id": "photo-photos-stage-samba-show-en",
+				"slug": "photos-stage-samba-show",
+				"locale": "en",
+				"translationOf": "photo-photos-stage-samba-show",
+				"status": "published",
+				"data": {
+					"name": "Stage samba show",
+					"alt": "The samba show at the 24th anniversary party: Mio and Na-ko in red and blue feathered costumes, with Lenny and another dancer, in front of the red curtain.",
 					"key": "photos.stage-samba-show"
 				}
 			},
@@ -4909,8 +5789,19 @@
 				"status": "published",
 				"data": {
 					"name": "Stage dance show floor",
-					"alt_ja": "赤いカーテンの前のフロアで踊るダンサーたちと、テーブル席からショーを楽しむ観客。",
-					"alt_en": "Dancers performing on the floor in front of the red curtain while the audience watches from their tables.",
+					"alt": "赤いカーテンの前のフロアで踊るダンサーたちと、テーブル席からショーを楽しむ観客。",
+					"key": "photos.stage-dance-show-floor"
+				}
+			},
+			{
+				"id": "photo-photos-stage-dance-show-floor-en",
+				"slug": "photos-stage-dance-show-floor",
+				"locale": "en",
+				"translationOf": "photo-photos-stage-dance-show-floor",
+				"status": "published",
+				"data": {
+					"name": "Stage dance show floor",
+					"alt": "Dancers performing on the floor in front of the red curtain while the audience watches from their tables.",
 					"key": "photos.stage-dance-show-floor"
 				}
 			},
@@ -4921,8 +5812,19 @@
 				"status": "published",
 				"data": {
 					"name": "Hotel w osaka night",
-					"alt_ja": "白いランタンとピンクの照明に彩られたW大阪のLIVING ROOMで、大勢のペアが踊るサルサ&ラテンダンスナイト。",
-					"alt_en": "The Salsa and Latin Dance Night at W Osaka: the Living Room full of dancing couples under white lanterns and pink light.",
+					"alt": "白いランタンとピンクの照明に彩られたW大阪のLIVING ROOMで、大勢のペアが踊るサルサ&ラテンダンスナイト。",
+					"key": "photos.hotel-w-osaka-night"
+				}
+			},
+			{
+				"id": "photo-photos-hotel-w-osaka-night-en",
+				"slug": "photos-hotel-w-osaka-night",
+				"locale": "en",
+				"translationOf": "photo-photos-hotel-w-osaka-night",
+				"status": "published",
+				"data": {
+					"name": "Hotel w osaka night",
+					"alt": "The Salsa and Latin Dance Night at W Osaka: the Living Room full of dancing couples under white lanterns and pink light.",
 					"key": "photos.hotel-w-osaka-night"
 				}
 			},
@@ -4933,8 +5835,19 @@
 				"status": "published",
 				"data": {
 					"name": "Hotel moxy dancers",
-					"alt_ja": "モクシー大阪梅田のカウントダウンパーティーで、おそろいの青いスパンコールの衣装を着てポーズをとるレニーとミオ、VIDA LATINAのダンサーたち。",
-					"alt_en": "Lenny, Mio and two Vida Latina dancers in matching blue sequinned costumes, posing at the New Year's Eve countdown party at Moxy Osaka Umeda.",
+					"alt": "モクシー大阪梅田のカウントダウンパーティーで、おそろいの青いスパンコールの衣装を着てポーズをとるレニーとミオ、VIDA LATINAのダンサーたち。",
+					"key": "photos.hotel-moxy-dancers"
+				}
+			},
+			{
+				"id": "photo-photos-hotel-moxy-dancers-en",
+				"slug": "photos-hotel-moxy-dancers",
+				"locale": "en",
+				"translationOf": "photo-photos-hotel-moxy-dancers",
+				"status": "published",
+				"data": {
+					"name": "Hotel moxy dancers",
+					"alt": "Lenny, Mio and two Vida Latina dancers in matching blue sequinned costumes, posing at the New Year's Eve countdown party at Moxy Osaka Umeda.",
 					"key": "photos.hotel-moxy-dancers"
 				}
 			},
@@ -4945,8 +5858,19 @@
 				"status": "published",
 				"data": {
 					"name": "Rooftop sunset",
-					"alt_ja": "夕暮れのビルの屋上。木のベンチとテーブルが並び、オレンジ色の空の下に大阪の街並みが広がっています。",
-					"alt_en": "The building's rooftop at sunset, with wooden benches and tables and the Osaka skyline under an orange sky.",
+					"alt": "夕暮れのビルの屋上。木のベンチとテーブルが並び、オレンジ色の空の下に大阪の街並みが広がっています。",
+					"key": "photos.rooftop-sunset"
+				}
+			},
+			{
+				"id": "photo-photos-rooftop-sunset-en",
+				"slug": "photos-rooftop-sunset",
+				"locale": "en",
+				"translationOf": "photo-photos-rooftop-sunset",
+				"status": "published",
+				"data": {
+					"name": "Rooftop sunset",
+					"alt": "The building's rooftop at sunset, with wooden benches and tables and the Osaka skyline under an orange sky.",
 					"key": "photos.rooftop-sunset"
 				}
 			},
@@ -4957,8 +5881,19 @@
 				"status": "published",
 				"data": {
 					"name": "Hero painting",
-					"alt_ja": "奥のミラーウォールを背に、色とりどりのパーティーライトが映る木のダンスフロアでサルサを踊る何組ものカップル。左にグランドピアノ、右にバーカウンターのあるVida Latinaの店内を描いた絵。",
-					"alt_en": "A painting of the Vida Latina room: couples dancing salsa on the wooden floor under coloured party lights, the mirror wall behind them, the grand piano on the left and the bar on the right.",
+					"alt": "奥のミラーウォールを背に、色とりどりのパーティーライトが映る木のダンスフロアでサルサを踊る何組ものカップル。左にグランドピアノ、右にバーカウンターのあるVida Latinaの店内を描いた絵。",
+					"key": "photos.hero-painting"
+				}
+			},
+			{
+				"id": "photo-photos-hero-painting-en",
+				"slug": "photos-hero-painting",
+				"locale": "en",
+				"translationOf": "photo-photos-hero-painting",
+				"status": "published",
+				"data": {
+					"name": "Hero painting",
+					"alt": "A painting of the Vida Latina room: couples dancing salsa on the wooden floor under coloured party lights, the mirror wall behind them, the grand piano on the left and the bar on the right.",
 					"key": "photos.hero-painting"
 				}
 			},
@@ -4969,8 +5904,19 @@
 				"status": "published",
 				"data": {
 					"name": "Party night floor",
-					"alt_ja": "パーティーの夜に踊る人たち。木のフロアでカップルが踊り、奥にバーカウンターが見えます。",
-					"alt_en": "People dancing on a party night: couples on the wooden floor, with the bar behind them.",
+					"alt": "パーティーの夜に踊る人たち。木のフロアでカップルが踊り、奥にバーカウンターが見えます。",
+					"key": "photos.party-night-floor"
+				}
+			},
+			{
+				"id": "photo-photos-party-night-floor-en",
+				"slug": "photos-party-night-floor",
+				"locale": "en",
+				"translationOf": "photo-photos-party-night-floor",
+				"status": "published",
+				"data": {
+					"name": "Party night floor",
+					"alt": "People dancing on a party night: couples on the wooden floor, with the bar behind them.",
 					"key": "photos.party-night-floor"
 				}
 			},
@@ -4981,8 +5927,19 @@
 				"status": "published",
 				"data": {
 					"name": "Room stage view",
-					"alt_ja": "赤いカーテンのステージを正面に見た店内。木のダンスフロア、左にグランドピアノ、右にカラフルな絵のバーカウンター、手前に丸テーブルと椅子。",
-					"alt_en": "The room facing the red-curtained stage: the wooden dance floor, the grand piano on the left, the painted bar on the right and round tables and chairs in front.",
+					"alt": "赤いカーテンのステージを正面に見た店内。木のダンスフロア、左にグランドピアノ、右にカラフルな絵のバーカウンター、手前に丸テーブルと椅子。",
+					"key": "photos.room-stage-view"
+				}
+			},
+			{
+				"id": "photo-photos-room-stage-view-en",
+				"slug": "photos-room-stage-view",
+				"locale": "en",
+				"translationOf": "photo-photos-room-stage-view",
+				"status": "published",
+				"data": {
+					"name": "Room stage view",
+					"alt": "The room facing the red-curtained stage: the wooden dance floor, the grand piano on the left, the painted bar on the right and round tables and chairs in front.",
 					"key": "photos.room-stage-view"
 				}
 			},
@@ -4993,8 +5950,19 @@
 				"status": "published",
 				"data": {
 					"name": "Room stage piano",
-					"alt_ja": "赤いカーテンのステージと、その手前のグランドピアノ。右奥にはバーカウンター、手前には木のダンスフロアが広がっています。",
-					"alt_en": "The red-curtained stage with the grand piano in front of it, the bar at the back on the right and the wooden dance floor in front.",
+					"alt": "赤いカーテンのステージと、その手前のグランドピアノ。右奥にはバーカウンター、手前には木のダンスフロアが広がっています。",
+					"key": "photos.room-stage-piano"
+				}
+			},
+			{
+				"id": "photo-photos-room-stage-piano-en",
+				"slug": "photos-room-stage-piano",
+				"locale": "en",
+				"translationOf": "photo-photos-room-stage-piano",
+				"status": "published",
+				"data": {
+					"name": "Room stage piano",
+					"alt": "The red-curtained stage with the grand piano in front of it, the bar at the back on the right and the wooden dance floor in front.",
 					"key": "photos.room-stage-piano"
 				}
 			},
@@ -5005,8 +5973,19 @@
 				"status": "published",
 				"data": {
 					"name": "Room bar side",
-					"alt_ja": "バー側から見た店内。赤い提灯とカラフルなパーティーライトの下に木のダンスフロアが広がり、窓際に客席が並んでいます。",
-					"alt_en": "The room seen from the bar: a red lantern and coloured party lights over the wooden dance floor, with tables along the windows.",
+					"alt": "バー側から見た店内。赤い提灯とカラフルなパーティーライトの下に木のダンスフロアが広がり、窓際に客席が並んでいます。",
+					"key": "photos.room-bar-side"
+				}
+			},
+			{
+				"id": "photo-photos-room-bar-side-en",
+				"slug": "photos-room-bar-side",
+				"locale": "en",
+				"translationOf": "photo-photos-room-bar-side",
+				"status": "published",
+				"data": {
+					"name": "Room bar side",
+					"alt": "The room seen from the bar: a red lantern and coloured party lights over the wooden dance floor, with tables along the windows.",
 					"key": "photos.room-bar-side"
 				}
 			},
@@ -5017,8 +5996,19 @@
 				"status": "published",
 				"data": {
 					"name": "Room night tables",
-					"alt_ja": "夜の店内。丸テーブルと椅子を並べた客席、右奥にグランドピアノ、パーティーライトに照らされた木のフロア。",
-					"alt_en": "The room at night: round tables and chairs set out, the grand piano at the back on the right, the wooden floor lit by party lights.",
+					"alt": "夜の店内。丸テーブルと椅子を並べた客席、右奥にグランドピアノ、パーティーライトに照らされた木のフロア。",
+					"key": "photos.room-night-tables"
+				}
+			},
+			{
+				"id": "photo-photos-room-night-tables-en",
+				"slug": "photos-room-night-tables",
+				"locale": "en",
+				"translationOf": "photo-photos-room-night-tables",
+				"status": "published",
+				"data": {
+					"name": "Room night tables",
+					"alt": "The room at night: round tables and chairs set out, the grand piano at the back on the right, the wooden floor lit by party lights.",
 					"key": "photos.room-night-tables"
 				}
 			},
@@ -5029,8 +6019,19 @@
 				"status": "published",
 				"data": {
 					"name": "Room piano view",
-					"alt_ja": "グランドピアノ越しにバーカウンターを見た店内。緑のパーティーライトが木のダンスフロアを照らしています。",
-					"alt_en": "The room seen over the grand piano towards the bar, green party lights on the wooden dance floor.",
+					"alt": "グランドピアノ越しにバーカウンターを見た店内。緑のパーティーライトが木のダンスフロアを照らしています。",
+					"key": "photos.room-piano-view"
+				}
+			},
+			{
+				"id": "photo-photos-room-piano-view-en",
+				"slug": "photos-room-piano-view",
+				"locale": "en",
+				"translationOf": "photo-photos-room-piano-view",
+				"status": "published",
+				"data": {
+					"name": "Room piano view",
+					"alt": "The room seen over the grand piano towards the bar, green party lights on the wooden dance floor.",
 					"key": "photos.room-piano-view"
 				}
 			},
@@ -5041,8 +6042,19 @@
 				"status": "published",
 				"data": {
 					"name": "Room bar front",
-					"alt_ja": "正面から見たバーカウンター。カラフルな絵が描かれたカウンターと、ボトルが並ぶバックバー、シャンデリア。",
-					"alt_en": "The bar from the front: the counter painted in bright colours, bottles on the back bar and a chandelier above.",
+					"alt": "正面から見たバーカウンター。カラフルな絵が描かれたカウンターと、ボトルが並ぶバックバー、シャンデリア。",
+					"key": "photos.room-bar-front"
+				}
+			},
+			{
+				"id": "photo-photos-room-bar-front-en",
+				"slug": "photos-room-bar-front",
+				"locale": "en",
+				"translationOf": "photo-photos-room-bar-front",
+				"status": "published",
+				"data": {
+					"name": "Room bar front",
+					"alt": "The bar from the front: the counter painted in bright colours, bottles on the back bar and a chandelier above.",
 					"key": "photos.room-bar-front"
 				}
 			},
@@ -5053,8 +6065,19 @@
 				"status": "published",
 				"data": {
 					"name": "Room dressing room",
-					"alt_ja": "楽屋。照明付きの鏡とメイク台、衣装や羽根飾りが並ぶ着替えのスペース。",
-					"alt_en": "The dressing room: a lit mirror and make-up counter, with costumes and feather pieces on the rails.",
+					"alt": "楽屋。照明付きの鏡とメイク台、衣装や羽根飾りが並ぶ着替えのスペース。",
+					"key": "photos.room-dressing-room"
+				}
+			},
+			{
+				"id": "photo-photos-room-dressing-room-en",
+				"slug": "photos-room-dressing-room",
+				"locale": "en",
+				"translationOf": "photo-photos-room-dressing-room",
+				"status": "published",
+				"data": {
+					"name": "Room dressing room",
+					"alt": "The dressing room: a lit mirror and make-up counter, with costumes and feather pieces on the rails.",
 					"key": "photos.room-dressing-room"
 				}
 			},
@@ -5065,8 +6088,19 @@
 				"status": "published",
 				"data": {
 					"name": "Room sound desk",
-					"alt_ja": "音響デスク。ミキサーなどの機材が並ぶブースから、ダンスフロアとバーカウンターを見下ろしています。",
-					"alt_en": "The sound desk: mixers and equipment in the booth, looking down over the dance floor and the bar.",
+					"alt": "音響デスク。ミキサーなどの機材が並ぶブースから、ダンスフロアとバーカウンターを見下ろしています。",
+					"key": "photos.room-sound-desk"
+				}
+			},
+			{
+				"id": "photo-photos-room-sound-desk-en",
+				"slug": "photos-room-sound-desk",
+				"locale": "en",
+				"translationOf": "photo-photos-room-sound-desk",
+				"status": "published",
+				"data": {
+					"name": "Room sound desk",
+					"alt": "The sound desk: mixers and equipment in the booth, looking down over the dance floor and the bar.",
 					"key": "photos.room-sound-desk"
 				}
 			},
@@ -5077,8 +6111,19 @@
 				"status": "published",
 				"data": {
 					"name": "Room speaker",
-					"alt_ja": "天井に吊られたYamahaのスピーカー。赤いカーテンとパーティーライトのそばに設置されています。",
-					"alt_en": "A Yamaha speaker hung from the ceiling, next to the red curtain and the party lights.",
+					"alt": "天井に吊られたYamahaのスピーカー。赤いカーテンとパーティーライトのそばに設置されています。",
+					"key": "photos.room-speaker"
+				}
+			},
+			{
+				"id": "photo-photos-room-speaker-en",
+				"slug": "photos-room-speaker",
+				"locale": "en",
+				"translationOf": "photo-photos-room-speaker",
+				"status": "published",
+				"data": {
+					"name": "Room speaker",
+					"alt": "A Yamaha speaker hung from the ceiling, next to the red curtain and the party lights.",
 					"key": "photos.room-speaker"
 				}
 			},
@@ -5089,8 +6134,19 @@
 				"status": "published",
 				"data": {
 					"name": "Room party crowd",
-					"alt_ja": "色とりどりのライトの下、踊ったり話したりする人でいっぱいの店内。壁沿いに緑のLEDが光り、奥にはボトルの並ぶバーが見えます。",
-					"alt_en": "The room full of people dancing and talking under coloured lights, with green LED strips along the walls and the bar and its bottles at the back.",
+					"alt": "色とりどりのライトの下、踊ったり話したりする人でいっぱいの店内。壁沿いに緑のLEDが光り、奥にはボトルの並ぶバーが見えます。",
+					"key": "photos.room-party-crowd"
+				}
+			},
+			{
+				"id": "photo-photos-room-party-crowd-en",
+				"slug": "photos-room-party-crowd",
+				"locale": "en",
+				"translationOf": "photo-photos-room-party-crowd",
+				"status": "published",
+				"data": {
+					"name": "Room party crowd",
+					"alt": "The room full of people dancing and talking under coloured lights, with green LED strips along the walls and the bar and its bottles at the back.",
 					"key": "photos.room-party-crowd"
 				}
 			},
@@ -5101,8 +6157,19 @@
 				"status": "published",
 				"data": {
 					"name": "Room dinner concert",
-					"alt_ja": "木のテーブルと赤いベルベットの椅子で食事を楽しむお客さん。奥の赤いステージカーテンの前には、ドラムやマイク、譜面台などバンドの楽器が並んでいます。",
-					"alt_en": "Guests eating at wooden tables on red velvet chairs, with a band's drums, microphones and music stands set up in front of the red stage curtain.",
+					"alt": "木のテーブルと赤いベルベットの椅子で食事を楽しむお客さん。奥の赤いステージカーテンの前には、ドラムやマイク、譜面台などバンドの楽器が並んでいます。",
+					"key": "photos.room-dinner-concert"
+				}
+			},
+			{
+				"id": "photo-photos-room-dinner-concert-en",
+				"slug": "photos-room-dinner-concert",
+				"locale": "en",
+				"translationOf": "photo-photos-room-dinner-concert",
+				"status": "published",
+				"data": {
+					"name": "Room dinner concert",
+					"alt": "Guests eating at wooden tables on red velvet chairs, with a band's drums, microphones and music stands set up in front of the red stage curtain.",
 					"key": "photos.room-dinner-concert"
 				}
 			},
@@ -5113,8 +6180,19 @@
 				"status": "published",
 				"data": {
 					"name": "Lenny mio club",
-					"alt_ja": "緑のライトが光るクラブを背に、手を取り合って微笑むミオとレニー。ミオは黒いスパンコールのドレスにパールのネックレス、レニーは黒いスーツ姿です。",
-					"alt_en": "Mio and Lenny smiling hand in hand against a club with green lights, Mio in a black sequinned dress and pearls, Lenny in a black suit.",
+					"alt": "緑のライトが光るクラブを背に、手を取り合って微笑むミオとレニー。ミオは黒いスパンコールのドレスにパールのネックレス、レニーは黒いスーツ姿です。",
+					"key": "photos.lenny-mio-club"
+				}
+			},
+			{
+				"id": "photo-photos-lenny-mio-club-en",
+				"slug": "photos-lenny-mio-club",
+				"locale": "en",
+				"translationOf": "photo-photos-lenny-mio-club",
+				"status": "published",
+				"data": {
+					"name": "Lenny mio club",
+					"alt": "Mio and Lenny smiling hand in hand against a club with green lights, Mio in a black sequinned dress and pearls, Lenny in a black suit.",
 					"key": "photos.lenny-mio-club"
 				}
 			},
@@ -5125,8 +6203,19 @@
 				"status": "published",
 				"data": {
 					"name": "Tuesday bar time",
-					"alt_ja": "火曜日のフライヤー「Bar Time and Social Dance」。毎週火曜19:00〜23:00、チャージ1,500円(1ドリンク付)。お酒と踊りを楽しむソーシャルダンスナイト。",
-					"alt_en": "Flyer for Tuesday's Bar Time and Social Dance: every Tuesday, 7 to 11pm, 1,500 yen with one drink, a relaxed night of drinks and social dancing.",
+					"alt": "火曜日のフライヤー「Bar Time and Social Dance」。毎週火曜19:00〜23:00、チャージ1,500円(1ドリンク付)。お酒と踊りを楽しむソーシャルダンスナイト。",
+					"key": "photos.tuesday-bar-time"
+				}
+			},
+			{
+				"id": "photo-photos-tuesday-bar-time-en",
+				"slug": "photos-tuesday-bar-time",
+				"locale": "en",
+				"translationOf": "photo-photos-tuesday-bar-time",
+				"status": "published",
+				"data": {
+					"name": "Tuesday bar time",
+					"alt": "Flyer for Tuesday's Bar Time and Social Dance: every Tuesday, 7 to 11pm, 1,500 yen with one drink, a relaxed night of drinks and social dancing.",
 					"key": "photos.tuesday-bar-time"
 				}
 			},
@@ -5137,8 +6226,19 @@
 				"status": "published",
 				"data": {
 					"name": "Gabriel palatchi",
-					"alt_ja": "ガブリエル・パラッチ ソロピアノライブのフライヤー。2026年11月27日（金）、ピアノを弾くパラッチのモノクロ写真入り。",
-					"alt_en": "Flyer for Gabriel Palatchi's solo piano live on Friday 27 November 2026, with a black-and-white photo of him at the piano.",
+					"alt": "ガブリエル・パラッチ ソロピアノライブのフライヤー。2026年11月27日（金）、ピアノを弾くパラッチのモノクロ写真入り。",
+					"key": "photos.gabriel-palatchi"
+				}
+			},
+			{
+				"id": "photo-photos-gabriel-palatchi-en",
+				"slug": "photos-gabriel-palatchi",
+				"locale": "en",
+				"translationOf": "photo-photos-gabriel-palatchi",
+				"status": "published",
+				"data": {
+					"name": "Gabriel palatchi",
+					"alt": "Flyer for Gabriel Palatchi's solo piano live on Friday 27 November 2026, with a black-and-white photo of him at the piano.",
 					"key": "photos.gabriel-palatchi"
 				}
 			},
@@ -5149,8 +6249,19 @@
 				"status": "published",
 				"data": {
 					"name": "Jazz book lounge",
-					"alt_ja": "ジャズ&ブックラウンジのフライヤー。12月19日（土）18:00〜22:00、本を読む人たちとDJブースの写真入り。",
-					"alt_en": "Flyer for Jazz and Book Lounge on Saturday 19 December, 18:00 to 22:00, with photos of the DJ booth and people reading at tables.",
+					"alt": "ジャズ&ブックラウンジのフライヤー。12月19日（土）18:00〜22:00、本を読む人たちとDJブースの写真入り。",
+					"key": "photos.jazz-book-lounge"
+				}
+			},
+			{
+				"id": "photo-photos-jazz-book-lounge-en",
+				"slug": "photos-jazz-book-lounge",
+				"locale": "en",
+				"translationOf": "photo-photos-jazz-book-lounge",
+				"status": "published",
+				"data": {
+					"name": "Jazz book lounge",
+					"alt": "Flyer for Jazz and Book Lounge on Saturday 19 December, 18:00 to 22:00, with photos of the DJ booth and people reading at tables.",
 					"key": "photos.jazz-book-lounge"
 				}
 			},
@@ -5161,8 +6272,19 @@
 				"status": "published",
 				"data": {
 					"name": "Gozalo",
-					"alt_ja": "ラテン&フラメンコトリオ「Gozalo」ライブのフライヤー。12月26日（土）、三人のメンバーの写真入り。",
-					"alt_en": "Flyer for the Latin and flamenco trio Gozalo, live on Saturday 26 December, with photos of the three musicians.",
+					"alt": "ラテン&フラメンコトリオ「Gozalo」ライブのフライヤー。12月26日（土）、三人のメンバーの写真入り。",
+					"key": "photos.gozalo"
+				}
+			},
+			{
+				"id": "photo-photos-gozalo-en",
+				"slug": "photos-gozalo",
+				"locale": "en",
+				"translationOf": "photo-photos-gozalo",
+				"status": "published",
+				"data": {
+					"name": "Gozalo",
+					"alt": "Flyer for the Latin and flamenco trio Gozalo, live on Saturday 26 December, with photos of the three musicians.",
 					"key": "photos.gozalo"
 				}
 			},
@@ -5173,8 +6295,19 @@
 				"status": "published",
 				"data": {
 					"name": "Nye moxy",
-					"alt_ja": "モクシー大阪本町の大晦日ラテンパーティーのフライヤー。2026年12月31日、レニー&ミオのダンスショーとITZELのライブ。",
-					"alt_en": "Flyer for the New Year's Eve Latin party at Moxy Osaka Honmachi on 31 December 2026, with Lenny and Mio's dance show and live singer Itzel.",
+					"alt": "モクシー大阪本町の大晦日ラテンパーティーのフライヤー。2026年12月31日、レニー&ミオのダンスショーとITZELのライブ。",
+					"key": "photos.nye-moxy"
+				}
+			},
+			{
+				"id": "photo-photos-nye-moxy-en",
+				"slug": "photos-nye-moxy",
+				"locale": "en",
+				"translationOf": "photo-photos-nye-moxy",
+				"status": "published",
+				"data": {
+					"name": "Nye moxy",
+					"alt": "Flyer for the New Year's Eve Latin party at Moxy Osaka Honmachi on 31 December 2026, with Lenny and Mio's dance show and live singer Itzel.",
 					"key": "photos.nye-moxy"
 				}
 			},
@@ -5185,8 +6318,19 @@
 				"status": "published",
 				"data": {
 					"name": "Nye moxy banner",
-					"alt_ja": "モクシー大阪本町「COUNTDOWN TO 2027」ニューイヤーズイブ・ラテンパーティーのバナー。2026年12月31日（木）20:00〜01:00。",
-					"alt_en": "Banner for Countdown to 2027, the New Year's Eve Latin Party at Moxy Osaka Honmachi, Thursday 31 December 2026, 20:00 to 01:00.",
+					"alt": "モクシー大阪本町「COUNTDOWN TO 2027」ニューイヤーズイブ・ラテンパーティーのバナー。2026年12月31日（木）20:00〜01:00。",
+					"key": "photos.nye-moxy-banner"
+				}
+			},
+			{
+				"id": "photo-photos-nye-moxy-banner-en",
+				"slug": "photos-nye-moxy-banner",
+				"locale": "en",
+				"translationOf": "photo-photos-nye-moxy-banner",
+				"status": "published",
+				"data": {
+					"name": "Nye moxy banner",
+					"alt": "Banner for Countdown to 2027, the New Year's Eve Latin Party at Moxy Osaka Honmachi, Thursday 31 December 2026, 20:00 to 01:00.",
 					"key": "photos.nye-moxy-banner"
 				}
 			},
@@ -5197,8 +6341,19 @@
 				"status": "published",
 				"data": {
 					"name": "Potluck",
-					"alt_ja": "ラテン・ポットラック・パーティーのフライヤー。2026年8月29日（土）20:00〜24:00、DJ MIOとDJ TONY。",
-					"alt_en": "Flyer for the Latin Potluck Party on Saturday 29 August 2026, 20:00 to 24:00, with DJ Mio and DJ Tony.",
+					"alt": "ラテン・ポットラック・パーティーのフライヤー。2026年8月29日（土）20:00〜24:00、DJ MIOとDJ TONY。",
+					"key": "photos.potluck"
+				}
+			},
+			{
+				"id": "photo-photos-potluck-en",
+				"slug": "photos-potluck",
+				"locale": "en",
+				"translationOf": "photo-photos-potluck",
+				"status": "published",
+				"data": {
+					"name": "Potluck",
+					"alt": "Flyer for the Latin Potluck Party on Saturday 29 August 2026, 20:00 to 24:00, with DJ Mio and DJ Tony.",
 					"key": "photos.potluck"
 				}
 			},
@@ -5209,8 +6364,19 @@
 				"status": "published",
 				"data": {
 					"name": "Holiday night",
-					"alt_ja": "祝日スペシャル「サルサ・バチャータ with レニー&ミオ」のフライヤー。11月23日（月）、レッスンとラテンダンスパーティー。",
-					"alt_en": "Flyer for the public holiday special, Salsa and Bachata with Lenny and Mio, on Monday 23 November: lessons and a Latin dance party.",
+					"alt": "祝日スペシャル「サルサ・バチャータ with レニー&ミオ」のフライヤー。11月23日（月）、レッスンとラテンダンスパーティー。",
+					"key": "photos.holiday-night"
+				}
+			},
+			{
+				"id": "photo-photos-holiday-night-en",
+				"slug": "photos-holiday-night",
+				"locale": "en",
+				"translationOf": "photo-photos-holiday-night",
+				"status": "published",
+				"data": {
+					"name": "Holiday night",
+					"alt": "Flyer for the public holiday special, Salsa and Bachata with Lenny and Mio, on Monday 23 November: lessons and a Latin dance party.",
 					"key": "photos.holiday-night"
 				}
 			},
@@ -5221,8 +6387,19 @@
 				"status": "published",
 				"data": {
 					"name": "Open stage",
-					"alt_ja": "VIDA LATINA「OPEN STAGE!」の出演者募集フライヤー（英語）。赤いカーテンを背景に、概要と日程が書かれています。",
-					"alt_en": "Flyer calling for performers for Vida Latina's Open Stage, in English, with the details set over a red curtain.",
+					"alt": "VIDA LATINA「OPEN STAGE!」の出演者募集フライヤー（英語）。赤いカーテンを背景に、概要と日程が書かれています。",
+					"key": "photos.open-stage"
+				}
+			},
+			{
+				"id": "photo-photos-open-stage-en",
+				"slug": "photos-open-stage",
+				"locale": "en",
+				"translationOf": "photo-photos-open-stage",
+				"status": "published",
+				"data": {
+					"name": "Open stage",
+					"alt": "Flyer calling for performers for Vida Latina's Open Stage, in English, with the details set over a red curtain.",
 					"key": "photos.open-stage"
 				}
 			},
@@ -5233,8 +6410,19 @@
 				"status": "published",
 				"data": {
 					"name": "W osaka vol 22",
-					"alt_ja": "W大阪 サルサ&ラテンダンスナイト Vol.22のポスター。2026年12月11日（金）、W大阪リビングルーム。赤い光の中で踊るカップルのシルエット。",
-					"alt_en": "Poster for W Osaka Salsa & Latin Dance Night Vol.22, Friday 11 December 2026 in the Living Room at W Osaka, with a couple dancing in silhouette against red light.",
+					"alt": "W大阪 サルサ&ラテンダンスナイト Vol.22のポスター。2026年12月11日（金）、W大阪リビングルーム。赤い光の中で踊るカップルのシルエット。",
+					"key": "photos.w-osaka-vol-22"
+				}
+			},
+			{
+				"id": "photo-photos-w-osaka-vol-22-en",
+				"slug": "photos-w-osaka-vol-22",
+				"locale": "en",
+				"translationOf": "photo-photos-w-osaka-vol-22",
+				"status": "published",
+				"data": {
+					"name": "W osaka vol 22",
+					"alt": "Poster for W Osaka Salsa & Latin Dance Night Vol.22, Friday 11 December 2026 in the Living Room at W Osaka, with a couple dancing in silhouette against red light.",
 					"key": "photos.w-osaka-vol-22"
 				}
 			},
@@ -5245,8 +6433,19 @@
 				"status": "published",
 				"data": {
 					"name": "Puppet show vol 25",
-					"alt_ja": "「The Lingo English Puppet Show Vol.25 えいご人形劇」のポスター。2026年12月20日(日)、Vida Latina にて。サンタ姿のアヒルとトナカイ姿のゾウ、雪だるまの人形。",
-					"alt_en": "Poster for The Lingo English Puppet Show Vol. 25, Sunday 20 December 2026 at Vida Latina, with a duck in a Santa suit, an elephant dressed as a reindeer and a snowman.",
+					"alt": "「The Lingo English Puppet Show Vol.25 えいご人形劇」のポスター。2026年12月20日(日)、Vida Latina にて。サンタ姿のアヒルとトナカイ姿のゾウ、雪だるまの人形。",
+					"key": "photos.puppet-show-vol-25"
+				}
+			},
+			{
+				"id": "photo-photos-puppet-show-vol-25-en",
+				"slug": "photos-puppet-show-vol-25",
+				"locale": "en",
+				"translationOf": "photo-photos-puppet-show-vol-25",
+				"status": "published",
+				"data": {
+					"name": "Puppet show vol 25",
+					"alt": "Poster for The Lingo English Puppet Show Vol. 25, Sunday 20 December 2026 at Vida Latina, with a duck in a Santa suit, an elephant dressed as a reindeer and a snowman.",
 					"key": "photos.puppet-show-vol-25"
 				}
 			},
@@ -5257,8 +6456,19 @@
 				"status": "published",
 				"data": {
 					"name": "Moxy vol 7",
-					"alt_ja": "モクシー大阪本町「SALSA NIGHT」のポスター。12月18日（金）、初心者向けサルサ&バチャータレッスンとDJ Mioのサルサナイト。",
-					"alt_en": "Poster for Salsa Night at Moxy Osaka Honmachi on Friday 18 December: a beginner salsa and bachata lesson, then a salsa night with DJ Mio.",
+					"alt": "モクシー大阪本町「SALSA NIGHT」のポスター。12月18日（金）、初心者向けサルサ&バチャータレッスンとDJ Mioのサルサナイト。",
+					"key": "photos.moxy-vol-7"
+				}
+			},
+			{
+				"id": "photo-photos-moxy-vol-7-en",
+				"slug": "photos-moxy-vol-7",
+				"locale": "en",
+				"translationOf": "photo-photos-moxy-vol-7",
+				"status": "published",
+				"data": {
+					"name": "Moxy vol 7",
+					"alt": "Poster for Salsa Night at Moxy Osaka Honmachi on Friday 18 December: a beginner salsa and bachata lesson, then a salsa night with DJ Mio.",
 					"key": "photos.moxy-vol-7"
 				}
 			},
@@ -5269,8 +6479,19 @@
 				"status": "published",
 				"data": {
 					"name": "Calendar 2026 11",
-					"alt_ja": "Vida Latina 2026年11月のスケジュールカレンダー。レッスン、パーティー、W大阪、モクシー、ガブリエル・パラッチのピアノライブなど11月の全日程。",
-					"alt_en": "Vida Latina's schedule calendar for November 2026: every class, party, hotel night and the Gabriel Palatchi piano live.",
+					"alt": "Vida Latina 2026年11月のスケジュールカレンダー。レッスン、パーティー、W大阪、モクシー、ガブリエル・パラッチのピアノライブなど11月の全日程。",
+					"key": "photos.calendar-2026-11"
+				}
+			},
+			{
+				"id": "photo-photos-calendar-2026-11-en",
+				"slug": "photos-calendar-2026-11",
+				"locale": "en",
+				"translationOf": "photo-photos-calendar-2026-11",
+				"status": "published",
+				"data": {
+					"name": "Calendar 2026 11",
+					"alt": "Vida Latina's schedule calendar for November 2026: every class, party, hotel night and the Gabriel Palatchi piano live.",
 					"key": "photos.calendar-2026-11"
 				}
 			},
@@ -5281,8 +6502,19 @@
 				"status": "published",
 				"data": {
 					"name": "Calendar 2026 12",
-					"alt_ja": "Vida Latina 2026年12月のスケジュールカレンダー。レッスン、パーティー、W大阪、モクシー、ジャズ・ブック・ラウンジ、パペットショー、Gozaloのライブ、大晦日パーティーなど12月の全日程。",
-					"alt_en": "Vida Latina's schedule calendar for December 2026: every class and party, the hotel nights, Jazz Book Lounge, the puppet show, Gozalo live and the New Year's Eve party.",
+					"alt": "Vida Latina 2026年12月のスケジュールカレンダー。レッスン、パーティー、W大阪、モクシー、ジャズ・ブック・ラウンジ、パペットショー、Gozaloのライブ、大晦日パーティーなど12月の全日程。",
+					"key": "photos.calendar-2026-12"
+				}
+			},
+			{
+				"id": "photo-photos-calendar-2026-12-en",
+				"slug": "photos-calendar-2026-12",
+				"locale": "en",
+				"translationOf": "photo-photos-calendar-2026-12",
+				"status": "published",
+				"data": {
+					"name": "Calendar 2026 12",
+					"alt": "Vida Latina's schedule calendar for December 2026: every class and party, the hotel nights, Jazz Book Lounge, the puppet show, Gozalo live and the New Year's Eve party.",
 					"key": "photos.calendar-2026-12"
 				}
 			},
@@ -5293,8 +6525,19 @@
 				"status": "published",
 				"data": {
 					"name": "Venue hire",
-					"alt_ja": "VIDA LATINAの会場レンタル案内。ダンスパーティー、ライブ、エアリアルショー、グランドピアノのあるステージなどの写真のコラージュ。",
-					"alt_en": "Vida Latina venue rental collage: photos of dance parties, live music, an aerial show and the stage with the grand piano.",
+					"alt": "VIDA LATINAの会場レンタル案内。ダンスパーティー、ライブ、エアリアルショー、グランドピアノのあるステージなどの写真のコラージュ。",
+					"key": "photos.venue-hire"
+				}
+			},
+			{
+				"id": "photo-photos-venue-hire-en",
+				"slug": "photos-venue-hire",
+				"locale": "en",
+				"translationOf": "photo-photos-venue-hire",
+				"status": "published",
+				"data": {
+					"name": "Venue hire",
+					"alt": "Vida Latina venue rental collage: photos of dance parties, live music, an aerial show and the stage with the grand piano.",
 					"key": "photos.venue-hire"
 				}
 			}

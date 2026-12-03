@@ -3,6 +3,7 @@ import { isEditing } from "@/content/editing";
 import { stripMarks } from "@/content/marks";
 import { syncContent } from "@/content/sync";
 import { turns } from "@/content/turns";
+import { refuseRequest } from "@/plugins/page-guard";
 
 const unavailable = {
 	ja: { title: "ただいま表示できません", body: "少し時間をおいて、もう一度お試しください。" },
@@ -18,9 +19,34 @@ function unavailablePage(lang: "ja" | "en") {
 	);
 }
 
+/**
+ * "Duplicate" on a page form's entry, refused before EmDash makes the copy: EmDash asks no plugin first (see
+ * page-guard.ts). Answered in EmDash's own error shape, which the dashboard shows, or as a tool error to
+ * an agent. It is refused whoever asks: an agent signs in with a token the middleware does not read, and
+ * someone not signed in could not duplicate anything anyway.
+ */
+async function refusedRequest(request: Request, path: string): Promise<Response | undefined> {
+	if (request.method !== "POST") return undefined;
+	const isMcp = path.replace(/\/$/, "") === "/_emdash/api/mcp";
+	const body = isMcp ? await request.clone().json().catch(() => undefined) : undefined;
+	const reason = refuseRequest(request.method, path, body);
+	if (!reason) return undefined;
+	const headers = { "Content-Type": "application/json", "Cache-Control": "no-store" };
+	if (isMcp) {
+		const id = (body as { id?: unknown }).id ?? null;
+		const result = { content: [{ type: "text", text: reason }], isError: true };
+		return new Response(JSON.stringify({ jsonrpc: "2.0", id, result }), { headers });
+	}
+	return new Response(JSON.stringify({ error: { code: "PAGE_FORM_DUPLICATE", message: reason } }), { status: 409, headers });
+}
+
 /** Pages read their texts, prices and contact details from the dashboard; the admin and files do not. */
 export const onRequest = defineMiddleware(async (context, next) => {
 	const path = context.url.pathname;
+	if (path.startsWith("/_emdash/api/")) {
+		const refused = await refusedRequest(context.request, path);
+		if (refused) return refused;
+	}
 	const isPage = context.request.method === "GET" && !path.startsWith("/_") && !/\.[a-z0-9]+$/i.test(path);
 	if (!isPage) return next();
 
@@ -50,6 +76,9 @@ export const onRequest = defineMiddleware(async (context, next) => {
 			const page = new Response(stripMarks(html), response);
 			// The browser may keep a visitor's page for five minutes. Links fetch the next page ahead
 			// (`prefetch` in astro.config.mjs), and without this the browser fetched it again on the tap.
+			// Browsers count Cloudflare's `Age` against the five minutes, so a page stored for longer is
+			// still fetched again on the tap (from the store, which is fast). `stale-while-revalidate`
+			// would cover it in Chrome only: WebKit ignores it.
 			// Cloudflare's own store follows its own header, set by `routeRules`. A visitor can see a
 			// page published in the last five minutes late; a reload asks for it afresh.
 			if (synced && !context.locals.user) page.headers.set("Cache-Control", "public, max-age=300");
