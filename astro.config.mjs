@@ -29,7 +29,7 @@ const routeRules = {
 
 export default defineConfig({
 	output: "server",
-	adapter: cloudflare(),
+	adapter: cloudflare({ imageService: "cloudflare" }),
 	cache: { provider: cacheCloudflare() },
 	routeRules,
 	// The old site (vidalatinajapan.com before the move) was plain .html files, and an older one before it .htm
