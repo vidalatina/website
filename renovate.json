@@ -5,7 +5,7 @@
   "rangeStrategy": "bump",
   "prHourlyLimit": 0,
   "timezone": "Asia/Tokyo",
-  "platformAutomerge": false,
+  "platformAutomerge": true,
   "minimumReleaseAge": "1 day",
   "lockFileMaintenance": {
     "enabled": true,
