@@ -48,9 +48,9 @@ export default defineConfig({
 		"/images/Japan_DanceViewMagazine_Feb2012_weblarge.pdf": "/about",
 	},
 	// Japanese is served at /, English under /en. EmDash stores one entry per language for a translated event.
-	// A link is fetched when it is hovered or touched, so the next page is ready when the click lands. Safari
-	// does not keep the fetched page, so this helps Chrome, Edge and Android; it costs nothing elsewhere.
-	prefetch: { prefetchAll: true, defaultStrategy: "hover" },
+	// A link's page is fetched once the link is on screen, so it is ready when the tap lands. "hover" did nothing
+	// on a phone, which has no hover. Pages come from Cloudflare's store, so the fetches cost little.
+	prefetch: { prefetchAll: true, defaultStrategy: "viewport" },
 	i18n: {
 		defaultLocale: "ja",
 		locales: ["ja", "en"],
