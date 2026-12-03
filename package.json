@@ -19,8 +19,8 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.3.1",
-    "@astrojs/react": "^7.0.0",
+    "@astrojs/cloudflare": "^14.4.10",
+    "@astrojs/react": "^7.1.9",
     "@base-ui/react": "^1.9.0",
     "@emdash-cms/cloudflare": "1.6.0",
     "@emdash-cms/plugin-field-kit": "0.1.4",
@@ -30,7 +30,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-form": "^1.33.5",
     "@ui-sdk/react": "^0.1.0-beta.17",
-    "astro": "^7.3.2",
+    "astro": "^7.4.14",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "embla-carousel-react": "^8.6.0",
@@ -45,7 +45,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
+    "@astrojs/check": "^0.9.12",
     "@cloudflare/workers-types": "^5.20260820.1",
     "@types/react": "^19.3.1",
     "@types/react-dom": "^19.3.0",
