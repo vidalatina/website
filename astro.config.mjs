@@ -32,10 +32,32 @@ export default defineConfig({
 	adapter: cloudflare(),
 	cache: { provider: cacheCloudflare() },
 	routeRules,
-	// The old site (vidalatinajapan.com before the move) was plain .html files, and search engines and other
-	// sites still link to them. Each one moves for good to the page that took its place. Its press page and
-	// links page have no page of their own here: About tells the studio's story and lists the press.
+	// The old site (vidalatinajapan.com before the move) was plain .html files, and an older one before it .htm
+	// files, and search engines and other sites still link to them. Each one moves for good to the page that took
+	// its place. Its press page and links page have no page of their own here: About tells the studio's story and
+	// lists the press. Its blog is the news; its yoga, Zumba and private lesson pages go to the lessons, and its
+	// club and bar page to the home page.
 	redirects: {
+		"/index.htm": "/",
+		"/index_eng.htm": "/en",
+		"/lesson.htm": "/lessons",
+		"/jp.lesson.htm": "/lessons",
+		"/lesson_private.htm": "/lessons",
+		"/yoga.htm": "/lessons",
+		"/zumba_osaka.htm": "/lessons",
+		"/eng_lessons.htm": "/en/lessons",
+		"/rental.htm": "/venue-hire",
+		"/rentalspage.htm": "/venue-hire",
+		"/eng_rental.htm": "/en/venue-hire",
+		"/events.htm": "/events",
+		"/blog.htm": "/news",
+		"/jp.blog.htm": "/news",
+		"/eng_blog.htm": "/en/news",
+		"/jp.media.htm": "/about",
+		"/eng_link.htm": "/en/about",
+		"/contact.htm": "/access",
+		"/eng_contact.htm": "/en/access",
+		"/jp_club_bar.htm": "/",
 		"/index.html": "/",
 		"/eng_index.html": "/en",
 		"/dancelessons.html": "/lessons",
