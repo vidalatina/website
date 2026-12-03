@@ -1,4 +1,4 @@
-import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
+import { TabsIndicator } from "@ui-sdk/react/tabs";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Lang, Night, Venue } from "@/data/types";
 import { cn } from "@/lib/utils";
@@ -22,14 +22,16 @@ export interface ScheduleExplorerProps {
 	className?: string;
 }
 
-// Base UI keeps the outgoing panel mounted for a frame; without this the two stack and the page jumps.
+// ui-sdk keeps the outgoing panel mounted for a frame; without this the two stack and the page jumps.
 const panel = "text-base data-ending-style:hidden";
 // The cream pill is one element that slides between tabs; the tabs themselves stay clear so nothing cross-fades.
 // A tab that is not chosen is `text-muted-foreground`: the stock 60% ink is too pale to read on the strip.
+// Until the script measures the tabs, the pill has no place: the chosen tab wears the cream itself (`!`, over
+// the clear background above in both modes).
 const trigger =
-	"z-10 h-10 lift-0 min-w-20 px-4 text-sm text-muted-foreground transition-colors duration-200 sm:min-w-24 sm:px-5 data-active:bg-transparent data-active:text-background data-active:hover:text-background dark:data-active:border-transparent dark:data-active:bg-transparent dark:data-active:text-background dark:data-active:hover:text-background motion-reduce:transition-none";
+	"z-10 h-10 lift-0 min-w-20 px-4 text-sm text-muted-foreground transition-colors duration-200 sm:min-w-24 sm:px-5 data-[selected]:bg-transparent data-[selected]:text-background data-[selected]:hover:text-background dark:data-[selected]:border-transparent dark:data-[selected]:bg-transparent dark:data-[selected]:text-background dark:data-[selected]:hover:text-background group-has-[[data-slot=tabs-indicator]:not([data-visible])]/tabs-list:data-[selected]:bg-cream! motion-reduce:transition-none";
 const pill =
-	"bg-cream absolute top-(--active-tab-top) left-(--active-tab-left) h-(--active-tab-height) w-(--active-tab-width) rounded-xl transition-[left,width] duration-300 ease-out motion-reduce:transition-none";
+	"bg-cream absolute top-(--active-tab-top) left-(--active-tab-left) h-(--active-tab-height) w-(--active-tab-width) rounded-xl transition-[left,width] duration-300 ease-out not-data-visible:hidden data-[activation-direction=none]:transition-none motion-reduce:transition-none";
 
 export function ScheduleExplorer({
 	monthNights,
@@ -48,7 +50,7 @@ export function ScheduleExplorer({
 	return (
 		<Tabs defaultValue={defaultView} lang={lang} className={cn("gap-6", className)}>
 			<TabsList aria-label={s.viewLabel} className="relative max-w-full p-1 group-data-horizontal/tabs:h-12">
-				<TabsPrimitive.Indicator renderBeforeHydration className={pill} />
+				<TabsIndicator className={pill} />
 				{tonight ? (
 					<TabsTrigger value="tonight" className={trigger}>
 						{s.tonight}

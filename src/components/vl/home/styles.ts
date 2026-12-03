@@ -1,5 +1,5 @@
 /** The mockup's shared pieces (its .card, .btn, .tag and .date-badge), as class lists for React and Astro. */
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
 import { cn } from "@/lib/utils";
 
 /** Keyboard focus on the page: a solid outline in the ring colour (berry on cream, gold on burgundy). */

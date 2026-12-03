@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { userEvent } from "vitest/browser";
+import { cdp, page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { HireSlideshow } from "./HireSlideshow";
 import { photos, shoot } from "./test-fixtures";
@@ -89,3 +89,35 @@ test("the viewer opens on the photo pressed, and the slideshow is on the viewer'
 	await close();
 	await expect.poll(counter).toBe("7 / 12");
 });
+
+// A two-finger swipe on a trackpad, as Chrome sends it: wheel events every frame, rising, then the momentum's
+// long tail. `sign` 1 swipes toward the next photo.
+async function trackpadSwipe(target: Element, sign: 1 | -1) {
+	const box = target.getBoundingClientRect();
+	for (const d of [8, 20, 40, 60, 80, 90, 90, 85, 75, 65, 55, 48, 40, 34, 28, 23, 19, 15, 12, 10, 8, 6, 5, 4, 3, 2, 2, 1, 1]) {
+		await cdp().send("Input.dispatchMouseEvent", {
+			type: "mouseWheel",
+			x: box.x + box.width / 2,
+			y: box.y + box.height / 2,
+			deltaX: sign * d,
+			deltaY: 0,
+		});
+		await new Promise((r) => setTimeout(r, 16));
+	}
+}
+
+const PAUSE_MS = 400;
+
+test("each trackpad swipe turns exactly one photo, round the ends too, even one after another", async () => {
+	await page.viewport(1280, 900);
+	const screen = await render(<HireSlideshow viewTransition={false} lang="en" photos={twelve} label="Photos of the room" />);
+	const counter = counterOf(screen.container);
+	const viewport = screen.container.querySelector("[data-slot=carousel-viewport]") as Element;
+	for (let n = 2; n <= 13; n++) {
+		await trackpadSwipe(viewport, 1);
+		await expect.poll(counter).toBe(`${((n - 1) % 12) + 1} / 12`);
+		await new Promise((r) => setTimeout(r, PAUSE_MS));
+	}
+	await trackpadSwipe(viewport, -1);
+	await expect.poll(counter).toBe("12 / 12");
+}, 30000);

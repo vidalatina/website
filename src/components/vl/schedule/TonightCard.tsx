@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
 import { Price, StyleDot, styleName } from "@/components/vl/common";
 import type { Lang, Night, Venue } from "@/data/types";
 import { plain, t, weekday } from "@/lib/format";
