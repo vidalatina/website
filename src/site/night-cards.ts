@@ -10,7 +10,7 @@ import type { Photo } from "@/data/types";
  */
 const timePattern = /^(\d{1,2}:\d{2}(?:\s*(?:〜|~|–|to)\s*\d{1,2}:\d{2})?)\s*(.*)$/;
 
-export function splitTimes(row: Pick<GroupPriceRow, "times">): GroupPriceSlot[] | undefined {
+function splitTimes(row: Pick<GroupPriceRow, "times">): GroupPriceSlot[] | undefined {
 	const ja = row.times.ja.split(/[/／]/).map((part) => part.trim());
 	const en = row.times.en.split(/,\s*/).map((part) => part.trim());
 	if (ja.length < 2 || ja.length !== en.length) return undefined;

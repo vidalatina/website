@@ -209,7 +209,7 @@ const fromEvent = (event: VLEvent): Night => {
 /** 1 for days 1-7, 2 for 8-14, and so on. */
 const weekOfMonth = (date: string) => Math.ceil(parseDay(date).getUTCDate() / 7);
 
-export const patternNight = (date: string): Night => {
+const patternNight = (date: string): Night => {
 	const day = parseDay(date).getUTCDay();
 	const week = weekOfMonth(date);
 	const odd = week % 2 === 1;
@@ -289,7 +289,7 @@ const overrides: Record<string, (date: string) => Night> = {
 
 /* The weekly schedule as the dashboard holds it */
 
-export const priceGroups = ["barTime", "twoClasses", "oneClass", "wOsaka", "moxy"] as const;
+const priceGroups = ["barTime", "twoClasses", "oneClass", "wOsaka", "moxy"] as const;
 export type PriceGroup = (typeof priceGroups)[number];
 
 /** The names the dashboard form uses for weekdays and price groups. */

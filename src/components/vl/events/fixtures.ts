@@ -25,7 +25,7 @@ export const studio: Venue = {
 	isHome: true,
 };
 
-export const wOsaka: Venue = {
+const wOsaka: Venue = {
 	id: "w-osaka",
 	name: { ja: "W大阪 リビングルーム", en: "W Osaka, Living Room" },
 	address: { ja: "大阪市中央区南船場4-1-3", en: "4-1-3 Minami Semba, Chuo-ku, Osaka" },
@@ -33,7 +33,7 @@ export const wOsaka: Venue = {
 	isHome: false,
 };
 
-export const moxy: Venue = {
+const moxy: Venue = {
 	id: "moxy-honmachi",
 	name: { ja: "モクシー大阪本町", en: "Moxy Osaka Honmachi" },
 	address: { ja: "大阪市中央区瓦町2-2-9", en: "2-2-9 Kawaramachi, Chuo-ku, Osaka" },

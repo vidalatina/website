@@ -8,7 +8,7 @@ import type { Lang } from "@/data/types";
 import { cn } from "@/lib/utils";
 import { strings } from "./strings";
 
-export const isInvalid = (field: AnyFieldApi) =>
+const isInvalid = (field: AnyFieldApi) =>
 	field.state.meta.isTouched && !field.state.meta.isValid;
 
 // The mockup's fields: 48px tall, 10px corners, a 1.5px edge, filled with the page colour.

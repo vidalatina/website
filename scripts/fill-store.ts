@@ -13,7 +13,7 @@ if (!site) {
 	process.exit(1);
 }
 
-/** A page's answer, tried again when the free plan answers 503. */
+/** A page's answer, tried again when the Worker answers 503 because it is busy. */
 async function ask(address: string): Promise<Response> {
 	for (let attempt = 1; ; attempt++) {
 		const answer = await fetch(address, { redirect: "manual" });
@@ -30,7 +30,7 @@ if (!sitemap.ok) {
 }
 const pages = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]!.replace(/&amp;/g, "&"));
 
-// A few at a time: every one is a page to render, and the free plan allows little at once.
+// A few at a time: every one is a page to render, and too many at once make the Worker answer 503.
 const failed: string[] = [];
 const queue = [...pages];
 await Promise.all(

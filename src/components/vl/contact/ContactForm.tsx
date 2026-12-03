@@ -12,7 +12,7 @@ import type { ComposedMessage, ContactInfo, ContactSubject, ContactValues } from
 
 const subjects: ContactSubject[] = ["lessons", "event", "hire", "private", "other"];
 
-export const emptyContactValues: ContactValues = { name: "", email: "", phone: "", subject: "lessons", message: "" };
+const emptyContactValues: ContactValues = { name: "", email: "", phone: "", subject: "lessons", message: "" };
 
 export interface ContactFormProps {
 	lang: Lang;

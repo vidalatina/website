@@ -1,6 +1,6 @@
 import type { Booking, Lang } from "@/data/types";
 
-export const strings = {
+const strings = {
 	ja: {
 		doors: "開場",
 		start: "開演",

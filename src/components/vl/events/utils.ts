@@ -8,7 +8,7 @@ const nightOrder = (time: string) => (time < "06:00" ? 24 * 60 : 0) + Number(tim
 export const bySlotTime = (slots: Slot[]) => [...slots].sort((a, b) => nightOrder(a.start) - nightOrder(b.start));
 
 /** Doors and first start time, as the Japanese "OPEN / START" convention shows them. */
-export const doorsAndStart = (slots: Slot[]) => {
+const doorsAndStart = (slots: Slot[]) => {
 	const sorted = bySlotTime(slots);
 	const doors = sorted.find((slot) => slot.kind === "doors")?.start;
 	const first = sorted.find((slot) => slot.kind !== "doors");

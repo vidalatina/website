@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { page } from "vitest/browser";
 
-export const SHOTS = "../../../../.screenshots/schedule";
+const SHOTS = "../../../../.screenshots/schedule";
 
 export const Frame = ({ children }: { children: ReactNode }) => (
 	<div className="shell py-8">{children}</div>

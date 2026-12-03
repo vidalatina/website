@@ -17,9 +17,9 @@ export interface NewsItem {
 	updated?: string;
 }
 
-export const newsCategories = ["announcement", "report"] as const;
+const newsCategories = ["announcement", "report"] as const;
 export type NewsCategory = (typeof newsCategories)[number];
-export const categoryOf = (value: unknown) => newsCategories.find((category) => category === value);
+const categoryOf = (value: unknown) => newsCategories.find((category) => category === value);
 
 /** The day a post is dated: editors can set one (to post about something earlier), or it is the publishing day. */
 export const dateOf = (record: { date?: Date | string | null; publishedAt?: Date | string | null }) => day(record.date || record.publishedAt);

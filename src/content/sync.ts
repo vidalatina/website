@@ -56,8 +56,8 @@ function toRows(results: TableRow[], pending: Pending[] = []): Row[] {
  * Every published entry of a collection. An unknown collection gives none.
  *
  * This reads EmDash's content table directly instead of going through `getEmDashCollection()`. Building
- * 600 full entries on every refresh costs more processing time than a Cloudflare free plan allows per
- * request; plain rows cost almost none. A content table holds the published values of each entry, and
+ * 600 full entries on every refresh costs hundreds of milliseconds of processing time per request (more
+ * than the Workers free plan allowed at all); plain rows cost almost none. A content table holds the published values of each entry, and
  * unpublished edits live in the revisions table. With `drafts`, those edits are laid over the published
  * values: that is only for a signed-in editor looking at their own changes.
  */
@@ -516,8 +516,8 @@ async function load(drafts: boolean) {
 /*
  * How often the database is read.
  *
- * Reading everything costs a row read for every entry of every list, and Cloudflare's free plan allows
- * 5 million a day. So the content is read in full only when something changed, and a cheap stamp says
+ * Reading everything costs a row read for every entry of every list, and D1 bills row reads (Workers Paid
+ * includes 25 billion a month, the free plan 5 million a day). So the content is read in full only when something changed, and a cheap stamp says
  * whether anything did: see `contentStamp()`.
  */
 
