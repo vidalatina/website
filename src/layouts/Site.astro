@@ -158,6 +158,9 @@ const marksJson = editing ? JSON.stringify(getMarkDefs(lang)).replace(/</g, "\\u
 		<noscript><link rel="stylesheet" href={fontsHref} /></noscript>
 		<link rel="preload" as="font" type="font/woff2" href={headingLatin} crossorigin />
 		<link rel="preload" as="font" type="font/woff2" href={bodyLatin} crossorigin />
+		{/* Search engines and older browsers ask for /favicon.ico; it holds the seal at 16, 32 and 48 pixels. Browsers that read
+			SVG take the icon after it. */}
+		<link rel="icon" href="/favicon.ico" sizes="48x48" />
 		{
 			brand.favicon ? (
 				<link rel="icon" href={brand.favicon.url} type={brand.favicon.type} />
