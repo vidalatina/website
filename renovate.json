@@ -31,6 +31,12 @@
       "matchUpdateTypes": ["patch", "minor"]
     },
     {
+      "description": "Keep .node-version at the major version (\"26\"): Workers Builds picks the newest release it can install, and failed to install an exact version (26.14.0) a few days after Node released it, which stopped every deploy",
+      "matchManagers": ["nodenv"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "enabled": false
+    },
+    {
       "description": "Group EmDash packages. A person merges them: the site reads EmDash's own tables and toolbar script, which a minor update may change, and main deploys itself. Pinned, so refreshing the lockfile cannot move them either",
       "groupName": "emdash",
       "matchPackageNames": ["emdash", "@emdash-cms/**"],
