@@ -6,15 +6,14 @@
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-02-24",
 	"compatibility_flags": ["nodejs_compat"],
-	// The studio's domain. A deploy attaches it to this Worker and replaces the DNS record that pointed it
-	// at the old site. www is not the Worker's: a Redirect Rule in the zone sends it to the bare domain
-	// before any Worker runs. The workers.dev address keeps serving the site, without being indexed, so
-	// editors can move their sign-in.
+	// The studio's domain, attached to this Worker on every deploy. A deploy from CI does not replace another DNS
+	// record for it, so the domain must have none but the Worker's. www is not the Worker's: a Redirect Rule in
+	// the zone sends it to the bare domain before any Worker runs.
 	"routes": [{ "pattern": "vidalatinajapan.com", "custom_domain": true }],
-	// Named routes switch the workers.dev address off unless it is named here. Editors sign in there until each
-	// has a passkey on the domain (a passkey works only where it was made). Preview URLs stay off: a preview
-	// would share the live database and bucket.
-	"workers_dev": true,
+	// The site answers at its domain only. workers.dev served it while editors moved their sign-in to the domain
+	// (a passkey works only where it was made). Preview URLs stay off: a preview would share the live database
+	// and bucket.
+	"workers_dev": false,
 	"preview_urls": false,
 	// The database runs in Japan (D1 "APAC"). Without this, Cloudflare sometimes ran the Worker in Seattle
 	// for visitors in Japan, and every query then crossed the Pacific: an admin read took 590 ms instead

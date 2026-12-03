@@ -132,8 +132,6 @@ const marksJson = editing ? JSON.stringify(getMarkDefs(lang)).replace(/</g, "\\u
 		    visitor gets the same stored page, so this is decided in the browser only (lib/theme.js). */}
 		<script is:inline set:html={themeScript} />
 		<title>{fullTitle}</title>
-		{/* workers.dev serves the same stored pages as the domain, so it cannot be told apart here: its pages name
-		    the domain as canonical instead (lib/site-origin.ts). */}
 		{noindex || missing ? <meta name="robots" content="noindex, nofollow" /> : null}
 		{/* The font list is 130 KB. On a first visit it loads beside the page, so the page is drawn at once in the
 		    device's font and changes to the site's fonts a moment later, as it did anyway while the font files
