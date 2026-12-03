@@ -21,6 +21,25 @@ import { entryPages, lists, publicPages } from "./src/site/routes.ts";
 // The pages and the lists are named in src/site/routes.ts.
 const kept = { maxAge: 86_400, swr: 86_400, tags: [...lists, "emdash:settings", "all"] };
 const pages = [...publicPages, ...entryPages].map((page) => (page === "/" ? "" : page));
+/**
+ * Pages ask Cloudflare's Image Transformations for smaller copies of the site's pictures
+ * (`/cdn-cgi/image/width=800,…/photos/x.jpg`, see src/lib/photo-sizes.ts). `astro dev` has no such service, so
+ * there such an address is answered with the original picture.
+ */
+function originalPhotosInDev() {
+	return {
+		name: "vl-original-photos-in-dev",
+		apply: "serve",
+		configureServer(server) {
+			server.middlewares.use((request, _response, next) => {
+				const original = /^\/cdn-cgi\/image\/[^/]+(\/(?:photos|flyers)\/.+)$/.exec(request.url ?? "")?.[1];
+				if (original) request.url = original;
+				next();
+			});
+		},
+	};
+}
+
 const routeRules = {
 	...Object.fromEntries(pages.flatMap((page) => [[page || "/", kept], [`/en${page}`, kept]])),
 	// The list of pages for search engines is built from the events and the posts: kept and cleared like a page.
@@ -101,7 +120,7 @@ export default defineConfig({
 		responsiveStyles: true,
 	},
 	vite: {
-		plugins: [tailwindcss()],
+		plugins: [tailwindcss(), originalPhotosInDev()],
 	},
 	integrations: [
 		react(),

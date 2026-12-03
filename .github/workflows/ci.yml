@@ -36,20 +36,6 @@ jobs:
       - name: Typecheck
         run: bun run typecheck
 
-      # scripts/size-photos.ts makes about 180 WebP copies, half the build's time. They only change with the
-      # pictures or the script, so they are kept. A fresh checkout gives the originals a newer date than the
-      # restored copies, and the script would make them again: an exact hit is dated now, so it skips them.
-      - name: Cache the smaller copies of the pictures
-        id: sized
-        uses: actions/cache@v6
-        with:
-          path: public/sized
-          key: sized-${{ hashFiles('public/photos/**', 'public/flyers/**', 'scripts/size-photos.ts') }}
-
-      - name: Mark the restored copies as up to date
-        if: steps.sized.outputs.cache-hit == 'true'
-        run: find public/sized -type f -exec touch {} +
-
       - name: Build
         run: bun run build
 

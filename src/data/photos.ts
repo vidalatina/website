@@ -576,7 +576,7 @@ export const photoRoles: {
  * The pixel size of one of the site's own pictures (in public/photos or public/flyers), found by its address.
  * A picture picked in the dashboard from the site's files is saved without one, and a page must know a
  * picture's shape before the file arrives, or the picture opens from nothing and pushes the page down.
- * scripts/size-photos.ts reads the sizes from the files themselves.
+ * scripts/measure-photos.ts reads the sizes from the files themselves.
  */
 export function sizeOf(src: string): { width: number; height: number } | undefined {
 	const [width, height] = (dimensions as Record<string, number[] | undefined>)[src] ?? [];

@@ -3,5 +3,3 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /flyers/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-/sized/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

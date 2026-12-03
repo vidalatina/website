@@ -3,9 +3,9 @@ import { sizedPhoto, sizedPhotoAttrs } from "./photo-sizes";
 
 const upload = "/_emdash/api/media/file/01HXK5MZSN.jpg";
 
-test("one of the site's own pictures gets the copies made at build time", () => {
+test("one of the site's own pictures gets copies from Cloudflare's Image Transformations", () => {
 	const { srcSet, sizes } = sizedPhoto("/photos/hero-painting.jpg", "50vw");
-	expect(srcSet).toContain("/sized/photos/hero-painting-480.webp 480w");
+	expect(srcSet).toContain("/cdn-cgi/image/width=480,quality=78,format=auto,onerror=redirect/photos/hero-painting.jpg 480w");
 	expect(sizes).toBe("50vw");
 });
 
