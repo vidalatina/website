@@ -17,7 +17,7 @@ import { entryPages, lists, publicPages } from "./src/site/routes.ts";
 // people visit: a page that had run out was rendered for whoever clicked it next, and that visitor
 // waited up to a second when Cloudflare had to start the Worker for it. Pages that show today's date
 // run out at midnight (see `keepUntilMidnight`). "all" is ours, to clear everything by hand. A deploy
-// empties the store, so `bun run deploy` ends by asking for every page (scripts/fill-store.ts).
+// empties the store, so `bun run deploy` ends by asking for every page from Osaka (aws/fill-store.yaml).
 // The pages and the lists are named in src/site/routes.ts.
 const kept = { maxAge: 86_400, swr: 86_400, tags: [...lists, "emdash:settings", "all"] };
 const pages = [...publicPages, ...entryPages].map((page) => (page === "/" ? "" : page));

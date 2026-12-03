@@ -1,0 +1,198 @@
+AWSTemplateFormatVersion: '2010-09-09'
+# Deployed with `bun run fill-store:cfn`, in Osaka. Cloudflare stores the site's pages per data centre, and
+# only a request from Japan fills the ones visitors in Japan reach (Osaka, KIX, and Tokyo, NRT). `bun run fill-store`, the last step
+# of every deploy, calls this function's address. See "Visitors get stored pages" in AGENTS.md.
+Description: Asks vidalatinajapan.com for every page in its sitemap from AWS Osaka, so Cloudflare stores them there.
+
+Parameters:
+  FillToken:
+    Type: String
+    NoEcho: true
+    MinLength: 32
+    Description: FILL_STORE_TOKEN from .env (the same value is a Workers Builds secret).
+  Site:
+    Type: String
+    Default: https://vidalatinajapan.com
+
+Resources:
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${AWS::StackName}
+      RetentionInDays: 30
+
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      Description: Lets the store fill write its logs.
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: logs
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt Logs.Arn
+
+  Function:
+    Type: AWS::Lambda::Function
+    DependsOn: Logs
+    Properties:
+      FunctionName: !Ref AWS::StackName
+      Description: Asks the site for every page in its sitemap, so Cloudflare's Osaka and Tokyo data centres store them.
+      Runtime: nodejs24.x
+      Architectures: [arm64]
+      Handler: index.handler
+      MemorySize: 256
+      # About 40 pages, four at a time, a few requests each (most answered from the store): about a minute.
+      Timeout: 300
+      Role: !GetAtt Role.Arn
+      LoggingConfig:
+        LogGroup: !Ref Logs
+      Environment:
+        Variables:
+          FILL_STORE_TOKEN: !Ref FillToken
+          SITE: !Ref Site
+          CENTRES: KIX,NRT
+      Code:
+        ZipFile: |
+          const { timingSafeEqual } = require("node:crypto");
+          const https = require("node:https");
+
+          const site = process.env.SITE.replace(/\/$/, "");
+          // The data centres visitors in Japan reach: Osaka, and Tokyo for part of the country.
+          const centres = process.env.CENTRES.split(",");
+
+          /** Whether the request carries the token, compared in constant time. */
+          function allowed(headers) {
+            const given = Buffer.from(headers?.authorization ?? "");
+            const token = Buffer.from(`Bearer ${process.env.FILL_STORE_TOKEN}`);
+            return given.length === token.length && timingSafeEqual(given, token);
+          }
+
+          /**
+           * Asks for a page on a connection of its own. AWS reaches Cloudflare through Osaka or Tokyo, apparently
+           * at random for each connection, so a fresh one gives the request another chance at the other data centre.
+           */
+          function request(address, method = "GET") {
+            return new Promise((resolve, reject) => {
+              const sent = https.request(address, { method, agent: false, timeout: 30_000 }, (answer) => {
+                answer.resume();
+                answer.on("end", () => resolve({
+                  status: answer.statusCode,
+                  cache: answer.headers["cf-cache-status"] ?? "-",
+                  centre: answer.headers["cf-ray"]?.split("-").pop() ?? "?",
+                }));
+                answer.on("error", reject);
+              });
+              sent.on("timeout", () => sent.destroy(new Error(`No answer from ${address} in 30 s`)));
+              sent.on("error", reject);
+              sent.end();
+            });
+          }
+
+          /** A page's answer, tried again when the Worker answers 503 because it is busy. */
+          async function ask(address) {
+            for (let attempt = 1; ; attempt++) {
+              const answer = await request(address);
+              if (answer.status !== 503 || attempt === 3) return answer;
+              await new Promise((resolve) => setTimeout(resolve, 2000 * attempt));
+            }
+          }
+
+          /** Asks for a page until the answers have come through each data centre (a few tries are enough). */
+          async function fill(page) {
+            const reached = new Set();
+            for (let attempt = 0; attempt < 12 && reached.size < centres.length; attempt++) {
+              const answer = await ask(page);
+              if (answer.status !== 200) return `${answer.status} ${page}`;
+              if (centres.includes(answer.centre)) reached.add(answer.centre);
+            }
+            const missed = centres.filter((centre) => !reached.has(centre));
+            return missed.length ? `never reached ${missed.join(", ")}: ${page}` : undefined;
+          }
+
+          /** Whether each data centre has the page stored, asked until the answer comes through that one. */
+          async function check(page) {
+            const found = {};
+            for (let attempt = 0; attempt < 12 && Object.keys(found).length < centres.length; attempt++) {
+              const answer = await request(page, "HEAD");
+              if (centres.includes(answer.centre) && !(answer.centre in found)) found[answer.centre] = answer.cache;
+            }
+            return found;
+          }
+
+          /** Runs a job on every page, four at a time: every request may be a page to render, and too many at once make the Worker answer 503. */
+          async function eachPage(pages, job) {
+            const results = [];
+            const queue = pages.map((page, index) => [page, index]);
+            await Promise.all(Array.from({ length: 4 }, async () => {
+              for (let next = queue.shift(); next; next = queue.shift()) results[next[1]] = await job(next[0]);
+            }));
+            return results;
+          }
+
+          const reply = (statusCode, body) => ({
+            statusCode,
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify(body, null, 2) + "\n",
+          });
+
+          exports.handler = async (event) => {
+            if (!allowed(event.headers)) return reply(401, { error: "Missing or wrong token." });
+
+            const sitemap = await fetch(`${site}/sitemap.xml`);
+            if (!sitemap.ok) return reply(502, { error: `The sitemap answered ${sitemap.status}; no page was asked for.` });
+            const pages = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].replace(/&amp;/g, "&"));
+
+            const failed = (await eachPage(pages, fill)).filter(Boolean);
+
+            // Asked for again, a stored page says so (HIT). Some never are: Cloudflare decides.
+            const storedIn = Object.fromEntries(centres.map((centre) => [centre, 0]));
+            const notStored = [];
+            (await eachPage(pages, check)).forEach((found, index) => {
+              for (const centre of centres) {
+                if (found[centre] === "HIT") storedIn[centre]++;
+                else notStored.push(`${centre} ${found[centre] ?? "not reached"} ${pages[index]}`);
+              }
+            });
+
+            const result = { pages: pages.length, storedIn, notStored, failed };
+            console.log(JSON.stringify(result));
+            return reply(failed.length ? 502 : 200, result);
+          };
+
+  Address:
+    Type: AWS::Lambda::Url
+    Properties:
+      TargetFunctionArn: !GetAtt Function.Arn
+      # The function checks the token itself: the caller (Workers Builds, or a Mac) has no AWS credentials.
+      AuthType: NONE
+
+  # A public function address needs both permissions.
+  PublicUrl:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Function
+      Action: lambda:InvokeFunctionUrl
+      Principal: '*'
+      FunctionUrlAuthType: NONE
+
+  PublicInvoke:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Function
+      Action: lambda:InvokeFunction
+      Principal: '*'
+      InvokedViaFunctionUrl: true
+
+Outputs:
+  Url:
+    Description: The address `bun run fill-store` calls.
+    Value: !GetAtt Address.FunctionUrl
