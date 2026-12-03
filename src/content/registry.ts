@@ -45,6 +45,11 @@ export interface TextLeaf extends Leaf {
 	label: L10n;
 	initial: L10n;
 	set: (value: L10n) => void;
+	/**
+	 * The page's title and its intro, which are also its title and description for search engines: the form
+	 * will not save them empty. Every other text may be emptied, and the page then leaves it out.
+	 */
+	required?: boolean;
 }
 
 /**
@@ -210,6 +215,12 @@ const titleKeys: Record<Page, string> = {
 	"first-time": "copy.firstTime.headline",
 	site: "site.tagline",
 };
+
+/**
+ * Texts that are a page's title or description although they are not the first two of a form: the site's
+ * description (the home page's, and any page's without its own), and the blog's and the missing page's own.
+ */
+const alsoRequired = new Set(["site.description", "views.news.title", "views.news.lead", "views.notFound.title"]);
 
 const isLong = (text: L10n) => text.ja.length > 40 || text.en.length > 80 || /\n/.test(text.ja + text.en);
 
@@ -476,6 +487,7 @@ function build(): Registry {
 		// (prices, contact details, venues, questions). Within each, the order the code holds them.
 		const own = (leaf: TextLeaf | ListLeaf) => /^(copy|views)\./.test(leaf.key) || (page === "site" && leaf.key.startsWith("site."));
 		const rank = (leaf: TextLeaf | ListLeaf) => (leaf === title ? 0 : pageRole(leaf.key) === "lead" ? 1 : own(leaf) ? 2 : 3);
+		for (const leaf of fields) if (!("columns" in leaf) && (rank(leaf) < 2 || alsoRequired.has(leaf.key))) leaf.required = true;
 		return {
 			page,
 			collection: `page_${page.replace(/-/g, "_")}`,
@@ -586,6 +598,11 @@ export function applySocial(social: { instagram?: string; facebook?: string; you
 
 export const registry: Registry = build();
 
+/**
+ * A text as saved in the dashboard, per language. For a page's text, `undefined` means nothing is stored
+ * (a field the code added that push-content has not filled yet) and the starting wording shows; `""` means
+ * an editor emptied it, and the page leaves it out.
+ */
 export interface SavedText {
 	ja?: string;
 	en?: string;
@@ -616,7 +633,13 @@ export interface SavedContent {
 
 const clean = (saved: SavedText | undefined) => ({ ja: saved?.ja?.trim() ?? "", en: saved?.en?.trim() ?? "" });
 
-/** The saved wording, with the starting wording for whatever is missing. */
+/** A page's text: what was saved, even empty, and the starting wording only where nothing is stored. */
+const own = (saved: SavedText | undefined, initial: L10n): L10n => ({
+	ja: saved?.ja === undefined ? initial.ja : saved.ja.trim(),
+	en: saved?.en === undefined ? initial.en : saved.en.trim(),
+});
+
+/** The saved wording, with the starting wording for whatever is missing or empty. */
 const resolve = (saved: SavedText | undefined, initial: L10n): L10n => {
 	const { ja, en } = clean(saved);
 	return { ja: ja || initial.ja, en: en || initial.en };
@@ -639,7 +662,8 @@ export type Marker = (ref: MarkRef, text: L10n) => L10n;
  */
 export function applyContent(saved: SavedContent, target: Registry = registry, mark?: Marker) {
 	for (const leaf of target.texts) {
-		const text = resolve(saved.texts[leaf.key], leaf.initial);
+		// A required text the dashboard somehow holds empty (written around the form) keeps the starting wording.
+		const text = (leaf.required ? resolve : own)(saved.texts[leaf.key], leaf.initial);
 		leaf.set(mark ? mark({ kind: "text", leaf }, text) : text);
 	}
 	for (const leaf of target.lists) leaf.apply(saved.lists?.[leaf.key], mark && ((text) => mark({ kind: "list", leaf }, text)));

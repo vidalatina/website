@@ -209,6 +209,12 @@ const marksJson = editing ? JSON.stringify(getMarkDefs(lang)).replace(/</g, "\\u
 							outline: 3px solid rgba(59, 130, 246, 0.85);
 							outline-offset: -3px;
 						}
+						/* An emptied text, in edit mode only: a faint placeholder that goes once something is typed. */
+						[data-vl-empty]:empty::before {
+							content: attr(data-vl-empty);
+							font-style: italic;
+							opacity: 0.5;
+						}
 						body [data-emdash-editing] {
 							background-color: var(--background) !important;
 							color: var(--cream) !important;
@@ -321,6 +327,11 @@ const marksJson = editing ? JSON.stringify(getMarkDefs(lang)).replace(/</g, "\\u
 									el = wrapper;
 								}
 								el.setAttribute("data-emdash-ref", JSON.stringify({ collection: def.collection, id: def.id, field: def.field }));
+								// An emptied text is left out of the page for visitors. In edit mode it is still there, empty,
+								// and says so, so it can be clicked and written again.
+								if (!tidy(el.textContent || "")) {
+									el.setAttribute("data-vl-empty", document.documentElement.lang === "en" ? "Empty: click to write" : "空欄:クリックして入力");
+								}
 							}
 							function mark() {
 								markEntries();

@@ -458,7 +458,9 @@ async function load(drafts: boolean) {
 			if ("columns" in leaf) {
 				if (saved.lists) saved.lists[leaf.key] = parsed(listFrom(leaf.field)?.[leaf.field]);
 			} else {
-				saved.texts[leaf.key] = { ja: text(ja?.[leaf.field]), en: text(en?.[leaf.field]) };
+				// Nothing stored (null, or no entry in that language) is not the same as emptied (""): see SavedText.
+				const stored = (row: Row | undefined) => (typeof row?.[leaf.field] === "string" ? text(row[leaf.field]) : undefined);
+				saved.texts[leaf.key] = { ja: stored(ja), en: stored(en) };
 			}
 		}
 	});
