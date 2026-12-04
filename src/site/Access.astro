@@ -1,5 +1,5 @@
 ---
-import { contactEdit, editOf } from "@/content/sync";
+import { contactEdit, editOf, shown } from "@/content/sync";
 import { viewTexts } from "@/data/view-texts";
 import { ContactChannels } from "@/components/vl/contact/ContactChannels";
 import { strings as contentStrings } from "@/components/vl/content/strings";
@@ -117,7 +117,7 @@ const link =
 			<div class={card} id="contact">
 				<h2 class={h3} {...edit("contactTitle")}>{text.contactTitle}</h2>
 				<p class="mt-2.5 mb-3 text-pretty" {...edit("contactLead")}>{text.contactLead}</p>
-				<ContactChannels lang={lang} contact={contactShown} />
+				<ContactChannels lang={lang} contact={contactShown} notes={shown(lang, copy.access.channels)} />
 				<SocialLinks lang={lang} accounts={social} className="border-border mt-2 border-t border-dashed pt-3" />
 			</div>
 		</div>

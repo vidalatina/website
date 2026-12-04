@@ -2,6 +2,7 @@ import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import type { Lang } from "@/data/types";
+import { copy } from "@/data/copy";
 import { ContactChannels } from "./ContactChannels";
 import { contact, shot } from "./test-fixtures";
 
@@ -13,7 +14,7 @@ for (const lang of ["en", "ja"] as Lang[]) {
 	test(`names each channel and links it (${lang})`, async () => {
 		const screen = await render(
 			<div lang={lang} className="flex max-w-5xl flex-col gap-12">
-				<ContactChannels lang={lang} contact={contact} />
+				<ContactChannels lang={lang} contact={contact} notes={copy.access.channels} />
 				<ContactChannels lang={lang} contact={contact} compact />
 			</div>,
 		);

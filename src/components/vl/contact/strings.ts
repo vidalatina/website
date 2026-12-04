@@ -5,11 +5,8 @@ const ja = {
 	channels: {
 		heading: "お問い合わせ",
 		instagram: "Instagramでメッセージ",
-		instagramNote: "いちばん早くお返事できる窓口です。",
 		phone: "電話する",
-		phoneNote: "出られなかったときは、こちらから折り返します。",
 		email: "メールを送る",
-		emailNote: "日程や人数など、詳しいご相談に。",
 		opensInstagram: "Instagramが開きます",
 	},
 	send: {
@@ -63,11 +60,8 @@ const en: Strings = {
 	channels: {
 		heading: "Get in touch",
 		instagram: "Message us on Instagram",
-		instagramNote: "Where we reply first.",
 		phone: "Call us",
-		phoneNote: "If we miss your call, we call you back.",
 		email: "Email us",
-		emailNote: "For dates, numbers and longer questions.",
 		opensInstagram: "opens Instagram",
 	},
 	send: {
