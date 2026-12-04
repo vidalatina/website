@@ -2127,28 +2127,18 @@
 					}
 				},
 				{
-					"slug": "hire_rates_notes",
-					"label": "料金の補足(日英共通) / Rates: notes (both languages)",
-					"type": "json",
-					"widget": "field-kit:list",
-					"translatable": false,
+					"slug": "hire_rates_tax_note",
+					"label": "料金の税込の案内(ホームにも表示) / Rates: tax note (also on Home)",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "hire_rates_note",
+					"label": "料金の補足(1行に1つ) / Rates: notes (one per line)",
+					"searchable": true,
+					"type": "text",
 					"options": {
-						"itemLabel": "row",
-						"summary": "{{text_ja}}",
-						"fields": [
-							{
-								"key": "text_ja",
-								"label": "項目(日本語) / Item (Japanese)",
-								"type": "textarea",
-								"rows": 3
-							},
-							{
-								"key": "text_en",
-								"label": "項目(英語) / Item (English)",
-								"type": "textarea",
-								"rows": 3
-							}
-						]
+						"rows": 6
 					}
 				},
 				{
@@ -7775,24 +7765,8 @@
 							"text_en": "Rigging for aerial silks"
 						}
 					],
-					"hire_rates_notes": [
-						{
-							"text_ja": "料金はすべて税込です。",
-							"text_en": "All rates include tax."
-						},
-						{
-							"text_ja": "ご来場の方お一人につき1ドリンク(500円)が加算されます。追加のドリンクはバーでお支払いください。",
-							"text_en": "One ¥500 drink per guest is added. Further drinks are paid at the bar."
-						},
-						{
-							"text_ja": "時間帯は柔軟に調整できます。",
-							"text_en": "Time slots are flexible."
-						},
-						{
-							"text_ja": "ご希望があれば受付スタッフもご用意します。",
-							"text_en": "Reception staff are included on request."
-						}
-					],
+					"hire_rates_tax_note": "料金はすべて税込です。",
+					"hire_rates_note": "ご来場の方お一人につき1ドリンク(500円)が加算されます。追加のドリンクはバーでお支払いください。\n時間帯は柔軟に調整できます。\nご希望があれば受付スタッフもご用意します。",
 					"hire_specs_main_room_label": "メインフロア",
 					"hire_specs_main_room_value": "80㎡",
 					"hire_specs_dressing_room_label": "控室",
@@ -7951,24 +7925,8 @@
 							"text_en": "Rigging for aerial silks"
 						}
 					],
-					"hire_rates_notes": [
-						{
-							"text_ja": "料金はすべて税込です。",
-							"text_en": "All rates include tax."
-						},
-						{
-							"text_ja": "ご来場の方お一人につき1ドリンク(500円)が加算されます。追加のドリンクはバーでお支払いください。",
-							"text_en": "One ¥500 drink per guest is added. Further drinks are paid at the bar."
-						},
-						{
-							"text_ja": "時間帯は柔軟に調整できます。",
-							"text_en": "Time slots are flexible."
-						},
-						{
-							"text_ja": "ご希望があれば受付スタッフもご用意します。",
-							"text_en": "Reception staff are included on request."
-						}
-					],
+					"hire_rates_tax_note": "All rates include tax.",
+					"hire_rates_note": "One ¥500 drink per guest is added. Further drinks are paid at the bar.\nTime slots are flexible.\nReception staff are included on request.",
 					"hire_specs_main_room_label": "Main room",
 					"hire_specs_main_room_value": "80 m²",
 					"hire_specs_dressing_room_label": "Dressing room",

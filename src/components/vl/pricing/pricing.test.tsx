@@ -7,7 +7,7 @@ import type { Lang } from "@/data/types";
 import {
 	groupNote,
 	groupRows,
-	hireNote,
+	hireNotes,
 	hireRates,
 	packs,
 	privateNote,
@@ -172,7 +172,7 @@ describe("PrivateLessons", () => {
 
 describe("HireRates", () => {
 	test("shows each rate with its hours and the drinks note", async () => {
-		const screen = await render(<HireRates lang="en" rates={hireRates} note={hireNote} />);
+		const screen = await render(<HireRates lang="en" rates={hireRates} notes={hireNotes} />);
 		await expect.element(screen.getByText("Half day")).toBeVisible();
 		await expect.element(screen.getByText("6 hours")).toBeVisible();
 		await expect.element(screen.getByText("¥60,000")).toBeVisible();
@@ -180,10 +180,19 @@ describe("HireRates", () => {
 		await expect.element(screen.getByText(/one ¥500 drink/)).toBeVisible();
 	});
 
+	test("draws each note on its own line, as it was typed", async () => {
+		const screen = await render(<HireRates lang="en" rates={hireRates} notes={hireNotes} />);
+		const notes = screen.container.querySelectorAll("p");
+		expect(notes).toHaveLength(2);
+		expect(getComputedStyle(notes[1]).whiteSpace).toBe("pre-line");
+		// The line break the studio typed is kept, and pre-line draws it.
+		expect(notes[1].textContent).toContain("\n");
+	});
+
 	test("screenshots", async () => {
 		await screenshots("hire-rates", (lang) => (
 			<div className="shell">
-				<HireRates lang={lang} rates={hireRates} note={hireNote} />
+				<HireRates lang={lang} rates={hireRates} notes={hireNotes} />
 			</div>
 		));
 	});
