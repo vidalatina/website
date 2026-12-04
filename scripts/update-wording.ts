@@ -26,15 +26,7 @@ const replaced: Record<string, string> = {};
  *
  *   { collection: "page_site", field: "home_title", from: { ja: "お知らせ", en: "News" }, to: { ja: "ブログ", en: "Blog" } },
  */
-const fields: { collection: string; field: string; from: Record<string, string>; to: Record<string, string> }[] = [
-	// The home page's title in search results names the dances people search for (December 2026).
-	{
-		collection: "page_site",
-		field: "tagline",
-		from: { ja: "大阪・阿波座のラテンバー＆ダンススクール", en: "Latin bar and dance school in Awaza, Osaka" },
-		to: { ja: "大阪・阿波座のサルサ・バチャータ教室＆ラテンバー", en: "Salsa & bachata classes and Latin bar in Osaka" },
-	},
-];
+const fields: { collection: string; field: string; from: Record<string, string>; to: Record<string, string> }[] = [];
 
 /**
  * Rows to add at the end of a page's list: collection, field, then the row as the form keeps it.
