@@ -23,8 +23,12 @@ const request = (method: string, path: string, body?: unknown) =>
 		}
 	).request(method, path, body, { "X-EmDash-Request": "1" });
 
-/** Where the studio reads the messages: Cloudflare Email Routing forwards the domain's address to its mailbox. */
-const notify = ["info@vidalatinajapan.com"];
+/**
+ * Who a new form notifies: the developer's address, so the first messages (the tests after setting a site up) do
+ * not reach the studio. Once a form is tested, set its notification to info@vidalatinajapan.com in the dashboard
+ * (Forms → the form → settings); Cloudflare Email Routing forwards both addresses.
+ */
+const notify = ["dev@vidalatinajapan.com"];
 
 /** A select's options, each valued by its own label, so the notification email reads "Subject: About lessons". */
 const options = (labels: string[]) => labels.map((label) => ({ label, value: label }));
@@ -120,5 +124,6 @@ for (const form of forms) {
 		continue;
 	}
 	await patiently(`create ${form.slug}`, () => request("POST", "/plugins/emdash-forms/forms/create", form));
-	console.log(`${form.slug}: created`);
+	console.log(`${form.slug}: created, notifying ${notify.join(", ")}`);
 }
+console.log("After testing, set a new form's notification to info@vidalatinajapan.com in the dashboard (Forms).");
