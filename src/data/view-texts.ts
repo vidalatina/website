@@ -2,10 +2,15 @@
  * The headings, leads and labels each page writes around its content, in both languages.
  * They can be changed in the dashboard under Pages, in the page's form; what is written here is the starting wording
  * and what shows if an entry is removed.
+ *
+ * `seoTitle` is the page's whole title in a search result and in the browser's tab, with the words people
+ * search for (the dance, the city); the page's own title stays short. Emptied, the title is the page's own
+ * title and the studio's name. The home page's is the studio's name and `site.tagline`.
  */
 export const viewTexts = {
 	about: {
 		ja: {
+			seoTitle: "Vida Latina について｜大阪・阿波座のラテンダンススタジオ＆バー",
 			lead: "レニーとミオは20年以上、ふたりでラテンダンスを教え、舞台に立ってきました。ブリスベンから大阪へ、そして阿波座の今の部屋へ。",
 			ctaTitle: "阿波座で会いましょう",
 			ctaBody: "火曜から土曜の夜、スタジオは開いています。初めての方もおひとりの方も、予約なしでどうぞ。",
@@ -14,6 +19,7 @@ export const viewTexts = {
 			aboutTitle: "VIDA LATINA について",
 		},
 		en: {
+			seoTitle: "About Vida Latina — Latin dance studio and bar in Osaka",
 			lead: "Lenny and Mio have taught and performed Latin dance together for more than twenty years, from Brisbane to Osaka and then to this room in Awaza.",
 			ctaTitle: "Come and meet us in Awaza",
 			ctaBody: "The studio is open Tuesday to Saturday evenings. Beginners and people coming on their own are welcome, with no booking needed.",
@@ -24,6 +30,7 @@ export const viewTexts = {
 	},
 	access: {
 		ja: {
+			seoTitle: "アクセス・お問い合わせ｜Vida Latina（大阪・阿波座）",
 			openTitle: "営業日",
 			openLead: "火曜から土曜の夜に営業しています。日曜と月曜は定休日ですが、祝日は営業することがあります。",
 			closed: "定休日",
@@ -36,6 +43,7 @@ export const viewTexts = {
 			formTitle: "お問い合わせフォーム",
 		},
 		en: {
+			seoTitle: "Access and contact — Vida Latina, Awaza, Osaka",
 			openTitle: "Opening days",
 			openLead: "Open Tuesday to Saturday evenings. Closed Sunday and Monday, though some public holidays are open.",
 			closed: "Closed",
@@ -50,6 +58,7 @@ export const viewTexts = {
 	},
 	events: {
 		ja: {
+			seoTitle: "大阪のラテンイベント・サルサパーティー｜Vida Latina",
 			specialTitle: "スペシャルイベント",
 			featuredTitle: "注目のイベント",
 			wOsakaTitle: "W大阪 サルサ&ラテンダンスナイト",
@@ -60,6 +69,7 @@ export const viewTexts = {
 			hotelClosed: "この夜、阿波座のスタジオはお休みです。",
 		},
 		en: {
+			seoTitle: "Latin events and salsa parties in Osaka — Vida Latina",
 			specialTitle: "Special Events",
 			featuredTitle: "FEATURED EVENT",
 			wOsakaTitle: "W Osaka Salsa & Latin Dance Night",
@@ -72,6 +82,7 @@ export const viewTexts = {
 	},
 	firstTime: {
 		ja: {
+			seoTitle: "はじめてのサルサ・ラテンダンス（初心者歓迎）｜Vida Latina 大阪",
 			eveningLead: "木曜日のサルサやバチャータの夜を例にすると、こんな流れです。水曜と金曜は19:00からレッスンが2つ続きます。",
 			practicalTitle: "知っておくと安心なこと",
 			faqTitle: "よくある質問",
@@ -81,6 +92,7 @@ export const viewTexts = {
 			ctaSecondary: "Instagramでメッセージ",
 		},
 		en: {
+			seoTitle: "Your first salsa class in Osaka — Vida Latina",
 			eveningLead: "Take a Thursday salsa or bachata night as an example. On Wednesdays and Fridays there are two classes in a row from 19:00.",
 			practicalTitle: "Good to know",
 			faqTitle: "Questions",
@@ -148,6 +160,7 @@ export const viewTexts = {
 	},
 	lessons: {
 		ja: {
+			seoTitle: "サルサ・バチャータ・ズークのレッスンと料金｜Vida Latina 大阪",
 			taughtBy: "担当：Lenny & Mio",
 			noBookingTitle: "予約はいりません。そのまま7階へどうぞ。",
 			noBookingBody:
@@ -160,6 +173,7 @@ export const viewTexts = {
 			hotelCaption: "ホテルでのレッスンとパーティーの料金",
 		},
 		en: {
+			seoTitle: "Salsa, bachata and zouk lessons in Osaka — Vida Latina",
 			taughtBy: "Taught by Lenny & Mio",
 			noBookingTitle: "No booking needed. Just come up to the 7th floor.",
 			noBookingBody:
@@ -192,6 +206,7 @@ export const viewTexts = {
 	},
 	schedule: {
 		ja: {
+			seoTitle: "サルサ・バチャータのスケジュール｜Vida Latina 大阪",
 			hotelNote: "この日、阿波座のスタジオはお休みです。",
 			title: "スケジュール",
 			lead: "今週と今月の営業日、時間、料金です。火曜から土曜の夜に営業し、月に2回の金曜日はホテルで踊ります。",
@@ -207,6 +222,7 @@ export const viewTexts = {
 			pricesCaption: "曜日ごとのグループレッスン料金",
 		},
 		en: {
+			seoTitle: "Salsa and bachata schedule in Osaka — Vida Latina",
 			hotelNote: "The Awaza studio is closed tonight.",
 			title: "Schedule",
 			lead: "What is on this week and this month, with times and prices. We are open Tuesday to Saturday evenings, and two Fridays a month the night moves to a hotel.",
@@ -224,6 +240,7 @@ export const viewTexts = {
 	},
 	venueHire: {
 		ja: {
+			seoTitle: "大阪・阿波座のレンタルスペース・貸切会場｜Vida Latina",
 			title: "貸切・レンタル",
 			ratesTitle: "レンタル料金",
 			ratesLead: "照明、音響、ピアノなどの設備はすべて料金に含まれます。",
@@ -251,6 +268,7 @@ export const viewTexts = {
 			formLink: "お問い合わせフォームへ",
 		},
 		en: {
+			seoTitle: "Venue rental in Awaza, Osaka — Vida Latina",
 			title: "Venue rental",
 			ratesTitle: "Rates",
 			ratesLead: "Lighting, sound, the piano and everything else in the room are included.",
@@ -280,6 +298,7 @@ export const viewTexts = {
 	},
 	news: {
 		ja: {
+			seoTitle: "ブログ・お知らせ｜Vida Latina（大阪・阿波座）",
 			title: "ブログ",
 			lead: "イベントのご報告やお知らせ、初めての方へのご案内です。",
 			empty: "まだ記事はありません。",
@@ -304,6 +323,7 @@ export const viewTexts = {
 			noMatch: "該当する記事はありません。",
 		},
 		en: {
+			seoTitle: "Blog and news — Vida Latina, Osaka",
 			title: "Blog",
 			lead: "Event reports, announcements, and a welcome for first-time visitors.",
 			empty: "Nothing has been posted yet.",

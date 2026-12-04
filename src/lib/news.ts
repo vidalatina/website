@@ -16,6 +16,8 @@ export interface NewsItem {
 	lang: Lang;
 	/** When the post last changed, as an ISO date and time. */
 	updated?: string;
+	/** The post's address in each language it is published in: a translation can have a slug of its own. */
+	addresses: Partial<Record<Lang, string>>;
 }
 
 const newsCategories = ["announcement", "report"] as const;
@@ -82,6 +84,12 @@ export async function loadNews(lang: Lang, limit = 50): Promise<NewsItem[]> {
 						cover: coverOf(record),
 						lang: record.locale as Lang,
 						updated: record.updatedAt ? new Date(record.updatedAt).toISOString() : undefined,
+						addresses: Object.fromEntries(
+							(["ja", "en"] as const).flatMap((locale) => {
+								const slug = group[locale]?.slug;
+								return slug ? [[locale, href(`/news/${slug}`, locale)]] : [];
+							}),
+						),
 					},
 				];
 			})

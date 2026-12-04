@@ -202,6 +202,7 @@ export interface PageSchedule {
   status: string;
   title?: string;
   lead?: string;
+  seo_title?: string;
   hotel_note?: string;
   calendar_title?: string;
   legend?: string;
@@ -243,6 +244,7 @@ export interface PageLesson {
   status: string;
   title?: string;
   intro?: string;
+  seo_title?: string;
   group_title?: string;
   group_intro?: string;
   private_title?: string;
@@ -281,6 +283,7 @@ export interface PageEvent {
   status: string;
   title?: string;
   intro?: string;
+  seo_title?: string;
   hotel_nights_title?: string;
   hotel_nights_intro?: string;
   special_title?: string;
@@ -305,6 +308,7 @@ export interface PageRental {
   status: string;
   title?: string;
   lead?: string;
+  seo_title?: string;
   enquire_checklist?: unknown;
   facilities_note?: string;
   rules?: unknown;
@@ -358,6 +362,7 @@ export interface PageAbout {
   status: string;
   title?: string;
   lead?: string;
+  seo_title?: string;
   history?: string;
   instructors_title?: string;
   instructors_name?: string;
@@ -383,6 +388,7 @@ export interface PageAccess {
   status: string;
   title?: string;
   intro?: string;
+  seo_title?: string;
   directions_title?: string;
   directions_steps?: unknown;
   open_title?: string;
@@ -415,6 +421,7 @@ export interface PageFirstTime {
   status: string;
   headline?: string;
   lead?: string;
+  seo_title?: string;
   evening_title?: string;
   evening_steps?: unknown;
   wear_title?: string;
@@ -453,6 +460,7 @@ export interface PageSite {
   schedule?: string;
   events?: string;
   other?: string;
+  seo_title?: string;
   title_2?: string;
   lead_2?: string;
   empty?: string;

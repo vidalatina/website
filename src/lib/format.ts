@@ -69,6 +69,26 @@ export const keepUntilMidnight = (now: Date = new Date()) => {
  */
 export const plain = stripMarks;
 
+/**
+ * A page's description as a search result prints it: the whole sentences that fit in the room a result has
+ * (about 155 letters, 120 in Japanese), so it ends on a full stop instead of being cut mid-sentence. A first
+ * sentence longer than that is cut at a word, with "…".
+ */
+export function snippet(text: string, lang: Lang): string {
+	const max = lang === "ja" ? 120 : 155;
+	const clean = plain(text).replace(/\s+/g, " ").trim();
+	if (clean.length <= max) return clean;
+	const sentences = clean.match(lang === "ja" ? /[^。！？]+[。！？]*/g : /.+?(?:[.!?]+(?=\s|$)|$)/g) ?? [clean];
+	let kept = "";
+	for (const sentence of sentences) {
+		if ((kept + sentence).length > max) break;
+		kept += sentence;
+	}
+	if (kept.trim()) return kept.trim();
+	const cut = clean.slice(0, max - 1);
+	return `${(lang === "ja" ? cut : cut.replace(/\s+\S*$/, "")).replace(/[\s,、;:]+$/, "")}…`;
+}
+
 /** Site paths: Japanese at the root, English under /en. */
 export const href = (path: string, lang: Lang) => {
 	const clean = path === "/" ? "" : path;

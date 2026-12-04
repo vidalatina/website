@@ -16,7 +16,7 @@ import { site, venues } from "@/data/site";
 import type { L10n, Lang, Photo } from "@/data/types";
 import { viewTexts } from "@/data/view-texts";
 import { formCollection, pageForms } from "@/site/routes";
-import { columnLabels, labelOf, pageRole } from "./labels";
+import { columnLabels, isSearchTitle, labelOf, pageRole } from "./labels";
 
 /** The pages with a form, named in `src/site/routes.ts`. */
 export const pages = pageForms;
@@ -475,11 +475,13 @@ function build(): Registry {
 		const fields = byPage.get(page) ?? [];
 		const title = fields.find((leaf) => leaf.key === titleKeys[page]);
 		if (!title || "columns" in title) throw new Error(`The ${page} form has no title text ${titleKeys[page]}`);
-		// The page's title and intro, then the texts the page holds itself, then those it shows from shared data
-		// (prices, contact details, venues, questions). Within each, the order the code holds them.
+		// The page's title and intro, its title in search results, then the texts the page holds itself, then
+		// those it shows from shared data (prices, contact details, venues, questions). Within each, the order
+		// the code holds them. The blog's title in search results stays with the blog's texts in the shared form.
 		const own = (leaf: TextLeaf | ListLeaf) => /^(copy|views)\./.test(leaf.key) || (page === "site" && leaf.key.startsWith("site."));
-		const rank = (leaf: TextLeaf | ListLeaf) => (leaf === title ? 0 : pageRole(leaf.key) === "lead" ? 1 : own(leaf) ? 2 : 3);
-		for (const leaf of fields) if (!("columns" in leaf) && (rank(leaf) < 2 || alsoRequired.has(leaf.key))) leaf.required = true;
+		const rank = (leaf: TextLeaf | ListLeaf) =>
+			leaf === title ? 0 : pageRole(leaf.key) === "lead" ? 1 : page !== "site" && isSearchTitle(leaf.key) ? 1.5 : own(leaf) ? 2 : 3;
+		for (const leaf of fields) if (!("columns" in leaf) && (rank(leaf) <= 1 || alsoRequired.has(leaf.key))) leaf.required = true;
 		return {
 			page,
 			collection: formCollection(page),

@@ -49,6 +49,13 @@ export const onRequest = defineMiddleware(async (context, next) => {
 	}
 	const isPage = context.request.method === "GET" && !path.startsWith("/_") && !/\.[a-z0-9]+$/i.test(path);
 	if (!isPage) return next();
+	// A page has one address, without a slash at its end: "/lessons/" moves to "/lessons" for good, so search
+	// engines and the page store keep one copy. The dashboard and files are not pages and are left alone.
+	// An address that starts with two slashes is left to be "not found": without its last slash it would read as
+	// another site's.
+	if (path.length > 1 && path.endsWith("/") && !path.startsWith("//")) {
+		return new Response(null, { status: 301, headers: { Location: `${path.replace(/\/+$/, "")}${context.url.search}` } });
+	}
 
 	if (!isEditing(context)) {
 		// With the other visitors' pages, never while an editor's page has the drafts in the content (turns.ts).

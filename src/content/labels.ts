@@ -212,6 +212,7 @@ const whole: Record<string, Words> = {
 	"views.notFound.events": w("見つからないページのイベントへのリンク", "Page not found: link to Events"),
 	"views.notFound.other": w("見つからないページの別の言語へのリンク", "Page not found: link to the other language"),
 	"views.news.title": w("ブログのページタイトル", "Blog: page title"),
+	"views.news.seoTitle": w("ブログの検索結果のタイトル", "Blog: title in search results"),
 	"views.news.empty": w("ブログの記事がないときの文", "Blog: when there are no posts"),
 	"views.news.back": w("ブログ一覧に戻るリンク", "Blog: back to all posts"),
 	"views.news.homeTitle": w("ホームのブログ欄の見出し", "Home: blog heading"),
@@ -255,6 +256,8 @@ function partsOf(key: string): string[] {
 /** The two halves of a field's name, such as { ja: "水曜日の補足", en: "Wednesday: note" }. */
 export function labelOf(key: string, page: Page): Words {
 	if (whole[key]) return whole[key];
+	// A page's whole title in a search result and the browser's tab (see view-texts.ts).
+	if (isSearchTitle(key)) return w("検索結果のタイトル", "Title in search results");
 	const parts = partsOf(key);
 	const last = parts.at(-1) ?? key;
 	const named = (word: string) => (pageSections[page]?.[word] ?? sections[word]) as Words | null | undefined;
@@ -299,6 +302,9 @@ export function pageRole(key: string): "title" | "lead" | undefined {
 	if (parts[0] === "lead" || parts[0] === "intro") return "lead";
 	return undefined;
 }
+
+/** Whether a text is a page's title for search engines, such as `views.lessons.seoTitle`. */
+export const isSearchTitle = (key: string) => /^views\.[^.]+\.seoTitle$/.test(key);
 
 /** Whether a key's name came from the dictionary rather than from its English words (for the tests). */
 export const isNamed = (key: string, page: Page) => {
