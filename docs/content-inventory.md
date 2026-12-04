@@ -96,7 +96,7 @@ Recurring formats worth their own treatment:
 
 - **Open Stage:** an open-mic style show for dancers, singers and musicians of any level. Three so far in 2026 (9 May, 29 August, 3 November). Performers pay ¥3,500 to enter (cover and one drink, second piece ¥1,500 more, about 4 minutes each). Audience ¥3,000 plus a ¥500 drink, booking essential, with children's prices. These posts get the most engagement on Instagram.
 - **Latin Potluck Party:** roughly monthly Saturday, presented by "Latin John". Bring your own food and drink, mini bachata class, party until midnight, ¥2,000 with one drink.
-- **Lingo English Puppet Theatre:** a monthly daytime children's show in English run by Dean, who is also one of the Vida Latina dancers. Booked through the organiser's Google Form or DM.
+- **Lingo English Puppet Theatre:** a monthly daytime children's show in English run by Dean, who is also one of the Vida Latina dancers. Booked through the organiser's Google Form or DM. Dean Humphrey ("Lingo Dean")'s own site is https://www.lingo-english.com (Instagram @lingo_dean): found 4 December 2026, linked from its iko-yo listing and naming him puppeteer and Latin dancer.
 - **Their own dance shows:** "IKIGAI" by the Vida Latina Dancers (May 2026), "Dreams, Love, Passion" (2020). The home page claims a show once a month.
 - **Guest workshops and concerts:** fusion belly dance, flamenco, Latin jazz, tap, kizomba weekends, puppet shows, jazz nights, yoga nidra, a vogue ball.
 

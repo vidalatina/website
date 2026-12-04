@@ -4,6 +4,7 @@
  * with an `@id` the others point at, so the publisher of a post, the organiser of an event and the place of a
  * night at the studio are all the one studio. A page hands its own nodes through the layout's `jsonLd` prop.
  */
+import type { EventLeaf, OfferLeaf, Organization, PerformingGroupLeaf, PersonLeaf } from "schema-dts";
 import { tiers } from "@/data/prices";
 import { type RegularNight, startingRegularNights } from "@/data/schedule";
 import { site, venues } from "@/data/site";
@@ -100,28 +101,82 @@ function minutesOf(time?: string) {
 
 /**
  * When an event starts and ends, in minutes after the start of its day. It ends when its last time row
- * does; a row that ends at or before the start ("20:00 to 01:00") ends the next day.
+ * does; a row that ends at or before the start ("20:00 to 01:00") ends the next day. `lastStart` is when
+ * its last row starts, worked out the same way ("25:00", or "01:00" after "20:00", is the next day).
  */
-const spanOf = (slots: VLEvent["slots"]): { start?: number; end?: number } => {
+const spanOf = (slots: VLEvent["slots"]): { start?: number; end?: number; lastStart?: number } => {
 	const start = minutesOf(slots[0]?.start);
 	if (start === undefined || start >= 24 * 60) return {};
+	const after = (minutes: number) => (minutes < start ? minutes + 24 * 60 : minutes);
+	const starts = slots.flatMap((slot) => {
+		const minutes = minutesOf(slot.start);
+		return minutes === undefined ? [] : [after(minutes)];
+	});
 	const ends = slots.flatMap((slot) => {
 		const end = minutesOf(slot.end);
 		return end === undefined ? [] : [end <= start ? end + 24 * 60 : end];
 	});
-	return { start, ...(ends.length ? { end: Math.max(...ends) } : {}) };
+	return { start, lastStart: Math.max(start, ...starts), ...(ends.length ? { end: Math.max(...ends) } : {}) };
 };
 
-/** One event, with its date, place and prices. */
-export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Photo) {
+/**
+ * The keys of `T` that are in `K`, worked out so the mapped types below do not copy their `?`: a field must
+ * be written, even when its value is `undefined` (`-?` would not do: it also takes `undefined` out of the value).
+ */
+type Keys<T, K extends keyof T> = { [P in keyof T]-?: P extends K ? P : never }[keyof T];
+/** Fields that must have a value. */
+type Given<T, K extends keyof T> = Omit<T, K> & { [P in Keys<T, K>]: Exclude<T[P], undefined> };
+/** Fields the code must decide on: a value, or `undefined` when it has none to give (JSON leaves those out). */
+type Decided<T, K extends keyof T> = Omit<T, K> & { [P in Keys<T, K>]: T[P] | undefined };
+
+/** Who organises, by name, with the site Google asks for. */
+type GoogleOrganizer = Exclude<Organization, string> & { name: string; url: string | undefined };
+/** Who performs: Google takes a person or a performing group, by name, and no other kind of organisation. */
+type GooglePerformer = (PersonLeaf | PerformingGroupLeaf) & { name: string };
+
+/** An offer as Google's event results read it: `validFrom` is recommended. */
+type GoogleOffer = Given<Decided<OfferLeaf, "validFrom">, "name" | "price" | "priceCurrency" | "url" | "availability">;
+
+/**
+ * An event as Google's event results read it (developers.google.com/search/docs/appearance/structured-data/event).
+ * schema.org makes every field optional; this type makes the ones Google requires or recommends either given
+ * or decided, so a field it adds to its list fails the type check here instead of in a Search Console email.
+ * When Google asks for a new field, add it to the lists below.
+ */
+export type GoogleEvent = Given<
+	Decided<Omit<EventLeaf, "organizer" | "performer" | "offers">, "image">,
+	"@id" | "name" | "description" | "url" | "startDate" | "endDate" | "eventStatus" | "eventAttendanceMode" | "location"
+> & {
+	organizer: GoogleOrganizer;
+	performer: GooglePerformer | undefined;
+	offers: GoogleOffer[] | undefined;
+};
+
+/**
+ * One event, with its date, place, prices and who puts it on. Google's event results ask for an end, a
+ * performer, the organiser's site and when tickets went on sale (`validFrom`: the day the event was published).
+ */
+export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Photo): GoogleEvent {
 	const page = `${origin}${href(`/events/${event.slug}`, lang)}`;
 	const venue = venues[event.venue];
-	const { start, end } = spanOf(event.slots);
+	const { start, end, lastStart } = spanOf(event.slots);
 	const two = (n: number) => String(n).padStart(2, "0");
 	const at = (minutes?: number) =>
 		minutes === undefined
 			? event.date
 			: `${addDays(event.date, Math.floor(minutes / 1440))}T${two(Math.floor((minutes % 1440) / 60))}:${two(minutes % 60)}:00+09:00`;
+	// The studio is named in full as well as pointed at, so a reader that does not follow `@id` still finds its name and site.
+	const studio: GoogleOrganizer = { "@id": businessId(origin), "@type": "EntertainmentBusiness", name: site.name, url: `${origin}${href("/", lang)}` };
+	const organizer: GoogleOrganizer = event.organizer
+		? { "@type": "Organization", name: t(event.organizer, lang), url: event.organizerUrl }
+		: studio;
+	// Who performs: the name the dashboard gives; without one, whoever puts the night on (the studio's teachers and
+	// DJs, or the outside organiser). A concert or a show without a name says nothing rather than name the wrong act.
+	const performer: GooglePerformer | undefined = event.performer
+		? { "@type": "PerformingGroup", name: t(event.performer, lang) }
+		: event.kind === "concert" || event.kind === "show"
+			? undefined
+			: { "@type": "PerformingGroup", name: organizer.name, ...(organizer.url ? { url: organizer.url } : {}) };
 	return {
 		"@type": "Event",
 		"@id": `${page}#event`,
@@ -129,29 +184,28 @@ export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Ph
 		description: t(event.summary, lang),
 		url: page,
 		startDate: at(start),
-		...(end !== undefined ? { endDate: at(end) } : {}),
+		// Without an end time, the day its last time row starts, with no hour: it ends that day, it is not known when.
+		endDate: end !== undefined ? at(end) : addDays(event.date, Math.floor((lastStart ?? 0) / 1440)),
 		eventStatus: "https://schema.org/EventScheduled",
 		eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-		...(photo ? { image: new URL(photo.src, origin).href } : {}),
+		image: photo ? new URL(photo.src, origin).href : undefined,
 		// A night at the studio is at the studio the graph already describes; a hotel is named with its address.
 		location: venue.isHome
 			? { "@id": businessId(origin) }
 			: { "@type": "Place", name: t(venue.name, lang), address: t(venue.address, lang) },
-		organizer: event.organizer
-			? { "@type": "Organization", name: t(event.organizer, lang) }
-			: { "@id": businessId(origin) },
-		...(event.prices.length
-			? {
-					offers: event.prices.map((tier) => ({
-						"@type": "Offer",
-						name: t(tier.label, lang),
-						price: tier.amount,
-						priceCurrency: "JPY",
-						url: tier.payUrl ?? page,
-						availability: tier.soldOut ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
-					})),
-				}
-			: {}),
+		organizer,
+		performer,
+		offers: event.prices.length
+			? event.prices.map((tier) => ({
+					"@type": "Offer",
+					name: t(tier.label, lang),
+					price: tier.amount,
+					priceCurrency: "JPY",
+					url: tier.payUrl ?? page,
+					availability: tier.soldOut ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
+					validFrom: event.publishedAt,
+				}))
+			: undefined,
 	};
 }
 

@@ -57,6 +57,7 @@
     "@vitest/browser-playwright": "^5.1.2",
     "fast-check": "^4.11.0",
     "playwright": "^1.65.2",
+    "schema-dts": "^2.1.0",
     "vitest": "^5.1.2",
     "vitest-browser-react": "^2.3.0",
     "wrangler": "^4.170.0"

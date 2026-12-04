@@ -67,6 +67,7 @@ export const startingEvents: VLEvent[] = [
 	{
 		slug: "gabriel-palatchi-solo-piano",
 		title: { ja: "ガブリエル・パラッチ ソロピアノ・ライブ", en: "Gabriel Palatchi, solo piano" },
+		performer: { ja: "ガブリエル・パラッチ", en: "Gabriel Palatchi" },
 		date: "2026-11-27",
 		venue: "studio",
 		styles: ["show"],
@@ -197,12 +198,14 @@ export const startingEvents: VLEvent[] = [
 		],
 		booking: "required",
 		organizer: { ja: "Lingo English Puppet Theatre(ディーン)", en: "Lingo English Puppet Theatre (Dean)" },
+		organizerUrl: "https://www.lingo-english.com",
 		bring: { ja: "お菓子と飲み物(持ち込み自由)", en: "Snacks and drinks, if you like" },
 		photoId: "puppet-show-vol-25",
 	},
 	{
 		slug: "gozalo-latin-flamenco-trio",
 		title: { ja: "ゴサロ ラテン&フラメンコ・トリオ", en: "Gozalo, Latin and flamenco trio" },
+		performer: { ja: "ゴサロ", en: "Gozalo" },
 		date: "2026-12-26",
 		venue: "studio",
 		styles: ["show"],

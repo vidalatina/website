@@ -9,6 +9,7 @@ import fc from "fast-check";
 import { describe, expect, test } from "vitest";
 import type { VLEvent } from "@/data/types";
 import { bookings, danceStyles, type EventRecord, toEvents, toSlots, venues } from "@/lib/event-records";
+import { addDays } from "@/lib/format";
 import { siteOrigin } from "@/lib/site-origin";
 import { eventData } from "@/lib/structured-data";
 
@@ -91,19 +92,20 @@ describe("eventData", () => {
 	const event = records.map((list) => toEvents(list).events).filter((events) => events.length > 0);
 	const lang = fc.constantFrom("ja" as const, "en" as const);
 
-	test("an event ends after it starts, also when it runs past midnight", () => {
+	test("an event ends after it starts, also when it runs past midnight; without an end time, on the day it starts or the next", () => {
 		fc.assert(
 			fc.property(event, lang, (events, l) =>
 				events.every((ev) => {
 					const data = eventData(ev, l, siteOrigin);
-					return !data.endDate || Date.parse(data.endDate) > Date.parse(data.startDate);
+					const [start, end] = [String(data.startDate), String(data.endDate)];
+					return end.includes("T") ? Date.parse(end) > Date.parse(start) : end >= ev.date && end <= addDays(ev.date, 1);
 				}),
 			),
 		);
 	});
 
 	test("an event starts on its own day", () => {
-		fc.assert(fc.property(event, lang, (events, l) => events.every((ev) => eventData(ev, l, siteOrigin).startDate.startsWith(ev.date))));
+		fc.assert(fc.property(event, lang, (events, l) => events.every((ev) => String(eventData(ev, l, siteOrigin).startDate).startsWith(ev.date))));
 	});
 
 	test("every address given to search engines names the domain", () => {
@@ -111,7 +113,7 @@ describe("eventData", () => {
 			fc.property(event, lang, (events, l) =>
 				events.every((ev) => {
 					const data = eventData(ev, l, siteOrigin, { id: "p", src: "/photos/x.jpg", width: 1, height: 1, alt: { ja: "", en: "" } });
-					return data.url.startsWith(`${siteOrigin}/`) && (!data.image || data.image.startsWith(`${siteOrigin}/`));
+					return String(data.url).startsWith(`${siteOrigin}/`) && (!data.image || String(data.image).startsWith(`${siteOrigin}/`));
 				}),
 			),
 		);

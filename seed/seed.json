@@ -271,9 +271,20 @@
 					}
 				},
 				{
+					"slug": "performer",
+					"label": "出演者 / Performer",
+					"type": "string"
+				},
+				{
 					"slug": "organizer",
 					"label": "主催者(外部主催のとき) / Organiser, if not Vida Latina",
 					"type": "string"
+				},
+				{
+					"slug": "organizer_url",
+					"label": "主催者のウェブサイト / Organiser's website",
+					"type": "url",
+					"translatable": false
 				},
 				{
 					"slug": "bring",
@@ -3151,6 +3162,7 @@
 					"title": "ガブリエル・パラッチ ソロピアノ・ライブ",
 					"summary": "ステージのグランドピアノで、ガブリエル・パラッチのソロライブ。",
 					"body": "ふだんはダンスフロアの部屋が、この夜は小さなコンサートホールになります。赤いカーテンのステージに置かれたグランドピアノで、ガブリエル・パラッチがソロで演奏します。\n\n開場19:00、開演20:00。ご予約いただくと前売り料金になります。お支払いは当日、会場で現金でお願いします。",
+					"performer": "ガブリエル・パラッチ",
 					"date": "2026-11-27T12:00:00+09:00",
 					"venue": "studio",
 					"kind": "concert",
@@ -3201,6 +3213,7 @@
 					"title": "Gabriel Palatchi, solo piano",
 					"summary": "Gabriel Palatchi plays a solo set on the studio's grand piano.",
 					"body": "For one night the dance floor becomes a small concert hall. Gabriel Palatchi plays solo on the grand piano, on the stage with the red curtain.\n\nDoors at 19:00, music from 20:00. Book ahead for the lower price; you still pay in cash on the night.",
+					"performer": "Gabriel Palatchi",
 					"date": "2026-11-27T12:00:00+09:00",
 					"venue": "studio",
 					"kind": "concert",
@@ -3519,7 +3532,8 @@
 							"label_en": "Ages 0 to 2",
 							"amount": 1500
 						}
-					]
+					],
+					"organizer_url": "https://www.lingo-english.com"
 				}
 			},
 			{
@@ -3587,7 +3601,8 @@
 							"label_en": "Ages 0 to 2",
 							"amount": 1500
 						}
-					]
+					],
+					"organizer_url": "https://www.lingo-english.com"
 				}
 			},
 			{
@@ -3599,6 +3614,7 @@
 					"title": "ゴサロ ラテン&フラメンコ・トリオ",
 					"summary": "ラテンとフラメンコのトリオ、ゴサロのライブ。食べ物の持ち込み自由です。",
 					"body": "クリスマスの翌日の土曜日は、ラテンとフラメンコのトリオ「ゴサロ」のライブです。\n\n開場18:30、開演19:00。チャージは3,000円で、ドリンクは別料金です。食べ物は持ち込み自由です。",
+					"performer": "ゴサロ",
 					"bring": "食べ物(持ち込み自由)",
 					"date": "2026-12-26T12:00:00+09:00",
 					"venue": "studio",
@@ -3643,6 +3659,7 @@
 					"title": "Gozalo, Latin and flamenco trio",
 					"summary": "Gozalo, a Latin and flamenco trio, live in the studio. Bring your own food.",
 					"body": "The Saturday after Christmas belongs to Gozalo, a trio playing Latin music and flamenco.\n\nDoors at 18:30, music from 19:00. The cover is ¥3,000; drinks are extra, and you are welcome to bring your own food.",
+					"performer": "Gozalo",
 					"bring": "Your own food, if you like",
 					"date": "2026-12-26T12:00:00+09:00",
 					"venue": "studio",

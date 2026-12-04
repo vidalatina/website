@@ -21,7 +21,9 @@ export interface Event {
   slots?: unknown;
   prices?: unknown;
   capacity?: number;
+  performer?: string;
   organizer?: string;
+  organizer_url?: string;
   bring?: string;
   createdAt: Date;
   updatedAt: Date;
@@ -58,8 +60,10 @@ export interface CalendarChange {
   status: string;
   note: string;
   date: string;
-  change: "closed" | "private" | "usual" | "studio" | "w-osaka" | "moxy";
+  change: "closed" | "private" | "bar-time" | "usual" | "studio" | "w-osaka" | "moxy";
   volume?: number;
+  start?: string;
+  end?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
