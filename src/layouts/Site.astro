@@ -241,7 +241,7 @@ const pendingJson = editing ? JSON.stringify(getPendingEntries(lang)).replace(/<
 	<body class="flex min-h-dvh flex-col">
 		<EmDashBodyStart page={pageCtx} />
 		<SkipLink lang={lang} />
-		<SiteHeader lang={lang} currentPath={path} altHref={altHref} />
+		<SiteHeader lang={lang} tagline={shown(lang, copy.shared.header.tagline)} currentPath={path} altHref={altHref} />
 		<main id="main" tabindex="-1" class="flex-1 outline-none">
 			<slot />
 		</main>

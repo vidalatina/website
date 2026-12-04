@@ -49,7 +49,6 @@ export const firstTime: NavItem = {
 export const strings = {
 	ja: {
 		home: "ホーム",
-		brandTagline: "ラテンバー＆ダンススクール",
 		established: "EST. 2002",
 		switchShort: "Eng",
 		switchParen: "(English)",
@@ -81,7 +80,6 @@ export const strings = {
 	},
 	en: {
 		home: "home",
-		brandTagline: "Latin Bar & Dance School",
 		established: "EST. 2002",
 		switchShort: "日本語",
 		switchParen: "(Japanese)",

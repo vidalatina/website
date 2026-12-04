@@ -1,5 +1,5 @@
-import type { Lang } from "@/data/types";
-import { href } from "@/lib/format";
+import type { L10n, Lang } from "@/data/types";
+import { href, t } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { siteMenu, strings } from "./strings";
 
@@ -80,7 +80,18 @@ function ThemeToggle({ lang }: { lang: Lang }) {
  * with the current page in gold. On a phone the pills wrap onto several rows, as in the mockup; there the
  * band is a third of the screen, so it scrolls away with the page and only stays in place on wider screens.
  */
-export function SiteHeader({ lang, currentPath, altHref }: { lang: Lang; currentPath: string; altHref: string }) {
+export function SiteHeader({
+	lang,
+	tagline,
+	currentPath,
+	altHref,
+}: {
+	lang: Lang;
+	/** The line under the name, from the shared form (`copy.shared.header.tagline`, through `shown()`). */
+	tagline: L10n;
+	currentPath: string;
+	altHref: string;
+}) {
 	const s = strings[lang];
 	return (
 		<header className="bg-wine text-on-wine z-40 shadow-[0_4px_18px_rgba(43,5,12,0.35)] sm:sticky sm:top-0">
@@ -89,12 +100,12 @@ export function SiteHeader({ lang, currentPath, altHref }: { lang: Lang; current
 					<a
 						href={href("/", lang)}
 						// Starts with the words on screen, so someone who speaks to their device can say what they see.
-						aria-label={`VIDA LATINA ${s.brandTagline}, ${s.home}`}
+						aria-label={`VIDA LATINA ${t(tagline, lang)}, ${s.home}`}
 						className={cn("font-wordmark text-on-wine block py-1 text-[30px] leading-[1.1] no-underline", goldFocus)}
 					>
 						VIDA LATINA
-						<small className="font-sans text-gold-soft mt-[3px] block text-[11.5px] font-bold tracking-[0.3em]">
-							{s.brandTagline}
+						<small {...tagline.edit} className="font-sans text-gold-soft mt-[3px] block text-[11.5px] font-bold tracking-[0.3em]">
+							{t(tagline, lang)}
 						</small>
 					</a>
 					<div className="ms-auto flex flex-wrap items-center justify-end gap-x-3.5 gap-y-2.5 max-[560px]:gap-x-2.5 max-[560px]:gap-y-2">

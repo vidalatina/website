@@ -2,6 +2,7 @@ import { afterEach, beforeAll, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import themeScript from "@/lib/theme.js?raw";
+import { copy } from "@/data/copy";
 import { SiteHeader } from "./SiteHeader";
 
 const shots = "../../../../.screenshots/shell";
@@ -20,7 +21,7 @@ afterEach(() => {
 });
 
 test("on a light device the button offers the dark look; pressing it switches and remembers, twice", async () => {
-	const screen = await render(<SiteHeader lang="en" currentPath="/" altHref="/" />);
+	const screen = await render(<SiteHeader tagline={copy.shared.header.tagline} lang="en" currentPath="/" altHref="/" />);
 	expect(document.documentElement.hasAttribute("data-theme")).toBe(false);
 	const background = getComputedStyle(document.body).backgroundColor;
 
@@ -39,7 +40,7 @@ test("on a light device the button offers the dark look; pressing it switches an
 
 test("the name follows the look from CSS alone, in Japanese too", async () => {
 	document.documentElement.setAttribute("data-theme", "dark");
-	const screen = await render(<SiteHeader lang="ja" currentPath="/" altHref="/en" />);
+	const screen = await render(<SiteHeader tagline={copy.shared.header.tagline} lang="ja" currentPath="/" altHref="/en" />);
 	const button = screen.getByRole("button", { name: "ライトテーマに切り替える" });
 	await expect.element(button).toBeVisible();
 	const box = (button.element() as HTMLElement).getBoundingClientRect();
