@@ -14,6 +14,10 @@
  *
  * The Cron Trigger, the purge after a scheduled publish (`emdashInvalidateCache`) and co-editing sockets are
  * EmDash's own: publishing and the cron both run in this entrypoint, so their purges reach its store.
+ *
+ * `/_version` answers the id of the Worker version that runs, never stored. Workers Cache keeps a store per
+ * version, so the store fill after a deploy (aws/fill-store.yaml) waits until Japan answers with the new one;
+ * filled earlier, the pages would go into the old version's store.
  */
 import { EmDashWorker } from "@emdash-cms/cloudflare/worker";
 import { withoutTrackingParams, withTrackingParams } from "@/lib/cache-key";
@@ -22,6 +26,8 @@ export { EmDashRoom, EmDashRoomSite, PluginBridge } from "@emdash-cms/cloudflare
 
 type Self = { fetch(request: Request): Promise<Response> };
 
+const VERSION_PATH = "/_version";
+
 export default class Site extends EmDashWorker {
 	override async fetch(request: Request): Promise<Response> {
 		// Only GET and HEAD are stored; a socket is never stored.
@@ -29,6 +35,11 @@ export default class Site extends EmDashWorker {
 			return super.fetch(request);
 		}
 		const requested = new URL(request.url);
+		if (requested.pathname === VERSION_PATH) {
+			return new Response(`${this.env.WORKER_VERSION.id}\n`, {
+				headers: { "Content-Type": "text/plain", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
+			});
+		}
 		const { url, tracking } = withoutTrackingParams(requested);
 		if (tracking.length === 0) return super.fetch(request);
 
