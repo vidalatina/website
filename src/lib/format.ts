@@ -86,3 +86,6 @@ export const href = (path: string, lang: Lang) => {
 	const clean = path === "/" ? "" : path;
 	return lang === "en" ? `/en${clean}` || "/en" : clean || "/";
 };
+
+/** The home page's schedule: this week and this month. The site has no schedule page of its own. */
+export const scheduleHref = (lang: Lang) => `${href("/", lang)}#schedule`;

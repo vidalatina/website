@@ -14,7 +14,7 @@ import { faq } from "@/data/faq";
 import { getPhoto } from "@/data/photos";
 import { site } from "@/data/site";
 import type { Lang } from "@/data/types";
-import { href, t } from "@/lib/format";
+import { scheduleHref, t } from "@/lib/format";
 import Site from "@/layouts/Site.astro";
 
 interface Props {
@@ -22,7 +22,6 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const h = (path: string) => href(path, lang);
 const c = copy.firstTime;
 
 const groups = faq
@@ -187,7 +186,7 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 				<h2 id="cta-title" class="font-display m-0 text-[21px] leading-[1.45]" {...edit("ctaTitle")}>{str.ctaTitle}</h2>
 				<p class="mt-1 mb-0" {...edit("ctaBody")}>{str.ctaBody}</p>
 				<div class="mt-4 flex flex-wrap gap-3">
-					{str.ctaPrimary && <a href={h("/schedule")} class={button} {...edit("ctaPrimary")}>{str.ctaPrimary}</a>}
+					{str.ctaPrimary && <a href={scheduleHref(lang)} class={button} {...edit("ctaPrimary")}>{str.ctaPrimary}</a>}
 					{str.ctaSecondary && <a href={site.instagram.dmUrl} rel="noopener" class={ghostButton} {...edit("ctaSecondary")}>{str.ctaSecondary}</a>}
 				</div>
 			</div>

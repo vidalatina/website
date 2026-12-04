@@ -187,14 +187,15 @@ export function getPendingEntries(lang: Lang): { collection: string; id: string 
 	return [...found.values()];
 }
 
-const pagePaths: Record<string, string> = { schedule: "/schedule", lessons: "/lessons", rental: "/venue-hire" };
+// A class-night price saved before December 2026 names the schedule page, which is now the Lessons page's cards.
+const pagePaths: Record<string, string> = { schedule: "/lessons", lessons: "/lessons", rental: "/venue-hire" };
 const faqPaths: Record<string, string> = {
 	"first-visit": "/first-time#faq",
 	classes: "/first-time#faq",
 };
 const listPaths: Record<string, string> = {
-	regular_nights: "/schedule",
-	calendar_changes: "/schedule?view=month",
+	regular_nights: "/#schedule",
+	calendar_changes: "/#schedule",
 	photos: "/",
 	month_calendars: "/#schedule",
 	details: "/access",

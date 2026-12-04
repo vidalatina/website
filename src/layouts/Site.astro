@@ -27,7 +27,7 @@ import headingLatin from "@fontsource/shippori-mincho-b1/files/shippori-mincho-b
 
 interface Props {
 	lang: Lang;
-	/** Language-neutral path, such as "/schedule". */
+	/** Language-neutral path, such as "/lessons". */
 	path: string;
 	title?: string;
 	description?: string;
@@ -59,7 +59,6 @@ const origin = originOf(Astro.url);
 // people search for. Emptied, or on a page without one (an event, a post), it is the page's title and the
 // studio's name. The home page's is the studio's name and the tagline.
 const searchTitles: Record<string, keyof typeof viewTexts> = {
-	"/schedule": "schedule",
 	"/lessons": "lessons",
 	"/events": "events",
 	"/venue-hire": "venueHire",

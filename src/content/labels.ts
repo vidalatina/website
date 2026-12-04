@@ -145,7 +145,6 @@ const whole: Record<string, Words> = {
 	"views.home.howToGet": w("行き方へのリンク", "Link to directions"),
 	"views.home.eventDetails": w("今夜のイベントへのリンク", "Link to tonight's event"),
 	"views.home.allEvents": w("イベント一覧へのリンク", "Link to all events"),
-	"views.home.schedulePage": w("スケジュールへのリンク", "Link to Schedule"),
 	"views.home.press": w("メディア掲載", "Press mentions"),
 	"views.home.firstPoints": w("はじめての夜の要点", "Your first night: key points"),
 	"views.home.studioBody": w("スタジオの紹介文", "Studio: description"),
@@ -156,11 +155,6 @@ const whole: Record<string, Words> = {
 	"views.home.contactCardTitle": w("アクセス・お問い合わせの連絡先の見出し", "Contact & Access: contact heading"),
 
 	// Schedule.
-	"prices.groupPrices.w-osaka.day": w("W大阪の日程", "W Osaka: when"),
-	"prices.groupPrices.moxy.day": w("モクシーの日程", "Moxy: when"),
-	"views.schedule.hotelNote": w("ホテルの夜のカレンダーの補足", "Hotel nights: note on the calendar"),
-	"views.schedule.legend": w("カレンダーの色の説明", "Calendar: colour key"),
-	"views.schedule.pricesCaption": w("料金表の名前(読み上げ用)", "Prices: table name, read aloud"),
 
 	// Lessons.
 	"copy.lessons.private.largeGroup": w("プライベートレッスンの大人数の欄", "Private lessons: large group"),
@@ -262,6 +256,8 @@ const whole: Record<string, Words> = {
 	"copy.shared.nights.closedOnDay": w("スケジュール: 休みの日の見出し", "Schedule: closed day"),
 	"copy.shared.nights.privateTonight": w("スケジュール: 今夜が貸切の見出し", "Schedule: private event tonight"),
 	"copy.shared.nights.privateOnDay": w("スケジュール: 貸切の日の見出し", "Schedule: private event day"),
+	"views.home.legend": w("カレンダーの色の説明", "Calendar: colour key"),
+	"copy.shared.nights.hotelNote": w("スケジュール: ホテルの夜の補足", "Schedule: hotel night note"),
 	"copy.shared.nights.privateNote": w("スケジュール: 貸切の日の補足", "Schedule: private event note"),
 	"copy.shared.nights.closedNote": w("スケジュール: 今夜の欄の休みの補足", "Schedule: closed, in the Tonight view"),
 	"copy.shared.nights.booking.walk-in": w("スケジュール: 予約不要の夜", "Schedule: no booking needed"),

@@ -9,7 +9,7 @@
  */
 
 /** The pages that have a form in the dashboard ("site" holds the texts several pages share). */
-export const pageForms = ["home", "schedule", "lessons", "events", "rental", "about", "access", "first-time", "site"] as const;
+export const pageForms = ["home", "lessons", "events", "rental", "about", "access", "first-time", "site"] as const;
 
 /** The collection a page's form is saved in: "first-time" is `page_first_time`. */
 export const formCollection = (page: string) => `page_${page.replace(/-/g, "_")}`;
@@ -21,7 +21,7 @@ export const syncedLists = ["prices", "details", "faq", "calendar_changes", "eve
 export const lists = [...syncedLists, "news", ...pageForms.map(formCollection)];
 
 /** The pages a visitor can open, as language-neutral paths, in the order the sitemap lists them. */
-export const publicPages = ["/", "/schedule", "/lessons", "/events", "/venue-hire", "/about", "/news", "/access", "/first-time"];
+export const publicPages = ["/", "/lessons", "/events", "/venue-hire", "/about", "/news", "/access", "/first-time"];
 
 /** The pages that show one entry: an event, a news post. */
 export const entryPages = ["/events/[slug]", "/news/[slug]"];

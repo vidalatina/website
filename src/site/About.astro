@@ -13,7 +13,7 @@ import { getPhoto, photoRoles } from "@/data/photos";
 import { site } from "@/data/site";
 import type { Lang } from "@/data/types";
 import Site from "@/layouts/Site.astro";
-import { href, t } from "@/lib/format";
+import { href, scheduleHref, t } from "@/lib/format";
 
 interface Props {
 	lang: Lang;
@@ -121,7 +121,7 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 				<h2 id="visit-title" class="font-display m-0 text-[21px] leading-[1.45]" {...edit("ctaTitle")}>{text.ctaTitle}</h2>
 				<p class="mt-1" {...edit("ctaBody")}>{text.ctaBody}</p>
 				<div class="mt-4 flex flex-wrap gap-3">
-					{text.ctaPrimary && <a href={href("/schedule", lang)} class={button} {...edit("ctaPrimary")}>{text.ctaPrimary}</a>}
+					{text.ctaPrimary && <a href={scheduleHref(lang)} class={button} {...edit("ctaPrimary")}>{text.ctaPrimary}</a>}
 					{text.ctaSecondary && <a href={href("/access", lang)} class={ghostButton} {...edit("ctaSecondary")}>{text.ctaSecondary}</a>}
 				</div>
 			</div>
