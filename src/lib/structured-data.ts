@@ -1,7 +1,11 @@
 /**
- * What search engines read about the studio, an event and the questions (schema.org JSON-LD). The layout
- * puts the studio on every page; a page hands its own through the layout's `jsonLd` prop.
+ * What search engines read about the studio, a page, an event, a post and the questions (schema.org JSON-LD).
+ * The layout writes one graph per page (`pageGraph`): the site, the studio, the page and its breadcrumb, each
+ * with an `@id` the others point at, so the publisher of a post, the organiser of an event and the place of a
+ * night at the studio are all the one studio. A page hands its own nodes through the layout's `jsonLd` prop.
  */
+import { tiers } from "@/data/prices";
+import { type RegularNight, startingRegularNights } from "@/data/schedule";
 import { site, venues } from "@/data/site";
 import type { Lang, Photo, VLEvent } from "@/data/types";
 import { addDays, href, t } from "@/lib/format";
@@ -17,11 +21,56 @@ const geo = /[?&]ll=(-?[\d.]+),(-?[\d.]+)/.exec(site.mapEmbedUrl);
 export const sharePicture = "/photos/room-stage-view.jpg";
 
 const businessId = (origin: string) => `${origin}/#studio`;
+const websiteId = (origin: string) => `${origin}/#website`;
+/** The studio's seal, as a square picture search engines can show beside its name. */
+const logo = "/apple-touch-icon.png";
 
-/** The studio as a local business: where it is and how to reach it. */
-export function studioData(lang: Lang, origin: string) {
+const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+/**
+ * The hours of a usual week at the studio, from the weekly schedule: each weekday from its first time to its
+ * last. Days with the same hours share a line. A night that runs on some weeks only (a Friday the party is at
+ * a hotel) still counts as that weekday's hours: search engines take one week, and the calendar has the rest.
+ */
+export function openingHours(regular: RegularNight[]) {
+	const hours = new Map<string, string[]>();
+	const clock = (minutes: number) => `${String(Math.floor(minutes / 60) % 24).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
+	dayNames.forEach((name, weekday) => {
+		const slots = regular.filter((night) => night.weekday === weekday && night.venue === "studio").flatMap((night) => night.slots);
+		const starts = slots.flatMap((slot) => minutesOf(slot.start) ?? []);
+		if (!starts.length) return;
+		const opens = Math.min(...starts);
+		const ends = slots.flatMap((slot) => {
+			const end = minutesOf(slot.end);
+			return end === undefined ? [] : [end <= opens ? end + 24 * 60 : end];
+		});
+		if (!ends.length) return;
+		const key = `${clock(opens)}/${clock(Math.max(...ends))}`;
+		hours.set(key, [...(hours.get(key) ?? []), name]);
+	});
+	return [...hours].map(([key, days]) => {
+		const [opens, closes] = key.split("/");
+		return { "@type": "OpeningHoursSpecification", dayOfWeek: days, opens, closes };
+	});
+}
+
+/** What a usual night at the studio costs, from the cheapest way in to the dearest: "¥1500-¥3500". */
+export function priceRange(regular: RegularNight[]) {
+	const amounts = regular
+		.filter((night) => night.venue === "studio" && night.prices)
+		.flatMap((night) => tiers[night.prices as keyof typeof tiers].map((tier) => tier.amount));
+	return amounts.length ? `¥${Math.min(...amounts)}-¥${Math.max(...amounts)}` : undefined;
+}
+
+/**
+ * The studio as a local business: where it is, how to reach it and when it is open. `regular` is the weekly
+ * schedule from the dashboard; while that list is empty, the one in the code.
+ */
+export function studioData(lang: Lang, origin: string, regular: RegularNight[] = []) {
+	const nights = regular.length ? regular : startingRegularNights();
+	const hours = openingHours(nights);
+	const range = priceRange(nights);
 	return {
-		"@context": "https://schema.org",
 		// A kind of local business: a place people go out to, which the studio is on every night it opens.
 		"@type": "EntertainmentBusiness",
 		"@id": businessId(origin),
@@ -30,23 +79,24 @@ export function studioData(lang: Lang, origin: string) {
 		description: site.description[lang],
 		url: `${origin}${href("/", lang)}`,
 		image: `${origin}${sharePicture}`,
+		logo: `${origin}${logo}`,
 		telephone: site.phoneHref.replace("tel:", ""),
 		email: site.email,
 		foundingDate: String(site.established),
 		address: { "@type": "PostalAddress", ...postal[lang], postalCode: "550-0012", addressCountry: "JP" },
 		...(geo ? { geo: { "@type": "GeoCoordinates", latitude: Number(geo[1]), longitude: Number(geo[2]) } } : {}),
 		hasMap: site.mapUrl,
-		// No opening hours: they differ by night, and days without times are not a value search engines read.
-		// The schedule page has them.
+		...(hours.length ? { openingHoursSpecification: hours } : {}),
+		...(range ? { priceRange: range } : {}),
 		sameAs: [site.instagram.url, site.facebook.url, site.youtube.url],
 	};
 }
 
 /** Minutes after the start of the event's day: "20:30" is 1230, and "25:00" (1 am) is 1500. */
-const minutesOf = (time?: string) => {
+function minutesOf(time?: string) {
 	const match = time ? /^([01]\d|2\d):([0-5]\d)$/.exec(time) : null;
 	return match ? Number(match[1]) * 60 + Number(match[2]) : undefined;
-};
+}
 
 /**
  * When an event starts and ends, in minutes after the start of its day. It ends when its last time row
@@ -73,8 +123,8 @@ export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Ph
 			? event.date
 			: `${addDays(event.date, Math.floor(minutes / 1440))}T${two(Math.floor((minutes % 1440) / 60))}:${two(minutes % 60)}:00+09:00`;
 	return {
-		"@context": "https://schema.org",
 		"@type": "Event",
+		"@id": `${page}#event`,
 		name: t(event.title, lang),
 		description: t(event.summary, lang),
 		url: page,
@@ -83,11 +133,10 @@ export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Ph
 		eventStatus: "https://schema.org/EventScheduled",
 		eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
 		...(photo ? { image: new URL(photo.src, origin).href } : {}),
-		location: {
-			"@type": "Place",
-			name: t(venue.name, lang),
-			address: t(venue.address, lang),
-		},
+		// A night at the studio is at the studio the graph already describes; a hotel is named with its address.
+		location: venue.isHome
+			? { "@id": businessId(origin) }
+			: { "@type": "Place", name: t(venue.name, lang), address: t(venue.address, lang) },
 		organizer: event.organizer
 			? { "@type": "Organization", name: t(event.organizer, lang) }
 			: { "@id": businessId(origin) },
@@ -109,7 +158,6 @@ export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Ph
 /** Questions and answers, as the page shows them. */
 export function questionData(items: { question: string; answer: string }[]) {
 	return {
-		"@context": "https://schema.org",
 		"@type": "FAQPage",
 		mainEntity: items.map((item) => ({
 			"@type": "Question",
@@ -119,10 +167,26 @@ export function questionData(items: { question: string; answer: string }[]) {
 	};
 }
 
+/** A news post, written and published by the studio. */
+export function postData(post: { url: string; title: string; description?: string; image?: string; published?: string; modified?: string }, lang: Lang, origin: string) {
+	return {
+		"@type": "BlogPosting",
+		"@id": `${post.url}#article`,
+		headline: post.title,
+		...(post.description ? { description: post.description } : {}),
+		...(post.image ? { image: post.image } : {}),
+		url: post.url,
+		inLanguage: lang,
+		...(post.published ? { datePublished: post.published } : {}),
+		...(post.modified || post.published ? { dateModified: post.modified ?? post.published } : {}),
+		author: { "@id": businessId(origin) },
+		publisher: { "@id": businessId(origin) },
+	};
+}
+
 /** The way down to a page from the home page, as a search result shows it above the page's title. */
 export function crumbData(lang: Lang, origin: string, trail: { name: string; path: string }[]) {
 	return {
-		"@context": "https://schema.org",
 		"@type": "BreadcrumbList",
 		itemListElement: trail.map((crumb, index) => ({
 			"@type": "ListItem",
@@ -131,4 +195,52 @@ export function crumbData(lang: Lang, origin: string, trail: { name: string; pat
 			item: `${origin}${href(crumb.path, lang)}`,
 		})),
 	};
+}
+
+export interface GraphPage {
+	lang: Lang;
+	origin: string;
+	/** The page's own address, as its canonical link names it. Without one (the missing page) the graph has no page. */
+	url?: string;
+	name: string;
+	description?: string;
+	image?: string;
+	/** The way down to the page; empty on the home page. */
+	trail?: { name: string; path: string }[];
+	/** What the page is about: an event, a post, the questions. */
+	nodes?: object[];
+	regular?: RegularNight[];
+}
+
+/**
+ * Everything a page tells search engines, as one graph: the site, the studio, the page, its breadcrumb and
+ * what it is about. The questions are the page itself (a `FAQPage` is a kind of page); an event or a post
+ * names the page as the one written about it.
+ */
+export function pageGraph({ lang, origin, url, name, description, image, trail = [], nodes = [], regular }: GraphPage) {
+	const graph: object[] = [
+		{ "@type": "WebSite", "@id": websiteId(origin), name: site.name, url: `${origin}/`, inLanguage: ["ja", "en"], publisher: { "@id": businessId(origin) } },
+		studioData(lang, origin, regular),
+	];
+	if (url) {
+		const id = `${url}#webpage`;
+		const typed = nodes as { "@type"?: string }[];
+		const questions = typed.find((node) => node["@type"] === "FAQPage");
+		graph.push({
+			"@type": "WebPage",
+			...questions,
+			"@id": id,
+			url,
+			name,
+			...(description ? { description } : {}),
+			inLanguage: lang,
+			isPartOf: { "@id": websiteId(origin) },
+			about: { "@id": businessId(origin) },
+			...(image ? { primaryImageOfPage: { "@type": "ImageObject", url: image } } : {}),
+			...(trail.length ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
+		});
+		if (trail.length) graph.push({ ...crumbData(lang, origin, trail), "@id": `${url}#breadcrumb` });
+		for (const node of typed) if (node !== questions) graph.push({ ...node, mainEntityOfPage: { "@id": id } });
+	}
+	return { "@context": "https://schema.org", "@graph": graph };
 }

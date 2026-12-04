@@ -1,6 +1,6 @@
 ---
 import { isEditing } from "@/content/editing";
-import { getBranding, getEntryIds, getMarkDefs, getPendingEntries, getPhotoEntries } from "@/content/sync";
+import { getBranding, getEntryIds, getMarkDefs, getPendingEntries, getPhotoEntries, getRegularNights } from "@/content/sync";
 import { ClientRouter } from "astro:transitions";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
@@ -14,9 +14,9 @@ import { flyers, photos } from "@/data/photos";
 import { site } from "@/data/site";
 import type { Lang } from "@/data/types";
 import { viewTexts } from "@/data/view-texts";
-import { href } from "@/lib/format";
+import { href, plain, snippet } from "@/lib/format";
 import { originOf } from "@/lib/site-origin";
-import { crumbData, sharePicture, studioData } from "@/lib/structured-data";
+import { pageGraph, postData, sharePicture } from "@/lib/structured-data";
 import "../styles/global.css";
 import fontsHref from "../styles/fonts.css?url";
 import themeScript from "../lib/theme.js?raw";
@@ -55,8 +55,24 @@ const { lang, path, title, description, image, booking, noindex, jsonLd = [], ar
 const otherLang: Lang = lang === "ja" ? "en" : "ja";
 const origin = originOf(Astro.url);
 
-const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline[lang]}`;
-const metaDescription = description ?? site.description[lang];
+// A page's title in a search result and the browser's tab is its own text in the page's form, with the words
+// people search for. Emptied, or on a page without one (an event, a post), it is the page's title and the
+// studio's name. The home page's is the studio's name and the tagline.
+const searchTitles: Record<string, keyof typeof viewTexts> = {
+	"/schedule": "schedule",
+	"/lessons": "lessons",
+	"/events": "events",
+	"/venue-hire": "venueHire",
+	"/about": "about",
+	"/news": "news",
+	"/access": "access",
+	"/first-time": "firstTime",
+};
+const view = missing ? undefined : searchTitles[path];
+const searchTitle = view ? (viewTexts[view][lang] as { seoTitle?: string }).seoTitle : undefined;
+const fullTitle = (searchTitle && plain(searchTitle).trim()) || (title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline[lang]}`);
+// A search result prints about 155 letters: the description is the page's intro up to its last whole sentence.
+const metaDescription = snippet(description ?? site.description[lang], lang);
 const written = languages ?? { ja: href(path, "ja"), en: href(path, "en") };
 const canonical = `${origin}${written[lang] ?? written[otherLang] ?? href(path, lang)}`;
 // The language button always leads somewhere: a post in one language only is shown on both sites.
@@ -76,7 +92,25 @@ const trail =
 	missing || path === "/" || !title
 		? []
 		: [{ name: site.name, path: "/" }, ...lists.filter((list) => path.startsWith(list.under)), { name: title, path }];
-const structured = [studioData(lang, origin), ...(trail.length ? [crumbData(lang, origin, trail)] : []), ...jsonLd].map((data) => JSON.stringify(data).replace(/</g, "\\u003c"));
+// One graph for the page: the site, the studio, the page, its breadcrumb and what it is about, linked by id.
+const structured = JSON.stringify(
+	pageGraph({
+		lang,
+		origin,
+		url: missing ? undefined : canonical,
+		name: plain(title ?? site.name),
+		description: metaDescription,
+		image: ogImage,
+		trail,
+		regular: getRegularNights(),
+		nodes: [
+			...(article && !missing
+				? [postData({ url: canonical, title: plain(title ?? ""), description: metaDescription, image: ogImage, ...article }, lang, origin)]
+				: []),
+			...jsonLd,
+		],
+	}),
+).replace(/</g, "\\u003c");
 
 const contact: SiteContact = {
 	phone: site.phone,
@@ -102,11 +136,12 @@ const pageCtx = createPublicPageContext({
 	title: fullTitle,
 	pageTitle: title ?? site.name,
 	description: metaDescription,
-	canonical: missing ? undefined : canonical,
+	// No canonical and no site name for EmDash: with them it writes its own JSON-LD (a WebSite, or a BlogPosting
+	// whose publisher is an organisation no page describes). The graph above says both, linked to the studio, and
+	// the canonical link, `og:url` and `og:site_name` are written below.
 	image: ogImage,
 	...(article ? { articleMeta: { publishedTime: article.published, modifiedTime: article.modified, author: site.name } } : {}),
 	seo: { ogImage },
-	siteName: site.name,
 });
 const brand = getBranding();
 // A signed-in editor in edit mode gets the list of texts that can be changed by clicking them.
@@ -177,9 +212,12 @@ const marksJson = editing ? JSON.stringify(getMarkDefs(lang)).replace(/</g, "\\u
 		<meta property="og:locale" content={lang === "ja" ? "ja_JP" : "en_US"} />
 		<meta property="og:locale:alternate" content={lang === "ja" ? "en_US" : "ja_JP"} />
 		<EmDashHead page={pageCtx} />
+		{missing ? null : <link rel="canonical" href={canonical} />}
+		{missing ? null : <meta property="og:url" content={canonical} />}
+		<meta property="og:site_name" content={site.name} />
 		{ogSize ? <meta property="og:image:width" content={String(ogSize.width)} /> : null}
 		{ogSize ? <meta property="og:image:height" content={String(ogSize.height)} /> : null}
-		{structured.map((data) => <script is:inline type="application/ld+json" set:html={data} />)}
+		<script is:inline type="application/ld+json" set:html={structured} />
 		{/* A link swaps the page in place instead of loading it afresh. An editor in edit mode gets a freshly
 		    loaded page each time: the script that marks the editable texts runs once per load. */}
 		{editing ? null : <ClientRouter />}

@@ -1148,6 +1148,12 @@
 					}
 				},
 				{
+					"slug": "seo_title",
+					"label": "検索結果のタイトル / Title in search results",
+					"searchable": true,
+					"type": "string"
+				},
+				{
 					"slug": "hotel_note",
 					"label": "ホテルの夜のカレンダーの補足 / Hotel nights: note on the calendar",
 					"searchable": true,
@@ -1377,6 +1383,12 @@
 					"options": {
 						"rows": 4
 					}
+				},
+				{
+					"slug": "seo_title",
+					"label": "検索結果のタイトル / Title in search results",
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "group_title",
@@ -1614,6 +1626,12 @@
 					}
 				},
 				{
+					"slug": "seo_title",
+					"label": "検索結果のタイトル / Title in search results",
+					"searchable": true,
+					"type": "string"
+				},
+				{
 					"slug": "hotel_nights_title",
 					"label": "ホテルの夜の見出し / Hotel nights: heading",
 					"searchable": true,
@@ -1720,6 +1738,12 @@
 					"options": {
 						"rows": 5
 					}
+				},
+				{
+					"slug": "seo_title",
+					"label": "検索結果のタイトル / Title in search results",
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "enquire_checklist",
@@ -2096,6 +2120,12 @@
 					}
 				},
 				{
+					"slug": "seo_title",
+					"label": "検索結果のタイトル / Title in search results",
+					"searchable": true,
+					"type": "string"
+				},
+				{
 					"slug": "history",
 					"label": "ストーリーの本文 / Our story: text",
 					"searchable": true,
@@ -2220,6 +2250,12 @@
 					"options": {
 						"rows": 6
 					}
+				},
+				{
+					"slug": "seo_title",
+					"label": "検索結果のタイトル / Title in search results",
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "directions_title",
@@ -2396,6 +2432,12 @@
 					"options": {
 						"rows": 5
 					}
+				},
+				{
+					"slug": "seo_title",
+					"label": "検索結果のタイトル / Title in search results",
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "evening_title",
@@ -2641,6 +2683,12 @@
 				{
 					"slug": "other",
 					"label": "見つからないページの別の言語へのリンク / Page not found: link to the other language",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "seo_title",
+					"label": "ブログの検索結果のタイトル / Blog: title in search results",
 					"searchable": true,
 					"type": "string"
 				},
@@ -7131,6 +7179,7 @@
 				"data": {
 					"title": "スケジュール",
 					"lead": "今週と今月の営業日、時間、料金です。火曜から土曜の夜に営業し、月に2回の金曜日はホテルで踊ります。",
+					"seo_title": "サルサ・バチャータのスケジュール｜Vida Latina 大阪",
 					"hotel_note": "この日、阿波座のスタジオはお休みです。",
 					"calendar_title": "今週と今月",
 					"legend": "色はダンスの種類を表しています。",
@@ -7169,6 +7218,7 @@
 				"data": {
 					"title": "Schedule",
 					"lead": "What is on this week and this month, with times and prices. We are open Tuesday to Saturday evenings, and two Fridays a month the night moves to a hotel.",
+					"seo_title": "Salsa and bachata schedule in Osaka — Vida Latina",
 					"hotel_note": "The Awaza studio is closed tonight.",
 					"calendar_title": "This week and this month",
 					"legend": "The colours mark the dance styles.",
@@ -7208,6 +7258,7 @@
 				"data": {
 					"title": "レッスンと料金",
 					"intro": "レッスンの夜は毎回同じ流れです。1時間のレッスンのあと、同じフロアでパーティー。料金にはすべて1ドリンクが含まれます。",
+					"seo_title": "サルサ・バチャータ・ズークのレッスンと料金｜Vida Latina 大阪",
 					"group_title": "グループレッスン",
 					"group_intro": "水曜はズークとサルサまたはバチャータ、木曜と土曜はサルサかバチャータ、金曜はバチャータとサルサ。初心者の方も、予約なしでそのままお越しください。",
 					"private_title": "プライベートレッスン",
@@ -7301,6 +7352,7 @@
 				"data": {
 					"title": "Lessons and prices",
 					"intro": "Every class night has the same shape: a one-hour class, then a party on the same floor. Every price includes a drink.",
+					"seo_title": "Salsa, bachata and zouk lessons in Osaka — Vida Latina",
 					"group_title": "Group classes",
 					"group_intro": "Zouk and then salsa or bachata on Wednesdays, salsa or bachata on Thursdays and Saturdays, bachata and salsa on Fridays. Beginners are welcome, and you don't need to book: just come.",
 					"private_title": "Private lessons",
@@ -7395,6 +7447,7 @@
 				"data": {
 					"title": "イベント",
 					"intro": "ステージとグランドピアノのあるこの部屋は、ときどき小さな劇場やライブハウスになります。コンサート、ショー、持ち寄りパーティー、子ども向けの人形劇まで。予約が必要なイベントもあるので、各ページでご確認ください。",
+					"seo_title": "大阪のラテンイベント・サルサパーティー｜Vida Latina",
 					"hotel_nights_title": "ホテルでのラテンナイト",
 					"hotel_nights_intro": "月に2回の金曜日は、W大阪とモクシー大阪本町でレッスンとパーティーを開いています。どちらも初心者向けのレッスンから始まります。その日、阿波座のスタジオはお休みです。",
 					"special_title": "スペシャルイベント",
@@ -7416,6 +7469,7 @@
 				"data": {
 					"title": "Events",
 					"intro": "With a stage and a grand piano, the room becomes a small theatre or a live house on some nights: concerts, shows, potluck parties, even a children's puppet show. Some events need a booking, so check each one before you come.",
+					"seo_title": "Latin events and salsa parties in Osaka — Vida Latina",
 					"hotel_nights_title": "Hotel nights",
 					"hotel_nights_intro": "On two Fridays a month we teach and host the party at W Osaka and Moxy Osaka Honmachi. Both nights start with a beginner lesson. The Awaza studio is closed on those Fridays.",
 					"special_title": "Special Events",
@@ -7438,6 +7492,7 @@
 				"data": {
 					"title": "貸切・レンタル",
 					"lead": "阿波座のビル7階、80㎡のフロアと控室をまるごとお貸しします。照明、音響、グランドピアノ、ドラムセット、ダンス用の床と鏡張りの壁まで、すべて料金に含まれます。",
+					"seo_title": "大阪・阿波座のレンタルスペース・貸切会場｜Vida Latina",
 					"enquire_checklist": [
 						{
 							"text_ja": "希望の日付",
@@ -7613,6 +7668,7 @@
 				"data": {
 					"title": "Venue rental",
 					"lead": "Rent the whole 7th floor in Awaza: an 80 m² room and a dressing room. Lighting, sound, the grand piano, a drum kit, a sprung floor and a mirror wall are all included in the price.",
+					"seo_title": "Venue rental in Awaza, Osaka — Vida Latina",
 					"enquire_checklist": [
 						{
 							"text_ja": "希望の日付",
@@ -7789,6 +7845,7 @@
 				"data": {
 					"title": "Vida Latina について",
 					"lead": "レニーとミオは20年以上、ふたりでラテンダンスを教え、舞台に立ってきました。ブリスベンから大阪へ、そして阿波座の今の部屋へ。",
+					"seo_title": "Vida Latina について｜大阪・阿波座のラテンダンススタジオ＆バー",
 					"history": "レニーはチリのサンティアゴ出身、ミオは広島出身です。ふたりは2002年にオーストラリアのブリスベンで出会い、ペアで踊りはじめました。\n\n2005年にブリスベンでスタジオを開き、ダンサーを育てながら、ラテンダンスとアクロバットを組み合わせた舞台で各地をまわりました。\n\n2011年に日本へ移り、大阪・十三でスタジオを始めます。2015年7月30日、より広い阿波座の今の部屋へ。ここはスタジオであり、バーであり、小さな劇場とライブ会場でもあります。2026年10月には24周年を迎えました。",
 					"instructors_title": "インストラクター",
 					"instructors_name": "Lenny & Mio（レニー＆ミオ）",
@@ -7811,6 +7868,7 @@
 				"data": {
 					"title": "About Vida Latina",
 					"lead": "Lenny and Mio have taught and performed Latin dance together for more than twenty years, from Brisbane to Osaka and then to this room in Awaza.",
+					"seo_title": "About Vida Latina — Latin dance studio and bar in Osaka",
 					"history": "Lenny grew up in Santiago, Chile, and Mio in Hiroshima. They met in Brisbane, Australia, in 2002 and started dancing as a pair.\n\nIn 2005 they opened a studio in Brisbane, trained dancers, and toured stage shows that mixed Latin dance with acrobatics.\n\nIn 2011 they moved to Japan and opened in Juso, Osaka. On 30 July 2015 they moved to the larger room in Awaza where they are now. It is a studio, a bar, a small theatre and a live music venue in one. In October 2026 they celebrated 24 years.",
 					"instructors_title": "Instructors",
 					"instructors_name": "Lenny & Mio",
@@ -7834,6 +7892,7 @@
 				"data": {
 					"title": "アクセスとお問い合わせ",
 					"intro": "スタジオは阿波座駅のすぐ近く、ピオーニビルの7階です。営業は火曜から土曜の夜。ご質問はインスタグラムのDM、電話、メールでどうぞ。",
+					"seo_title": "アクセス・お問い合わせ｜Vida Latina（大阪・阿波座）",
 					"directions_title": "行き方",
 					"directions_steps": [
 						{
@@ -7880,6 +7939,7 @@
 				"data": {
 					"title": "Access and contact",
 					"intro": "The studio is a short walk from Awaza Station, on the 7th floor of the Peony Building. We are open Tuesday to Saturday evenings. For questions, message us on Instagram, call or email.",
+					"seo_title": "Access and contact — Vida Latina, Awaza, Osaka",
 					"directions_title": "Getting here",
 					"directions_steps": [
 						{
@@ -7927,6 +7987,7 @@
 				"data": {
 					"headline": "はじめてのラテンダンス",
 					"lead": "踊ったことがなくても、ひとりでも大丈夫です。レッスンの夜は予約不要。7階に上がって、レッスンを受けて、そのままパーティーで踊ってみてください。",
+					"seo_title": "はじめてのサルサ・ラテンダンス（初心者歓迎）｜Vida Latina 大阪",
 					"evening_title": "ある木曜日の夜",
 					"evening_steps": [
 						{
@@ -7977,6 +8038,7 @@
 				"data": {
 					"headline": "Your first time",
 					"lead": "You don't need any experience, and you don't need to bring anyone. Class nights need no booking: come up to the 7th floor, take the class, and stay for the party.",
+					"seo_title": "Your first salsa class in Osaka — Vida Latina",
 					"evening_title": "What an evening looks like",
 					"evening_steps": [
 						{
@@ -8026,7 +8088,7 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"tagline": "大阪・阿波座のラテンバー＆ダンススクール",
+					"tagline": "大阪・阿波座のサルサ・バチャータ教室＆ラテンバー",
 					"description": "サルサ、バチャータ、ズークのレッスンとパーティーを毎週開催。バー、小さな劇場、ライブ会場を兼ねたひとつの部屋です。初めての方もおひとりの方も歓迎します。",
 					"hours": "火曜〜土曜の夜に営業。日曜・月曜は定休日です(祝日は営業することがあります)。",
 					"title": "ページが見つかりません",
@@ -8035,6 +8097,7 @@
 					"schedule": "スケジュール",
 					"events": "イベント",
 					"other": "English home page",
+					"seo_title": "ブログ・お知らせ｜Vida Latina（大阪・阿波座）",
 					"title_2": "ブログ",
 					"lead_2": "イベントのご報告やお知らせ、初めての方へのご案内です。",
 					"empty": "まだ記事はありません。",
@@ -8066,7 +8129,7 @@
 				"translationOf": "page_site",
 				"status": "published",
 				"data": {
-					"tagline": "Latin bar and dance school in Awaza, Osaka",
+					"tagline": "Salsa & bachata classes and Latin bar in Osaka",
 					"description": "Weekly salsa, bachata and zouk classes with a party after each one, in a room that is also a bar, a small theatre and a live music venue. Beginners and people coming alone are welcome.",
 					"hours": "Open Tuesday to Saturday evenings. Closed Sunday and Monday, though some public holidays are open.",
 					"title": "Page not found",
@@ -8075,6 +8138,7 @@
 					"schedule": "Schedule",
 					"events": "Events",
 					"other": "日本語のホームページ",
+					"seo_title": "Blog and news — Vida Latina, Osaka",
 					"title_2": "Blog",
 					"lead_2": "Event reports, announcements, and a welcome for first-time visitors.",
 					"empty": "Nothing has been posted yet.",
