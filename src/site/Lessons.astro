@@ -1,6 +1,6 @@
 ---
 import { contactEdit, editOf, getRegularNights, shown } from "@/content/sync";
-import { scheduleRows } from "@/data/schedule";
+import { scheduleRows, startingRegularNights } from "@/data/schedule";
 import { viewTexts } from "@/data/view-texts";
 import { ZoomablePhoto } from "@/components/vl/content/PhotoViewer";
 import { PageHead } from "@/components/vl/events/PageHead";
@@ -26,7 +26,7 @@ import {
 import { site } from "@/data/site";
 import type { L10n, Lang } from "@/data/types";
 import Site from "@/layouts/Site.astro";
-import { href, t } from "@/lib/format";
+import { href, scheduleHref, t } from "@/lib/format";
 import { mockupOrder, nightCard } from "./night-cards";
 
 interface Props {
@@ -43,7 +43,9 @@ const contact = contactEdit(lang);
 
 // The line above the cards says every price includes a drink, so the tiers need not repeat it.
 const drinkOnly = "Includes one drink";
-const rows = shown(lang, mockupOrder(scheduleRows(groupPrices, getRegularNights())).map((row) =>
+// The cards' hours and weeks come from the weekly schedule: the dashboard's, or the one in code while it has none.
+const regular = getRegularNights();
+const rows = shown(lang, mockupOrder(scheduleRows(groupPrices, regular.length ? regular : startingRegularNights())).map((row) =>
 	nightCard(row, {
 		poster: row.id === "tuesday" ? getPhoto("tuesday-bar-time") : undefined,
 		tiers: row.tiers.map((tier) => (tier.note?.en === drinkOnly ? { ...tier, note: undefined } : tier)),
@@ -119,7 +121,7 @@ const section = "pt-10 pb-2";
 				<p class="m-0 mt-1" {...edit("noBookingBody")}>{text.noBookingBody}</p>
 			</div>
 			<div class="mt-4 flex flex-wrap gap-3">
-				{text.schedule && <a href={`${href("/schedule", lang)}?view=month`} class={button} {...edit("schedule")}>{text.schedule}</a>}
+				{text.schedule && <a href={scheduleHref(lang)} class={button} {...edit("schedule")}>{text.schedule}</a>}
 				{text.firstTime && <a href={href("/first-time", lang)} class={ghostButton} {...edit("firstTime")}>{text.firstTime}</a>}
 			</div>
 		</div>

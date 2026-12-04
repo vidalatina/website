@@ -21,15 +21,9 @@ export interface NavItem {
 	label: L10n;
 }
 
-export const secondaryNav: NavItem[] = [
-	{ path: "/schedule", label: { ja: "スケジュール", en: "Schedule" } },
-	{ path: "/about", label: { ja: "私たちについて", en: "About" } },
-	{ path: "/access", label: { ja: "アクセス", en: "Access" } },
-];
-
 /**
  * The row of buttons in the header, with the wording of Lenny's mockup. The footer repeats it, then adds the
- * schedule and the first-visit page, which have no button of their own.
+ * first-visit page, which has no button of its own.
  */
 export const siteMenu: NavItem[] = [
 	{ path: "/", label: { ja: "ホーム", en: "Home" } },

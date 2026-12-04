@@ -668,7 +668,6 @@
 					"validation": {
 						"options": [
 							"home",
-							"schedule",
 							"lessons",
 							"events",
 							"rental",
@@ -1085,8 +1084,8 @@
 					"type": "string"
 				},
 				{
-					"slug": "schedule_page",
-					"label": "スケジュールへのリンク / Link to Schedule",
+					"slug": "legend",
+					"label": "カレンダーの色の説明 / Calendar: colour key",
 					"searchable": true,
 					"type": "string"
 				},
@@ -1147,243 +1146,6 @@
 			]
 		},
 		{
-			"slug": "page_schedule",
-			"label": "Schedule",
-			"labelSingular": "Schedule",
-			"description": "このページの文章です。サイトのページ上で文章をクリックして書きかえることもできます。英語は右の Translations から EN を開きます。 / The texts of this page. You can also click a text on the site's page and type over it. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. A list (steps, bullets) is shared by both entries and holds both languages in each row. Do not add or remove entries.",
-			"icon": "file-text",
-			"group": "Pages",
-			"hidden": false,
-			"admin": {
-				"quickCreate": false
-			},
-			"urlPattern": "/{slug}",
-			"supports": [
-				"drafts",
-				"revisions",
-				"search"
-			],
-			"titleField": "title",
-			"sortOrder": 11,
-			"fields": [
-				{
-					"slug": "title",
-					"label": "ページタイトル / Page title",
-					"required": true,
-					"validation": {
-						"minLength": 1
-					},
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "lead",
-					"label": "ページのリード文 / Page intro",
-					"required": true,
-					"validation": {
-						"minLength": 1
-					},
-					"searchable": true,
-					"type": "text",
-					"options": {
-						"rows": 5
-					}
-				},
-				{
-					"slug": "seo_title",
-					"label": "検索結果のタイトル / Title in search results",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "hotel_note",
-					"label": "ホテルの夜のカレンダーの補足 / Hotel nights: note on the calendar",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "calendar_title",
-					"label": "カレンダーの見出し / Calendar: heading",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "legend",
-					"label": "カレンダーの色の説明 / Calendar: colour key",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "prices_title",
-					"label": "料金の見出し / Prices: heading",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "prices_lead",
-					"label": "料金のリード文 / Prices: intro",
-					"searchable": true,
-					"type": "text",
-					"options": {
-						"rows": 4
-					}
-				},
-				{
-					"slug": "events_title",
-					"label": "イベントの見出し / Events: heading",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "events_body",
-					"label": "イベントの本文 / Events: text",
-					"searchable": true,
-					"type": "text",
-					"options": {
-						"rows": 4
-					}
-				},
-				{
-					"slug": "events_link",
-					"label": "イベント一覧へのリンク / Link to Events",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "lessons_link",
-					"label": "レッスンへのリンク / Link to Lessons",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "prices_note",
-					"label": "料金の補足 / Prices: note",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "prices_caption",
-					"label": "料金表の名前(読み上げ用) / Prices: table name, read aloud",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "group_prices_tuesday_day",
-					"label": "火曜日の曜日名 / Tuesday: day name",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "group_prices_tuesday_title",
-					"label": "火曜日の見出し / Tuesday: heading",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "group_prices_tuesday_note",
-					"label": "火曜日の補足 / Tuesday: note",
-					"searchable": true,
-					"type": "text",
-					"options": {
-						"rows": 3
-					}
-				},
-				{
-					"slug": "group_prices_wednesday_day",
-					"label": "水曜日の曜日名 / Wednesday: day name",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "group_prices_wednesday_note",
-					"label": "水曜日の補足 / Wednesday: note",
-					"searchable": true,
-					"type": "text",
-					"options": {
-						"rows": 3
-					}
-				},
-				{
-					"slug": "group_prices_thursday_day",
-					"label": "木曜日の曜日名 / Thursday: day name",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "group_prices_thursday_note",
-					"label": "木曜日の補足 / Thursday: note",
-					"searchable": true,
-					"type": "text",
-					"options": {
-						"rows": 3
-					}
-				},
-				{
-					"slug": "group_prices_friday_day",
-					"label": "金曜日の曜日名 / Friday: day name",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "group_prices_friday_note",
-					"label": "金曜日の補足 / Friday: note",
-					"searchable": true,
-					"type": "text",
-					"options": {
-						"rows": 3
-					}
-				},
-				{
-					"slug": "group_prices_saturday_day",
-					"label": "土曜日の曜日名 / Saturday: day name",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "group_prices_saturday_note",
-					"label": "土曜日の補足 / Saturday: note",
-					"searchable": true,
-					"type": "text",
-					"options": {
-						"rows": 3
-					}
-				},
-				{
-					"slug": "group_prices_w_osaka_day",
-					"label": "W大阪の日程 / W Osaka: when",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "group_prices_w_osaka_title",
-					"label": "W大阪の見出し / W Osaka: heading",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "group_prices_w_osaka_note",
-					"label": "W大阪の補足 / W Osaka: note",
-					"searchable": true,
-					"type": "text",
-					"options": {
-						"rows": 3
-					}
-				},
-				{
-					"slug": "group_prices_moxy_day",
-					"label": "モクシーの日程 / Moxy: when",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "group_prices_moxy_title",
-					"label": "モクシーの見出し / Moxy: heading",
-					"searchable": true,
-					"type": "string"
-				}
-			]
-		},
-		{
 			"slug": "page_lessons",
 			"label": "Lessons",
 			"labelSingular": "Lessons",
@@ -1401,7 +1163,7 @@
 				"search"
 			],
 			"titleField": "title",
-			"sortOrder": 12,
+			"sortOrder": 11,
 			"fields": [
 				{
 					"slug": "title",
@@ -1556,6 +1318,81 @@
 					"type": "string"
 				},
 				{
+					"slug": "group_prices_tuesday_day",
+					"label": "火曜日の曜日名 / Tuesday: day name",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "group_prices_tuesday_title",
+					"label": "火曜日の見出し / Tuesday: heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "group_prices_tuesday_note",
+					"label": "火曜日の補足 / Tuesday: note",
+					"searchable": true,
+					"type": "text",
+					"options": {
+						"rows": 3
+					}
+				},
+				{
+					"slug": "group_prices_wednesday_day",
+					"label": "水曜日の曜日名 / Wednesday: day name",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "group_prices_thursday_day",
+					"label": "木曜日の曜日名 / Thursday: day name",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "group_prices_friday_day",
+					"label": "金曜日の曜日名 / Friday: day name",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "group_prices_saturday_day",
+					"label": "土曜日の曜日名 / Saturday: day name",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "group_prices_saturday_note",
+					"label": "土曜日の補足 / Saturday: note",
+					"searchable": true,
+					"type": "text",
+					"options": {
+						"rows": 3
+					}
+				},
+				{
+					"slug": "group_prices_w_osaka_title",
+					"label": "W大阪の見出し / W Osaka: heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "group_prices_w_osaka_note",
+					"label": "W大阪の補足 / W Osaka: note",
+					"searchable": true,
+					"type": "text",
+					"options": {
+						"rows": 3
+					}
+				},
+				{
+					"slug": "group_prices_moxy_title",
+					"label": "モクシーの見出し / Moxy: heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
 					"slug": "lesson_packs_pack_5_label",
 					"label": "5回パックの名前 / 5-lesson pack: name",
 					"searchable": true,
@@ -1666,7 +1503,7 @@
 				"search"
 			],
 			"titleField": "title",
-			"sortOrder": 13,
+			"sortOrder": 12,
 			"fields": [
 				{
 					"slug": "title",
@@ -1868,7 +1705,7 @@
 				"search"
 			],
 			"titleField": "title",
-			"sortOrder": 14,
+			"sortOrder": 13,
 			"fields": [
 				{
 					"slug": "title",
@@ -2238,7 +2075,7 @@
 				"search"
 			],
 			"titleField": "title",
-			"sortOrder": 15,
+			"sortOrder": 14,
 			"fields": [
 				{
 					"slug": "title",
@@ -2370,7 +2207,7 @@
 				"search"
 			],
 			"titleField": "title",
-			"sortOrder": 16,
+			"sortOrder": 15,
 			"fields": [
 				{
 					"slug": "title",
@@ -2570,7 +2407,7 @@
 				"search"
 			],
 			"titleField": "headline",
-			"sortOrder": 17,
+			"sortOrder": 16,
 			"fields": [
 				{
 					"slug": "headline",
@@ -2771,7 +2608,7 @@
 				"search"
 			],
 			"titleField": "tagline",
-			"sortOrder": 18,
+			"sortOrder": 17,
 			"fields": [
 				{
 					"slug": "tagline",
@@ -3000,6 +2837,12 @@
 				{
 					"slug": "header_tagline",
 					"label": "ヘッダーの店名の下の一行 / Header: line under the name",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "nights_hotel_note",
+					"label": "スケジュール: ホテルの夜の補足 / Schedule: hotel night note",
 					"searchable": true,
 					"type": "string"
 				},
@@ -4063,7 +3906,7 @@
 					"name": "入場(バータイム)",
 					"amount": 1500,
 					"note": "1ドリンク付き",
-					"page": "schedule",
+					"page": "lessons",
 					"place": "Bar time",
 					"key": "prices.tiers.barTime.entry"
 				}
@@ -4078,7 +3921,7 @@
 					"name": "Entry (bar time)",
 					"amount": 1500,
 					"note": "Includes one drink",
-					"page": "schedule",
+					"page": "lessons",
 					"place": "Bar time",
 					"key": "prices.tiers.barTime.entry"
 				}
@@ -4092,7 +3935,7 @@
 					"name": "2レッスン+パーティー",
 					"amount": 3500,
 					"note": "1ドリンク付き",
-					"page": "schedule",
+					"page": "lessons",
 					"place": "Nights with two classes",
 					"key": "prices.tiers.twoClasses.two-classes"
 				}
@@ -4107,7 +3950,7 @@
 					"name": "Two classes and party",
 					"amount": 3500,
 					"note": "Includes one drink",
-					"page": "schedule",
+					"page": "lessons",
 					"place": "Nights with two classes",
 					"key": "prices.tiers.twoClasses.two-classes"
 				}
@@ -4121,7 +3964,7 @@
 					"name": "1レッスン+パーティー",
 					"amount": 3000,
 					"note": "1ドリンク付き",
-					"page": "schedule",
+					"page": "lessons",
 					"place": "Nights with two classes",
 					"key": "prices.tiers.twoClasses.one-class"
 				}
@@ -4136,7 +3979,7 @@
 					"name": "One class and party",
 					"amount": 3000,
 					"note": "Includes one drink",
-					"page": "schedule",
+					"page": "lessons",
 					"place": "Nights with two classes",
 					"key": "prices.tiers.twoClasses.one-class"
 				}
@@ -4150,7 +3993,7 @@
 					"name": "パーティーのみ",
 					"amount": 2000,
 					"note": "1ドリンク付き",
-					"page": "schedule",
+					"page": "lessons",
 					"place": "Nights with two classes",
 					"key": "prices.tiers.twoClasses.party"
 				}
@@ -4165,7 +4008,7 @@
 					"name": "Party only",
 					"amount": 2000,
 					"note": "Includes one drink",
-					"page": "schedule",
+					"page": "lessons",
 					"place": "Nights with two classes",
 					"key": "prices.tiers.twoClasses.party"
 				}
@@ -4179,7 +4022,7 @@
 					"name": "レッスン+パーティー",
 					"amount": 3000,
 					"note": "1ドリンク付き",
-					"page": "schedule",
+					"page": "lessons",
 					"place": "Nights with one class",
 					"key": "prices.tiers.oneClass.class-party"
 				}
@@ -4194,7 +4037,7 @@
 					"name": "Class and party",
 					"amount": 3000,
 					"note": "Includes one drink",
-					"page": "schedule",
+					"page": "lessons",
 					"place": "Nights with one class",
 					"key": "prices.tiers.oneClass.class-party"
 				}
@@ -4208,7 +4051,7 @@
 					"name": "パーティーのみ",
 					"amount": 2000,
 					"note": "1ドリンク付き",
-					"page": "schedule",
+					"page": "lessons",
 					"place": "Nights with one class",
 					"key": "prices.tiers.oneClass.party"
 				}
@@ -4223,7 +4066,7 @@
 					"name": "Party only",
 					"amount": 2000,
 					"note": "Includes one drink",
-					"page": "schedule",
+					"page": "lessons",
 					"place": "Nights with one class",
 					"key": "prices.tiers.oneClass.party"
 				}
@@ -4237,7 +4080,7 @@
 					"name": "一般",
 					"amount": 3000,
 					"note": "レッスン、パーティー、1ドリンク、税・サービス料15%込み",
-					"page": "schedule",
+					"page": "lessons",
 					"place": "W Osaka night",
 					"key": "prices.tiers.wOsaka.general"
 				}
@@ -4252,7 +4095,7 @@
 					"name": "General",
 					"amount": 3000,
 					"note": "Lesson, party and one drink, with tax and the 15% service charge",
-					"page": "schedule",
+					"page": "lessons",
 					"place": "W Osaka night",
 					"key": "prices.tiers.wOsaka.general"
 				}
@@ -4266,7 +4109,7 @@
 					"name": "ソファ席",
 					"amount": 4000,
 					"note": "レッスン、パーティー、1ドリンク、税・サービス料15%込み",
-					"page": "schedule",
+					"page": "lessons",
 					"place": "W Osaka night",
 					"key": "prices.tiers.wOsaka.sofa"
 				}
@@ -4281,7 +4124,7 @@
 					"name": "Seat in the sofa area",
 					"amount": 4000,
 					"note": "Lesson, party and one drink, with tax and the 15% service charge",
-					"page": "schedule",
+					"page": "lessons",
 					"place": "W Osaka night",
 					"key": "prices.tiers.wOsaka.sofa"
 				}
@@ -4295,7 +4138,7 @@
 					"name": "レッスン+パーティー",
 					"amount": 2500,
 					"note": "1ドリンク付き。お食事は別料金でご注文いただけます。",
-					"page": "schedule",
+					"page": "lessons",
 					"place": "Moxy night",
 					"key": "prices.tiers.moxy.general"
 				}
@@ -4310,7 +4153,7 @@
 					"name": "Lesson and party",
 					"amount": 2500,
 					"note": "Includes one drink. Food is available at extra cost.",
-					"page": "schedule",
+					"page": "lessons",
 					"place": "Moxy night",
 					"key": "prices.tiers.moxy.general"
 				}
@@ -7227,7 +7070,7 @@
 					"moxy_body": "ミオによる初心者向けのサルサとバチャータ、そのあとDJ Mioのパーティー。",
 					"hotel_hours": "19:00–23:00",
 					"schedule_title": "今月のスケジュール",
-					"schedule_page": "スケジュールのページを見る",
+					"legend": "色はダンスの種類を表しています。",
 					"lessons_title": "レッスン＆パーティー",
 					"lessons_link": "レッスン案内を見る",
 					"hotels_title": "ホテルイベント",
@@ -7290,7 +7133,7 @@
 					"moxy_body": "Beginner salsa and bachata with Mio, then a party with DJ Mio.",
 					"hotel_hours": "19:00–23:00",
 					"schedule_title": "Monthly Schedule",
-					"schedule_page": "Open the full schedule",
+					"legend": "The colours mark the dance styles.",
 					"lessons_title": "Lessons & Party",
 					"lessons_link": "See lessons",
 					"hotels_title": "Hotel Nights",
@@ -7411,6 +7254,17 @@
 					"caption": "グループレッスンとパーティーの料金",
 					"hotel_note": "月に2回の金曜日は、ホテルで初心者向けのレッスンとパーティー。",
 					"hotel_caption": "ホテルでのレッスンとパーティーの料金",
+					"group_prices_tuesday_day": "火曜日",
+					"group_prices_tuesday_title": "バータイム&ラテンダンス・ソーシャル",
+					"group_prices_tuesday_note": "レッスンはありません。予約不要です。",
+					"group_prices_wednesday_day": "水曜日",
+					"group_prices_thursday_day": "木曜日",
+					"group_prices_friday_day": "金曜日(スタジオ)",
+					"group_prices_saturday_day": "土曜日",
+					"group_prices_saturday_note": "特別イベントになる土曜日もあります。",
+					"group_prices_w_osaka_title": "W大阪 サルサ&ラテンダンスナイト",
+					"group_prices_w_osaka_note": "通常は第1金曜日ですが、ホテルの都合で変わる月があります。",
+					"group_prices_moxy_title": "モクシー ラテンダンスパーティー",
 					"lesson_packs_pack_5_label": "5回パック",
 					"lesson_packs_pack_5_validity": "有効期限6か月",
 					"lesson_packs_pack_5_saving": "5%オフ",
@@ -7509,6 +7363,17 @@
 					"caption": "Group class and party prices",
 					"hotel_note": "Two Fridays a month, a beginner lesson and party at a hotel.",
 					"hotel_caption": "Hotel night prices",
+					"group_prices_tuesday_day": "Tuesday",
+					"group_prices_tuesday_title": "Bar time and social dancing",
+					"group_prices_tuesday_note": "No class. No booking needed.",
+					"group_prices_wednesday_day": "Wednesday",
+					"group_prices_thursday_day": "Thursday",
+					"group_prices_friday_day": "Friday at the studio",
+					"group_prices_saturday_day": "Saturday",
+					"group_prices_saturday_note": "Some Saturdays are special events instead.",
+					"group_prices_w_osaka_title": "W Osaka Salsa & Latin Dance Night",
+					"group_prices_w_osaka_note": "Usually the 1st Friday, though the hotel sometimes moves it.",
+					"group_prices_moxy_title": "Moxy Latin Dance Party",
 					"lesson_packs_pack_5_label": "5 lessons",
 					"lesson_packs_pack_5_validity": "Valid for 6 months",
 					"lesson_packs_pack_5_saving": "5% off",
@@ -8260,6 +8125,7 @@
 					"showing_search": "「{filter}」の検索結果",
 					"no_match": "該当する記事はありません。",
 					"header_tagline": "ラテンバー＆ダンススクール",
+					"nights_hotel_note": "この日、阿波座のスタジオはお休みです。",
 					"nights_closed_tonight": "今夜はお休みです",
 					"nights_closed_on_day": "この日はお休みです",
 					"nights_private_tonight": "今夜は貸切です",
@@ -8313,6 +8179,7 @@
 					"showing_search": "Results for “{filter}”",
 					"no_match": "No posts match.",
 					"header_tagline": "Latin Bar & Dance School",
+					"nights_hotel_note": "The Awaza studio is closed tonight.",
 					"nights_closed_tonight": "Closed tonight",
 					"nights_closed_on_day": "Closed on this day",
 					"nights_private_tonight": "Private event tonight",

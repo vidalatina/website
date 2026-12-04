@@ -2,7 +2,7 @@
 import { editOf } from "@/content/sync";
 import { viewTexts } from "@/data/view-texts";
 import type { Lang } from "@/data/types";
-import { href } from "@/lib/format";
+import { href, scheduleHref } from "@/lib/format";
 import Site from "@/layouts/Site.astro";
 
 interface Props {
@@ -18,7 +18,7 @@ const str = viewTexts.notFound[lang];
 const edit = (name: keyof typeof str) => editOf(lang, str, name);
 
 const links = [
-	{ label: str.schedule, href: h("/schedule"), edit: edit("schedule") },
+	{ label: str.schedule, href: scheduleHref(lang), edit: edit("schedule") },
 	{ label: str.events, href: h("/events"), edit: edit("events") },
 ];
 ---

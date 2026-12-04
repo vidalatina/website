@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { findEvent, startingEvents } from "@/data/events";
 import { groupPrices } from "@/data/prices";
-import { createSchedule, scheduleRows, startingRegularNights } from "@/data/schedule";
+import { createSchedule, monthlyDay, scheduleRows, startingRegularNights, weeksOf } from "@/data/schedule";
 import type { Night } from "@/data/types";
 
 const { getMonth, getNight, getNights } = createSchedule(startingEvents);
@@ -248,24 +248,44 @@ describe("outside November and December 2026", () => {
 		expect(night("2027-01-08").slots).toEqual(night("2027-01-01").slots);
 	});
 
-	test("the price tables take their times from the weekly schedule", () => {
+	test("the class nights take their hours, weeks and days from the weekly schedule", () => {
 		const regular = startingRegularNights();
 		const rows = Object.fromEntries(scheduleRows(groupPrices, regular).map((row) => [row.id, row]));
-		expect(rows.tuesday?.times).toEqual({ ja: "19:00〜23:00", en: "19:00 to 23:00" });
-		// Wednesday's second class alternates by week, so both are named.
-		expect(rows.wednesday?.times.en).toBe("19:00 Zouk, 20:00 Salsa On1 or Bachata, 21:00 to 23:00 Party");
-		expect(rows.wednesday?.times.ja).toBe("19:00 ズーク/20:00 サルサ(On1)またはバチャータ/21:00〜23:00 パーティー");
+		// Each hour has its own end, so the rows line up.
+		expect(rows.tuesday?.hours).toEqual([{ start: "19:00", end: "23:00", label: expect.any(Object) }]);
+		expect(rows.thursday?.hours?.map(({ start, end }) => [start, end])).toEqual([
+			["19:30", "20:30"],
+			["20:30", "23:00"],
+		]);
+		// Which weeks have which class, named from the nights' weeks.
+		expect(rows.thursday?.lines).toEqual([
+			{ ja: "サルサ(On1)（第1・第3・第5週）", en: "Salsa On1 (1st, 3rd and 5th weeks)" },
+			{ ja: "バチャータ（第2・第4週）", en: "Bachata (2nd and 4th weeks)" },
+		]);
+		expect(rows.wednesday?.lines?.map((line) => line.en)).toEqual([
+			"Zouk + Salsa On1 (1st, 3rd and 5th weeks)",
+			"Zouk + Bachata (2nd and 4th weeks)",
+		]);
 		expect(rows.wednesday?.styles).toEqual(expect.arrayContaining(["zouk", "salsa", "bachata"]));
-		expect(rows.moxy?.times.en).toContain("19:30 Beginner bachata");
+		// A hotel night's day is its week of the month.
+		expect(rows["w-osaka"]?.day).toEqual({ ja: "毎月第1金曜日", en: "1st Friday of the month" });
+		expect(rows.moxy?.day.en).toBe("3rd Friday of the month");
+		expect(rows.moxy?.hours?.[1]?.label.en).toBe("Beginner bachata");
 		expect(rows.friday?.tiers).toBe(groupPrices.find((row) => row.id === "friday")?.tiers);
 
 		// A changed class time shows in the table.
 		const later = regular.map((night) =>
 			night.weekday === 4 ? { ...night, slots: night.slots.map((slot) => (slot.kind === "lesson" ? { ...slot, start: "19:45" } : slot)) } : night,
 		);
-		expect(scheduleRows(groupPrices, later).find((row) => row.id === "thursday")?.times.en).toMatch(/^19:45 /);
+		expect(scheduleRows(groupPrices, later).find((row) => row.id === "thursday")?.hours?.[0]?.start).toBe("19:45");
 		// With no weekly schedule in the dashboard, the rows are the ones in the code.
 		expect(scheduleRows(groupPrices, [])).toEqual(groupPrices);
+	});
+
+	test("weeks and monthly days are worded in both languages", () => {
+		expect(weeksOf([2, 4])).toEqual({ ja: "第2・第4週", en: "2nd and 4th weeks" });
+		expect(weeksOf([1])).toEqual({ ja: "第1週", en: "1st week" });
+		expect(monthlyDay(5, [3])).toEqual({ ja: "毎月第3金曜日", en: "3rd Friday of the month" });
 	});
 
 	test("getNights and getMonth return consecutive days", () => {
