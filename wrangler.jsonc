@@ -53,8 +53,15 @@
 	"durable_objects": {
 		"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
 	},
+	// Workers Cache stores the pages `Site` renders (`cacheCloudflare()` in astro.config.mjs) and nothing else:
+	// the default entrypoint is a gateway that takes the tracking parameters off before asking `Site` for a
+	// page, so they are not in the store's key (see src/worker.ts). Off at the top, so no other entrypoint
+	// gets a store (Astro's adapter would turn it on for the whole Worker otherwise).
+	"cache": { "enabled": false },
 	"exports": {
 		"EmDashRoom": { "type": "durable-object", "storage": "sqlite" },
+		"default": { "type": "worker", "cache": { "enabled": false } },
+		"Site": { "type": "worker", "cache": { "enabled": true } },
 	},
 	// Sandboxed plugins require Worker Loader, available on Workers paid plans. Uncomment to enable:
 	// "worker_loaders": [{ "binding": "LOADER" }],
