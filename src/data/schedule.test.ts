@@ -83,7 +83,6 @@ describe("November and December 2026", () => {
 	test("Saturday classes and events", () => {
 		expect(lessonStyles(getNight("2026-11-07"))).toEqual(["bachata"]);
 		expect(lessonStyles(getNight("2026-11-14"))).toEqual(["salsa"]);
-		expect(getNight("2026-11-14").note?.en).toContain("11:00 to 17:00");
 		expect(lessonStyles(getNight("2026-11-28"))).toEqual(["salsa"]);
 		expect(lessonStyles(getNight("2026-12-05"))).toEqual(["bachata"]);
 		expect(lessonStyles(getNight("2026-12-12"))).toEqual(["salsa"]);
@@ -104,7 +103,7 @@ describe("November and December 2026", () => {
 	});
 
 	test("Fridays", () => {
-		for (const date of ["2026-11-13", "2026-12-04", "2026-12-25"]) {
+		for (const date of ["2026-11-13", "2026-12-25"]) {
 			const night = getNight(date);
 			expect(night.venue, date).toBe("studio");
 			expect(lessonAt(night, "19:00")).toBe("bachata");
@@ -112,19 +111,16 @@ describe("November and December 2026", () => {
 			expect(night.slots.at(-1)).toMatchObject({ start: "21:00", end: "24:00" });
 		}
 		expect(getNight("2026-11-06")).toMatchObject({ venue: "w-osaka", booking: "recommended" });
-		expect(getNight("2026-11-06").title.en).toContain("Vol.21");
 		expect(getNight("2026-11-20")).toMatchObject({ venue: "moxy-honmachi" });
-		expect(getNight("2026-11-20").title.en).toContain("Vol.6");
+		// A hotel night moved to another Friday is a calendar change or an event from the dashboard; the code
+		// keeps no dated exceptions, so the first Friday of December 2026 follows the weekly pattern here.
+		expect(getNight("2026-12-04")).toMatchObject({ venue: "w-osaka" });
 		expect(getNight("2026-11-27").eventSlug).toBe("gabriel-palatchi-solo-piano");
 		expect(getNight("2026-12-11")).toMatchObject({ venue: "w-osaka", eventSlug: "w-osaka-latin-night-vol-22" });
 		expect(getNight("2026-12-18")).toMatchObject({ venue: "moxy-honmachi", eventSlug: "moxy-latin-dance-party-vol-7" });
 	});
 
-	test("holidays and other overrides", () => {
-		const openStage = getNight("2026-11-03");
-		expect(openStage.slots.map((s) => s.start)).toEqual(["15:00", "19:00"]);
-		expect(openStage.title.en).toContain("Open Stage Vol.3");
-
+	test("holidays and events", () => {
 		const potluck = getNight("2026-11-21");
 		expect(potluck.eventSlug).toBe("latin-potluck-party-2026-11");
 		expect(potluck.slots.map((s) => s.start)).toEqual(["19:00", "19:30", "20:00"]);
@@ -142,7 +138,7 @@ describe("November and December 2026", () => {
 
 	test("regular class nights are walk-in", () => {
 		for (const night of allDays) {
-			if (night.status === "open" && !night.eventSlug && night.venue === "studio" && night.date !== "2026-11-03") {
+			if (night.status === "open" && !night.eventSlug && night.venue === "studio") {
 				expect(night.booking, night.date).toBe("walk-in");
 			}
 		}
@@ -212,7 +208,7 @@ describe("outside November and December 2026", () => {
 			[6, "24"],
 		]);
 		const fromDashboard = createSchedule(startingEvents, [], regular);
-		// The whole of 2027: no event and no dated exception in it.
+		// The whole of 2027: no event in it.
 		for (const night of getNights("2027-01-01", 365)) {
 			expect(fromDashboard.getNight(night.date), night.date).toEqual(night);
 		}

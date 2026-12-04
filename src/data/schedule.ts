@@ -231,62 +231,6 @@ const patternNight = (date: string): Night => {
 	}
 };
 
-/* Dated exceptions, as printed on the studio's November and December 2026 calendars */
-
-const overrides: Record<string, (date: string) => Night> = {
-	"2026-11-03": (date) => ({
-		...base(date),
-		status: "open",
-		title: { ja: "オープンステージ Vol.3、夜はバータイム", en: "Open Stage Vol.3, then bar time" },
-		styles: ["show", "social"],
-		slots: [
-			{ start: "15:00", label: { ja: "オープンステージ Vol.3", en: "Open Stage Vol.3" }, kind: "show", style: "show" },
-			{
-				start: "19:00",
-				end: "23:00",
-				label: { ja: "バータイム&ソーシャルダンス", en: "Bar time and social dancing" },
-				kind: "party",
-				style: "social",
-			},
-		],
-		prices: [
-			{
-				id: "audience",
-				label: { ja: "オープンステージ観覧", en: "Open Stage audience" },
-				amount: 3000,
-				note: { ja: "別途ドリンク500円・要予約", en: "Plus a ¥500 drink, booking essential" },
-			},
-			{
-				id: "performer",
-				label: { ja: "オープンステージ出演", en: "Open Stage performer" },
-				amount: 3500,
-				note: {
-					ja: "チャージと1ドリンク込み。2曲目は追加1,500円。",
-					en: "Cover and one drink. A second piece is ¥1,500 more.",
-				},
-			},
-			...tiers.barTime,
-		] satisfies PriceTier[],
-		booking: "required",
-		note: {
-			ja: "文化の日の祝日。オープンステージは要予約、19:00からのバータイムは予約不要です。",
-			en: "Culture Day holiday. Book for the Open Stage; bar time from 19:00 needs no booking.",
-		},
-	}),
-	"2026-11-06": (date) => wOsaka(date, 21),
-	"2026-11-14": (date) =>
-		saturday(date, "salsa", {
-			ja: "11:00〜17:00はプライベートイベントのため貸切です。夜のレッスンとパーティーは通常どおり開催します。",
-			en: "The studio is booked for a private event from 11:00 to 17:00. The evening class and party run as usual.",
-		}),
-	"2026-11-20": (date) => moxy(date, 6),
-	"2026-12-04": (date) =>
-		fridayStudio(date, {
-			ja: "今月のW大阪は12月11日です。この日はスタジオで通常どおり開催します。",
-			en: "W Osaka moves to 11 December this month, so the studio is open tonight.",
-		}),
-};
-
 /* The weekly schedule as the dashboard holds it */
 
 const priceGroups = ["barTime", "twoClasses", "oneClass", "wOsaka", "moxy"] as const;
@@ -516,7 +460,6 @@ export const createSchedule = (
 	for (const event of events) if (!byDate.has(event.date)) byDate.set(event.date, event);
 	const byChange = new Map(changes.map((change) => [change.date, change]));
 	const usual = (date: string): Night => {
-		if (overrides[date]) return overrides[date](date);
 		if (!regular.length) return patternNight(date);
 		const night = regularFor(regular, date);
 		return night ? fromRegular(night, date) : closed(date);
