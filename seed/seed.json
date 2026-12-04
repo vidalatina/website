@@ -482,7 +482,7 @@
 			"slug": "calendar_changes",
 			"label": "Calendar changes",
 			"labelSingular": "Calendar change",
-			"description": "いつもと違う日を登録します。closed = お休み、private = 貸切、usual = いつもどおり(お知らせだけ表示)、studio = ホテルの金曜日をスタジオで開催、w-osaka / moxy = その日をホテルで開催。英語は右の Translations から EN を開き、それぞれ公開します。日英共通の項目は、公開すると英語にも写ります。 / One-off changes to a date. closed = closed, private = private booking, usual = the usual night with a note, studio = a studio night on a hotel Friday, w-osaka / moxy = a hotel night on that date. For English, open EN under Translations on the right, and publish each. Values both languages share are copied to the other language on publish. A change with no English shows its Japanese note on the English pages.",
+			"description": "いつもと違う日を登録します。closed = お休み、private = 貸切、bar-time = いつもの夜のかわりにバータイム(時刻がいつもと違うときは開始・終了に入力)、usual = いつもどおり(お知らせだけ表示)、studio = ホテルの金曜日をスタジオで開催、w-osaka / moxy = その日をホテルで開催。英語は右の Translations から EN を開き、それぞれ公開します。日英共通の項目は、公開すると英語にも写ります。 / One-off changes to a date. closed = closed, private = private booking, bar-time = bar time instead of the usual night (fill in Start and End when its hours are not the usual ones), usual = the usual night with a note, studio = a studio night on a hotel Friday, w-osaka / moxy = a hotel night on that date. For English, open EN under Translations on the right, and publish each. Values both languages share are copied to the other language on publish. A change with no English shows its Japanese note on the English pages.",
 			"icon": "calendar-x",
 			"supports": [
 				"drafts",
@@ -523,6 +523,7 @@
 						"options": [
 							"closed",
 							"private",
+							"bar-time",
 							"usual",
 							"studio",
 							"w-osaka",
@@ -538,6 +539,18 @@
 					"validation": {
 						"min": 1
 					}
+				},
+				{
+					"slug": "start",
+					"label": "バータイムの開始(例:21:00) / Bar time starts (e.g. 21:00)",
+					"type": "string",
+					"translatable": false
+				},
+				{
+					"slug": "end",
+					"label": "バータイムの終了(例:24:00) / Bar time ends (e.g. 24:00)",
+					"type": "string",
+					"translatable": false
 				}
 			]
 		},

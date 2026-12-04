@@ -90,10 +90,11 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 			{
 				id: "changes",
 				title: "いつもと違う日を登録する",
-				lead: "臨時休業、貸切、ホテル開催日の移動などは Calendar changes に登録します。",
+				lead: "臨時休業、貸切、バータイムだけの日、ホテル開催日の移動などは Calendar changes に登録します。",
 				steps: [
 					"「Add New」を押し、日付と「What changes」を選びます。",
-					"closed = お休み、private = 貸切、usual = いつもどおり(お知らせだけ表示)、studio = ホテルの金曜日をスタジオで開催、w-osaka / moxy = その日をホテルで開催。",
+					"closed = お休み、private = 貸切、bar-time = いつもの夜のかわりにバータイム、usual = いつもどおり(お知らせだけ表示)、studio = ホテルの金曜日をスタジオで開催、w-osaka / moxy = その日をホテルで開催。",
+					"bar-time で時刻がいつもと違うときは、開始と終了を 21:00、24:00 の形で入力します。空欄なら火曜日のバータイムと同じ時刻です。",
 					"カレンダーに表示するお知らせを日本語で書いて公開します。",
 					"英語は、右側の「Translations」で EN の「Translate」を押し、お知らせを英語に書きかえて公開します。英語がないときは、英語のページにも日本語のお知らせが出ます。",
 				],
@@ -258,10 +259,11 @@ const guide: Record<Lang, { title: string; lead: string; dashboard: string; sect
 			{
 				id: "changes",
 				title: "Mark a day that is different",
-				lead: "A day off, a private booking or a hotel night on another date goes under Calendar changes.",
+				lead: "A day off, a private booking, a night of bar time only or a hotel night on another date goes under Calendar changes.",
 				steps: [
 					"Press Add New, then pick the date and What changes.",
-					"closed = closed, private = private booking, usual = the usual night with a note, studio = a studio night on a hotel Friday, w-osaka / moxy = a hotel night on that date.",
+					"closed = closed, private = private booking, bar-time = bar time instead of the usual night, usual = the usual night with a note, studio = a studio night on a hotel Friday, w-osaka / moxy = a hotel night on that date.",
+					"For bar-time at other hours than usual, fill in Start and End as 21:00 and 24:00. Left empty, the hours are those of Tuesday's bar time.",
 					"Write the note the calendar should show in Japanese, and publish.",
 					"For English, press Translate next to EN under Translations on the right, rewrite the note in English and publish. Without it, the English pages show the Japanese note.",
 				],

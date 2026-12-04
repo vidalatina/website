@@ -228,6 +228,22 @@ describe("outside November and December 2026", () => {
 		expect(night("2027-01-06").status).toBe("closed");
 	});
 
+	test("a bar-time change opens the date for bar time, at the hours it gives", () => {
+		const note = { ja: "貸切のため、バータイムのみ", en: "Bar time only tonight" };
+		const changes = [
+			{ date: "2026-12-12", kind: "bar-time" as const, note, start: "21:00", end: "24:00" },
+			{ date: "2027-01-09", kind: "bar-time" as const },
+		];
+		for (const regular of [[], startingRegularNights()]) {
+			const { getNight: night } = createSchedule([], changes, regular);
+			const tuesday = night("2026-12-08");
+			expect(night("2026-12-12")).toMatchObject({ status: "open", title: tuesday.title, prices: tuesday.prices, note });
+			expect(night("2026-12-12").slots).toEqual([{ ...tuesday.slots[0], start: "21:00", end: "24:00" }]);
+			// Without hours, it keeps Tuesday's, and Tuesday's note.
+			expect(night("2027-01-09")).toMatchObject({ status: "open", slots: tuesday.slots, note: tuesday.note });
+		}
+	});
+
 	test("a hotel night moved by a calendar change takes its times from the weekly schedule", () => {
 		const regular = startingRegularNights();
 		const { getNight: night } = createSchedule([], [{ date: "2027-01-08", kind: "w-osaka", volume: 23 }], regular);
