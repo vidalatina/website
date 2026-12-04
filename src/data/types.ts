@@ -77,6 +77,8 @@ export interface VLEvent {
 	slug: string;
 	/** Other slugs that lead to this event, when a translation has its own. */
 	aliases?: string[];
+	/** Its dashboard entry in each language that has one of its own: what edit mode saves a text into. */
+	entries?: Partial<Record<Lang, string>>;
 	title: L10n;
 	/** ISO date, Osaka time. */
 	date: string;

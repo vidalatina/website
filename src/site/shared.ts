@@ -29,7 +29,6 @@ export const refreshContact = () => {
 	Object.assign(ticketContact, buildTicketContact());
 };
 
-
 export const venueList: Venue[] = Object.values(venues);
 
 export const eventHref = (lang: Lang) => (slug: string) => href(`/events/${slug}`, lang);

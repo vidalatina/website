@@ -1,7 +1,7 @@
 import { env } from "cloudflare:workers";
 import { createEditable, getSiteSettings } from "emdash";
 import { applyContent, applySocial, registry, type SavedContent, type SavedText } from "@/content/registry";
-import { addEvents, createEdits, type Edits, ownEntryIds, targetIn, withEdits } from "@/content/edits";
+import { addEvents, createEdits, type Edits, targetIn, withEdits } from "@/content/edits";
 import { byKey, eachEntry, eachLanguage, oneRowEach, sharedOf, translated } from "@/content/translated";
 import { faq, type FaqGroup, type FaqItem } from "@/data/faq";
 import { type CalendarChange, changeKinds, priceGroupNames, type RegularNight, weekdays } from "@/data/schedule";
@@ -178,7 +178,7 @@ export function shown<T>(lang: Lang, value: T): T {
  * through their own loader (`loadEvents()`), not through the content the sync writes, so it calls this itself.
  */
 export function trackEvents(events: VLEvent[]) {
-	if (edits) addEvents(edits, events, ownEntryIds(lastRows.events ?? [], "ja"), ownEntryIds(lastRows.events ?? [], "en"));
+	if (edits) addEvents(edits, events);
 }
 
 /** The entries with an edit that is not published yet, in one language: the toolbar offers to publish them. */

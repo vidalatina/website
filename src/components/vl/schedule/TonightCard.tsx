@@ -113,11 +113,11 @@ function NightFacts({ night, lang, venues }: { night: Night; lang: Lang; venues:
 						))}
 					</dl>
 					{/* Said once, typed over as the first price's note (the others keep their own). */}
-						{sharedNote ? (
-							<p {...night.prices[0]?.note?.edit} className="text-cream/80 text-sm">
-								{sharedNote}
-							</p>
-						) : null}
+					{sharedNote ? (
+						<p {...night.prices[0]?.note?.edit} className="text-cream/80 text-sm">
+							{sharedNote}
+						</p>
+					) : null}
 				</div>
 			) : null}
 

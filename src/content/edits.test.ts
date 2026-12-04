@@ -7,7 +7,7 @@
  */
 import fc from "fast-check";
 import { afterEach, describe, expect, test } from "vitest";
-import { addEvents, createEdits, ownEntryIds, targetIn, withEdits } from "@/content/edits";
+import { addEvents, createEdits, targetIn, withEdits } from "@/content/edits";
 import { applyContent, applySocial, registry, type SavedContent, type TextLeaf } from "@/content/registry";
 import type { TranslatedRow } from "@/content/translated";
 import { copy } from "@/data/copy";
@@ -121,35 +121,18 @@ describe("texts written with the drafts", () => {
 	test("an event's texts are the fields of its entry in each language", () => {
 		const event = {
 			slug: "night",
+			entries: { ja: "e-ja" },
 			title: { ja: "夜", en: "Night" },
 			summary: { ja: "要約", en: "Summary" },
 			bring: { ja: "靴", en: "Shoes" },
 		} as unknown as VLEvent;
 		const edits = createEdits({});
-		addEvents(edits, [event], { night: "e-ja" }, {});
+		addEvents(edits, [event]);
 		expect(targetIn(edits, "ja", event.title)).toEqual({ collection: "events", id: "e-ja", field: "title" });
 		expect(targetIn(edits, "ja", event.bring as L10n)).toEqual({ collection: "events", id: "e-ja", field: "bring" });
 		expect(targetIn(edits, "en", event.summary)).toBeUndefined();
 	});
 
-	test("an event written in Japanese only offers its words to no one on the English page", () => {
-		const rows = [row("e-ja", "ja", "e", { slug: "matsuri" })];
-		expect(ownEntryIds(rows, "ja")).toEqual({ matsuri: "e-ja" });
-		expect(ownEntryIds(rows, "en")).toEqual({});
-		const event = { slug: "matsuri", title: { ja: "祭り", en: "祭り" } } as unknown as VLEvent;
-		const edits = createEdits({});
-		addEvents(edits, [event], ownEntryIds(rows, "ja"), ownEntryIds(rows, "en"));
-		expect(targetIn(edits, "en", event.title)).toBeUndefined();
-	});
-
-	test("an event whose English entry has its own slug is typed over in that entry", () => {
-		const rows = [row("e-ja", "ja", "e", { slug: "matsuri" }), row("e-en", "en", "e", { slug: "festival" })];
-		const event = { slug: "matsuri", aliases: ["festival"], title: { ja: "祭り", en: "Festival" } } as unknown as VLEvent;
-		const edits = createEdits({});
-		addEvents(edits, [event], ownEntryIds(rows, "ja"), ownEntryIds(rows, "en"));
-		expect(targetIn(edits, "ja", event.title)?.id).toBe("e-ja");
-		expect(targetIn(edits, "en", event.title)?.id).toBe("e-en");
-	});
 });
 
 describe("withEdits", () => {

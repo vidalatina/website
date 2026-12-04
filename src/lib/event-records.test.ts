@@ -72,6 +72,18 @@ describe("toEvents", () => {
 		expect(onlyEnglish?.title.ja).toBe("Winter party");
 	});
 
+	test("an event names its own entry in each language, even when another event's slug is the same", () => {
+		// A's English entry has its own slug, which is B's Japanese slug; C, in English only, has A's Japanese slug.
+		const a = toEvents([
+			{ ...ja, id: "a-ja", slug: "matsuri", translationGroup: "a" },
+			{ ...en, id: "a-en", slug: "festival", translationGroup: "a" },
+			{ ...ja, id: "b-ja", slug: "festival", translationGroup: "b" },
+			{ ...en, id: "c-en", slug: "matsuri", translationGroup: "c" },
+		]).events;
+		expect(a.map((event) => event.entries)).toEqual([{ ja: "a-ja", en: "a-en" }, { ja: "b-ja" }, { en: "c-en" }]);
+		expect(toEvents([{ ...ja, id: undefined }]).events[0]?.entries).toBeUndefined();
+	});
+
 	test("reads time rows and drops the ones it cannot use", () => {
 		const { slots } = toEvents([ja]).events[0] ?? { slots: [] };
 		expect(slots).toEqual([
