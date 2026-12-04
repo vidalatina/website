@@ -13,7 +13,8 @@ import { site } from "@/data/site";
 import type { Lang } from "@/data/types";
 import Site from "@/layouts/Site.astro";
 import { scheduleHref, t } from "@/lib/format";
-import { Form } from "@emdash-cms/plugin-forms/ui";
+import { ContactForm } from "@/components/vl/contact/ContactForm";
+import { liveSiteKey, testKeys } from "@/components/vl/contact/turnstile";
 import { contactInfo } from "./shared";
 
 interface Props {
@@ -158,16 +159,8 @@ const link =
 		<div class="shell">
 			<SectionHead lang={lang} id="form-title" title={text.formTitle} titleEdit={edit("formTitle")} />
 			<div class={card}>
-				<Form id={lang === "ja" ? "contact" : "contact-en"} />
+				<ContactForm client:visible lang={lang} turnstileSiteKey={import.meta.env.DEV ? testKeys.site : liveSiteKey} />
 			</div>
-			<script>
-				// Astro's router (ClientRouter) listens for "submit" before the forms plugin's script does, and would send
-				// the form itself, landing the visitor on the plugin's JSON answer. Marked this way, the router leaves it
-				// to the plugin.
-				document.addEventListener("astro:page-load", () => {
-					for (const form of document.querySelectorAll<HTMLFormElement>("[data-ec-form]")) form.dataset.astroReload = "";
-				});
-			</script>
 		</div>
 	</section>
 

@@ -1,15 +1,21 @@
 /**
- * Creates the access page's contact forms on a running site: one per language, kept by the forms plugin
- * (@emdash-cms/plugin-forms), which stores every message in the dashboard (Forms → Submissions) and emails it to
- * the studio. The page shows `contact` in Japanese and `contact-en` in English (src/site/Access.astro).
+ * Sets a running site up for the access page's contact form, which posts to the forms plugin
+ * (@emdash-cms/plugin-forms): the plugin stores every message in the dashboard (Forms → Submissions) and emails it
+ * to the studio. It creates the plugin's forms the page sends to (`contact` in Japanese, `contact-en` in English)
+ * and sets the plugin's Turnstile keys.
  *
- * A form the site already has is left alone, since editors may have changed it in the dashboard (who is notified,
- * the confirmation, the wording). To bring one back to what is written here, delete it in the dashboard (Forms)
- * and run this again; its messages go with it, so export them first.
+ * A form the site already has is left alone, since an administrator may have changed who it notifies. After
+ * changing the form's fields in code, delete the site's forms in the dashboard (Forms) and run this again; their
+ * messages go with them, so export them first.
  *
  *   bun scripts/push-contact-forms.ts http://localhost:4321
  *   bun scripts/push-contact-forms.ts https://vidalatinajapan.com     (after `bunx emdash login --url https://vidalatinajapan.com`)
  */
+import { formIds } from "../src/components/vl/contact/plugin";
+import { contactSubjects, limits } from "../src/components/vl/contact/schemas";
+import { strings } from "../src/components/vl/contact/strings";
+import { liveSiteKey, testKeys } from "../src/components/vl/contact/turnstile";
+import type { Lang } from "../src/data/types";
 import { patiently, siteClient } from "./site-client";
 
 const url = process.argv[2];
@@ -30,89 +36,63 @@ const request = (method: string, path: string, body?: unknown) =>
  */
 const notify = ["dev@vidalatinajapan.com"];
 
-/** A select's options, each valued by its own label, so the notification email reads "Subject: About lessons". */
-const options = (labels: string[]) => labels.map((label) => ({ label, value: label }));
+/**
+ * The plugin's copy of the access page's form (src/components/vl/contact/ContactForm.tsx), which draws it itself
+ * and posts these fields by name: the plugin checks a message against them, keeps it and words the notification
+ * email from their labels. Built from the form's own wording, so the two agree.
+ */
+const formOf = (lang: Lang, name: string) => {
+	const f = strings[lang].form;
+	const optional = lang === "ja" ? `（${f.optional}）` : ` (${f.optional})`;
+	const subjects = contactSubjects.map((key) => f.subjects[key]);
+	return {
+		name,
+		slug: formIds[lang],
+		pages: [
+			{
+				fields: [
+					{ id: "name", type: "text", label: f.name, name: "name", required: true, validation: { maxLength: limits.name } },
+					{ id: "email", type: "email", label: f.email, name: "email", required: true },
+					{ id: "phone", type: "tel", label: f.phone + optional, name: "phone", required: false },
+					{
+						id: "subject",
+						type: "select",
+						label: f.subject,
+						name: "subject",
+						required: true,
+						defaultValue: subjects[0],
+						// Each valued by its own label, so the notification email reads "Subject: About lessons".
+						options: subjects.map((label) => ({ label, value: label })),
+					},
+					{ id: "message", type: "textarea", label: f.message, name: "message", required: true, validation: { maxLength: limits.message } },
+				],
+			},
+		],
+		settings: {
+			confirmationMessage: strings[lang].toast.sentBody,
+			notifyEmails: notify,
+			spamProtection: "turnstile",
+			submitLabel: f.submit,
+		},
+	};
+};
+
+const forms = [formOf("ja", "お問い合わせ"), formOf("en", "Contact (English)")];
 
 /**
- * The fields, in the mockup's order. Email is required, so the studio can always reply (and Reply in the
- * notification goes to it); the phone is optional.
+ * The Turnstile keys the plugin checks a message with: Cloudflare's test keys on a local site, the "Contact form"
+ * widget's on the live one (its secret from TURNSTILE_SECRET_KEY in .env). Set on every run, so a site always has
+ * them; the secret is write-only in the dashboard.
  */
-const forms = [
-	{
-		name: "お問い合わせ",
-		slug: "contact",
-		pages: [
-			{
-				fields: [
-					{ id: "name", type: "text", label: "お名前", name: "name", placeholder: "山田 花子", required: true, validation: { maxLength: 100 } },
-					{ id: "email", type: "email", label: "メールアドレス", name: "email", placeholder: "example@mail.com", required: true },
-					{ id: "phone", type: "tel", label: "電話番号（任意）", name: "phone", placeholder: "090-0000-0000", required: false },
-					{
-						id: "subject",
-						type: "select",
-						label: "件名",
-						name: "subject",
-						required: true,
-						defaultValue: "レッスンについて",
-						options: options(["レッスンについて", "イベントのご予約", "会場貸出について", "プライベートレッスンについて", "その他"]),
-					},
-					{
-						id: "message",
-						type: "textarea",
-						label: "メッセージ",
-						name: "message",
-						placeholder: "お問い合わせ内容をご記入ください",
-						required: true,
-						validation: { maxLength: 5000 },
-					},
-				],
-			},
-		],
-		settings: {
-			confirmationMessage: "送信しました。お問い合わせありがとうございます。ご記入のメールアドレスにお返事します。",
-			notifyEmails: notify,
-			spamProtection: "honeypot",
-			submitLabel: "送信する",
-		},
-	},
-	{
-		name: "Contact (English)",
-		slug: "contact-en",
-		pages: [
-			{
-				fields: [
-					{ id: "name", type: "text", label: "Name", name: "name", placeholder: "Your name", required: true, validation: { maxLength: 100 } },
-					{ id: "email", type: "email", label: "Email", name: "email", placeholder: "example@mail.com", required: true },
-					{ id: "phone", type: "tel", label: "Phone (optional)", name: "phone", placeholder: "090-0000-0000", required: false },
-					{
-						id: "subject",
-						type: "select",
-						label: "Subject",
-						name: "subject",
-						required: true,
-						defaultValue: "About lessons",
-						options: options(["About lessons", "Event booking", "About venue hire", "About private lessons", "Other"]),
-					},
-					{
-						id: "message",
-						type: "textarea",
-						label: "Message",
-						name: "message",
-						placeholder: "Write your message here",
-						required: true,
-						validation: { maxLength: 5000 },
-					},
-				],
-			},
-		],
-		settings: {
-			confirmationMessage: "Message sent. Thank you for writing: we reply to the email address you gave.",
-			notifyEmails: notify,
-			spamProtection: "honeypot",
-			submitLabel: "Send",
-		},
-	},
-];
+const local = ["localhost", "127.0.0.1"].includes(new URL(url).hostname);
+const secret = local ? testKeys.secret : process.env.TURNSTILE_SECRET_KEY;
+if (!secret) throw new Error("Put the Turnstile widget's secret in .env as TURNSTILE_SECRET_KEY");
+await patiently("set the Turnstile keys", () =>
+	request("PUT", "/admin/plugins/emdash-forms/settings", {
+		values: { turnstileSiteKey: local ? testKeys.site : liveSiteKey, turnstileSecretKey: secret },
+	}),
+);
+console.log(`Turnstile: ${local ? "test keys" : "the Contact form widget's keys"}`);
 
 const listed = (await patiently("list contact forms", () => request("GET", "/plugins/emdash-forms/forms/list"))) as {
 	items: { slug: string }[];
