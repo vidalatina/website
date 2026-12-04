@@ -28,6 +28,7 @@ export default defineConfig({
 			"@ui-sdk/react/input",
 			"@ui-sdk/react/separator",
 			"@ui-sdk/react/tabs",
+			"@ui-sdk/react/toast",
 			"class-variance-authority",
 			"cn",
 			"fast-check",

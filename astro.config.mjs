@@ -4,6 +4,7 @@ import { cacheCloudflare } from "@astrojs/cloudflare/cache";
 import react from "@astrojs/react";
 import { d1, r2 } from "@emdash-cms/cloudflare";
 import { fieldKitPlugin } from "@emdash-cms/plugin-field-kit";
+import { formsPlugin } from "@emdash-cms/plugin-forms";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import emdash from "emdash/astro";
@@ -114,6 +115,8 @@ export default defineConfig({
 			// straight from the sidebar (src/plugins/page-forms.ts).
 			plugins: [
 				fieldKitPlugin(),
+				// The access page's contact form: one form per language, built in the dashboard (Forms).
+				formsPlugin({ defaultSpamProtection: "honeypot" }),
 				{
 					id: "page-forms",
 					version: "0.3.0",

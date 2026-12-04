@@ -13,7 +13,8 @@ import { site } from "@/data/site";
 import type { Lang } from "@/data/types";
 import Site from "@/layouts/Site.astro";
 import { scheduleHref, t } from "@/lib/format";
-import { AccessMessage } from "./islands/AccessMessage";
+import { ContactForm } from "@/components/vl/contact/ContactForm";
+import { contactSiteKey } from "@/lib/contact-site-key";
 import { contactInfo } from "./shared";
 
 interface Props {
@@ -23,6 +24,7 @@ interface Props {
 const { lang } = Astro.props;
 const c = copy.access;
 const cs = contentStrings[lang];
+const turnstileSiteKey = await contactSiteKey(Astro.locals, Astro.url, lang);
 
 const own = viewTexts.access[lang];
 /** The edit attribute of one of the page's own texts. */
@@ -158,7 +160,7 @@ const link =
 		<div class="shell">
 			<SectionHead lang={lang} id="form-title" title={text.formTitle} titleEdit={edit("formTitle")} />
 			<div class={card}>
-				<AccessMessage client:visible lang={lang} contact={contactInfo} />
+				<ContactForm client:visible lang={lang} turnstileSiteKey={turnstileSiteKey} />
 			</div>
 		</div>
 	</section>

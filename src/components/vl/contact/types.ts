@@ -15,20 +15,13 @@ export type ContactInfo = {
 	edit?: ContactEdit;
 };
 
-export type ReplyBy = "instagram" | "email" | "phone";
-
 export type ContactSubject = "lessons" | "event" | "hire" | "private" | "other";
 
-export interface ContactValues {
+/** What the contact form holds while it is filled in. */
+export type ContactValues = {
 	name: string;
 	email: string;
 	phone: string;
 	subject: ContactSubject;
 	message: string;
-}
-
-/** A composed message, ready to copy or put in an email. */
-export interface ComposedMessage {
-	subject: string;
-	body: string;
-}
+};
