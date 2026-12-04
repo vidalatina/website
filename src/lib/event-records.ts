@@ -20,6 +20,9 @@ export interface EventRecord {
 	prices?: unknown;
 	capacity?: number | null;
 	organizer?: string | null;
+	organizer_url?: string | null;
+	performer?: string | null;
+	publishedAt?: Date | string | null;
 	bring?: string | null;
 }
 
@@ -91,6 +94,15 @@ function toPrices(value: unknown): PriceTier[] {
 	});
 }
 
+/** The earlier of the two languages' publish times, as an ISO timestamp. */
+const firstPublished = (times: (Date | string | null | undefined)[]) =>
+	times
+		.flatMap((time) => {
+			const date = time ? new Date(time) : undefined;
+			return date && !Number.isNaN(date.getTime()) ? [date.toISOString()] : [];
+		})
+		.sort()[0];
+
 export interface EventSet {
 	events: VLEvent[];
 	/** Flyers uploaded in the dashboard, by the id their event points to. */
@@ -145,6 +157,9 @@ export function toEvents(records: EventRecord[], fallbackPhotos: Record<string, 
 		}
 		const photoId = flyer ? `flyer:${slug}` : fallbackPhotos[slug];
 		const organizer = say((r) => r.organizer);
+		const organizerUrl = textOf(main.organizer_url);
+		const performer = say((r) => r.performer);
+		const publishedAt = firstPublished([group.ja?.publishedAt, group.en?.publishedAt]);
 		const bring = say((r) => r.bring);
 
 		events.push({
@@ -162,6 +177,9 @@ export function toEvents(records: EventRecord[], fallbackPhotos: Record<string, 
 			booking: oneOf(bookings, main.booking, "recommended"),
 			...(main.capacity ? { capacity: main.capacity } : {}),
 			...(organizer ? { organizer } : {}),
+			...(/^https?:\/\//.test(organizerUrl) ? { organizerUrl } : {}),
+			...(performer ? { performer } : {}),
+			...(publishedAt ? { publishedAt } : {}),
 			...(bring ? { bring } : {}),
 			...(photoId ? { photoId } : {}),
 		});

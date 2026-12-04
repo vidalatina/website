@@ -271,9 +271,20 @@
 					}
 				},
 				{
+					"slug": "performer",
+					"label": "出演者 / Performer",
+					"type": "string"
+				},
+				{
 					"slug": "organizer",
 					"label": "主催者(外部主催のとき) / Organiser, if not Vida Latina",
 					"type": "string"
+				},
+				{
+					"slug": "organizer_url",
+					"label": "主催者のウェブサイト / Organiser's website",
+					"type": "url",
+					"translatable": false
 				},
 				{
 					"slug": "bring",

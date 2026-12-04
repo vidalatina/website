@@ -91,12 +91,12 @@ describe("eventData", () => {
 	const event = records.map((list) => toEvents(list).events).filter((events) => events.length > 0);
 	const lang = fc.constantFrom("ja" as const, "en" as const);
 
-	test("an event ends after it starts, also when it runs past midnight", () => {
+	test("an event ends after it starts, also when it runs past midnight; without an end time, on the day it starts", () => {
 		fc.assert(
 			fc.property(event, lang, (events, l) =>
 				events.every((ev) => {
 					const data = eventData(ev, l, siteOrigin);
-					return !data.endDate || Date.parse(data.endDate) > Date.parse(data.startDate);
+					return data.endDate.includes("T") ? Date.parse(data.endDate) > Date.parse(data.startDate) : data.endDate === ev.date;
 				}),
 			),
 		);

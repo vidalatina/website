@@ -131,7 +131,9 @@ const eventsCollection = {
 			},
 		},
 		{ slug: "capacity", label: "定員 / Capacity", type: "integer", translatable: false, validation: { min: 1 } },
+		{ slug: "performer", label: "出演者 / Performer", type: "string" },
 		{ slug: "organizer", label: "主催者(外部主催のとき) / Organiser, if not Vida Latina", type: "string" },
+		{ slug: "organizer_url", label: "主催者のウェブサイト / Organiser's website", type: "url", translatable: false },
 		{ slug: "bring", label: "持ち物 / What to bring", type: "string" },
 	],
 };
@@ -160,12 +162,14 @@ const shared = (event: VLEvent) => ({
 		...(tier.soldOut ? { sold_out: true } : {}),
 	})),
 	...(event.capacity ? { capacity: event.capacity } : {}),
+	...(event.organizerUrl ? { organizer_url: event.organizerUrl } : {}),
 });
 
 const translated = (event: VLEvent, lang: Lang) => ({
 	title: event.title[lang],
 	summary: event.summary[lang],
 	body: event.body[lang],
+	...(event.performer ? { performer: event.performer[lang] } : {}),
 	...(event.organizer ? { organizer: event.organizer[lang] } : {}),
 	...(event.bring ? { bring: event.bring[lang] } : {}),
 });

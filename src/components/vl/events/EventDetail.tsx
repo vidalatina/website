@@ -120,6 +120,13 @@ export function EventDetail({ event, lang, venue, photo, backHref, contact, clas
 						</section>
 					) : null}
 
+					{event.performer ? (
+						<section>
+							<h2 className={cardTitle}>{str.performer}</h2>
+							<p className="m-0">{t(event.performer, lang)}</p>
+						</section>
+					) : null}
+
 					{event.organizer ? (
 						<section>
 							<h2 className={cardTitle}>{str.organizer}</h2>

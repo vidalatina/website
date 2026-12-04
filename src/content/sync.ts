@@ -252,7 +252,7 @@ let marks: Marks | undefined;
 export const getMarkDefs = (lang: Lang) => marks?.defs(lang) ?? [];
 
 /** The texts of an event that can be typed over on the page. An event has one entry per language. */
-const eventFields = ["title", "summary", "organizer", "bring"] as const;
+const eventFields = ["title", "summary", "performer", "organizer", "bring"] as const;
 
 /**
  * In edit mode, marks the texts of the events a page has just loaded. Events come through their own

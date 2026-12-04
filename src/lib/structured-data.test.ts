@@ -109,6 +109,32 @@ describe("the page's graph", () => {
 		expect(eventData(event("w-osaka"), "en", siteOrigin).location).toMatchObject({ "@type": "Place", name: "W Osaka" });
 	});
 
+	test("an event has what Google's event results ask for: an end, a performer, the organiser's site, when tickets went on sale", () => {
+		const tier = { id: "t", label: { ja: "前売", en: "Advance" }, amount: 3000 };
+		const data = eventData({ ...event("studio"), prices: [tier], publishedAt: "2026-11-01T03:00:00.000Z" }, "en", siteOrigin);
+		expect(data.endDate).toBe("2026-12-11T23:00:00+09:00");
+		expect(data.organizer).toMatchObject({ "@id": `${siteOrigin}/#studio`, name: "Vida Latina", url: `${siteOrigin}/en` });
+		expect(data.performer).toEqual(data.organizer);
+		expect(data.offers?.[0]).toMatchObject({ validFrom: "2026-11-01T03:00:00.000Z" });
+	});
+
+	test("an outside organiser has its own site, and a named performer is named", () => {
+		const data = eventData(
+			{ ...event("studio"), organizer: { ja: "劇団", en: "Theatre" }, organizerUrl: "https://example.com", performer: { ja: "トリオ", en: "Trio" } },
+			"en",
+			siteOrigin,
+		);
+		expect(data.organizer).toEqual({ "@type": "Organization", name: "Theatre", url: "https://example.com" });
+		expect(data.performer).toEqual({ "@type": "PerformingGroup", name: "Trio" });
+	});
+
+	test("a concert with no end time ends on its day, and names no performer it was not given", () => {
+		const data = eventData({ ...event("studio"), kind: "concert", slots: [slot("19:00")] }, "en", siteOrigin);
+		expect(data.startDate).toBe("2026-12-11T19:00:00+09:00");
+		expect(data.endDate).toBe("2026-12-11");
+		expect(data).not.toHaveProperty("performer");
+	});
+
 	test("a post is written and published by the studio", () => {
 		const post = postData({ url: page.url, title: "Post", published: "2026-11-27T12:00:00.000Z" }, "ja", siteOrigin);
 		expect(post.author).toEqual({ "@id": `${siteOrigin}/#studio` });

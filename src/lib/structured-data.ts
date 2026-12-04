@@ -112,7 +112,10 @@ const spanOf = (slots: VLEvent["slots"]): { start?: number; end?: number } => {
 	return { start, ...(ends.length ? { end: Math.max(...ends) } : {}) };
 };
 
-/** One event, with its date, place and prices. */
+/**
+ * One event, with its date, place, prices and who puts it on. Google's event results ask for an end, a
+ * performer, the organiser's site and when tickets went on sale (`validFrom`: the day the event was published).
+ */
 export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Photo) {
 	const page = `${origin}${href(`/events/${event.slug}`, lang)}`;
 	const venue = venues[event.venue];
@@ -122,6 +125,18 @@ export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Ph
 		minutes === undefined
 			? event.date
 			: `${addDays(event.date, Math.floor(minutes / 1440))}T${two(Math.floor((minutes % 1440) / 60))}:${two(minutes % 60)}:00+09:00`;
+	// The studio is named in full as well as pointed at, so a reader that does not follow `@id` still finds its name and site.
+	const studio = { "@id": businessId(origin), "@type": "EntertainmentBusiness", name: site.name, url: `${origin}${href("/", lang)}` };
+	const organizer = event.organizer
+		? { "@type": "Organization", name: t(event.organizer, lang), ...(event.organizerUrl ? { url: event.organizerUrl } : {}) }
+		: studio;
+	// Who performs: the name the dashboard gives; without one, whoever puts the night on (the studio's teachers and
+	// DJs, or the outside organiser). A concert or a show without a name says nothing rather than name the wrong act.
+	const performer = event.performer
+		? { "@type": "PerformingGroup", name: t(event.performer, lang) }
+		: event.kind === "concert" || event.kind === "show"
+			? undefined
+			: organizer;
 	return {
 		"@type": "Event",
 		"@id": `${page}#event`,
@@ -129,7 +144,8 @@ export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Ph
 		description: t(event.summary, lang),
 		url: page,
 		startDate: at(start),
-		...(end !== undefined ? { endDate: at(end) } : {}),
+		// Without an end time, the day it starts, with no hour: the event ends that day, it is not known when.
+		endDate: end !== undefined ? at(end) : event.date,
 		eventStatus: "https://schema.org/EventScheduled",
 		eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
 		...(photo ? { image: new URL(photo.src, origin).href } : {}),
@@ -137,9 +153,8 @@ export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Ph
 		location: venue.isHome
 			? { "@id": businessId(origin) }
 			: { "@type": "Place", name: t(venue.name, lang), address: t(venue.address, lang) },
-		organizer: event.organizer
-			? { "@type": "Organization", name: t(event.organizer, lang) }
-			: { "@id": businessId(origin) },
+		organizer,
+		...(performer ? { performer } : {}),
 		...(event.prices.length
 			? {
 					offers: event.prices.map((tier) => ({
@@ -149,6 +164,7 @@ export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Ph
 						priceCurrency: "JPY",
 						url: tier.payUrl ?? page,
 						availability: tier.soldOut ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
+						...(event.publishedAt ? { validFrom: event.publishedAt } : {}),
 					})),
 				}
 			: {}),

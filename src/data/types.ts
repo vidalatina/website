@@ -87,6 +87,12 @@ export interface VLEvent {
 	booking: Booking;
 	capacity?: number;
 	organizer?: L10n;
+	/** The organiser's own website, when it is not the studio. */
+	organizerUrl?: string;
+	/** Who plays or performs: the band, the musician, the show. */
+	performer?: L10n;
 	bring?: L10n;
+	/** When the event was first published in the dashboard (ISO): tickets are offered from then. */
+	publishedAt?: string;
 	photoId?: string;
 }
