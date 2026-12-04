@@ -2,7 +2,7 @@ import { useId } from "react";
 import { Price } from "@/components/vl/common";
 import { card, goldButton } from "@/components/vl/home/styles";
 import { inlineLink as link } from "./PosterCard";
-import type { ContactEdit, Lang, VLEvent } from "@/data/types";
+import type { Booking, ContactEdit, L10n, Lang, VLEvent } from "@/data/types";
 import { t } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { s } from "./strings";
@@ -19,9 +19,19 @@ export interface TicketContact {
 	edit?: ContactEdit;
 }
 
+/** The panel's texts, from the Events page's form (`copy.events.event`, through `shown()`). */
+export interface TicketTexts {
+	tickets: L10n;
+	booking: Record<Booking, L10n>;
+	payAtDoor: L10n;
+	orContact: L10n;
+	questions: L10n;
+}
+
 export interface TicketPanelProps {
 	event: VLEvent;
 	lang: Lang;
+	texts: TicketTexts;
 	contact: TicketContact;
 	className?: string;
 }
@@ -32,7 +42,7 @@ const action = cn(goldButton, "w-full");
  * Prices and how to get in, as one of the mockup's cards. A tier with a payment link sells online; with no
  * link anywhere, the panel asks people to reserve by message and pay at the door.
  */
-export function TicketPanel({ event, lang, contact, className }: TicketPanelProps) {
+export function TicketPanel({ event, lang, texts, contact, className }: TicketPanelProps) {
 	const id = useId();
 	const str = s(lang);
 	const sellsOnline = event.prices.some((tier) => tier.payUrl);
@@ -41,9 +51,11 @@ export function TicketPanel({ event, lang, contact, className }: TicketPanelProp
 		<section aria-labelledby={`${id}-title`} className={cn(card, "flex flex-col gap-4", className)}>
 			<div>
 				<h2 id={`${id}-title`} className="font-display text-wine dark:text-gold-soft m-0 mb-1 text-[21px] leading-[1.45]">
-					{str.tickets}
+					<span {...texts.tickets.edit}>{t(texts.tickets, lang)}</span>
 				</h2>
-				<p className="m-0">{str.booking[event.booking]}</p>
+				<p {...texts.booking[event.booking].edit} className="m-0">
+					{t(texts.booking[event.booking], lang)}
+				</p>
 				{event.capacity ? <p className="m-0 mt-1 font-bold">{str.seats(event.capacity)}</p> : null}
 			</div>
 
@@ -87,7 +99,7 @@ export function TicketPanel({ event, lang, contact, className }: TicketPanelProp
 
 			{sellsOnline ? (
 				<p className="text-muted-foreground m-0 text-[14.5px]">
-					{str.questions}
+					<span {...texts.questions.edit}>{t(texts.questions, lang)}</span>
 					{lang === "ja" ? "" : " "}
 					<a href={contact.dmUrl} className={link}>
 						Instagram
@@ -106,9 +118,13 @@ export function TicketPanel({ event, lang, contact, className }: TicketPanelProp
 					<a href={contact.dmUrl} className={action}>
 						{str.reserveDm}
 					</a>
-					<p className="m-0 text-[14.5px] font-bold">{str.payAtDoor}</p>
+					<p {...texts.payAtDoor.edit} className="m-0 text-[14.5px] font-bold">
+						{t(texts.payAtDoor, lang)}
+					</p>
 					<div className="bg-muted border-border flex flex-col rounded-[10px] border px-4 py-3 text-[14.5px]">
-						<p className="text-muted-foreground m-0">{str.orContact}</p>
+						<p {...texts.orContact.edit} className="text-muted-foreground m-0">
+							{t(texts.orContact, lang)}
+						</p>
 						<a {...contact.edit?.email} href={`mailto:${contact.email}`} className={cn(link, "inline-flex min-h-11 w-fit items-center [overflow-wrap:anywhere]")}>
 							{contact.email}
 						</a>

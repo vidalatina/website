@@ -271,7 +271,7 @@ const inlineLink =
 						))}
 					</div>
 				) : (
-					<p class={card}>{evStr.emptyList}</p>
+					<p class={card} {...editOf(lang, copy.shared.events.empty)}>{t(copy.shared.events.empty, lang)}</p>
 				)
 			}
 			<div class="mt-4 flex flex-wrap gap-3">
