@@ -180,17 +180,21 @@ for (const slug of ours) {
 	// A page's form is one entry per language. A text added to the code later is a new field in it, with
 	// nothing stored (null): fill those in, so the form shows what the page shows. A photo's entry gets the
 	// file the site shows the same way, so its form shows the picture. A field an editor
-	// emptied holds "" and is left alone. So is an entry with unpublished changes: filling it ends with a
+	// emptied holds "" and is left alone, except in a required field, which no editor can save empty: EmDash
+	// writes "" into a required field it adds to entries that exist. So is an entry with unpublished changes: filling it ends with a
 	// publish, which would publish the editor's unfinished work too (on 29 Nov it did). The next run, once
 	// the editor has published, fills it.
 	if (slug.startsWith("page_") || slug === "photos") {
+		const required = new Set(form.fields.filter((field) => field.required).map((field) => String(field.slug)));
 		for (const entry of seed.content[slug] ?? []) {
 			const id = present[entry.locale]?.get(entry.slug);
 			if (!id) continue;
 			try {
 				const item = await patiently(`read ${slug}/${entry.slug}`, () => api.get(slug, id));
 				const current = item.data as Record<string, unknown>;
-				const blank = Object.entries(entry.data).filter(([field]) => current[field] == null && (slug !== "photos" || field === "image"));
+				const blank = Object.entries(entry.data).filter(
+					([field]) => (current[field] == null || (current[field] === "" && required.has(field))) && (slug !== "photos" || field === "image"),
+				);
 				if (!blank.length) continue;
 				const { draftRevisionId, liveRevisionId } = item as { draftRevisionId?: string | null; liveRevisionId?: string | null };
 				if (draftRevisionId && draftRevisionId !== liveRevisionId) {
