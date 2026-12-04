@@ -86,7 +86,8 @@ Upcoming when this was collected (25 November 2026); events now live in the dash
 | Fri 27 Nov | Gabriel Palatchi, solo piano | Doors 19:00, start 20:00. ¥4,000 booked, ¥4,500 at the door, plus a ¥500 drink. |
 | Fri 11 Dec | W Osaka Salsa & Latin Dance Night Vol. 22 | See hotel nights. |
 | Fri 18 Dec | Moxy Latin Dance Party Vol. 7 | See hotel nights. |
-| Sat 19 Dec | Jazz Book Lounge Vol. 1 | 18:00 to 22:00 reading lounge with a jazz DJ, then social time until midnight. ¥2,000 booked, ¥2,500 at the door, with one drink. Bring your own food and a book in any language. |
+| Sat 12 Dec | Venue hire (booked through Space Market) | Mio, 4 December 2026: the studio is booked; it opens for bar time only, 21:00 to 24:00. |
+| Sat 19 Dec | ~~Jazz Book Lounge Vol. 1~~ | Cancelled (Mio, 4 December 2026): the date is offered for venue hire; until it is booked, the usual Saturday bachata class and party run. |
 | Sun 20 Dec | Lingo English Puppet Theatre, Christmas show | Kids' show in English. Doors 13:00, shows at 13:30 and 14:15. Booked by DM to the organiser. |
 | Sat 26 Dec | Gozalo, Latin and flamenco trio | Doors 18:30, start 19:00. ¥3,000 cover, drinks extra, bring your own food. |
 | Thu 31 Dec | New Year's Eve Latin Party at Moxy Osaka Honmachi | See hotel nights. |

@@ -89,7 +89,8 @@ describe("November and December 2026", () => {
 		expect(lessonStyles(getNight("2026-12-12"))).toEqual(["salsa"]);
 		expect(getNight("2026-11-28").slots.at(-1)).toMatchObject({ start: "20:30", end: "24:00" });
 		expect(getNight("2026-12-26").eventSlug).toBe("gozalo-latin-flamenco-trio");
-		expect(getNight("2026-12-19").eventSlug).toBe("jazz-book-lounge-vol-1");
+		expect(getNight("2026-12-19").eventSlug).toBeUndefined();
+		expect(lessonStyles(getNight("2026-12-19"))).toEqual(["bachata"]);
 	});
 
 	test("Tuesdays are bar time", () => {

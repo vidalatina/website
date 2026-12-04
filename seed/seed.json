@@ -3443,105 +3443,6 @@
 				}
 			},
 			{
-				"id": "event-jazz-book-lounge-vol-1",
-				"slug": "jazz-book-lounge-vol-1",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"title": "ジャズ・ブック・ラウンジ Vol.1",
-					"summary": "ジャズDJの音楽を聴きながら、好きな本を読む夜。22時からは交流タイム。",
-					"body": "ダンスはお休みして、本とジャズの夜です。18:00から22:00までは、ジャズDJの選ぶレコードを聴きながら静かに読書を。22:00から深夜0時までは、お酒を片手に自由に交流する時間です。\n\n本は何語でもかまいません。食べ物は持ち込み自由です。",
-					"bring": "好きな本(何語でも)と、食べ物",
-					"date": "2026-12-19T12:00:00+09:00",
-					"venue": "studio",
-					"kind": "party",
-					"styles": [],
-					"booking": "recommended",
-					"slots": [
-						{
-							"start": "18:00",
-							"end": "22:00",
-							"label": "ジャズDJと読書ラウンジ",
-							"label_en": "Reading lounge with a jazz DJ",
-							"kind": "other"
-						},
-						{
-							"start": "22:00",
-							"end": "24:00",
-							"label": "交流タイム",
-							"label_en": "Social time",
-							"kind": "party"
-						}
-					],
-					"prices": [
-						{
-							"label": "予約",
-							"label_en": "Booked in advance",
-							"amount": 2000,
-							"note": "1ドリンク付き",
-							"note_en": "Includes one drink"
-						},
-						{
-							"label": "当日",
-							"label_en": "At the door",
-							"amount": 2500,
-							"note": "1ドリンク付き",
-							"note_en": "Includes one drink"
-						}
-					]
-				}
-			},
-			{
-				"id": "event-jazz-book-lounge-vol-1-en",
-				"slug": "jazz-book-lounge-vol-1",
-				"locale": "en",
-				"translationOf": "event-jazz-book-lounge-vol-1",
-				"status": "published",
-				"data": {
-					"title": "Jazz Book Lounge Vol.1",
-					"summary": "Read a book of your choice while a jazz DJ plays, then talk with the room from 22:00.",
-					"body": "A night off from dancing, for books and jazz. From 18:00 to 22:00 a jazz DJ plays while you read. From 22:00 until midnight it turns into a social, with the bar open.\n\nBring a book in any language, and your own food if you like.",
-					"bring": "A book in any language, and your own food",
-					"date": "2026-12-19T12:00:00+09:00",
-					"venue": "studio",
-					"kind": "party",
-					"styles": [],
-					"booking": "recommended",
-					"slots": [
-						{
-							"start": "18:00",
-							"end": "22:00",
-							"label": "ジャズDJと読書ラウンジ",
-							"label_en": "Reading lounge with a jazz DJ",
-							"kind": "other"
-						},
-						{
-							"start": "22:00",
-							"end": "24:00",
-							"label": "交流タイム",
-							"label_en": "Social time",
-							"kind": "party"
-						}
-					],
-					"prices": [
-						{
-							"label": "予約",
-							"label_en": "Booked in advance",
-							"amount": 2000,
-							"note": "1ドリンク付き",
-							"note_en": "Includes one drink"
-						},
-						{
-							"label": "当日",
-							"label_en": "At the door",
-							"amount": 2500,
-							"note": "1ドリンク付き",
-							"note_en": "Includes one drink"
-						}
-					]
-				}
-			},
-			{
 				"id": "event-lingo-puppet-theatre-christmas-2026",
 				"slug": "lingo-puppet-theatre-christmas-2026",
 				"locale": "ja",
@@ -6686,39 +6587,6 @@
 				}
 			},
 			{
-				"id": "photo-photos-jazz-book-lounge",
-				"slug": "photos-jazz-book-lounge",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "Jazz book lounge",
-					"image": {
-						"src": "/flyers/jazz-book-lounge.jpg",
-						"width": 960,
-						"height": 1200
-					},
-					"alt": "ジャズ&ブックラウンジのフライヤー。12月19日（土）18:00〜22:00、本を読む人たちとDJブースの写真入り。",
-					"key": "photos.jazz-book-lounge"
-				}
-			},
-			{
-				"id": "photo-photos-jazz-book-lounge-en",
-				"slug": "photos-jazz-book-lounge",
-				"locale": "en",
-				"translationOf": "photo-photos-jazz-book-lounge",
-				"status": "published",
-				"data": {
-					"name": "Jazz book lounge",
-					"image": {
-						"src": "/flyers/jazz-book-lounge.jpg",
-						"width": 960,
-						"height": 1200
-					},
-					"alt": "Flyer for Jazz and Book Lounge on Saturday 19 December, 18:00 to 22:00, with photos of the DJ booth and people reading at tables.",
-					"key": "photos.jazz-book-lounge"
-				}
-			},
-			{
 				"id": "photo-photos-gozalo",
 				"slug": "photos-gozalo",
 				"locale": "ja",
@@ -8411,11 +8279,11 @@
 					"title": "2026年12月",
 					"month": "2026-12-01T12:00:00+09:00",
 					"image": {
-						"src": "/flyers/calendar-2026-12.jpg",
-						"width": 1485,
-						"height": 1856
+						"src": "/flyers/calendar-2026-12-v2.jpg",
+						"width": 1144,
+						"height": 1430
 					},
-					"alt": "Vida Latina 2026年12月のスケジュールカレンダー。レッスン、パーティー、W大阪、モクシー、ジャズ・ブック・ラウンジ、パペットショー、Gozaloのライブ、大晦日パーティーなど12月の全日程。"
+					"alt": "Vida Latina 2026年12月のスケジュールカレンダー。レッスン、パーティー、W大阪、モクシー、12日（土）のバータイム、パペットショー、Gozaloのライブ、大晦日パーティーなど12月の全日程。"
 				}
 			},
 			{
@@ -8428,11 +8296,11 @@
 					"title": "December 2026",
 					"month": "2026-12-01T12:00:00+09:00",
 					"image": {
-						"src": "/flyers/calendar-2026-12.jpg",
-						"width": 1485,
-						"height": 1856
+						"src": "/flyers/calendar-2026-12-v2.jpg",
+						"width": 1144,
+						"height": 1430
 					},
-					"alt": "Vida Latina's schedule calendar for December 2026: every class and party, the hotel nights, Jazz Book Lounge, the puppet show, Gozalo live and the New Year's Eve party."
+					"alt": "Vida Latina's schedule calendar for December 2026: every class and party, the hotel nights, bar time only on Saturday the 12th, the puppet show, Gozalo live and the New Year's Eve party."
 				}
 			}
 		]
