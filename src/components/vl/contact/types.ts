@@ -14,21 +14,3 @@ export type ContactInfo = {
 	/** In edit mode, the dashboard fields of the phone number and the email address (`contactEdit()`). */
 	edit?: ContactEdit;
 };
-
-export type ReplyBy = "instagram" | "email" | "phone";
-
-export type ContactSubject = "lessons" | "event" | "hire" | "private" | "other";
-
-export interface ContactValues {
-	name: string;
-	email: string;
-	phone: string;
-	subject: ContactSubject;
-	message: string;
-}
-
-/** A composed message, ready to copy or put in an email. */
-export interface ComposedMessage {
-	subject: string;
-	body: string;
-}

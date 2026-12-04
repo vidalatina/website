@@ -499,3 +499,108 @@
     border-bottom: 1px solid color-mix(in oklab, var(--cream) 18%, transparent);
   }
 }
+
+/*
+ * The contact form drawn by the forms plugin (@emdash-cms/plugin-forms: plain HTML with `ec-form` classes), dressed
+ * as the mockup's form: 48px fields with 10px corners and a 1.5px edge, bold labels, the gold pill to send.
+ */
+@layer components {
+  .ec-form {
+    display: grid;
+    gap: 14px;
+  }
+  .ec-form-page {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .ec-form-field {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .ec-form-label {
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+  .ec-form-required {
+    margin-inline-start: 0.25em;
+    color: var(--highlight);
+  }
+  .ec-form-input {
+    width: 100%;
+    min-width: 0;
+    height: 3rem;
+    padding: 0 0.875rem;
+    border: 1.5px solid var(--input);
+    border-radius: 10px;
+    background: var(--background);
+    color: var(--foreground);
+    font: inherit;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 150ms, box-shadow 150ms;
+  }
+  .ec-form-input::placeholder {
+    color: var(--muted-foreground);
+  }
+  .ec-form-input:focus-visible {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+  textarea.ec-form-input {
+    height: auto;
+    min-height: 120px;
+    padding: 0.75rem 0.875rem;
+    resize: vertical;
+  }
+  select.ec-form-input {
+    appearance: none;
+    padding-inline-end: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236d554e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.875rem center;
+    cursor: pointer;
+  }
+  .ec-form-field:has(.ec-form-error:not(:empty)) .ec-form-input {
+    border-color: var(--destructive);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--destructive) 20%, transparent);
+  }
+  .ec-form-help {
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+  }
+  .ec-form-error {
+    color: var(--destructive);
+    font-size: 0.875rem;
+  }
+  .ec-form-error:empty {
+    display: none;
+  }
+  .ec-form-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .ec-form-submit {
+    @apply inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-full border-[1.5px] border-gold bg-gold px-[26px] lift-3 text-center text-[15.5px] leading-[1.4] font-black text-on-gold transition-colors outline-none hover:border-gold-soft hover:bg-gold-soft focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid disabled:cursor-progress disabled:opacity-80;
+  }
+  .ec-form-status {
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  .ec-form-status:empty {
+    display: none;
+  }
+  .ec-form-status--success {
+    padding: 1rem 1.25rem;
+    border-radius: 1rem;
+    background: var(--cream);
+    color: var(--background);
+  }
+  .ec-form-status--error {
+    color: var(--destructive);
+  }
+}
