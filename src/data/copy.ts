@@ -297,6 +297,8 @@ export const copy = {
 			tagline: { ja: "ラテンバー＆ダンススクール", en: "Latin Bar & Dance School" },
 		},
 		nights: {
+			/* Under a hotel night in the calendar. */
+			hotelNote: { ja: "この日、阿波座のスタジオはお休みです。", en: "The Awaza studio is closed tonight." },
 			closedTonight: { ja: "今夜はお休みです", en: "Closed tonight" },
 			closedOnDay: { ja: "この日はお休みです", en: "Closed on this day" },
 			privateTonight: { ja: "今夜は貸切です", en: "Private event tonight" },

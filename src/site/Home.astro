@@ -19,11 +19,12 @@ import { hireRates, hireSpecs } from "@/data/prices";
 import { contactEdit, editOf, getCalendarChanges, getMonthCalendars, getRegularNights, shown } from "@/content/sync";
 import { createSchedule } from "@/data/schedule";
 import { site, venues } from "@/data/site";
-import type { Lang, Night, Photo, PriceTier, VLEvent } from "@/data/types";
+import type { DanceStyle, Lang, Night, Photo, PriceTier, VLEvent } from "@/data/types";
 import { loadEvents } from "@/lib/events";
 import { loadNews } from "@/lib/news";
 import { addDays, dayOfMonth, formatDay, formatYen, href, parseDay, t, keepUntilMidnight, todayInOsaka } from "@/lib/format";
 import Site from "@/layouts/Site.astro";
+import { StyleLegend } from "@/components/vl/schedule/StyleLegend";
 import { ScheduleView } from "@/site/islands/ScheduleView";
 import { eventHref, venueList } from "@/site/shared";
 
@@ -51,6 +52,10 @@ const week = getNights(monday, 7);
 const year = parseDay(today).getUTCFullYear();
 const month = parseDay(today).getUTCMonth() + 1;
 const monthNights = getMonth(year, month);
+// The colour key under the calendar names the styles this week and this month show, in this order.
+const styleOrder: DanceStyle[] = ["salsa", "bachata", "zouk", "kizomba", "social", "show"];
+const shownStyles = new Set([...monthNights, ...week].flatMap((night) => night.styles));
+const styles = styleOrder.filter((style) => shownStyles.has(style));
 
 // The printed calendars from the dashboard's "Monthly calendars" list: this month's and any later one the
 // studio has published. The page is stored until midnight, so a month that is over drops off by itself.
@@ -237,8 +242,9 @@ const inlineLink =
 				venues={shown(lang, venueList)}
 				today={today}
 			/>
-			<div class="mt-4 flex flex-wrap gap-3">
-				{str.schedulePage && <a href={h("/schedule")} class={ghostButton} {...edit("schedulePage")}>{str.schedulePage}</a>}
+			<div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+				<p class="text-muted-foreground m-0 text-sm font-bold" {...edit("legend")}>{str.legend}</p>
+				<StyleLegend lang={lang} styles={styles} />
 			</div>
 			{
 				calendars.length ? (

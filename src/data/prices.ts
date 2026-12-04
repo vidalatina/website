@@ -67,14 +67,21 @@ export const tiers = {
 
 export interface GroupPriceRow {
 	id: string;
-	/** The day or rule, such as "Wednesday" or "3rd Friday". */
+	/**
+	 * The day, such as "Wednesday". A night away from the studio is headed by the Fridays it falls on, from
+	 * the weekly schedule ("1st Friday of the month"); its `day` here is only used without one.
+	 */
 	day: L10n;
 	title: L10n;
-	times: L10n;
 	venue: VenueId;
 	styles: DanceStyle[];
 	tiers: PriceTier[];
+	/** Something the weekly schedule does not say, under the lines that give each night's weeks. */
 	note?: L10n;
+	/** The night hour by hour, from the weekly schedule (`scheduleRows()`). */
+	hours?: { start: string; end?: string; label: L10n }[];
+	/** Which classes run on which weeks, one line per night, from the weekly schedule (`scheduleRows()`). */
+	lines?: L10n[];
 	/** The weekly night its hours come from, as "collection:slug". Set when the dashboard has one. */
 	edit?: string;
 }
@@ -84,7 +91,6 @@ export const groupPrices: GroupPriceRow[] = [
 		id: "tuesday",
 		day: { ja: "火曜日", en: "Tuesday" },
 		title: { ja: "バータイム&ラテンダンス・ソーシャル", en: "Bar time and social dancing" },
-		times: { ja: "19:00〜23:00", en: "19:00 to 23:00" },
 		venue: "studio",
 		styles: ["social"],
 		tiers: tiers.barTime,
@@ -97,68 +103,39 @@ export const groupPrices: GroupPriceRow[] = [
 			ja: "ズーク、サルサまたはバチャータ、パーティー",
 			en: "Zouk, then salsa or bachata, then party",
 		},
-		times: {
-			ja: "19:00 ズーク/20:00 サルサまたはバチャータ/21:00〜23:00 パーティー",
-			en: "19:00 zouk, 20:00 salsa or bachata, 21:00 to 23:00 party",
-		},
 		venue: "studio",
 		styles: ["zouk", "salsa", "bachata"],
 		tiers: tiers.twoClasses,
-		note: {
-			ja: "20:00のレッスンはサルサとバチャータが週替わりです。",
-			en: "The 20:00 class alternates between salsa and bachata each week.",
-		},
 	},
 	{
 		id: "thursday",
 		day: { ja: "木曜日", en: "Thursday" },
 		title: { ja: "サルサ(On1)またはバチャータ、パーティー", en: "Salsa On1 or bachata, then party" },
-		times: { ja: "19:30 レッスン/20:30〜23:00 パーティー", en: "19:30 class, 20:30 to 23:00 party" },
 		venue: "studio",
 		styles: ["salsa", "bachata"],
 		tiers: tiers.oneClass,
-		note: {
-			ja: "第1・3・5木曜はサルサ、第2・4木曜はバチャータです。",
-			en: "Salsa on the 1st, 3rd and 5th Thursdays, bachata on the 2nd and 4th.",
-		},
 	},
 	{
 		id: "friday",
 		day: { ja: "金曜日(スタジオ)", en: "Friday at the studio" },
 		title: { ja: "バチャータ、サルサ、パーティー", en: "Bachata, then salsa, then party" },
-		times: {
-			ja: "19:00 バチャータ/20:00 サルサ/21:00〜24:00 パーティー",
-			en: "19:00 bachata, 20:00 salsa, 21:00 to 24:00 party",
-		},
 		venue: "studio",
 		styles: ["bachata", "salsa"],
 		tiers: tiers.twoClasses,
-		note: {
-			ja: "月に2回の金曜日はホテルでのパーティーとなり、スタジオはお休みです。",
-			en: "On two Fridays a month the night moves to a hotel and the studio is closed.",
-		},
 	},
 	{
 		id: "saturday",
 		day: { ja: "土曜日", en: "Saturday" },
 		title: { ja: "バチャータまたはサルサ、パーティー", en: "Bachata or salsa, then party" },
-		times: { ja: "19:30 レッスン/20:30〜24:00 パーティー", en: "19:30 class, 20:30 to 24:00 party" },
 		venue: "studio",
 		styles: ["bachata", "salsa"],
 		tiers: tiers.oneClass,
-		note: {
-			ja: "バチャータとサルサが週替わりです。特別イベントになる土曜日もあります。",
-			en: "Bachata and salsa alternate each week. Some Saturdays are special events instead.",
-		},
+		note: { ja: "特別イベントになる土曜日もあります。", en: "Some Saturdays are special events instead." },
 	},
 	{
 		id: "w-osaka",
 		day: { ja: "毎月1回の金曜日", en: "One Friday a month" },
 		title: { ja: "W大阪 サルサ&ラテンダンスナイト", en: "W Osaka Salsa & Latin Dance Night" },
-		times: {
-			ja: "19:00 初心者向けサルサレッスン/20:00〜23:00 DJパーティー",
-			en: "19:00 beginner salsa lesson, 20:00 to 23:00 DJ party",
-		},
 		venue: "w-osaka",
 		styles: ["salsa"],
 		tiers: tiers.wOsaka,
@@ -171,10 +148,6 @@ export const groupPrices: GroupPriceRow[] = [
 		id: "moxy",
 		day: { ja: "第3金曜日", en: "3rd Friday" },
 		title: { ja: "モクシー ラテンダンスパーティー", en: "Moxy Latin Dance Party" },
-		times: {
-			ja: "19:00 ミオによる初心者向けサルサとバチャータ(各30分)/20:00〜23:00 DJ Mioのパーティー",
-			en: "19:00 beginner salsa and bachata with Mio (30 minutes each), 20:00 to 23:00 party with DJ Mio",
-		},
 		venue: "moxy-honmachi",
 		styles: ["salsa", "bachata"],
 		tiers: tiers.moxy,

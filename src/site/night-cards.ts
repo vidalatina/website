@@ -1,42 +1,27 @@
-import type { GroupPriceGroup, GroupPriceSlot } from "@/components/vl/pricing/GroupPrices";
+import type { GroupPriceGroup } from "@/components/vl/pricing/GroupPrices";
 import type { GroupPriceRow } from "@/data/prices";
 import { venues } from "@/data/site";
 import type { Photo } from "@/data/types";
 
 /**
- * "19:00 zouk, 20:00 salsa or bachata, 21:00 to 23:00 party" as one line per class, the way the mockup's
- * schedule cards list a night. Both languages must split into the same number of parts; otherwise the
- * card keeps the sentence.
+ * One card per night, from a row of `scheduleRows()`: the day, what the night is called when it is not plain,
+ * which weeks have which classes, its hours one per line with their start and end ("19:30–20:30 Salsa On1 or
+ * Bachata"), and its prices. A night of one long session (Tuesday) is named, with its hours under the name.
  */
-const timePattern = /^(\d{1,2}:\d{2}(?:\s*(?:〜|~|–|to)\s*\d{1,2}:\d{2})?)\s*(.*)$/;
-
-function splitTimes(row: Pick<GroupPriceRow, "times">): GroupPriceSlot[] | undefined {
-	const ja = row.times.ja.split(/[/／]/).map((part) => part.trim());
-	const en = row.times.en.split(/,\s*/).map((part) => part.trim());
-	if (ja.length < 2 || ja.length !== en.length) return undefined;
-	const slots: GroupPriceSlot[] = [];
-	for (const [i, jaPart] of ja.entries()) {
-		const a = timePattern.exec(jaPart);
-		const b = timePattern.exec(en[i] ?? "");
-		if (!a?.[1] || !b) return undefined;
-		slots.push({ time: a[1].replace(/\s*(?:〜|~|to)\s*/, "–"), label: { ja: a[2] ?? "", en: b[2] ?? "" } });
-	}
-	return slots;
-}
-
-/** One card per night: the day, what the night is called when it is not plain, its hours and prices. */
 export function nightCard(row: GroupPriceRow, options: { poster?: Photo; tiers?: GroupPriceRow["tiers"] } = {}): GroupPriceGroup {
 	const away = row.venue !== "studio";
-	const slots = splitTimes(row);
+	const hours = row.hours ?? [];
+	const time = (hour: (typeof hours)[number]) => (hour.end ? `${hour.start}–${hour.end}` : hour.start);
+	const single = hours.length === 1 ? hours[0] : undefined;
 	return {
 		id: row.id,
 		title: row.day,
-		// A night with one long session (Tuesday) or away from the studio says what it is.
-		name: away || !slots ? row.title : undefined,
+		name: away || single ? row.title : undefined,
 		venue: away ? venues[row.venue].name : undefined,
+		lines: row.lines,
 		note: row.note,
-		slots,
-		times: row.times,
+		slots: single ? undefined : hours.map((hour) => ({ time: time(hour), label: hour.label })),
+		times: single ? { ja: time(single), en: time(single) } : undefined,
 		edit: row.edit,
 		poster: options.poster,
 		tiers: options.tiers ?? row.tiers,

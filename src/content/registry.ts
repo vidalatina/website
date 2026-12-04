@@ -173,7 +173,6 @@ const priceGroups: Record<string, string> = {
 
 const formNames: Record<Page, { slug: string; label: string }> = {
 	home: { slug: "home", label: "Home" },
-	schedule: { slug: "schedule", label: "Schedule" },
 	lessons: { slug: "lessons", label: "Lessons" },
 	events: { slug: "events", label: "Events page" },
 	rental: { slug: "venue-hire", label: "Venue hire" },
@@ -201,7 +200,6 @@ const fieldName = (key: string) => {
 /** The text each page's entries are titled by. The home page's title is the wordmark, so the line under it. */
 const titleKeys: Record<Page, string> = {
 	home: "views.home.heroLine",
-	schedule: "views.schedule.title",
 	lessons: "copy.lessons.title",
 	events: "copy.events.title",
 	rental: "views.venueHire.title",
@@ -236,7 +234,7 @@ const isLong = (text: L10n) => text.ja.length > 40 || text.en.length > 80 || /\n
 
 /**
  * Texts whose box in the dashboard has several lines although the wording in code fits on one, so an editor
- * can break them: the note under a class night (the studio wants Wednesday's and Thursday's on two lines).
+ * can break them: the note under a class night.
  * Their field keeps its name; only its box changes.
  */
 const multiline = [/^prices\.groupPrices\.[^.]+\.note$/];
@@ -261,13 +259,16 @@ const unshown = new Set([
 	"prices.groupPrices.thursday.title",
 	"prices.groupPrices.friday.title",
 	"prices.groupPrices.saturday.title",
+	// A hotel night is headed by the Fridays the weekly schedule gives it.
+	"prices.groupPrices.w-osaka.day",
+	"prices.groupPrices.moxy.day",
 	"prices.hireSpecs.floor.label",
 ]);
 
 const copyPages: Record<string, Page> = { hire: "rental", firstTime: "first-time" };
 const viewPages: Record<string, Page> = { firstTime: "first-time", notFound: "site", venueHire: "rental" };
 const pricePages: [RegExp, Page][] = [
-	[/^(tiers|groupPrices)/, "schedule"],
+	[/^(tiers|groupPrices)/, "lessons"],
 	[/^(private|lessonPacks)/, "lessons"],
 	[/^hire/, "rental"],
 ];
@@ -319,7 +320,6 @@ function build(): Registry {
 	const addText = (path: string[], page: Page, place: string[], target: L10n) => {
 		if (!target.ja || !target.en) return;
 		// The times of a class night in the price tables come from the weekly schedule.
-		if (/^prices\.groupPrices\.[^.]+\.times$/.test(path.join("."))) return;
 		// Texts the data needs but no page shows: a field for one would change nothing.
 		if (unshown.has(path.join("."))) return;
 		const count = texts.push(

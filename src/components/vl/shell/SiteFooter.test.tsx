@@ -35,8 +35,7 @@ test("footer lists contact channels and page links in English", async () => {
 	await expect.element(nav.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/en");
 	await expect.element(nav.getByRole("link", { name: "Lessons & Prices" })).toHaveAttribute("href", "/en/lessons");
 	await expect.element(nav.getByRole("link", { name: "Venue Hire" })).toHaveAttribute("href", "/en/venue-hire");
-	// The two pages without a header pill are reachable from here.
-	await expect.element(nav.getByRole("link", { name: "Schedule" })).toHaveAttribute("href", "/en/schedule");
+	// The page without a header pill is reachable from here.
 	await expect.element(nav.getByRole("link", { name: "First time?" })).toHaveAttribute("href", "/en/first-time");
 	await expect.element(screen.getByText("© Vida Latina Dance Co. Est. 2002")).toBeVisible();
 	await page.screenshot({ path: `${shots}/footer-en-desktop.png` });

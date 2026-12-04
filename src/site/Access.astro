@@ -12,7 +12,7 @@ import { getPhoto } from "@/data/photos";
 import { site } from "@/data/site";
 import type { Lang } from "@/data/types";
 import Site from "@/layouts/Site.astro";
-import { href, t } from "@/lib/format";
+import { scheduleHref, t } from "@/lib/format";
 import { AccessMessage } from "./islands/AccessMessage";
 import { contactInfo } from "./shared";
 
@@ -149,7 +149,7 @@ const link =
 				</tbody>
 			</table>
 			<p class="mt-3 mb-0">
-				{text.scheduleLink && <a href={href("/schedule", lang)} class:list={[link, "inline-flex min-h-11 items-center"]} {...edit("scheduleLink")}>{text.scheduleLink}</a>}
+				{text.scheduleLink && <a href={scheduleHref(lang)} class:list={[link, "inline-flex min-h-11 items-center"]} {...edit("scheduleLink")}>{text.scheduleLink}</a>}
 			</p>
 		</div>
 	</section>

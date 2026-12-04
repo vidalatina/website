@@ -27,7 +27,7 @@ describe("registry", () => {
 	});
 
 	test("a class night's note gets a box of several lines, so an editor can break it, and keeps its field name", () => {
-		for (const night of ["wednesday", "thursday"]) {
+		for (const night of ["tuesday", "saturday"]) {
 			const leaf = registry.texts.find((text) => text.key === `prices.groupPrices.${night}.note`);
 			expect(leaf?.field).toBe(`group_prices_${night}_note`);
 			expect(leaf && isLongText(leaf), night).toBe(true);
@@ -38,7 +38,7 @@ describe("registry", () => {
 	});
 
 	test("a page text's box is as tall as its wording, from three lines up to eight", () => {
-		const note = registry.texts.find((text) => text.key === "prices.groupPrices.wednesday.note");
+		const note = registry.texts.find((text) => text.key === "prices.groupPrices.saturday.note");
 		expect(note && rowsOf(note.initial)).toBe(3);
 		const history = registry.texts.find((text) => text.key === "copy.about.history");
 		expect(history && rowsOf(history.initial)).toBe(8);
@@ -52,8 +52,8 @@ describe("registry", () => {
 			expect(leaf.label.en, leaf.key).toMatch(/^[A-Z0-9]/);
 		}
 		const label = (key: string) => registry.texts.find((text) => text.key === key)?.label;
-		expect(label("prices.groupPrices.wednesday.note")).toEqual({ ja: "水曜日の補足", en: "Wednesday: note" });
-		expect(label("views.schedule.title")).toEqual({ ja: "ページタイトル", en: "Page title" });
+		expect(label("prices.groupPrices.saturday.note")).toEqual({ ja: "土曜日の補足", en: "Saturday: note" });
+		expect(label("views.venueHire.title")).toEqual({ ja: "ページタイトル", en: "Page title" });
 		expect(label("views.home.lessonsLink")).toEqual({ ja: "レッスンへのリンク", en: "Link to Lessons" });
 	});
 
@@ -68,7 +68,6 @@ describe("registry", () => {
 		const titles = Object.fromEntries(registry.forms.map((form) => [form.page, form.titleField]));
 		expect(titles).toEqual({
 			home: "hero_line",
-			schedule: "title",
 			lessons: "title",
 			events: "title",
 			rental: "title",
@@ -78,11 +77,14 @@ describe("registry", () => {
 			site: "tagline",
 		});
 		for (const form of registry.forms) expect(form.fields[0]?.field, form.collection).toBe(form.titleField);
-		const schedule = registry.forms.find((form) => form.page === "schedule");
-		expect(schedule?.fields.slice(0, 2).map((leaf) => leaf.field)).toEqual(["title", "lead"]);
-		// The price cards' texts come after the page's own.
-		const firstPrice = schedule?.fields.findIndex((leaf) => leaf.key.startsWith("prices.")) ?? -1;
-		expect(schedule?.fields.slice(firstPrice).every((leaf) => leaf.key.startsWith("prices."))).toBe(true);
+		const lessons = registry.forms.find((form) => form.page === "lessons");
+		expect(lessons?.fields.slice(0, 2).map((leaf) => leaf.field)).toEqual(["title", "intro"]);
+		// The class nights' and the prices' texts come after the page's own.
+		const firstPrice = lessons?.fields.findIndex((leaf) => leaf.key.startsWith("prices.")) ?? -1;
+		expect(firstPrice).toBeGreaterThan(0);
+		expect(lessons?.fields.slice(firstPrice).every((leaf) => leaf.key.startsWith("prices."))).toBe(true);
+		// A hotel night's heading comes from the weekly schedule, so it is no field.
+		expect(lessons?.fields.some((leaf) => leaf.key === "prices.groupPrices.w-osaka.day")).toBe(false);
 	});
 
 	test("the Venue Hire form is named after the page, and keeps its collection", () => {
