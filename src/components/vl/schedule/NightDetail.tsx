@@ -6,11 +6,12 @@ import { cn } from "@/lib/utils";
 import { button } from "@/components/vl/home/styles";
 import { findVenue, isHotelNight, slotTime } from "./helpers";
 import { DayBadge } from "./DayBadge";
-import { strings } from "./strings";
+import { type NightTexts, strings } from "./strings";
 
 export interface NightDetailProps {
 	night: Night;
 	lang: Lang;
+	texts: NightTexts;
 	venues: Venue[];
 	eventHref?: (slug: string) => string;
 	headingLevel?: "h2" | "h3";
@@ -22,6 +23,7 @@ export interface NightDetailProps {
 export function NightDetail({
 	night,
 	lang,
+	texts,
 	venues,
 	eventHref,
 	headingLevel: Heading = "h3",
@@ -32,6 +34,7 @@ export function NightDetail({
 	const venue = findVenue(venues, night);
 	const hotel = isHotelNight(venues, night);
 	const open = night.status === "open";
+	const heading = open ? undefined : night.status === "closed" ? texts.closedOnDay : texts.privateOnDay;
 
 	return (
 		<article className={cn("flex flex-col gap-4", className)} lang={lang}>
@@ -43,10 +46,14 @@ export function NightDetail({
 						!open && "text-muted-foreground",
 					)}
 				>
-					{open ? <span data-vl-edit={night.edit ? `${night.edit}:title` : undefined}>{t(night.title, lang)}</span> : night.status === "closed" ? s.closedOnDay : s.privateOnDay}
+					{open ? <span data-vl-edit={night.edit ? `${night.edit}:title` : undefined}>{t(night.title, lang)}</span> : (
+						<span {...heading?.edit}>{heading ? t(heading, lang) : null}</span>
+					)}
 				</Heading>
 				{night.status === "private" ? (
-					<p className="text-muted-foreground text-pretty">{s.privateNote}</p>
+					<p {...texts.privateNote.edit} className="text-muted-foreground text-pretty">
+						{t(texts.privateNote, lang)}
+					</p>
 				) : null}
 				{night.status === "closed" && night.note ? (
 					<p className="text-muted-foreground text-pretty">{t(night.note, lang)}</p>
@@ -109,7 +116,9 @@ export function NightDetail({
 
 					{night.note ? <p className="text-muted-foreground -mt-2 text-[14.5px] text-pretty">{t(night.note, lang)}</p> : null}
 
-					<p className="m-0 font-bold">{s.booking[night.booking]}</p>
+					<p {...texts.booking[night.booking].edit} className="m-0 font-bold">
+						{t(texts.booking[night.booking], lang)}
+					</p>
 
 					{venue ? (
 						<section aria-label={s.where} className="border-border flex flex-col gap-0.5 border-t border-dashed pt-3">

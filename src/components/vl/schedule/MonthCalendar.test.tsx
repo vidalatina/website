@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import { copy } from "@/data/copy";
 import { page, userEvent } from "vitest/browser";
 import { renderToString } from "react-dom/server";
 import { render } from "vitest-browser-react";
@@ -15,7 +16,7 @@ describe("MonthCalendar", () => {
 				await page.viewport(w.width, w.height);
 				await render(
 					<Frame>
-						<MonthCalendar
+						<MonthCalendar texts={copy.shared.nights}
 							nights={novemberNights}
 							year={2026}
 							month={11}
@@ -33,7 +34,7 @@ describe("MonthCalendar", () => {
 
 	test("today is marked and selected, and its detail shows", async () => {
 		const screen = await render(
-			<MonthCalendar nights={novemberNights} year={2026} month={11} lang="en" venues={venues} today={TODAY} />,
+			<MonthCalendar texts={copy.shared.nights} nights={novemberNights} year={2026} month={11} lang="en" venues={venues} today={TODAY} />,
 		);
 		const today = screen.getByRole("gridcell", { name: /25 November 2026/ });
 		await expect.element(today).toHaveAttribute("aria-current", "date");
@@ -44,7 +45,7 @@ describe("MonthCalendar", () => {
 	test("arrow keys move and Enter selects, with the night in the payload", async () => {
 		const calls: [string, Night | undefined][] = [];
 		const screen = await render(
-			<MonthCalendar
+			<MonthCalendar texts={copy.shared.nights}
 				nights={novemberNights}
 				year={2026}
 				month={11}
@@ -78,7 +79,7 @@ describe("MonthCalendar", () => {
 
 	test("closed and private days read as such, and clicks select", async () => {
 		const screen = await render(
-			<MonthCalendar nights={novemberNights} year={2026} month={11} lang="ja" venues={venues} today={TODAY} />,
+			<MonthCalendar texts={copy.shared.nights} nights={novemberNights} year={2026} month={11} lang="ja" venues={venues} today={TODAY} />,
 		);
 		await screen.getByRole("gridcell", { name: /11月14日/ }).click();
 		await expect.element(screen.getByRole("heading", { name: "この日は貸切です" })).toBeVisible();
@@ -88,7 +89,7 @@ describe("MonthCalendar", () => {
 
 	test("keys stop at the edges of the month", async () => {
 		const screen = await render(
-			<MonthCalendar nights={novemberNights} year={2026} month={11} lang="en" venues={venues} today={TODAY} />,
+			<MonthCalendar texts={copy.shared.nights} nights={novemberNights} year={2026} month={11} lang="en" venues={venues} today={TODAY} />,
 		);
 		await userEvent.keyboard("{Tab}{PageDown}");
 		await expect.element(screen.getByRole("grid", { name: /November 2026/ })).toBeVisible();
@@ -102,7 +103,7 @@ describe("ScheduleExplorer", () => {
 				await page.viewport(w.width, w.height);
 				await render(
 					<Frame>
-						<ScheduleExplorer
+						<ScheduleExplorer texts={copy.shared.nights}
 							monthNights={novemberNights}
 							weekNights={weekNights}
 							year={2026}
@@ -123,7 +124,7 @@ describe("ScheduleExplorer", () => {
 	test("switches between the week and the month", async () => {
 		await page.viewport(1280, 900);
 		const screen = await render(
-			<ScheduleExplorer
+			<ScheduleExplorer texts={copy.shared.nights}
 				monthNights={novemberNights}
 				weekNights={weekNights}
 				year={2026}
@@ -140,7 +141,7 @@ describe("ScheduleExplorer", () => {
 		await expect.element(screen.getByRole("list", { name: "This week" })).not.toBeInTheDocument();
 	});
 	const explorer = (
-		<ScheduleExplorer
+		<ScheduleExplorer texts={copy.shared.nights}
 			monthNights={novemberNights}
 			weekNights={weekNights}
 			year={2026}

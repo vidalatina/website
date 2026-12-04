@@ -3,7 +3,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Lang, Night, Venue } from "@/data/types";
 import { cn } from "@/lib/utils";
 import { MonthCalendar } from "./MonthCalendar";
-import { strings } from "./strings";
+import { type NightTexts, strings } from "./strings";
 import { TonightCard, type TonightCardProps } from "./TonightCard";
 import { WeekSchedule } from "./WeekSchedule";
 
@@ -13,11 +13,13 @@ export interface ScheduleExplorerProps {
 	year: number;
 	month: number;
 	lang: Lang;
+	/** The words for closed and private nights and for booking (`copy.shared.nights`, through `shown()`). */
+	texts: NightTexts;
 	venues: Venue[];
 	today: string;
 	eventHref?: (slug: string) => string;
 	/** Adds a "Tonight" view in front of the week and month, as on the home page. */
-	tonight?: Omit<TonightCardProps, "lang" | "venues" | "className">;
+	tonight?: Omit<TonightCardProps, "lang" | "texts" | "venues" | "className">;
 	defaultView?: "tonight" | "week" | "month";
 	className?: string;
 }
@@ -39,6 +41,7 @@ export function ScheduleExplorer({
 	year,
 	month,
 	lang,
+	texts,
 	venues,
 	today,
 	eventHref,
@@ -65,15 +68,16 @@ export function ScheduleExplorer({
 			</TabsList>
 			{tonight ? (
 				<TabsContent value="tonight" className={panel}>
-					<TonightCard {...tonight} lang={lang} venues={venues} />
+					<TonightCard {...tonight} lang={lang} texts={texts} venues={venues} />
 				</TabsContent>
 			) : null}
 			<TabsContent value="week" className={panel}>
-				<WeekSchedule nights={weekNights} lang={lang} venues={venues} today={today} eventHref={eventHref} />
+				<WeekSchedule nights={weekNights} lang={lang} texts={texts} venues={venues} today={today} eventHref={eventHref} />
 			</TabsContent>
 			<TabsContent value="month" className={panel}>
 				<MonthCalendar
 					nights={monthNights}
+					texts={texts}
 					year={year}
 					month={month}
 					lang={lang}

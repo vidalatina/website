@@ -5,7 +5,7 @@ import type { EditAttrs, Lang, Night, Venue } from "@/data/types";
 import { t, weekday } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { findVenue, isHotelNight, shortDate, slotTime } from "./helpers";
-import { strings } from "./strings";
+import { type NightTexts, strings } from "./strings";
 
 export interface ScheduleAction {
 	label: string;
@@ -17,6 +17,7 @@ export interface ScheduleAction {
 export interface TonightCardProps {
 	night: Night;
 	lang: Lang;
+	texts: NightTexts;
 	venues: Venue[];
 	isToday: boolean;
 	// The next open night, featured when `night` is closed or private.
@@ -49,7 +50,7 @@ function PosterDate({ date, lang, size }: { date: string; lang: Lang; size: "her
 	);
 }
 
-function NightFacts({ night, lang, venues }: { night: Night; lang: Lang; venues: Venue[] }) {
+function NightFacts({ night, lang, texts, venues }: { night: Night; lang: Lang; texts: NightTexts; venues: Venue[] }) {
 	const s = strings[lang];
 	const venue = findVenue(venues, night);
 	const hotel = isHotelNight(venues, night);
@@ -122,7 +123,9 @@ function NightFacts({ night, lang, venues }: { night: Night; lang: Lang; venues:
 			) : null}
 
 			<div className="flex flex-col gap-1">
-				<p className="font-medium sm:text-lg">{s.booking[night.booking]}</p>
+				<p {...texts.booking[night.booking].edit} className="font-medium sm:text-lg">
+					{t(texts.booking[night.booking], lang)}
+				</p>
 				{venue ? (
 					<p className="text-cream/80 text-sm sm:text-base">
 						<span {...venue.name.edit}>{t(venue.name, lang)}</span>
@@ -139,6 +142,7 @@ function NightFacts({ night, lang, venues }: { night: Night; lang: Lang; venues:
 export function TonightCard({
 	night,
 	lang,
+	texts,
 	venues,
 	isToday,
 	nextOpen,
@@ -154,11 +158,11 @@ export function TonightCard({
 	const closedHeading =
 		night.status === "closed"
 			? isToday
-				? s.closedTonight
-				: s.closedOnDay
+				? texts.closedTonight
+				: texts.closedOnDay
 			: isToday
-				? s.privateTonight
-				: s.privateOnDay;
+				? texts.privateTonight
+				: texts.privateOnDay;
 
 	return (
 		<section
@@ -180,7 +184,7 @@ export function TonightCard({
 				</div>
 				<div className="flex flex-col gap-3">
 					<h2 id={titleId} className="font-display text-3xl leading-[1.05] text-balance sm:text-5xl">
-						{open ? <span data-vl-edit={night.edit ? `${night.edit}:title` : undefined}>{t(night.title, lang)}</span> : closedHeading}
+						{open ? <span data-vl-edit={night.edit ? `${night.edit}:title` : undefined}>{t(night.title, lang)}</span> : <span {...closedHeading.edit}>{t(closedHeading, lang)}</span>}
 					</h2>
 					{open && night.styles.length ? (
 						<ul className="hidden flex-wrap gap-x-4 gap-y-1 sm:flex">
@@ -192,13 +196,17 @@ export function TonightCard({
 							))}
 						</ul>
 					) : null}
-					{night.status === "private" ? <p className="text-cream/80 text-pretty">{s.privateNote}</p> : null}
+					{night.status === "private" ? (
+						<p {...texts.privateNote.edit} className="text-cream/80 text-pretty">
+							{t(texts.privateNote, lang)}
+						</p>
+					) : null}
 				</div>
 			</div>
 
 			<div className="bg-wine-deep/70 flex flex-col justify-between gap-6 p-5 sm:gap-8 sm:p-10 lg:p-12">
 				{open ? (
-					<NightFacts night={night} lang={lang} venues={venues} />
+					<NightFacts night={night} lang={lang} texts={texts} venues={venues} />
 				) : featured ? (
 					<div className="flex flex-col gap-6">
 						<div className="flex flex-col gap-3">
@@ -208,10 +216,12 @@ export function TonightCard({
 								{t(featured.title, lang)}
 							</h3>
 						</div>
-						<NightFacts night={featured} lang={lang} venues={venues} />
+						<NightFacts night={featured} lang={lang} texts={texts} venues={venues} />
 					</div>
 				) : (
-					<p className="text-cream/80 text-lg">{s.closedNote}</p>
+					<p {...texts.closedNote.edit} className="text-cream/80 text-lg">
+						{t(texts.closedNote, lang)}
+					</p>
 				)}
 
 				{primaryAction?.label || secondaryAction?.label ? (

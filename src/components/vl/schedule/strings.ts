@@ -1,19 +1,27 @@
-import type { Booking, Lang } from "@/data/types";
+import type { Booking, L10n, Lang } from "@/data/types";
+
+/**
+ * The schedule's words for a closed or private night and for how to book, from the shared form
+ * (`copy.shared.nights`): the page hands them over through `shown()`, so they can be typed over in edit mode.
+ */
+export interface NightTexts {
+	closedTonight: L10n;
+	closedOnDay: L10n;
+	privateTonight: L10n;
+	privateOnDay: L10n;
+	privateNote: L10n;
+	closedNote: L10n;
+	booking: Record<Booking, L10n>;
+	chooseDay: L10n;
+}
 
 interface ScheduleStrings {
 	tonight: string;
 	nextNight: string;
 	today: string;
 	closed: string;
-	closedTonight: string;
-	closedOnDay: string;
-	privateTonight: string;
-	privateOnDay: string;
 	privateLabel: string;
-	privateNote: string;
-	closedNote: string;
 	nextOpen: string;
-	booking: Record<Booking, string>;
 	hotelNotice: (venue: string, tonight: boolean) => string;
 	hotelShort: string;
 	studioClosed: string;
@@ -33,7 +41,6 @@ interface ScheduleStrings {
 	daysLabel: string;
 	viewLabel: string;
 	legend: string;
-	chooseDay: string;
 }
 
 export const strings: Record<Lang, ScheduleStrings> = {
@@ -42,19 +49,8 @@ export const strings: Record<Lang, ScheduleStrings> = {
 		nextNight: "次の営業日",
 		today: "今日",
 		closed: "休み",
-		closedTonight: "今夜はお休みです",
-		closedOnDay: "この日はお休みです",
-		privateTonight: "今夜は貸切です",
-		privateOnDay: "この日は貸切です",
 		privateLabel: "貸切",
-		privateNote: "プライベートイベントのため、一般のご入場はできません。",
-		closedNote: "スタジオはお休みです。",
 		nextOpen: "次の営業日",
-		booking: {
-			"walk-in": "予約不要です。そのままお越しください。",
-			recommended: "ご予約をおすすめします。",
-			required: "ご予約が必要です。",
-		},
 		hotelNotice: (venue, tonight) =>
 			`${tonight ? "今夜" : "この日"}は${venue}で開催します。阿波座のスタジオはお休みです。`,
 		hotelShort: "ホテル",
@@ -75,26 +71,14 @@ export const strings: Record<Lang, ScheduleStrings> = {
 		daysLabel: "日付を選ぶ",
 		viewLabel: "表示の切り替え",
 		legend: "ダンススタイル",
-		chooseDay: "日付を選ぶと、その日の詳細が表示されます。",
 	},
 	en: {
 		tonight: "Tonight",
 		nextNight: "Next night",
 		today: "Today",
 		closed: "Closed",
-		closedTonight: "Closed tonight",
-		closedOnDay: "Closed on this day",
-		privateTonight: "Private event tonight",
-		privateOnDay: "Private event",
 		privateLabel: "Private",
-		privateNote: "The room is booked for a private event and is not open to the public.",
-		closedNote: "The studio is closed.",
 		nextOpen: "Next open night",
-		booking: {
-			"walk-in": "No booking needed, just come.",
-			recommended: "Booking recommended.",
-			required: "Booking required.",
-		},
 		hotelNotice: (venue, tonight) =>
 			`${tonight ? "Tonight" : "This night"} is at ${venue}. The Awaza studio is closed.`,
 		hotelShort: "Hotel",
@@ -115,6 +99,5 @@ export const strings: Record<Lang, ScheduleStrings> = {
 		daysLabel: "Choose a day",
 		viewLabel: "Schedule view",
 		legend: "Dance styles",
-		chooseDay: "Choose a day to see what is on.",
 	},
 };

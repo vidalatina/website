@@ -15,10 +15,11 @@ import { cn } from "@/lib/utils";
 import { findVenue, isHotelNight } from "./helpers";
 import { NightDetail } from "./NightDetail";
 import { card } from "@/components/vl/home/styles";
-import { strings } from "./strings";
+import { type NightTexts, strings } from "./strings";
 
 export interface MonthCalendarProps {
 	nights: Night[];
+	texts: NightTexts;
 	year: number;
 	// 1 to 12.
 	month: number;
@@ -52,6 +53,7 @@ function cellEdit(night: Night, venues: Venue[]) {
 
 export function MonthCalendar({
 	nights,
+	texts,
 	year,
 	month,
 	lang,
@@ -191,9 +193,11 @@ export function MonthCalendar({
 					className="focus-visible:outline-ring p-5 outline-none focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-solid sm:p-[22px] lg:absolute lg:inset-0 lg:overflow-y-auto lg:overscroll-contain lg:[scrollbar-color:color-mix(in_oklab,var(--foreground)_30%,transparent)_transparent] lg:[scrollbar-width:thin]"
 				>
 					{selectedNight ? (
-						<NightDetail night={selectedNight} lang={lang} venues={venues} eventHref={eventHref} />
+						<NightDetail night={selectedNight} lang={lang} texts={texts} venues={venues} eventHref={eventHref} />
 					) : (
-						<p className="text-muted-foreground">{s.chooseDay}</p>
+						<p {...texts.chooseDay.edit} className="text-muted-foreground">
+							{t(texts.chooseDay, lang)}
+						</p>
 					)}
 				</div>
 			</section>
