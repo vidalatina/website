@@ -165,38 +165,6 @@ export const startingEvents: VLEvent[] = [
 		photoId: "moxy-vol-7",
 	},
 	{
-		slug: "jazz-book-lounge-vol-1",
-		title: { ja: "ジャズ・ブック・ラウンジ Vol.1", en: "Jazz Book Lounge Vol.1" },
-		date: "2026-12-19",
-		venue: "studio",
-		styles: [],
-		kind: "party",
-		summary: {
-			ja: "ジャズDJの音楽を聴きながら、好きな本を読む夜。22時からは交流タイム。",
-			en: "Read a book of your choice while a jazz DJ plays, then talk with the room from 22:00.",
-		},
-		body: {
-			ja: "ダンスはお休みして、本とジャズの夜です。18:00から22:00までは、ジャズDJの選ぶレコードを聴きながら静かに読書を。22:00から深夜0時までは、お酒を片手に自由に交流する時間です。\n\n本は何語でもかまいません。食べ物は持ち込み自由です。",
-			en: "A night off from dancing, for books and jazz. From 18:00 to 22:00 a jazz DJ plays while you read. From 22:00 until midnight it turns into a social, with the bar open.\n\nBring a book in any language, and your own food if you like.",
-		},
-		slots: [
-			{
-				start: "18:00",
-				end: "22:00",
-				label: { ja: "ジャズDJと読書ラウンジ", en: "Reading lounge with a jazz DJ" },
-				kind: "other",
-			},
-			{ start: "22:00", end: "24:00", label: { ja: "交流タイム", en: "Social time" }, kind: "party" },
-		],
-		prices: [
-			{ id: "advance", label: { ja: "予約", en: "Booked in advance" }, amount: 2000, note: withDrink },
-			{ id: "door", label: { ja: "当日", en: "At the door" }, amount: 2500, note: withDrink },
-		],
-		booking: "recommended",
-		bring: { ja: "好きな本(何語でも)と、食べ物", en: "A book in any language, and your own food" },
-		photoId: "jazz-book-lounge",
-	},
-	{
 		slug: "lingo-puppet-theatre-christmas-2026",
 		// From the organiser's poster (public/flyers/puppet-show-vol-25.jpg).
 		title: {

@@ -35,7 +35,6 @@ describe("events", () => {
 			"2026-11-27",
 			"2026-12-11",
 			"2026-12-18",
-			"2026-12-19",
 			"2026-12-20",
 			"2026-12-26",
 			"2026-12-31",
@@ -57,14 +56,12 @@ describe("events", () => {
 			["advance", 4000],
 			["door", 4500],
 		]);
-		const jazz = getEvent("jazz-book-lounge-vol-1");
-		expect(jazz?.prices.map((p) => p.amount)).toEqual([2000, 2500]);
 		for (const event of events) for (const tier of event.prices) expect(tier.payUrl).toBeUndefined();
 	});
 
 	test("every L10n string is filled in both languages", () => {
 		const strings = collectL10n({ events });
-		expect(strings.length).toBeGreaterThan(80);
+		expect(strings.length).toBeGreaterThan(60);
 		for (const [path, text] of strings) {
 			expect(text.ja.trim(), `${path}.ja`).not.toBe("");
 			expect(text.en.trim(), `${path}.en`).not.toBe("");

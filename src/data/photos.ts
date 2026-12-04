@@ -418,16 +418,6 @@ export const flyers: Record<string, Photo> = {
 			en: "Flyer for Gabriel Palatchi's solo piano live on Friday 27 November 2026, with a black-and-white photo of him at the piano.",
 		},
 	},
-	"jazz-book-lounge": {
-		id: "jazz-book-lounge",
-		src: "/flyers/jazz-book-lounge.jpg",
-		width: 960,
-		height: 1200,
-		alt: {
-			ja: "ジャズ&ブックラウンジのフライヤー。12月19日（土）18:00〜22:00、本を読む人たちとDJブースの写真入り。",
-			en: "Flyer for Jazz and Book Lounge on Saturday 19 December, 18:00 to 22:00, with photos of the DJ booth and people reading at tables.",
-		},
-	},
 	gozalo: {
 		id: "gozalo",
 		src: "/flyers/gozalo.jpg",
@@ -538,11 +528,11 @@ export const flyers: Record<string, Photo> = {
 export const startingCalendars: { month: string; src: string; title: L10n; alt: L10n }[] = [
 	{
 		month: "2026-12",
-		src: "/flyers/calendar-2026-12.jpg",
+		src: "/flyers/calendar-2026-12-v2.jpg",
 		title: { ja: "2026年12月", en: "December 2026" },
 		alt: {
-			ja: "Vida Latina 2026年12月のスケジュールカレンダー。レッスン、パーティー、W大阪、モクシー、ジャズ・ブック・ラウンジ、パペットショー、Gozaloのライブ、大晦日パーティーなど12月の全日程。",
-			en: "Vida Latina's schedule calendar for December 2026: every class and party, the hotel nights, Jazz Book Lounge, the puppet show, Gozalo live and the New Year's Eve party.",
+			ja: "Vida Latina 2026年12月のスケジュールカレンダー。レッスン、パーティー、W大阪、モクシー、12日（土）のバータイム、パペットショー、Gozaloのライブ、大晦日パーティーなど12月の全日程。",
+			en: "Vida Latina's schedule calendar for December 2026: every class and party, the hotel nights, bar time only on Saturday the 12th, the puppet show, Gozalo live and the New Year's Eve party.",
 		},
 	},
 ];
