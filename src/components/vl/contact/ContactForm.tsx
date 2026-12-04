@@ -36,18 +36,25 @@ export function ContactForm({ lang, turnstileSiteKey }: ContactFormProps) {
 		validationLogic: revalidateLogic(),
 		validators: { onDynamic: schema },
 		onSubmit: async ({ value, formApi }) => {
-			if (await send(value)) {
+			// One toast at a time: a new press clears what the last one said.
+			toast.dismiss();
+			const sent = await send(value);
+			if (sent === "sent") {
 				toast.success(s.toast.sent, { description: s.toast.sentBody, duration: 8000 });
 				formApi.reset();
 			} else {
-				toast.error(s.toast.failed, { description: s.toast.failedBody, duration: Number.POSITIVE_INFINITY });
+				const description = sent === "refused" ? s.toast.refusedBody : s.toast.failedBody;
+				toast.error(s.toast.failed, { description, duration: Number.POSITIVE_INFINITY });
 			}
 		},
 		onSubmitInvalid: () => focusFirstInvalid(formRef.current),
 	});
 
-	/** Sends the message; true once the plugin has kept it. */
-	async function send(value: ContactValues): Promise<boolean> {
+	/**
+	 * Sends the message: "sent" once the plugin has kept it, "refused" when the plugin turned it down as not fitting
+	 * its copy of the form (trying again will not help), "failed" otherwise.
+	 */
+	async function send(value: ContactValues): Promise<"sent" | "refused" | "failed"> {
 		try {
 			const token = await turnstile.token();
 			const res = await fetch(submitUrl, {
@@ -66,10 +73,14 @@ export function ContactForm({ lang, turnstileSiteKey }: ContactFormProps) {
 					},
 				}),
 			});
-			const answer = (await res.json().catch(() => null)) as { success?: boolean; data?: { success?: boolean } } | null;
-			return res.ok && answer?.success === true && answer.data?.success === true;
+			const answer = (await res.json().catch(() => null)) as {
+				success?: boolean;
+				data?: { success?: boolean; errors?: unknown };
+			} | null;
+			if (res.ok && answer?.success === true && answer.data?.success === true) return "sent";
+			return res.ok && answer?.data?.errors ? "refused" : "failed";
 		} catch {
-			return false;
+			return "failed";
 		}
 	}
 

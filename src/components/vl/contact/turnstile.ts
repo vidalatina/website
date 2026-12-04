@@ -50,46 +50,55 @@ function loadTurnstile(): Promise<Turnstile> {
  */
 export function useTurnstile(siteKey: string | undefined, lang: Lang) {
 	const element = useRef<HTMLDivElement>(null);
-	const widget = useRef<{ api: Turnstile; id: string } | null>(null);
+	const widget = useRef<Promise<{ api: Turnstile; id: string }> | null>(null);
 	const pending = useRef<{ resolve: (token: string) => void; reject: (error: Error) => void } | null>(null);
+
+	/** Loads the script and draws the widget, once; a failed load is tried again on the next call. */
+	function ready() {
+		if (widget.current) return widget.current;
+		const drawn = loadTurnstile().then((api) => {
+			if (!element.current) throw new Error("The form is gone");
+			const fail = (reason: string) => () => {
+				pending.current?.reject(new Error(reason));
+				pending.current = null;
+				return true;
+			};
+			const id = api.render(element.current, {
+				sitekey: siteKey,
+				language: lang,
+				execution: "execute",
+				appearance: "interaction-only",
+				size: "flexible",
+				callback: (token: string) => {
+					pending.current?.resolve(token);
+					pending.current = null;
+				},
+				"error-callback": fail("Turnstile failed"),
+				// The visitor left a challenge unanswered, or the token ran out before it was used.
+				"timeout-callback": fail("Turnstile timed out"),
+				"expired-callback": fail("Turnstile token expired"),
+			});
+			return { api, id };
+		});
+		widget.current = drawn;
+		drawn.catch(() => {
+			if (widget.current === drawn) widget.current = null;
+		});
+		return drawn;
+	}
 
 	useEffect(() => {
 		if (!siteKey) return;
-		let gone = false;
-		loadTurnstile()
-			.then((api) => {
-				if (gone || !element.current) return;
-				const id = api.render(element.current, {
-					sitekey: siteKey,
-					language: lang,
-					execution: "execute",
-					appearance: "interaction-only",
-					size: "flexible",
-					callback: (token: string) => pending.current?.resolve(token),
-					"error-callback": () => {
-						pending.current?.reject(new Error("Turnstile failed"));
-						return true;
-					},
-				});
-				widget.current = { api, id };
-			})
-			.catch(() => {});
+		const drawn = ready();
 		return () => {
-			gone = true;
-			if (widget.current) widget.current.api.remove(widget.current.id);
 			widget.current = null;
+			drawn.then(({ api, id }) => api.remove(id)).catch(() => {});
 		};
 	}, [siteKey, lang]);
 
 	async function token(): Promise<string | undefined> {
 		if (!siteKey) return undefined;
-		if (!widget.current) {
-			// The script has not arrived yet (or failed): wait for it once more.
-			await loadTurnstile();
-			await new Promise((r) => setTimeout(r, 0));
-			if (!widget.current) throw new Error("Turnstile is not ready");
-		}
-		const { api, id } = widget.current;
+		const { api, id } = await ready();
 		api.reset(id);
 		return new Promise<string>((resolve, reject) => {
 			const timer = setTimeout(() => reject(new Error("Turnstile timed out")), 120_000);

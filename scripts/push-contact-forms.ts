@@ -94,16 +94,45 @@ await patiently("set the Turnstile keys", () =>
 );
 console.log(`Turnstile: ${local ? "test keys" : "the Contact form widget's keys"}`);
 
+type Form = ReturnType<typeof formOf>;
 const listed = (await patiently("list contact forms", () => request("GET", "/plugins/emdash-forms/forms/list"))) as {
-	items: { slug: string }[];
+	items: Form[];
 };
-const have = new Set(listed.items.map((item) => item.slug));
+
+/**
+ * What the plugin checks a message against, as a text to compare: each field's name, type, label, whether it is
+ * required, its limit and its options. The page sends the subject as worded in code, so a stored form whose wording
+ * differs refuses every message with that subject.
+ */
+const shape = (form: Pick<Form, "pages">) =>
+	JSON.stringify(
+		form.pages.flatMap((page) =>
+			page.fields.map((field: Form["pages"][number]["fields"][number] & { options?: { label: string; value: string }[] }) => ({
+				name: field.name,
+				type: field.type,
+				label: field.label,
+				required: field.required,
+				maxLength: field.validation?.maxLength,
+				options: field.options?.map((o) => [o.label, o.value]),
+			})),
+		),
+	);
+
+const stale: string[] = [];
 for (const form of forms) {
-	if (have.has(form.slug)) {
-		console.log(`${form.slug}: already on the site, left as it is`);
+	const existing = listed.items.find((item) => item.slug === form.slug);
+	if (existing) {
+		if (shape(existing) === shape(form)) console.log(`${form.slug}: already on the site, left as it is`);
+		else stale.push(form.slug);
 		continue;
 	}
 	await patiently(`create ${form.slug}`, () => request("POST", "/plugins/emdash-forms/forms/create", form));
 	console.log(`${form.slug}: created, notifying ${notify.join(", ")}`);
 }
 console.log("After testing, set a new form's notification to info@vidalatinajapan.com in the dashboard (Forms).");
+if (stale.length > 0) {
+	throw new Error(
+		`${stale.join(", ")}: the site's form no longer matches the fields or wording in code, so it refuses messages. ` +
+			"Export its messages, delete it in the dashboard (Forms), and run this again.",
+	);
+}

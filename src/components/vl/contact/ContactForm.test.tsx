@@ -81,6 +81,40 @@ test("keeps the answers and says the message was not sent when the plugin refuse
 	await expect.element(screen.getByRole("textbox", { name: "Message" })).toHaveValue("Hello");
 });
 
+test("says trying again will not help when the plugin's copy of the form turns the message down", async () => {
+	stubPlugin({ status: 200, body: { success: true, data: { success: false, errors: ["Subject has an invalid selection"] } } });
+	const screen = await render(<ContactForm lang="en" />);
+	await screen.getByRole("textbox", { name: "Name" }).fill("Hanako");
+	await screen.getByRole("textbox", { name: "Email" }).fill("hanako@example.com");
+	await screen.getByRole("textbox", { name: "Message" }).fill("Hello");
+	await screen.getByRole("button", { name: "Send" }).click();
+	await expect.element(page.getByText("This form could not take your message.", { exact: false })).toBeVisible();
+	expect(document.body.textContent).not.toContain("Please try again in a moment");
+});
+
+test("shows one toast at a time: a send that works after one that failed takes the failure away", async () => {
+	const answers = [
+		{ status: 503, body: { success: false } },
+		{ status: 200, body: { success: true, data: { success: true, message: "ok" } } },
+	];
+	vi.stubGlobal(
+		"fetch",
+		vi.fn(async () => {
+			const answer = answers.shift() ?? answers[0];
+			return new Response(JSON.stringify(answer?.body), { status: answer?.status ?? 500 });
+		}),
+	);
+	const screen = await render(<ContactForm lang="en" />);
+	await screen.getByRole("textbox", { name: "Name" }).fill("Hanako");
+	await screen.getByRole("textbox", { name: "Email" }).fill("hanako@example.com");
+	await screen.getByRole("textbox", { name: "Message" }).fill("Hello");
+	await screen.getByRole("button", { name: "Send" }).click();
+	await expect.element(page.getByText("Your message was not sent")).toBeVisible();
+	await screen.getByRole("button", { name: "Send" }).click();
+	await expect.element(page.getByText("Message sent")).toBeVisible();
+	await expect.element(page.getByText("Your message was not sent")).not.toBeInTheDocument();
+});
+
 test("turns full-width digits, letters and dashes into ASCII", () => {
 	expect(normalize(" ０９０ー１２３４－５６７８ ")).toBe("090-1234-5678");
 	expect(normalize("ｙｏｕ＠ｍａｉｌ．ｃｏｍ")).toBe("you@mail.com");

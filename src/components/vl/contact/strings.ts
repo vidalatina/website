@@ -40,6 +40,7 @@ const ja = {
 		sentBody: "お問い合わせありがとうございます。ご記入のメールアドレスにお返事します。",
 		failed: "送信できませんでした",
 		failedBody: "時間をおいてもう一度お試しください。お急ぎの場合はInstagramかお電話でご連絡ください。",
+		refusedBody: "このフォームからは送信できませんでした。お手数ですが、Instagramかお電話でご連絡ください。",
 		close: "閉じる",
 	},
 };
@@ -85,6 +86,7 @@ const en: Strings = {
 		sentBody: "Thank you for writing. We reply to the email address you gave.",
 		failed: "Your message was not sent",
 		failedBody: "Please try again in a moment. If it is urgent, message us on Instagram or call us.",
+		refusedBody: "This form could not take your message. Please message us on Instagram or call us.",
 		close: "Close",
 	},
 };
