@@ -2,8 +2,8 @@
  * Query parameters that ad, social and email platforms add to links: Instagram and Facebook (`fbclid`,
  * `igshid`), Google (`gclid`, `gbraid`, `srsltid`…), newsletters (`utm_*`, `mc_*`) and the rest. No page
  * reads them. Cloudflare stores a page by its path and query string, so each campaign click, with its own
- * value, would miss the store and render the page again. The gateway in src/worker.ts takes them off
- * before the page is asked for, so they are neither in the store's key nor in the rendered page.
+ * value, would miss the store and render the page again. src/worker.ts asks itself for the page without
+ * them, so they are neither in the store's key nor in the rendered page.
  */
 const TRACKING_PARAMS = new Set([
 	"_gl",
