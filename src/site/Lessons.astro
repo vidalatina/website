@@ -148,6 +148,12 @@ const section = "pt-10 pb-2";
 			</div>
 			<PrivateLessons
 				lang={lang}
+				texts={shown(lang, {
+					perPersonHour: c.private.perPersonHour,
+					packsTitle: c.private.packsTitle,
+					stylesTitle: c.private.stylesTitle,
+					reasonsTitle: c.private.reasonsTitle,
+				})}
 				prices={shown(lang, lessonPrices)}
 				packs={shown(lang, packs)}
 				styles={shown(lang, privateStyles)}

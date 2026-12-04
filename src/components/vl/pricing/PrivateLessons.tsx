@@ -35,8 +35,17 @@ export interface LessonPack {
 	payUrl?: string;
 }
 
+/** The headings of the cards, from the Lessons page's form (`copy.lessons.private`, through `shown()`). */
+export interface PrivateLessonTexts {
+	perPersonHour: L10n;
+	packsTitle: L10n;
+	stylesTitle: L10n;
+	reasonsTitle: L10n;
+}
+
 export interface PrivateLessonsProps {
 	lang: Lang;
+	texts: PrivateLessonTexts;
 	prices: PrivateLessonPrice[];
 	packs: LessonPack[];
 	styles: L10n[];
@@ -50,6 +59,7 @@ export interface PrivateLessonsProps {
 
 export function PrivateLessons({
 	lang,
+	texts,
 	prices,
 	packs,
 	styles,
@@ -64,7 +74,7 @@ export function PrivateLessons({
 			<div className={card}>
 				<table className="w-full border-collapse text-left">
 					<caption className="font-display text-wine dark:text-gold-soft mb-1.5 text-start text-xl leading-[1.45]">
-						{str.perPersonHour}
+						<span {...texts.perPersonHour.edit}>{t(texts.perPersonHour, lang)}</span>
 					</caption>
 					<thead className="sr-only">
 						<tr>
@@ -105,7 +115,9 @@ export function PrivateLessons({
 
 			{packs.length ? (
 				<section className={card}>
-					<h3 className="font-display text-wine dark:text-gold-soft m-0 mb-1.5 text-xl leading-[1.45]">{str.packsTitle}</h3>
+					<h3 className="font-display text-wine dark:text-gold-soft m-0 mb-1.5 text-xl leading-[1.45]" {...texts.packsTitle.edit}>
+						{t(texts.packsTitle, lang)}
+					</h3>
 					<ul className="m-0 list-none p-0">
 						{packs.map((pack) => (
 							<li
@@ -138,7 +150,9 @@ export function PrivateLessons({
 			) : null}
 
 			<section className={card}>
-				<h3 className="font-display text-wine dark:text-gold-soft m-0 mb-2.5 text-xl leading-[1.45]">{str.stylesTitle}</h3>
+				<h3 className="font-display text-wine dark:text-gold-soft m-0 mb-2.5 text-xl leading-[1.45]" {...texts.stylesTitle.edit}>
+					{t(texts.stylesTitle, lang)}
+				</h3>
 				<ul className="m-0 list-none p-0">
 					{styles.map((style) => (
 						<li key={style.en} {...style.edit} className={tag}>
@@ -149,7 +163,9 @@ export function PrivateLessons({
 			</section>
 
 			<section className={card}>
-				<h3 className="font-display text-wine dark:text-gold-soft m-0 mb-1 text-xl leading-[1.45]">{str.reasonsTitle}</h3>
+				<h3 className="font-display text-wine dark:text-gold-soft m-0 mb-1 text-xl leading-[1.45]" {...texts.reasonsTitle.edit}>
+					{t(texts.reasonsTitle, lang)}
+				</h3>
 				<ul className="m-0 list-none p-0">
 					{reasons.map((reason) => (
 						<li
