@@ -4,7 +4,7 @@
  * with an `@id` the others point at, so the publisher of a post, the organiser of an event and the place of a
  * night at the studio are all the one studio. A page hands its own nodes through the layout's `jsonLd` prop.
  */
-import type { EventLeaf, OfferLeaf, Organization, Person } from "schema-dts";
+import type { EventLeaf, OfferLeaf, Organization, PerformingGroupLeaf, PersonLeaf } from "schema-dts";
 import { tiers } from "@/data/prices";
 import { type RegularNight, startingRegularNights } from "@/data/schedule";
 import { site, venues } from "@/data/site";
@@ -101,16 +101,22 @@ function minutesOf(time?: string) {
 
 /**
  * When an event starts and ends, in minutes after the start of its day. It ends when its last time row
- * does; a row that ends at or before the start ("20:00 to 01:00") ends the next day.
+ * does; a row that ends at or before the start ("20:00 to 01:00") ends the next day. `lastStart` is when
+ * its last row starts, worked out the same way ("25:00", or "01:00" after "20:00", is the next day).
  */
-const spanOf = (slots: VLEvent["slots"]): { start?: number; end?: number } => {
+const spanOf = (slots: VLEvent["slots"]): { start?: number; end?: number; lastStart?: number } => {
 	const start = minutesOf(slots[0]?.start);
 	if (start === undefined || start >= 24 * 60) return {};
+	const after = (minutes: number) => (minutes < start ? minutes + 24 * 60 : minutes);
+	const starts = slots.flatMap((slot) => {
+		const minutes = minutesOf(slot.start);
+		return minutes === undefined ? [] : [after(minutes)];
+	});
 	const ends = slots.flatMap((slot) => {
 		const end = minutesOf(slot.end);
 		return end === undefined ? [] : [end <= start ? end + 24 * 60 : end];
 	});
-	return { start, ...(ends.length ? { end: Math.max(...ends) } : {}) };
+	return { start, lastStart: Math.max(start, ...starts), ...(ends.length ? { end: Math.max(...ends) } : {}) };
 };
 
 /**
@@ -123,9 +129,10 @@ type Given<T, K extends keyof T> = Omit<T, K> & { [P in Keys<T, K>]: Exclude<T[P
 /** Fields the code must decide on: a value, or `undefined` when it has none to give (JSON leaves those out). */
 type Decided<T, K extends keyof T> = Omit<T, K> & { [P in Keys<T, K>]: T[P] | undefined };
 
-/** Who organises or performs, by name, and (for an organiser) the site Google asks for. */
-type Named = Exclude<Organization | Person, string> & { name: string };
+/** Who organises, by name, with the site Google asks for. */
 type GoogleOrganizer = Exclude<Organization, string> & { name: string; url: string | undefined };
+/** Who performs: Google takes a person or a performing group, by name, and no other kind of organisation. */
+type GooglePerformer = (PersonLeaf | PerformingGroupLeaf) & { name: string };
 
 /** An offer as Google's event results read it: `validFrom` is recommended. */
 type GoogleOffer = Given<Decided<OfferLeaf, "validFrom">, "name" | "price" | "priceCurrency" | "url" | "availability">;
@@ -141,7 +148,7 @@ export type GoogleEvent = Given<
 	"@id" | "name" | "description" | "url" | "startDate" | "endDate" | "eventStatus" | "eventAttendanceMode" | "location"
 > & {
 	organizer: GoogleOrganizer;
-	performer: Named | undefined;
+	performer: GooglePerformer | undefined;
 	offers: GoogleOffer[] | undefined;
 };
 
@@ -152,7 +159,7 @@ export type GoogleEvent = Given<
 export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Photo): GoogleEvent {
 	const page = `${origin}${href(`/events/${event.slug}`, lang)}`;
 	const venue = venues[event.venue];
-	const { start, end } = spanOf(event.slots);
+	const { start, end, lastStart } = spanOf(event.slots);
 	const two = (n: number) => String(n).padStart(2, "0");
 	const at = (minutes?: number) =>
 		minutes === undefined
@@ -165,11 +172,11 @@ export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Ph
 		: studio;
 	// Who performs: the name the dashboard gives; without one, whoever puts the night on (the studio's teachers and
 	// DJs, or the outside organiser). A concert or a show without a name says nothing rather than name the wrong act.
-	const performer: Named | undefined = event.performer
+	const performer: GooglePerformer | undefined = event.performer
 		? { "@type": "PerformingGroup", name: t(event.performer, lang) }
 		: event.kind === "concert" || event.kind === "show"
 			? undefined
-			: organizer;
+			: { "@type": "PerformingGroup", name: organizer.name, ...(organizer.url ? { url: organizer.url } : {}) };
 	return {
 		"@type": "Event",
 		"@id": `${page}#event`,
@@ -177,8 +184,8 @@ export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Ph
 		description: t(event.summary, lang),
 		url: page,
 		startDate: at(start),
-		// Without an end time, the day it starts, with no hour: the event ends that day, it is not known when.
-		endDate: end !== undefined ? at(end) : event.date,
+		// Without an end time, the day its last time row starts, with no hour: it ends that day, it is not known when.
+		endDate: end !== undefined ? at(end) : addDays(event.date, Math.floor((lastStart ?? 0) / 1440)),
 		eventStatus: "https://schema.org/EventScheduled",
 		eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
 		image: photo ? new URL(photo.src, origin).href : undefined,

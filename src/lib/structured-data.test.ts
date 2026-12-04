@@ -114,7 +114,7 @@ describe("the page's graph", () => {
 		const data = eventData({ ...event("studio"), prices: [tier], publishedAt: "2026-11-01T03:00:00.000Z" }, "en", siteOrigin);
 		expect(data.endDate).toBe("2026-12-11T23:00:00+09:00");
 		expect(data.organizer).toMatchObject({ "@id": `${siteOrigin}/#studio`, name: "Vida Latina", url: `${siteOrigin}/en` });
-		expect(data.performer).toEqual(data.organizer);
+		expect(data.performer).toEqual({ "@type": "PerformingGroup", name: "Vida Latina", url: `${siteOrigin}/en` });
 		expect(data.offers?.[0]).toMatchObject({ validFrom: "2026-11-01T03:00:00.000Z" });
 	});
 
@@ -133,6 +133,13 @@ describe("the page's graph", () => {
 		expect(data.startDate).toBe("2026-12-11T19:00:00+09:00");
 		expect(data.endDate).toBe("2026-12-11");
 		expect(data.performer).toBeUndefined();
+	});
+
+	test("without end times, a timetable that runs past midnight ends the next day", () => {
+		const late = eventData({ ...event("studio"), date: "2026-12-31", slots: [slot("20:00"), slot("25:00")] }, "en", siteOrigin);
+		expect(late.endDate).toBe("2027-01-01");
+		const small = eventData({ ...event("studio"), date: "2026-12-31", slots: [slot("20:00"), slot("01:00")] }, "en", siteOrigin);
+		expect(small.endDate).toBe("2027-01-01");
 	});
 
 	test("a post is written and published by the studio", () => {
