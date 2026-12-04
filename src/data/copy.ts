@@ -1,4 +1,4 @@
-import type { L10n } from "@/data/types";
+import type { Booking, L10n } from "@/data/types";
 
 export interface CopyStep {
 	title: L10n;
@@ -85,6 +85,11 @@ export const copy = {
 			/* The last row of the price table: a bigger group has no fixed price. */
 			largeGroup: { ja: "5名以上", en: "5 or more" },
 			largeGroupPrice: { ja: "お問い合わせください", en: "Ask us" },
+			/* The headings of the section's cards: the price table, the packs, the styles and who it suits. */
+			perPersonHour: { ja: "1時間あたり、お一人の料金", en: "Per person, per hour" },
+			packsTitle: { ja: "回数券", en: "Lesson packs" },
+			stylesTitle: { ja: "教えられるスタイル", en: "Styles we teach" },
+			reasonsTitle: { ja: "こんな方に", en: "Good for" },
 		},
 	},
 	events: {
@@ -99,6 +104,31 @@ export const copy = {
 				ja: "月に2回の金曜日は、W大阪とモクシー大阪本町でレッスンとパーティーを開いています。どちらも初心者向けのレッスンから始まります。その日、阿波座のスタジオはお休みです。",
 				en: "On two Fridays a month we teach and host the party at W Osaka and Moxy Osaka Honmachi. Both nights start with a beginner lesson. The Awaza studio is closed on those Fridays.",
 			},
+		},
+		/* The texts every event's own page shows around the event's details. */
+		event: {
+			tickets: { ja: "チケット", en: "Tickets" },
+			/* Under "Tickets", by the event's booking setting. */
+			booking: {
+				required: {
+					ja: "ご予約が必要です。お名前と人数をお知らせください。",
+					en: "Booking is required. Send us your name and how many people are coming.",
+				},
+				recommended: {
+					ja: "ご予約をおすすめします。当日参加もできますが、満席の場合があります。",
+					en: "Booking is recommended. You can walk in, but it may be full.",
+				},
+				"walk-in": { ja: "予約は不要です。そのままお越しください。", en: "No booking needed, just come." },
+			} satisfies Record<Booking, L10n>,
+			payAtDoor: { ja: "お支払いは当日、受付で現金でお願いします。", en: "You pay at the door on the night, in cash." },
+			orContact: { ja: "Instagramを使っていない方は、メールかお電話でどうぞ。", en: "Not on Instagram? Email or call us." },
+			/* For an event sold online, before the links to Instagram, email and the phone. */
+			questions: { ja: "ご質問はInstagramのメッセージ、メール、お電話で承ります。", en: "Questions? Send us a message, email or call." },
+			programme: { ja: "タイムテーブル", en: "Running order" },
+			bring: { ja: "持ち物", en: "What to bring" },
+			performer: { ja: "出演", en: "Performing" },
+			organizer: { ja: "主催", en: "Organised by" },
+			awayFromStudio: { ja: "スタジオではなくこちらの会場で開催します。", en: "This one is not at the studio. Head to this address instead." },
 		},
 	},
 	hire: {
@@ -193,6 +223,12 @@ export const copy = {
 				},
 			] satisfies L10n[],
 		},
+		/* The line under each way to reach the studio, in the contact list. */
+		channels: {
+			instagramNote: { ja: "いちばん早くお返事できる窓口です。", en: "Where we reply first." },
+			phoneNote: { ja: "出られなかったときは、こちらから折り返します。", en: "If we miss your call, we call you back." },
+			emailNote: { ja: "日程や人数など、詳しいご相談に。", en: "For dates, numbers and longer questions." },
+		},
 	},
 	firstTime: {
 		headline: { ja: "はじめてのラテンダンス", en: "Your first time" },
@@ -248,6 +284,40 @@ export const copy = {
 			body: {
 				ja: "お支払いは現金のみです。当日、受付でお支払いください。料金にはすべて1ドリンクが含まれます。",
 				en: "Cash only, at the door on the night. Every price includes a drink.",
+			},
+		},
+	},
+	/*
+	 * Texts several pages show, in the shared form: the line under the name in the header, the schedule's words
+	 * for a closed or private night and for how to book (Home and Schedule), and the empty list of events
+	 * (Home and Events).
+	 */
+	shared: {
+		header: {
+			tagline: { ja: "ラテンバー＆ダンススクール", en: "Latin Bar & Dance School" },
+		},
+		nights: {
+			closedTonight: { ja: "今夜はお休みです", en: "Closed tonight" },
+			closedOnDay: { ja: "この日はお休みです", en: "Closed on this day" },
+			privateTonight: { ja: "今夜は貸切です", en: "Private event tonight" },
+			privateOnDay: { ja: "この日は貸切です", en: "Private event" },
+			privateNote: {
+				ja: "プライベートイベントのため、一般のご入場はできません。",
+				en: "The room is booked for a private event and is not open to the public.",
+			},
+			closedNote: { ja: "スタジオはお休みです。", en: "The studio is closed." },
+			/* Under an open night, by its booking setting. */
+			booking: {
+				"walk-in": { ja: "予約不要です。そのままお越しください。", en: "No booking needed, just come." },
+				recommended: { ja: "ご予約をおすすめします。", en: "Booking recommended." },
+				required: { ja: "ご予約が必要です。", en: "Booking required." },
+			} satisfies Record<Booking, L10n>,
+			chooseDay: { ja: "日付を選ぶと、その日の詳細が表示されます。", en: "Choose a day to see what is on." },
+		},
+		events: {
+			empty: {
+				ja: "いま予定しているイベントはありません。新しい日程はInstagramで先にお知らせします。",
+				en: "Nothing is announced yet. New dates go up on Instagram first, so check there or come to a regular class night.",
 			},
 		},
 	},

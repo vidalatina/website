@@ -1125,6 +1125,24 @@
 					"label": "アクセス・お問い合わせの見出し / Contact & Access: heading",
 					"searchable": true,
 					"type": "string"
+				},
+				{
+					"slug": "visit_title",
+					"label": "アクセス・お問い合わせの所在地の見出し / Contact & Access: address heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "hours_title",
+					"label": "アクセス・お問い合わせの営業日の見出し / Contact & Access: opening days heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "contact_card_title",
+					"label": "アクセス・お問い合わせの連絡先の見出し / Contact & Access: contact heading",
+					"searchable": true,
+					"type": "string"
 				}
 			]
 		},
@@ -1457,6 +1475,30 @@
 					"type": "string"
 				},
 				{
+					"slug": "private_per_person_hour",
+					"label": "プライベートレッスンの料金表の見出し / Private lessons: price table heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "private_packs_title",
+					"label": "プライベートレッスンの回数券の見出し / Private lessons: lesson packs heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "private_styles_title",
+					"label": "プライベートレッスンのダンスの見出し / Private lessons: dance styles heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "private_reasons_title",
+					"label": "プライベートレッスンをおすすめする方の見出し / Private lessons: who they suit, heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
 					"slug": "taught_by",
 					"label": "グループレッスンの講師 / Group classes: teachers",
 					"searchable": true,
@@ -1669,6 +1711,78 @@
 					"options": {
 						"rows": 5
 					}
+				},
+				{
+					"slug": "event_tickets",
+					"label": "イベントのページ: チケットの見出し / Event page: tickets heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "event_booking_required",
+					"label": "イベントのページ: 予約が必要なときの文 / Event page: booking required",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "event_booking_recommended",
+					"label": "イベントのページ: 予約をおすすめするときの文 / Event page: booking recommended",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "event_booking_walk_in",
+					"label": "イベントのページ: 予約が不要なときの文 / Event page: no booking needed",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "event_pay_at_door",
+					"label": "イベントのページ: 当日払いの案内 / Event page: paying at the door",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "event_or_contact",
+					"label": "イベントのページ: Instagram以外の連絡先の案内 / Event page: if you are not on Instagram",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "event_questions",
+					"label": "イベントのページ: 質問の受付の案内(オンライン販売) / Event page: questions (sold online)",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "event_programme",
+					"label": "イベントのページ: タイムテーブルの見出し / Event page: running order heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "event_bring",
+					"label": "イベントのページ: 持ち物の見出し / Event page: what to bring heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "event_performer",
+					"label": "イベントのページ: 出演の見出し / Event page: performers heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "event_organizer",
+					"label": "イベントのページ: 主催の見出し / Event page: organiser heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "event_away_from_studio",
+					"label": "イベントのページ: スタジオ以外の会場の案内 / Event page: not at the studio",
+					"searchable": true,
+					"type": "string"
 				},
 				{
 					"slug": "special_title",
@@ -2311,6 +2425,24 @@
 					}
 				},
 				{
+					"slug": "channels_instagram_note",
+					"label": "お問い合わせのInstagramの補足 / Contact: Instagram note",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "channels_phone_note",
+					"label": "お問い合わせの電話の補足 / Contact: phone note",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "channels_email_note",
+					"label": "お問い合わせのメールの補足 / Contact: email note",
+					"searchable": true,
+					"type": "string"
+				},
+				{
 					"slug": "open_title",
 					"label": "営業日の見出し / Opening days: heading",
 					"searchable": true,
@@ -2858,6 +2990,81 @@
 					"label": "ブログの該当なしの文 / Blog: no results",
 					"searchable": true,
 					"type": "string"
+				},
+				{
+					"slug": "header_tagline",
+					"label": "ヘッダーの店名の下の一行 / Header: line under the name",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "nights_closed_tonight",
+					"label": "スケジュール: 今夜が休みの見出し / Schedule: closed tonight",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "nights_closed_on_day",
+					"label": "スケジュール: 休みの日の見出し / Schedule: closed day",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "nights_private_tonight",
+					"label": "スケジュール: 今夜が貸切の見出し / Schedule: private event tonight",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "nights_private_on_day",
+					"label": "スケジュール: 貸切の日の見出し / Schedule: private event day",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "nights_private_note",
+					"label": "スケジュール: 貸切の日の補足 / Schedule: private event note",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "nights_closed_note",
+					"label": "スケジュール: 今夜の欄の休みの補足 / Schedule: closed, in the Tonight view",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "nights_booking_walk_in",
+					"label": "スケジュール: 予約不要の夜 / Schedule: no booking needed",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "nights_booking_recommended",
+					"label": "スケジュール: 予約をおすすめする夜 / Schedule: booking recommended",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "nights_booking_required",
+					"label": "スケジュール: 予約が必要な夜 / Schedule: booking required",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "nights_choose_day",
+					"label": "スケジュール: 月間カレンダーの日付の案内 / Schedule: month calendar, choose a day",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "events_empty",
+					"label": "イベントがないときの文(ホーム・イベント) / No events announced (Home, Events)",
+					"searchable": true,
+					"type": "text",
+					"options": {
+						"rows": 4
+					}
 				}
 			]
 		},
@@ -7004,7 +7211,10 @@
 					"hotels_title": "ホテルイベント",
 					"first_points": "パートナー不要 ・ 経験不要",
 					"first_link": "はじめての方へのご案内",
-					"contact_title": "アクセス・お問い合わせ"
+					"contact_title": "アクセス・お問い合わせ",
+					"visit_title": "所在地",
+					"hours_title": "営業日",
+					"contact_card_title": "お問い合わせ"
 				}
 			},
 			{
@@ -7064,7 +7274,10 @@
 					"hotels_title": "Hotel Nights",
 					"first_points": "No partner needed · No experience needed",
 					"first_link": "Before your first visit",
-					"contact_title": "Contact & Access"
+					"contact_title": "Contact & Access",
+					"visit_title": "Find us",
+					"hours_title": "Open",
+					"contact_card_title": "Get in touch"
 				}
 			}
 		],
@@ -7163,6 +7376,10 @@
 					"private_intro": "レニーとミオのふたりが、1時間つきっきりで教えます。ふたりそろって教わる機会はなかなかありません。どちらか1人を希望される場合も料金は同じです。",
 					"private_large_group": "5名以上",
 					"private_large_group_price": "お問い合わせください",
+					"private_per_person_hour": "1時間あたり、お一人の料金",
+					"private_packs_title": "回数券",
+					"private_styles_title": "教えられるスタイル",
+					"private_reasons_title": "こんな方に",
 					"taught_by": "担当：Lenny & Mio",
 					"no_booking_title": "予約はいりません。そのまま7階へどうぞ。",
 					"no_booking_body": "レッスンの夜は、初めての方もおひとりの方も歓迎です。パートナーを連れてくる必要はありません。料金は受付で現金でお支払いください。",
@@ -7257,6 +7474,10 @@
 					"private_intro": "One hour with Lenny and Mio teaching together, which is rare. The price is the same if you would rather work with just one of them.",
 					"private_large_group": "5 or more",
 					"private_large_group_price": "Ask us",
+					"private_per_person_hour": "Per person, per hour",
+					"private_packs_title": "Lesson packs",
+					"private_styles_title": "Styles we teach",
+					"private_reasons_title": "Good for",
 					"taught_by": "Taught by Lenny & Mio",
 					"no_booking_title": "No booking needed. Just come up to the 7th floor.",
 					"no_booking_body": "Beginners and people coming on their own are welcome on every class night, and you don't need to bring a partner. Pay in cash at the door.",
@@ -7348,6 +7569,18 @@
 					"seo_title": "大阪のラテンイベント・サルサパーティー｜Vida Latina",
 					"hotel_nights_title": "ホテルでのラテンナイト",
 					"hotel_nights_intro": "月に2回の金曜日は、W大阪とモクシー大阪本町でレッスンとパーティーを開いています。どちらも初心者向けのレッスンから始まります。その日、阿波座のスタジオはお休みです。",
+					"event_tickets": "チケット",
+					"event_booking_required": "ご予約が必要です。お名前と人数をお知らせください。",
+					"event_booking_recommended": "ご予約をおすすめします。当日参加もできますが、満席の場合があります。",
+					"event_booking_walk_in": "予約は不要です。そのままお越しください。",
+					"event_pay_at_door": "お支払いは当日、受付で現金でお願いします。",
+					"event_or_contact": "Instagramを使っていない方は、メールかお電話でどうぞ。",
+					"event_questions": "ご質問はInstagramのメッセージ、メール、お電話で承ります。",
+					"event_programme": "タイムテーブル",
+					"event_bring": "持ち物",
+					"event_performer": "出演",
+					"event_organizer": "主催",
+					"event_away_from_studio": "スタジオではなくこちらの会場で開催します。",
 					"special_title": "スペシャルイベント",
 					"featured_title": "注目のイベント",
 					"w_osaka_title": "W大阪 サルサ&ラテンダンスナイト",
@@ -7370,6 +7603,18 @@
 					"seo_title": "Latin events and salsa parties in Osaka — Vida Latina",
 					"hotel_nights_title": "Hotel nights",
 					"hotel_nights_intro": "On two Fridays a month we teach and host the party at W Osaka and Moxy Osaka Honmachi. Both nights start with a beginner lesson. The Awaza studio is closed on those Fridays.",
+					"event_tickets": "Tickets",
+					"event_booking_required": "Booking is required. Send us your name and how many people are coming.",
+					"event_booking_recommended": "Booking is recommended. You can walk in, but it may be full.",
+					"event_booking_walk_in": "No booking needed, just come.",
+					"event_pay_at_door": "You pay at the door on the night, in cash.",
+					"event_or_contact": "Not on Instagram? Email or call us.",
+					"event_questions": "Questions? Send us a message, email or call.",
+					"event_programme": "Running order",
+					"event_bring": "What to bring",
+					"event_performer": "Performing",
+					"event_organizer": "Organised by",
+					"event_away_from_studio": "This one is not at the studio. Head to this address instead.",
 					"special_title": "Special Events",
 					"featured_title": "FEATURED EVENT",
 					"w_osaka_title": "W Osaka Salsa & Latin Dance Night",
@@ -7810,6 +8055,9 @@
 							"text_en": "Take the lift to the 7th floor."
 						}
 					],
+					"channels_instagram_note": "いちばん早くお返事できる窓口です。",
+					"channels_phone_note": "出られなかったときは、こちらから折り返します。",
+					"channels_email_note": "日程や人数など、詳しいご相談に。",
 					"open_title": "営業日",
 					"open_lead": "火曜から土曜の夜に営業しています。日曜と月曜は定休日ですが、祝日は営業することがあります。",
 					"closed": "定休日",
@@ -7857,6 +8105,9 @@
 							"text_en": "Take the lift to the 7th floor."
 						}
 					],
+					"channels_instagram_note": "Where we reply first.",
+					"channels_phone_note": "If we miss your call, we call you back.",
+					"channels_email_note": "For dates, numbers and longer questions.",
 					"open_title": "Opening days",
 					"open_lead": "Open Tuesday to Saturday evenings. Closed Sunday and Monday, though some public holidays are open.",
 					"closed": "Closed",
@@ -8017,7 +8268,19 @@
 					"show_all": "すべて表示",
 					"showing_month": "{filter}の記事",
 					"showing_search": "「{filter}」の検索結果",
-					"no_match": "該当する記事はありません。"
+					"no_match": "該当する記事はありません。",
+					"header_tagline": "ラテンバー＆ダンススクール",
+					"nights_closed_tonight": "今夜はお休みです",
+					"nights_closed_on_day": "この日はお休みです",
+					"nights_private_tonight": "今夜は貸切です",
+					"nights_private_on_day": "この日は貸切です",
+					"nights_private_note": "プライベートイベントのため、一般のご入場はできません。",
+					"nights_closed_note": "スタジオはお休みです。",
+					"nights_booking_walk_in": "予約不要です。そのままお越しください。",
+					"nights_booking_recommended": "ご予約をおすすめします。",
+					"nights_booking_required": "ご予約が必要です。",
+					"nights_choose_day": "日付を選ぶと、その日の詳細が表示されます。",
+					"events_empty": "いま予定しているイベントはありません。新しい日程はInstagramで先にお知らせします。"
 				}
 			},
 			{
@@ -8058,7 +8321,19 @@
 					"show_all": "Show all",
 					"showing_month": "Posts from {filter}",
 					"showing_search": "Results for “{filter}”",
-					"no_match": "No posts match."
+					"no_match": "No posts match.",
+					"header_tagline": "Latin Bar & Dance School",
+					"nights_closed_tonight": "Closed tonight",
+					"nights_closed_on_day": "Closed on this day",
+					"nights_private_tonight": "Private event tonight",
+					"nights_private_on_day": "Private event",
+					"nights_private_note": "The room is booked for a private event and is not open to the public.",
+					"nights_closed_note": "The studio is closed.",
+					"nights_booking_walk_in": "No booking needed, just come.",
+					"nights_booking_recommended": "Booking recommended.",
+					"nights_booking_required": "Booking required.",
+					"nights_choose_day": "Choose a day to see what is on.",
+					"events_empty": "Nothing is announced yet. New dates go up on Instagram first, so check there or come to a regular class night."
 				}
 			}
 		],

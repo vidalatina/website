@@ -2,6 +2,8 @@
  * Everything on the site that can be changed from the dashboard, apart from events and news:
  * texts (a sentence in two languages), prices, photos and a few contact details. The short labels
  * inside the components (the `strings.ts` files under `src/components/vl/`) are not: they change in the code.
+ * A component's heading or sentence the studio may want to word differently lives in `copy` instead (`copy.shared`
+ * for one that several pages show), and the page hands it to the component through `shown()`.
  *
  * The wording in `src/data/` is the starting content. The registry walks those modules and gives
  * each editable value a stable key. `scripts/seed-content.ts` writes one dashboard entry per key,
@@ -445,7 +447,9 @@ function build(): Registry {
 		for (const [name, child] of Object.entries(value)) walk(child, [...path, name], page, [...place, name]);
 	};
 
-	for (const [name, section] of Object.entries(copy)) walk(section, ["copy", name], asPage(name, copyPages), []);
+	// The shared texts of `copy` come last, after the shared form's older texts (below).
+	const { shared, ...pageCopy } = copy;
+	for (const [name, section] of Object.entries(pageCopy)) walk(section, ["copy", name], asPage(name, copyPages), []);
 
 	// `tiers` first, so a price that the weekly rows share is named after the price, not after a row.
 	const { tiers, ...otherPrices } = prices;
@@ -486,6 +490,8 @@ function build(): Registry {
 			for (const lang of ["ja", "en"] as const) leaveAt(table[lang], name, texts[count - 1]);
 		}
 	}
+
+	walk(shared, ["copy", "shared"], "site", []);
 
 	// Every photo the pages use, and the event flyers that ship with the site.
 	const photoLeaves: PhotoLeaf[] = [...photos, ...Object.values(flyers)].map((photo) => ({
