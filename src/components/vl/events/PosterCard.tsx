@@ -85,7 +85,7 @@ export function BookLine({
 				{contact.instagramHandle}
 			</a>
 			<span aria-hidden="true"> ／ </span>
-			<a href={contact.phoneHref} className={cn(inlineLink, "whitespace-nowrap")}>
+			<a {...contact.edit?.phone} href={contact.phoneHref} className={cn(inlineLink, "whitespace-nowrap")}>
 				{contact.phone}
 			</a>
 			<span aria-hidden="true"> ／ </span>

@@ -4,12 +4,12 @@
  *
  * Bugs these guard against: an emptied text must stay empty (and a text with nothing stored show the
  * wording in code); a page's title and intro were once saved empty; a removed price note must go; an entry
- * that was unpublished must go back to the starting wording; and edit mode must change nothing but marks.
+ * that was unpublished must go back to the starting wording; and edit mode, which is told of the texts
+ * written, must change nothing at all.
  */
 import fc from "fast-check";
 import { afterEach, describe, expect, test } from "vitest";
-import { markOf, stripMarks } from "@/content/marks";
-import { applyContent, applySocial, type MarkRef, type Marker, registry, rowsOf, type SavedContent, slugOf } from "@/content/registry";
+import { applyContent, applySocial, registry, rowsOf, type SavedContent, slugOf } from "@/content/registry";
 import { copy } from "@/data/copy";
 import { faq } from "@/data/faq";
 import { groupPrices, hireEquipment, tiers } from "@/data/prices";
@@ -57,13 +57,10 @@ const saved: fc.Arbitrary<SavedContent> = fc.record({
 });
 
 /** Applies `content`, and returns each text as it was written into the pages. */
-function applied(content: SavedContent, mark?: Marker) {
+function applied(content: SavedContent) {
 	const texts = new Map<string, L10n>();
-	const recorder: Marker = (ref: MarkRef, text: L10n) => {
-		if (ref.kind === "text") texts.set(ref.leaf.key, text);
-		return mark ? mark(ref, text) : text;
-	};
-	applyContent(content, registry, recorder);
+	const recording = registry.texts.map((leaf) => ({ ...leaf, set: (value: L10n) => (texts.set(leaf.key, value), leaf.set(value)) }));
+	applyContent(content, { ...registry, texts: recording });
 	return texts;
 }
 
@@ -143,17 +140,13 @@ describe("applyContent", () => {
 		);
 	});
 
-	test("edit mode changes nothing but the marks", () => {
+	test("edit mode, told of every text written, changes nothing", () => {
 		fc.assert(
 			fc.property(saved, (content) => {
 				applyContent(content);
 				const visitor = snapshot();
-				let n = 0;
-				applyContent(content, registry, (_ref, text) => {
-					n++;
-					return { ja: text.ja + markOf(n), en: text.en + markOf(n) };
-				});
-				expect(stripMarks(snapshot())).toBe(visitor);
+				applyContent(content, registry, () => {});
+				expect(snapshot()).toBe(visitor);
 			}),
 			{ numRuns: 50 },
 		);

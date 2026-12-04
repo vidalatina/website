@@ -5,7 +5,7 @@ import { Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
 import { type ComponentProps, useId, useRef, useState } from "react";
 import { SectionHead } from "@/components/vl/home/SectionHead";
 import { button, card, focus, ghostButton } from "@/components/vl/home/styles";
-import type { Lang } from "@/data/types";
+import type { EditAttrs, Lang } from "@/data/types";
 import { formatMonth } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { CalendarMark, postDate } from "./parts";
@@ -42,6 +42,8 @@ export interface BoardTexts {
 	showingCategory: string;
 	/** The name of each category, by its value. */
 	categoryNames: Record<string, string>;
+	/** In edit mode, the dashboard fields of the texts shown whole, by their name here; a category's as `category:<value>`. */
+	edit?: Partial<Record<string, EditAttrs>>;
 }
 
 type Filter = { kind: "month" | "search" | "category"; value: string } | undefined;
@@ -109,7 +111,7 @@ export function NewsBoard({ lang, posts, texts }: { lang: Lang; posts: BoardPost
 
 	return (
 		<div>
-			<SectionHead lang={lang} id={`${id}-title`} title={texts.listTitle} />
+			<SectionHead lang={lang} id={`${id}-title`} title={texts.listTitle} titleEdit={texts.edit?.listTitle} />
 			{posts.length ? (
 				<div className="grid gap-2 min-[900px]:grid-cols-[minmax(0,1fr)_320px] min-[900px]:items-start min-[900px]:gap-12">
 					<div ref={listRef} className="scroll-mt-40">
@@ -129,7 +131,13 @@ export function NewsBoard({ lang, posts, texts }: { lang: Lang; posts: BoardPost
 							<ul aria-labelledby={`${id}-title`} className="m-0 flex list-none flex-col gap-[18px] p-0">
 								{shown.map((post) => (
 									<li key={post.slug}>
-										<PostCard post={post} lang={lang} readMore={texts.readMore} category={post.category ? texts.categoryNames[post.category] : undefined} />
+										<PostCard
+											post={post}
+											lang={lang}
+											readMore={texts.readMore}
+											category={post.category ? texts.categoryNames[post.category] : undefined}
+											categoryEdit={post.category ? texts.edit?.[`category:${post.category}`] : undefined}
+										/>
 									</li>
 								))}
 							</ul>
@@ -140,7 +148,7 @@ export function NewsBoard({ lang, posts, texts }: { lang: Lang; posts: BoardPost
 
 					<aside className="mt-[34px] flex flex-col gap-[42px] min-[900px]:mt-0">
 						<section aria-labelledby={`${id}-recent`}>
-							<h3 id={`${id}-recent`} className={cn(widgetHead, "mb-4")}>
+							<h3 {...texts.edit?.recent} id={`${id}-recent`} className={cn(widgetHead, "mb-4")}>
 								{texts.recent}
 							</h3>
 							<ul className="m-0 list-none p-0">
@@ -169,7 +177,7 @@ export function NewsBoard({ lang, posts, texts }: { lang: Lang; posts: BoardPost
 
 						{categories.length ? (
 							<section aria-labelledby={`${id}-categories`}>
-								<h3 id={`${id}-categories`} className={cn(widgetHead, "mb-4")}>
+								<h3 {...texts.edit?.categories} id={`${id}-categories`} className={cn(widgetHead, "mb-4")}>
 									{texts.categories}
 								</h3>
 								<ToggleGroup
@@ -191,7 +199,7 @@ export function NewsBoard({ lang, posts, texts }: { lang: Lang; posts: BoardPost
 
 						{months.length ? (
 							<section aria-labelledby={`${id}-archives`}>
-								<h3 id={`${id}-archives`} className={cn(widgetHead, "mb-4")}>
+								<h3 {...texts.edit?.archives} id={`${id}-archives`} className={cn(widgetHead, "mb-4")}>
 									{texts.archives}
 								</h3>
 								<ToggleGroup
@@ -212,7 +220,7 @@ export function NewsBoard({ lang, posts, texts }: { lang: Lang; posts: BoardPost
 						) : null}
 
 						<section aria-labelledby={`${id}-search`}>
-							<h3 id={`${id}-search`} className={cn(widgetHead, "mb-4")}>
+							<h3 {...texts.edit?.search} id={`${id}-search`} className={cn(widgetHead, "mb-4")}>
 								{texts.search}
 							</h3>
 							<form role="search" aria-labelledby={`${id}-search`} onSubmit={submit} className="flex flex-wrap gap-2.5">
@@ -228,7 +236,7 @@ export function NewsBoard({ lang, posts, texts }: { lang: Lang; posts: BoardPost
 									)}
 								/>
 								{texts.search ? (
-									<Button type="submit" className={cn(button, "flex-none")}>
+									<Button {...texts.edit?.search} type="submit" className={cn(button, "flex-none")}>
 										{texts.search}
 									</Button>
 								) : null}
@@ -254,7 +262,19 @@ function Thumb({ post, className }: { post: BoardPost; className?: string }) {
 }
 
 /** One post in the list, as the mockup's WordPress-style card: the photo to one side, the text beside it. */
-function PostCard({ post, lang, readMore, category }: { post: BoardPost; lang: Lang; readMore: string; category?: string }) {
+function PostCard({
+	post,
+	lang,
+	readMore,
+	category,
+	categoryEdit,
+}: {
+	post: BoardPost;
+	lang: Lang;
+	readMore: string;
+	category?: string;
+	categoryEdit?: EditAttrs;
+}) {
 	const titleId = useId();
 	return (
 		<article
@@ -273,7 +293,10 @@ function PostCard({ post, lang, readMore, category }: { post: BoardPost; lang: L
 						className="absolute inset-0 size-full object-contain"
 					/>
 					{category ? (
-						<span lang={lang} className="bg-wine text-on-wine absolute end-3 top-3 rounded-full px-3.5 py-1 text-[13px] font-black shadow-[0_2px_8px_rgba(0,0,0,0.35)]">
+						<span
+							{...categoryEdit}
+							lang={lang}
+							className="bg-wine text-on-wine absolute end-3 top-3 rounded-full px-3.5 py-1 text-[13px] font-black shadow-[0_2px_8px_rgba(0,0,0,0.35)]">
 							{category}
 						</span>
 					) : null}

@@ -43,6 +43,13 @@ function cellLabel(night: Night, lang: Lang, venues: Venue[]) {
 	return venue && !venue.isHome ? t(venue.name, lang) : t(night.title, lang);
 }
 
+/** In edit mode, the dashboard field of what `cellLabel()` shows. */
+function cellEdit(night: Night, venues: Venue[]) {
+	if (night.status !== "open") return undefined;
+	const venue = findVenue(venues, night);
+	return venue && !venue.isHome ? venue.name.edit : night.title.edit;
+}
+
 export function MonthCalendar({
 	nights,
 	year,
@@ -142,6 +149,7 @@ export function MonthCalendar({
 											</span>
 											{night ? (
 												<span
+													{...cellEdit(night, venues)}
 													className={cn(
 														"hidden w-full text-[0.7rem] leading-tight [word-break:break-all] sm:line-clamp-2",
 														open ? "text-foreground" : "text-muted-foreground",

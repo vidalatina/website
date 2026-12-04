@@ -1,5 +1,6 @@
 ---
-import { getRegularNights } from "@/content/sync";
+import { editOf, getRegularNights, shown } from "@/content/sync";
+import { contactEdit } from "@/site/shared";
 import { scheduleRows } from "@/data/schedule";
 import { viewTexts } from "@/data/view-texts";
 import { ZoomablePhoto } from "@/components/vl/content/PhotoViewer";
@@ -35,16 +36,20 @@ interface Props {
 
 const { lang } = Astro.props;
 const c = copy.lessons;
-const text = { ...viewTexts.lessons[lang], privateLead: c.private.intro[lang] };
+const own = viewTexts.lessons[lang];
+const text = { ...own, privateLead: c.private.intro[lang] };
+/** The edit attribute of one of the page's own texts. */
+const edit = (name: keyof typeof own) => editOf(lang, own, name);
+const contact = contactEdit(lang);
 
 // The line above the cards says every price includes a drink, so the tiers need not repeat it.
 const drinkOnly = "Includes one drink";
-const rows = mockupOrder(scheduleRows(groupPrices, getRegularNights())).map((row) =>
+const rows = shown(lang, mockupOrder(scheduleRows(groupPrices, getRegularNights())).map((row) =>
 	nightCard(row, {
 		poster: row.id === "tuesday" ? getPhoto("tuesday-bar-time") : undefined,
 		tiers: row.tiers.map((tier) => (tier.note?.en === drinkOnly ? { ...tier, note: undefined } : tier)),
 	}),
-);
+));
 const isHotel = (id: string) => groupPrices.find((row) => row.id === id)?.venue !== "studio";
 const studioRows = rows.filter((row) => !isHotel(row.id));
 const hotelRows = rows.filter((row) => isHotel(row.id));
@@ -81,6 +86,8 @@ const section = "pt-10 pb-2";
 		lang={lang}
 		title={t(c.title, lang)}
 		lead={t(c.intro, lang)}
+		titleEdit={editOf(lang, c.title)}
+		leadEdit={editOf(lang, c.intro)}
 		crumbs={[{ label: t(c.title, lang) }]}
 		accounts={accounts}
 	/>
@@ -88,25 +95,33 @@ const section = "pt-10 pb-2";
 	<!-- Group classes: one card per night, as the mockup's lessons page. -->
 	<section id="group" aria-labelledby="group-title" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="group-title" title={t(c.group.title, lang)} />
-			<p class="text-highlight -mt-2 mb-2 text-[17.5px] font-black">{text.taughtBy}</p>
-			<p class="mt-0 mb-5 max-w-[46rem]">{t(c.group.intro, lang)}</p>
+			<SectionHead lang={lang} id="group-title" title={t(c.group.title, lang)} titleEdit={editOf(lang, c.group.title)} />
+			<p class="text-highlight -mt-2 mb-2 text-[17.5px] font-black" {...edit("taughtBy")}>{text.taughtBy}</p>
+			<p class="mt-0 mb-5 max-w-[46rem]" {...editOf(lang, c.group.intro)}>{t(c.group.intro, lang)}</p>
 			{/* In the browser, so that Tuesday's flyer opens full size. */}
-			<GroupPrices client:visible lang={lang} rows={studioRows} note={{ ja: text.priceNote, en: text.priceNote }} caption={{ ja: text.caption, en: text.caption }} />
+			<GroupPrices
+				client:visible
+				lang={lang}
+				rows={studioRows}
+				note={{ ja: text.priceNote, en: text.priceNote }}
+				noteEdit={edit("priceNote")}
+				caption={{ ja: text.caption, en: text.caption }}
+			/>
 			<GroupPrices
 				lang={lang}
 				rows={hotelRows}
 				note={{ ja: text.hotelNote, en: text.hotelNote }}
+				noteEdit={edit("hotelNote")}
 				caption={{ ja: text.hotelCaption, en: text.hotelCaption }}
 				className="mt-8"
 			/>
 			<div class="bg-muted border-gold mt-[22px] rounded-lg border-[1.5px] border-dashed px-5 py-4">
-				<p class="m-0 font-bold">{text.noBookingTitle}</p>
-				<p class="m-0 mt-1">{text.noBookingBody}</p>
+				<p class="m-0 font-bold" {...edit("noBookingTitle")}>{text.noBookingTitle}</p>
+				<p class="m-0 mt-1" {...edit("noBookingBody")}>{text.noBookingBody}</p>
 			</div>
 			<div class="mt-4 flex flex-wrap gap-3">
-				{text.schedule && <a href={`${href("/schedule", lang)}?view=month`} class={button}>{text.schedule}</a>}
-				{text.firstTime && <a href={href("/first-time", lang)} class={ghostButton}>{text.firstTime}</a>}
+				{text.schedule && <a href={`${href("/schedule", lang)}?view=month`} class={button} {...edit("schedule")}>{text.schedule}</a>}
+				{text.firstTime && <a href={href("/first-time", lang)} class={ghostButton} {...edit("firstTime")}>{text.firstTime}</a>}
 			</div>
 		</div>
 	</section>
@@ -124,22 +139,22 @@ const section = "pt-10 pb-2";
 					<span aria-hidden="true" class:list={[enlargeChip, "end-2.5 bottom-2.5"]}>{cardStrings[lang].enlarge}</span>
 				</div>
 				<div>
-					<SectionHead lang={lang} id="private-title" title={t(c.private.title, lang)} />
-					<p class="mt-0">{text.privateLead}</p>
+					<SectionHead lang={lang} id="private-title" title={t(c.private.title, lang)} titleEdit={editOf(lang, c.private.title)} />
+					<p class="mt-0" {...editOf(lang, c.private.intro)}>{text.privateLead}</p>
 					<div class="mt-4 flex flex-wrap gap-3">
-						<a href={site.phoneHref} class={button}>{site.phone}</a>
-						<a href={`mailto:${site.email}`} class:list={[ghostButton, "max-w-full [overflow-wrap:anywhere]"]}>{site.email}</a>
+						<a href={site.phoneHref} class={button} {...contact.phone}>{site.phone}</a>
+						<a href={`mailto:${site.email}`} class:list={[ghostButton, "max-w-full [overflow-wrap:anywhere]"]} {...contact.email}>{site.email}</a>
 					</div>
 				</div>
 			</div>
 			<PrivateLessons
 				lang={lang}
-				prices={lessonPrices}
-				packs={packs}
-				styles={privateStyles}
-				reasons={privateLessonReasons}
+				prices={shown(lang, lessonPrices)}
+				packs={shown(lang, packs)}
+				styles={shown(lang, privateStyles)}
+				reasons={shown(lang, privateLessonReasons)}
 				requestHref={`${href("/access", lang)}#message`}
-				note={terms}
+				note={shown(lang, terms)}
 				className="mt-[22px]"
 			/>
 		</div>

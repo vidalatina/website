@@ -1,4 +1,3 @@
-import { stripMarks } from "@/content/marks";
 import type { L10n, Lang } from "@/data/types";
 
 export const t = (text: L10n, lang: Lang) => text[lang];
@@ -63,20 +62,13 @@ export const keepUntilMidnight = (now: Date = new Date()) => {
 };
 
 /**
- * A text's words, to compare two texts or to count the same one. In edit mode a text ends with an
- * invisible mark that says which entry it comes from (content/marks.ts), so two notes that read the same
- * are not the same string. Show the text itself, compare `plain()` of it.
- */
-export const plain = stripMarks;
-
-/**
  * A page's description as a search result prints it: the whole sentences that fit in the room a result has
  * (about 155 letters, 120 in Japanese), so it ends on a full stop instead of being cut mid-sentence. A first
  * sentence longer than that is cut at a word, with "…".
  */
 export function snippet(text: string, lang: Lang): string {
 	const max = lang === "ja" ? 120 : 155;
-	const clean = plain(text).replace(/\s+/g, " ").trim();
+	const clean = text.replace(/\s+/g, " ").trim();
 	if (clean.length <= max) return clean;
 	const sentences = clean.match(lang === "ja" ? /[^。！？]+[。！？]*/g : /.+?(?:[.!?]+(?=\s|$)|$)/g) ?? [clean];
 	let kept = "";

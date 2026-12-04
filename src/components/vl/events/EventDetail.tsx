@@ -116,7 +116,9 @@ export function EventDetail({ event, lang, venue, photo, backHref, contact, clas
 					{event.bring ? (
 						<section>
 							<h2 className={cardTitle}>{str.bring}</h2>
-							<p className="m-0">{t(event.bring, lang)}</p>
+							<p {...event.bring.edit} className="m-0">
+								{t(event.bring, lang)}
+							</p>
 						</section>
 					) : null}
 
@@ -130,7 +132,9 @@ export function EventDetail({ event, lang, venue, photo, backHref, contact, clas
 					{event.organizer ? (
 						<section>
 							<h2 className={cardTitle}>{str.organizer}</h2>
-							<p className="m-0">{t(event.organizer, lang)}</p>
+							<p {...event.organizer.edit} className="m-0">
+								{t(event.organizer, lang)}
+							</p>
 						</section>
 					) : null}
 				</div>
@@ -155,9 +159,13 @@ export function EventDetail({ event, lang, venue, photo, backHref, contact, clas
 								<path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
 							</svg>
 						</span>
-						<span className="text-[15px] font-bold">{t(venue.address, lang)}</span>
+						<span {...venue.address.edit} className="text-[15px] font-bold">
+							{t(venue.address, lang)}
+						</span>
 						{venue.access ? (
-							<span className="text-muted-foreground text-[13.5px] font-bold">{t(venue.access, lang)}</span>
+							<span {...venue.access.edit} className="text-muted-foreground text-[13.5px] font-bold">
+								{t(venue.access, lang)}
+							</span>
 						) : null}
 						<span className="bg-wine text-on-wine mt-3 inline-block rounded-full px-[22px] py-[11px] text-[15px] leading-[1.35] font-black">
 							{str.map}

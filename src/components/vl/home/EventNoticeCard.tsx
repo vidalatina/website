@@ -1,6 +1,6 @@
 import { s as eventStrings } from "@/components/vl/events/strings";
 import { timesLine } from "@/components/vl/events/utils";
-import type { Lang, VLEvent } from "@/data/types";
+import type { ContactEdit, Lang, VLEvent } from "@/data/types";
 import { dayOfMonth, formatYen, parseDay, t, weekday } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { strings } from "./strings";
@@ -12,6 +12,8 @@ export interface BookingContact {
 	phone: string;
 	phoneHref: string;
 	email: string;
+	/** In edit mode, the dashboard fields of the phone number and the email address (`contactEdit()`). */
+	edit?: ContactEdit;
 }
 
 const link =
@@ -58,6 +60,7 @@ export function EventNoticeCard({
 			</p>
 			<h3 className="font-display m-0 mb-1.5 text-xl leading-[1.45]">
 				<a
+					{...event.title.edit}
 					href={href}
 					className="text-foreground hover:text-highlight underline-offset-4 outline-none hover:underline focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
 				>
@@ -87,11 +90,11 @@ export function EventNoticeCard({
 						{contact.instagramHandle}
 					</a>
 					<span aria-hidden="true"> ／ </span>
-					<a href={contact.phoneHref} className={cn(link, "whitespace-nowrap")}>
+					<a {...contact.edit?.phone} href={contact.phoneHref} className={cn(link, "whitespace-nowrap")}>
 						{contact.phone}
 					</a>
 					<span aria-hidden="true"> ／ </span>
-					<a href={`mailto:${contact.email}`} className={cn(link, "inline-block max-w-full [overflow-wrap:anywhere]")}>
+					<a {...contact.edit?.email} href={`mailto:${contact.email}`} className={cn(link, "inline-block max-w-full [overflow-wrap:anywhere]")}>
 						{contact.email}
 					</a>
 				</p>

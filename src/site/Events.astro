@@ -9,7 +9,7 @@ import { card } from "@/components/vl/home/styles";
 import { copy } from "@/data/copy";
 import { splitFeatured, upcomingEvents } from "@/data/events";
 import { getPhoto } from "@/data/photos";
-import { getCalendarChanges, getRegularNights } from "@/content/sync";
+import { editOf, getCalendarChanges, getRegularNights } from "@/content/sync";
 import { createSchedule } from "@/data/schedule";
 import { site, venues } from "@/data/site";
 import type { Lang, VenueId } from "@/data/types";
@@ -17,7 +17,7 @@ import { s as eventStrings } from "@/components/vl/events/strings";
 import { loadEvents } from "@/lib/events";
 import { dayOfMonth, parseDay, t, keepUntilMidnight, todayInOsaka } from "@/lib/format";
 import Site from "@/layouts/Site.astro";
-import { eventHref } from "@/site/shared";
+import { contactEdit, eventHref } from "@/site/shared";
 
 interface Props {
 	lang: Lang;
@@ -100,6 +100,7 @@ const contact = {
 	phone: site.phone,
 	phoneHref: site.phoneHref,
 	email: site.email,
+	edit: contactEdit(lang),
 };
 const accounts = {
 	instagramHandle: site.instagram.handle,
@@ -115,13 +116,15 @@ const section = "pt-10 pb-2";
 		lang={lang}
 		title={title}
 		lead={t(copy.events.intro, lang)}
+		titleEdit={editOf(lang, copy.events.title)}
+		leadEdit={editOf(lang, copy.events.intro)}
 		crumbs={[{ label: title }]}
 		accounts={accounts}
 	/>
 
 	<section aria-labelledby="special-title" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="special-title" title={str.specialTitle} />
+			<SectionHead lang={lang} id="special-title" title={str.specialTitle} titleEdit={editOf(lang, str, "specialTitle")} />
 			{
 				featured ? (
 					<div class="mb-[30px]">
@@ -171,8 +174,11 @@ const section = "pt-10 pb-2";
 						lang={lang}
 						id="hotel-title"
 						title={t(copy.events.hotelNights.title, lang)}
+						titleEdit={editOf(lang, copy.events.hotelNights.title)}
 					/>
-					<p class="-mt-1.5 mb-[18px] max-w-[720px]">{t(copy.events.hotelNights.intro, lang)}</p>
+					<p class="-mt-1.5 mb-[18px] max-w-[720px]" {...editOf(lang, copy.events.hotelNights.intro)}>
+						{t(copy.events.hotelNights.intro, lang)}
+					</p>
 					<HotelNights client:visible items={hotelItems} lang={lang} contact={contact} />
 				</div>
 			</section>

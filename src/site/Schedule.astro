@@ -6,7 +6,7 @@ import { button, ghostButton } from "@/components/vl/home/styles";
 import { GroupPrices } from "@/components/vl/pricing/GroupPrices";
 import { StyleLegend } from "@/components/vl/schedule/StyleLegend";
 import { groupPrices } from "@/data/prices";
-import { getCalendarChanges, getRegularNights } from "@/content/sync";
+import { editOf, getCalendarChanges, getRegularNights, shown } from "@/content/sync";
 import { createSchedule, scheduleRows } from "@/data/schedule";
 import { site } from "@/data/site";
 import type { DanceStyle, Lang } from "@/data/types";
@@ -41,9 +41,11 @@ const styleOrder: DanceStyle[] = ["salsa", "bachata", "zouk", "kizomba", "social
 const used = new Set([...monthNights, ...weekNights].flatMap((n) => n.styles));
 const styles = styleOrder.filter((s) => used.has(s));
 
-const rows = mockupOrder(scheduleRows(groupPrices, getRegularNights())).map((row) => nightCard(row));
+const rows = shown(lang, mockupOrder(scheduleRows(groupPrices, getRegularNights())).map((row) => nightCard(row)));
 
 const str = viewTexts.schedule[lang];
+/** The edit attribute of one of the page's own texts. */
+const edit = (name: keyof typeof str) => editOf(lang, str, name);
 const ja = viewTexts.schedule.ja;
 const accounts = {
 	instagramHandle: site.instagram.handle,
@@ -55,24 +57,32 @@ const section = "pt-10 pb-2";
 ---
 
 <Site lang={lang} path="/schedule" title={str.title} description={str.lead}>
-	<PageHead lang={lang} title={str.title} lead={str.lead} crumbs={[{ label: str.title }]} accounts={accounts} />
+	<PageHead
+		lang={lang}
+		title={str.title}
+		lead={str.lead}
+		titleEdit={edit("title")}
+		leadEdit={edit("lead")}
+		crumbs={[{ label: str.title }]}
+		accounts={accounts}
+	/>
 
 	<section aria-labelledby="calendar-title" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="calendar-title" title={str.calendarTitle} />
+			<SectionHead lang={lang} id="calendar-title" title={str.calendarTitle} titleEdit={edit("calendarTitle")} />
 			<ScheduleView
 				client:load
 				defaultView={view}
-				monthNights={monthNights}
-				weekNights={weekNights}
+				monthNights={shown(lang, monthNights)}
+				weekNights={shown(lang, weekNights)}
 				year={year}
 				month={month}
 				lang={lang}
-				venues={venueList}
+				venues={shown(lang, venueList)}
 				today={today}
 			/>
 			<div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
-				<p class="text-muted-foreground m-0 text-sm font-bold">{str.legend}</p>
+				<p class="text-muted-foreground m-0 text-sm font-bold" {...edit("legend")}>{str.legend}</p>
 				<StyleLegend lang={lang} styles={styles} />
 			</div>
 		</div>
@@ -80,16 +90,17 @@ const section = "pt-10 pb-2";
 
 	<section aria-labelledby="prices-title" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="prices-title" title={str.pricesTitle} />
-			<p class="mt-0 mb-5 max-w-[46rem]">{str.pricesLead}</p>
+			<SectionHead lang={lang} id="prices-title" title={str.pricesTitle} titleEdit={edit("pricesTitle")} />
+			<p class="mt-0 mb-5 max-w-[46rem]" {...edit("pricesLead")}>{str.pricesLead}</p>
 			<GroupPrices
 				lang={lang}
 				rows={rows}
 				note={{ ja: ja.pricesNote, en: viewTexts.schedule.en.pricesNote }}
+				noteEdit={edit("pricesNote")}
 				caption={{ ja: ja.pricesCaption, en: viewTexts.schedule.en.pricesCaption }}
 			/>
 			<div class="mt-4 flex flex-wrap gap-3">
-				{str.lessonsLink && <a href={h("/lessons")} class={ghostButton}>{str.lessonsLink}</a>}
+				{str.lessonsLink && <a href={h("/lessons")} class={ghostButton} {...edit("lessonsLink")}>{str.lessonsLink}</a>}
 			</div>
 		</div>
 	</section>
@@ -97,10 +108,10 @@ const section = "pt-10 pb-2";
 	<section aria-labelledby="events-note" class={section}>
 		<div class="shell">
 			<div class="bg-muted border-gold rounded-lg border-[1.5px] border-dashed p-5 sm:p-6">
-				<h2 id="events-note" class="font-display m-0 text-[21px] leading-[1.45]">{str.eventsTitle}</h2>
-				<p class="mt-1 mb-0">{str.eventsBody}</p>
+				<h2 id="events-note" class="font-display m-0 text-[21px] leading-[1.45]" {...edit("eventsTitle")}>{str.eventsTitle}</h2>
+				<p class="mt-1 mb-0" {...edit("eventsBody")}>{str.eventsBody}</p>
 				<div class="mt-4 flex flex-wrap gap-3">
-					{str.eventsLink && <a href={h("/events")} class={button}>{str.eventsLink}</a>}
+					{str.eventsLink && <a href={h("/events")} class={button} {...edit("eventsLink")}>{str.eventsLink}</a>}
 				</div>
 			</div>
 		</div>

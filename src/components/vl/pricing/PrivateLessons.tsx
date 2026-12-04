@@ -75,7 +75,7 @@ export function PrivateLessons({
 					<tbody>
 						{prices.map((row) => (
 							<tr key={row.people} className="border-border border-t border-dashed align-baseline">
-								<th scope="row" className="py-[7px] pe-4 font-normal">
+								<th {...row.label?.edit} scope="row" className="py-[7px] pe-4 font-normal">
 									{row.label ? t(row.label, lang) : row.orMore ? str.peopleOrMore(row.people) : str.people(row.people)}
 								</th>
 								<td className="py-[7px] text-end">
@@ -87,14 +87,20 @@ export function PrivateLessons({
 											className="text-highlight font-sans text-[16.5px] font-black"
 										/>
 									) : (
-										<span className="text-highlight font-bold">{row.ask ? t(row.ask, lang) : str.ask}</span>
+										<span {...row.ask?.edit} className="text-highlight font-bold">
+											{row.ask ? t(row.ask, lang) : str.ask}
+										</span>
 									)}
 								</td>
 							</tr>
 						))}
 					</tbody>
 				</table>
-				{note ? <p className="text-muted-foreground m-0 mt-2 text-[13.5px] font-bold text-pretty">{t(note, lang)}</p> : null}
+				{note ? (
+					<p {...note.edit} className="text-muted-foreground m-0 mt-2 text-[13.5px] font-bold text-pretty">
+						{t(note, lang)}
+					</p>
+				) : null}
 			</div>
 
 			{packs.length ? (
@@ -107,11 +113,15 @@ export function PrivateLessons({
 								className="border-border flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-dashed py-[7px]"
 							>
 								<span className="flex flex-col">
-									<span className="font-bold">{t(pack.label, lang)}</span>
-									<span className="text-muted-foreground text-[13.5px] font-bold">{t(pack.validity, lang)}</span>
+									<span {...pack.label.edit} className="font-bold">
+										{t(pack.label, lang)}
+									</span>
+									<span {...pack.validity.edit} className="text-muted-foreground text-[13.5px] font-bold">
+										{t(pack.validity, lang)}
+									</span>
 								</span>
 								<span className="flex items-center gap-5">
-									<span className="text-highlight text-[16.5px] font-black">
+									<span {...pack.saving?.edit} className="text-highlight text-[16.5px] font-black">
 										{pack.saving ? t(pack.saving, lang) : pack.discountPercent !== undefined ? str.packDiscount(pack.discountPercent) : null}
 									</span>
 									{pack.payUrl ? (
@@ -131,7 +141,7 @@ export function PrivateLessons({
 				<h3 className="font-display text-wine dark:text-gold-soft m-0 mb-2.5 text-xl leading-[1.45]">{str.stylesTitle}</h3>
 				<ul className="m-0 list-none p-0">
 					{styles.map((style) => (
-						<li key={style.en} className={tag}>
+						<li key={style.en} {...style.edit} className={tag}>
 							{t(style, lang)}
 						</li>
 					))}
@@ -144,6 +154,7 @@ export function PrivateLessons({
 					{reasons.map((reason) => (
 						<li
 							key={reason.en}
+							{...reason.edit}
 							className="border-border relative border-t border-dashed py-2 ps-[30px] text-pretty first:border-t-0 before:absolute before:start-0.5 before:top-[15px] before:h-2 before:w-3.5 before:-rotate-45 before:border-b-[3px] before:border-s-[3px] before:border-gold before:content-['']"
 						>
 							{t(reason, lang)}

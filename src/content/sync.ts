@@ -1,7 +1,6 @@
 import { env } from "cloudflare:workers";
 import { createEditable, getSiteSettings } from "emdash";
-import { markOf } from "@/content/marks";
-import { applyContent, applySocial, type Marker, registry, type SavedContent, type SavedText, textLeafAt } from "@/content/registry";
+import { applyContent, applySocial, leafAt, registry, type SavedContent, type SavedText, type Tracker } from "@/content/registry";
 import { eachEntry, eachLanguage, sharedOf, translated } from "@/content/translated";
 import { faq, type FaqGroup, type FaqItem } from "@/data/faq";
 import { type CalendarChange, changeKinds, priceGroupNames, type RegularNight, weekdays } from "@/data/schedule";
@@ -144,7 +143,7 @@ const byKey = (list: Row[]) =>
 
 const startingFaq = new Map(faq.map((group) => [group.id, group.items]));
 
-function applyFaq(list: Row[], marks?: Marks) {
+function applyFaq(list: Row[], edits?: Edits) {
 	const items = new Map<FaqGroup["id"], (FaqItem & { order: number })[]>();
 	for (const rows of translated(list)) {
 		// The section, the order and the slug are shared by both languages.
@@ -154,9 +153,9 @@ function applyFaq(list: Row[], marks?: Marks) {
 		const group = faq.find((g) => g.id === main?.section);
 		if (!main?.slug || !asked || !answered || !group) continue;
 		const order = typeof main.order === "number" ? main.order : 1000;
-		const question = marks ? marks.add("faq", eachEntry(rows, "question"), asked) : asked;
-		const answer = marks ? marks.add("faq", eachEntry(rows, "answer"), answered) : answered;
-		items.set(group.id, [...(items.get(group.id) ?? []), { id: main.slug, question, answer, order }]);
+		edits?.add("faq", eachEntry(rows, "question"), asked);
+		edits?.add("faq", eachEntry(rows, "answer"), answered);
+		items.set(group.id, [...(items.get(group.id) ?? []), { id: main.slug, question: asked, answer: answered, order }]);
 	}
 	// With no questions saved at all, the dashboard has not been filled yet: keep the starting ones.
 	for (const group of faq) {
@@ -166,124 +165,124 @@ function applyFaq(list: Row[], marks?: Marks) {
 }
 
 /*
- * Edit mode: which entry each text on the page comes from.
+ * Edit mode: which entry and field each text on the page comes from.
  *
- * With drafts shown, every text is written into the content with a mark at its end (see marks.ts), and
- * the page is given the list the marks are numbers into. The list is made anew each time the drafts are
- * put into the content, so a number means the same thing for the whole of one page.
+ * A page puts EmDash's own edit attribute on the element that shows a text, with `editOf()`, as
+ * `{...entry.edit.field}` does on a page that renders an entry itself. The texts reach the page from the
+ * data modules, not from entries, so `editOf()` finds the field from the text's object: a page's text and a
+ * detail by where they live in the modules (`leafAt()`), and a text written anew with the drafts (a row of a
+ * list, a price's name or note, a question, an event's text) by the object written, noted here.
  */
 
 /** The entry and the field a text is saved in. */
-interface MarkTarget {
+interface EditTarget {
 	id: string;
 	field: string;
 }
-type MarkTargets = Partial<Record<Lang, MarkTarget>>;
-
-/** What the page's script needs to turn a mark into EmDash's `data-emdash-ref`, and the words to expect there. */
-export interface MarkDef {
+type EditTargets = Partial<Record<Lang, EditTarget>>;
+interface Found {
 	collection: string;
-	id: string;
-	field: string;
-	text: string;
+	targets: EditTargets;
 }
 
-interface Marks {
-	/** Starts the list again: the content is about to be written afresh. */
-	reset: () => void;
-	/** Lists a text and returns it marked. A language without an entry gets the mark too; it names nothing. */
-	add: (collection: string, targets: MarkTargets, text: L10n) => L10n;
-	/** The marker `applyContent()` calls for the pages' texts, list rows, prices and details. */
-	marker: Marker;
-	defs: (lang: Lang) => (MarkDef | null)[];
-	/** The entry and field of a text: a row of a list, a question, an event's text, or a page text by where it lives. */
-	targetOf: (holder: object, key?: string) => { collection: string; targets: MarkTargets } | undefined;
+interface Edits {
+	/** Notes that `text`, written into the content, is the field of these entries. */
+	add: (collection: string, targets: EditTargets, text: L10n) => void;
+	/** What `applyContent()` calls for the rows of the lists and the prices' names and notes. */
+	tracker: Tracker;
+	/** The entries and field of a text, by its object, or by the object it is kept in and its name. */
+	targetOf: (holder: object, key?: string) => Found | undefined;
 }
 
 const formOf = new Map(registry.forms.flatMap((form) => form.fields.map((leaf) => [leaf.key, form] as const)));
 
-function createMarks(lists: Record<string, Row[]>): Marks {
-	const listed: { collection: string; targets: MarkTargets; text: L10n }[] = [];
-	// A text written into the content here is a new object, so it names its entry by itself.
-	const written = new WeakMap<object, { collection: string; targets: MarkTargets }>();
-	const add: Marks["add"] = (collection, targets, text) => {
-		const mark = markOf(listed.length);
-		listed.push({ collection, targets, text });
-		const marked = { ja: text.ja + mark, en: text.en + mark };
-		written.set(marked, { collection, targets });
-		return marked;
-	};
+function createEdits(lists: Record<string, Row[]>): Edits {
+	// A text written into the content with the drafts is a new object, so it names its entry by itself.
+	const written = new WeakMap<object, Found>();
+	const add: Edits["add"] = (collection, targets, text) => void written.set(text, { collection, targets });
 	const prices = byKey(lists.prices ?? []);
 	const detailIds = new Map(
 		entries(lists.details ?? []).flatMap((row) => (typeof row.id === "string" && textOf(row.key) ? [[textOf(row.key), row.id] as const] : [])),
 	);
 	/** A page's form has one entry per language, and a text is the same field in both. */
-	const inForm = (key: string, field: string): [string, MarkTargets] | undefined => {
+	const inForm = (key: string, field: string): Found | undefined => {
 		const form = formOf.get(key);
 		if (!form) return undefined;
-		const targets: MarkTargets = {};
+		const targets: EditTargets = {};
 		for (const row of lists[form.collection] ?? []) {
 			if ((row.locale === "ja" || row.locale === "en") && typeof row.id === "string") targets[row.locale] = { id: row.id, field };
 		}
-		return [form.collection, targets];
+		return { collection: form.collection, targets };
 	};
 	return {
-		reset: () => void listed.splice(0),
 		add,
+		tracker: (ref, text) => {
+			if (ref.kind === "list") {
+				const found = inForm(ref.leaf.key, ref.leaf.field);
+				if (found) written.set(text, found);
+			} else add("prices", eachEntry(prices.get(ref.leaf.key) ?? {}, ref.part), text);
+		},
 		targetOf: (holder, key) => {
 			if (key === undefined && written.has(holder)) return written.get(holder);
-			const leaf = textLeafAt(holder, key);
-			const found = leaf && inForm(leaf.key, leaf.field);
-			return found && { collection: found[0], targets: found[1] };
+			const leaf = leafAt(holder, key);
+			if (!leaf) return undefined;
+			if ("field" in leaf) return inForm(leaf.key, leaf.field);
+			// A detail is one entry, shown in both languages.
+			const id = detailIds.get(leaf.key);
+			return { collection: "details", targets: id ? { ja: { id, field: "value" }, en: { id, field: "value" } } : {} };
 		},
-		marker: (ref, value) => {
-			if (ref.kind === "text" || ref.kind === "list") {
-				const found = inForm(ref.leaf.key, ref.leaf.field);
-				return found ? add(found[0], found[1], value) : value;
-			}
-			if (ref.kind === "price") return add("prices", eachEntry(prices.get(ref.leaf.key) ?? {}, ref.part), value);
-			const id = detailIds.get(ref.leaf.key);
-			// A detail is written once and shows in both languages.
-			return add("details", id ? { ja: { id, field: "value" }, en: { id, field: "value" } } : {}, value);
-		},
-		defs: (lang) =>
-			listed.map(({ collection, targets, text: words }) => {
-				const target = targets[lang];
-				return target ? { collection, id: target.id, field: target.field, text: words[lang] } : null;
-			}),
 	};
 }
 
 // Only an editor in edit mode needs what follows, so it is worked out when asked for, from the rows of
 // the last sync, not on every sync.
 let lastRows: Record<string, Row[]> = {};
-/** The marks in the content right now: set while an editor's page is rendered, with the drafts. */
-let marks: Marks | undefined;
-
-/** What each mark on the page stands for, in one language. Empty outside edit mode. */
-export const getMarkDefs = (lang: Lang) => marks?.defs(lang) ?? [];
+/** Where the texts in the content come from: set while an editor's page is rendered, with the drafts. */
+let edits: Edits | undefined;
 
 /**
  * EmDash's edit attribute for a text, for an editor in edit mode, and nothing otherwise: what
  * `{...entry.edit.field}` gives a page that renders an entry itself. Spread it on the element that shows the
- * text, whole and alone. `holder` is the text's `{ ja, en }`, or a language's table of `viewTexts` with the
- * text's name as `key`.
+ * text, whole and alone (a text cut short, or worded into a sentence, is not one to type over). `text` is the
+ * text's `{ ja, en }`, or the object it is kept in with its name: a language's table of `viewTexts`, or `site`
+ * for the phone number and the email address.
  */
-export function editOf(lang: Lang, holder: object | undefined, key?: string): EditAttrs {
-	const found = marks && holder ? marks.targetOf(holder, key) : undefined;
+export function editOf(lang: Lang, text: object | undefined, name?: string): EditAttrs {
+	const found = edits && text ? edits.targetOf(text, name) : undefined;
 	const target = found?.targets[lang];
 	return target ? { ...createEditable(found.collection, target.id)[target.field] } : {};
+}
+
+const isText = (value: object): value is L10n =>
+	typeof (value as L10n).ja === "string" && typeof (value as L10n).en === "string" && Object.keys(value).length === 2;
+
+/**
+ * What a page hands a component, for an editor in edit mode: a copy of `value` in which every dashboard text
+ * (`{ ja, en }`) carries its edit attribute as `edit`, so the component spreads `{...text.edit}` where it
+ * shows the text. Outside edit mode, `value` itself. Only plain objects and arrays are copied.
+ */
+export function shown<T>(lang: Lang, value: T): T {
+	if (!edits) return value;
+	const walk = (item: unknown): unknown => {
+		if (Array.isArray(item)) return item.map(walk);
+		if (!item || typeof item !== "object" || Object.getPrototypeOf(item) !== Object.prototype) return item;
+		const copy = Object.fromEntries(Object.entries(item).map(([key, inner]) => [key, walk(inner)]));
+		if (!isText(item)) return copy;
+		const attrs = editOf(lang, item);
+		return attrs["data-emdash-ref"] ? { ...copy, edit: attrs } : copy;
+	};
+	return walk(value) as T;
 }
 
 /** The texts of an event that can be typed over on the page. An event has one entry per language. */
 const eventFields = ["title", "summary", "performer", "organizer", "bring"] as const;
 
 /**
- * In edit mode, marks the texts of the events a page has just loaded. Events come through their own
- * loader (`loadEvents()`), not through the content the sync writes, so it calls this itself.
+ * In edit mode, notes which entries the texts of the events a page has just loaded come from. Events come
+ * through their own loader (`loadEvents()`), not through the content the sync writes, so it calls this itself.
  */
-export function markEvents(events: VLEvent[]) {
-	if (!marks) return;
+export function trackEvents(events: VLEvent[]) {
+	if (!edits) return;
 	const ids = getEntryIds("ja").events ?? {};
 	const idsEn = getEntryIds("en").events ?? {};
 	for (const event of events) {
@@ -292,7 +291,7 @@ export function markEvents(events: VLEvent[]) {
 			if (!value) continue;
 			const ja = ids[event.slug];
 			const en = idsEn[event.slug];
-			event[field] = marks.add("events", { ...(ja ? { ja: { id: ja, field } } : {}), ...(en ? { en: { id: en, field } } : {}) }, value);
+			edits.add("events", { ...(ja ? { ja: { id: ja, field } } : {}), ...(en ? { en: { id: en, field } } : {}) }, value);
 		}
 	}
 }
@@ -470,7 +469,7 @@ export const getMonthCalendars = (from: string) => monthCalendars.filter((calend
  * add a month's calendar when it is ready; the home page stops showing it once the month is over. An
  * entry with no month or no picture is left out.
  */
-function toCalendars(list: Row[], marks?: Marks): MonthCalendar[] {
+function toCalendars(list: Row[], edits?: Edits): MonthCalendar[] {
 	return translated(list)
 		.flatMap((rows) => {
 			// The month and the picture are shared by both languages; the heading and the description are each language's own.
@@ -480,6 +479,7 @@ function toCalendars(list: Row[], marks?: Marks): MonthCalendar[] {
 			const src = image && typeof image === "object" ? imageSrc(image as { src?: string }) : undefined;
 			const date = main.month instanceof Date || typeof main.month === "string" ? main.month : undefined;
 			if (!heading || !src || !date) return [];
+			edits?.add("month_calendars", eachEntry(rows, "title"), heading);
 			const saved = image as { width?: number; height?: number };
 			// Saved without a size (a picture of the site's own): its size from the photo list.
 			const size =
@@ -490,7 +490,7 @@ function toCalendars(list: Row[], marks?: Marks): MonthCalendar[] {
 					slug,
 					month: osakaDay(date).slice(0, 7),
 					id: String(main.id ?? ""),
-					title: marks ? marks.add("month_calendars", eachEntry(rows, "title"), heading) : heading,
+					title: heading,
 					photo: { id: `calendar:${slug}`, src, ...size, alt: eachLanguage(rows, "alt") ?? heading },
 				},
 			];
@@ -579,8 +579,8 @@ async function load(drafts: boolean) {
 	return {
 		saved,
 		// With drafts this is an editor's page: its texts are marked with the entry they come from.
-		marks: drafts
-			? createMarks({ ...pageRows, prices: prices ?? [], details: details ?? [] })
+		edits: drafts
+			? createEdits({ ...pageRows, prices: prices ?? [], details: details ?? [] })
 			: undefined,
 		questions: questions ?? [],
 		changes: toChanges(changes ?? []),
@@ -655,14 +655,13 @@ function show(loaded: Loaded) {
 	// The rows first: marking the content looks entries up in them.
 	lastRows = loaded.rows;
 	entryIds = undefined;
-	marks = loaded.marks;
-	marks?.reset();
-	applyContent(loaded.saved, registry, marks?.marker);
+	edits = loaded.edits;
+	applyContent(loaded.saved, registry, edits?.tracker);
 	applySocial(loaded.brand.social);
-	applyFaq(loaded.questions, marks);
+	applyFaq(loaded.questions, edits);
 	calendarChanges = loaded.changes;
 	regularNights = loaded.regular;
-	monthCalendars = toCalendars(loaded.calendars, marks);
+	monthCalendars = toCalendars(loaded.calendars, edits);
 	branding = loaded.brand;
 	photoEntries = loaded.photoIds;
 	refreshContact();

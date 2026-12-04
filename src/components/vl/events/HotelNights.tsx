@@ -1,7 +1,7 @@
 import type { BookingContact } from "@/components/vl/home/EventNoticeCard";
 import { card, dateBadge } from "@/components/vl/home/styles";
 import type { L10n, Lang, Photo, PriceTier, Slot, Venue } from "@/data/types";
-import { formatDay, formatYen, plain, t } from "@/lib/format";
+import { formatDay, formatYen, t } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { BookLine, inlineLink, Poster, titleLink } from "./PosterCard";
 import { s } from "./strings";
@@ -104,7 +104,7 @@ export function HotelNights({ items, lang, contact, className }: HotelNightsProp
 					</ul>
 					{item.prices.some((tier) => tier.note) ? (
 						<p className="text-muted-foreground mt-2 mb-0 text-[13.5px] font-bold">
-							{[...new Map(item.prices.flatMap((tier) => (tier.note ? [[plain(t(tier.note, lang)), t(tier.note, lang)] as const] : []))).values()].join(" ")}
+							{[...new Set(item.prices.flatMap((tier) => (tier.note ? [t(tier.note, lang)] : [])))].join(" ")}
 						</p>
 					) : null}
 

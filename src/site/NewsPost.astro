@@ -7,6 +7,7 @@ import { CalendarMark, postDate } from "@/components/vl/news/parts";
 import { site } from "@/data/site";
 import type { Lang } from "@/data/types";
 import { viewTexts } from "@/data/view-texts";
+import { editOf } from "@/content/sync";
 import { href } from "@/lib/format";
 import { coverOf, dateOf, newsAddresses } from "@/lib/news";
 import Site from "@/layouts/Site.astro";
@@ -48,13 +49,14 @@ const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 	entry && post ? (
 		<Site lang={lang} path={`/news/${slug}`} title={post.title} description={post.summary ?? undefined} image={cover?.src} article={article} languages={languages}>
 			{isPreview ? (
-				<p role="status" class="bg-cream text-background px-5 py-3 text-center text-sm font-medium">
+				<p role="status" class="bg-cream text-background px-5 py-3 text-center text-sm font-medium" {...editOf(lang, str, "preview")}>
 					{str.preview}
 				</p>
 			) : null}
 			<PageHead
 				lang={lang}
 				title={str.title}
+				titleEdit={editOf(lang, str, "title")}
 				titleAs="p"
 				crumbs={[{ label: str.title, href: href("/news", lang) }, { label: post.title }]}
 				accounts={accounts}

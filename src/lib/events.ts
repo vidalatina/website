@@ -1,5 +1,5 @@
 import { getEmDashCollection, getEmDashEntry } from "emdash";
-import { markEvents } from "@/content/sync";
+import { trackEvents } from "@/content/sync";
 import { findEvent, startingEvents } from "@/data/events";
 import { flyers, photos as sitePhotos } from "@/data/photos";
 import type { Lang, Photo, VLEvent } from "@/data/types";
@@ -40,8 +40,8 @@ export async function loadEvents(): Promise<LoadedEvents> {
 		console.warn("Events could not be read from the dashboard; showing the starting events.", error);
 		set = starting();
 	}
-	// For an editor in edit mode: each event's texts say which entry they come from.
-	markEvents(set.events);
+	// For an editor in edit mode: which entry each event's texts come from (`editOf()`).
+	trackEvents(set.events);
 	const allPhotos = [...sitePhotos, ...Object.values(flyers), ...set.photos];
 	return {
 		...set,

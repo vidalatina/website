@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, test } from "vitest";
-import { markOf, stripMarks } from "@/content/marks";
 import { isNamed } from "@/content/labels";
-import { applyContent, applySocial, isLongText, type Marker, pages, registry, rowsOf, type SavedContent } from "@/content/registry";
+import { applyContent, applySocial, isLongText, leafAt, pages, registry, rowsOf, type SavedContent, type TrackRef } from "@/content/registry";
 import { copy } from "@/data/copy";
 import { faq } from "@/data/faq";
 import { groupPrices, hireEquipment, tiers } from "@/data/prices";
@@ -311,42 +310,36 @@ describe("applyContent", () => {
 	});
 });
 
-describe("marks for edit mode", () => {
-	test("a mark draws nothing, survives trimming and comes off again", () => {
-		for (const n of [0, 1, 3, 4, 357, 5000]) {
-			const marked = `Party only${markOf(n)}`;
-			expect(marked.trim()).toBe(marked);
-			expect(stripMarks(marked)).toBe("Party only");
-		}
-		expect(new Set([0, 1, 2, 3, 4, 5, 16, 17].map(markOf)).size).toBe(8);
-		expect(stripMarks("No mark here")).toBe("No mark here");
+describe("finding a text's field, for edit mode", () => {
+	test("a page's text is found by the object the pages read, a view's text and a contact detail by where they live", () => {
+		expect(leafAt(copy.home.hero.headline)?.key).toBe("copy.home.hero.headline");
+		const [name] = Object.keys(viewTexts.home.ja);
+		if (!name) throw new Error("The home page has no view texts.");
+		expect(leafAt(viewTexts.home.ja, name)?.key).toBe(`views.home.${name}`);
+		expect(leafAt(viewTexts.home.en, name)).toBe(leafAt(viewTexts.home.ja, name));
+		expect(leafAt(site, "phone")?.key).toBe("site.phone");
+		expect(leafAt(site, "phoneHref")).toBeUndefined();
 	});
 
-	test("with a marker every text, list row, price name and note and shown detail is marked, and the links are not", () => {
-		const seen: string[] = [];
-		const mark: Marker = (ref, text) => {
-			seen.push(`${ref.kind}:${ref.leaf.key}`);
-			return { ja: `${text.ja}${markOf(seen.length)}`, en: `${text.en}${markOf(seen.length)}` };
-		};
+	test("a saved text keeps its object, so it is still found once the dashboard's wording is in", () => {
+		save({ texts: { "copy.home.hero.headline": { en: "Dance with us" } } });
+		expect(copy.home.hero.headline.en).toBe("Dance with us");
+		expect(leafAt(copy.home.hero.headline)?.key).toBe("copy.home.hero.headline");
+	});
+
+	test("the tracker is told of each saved list row's texts and of each price's name and note, and changes nothing", () => {
 		const list = registry.lists[0];
 		const column = list?.columns.find((c) => !c.shared);
 		if (!list || !column) throw new Error("The registry has no list with a text column.");
+		const told: { ref: TrackRef; text: object }[] = [];
 		applyContent(
 			{ ...nothing(), lists: { [list.key]: [{ [`${column.key}_ja`]: "一行", [`${column.key}_en`]: "One row" }] } },
 			registry,
-			mark,
+			(ref, text) => void told.push({ ref, text }),
 		);
-		expect(copy.home.hero.headline.en).not.toBe(stripMarks(copy.home.hero.headline.en));
-		expect(stripMarks(copy.home.hero.headline.en)).toBe(registry.texts.find((leaf) => leaf.key === "copy.home.hero.headline")?.initial.en);
-		expect(seen).toContain(`list:${list.key}`);
-		expect(seen.filter((entry) => entry.startsWith("text:"))).toHaveLength(registry.texts.length);
-		expect(stripMarks(tiers.barTime[0]?.label.en ?? "")).not.toBe(tiers.barTime[0]?.label.en);
-		expect(site.phone).not.toBe(stripMarks(site.phone));
-		expect(site.phoneHref).toBe(stripMarks(site.phoneHref));
-		// Without a marker, the next page gets the plain texts back.
-		applyContent(nothing());
-		expect(copy.home.hero.headline.en).toBe(stripMarks(copy.home.hero.headline.en));
-		expect(site.phone).toBe(stripMarks(site.phone));
-		expect(tiers.barTime[0]?.label.en).toBe(stripMarks(tiers.barTime[0]?.label.en ?? ""));
+		expect(told.some(({ ref }) => ref.kind === "list" && ref.leaf === list)).toBe(true);
+		const label = tiers.barTime[0]?.label;
+		expect(told.some(({ ref, text }) => ref.kind === "price" && ref.part === "name" && text === label)).toBe(true);
+		expect(label?.en).toBe(registry.prices.find((leaf) => leaf.tier === tiers.barTime[0])?.initial.label.en);
 	});
 });

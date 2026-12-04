@@ -1,4 +1,5 @@
 ---
+import { editOf } from "@/content/sync";
 import { viewTexts } from "@/data/view-texts";
 import type { Lang } from "@/data/types";
 import { href } from "@/lib/format";
@@ -13,10 +14,12 @@ const h = (path: string) => href(path, lang);
 const other: Lang = lang === "ja" ? "en" : "ja";
 
 const str = viewTexts.notFound[lang];
+/** The edit attribute of one of the page's own texts. */
+const edit = (name: keyof typeof str) => editOf(lang, str, name);
 
 const links = [
-	{ label: str.schedule, href: h("/schedule") },
-	{ label: str.events, href: h("/events") },
+	{ label: str.schedule, href: h("/schedule"), edit: edit("schedule") },
+	{ label: str.events, href: h("/events"), edit: edit("events") },
 ];
 ---
 
@@ -30,10 +33,12 @@ const links = [
 				"font-display mt-8 text-5xl leading-[1.1] text-balance sm:text-7xl",
 				lang === "en" ? "max-w-[14ch]" : "[word-break:auto-phrase]",
 			]}
+			{...edit("title")}
 		>{str.title}</h1>
-		<p class="text-foreground/85 mt-6 max-w-[36rem] text-lg text-pretty">{str.lead}</p>
+		<p class="text-foreground/85 mt-6 max-w-[36rem] text-lg text-pretty" {...edit("lead")}>{str.lead}</p>
 		<div class="mt-10 flex flex-wrap gap-3">
 			<a
+				{...edit("home")}
 				href={h("/")}
 				class="bg-cream text-background hover:bg-cream/90 focus-visible:ring-ring/50 inline-flex min-h-12 items-center rounded-full px-6 text-base font-medium transition-colors focus-visible:ring-[3px] focus-visible:outline-none"
 			>
@@ -42,6 +47,7 @@ const links = [
 			{
 				links.map((link) => (
 					<a
+						{...link.edit}
 						href={link.href}
 						class="border-cream/40 hover:border-cream hover:bg-cream hover:text-background focus-visible:ring-ring/50 inline-flex min-h-12 items-center rounded-full border px-6 text-base font-medium transition-colors focus-visible:ring-[3px] focus-visible:outline-none"
 					>
@@ -54,6 +60,7 @@ const links = [
 			<a
 				href={href("/", other)}
 				lang={other}
+				{...edit("other")}
 				class="text-muted-foreground hover:text-cream inline-flex min-h-11 items-center text-sm underline underline-offset-4"
 			>
 				{str.other}

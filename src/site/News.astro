@@ -4,6 +4,7 @@ import { NewsBoard } from "@/components/vl/news/NewsBoard";
 import { site } from "@/data/site";
 import type { Lang } from "@/data/types";
 import { viewTexts } from "@/data/view-texts";
+import { editOf } from "@/content/sync";
 import { href } from "@/lib/format";
 import { loadNews } from "@/lib/news";
 import Site from "@/layouts/Site.astro";
@@ -14,6 +15,8 @@ interface Props {
 
 const { lang } = Astro.props;
 const str = viewTexts.news[lang];
+/** The edit attribute of one of the page's own texts. */
+const edit = (name: keyof typeof str) => editOf(lang, str, name);
 const posts = (await loadNews(lang)).map((post) => ({ ...post, href: href(`/news/${post.slug}`, lang) }));
 const accounts = {
 	instagramHandle: site.instagram.handle,
@@ -36,6 +39,15 @@ const texts = {
 	categories: str.categories,
 	showingCategory: str.showingCategory,
 	categoryNames: { announcement: str.categoryAnnouncement, report: str.categoryReport },
+	edit: {
+		listTitle: edit("listTitle"),
+		recent: edit("recent"),
+		archives: edit("archives"),
+		search: edit("search"),
+		categories: edit("categories"),
+		"category:announcement": edit("categoryAnnouncement"),
+		"category:report": edit("categoryReport"),
+	},
 };
 ---
 
@@ -44,6 +56,8 @@ const texts = {
 		lang={lang}
 		title={str.title}
 		lead={str.lead}
+		titleEdit={edit("title")}
+		leadEdit={edit("lead")}
 		crumbs={[{ label: str.title }]}
 		accounts={accounts}
 	/>

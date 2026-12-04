@@ -1,6 +1,5 @@
 import { defineMiddleware } from "astro:middleware";
 import { isEditing } from "@/content/editing";
-import { stripMarks } from "@/content/marks";
 import { syncContent } from "@/content/sync";
 import { turns } from "@/content/turns";
 import { refuseRequest } from "@/plugins/page-guard";
@@ -78,9 +77,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
 				context.cache?.set(false);
 				return unavailablePage(path === "/en" || path.startsWith("/en/") ? "en" : "ja");
 			}
-			// An editor's page has a mark at the end of every text (see marks.ts). The turns keep them out of a
-			// visitor's page; should one get through all the same, it draws nothing, but it is not for visitors.
-			const page = new Response(stripMarks(html), response);
+			const page = new Response(html, response);
 			// The browser may keep a visitor's page for five minutes. Links fetch the next page ahead
 			// (`prefetch` in astro.config.mjs), and without this the browser fetched it again on the tap.
 			// Browsers count Cloudflare's `Age` against the five minutes, so a page stored for longer is

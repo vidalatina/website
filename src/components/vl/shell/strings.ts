@@ -1,4 +1,4 @@
-import type { L10n, Lang } from "@/data/types";
+import type { ContactEdit, L10n, Lang } from "@/data/types";
 
 export interface SiteContact {
 	phone: string;
@@ -12,6 +12,8 @@ export interface SiteContact {
 	access: L10n;
 	mapUrl: string;
 	hours: L10n;
+	/** In edit mode, the dashboard fields of the phone number and the email address (`contactEdit()`). */
+	edit?: ContactEdit;
 }
 
 export interface NavItem {

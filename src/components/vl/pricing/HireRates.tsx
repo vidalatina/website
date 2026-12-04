@@ -40,8 +40,12 @@ export function HireRates({ lang, rates, note, notes, className }: HireRatesProp
 					>
 						<dt className="flex flex-col items-center">
 							{/* The price's own name, whole and alone, so an editor types over it in place. */}
-							<span className="font-display text-[19px] leading-[1.45] font-bold">{t(rate.name, lang)}</span>
-							<span className="text-gold-soft text-[14.5px] leading-[1.55] font-bold">{t(rate.label, lang)}</span>
+							<span {...rate.name.edit} className="font-display text-[19px] leading-[1.45] font-bold">
+								{t(rate.name, lang)}
+							</span>
+							<span {...rate.label.edit} className="text-gold-soft text-[14.5px] leading-[1.55] font-bold">
+								{t(rate.label, lang)}
+							</span>
 						</dt>
 						<dd className="m-0 mt-2 flex flex-col items-center">
 							<Price
@@ -52,7 +56,9 @@ export function HireRates({ lang, rates, note, notes, className }: HireRatesProp
 								className="font-sans text-[clamp(30px,6vw,38px)] leading-[1.2] font-black tracking-[0.02em]"
 							/>
 							{rate.note ? (
-								<span className="mt-1 text-sm text-pretty text-[#ecd9bd]">{t(rate.note, lang)}</span>
+								<span {...rate.note.edit} className="mt-1 text-sm text-pretty text-[#ecd9bd]">
+									{t(rate.note, lang)}
+								</span>
 							) : null}
 						</dd>
 					</div>
@@ -63,7 +69,7 @@ export function HireRates({ lang, rates, note, notes, className }: HireRatesProp
 					? notes.map((line, i) => (
 							<span key={line.en}>
 								{i > 0 && lang === "en" ? " " : ""}
-								<span>{t(line, lang)}</span>
+								<span {...line.edit}>{t(line, lang)}</span>
 							</span>
 						))
 					: t(note, lang)}
