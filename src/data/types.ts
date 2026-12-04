@@ -106,5 +106,5 @@ export interface EditAttrs {
 	"data-emdash-ref"?: string;
 }
 
-/** The edit attributes of the phone number and the email address, which are plain strings (`contactEdit()` in site/shared.ts). */
+/** The edit attributes of the phone number and the email address, which are plain strings (`contactEdit()` in content/sync.ts). */
 export type ContactEdit = Partial<Record<"phone" | "email", EditAttrs>>;

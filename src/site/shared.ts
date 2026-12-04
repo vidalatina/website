@@ -1,8 +1,7 @@
 import type { ContactInfo } from "@/components/vl/contact/types";
 import type { TicketContact } from "@/components/vl/events/TicketPanel";
-import { editOf } from "@/content/sync";
 import { site, venues } from "@/data/site";
-import type { ContactEdit, Lang, Venue } from "@/data/types";
+import type { Lang, Venue } from "@/data/types";
 import { href } from "@/lib/format";
 
 /** Contact facts in the shapes the components take. */
@@ -30,8 +29,6 @@ export const refreshContact = () => {
 	Object.assign(ticketContact, buildTicketContact());
 };
 
-/** In edit mode, the edit attributes of the phone number and the email address (`editOf()`); nothing otherwise. */
-export const contactEdit = (lang: Lang): ContactEdit => ({ phone: editOf(lang, site, "phone"), email: editOf(lang, site, "email") });
 
 export const venueList: Venue[] = Object.values(venues);
 

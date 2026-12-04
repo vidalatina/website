@@ -1,13 +1,14 @@
 import { env } from "cloudflare:workers";
 import { createEditable, getSiteSettings } from "emdash";
 import { applyContent, applySocial, registry, type SavedContent, type SavedText } from "@/content/registry";
-import { addEvents, createEdits, type Edits, targetIn, withEdits } from "@/content/edits";
+import { addEvents, createEdits, type Edits, ownEntryIds, targetIn, withEdits } from "@/content/edits";
 import { byKey, eachEntry, eachLanguage, oneRowEach, sharedOf, translated } from "@/content/translated";
 import { faq, type FaqGroup, type FaqItem } from "@/data/faq";
 import { type CalendarChange, changeKinds, priceGroupNames, type RegularNight, weekdays } from "@/data/schedule";
 import { sizeOf } from "@/data/photos";
-import type { EditAttrs, L10n, Lang, Photo, VLEvent } from "@/data/types";
+import type { ContactEdit, EditAttrs, L10n, Lang, Photo, VLEvent } from "@/data/types";
 import { bookings, clock, danceStyles, imageSrc, oneOf, toSlots, venues } from "@/lib/event-records";
+import { site } from "@/data/site";
 import { osakaDay, textOf } from "@/lib/format";
 import { syncedLists } from "@/site/routes";
 import { refreshContact } from "@/site/shared";
@@ -160,6 +161,9 @@ export function editOf(lang: Lang, text: object | undefined, name?: string): Edi
 	return target ? { ...createEditable(target.collection, target.id)[target.field] } : {};
 }
 
+/** In edit mode, the edit attributes of the phone number and the email address; nothing otherwise. */
+export const contactEdit = (lang: Lang): ContactEdit => ({ phone: editOf(lang, site, "phone"), email: editOf(lang, site, "email") });
+
 /**
  * What a page hands a component, for an editor in edit mode: a copy of `value` in which every dashboard text
  * (`{ ja, en }`) carries its edit attribute as `edit`, so the component spreads `{...text.edit}` where it
@@ -174,7 +178,7 @@ export function shown<T>(lang: Lang, value: T): T {
  * through their own loader (`loadEvents()`), not through the content the sync writes, so it calls this itself.
  */
 export function trackEvents(events: VLEvent[]) {
-	if (edits) addEvents(edits, events, getEntryIds("ja").events ?? {}, getEntryIds("en").events ?? {});
+	if (edits) addEvents(edits, events, ownEntryIds(lastRows.events ?? [], "ja"), ownEntryIds(lastRows.events ?? [], "en"));
 }
 
 /** The entries with an edit that is not published yet, in one language: the toolbar offers to publish them. */
@@ -533,6 +537,9 @@ async function contentStamp(): Promise<string> {
 
 function show(loaded: Loaded) {
 	if (showing === loaded) return;
+	// Until this one is shown whole, no content is: a step that throws half way leaves the next call to show
+	// it all again, never the drafts and edit attributes half written over the published content.
+	showing = undefined;
 	// The rows first: marking the content looks entries up in them.
 	lastRows = loaded.rows;
 	entryIds = undefined;

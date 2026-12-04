@@ -9,7 +9,7 @@ import { card } from "@/components/vl/home/styles";
 import { copy } from "@/data/copy";
 import { splitFeatured, upcomingEvents } from "@/data/events";
 import { getPhoto } from "@/data/photos";
-import { editOf, getCalendarChanges, getRegularNights, shown } from "@/content/sync";
+import { contactEdit, editOf, getCalendarChanges, getRegularNights, shown } from "@/content/sync";
 import { createSchedule } from "@/data/schedule";
 import { site, venues } from "@/data/site";
 import type { EditAttrs, L10n, Lang, VenueId } from "@/data/types";
@@ -17,7 +17,7 @@ import { s as eventStrings } from "@/components/vl/events/strings";
 import { loadEvents } from "@/lib/events";
 import { dayOfMonth, parseDay, t, keepUntilMidnight, todayInOsaka } from "@/lib/format";
 import Site from "@/layouts/Site.astro";
-import { contactEdit, eventHref } from "@/site/shared";
+import { eventHref } from "@/site/shared";
 
 interface Props {
 	lang: Lang;

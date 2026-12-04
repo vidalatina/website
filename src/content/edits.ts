@@ -104,11 +104,26 @@ export function withEdits<T>(value: T, attrsOf: (text: L10n) => EditAttrs): T {
 /** The texts of an event that can be typed over on the page. An event has one entry per language. */
 export const eventFields = ["title", "summary", "performer", "organizer", "bring"] as const;
 
-/** Notes the entries the texts of these events come from, given each language's entry ids by slug. */
+/**
+ * Each event's entry id in one language, by slug: that language's own entries only. A page in a language the
+ * event is not written in shows the other language's words, and offers them to no one to type over: they
+ * would be saved into the other language's entry.
+ */
+export function ownEntryIds(rows: TranslatedRow[], lang: Lang): Record<string, string> {
+	const ids: Record<string, string> = {};
+	for (const row of rows) if (row.locale === lang && typeof row.slug === "string" && row.slug && typeof row.id === "string") ids[row.slug] = row.id;
+	return ids;
+}
+
+/**
+ * Notes the entries the texts of these events come from, given each language's own entry ids by slug
+ * (`ownEntryIds()`). An event's two entries may have different slugs: the event names the other in `aliases`.
+ */
 export function addEvents(edits: Edits, events: VLEvent[], idsJa: Record<string, string>, idsEn: Record<string, string>) {
 	for (const event of events) {
-		const ja = idsJa[event.slug];
-		const en = idsEn[event.slug];
+		const slugs = [event.slug, ...(event.aliases ?? [])];
+		const ja = slugs.map((slug) => idsJa[slug]).find(Boolean);
+		const en = slugs.map((slug) => idsEn[slug]).find(Boolean);
 		for (const field of eventFields) {
 			const value = event[field];
 			if (value) edits.add("events", { ...(ja ? { ja: { id: ja, field } } : {}), ...(en ? { en: { id: en, field } } : {}) }, value);

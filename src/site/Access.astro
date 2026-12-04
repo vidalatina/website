@@ -1,5 +1,5 @@
 ---
-import { editOf } from "@/content/sync";
+import { contactEdit, editOf } from "@/content/sync";
 import { viewTexts } from "@/data/view-texts";
 import { ContactChannels } from "@/components/vl/contact/ContactChannels";
 import { strings as contentStrings } from "@/components/vl/content/strings";
@@ -14,7 +14,7 @@ import type { Lang } from "@/data/types";
 import Site from "@/layouts/Site.astro";
 import { href, t } from "@/lib/format";
 import { AccessMessage } from "./islands/AccessMessage";
-import { contactEdit, contactInfo } from "./shared";
+import { contactInfo } from "./shared";
 
 interface Props {
 	lang: Lang;

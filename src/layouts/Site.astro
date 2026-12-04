@@ -1,6 +1,6 @@
 ---
 import { isEditing } from "@/content/editing";
-import { getBranding, getEntryIds, getPendingEntries, shown, getPhotoEntries, getRegularNights } from "@/content/sync";
+import { contactEdit, getBranding, getEntryIds, getPendingEntries, getPhotoEntries, getRegularNights, shown } from "@/content/sync";
 import { ClientRouter } from "astro:transitions";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
@@ -9,7 +9,7 @@ import { SiteFooter } from "@/components/vl/shell/SiteFooter";
 import { SiteHeader } from "@/components/vl/shell/SiteHeader";
 import { SkipLink } from "@/components/vl/shell/SkipLink";
 import type { SiteContact } from "@/components/vl/shell/strings";
-import { contactEdit } from "@/site/shared";
+
 import { copy } from "@/data/copy";
 import { flyers, photos } from "@/data/photos";
 import { site } from "@/data/site";

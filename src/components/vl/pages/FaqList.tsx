@@ -42,12 +42,18 @@ export function FaqList({ lang, groups, className }: { lang: Lang; groups: FaqLi
 										</svg>
 									</summary>
 									<div className="hidden pb-3 group-open:block">
-										{paragraphs(item.answer).map((p, _, all) => (
-											// An answer of one paragraph can be typed over; a longer one is several elements.
-											<p key={p} {...(all.length === 1 ? item.answerEdit : {})} className="m-0 mt-1.5 first:mt-0">
-												{p}
+										{item.answerEdit?.["data-emdash-ref"] ? (
+											// In edit mode the answer is one element, its paragraphs kept apart, so it is typed over whole.
+											<p {...item.answerEdit} className="m-0 whitespace-pre-line">
+												{item.answer}
 											</p>
-										))}
+										) : (
+											paragraphs(item.answer).map((p) => (
+												<p key={p} className="m-0 mt-1.5 first:mt-0">
+													{p}
+												</p>
+											))
+										)}
 									</div>
 								</details>
 							</li>

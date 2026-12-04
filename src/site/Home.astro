@@ -16,7 +16,7 @@ import { copy } from "@/data/copy";
 import { upcomingEvents } from "@/data/events";
 import { getPhoto, photoRoles } from "@/data/photos";
 import { hireRates, hireSpecs } from "@/data/prices";
-import { editOf, getCalendarChanges, getMonthCalendars, getRegularNights, shown } from "@/content/sync";
+import { contactEdit, editOf, getCalendarChanges, getMonthCalendars, getRegularNights, shown } from "@/content/sync";
 import { createSchedule } from "@/data/schedule";
 import { site, venues } from "@/data/site";
 import type { Lang, Night, Photo, PriceTier, VLEvent } from "@/data/types";
@@ -25,7 +25,7 @@ import { loadNews } from "@/lib/news";
 import { addDays, dayOfMonth, formatDay, formatYen, href, parseDay, t, keepUntilMidnight, todayInOsaka } from "@/lib/format";
 import Site from "@/layouts/Site.astro";
 import { ScheduleView } from "@/site/islands/ScheduleView";
-import { contactEdit, eventHref, venueList } from "@/site/shared";
+import { eventHref, venueList } from "@/site/shared";
 
 interface Props {
 	lang: Lang;
