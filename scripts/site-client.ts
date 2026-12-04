@@ -26,3 +26,23 @@ export function siteClient(origin: string) {
 		},
 	});
 }
+
+/**
+ * Runs a request again while the site fails it: it refuses one now and then (a 503 while the Worker is busy),
+ * and the same request passes a moment later. A request it refused on its merits (invalid, not found, not
+ * allowed) would be refused again, so that error comes back at once.
+ */
+export async function patiently<T>(what: string, run: () => Promise<T>): Promise<T> {
+	for (let attempt = 1; ; attempt++) {
+		try {
+			return await run();
+		} catch (error) {
+			// A request the site answered with an error can still have gone through: the retry then finds
+			// the thing already there, which is what was wanted.
+			if (attempt > 1 && error instanceof Error && /already exists/i.test(error.message)) return undefined as T;
+			const refused = error instanceof Error && /invalid|validation|not found|forbidden|unauthor|migration/i.test(error.message);
+			if (refused || attempt >= 10) throw new Error(`${what} failed after ${attempt} tries: ${error instanceof Error ? error.message : error}`);
+			await new Promise((resolve) => setTimeout(resolve, Math.min(attempt * 2000, 10_000)));
+		}
+	}
+}
