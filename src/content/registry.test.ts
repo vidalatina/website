@@ -203,6 +203,11 @@ describe("applyContent", () => {
 		const required = registry.texts.filter((leaf) => leaf.required).map((leaf) => leaf.key);
 		expect(required).toEqual(expect.arrayContaining(["copy.lessons.title", "copy.lessons.intro", "site.description", "views.news.title"]));
 		expect(required).not.toContain("copy.home.about.body");
+		// How to book and pay, and that a night is private, are facts a visitor needs.
+		expect(required).toEqual(
+			expect.arrayContaining(["copy.events.event.booking.required", "copy.events.event.payAtDoor", "copy.shared.nights.booking.walk-in", "copy.shared.nights.privateNote"]),
+		);
+		expect(required).not.toContain("copy.events.event.bring");
 		const start = { ...copy.lessons.title };
 		save({ texts: { "copy.lessons.title": { ja: "", en: "" } } });
 		expect(copy.lessons.title).toEqual(start);

@@ -1721,24 +1721,40 @@
 				{
 					"slug": "event_booking_required",
 					"label": "イベントのページ: 予約が必要なときの文 / Event page: booking required",
+					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "event_booking_recommended",
 					"label": "イベントのページ: 予約をおすすめするときの文 / Event page: booking recommended",
+					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "event_booking_walk_in",
 					"label": "イベントのページ: 予約が不要なときの文 / Event page: no booking needed",
+					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "event_pay_at_door",
 					"label": "イベントのページ: 当日払いの案内 / Event page: paying at the door",
+					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "string"
 				},
@@ -3024,6 +3040,10 @@
 				{
 					"slug": "nights_private_note",
 					"label": "スケジュール: 貸切の日の補足 / Schedule: private event note",
+					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "string"
 				},
@@ -3036,18 +3056,30 @@
 				{
 					"slug": "nights_booking_walk_in",
 					"label": "スケジュール: 予約不要の夜 / Schedule: no booking needed",
+					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "nights_booking_recommended",
 					"label": "スケジュール: 予約をおすすめする夜 / Schedule: booking recommended",
+					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "nights_booking_required",
 					"label": "スケジュール: 予約が必要な夜 / Schedule: booking required",
+					"required": true,
+					"validation": {
+						"minLength": 1
+					},
 					"searchable": true,
 					"type": "string"
 				},

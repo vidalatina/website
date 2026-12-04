@@ -40,8 +40,9 @@ export interface TextLeaf extends Leaf {
 	initial: L10n;
 	set: (value: L10n) => void;
 	/**
-	 * The page's title and its intro, which are also its title and description for search engines: the form
-	 * will not save them empty. Every other text may be emptied, and the page then leaves it out.
+	 * The page's title and its intro, which are also its title and description for search engines, and the
+	 * texts in `alsoRequired` (how to book and pay): the form will not save them empty. Every other text may be
+	 * emptied, and the page then leaves it out.
 	 */
 	required?: boolean;
 }
@@ -211,10 +212,25 @@ const titleKeys: Record<Page, string> = {
 };
 
 /**
- * Texts that are a page's title or description although they are not the first two of a form: the site's
- * description (the home page's, and any page's without its own), and the blog's and the missing page's own.
+ * Texts the form will not save empty although they are not the first two of a form: the site's description
+ * (the home page's, and any page's without its own), the blog's and the missing page's title and intro, and
+ * the sentences that tell visitors how to book, how to pay and that a night is private, which a page left
+ * empty would leave them guessing.
  */
-const alsoRequired = new Set(["site.description", "views.news.title", "views.news.lead", "views.notFound.title"]);
+const alsoRequired = new Set([
+	"site.description",
+	"views.news.title",
+	"views.news.lead",
+	"views.notFound.title",
+	"copy.events.event.booking.required",
+	"copy.events.event.booking.recommended",
+	"copy.events.event.booking.walk-in",
+	"copy.events.event.payAtDoor",
+	"copy.shared.nights.booking.required",
+	"copy.shared.nights.booking.recommended",
+	"copy.shared.nights.booking.walk-in",
+	"copy.shared.nights.privateNote",
+]);
 
 const isLong = (text: L10n) => text.ja.length > 40 || text.en.length > 80 || /\n/.test(text.ja + text.en);
 
