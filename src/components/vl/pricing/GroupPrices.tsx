@@ -25,7 +25,9 @@ export interface GroupPriceGroup {
 	name?: L10n;
 	/** Where it is, when not at the studio. */
 	venue?: L10n;
-	/** A line about the night, such as which weeks have which class. A line break in it shows as one. */
+	/** Which classes run on which weeks, one line per night: "Zouk + Salsa On1 (1st, 3rd and 5th weeks)". */
+	lines?: L10n[];
+	/** A line about the night the weekly schedule does not give. A line break in it shows as one. */
 	note?: L10n;
 	/** The night's flyer, under its name and note, above its hours. */
 	poster?: Photo;
@@ -89,6 +91,16 @@ export function GroupPrices({ lang, rows, note, noteEdit, caption, className }: 
 								<p {...group.venue.edit} className="text-muted-foreground m-0 mt-0.5 text-[14.5px] font-bold">
 									{t(group.venue, lang)}
 								</p>
+							) : null}
+							{/* Made from the weekly schedule: in edit mode a click opens the night's entry, at its weeks. */}
+							{group.lines?.length ? (
+								<div data-vl-edit={group.edit ? `${group.edit}:weeks` : undefined} className="mt-2">
+									{group.lines.map((line) => (
+										<p key={line.en} className="m-0 text-[15px] leading-[1.6] font-bold">
+											{t(line, lang)}
+										</p>
+									))}
+								</div>
 							) : null}
 							{/* A line break the editor types into the note shows as one. */}
 							{group.note ? (
