@@ -1,7 +1,9 @@
 AWSTemplateFormatVersion: '2010-09-09'
-# Deployed with `bun run fill-store:cfn`, in Osaka. Cloudflare stores the site's pages per data centre, and
-# only a request from Japan fills the ones visitors in Japan reach (Osaka, KIX, and Tokyo, NRT). `bun run fill-store`, the last step
-# of every deploy, calls this function's address. See "Visitors get stored pages" in AGENTS.md.
+# Deployed with `bun run fill-store:cfn`, in Osaka. Cloudflare's Workers Cache keeps a copy of each page in the data
+# centre that asked for it and one in an upper tier it shares with nearby data centres: Osaka (KIX) and Tokyo (NRT)
+# share one, the United States another. So a request from Japan stores a page for visitors in Japan, through either
+# data centre. `bun run fill-store`, the last step of every deploy, calls this function's address. See "Visitors get
+# stored pages" in AGENTS.md.
 Description: Asks vidalatinajapan.com for every page in its sitemap from AWS Osaka, so Cloudflare stores them there.
 
 Parameters:
@@ -45,12 +47,12 @@ Resources:
     DependsOn: Logs
     Properties:
       FunctionName: !Ref AWS::StackName
-      Description: Asks the site for every page in its sitemap, so Cloudflare's Osaka and Tokyo data centres store them.
+      Description: Asks the site for every page in its sitemap, so Cloudflare stores them for visitors in Japan.
       Runtime: nodejs24.x
       Architectures: [arm64]
       Handler: index.handler
       MemorySize: 256
-      # About 40 pages, four at a time, a few requests each (most answered from the store): about a minute.
+      # About 40 pages, four at a time, two requests each: well under a minute.
       Timeout: 300
       Role: !GetAtt Role.Arn
       LoggingConfig:
@@ -59,15 +61,11 @@ Resources:
         Variables:
           FILL_STORE_TOKEN: !Ref FillToken
           SITE: !Ref Site
-          CENTRES: KIX,NRT
       Code:
         ZipFile: |
           const { timingSafeEqual } = require("node:crypto");
-          const https = require("node:https");
 
           const site = process.env.SITE.replace(/\/$/, "");
-          // The data centres visitors in Japan reach: Osaka, and Tokyo for part of the country.
-          const centres = process.env.CENTRES.split(",");
 
           /** Whether the request carries the token, compared in constant time. */
           function allowed(headers) {
@@ -76,56 +74,25 @@ Resources:
             return given.length === token.length && timingSafeEqual(given, token);
           }
 
-          /**
-           * Asks for a page on a connection of its own. AWS reaches Cloudflare through Osaka or Tokyo, apparently
-           * at random for each connection, so a fresh one gives the request another chance at the other data centre.
-           */
-          function request(address, method = "GET") {
-            return new Promise((resolve, reject) => {
-              const sent = https.request(address, { method, agent: false, timeout: 30_000 }, (answer) => {
-                answer.resume();
-                answer.on("end", () => resolve({
-                  status: answer.statusCode,
-                  cache: answer.headers["cf-cache-status"] ?? "-",
-                  centre: answer.headers["cf-ray"]?.split("-").pop() ?? "?",
-                }));
-                answer.on("error", reject);
-              });
-              sent.on("timeout", () => sent.destroy(new Error(`No answer from ${address} in 30 s`)));
-              sent.on("error", reject);
-              sent.end();
-            });
+          /** Asks for a page, and says how it was answered and through which data centre. */
+          async function request(address, method = "GET") {
+            const answer = await fetch(address, { method, signal: AbortSignal.timeout(30_000) });
+            await answer.arrayBuffer();
+            return {
+              status: answer.status,
+              cache: answer.headers.get("cf-cache-status") ?? "-",
+              centre: answer.headers.get("cf-ray")?.split("-").pop() ?? "?",
+            };
           }
 
-          /** A page's answer, tried again when the Worker answers 503 because it is busy. */
-          async function ask(address) {
+          /** Asks for a page, again when the Worker answers 503 because it is busy. */
+          async function fill(page) {
             for (let attempt = 1; ; attempt++) {
-              const answer = await request(address);
-              if (answer.status !== 503 || attempt === 3) return answer;
+              const answer = await request(page);
+              if (answer.status === 200) return undefined;
+              if (answer.status !== 503 || attempt === 3) return `${answer.status} ${page}`;
               await new Promise((resolve) => setTimeout(resolve, 2000 * attempt));
             }
-          }
-
-          /** Asks for a page until the answers have come through each data centre (a few tries are enough). */
-          async function fill(page) {
-            const reached = new Set();
-            for (let attempt = 0; attempt < 12 && reached.size < centres.length; attempt++) {
-              const answer = await ask(page);
-              if (answer.status !== 200) return `${answer.status} ${page}`;
-              if (centres.includes(answer.centre)) reached.add(answer.centre);
-            }
-            const missed = centres.filter((centre) => !reached.has(centre));
-            return missed.length ? `never reached ${missed.join(", ")}: ${page}` : undefined;
-          }
-
-          /** Whether each data centre has the page stored, asked until the answer comes through that one. */
-          async function check(page) {
-            const found = {};
-            for (let attempt = 0; attempt < 12 && Object.keys(found).length < centres.length; attempt++) {
-              const answer = await request(page, "HEAD");
-              if (centres.includes(answer.centre) && !(answer.centre in found)) found[answer.centre] = answer.cache;
-            }
-            return found;
           }
 
           /** Runs a job on every page, four at a time: every request may be a page to render, and too many at once make the Worker answer 503. */
@@ -154,16 +121,12 @@ Resources:
             const failed = (await eachPage(pages, fill)).filter(Boolean);
 
             // Asked for again, a stored page says so (HIT). Some never are: Cloudflare decides.
-            const storedIn = Object.fromEntries(centres.map((centre) => [centre, 0]));
-            const notStored = [];
-            (await eachPage(pages, check)).forEach((found, index) => {
-              for (const centre of centres) {
-                if (found[centre] === "HIT") storedIn[centre]++;
-                else notStored.push(`${centre} ${found[centre] ?? "not reached"} ${pages[index]}`);
-              }
-            });
+            const checks = await eachPage(pages, (page) => request(page, "HEAD"));
+            const notStored = checks.flatMap((found, index) => found.cache === "HIT" ? [] : [`${found.centre} ${found.cache} ${pages[index]}`]);
+            const centres = {};
+            for (const found of checks) centres[found.centre] = (centres[found.centre] ?? 0) + 1;
 
-            const result = { pages: pages.length, storedIn, notStored, failed };
+            const result = { pages: pages.length, stored: pages.length - notStored.length, centres, notStored, failed };
             console.log(JSON.stringify(result));
             return reply(failed.length ? 502 : 200, result);
           };
