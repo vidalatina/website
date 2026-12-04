@@ -18,7 +18,8 @@ const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;
 
 export const GET: APIRoute = async ({ url }) => {
 	const origin = originOf(url);
-	const [{ events }, ...posts] = await Promise.all([loadEvents(), ...langs.map((lang) => loadNews(lang, 500))]);
+	const posts = await Promise.all(langs.map((lang) => loadNews(lang, 500)));
+	const { events } = loadEvents();
 	// An event stays listed for three months after its date, then drops out.
 	const cutoff = new Date(Date.now() - 90 * 86_400_000).toISOString().slice(0, 10);
 	const current = events.filter((event) => event.date >= cutoff);

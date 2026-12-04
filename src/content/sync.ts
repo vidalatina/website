@@ -3,11 +3,12 @@ import { createEditable, getSiteSettings } from "emdash";
 import { applyContent, applySocial, registry, type SavedContent, type SavedText } from "@/content/registry";
 import { addEvents, createEdits, type Edits, targetIn, withEdits } from "@/content/edits";
 import { byKey, eachEntry, eachLanguage, oneRowEach, sharedOf, translated } from "@/content/translated";
+import { startingEvents } from "@/data/events";
 import { faq, type FaqGroup, type FaqItem } from "@/data/faq";
 import { type CalendarChange, changeKinds, priceGroupNames, type RegularNight, weekdays } from "@/data/schedule";
 import { sizeOf } from "@/data/photos";
-import type { ContactEdit, EditAttrs, L10n, Lang, Photo, VLEvent } from "@/data/types";
-import { bookings, clock, danceStyles, imageSrc, oneOf, toSlots, venues } from "@/lib/event-records";
+import type { ContactEdit, EditAttrs, L10n, Lang, Photo } from "@/data/types";
+import { bookings, clock, danceStyles, type EventRecord, type EventSet, imageSrc, oneOf, toEvents, toSlots, venues } from "@/lib/event-records";
 import { site } from "@/data/site";
 import { osakaDay, textOf } from "@/lib/format";
 import { syncedLists } from "@/site/routes";
@@ -171,14 +172,6 @@ export const contactEdit = (lang: Lang): ContactEdit => ({ phone: editOf(lang, s
  */
 export function shown<T>(lang: Lang, value: T): T {
 	return edits ? withEdits(value, (text) => editOf(lang, text)) : value;
-}
-
-/**
- * In edit mode, notes which entries the texts of the events a page has just loaded come from. Events come
- * through their own loader (`loadEvents()`), not through the content the sync writes, so it calls this itself.
- */
-export function trackEvents(events: VLEvent[]) {
-	if (edits) addEvents(edits, events);
 }
 
 /** The entries with an edit that is not published yet, in one language: the toolbar offers to publish them. */
@@ -384,15 +377,41 @@ function toCalendars(list: Row[], edits?: Edits): MonthCalendar[] {
 		.map(({ id: _id, ...calendar }) => calendar);
 }
 
+// The starting events have no uploaded flyer: their pictures are files in /public.
+const startingPhotos = Object.fromEntries(startingEvents.flatMap((event) => (event.photoId ? [[event.slug, event.photoId]] : [])));
+const startingSet = (): EventSet => ({ events: [...startingEvents].sort((a, b) => a.date.localeCompare(b.date)), photos: [] });
+
+let eventSet: EventSet = startingSet();
+/** The published events, both languages joined, soonest first, as of the last `syncContent()` (with the drafts on an editor's page). */
+export const getEvents = () => eventSet;
+
+/**
+ * The events of the dashboard's list. A site with no events at all (a database without the list, or with
+ * an empty one) shows the starting events: they are all dated 2026 and drop off the pages by date.
+ */
+function toEventSet(list: Row[]): EventSet {
+	if (!list.length) return startingSet();
+	const records = list.map(
+		(row) =>
+			({
+				...row,
+				// Read straight from the table, these are still text; a draft holds them parsed.
+				styles: parsed(row.styles),
+				flyer: parsed(row.flyer),
+				slots: parsed(row.slots),
+				prices: parsed(row.prices),
+				publishedAt: row.published_at,
+			}) as unknown as EventRecord,
+	);
+	return toEvents(records, startingPhotos);
+}
+
 /** The dashboard lists the pages read (named in src/site/routes.ts), then each page's form. */
 const tables = (): string[] => [...syncedLists, ...registry.forms.map((form) => form.collection)];
 
 async function load(drafts: boolean) {
 	const names = tables();
-	const answers = await rowsOfAll(
-		// Events are read by their own loader; here they only name what can be clicked.
-		names.map((collection) => ({ collection, drafts: drafts && collection !== "events" })),
-	);
+	const answers = await rowsOfAll(names.map((collection) => ({ collection, drafts })));
 	const found = new Map(names.map((name, index) => [name, answers[index] ?? []]));
 	const listed = (name: (typeof syncedLists)[number]) => found.get(name) ?? [];
 	const [prices, details, questions, changes, events, regular, photos, calendars] = [
@@ -461,12 +480,14 @@ async function load(drafts: boolean) {
 		const key = textOf(main.key);
 		if (key) saved.details[key] = textOf(main.value);
 	}
+	const eventsShown = toEventSet(events ?? []);
+	// With drafts this is an editor's page: its texts are marked with the entry they come from.
+	const edits = drafts ? createEdits({ ...pageRows, prices: prices ?? [], details: details ?? [] }) : undefined;
+	if (edits) addEvents(edits, eventsShown.events);
 	return {
 		saved,
-		// With drafts this is an editor's page: its texts are marked with the entry they come from.
-		edits: drafts
-			? createEdits({ ...pageRows, prices: prices ?? [], details: details ?? [] })
-			: undefined,
+		edits,
+		events: eventsShown,
 		questions: questions ?? [],
 		changes: toChanges(changes ?? []),
 		regular: toRegularNights(regular ?? []),
@@ -550,6 +571,7 @@ function show(loaded: Loaded) {
 	calendarChanges = loaded.changes;
 	regularNights = loaded.regular;
 	monthCalendars = toCalendars(loaded.calendars, edits);
+	eventSet = loaded.events;
 	branding = loaded.brand;
 	photoEntries = loaded.photoIds;
 	refreshContact();

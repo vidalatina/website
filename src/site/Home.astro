@@ -36,7 +36,7 @@ const h = (path: string) => href(path, lang);
 const today = todayInOsaka();
 // Only shortens a page that is being kept: one opted out earlier in the request stays out.
 if (Astro.cache?.enabled && Astro.cache.options.maxAge !== undefined) Astro.cache.set(keepUntilMidnight());
-const { events, photoFor } = await loadEvents();
+const { events, photoFor } = loadEvents();
 const { getMonth, getNight, getNights } = createSchedule(events, getCalendarChanges(), getRegularNights());
 
 // Tonight, or the next open night when the studio is closed or booked out today.

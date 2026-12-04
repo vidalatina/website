@@ -46,7 +46,9 @@ export const onRequest = defineMiddleware(async (context, next) => {
 		const refused = await refusedRequest(context.request, path);
 		if (refused) return refused;
 	}
-	const isPage = context.request.method === "GET" && !path.startsWith("/_") && !/\.[a-z0-9]+$/i.test(path);
+	// The sitemap lists the events, which come with the rest of the dashboard's content.
+	const isPage =
+		context.request.method === "GET" && ((!path.startsWith("/_") && !/\.[a-z0-9]+$/i.test(path)) || path === "/sitemap.xml");
 	if (!isPage) return next();
 	// A page has one address, without a slash at its end: "/lessons/" moves to "/lessons" for good, so search
 	// engines and the page store keep one copy. The dashboard and files are not pages and are left alone.
