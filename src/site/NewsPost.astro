@@ -7,6 +7,7 @@ import { CalendarMark, postDate } from "@/components/vl/news/parts";
 import { site } from "@/data/site";
 import type { Lang } from "@/data/types";
 import { viewTexts } from "@/data/view-texts";
+import { editOf } from "@/content/sync";
 import { href } from "@/lib/format";
 import { coverOf, dateOf, newsAddresses } from "@/lib/news";
 import Site from "@/layouts/Site.astro";
@@ -48,20 +49,21 @@ const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 	entry && post ? (
 		<Site lang={lang} path={`/news/${slug}`} title={post.title} description={post.summary ?? undefined} image={cover?.src} article={article} languages={languages}>
 			{isPreview ? (
-				<p role="status" class="bg-cream text-background px-5 py-3 text-center text-sm font-medium">
+				<p role="status" class="bg-cream text-background px-5 py-3 text-center text-sm font-medium" {...editOf(lang, str, "preview")}>
 					{str.preview}
 				</p>
 			) : null}
 			<PageHead
 				lang={lang}
 				title={str.title}
+				titleEdit={editOf(lang, str, "title")}
 				titleAs="p"
 				crumbs={[{ label: str.title, href: href("/news", lang) }, { label: post.title }]}
 				accounts={accounts}
 			/>
 			<article class="shell pt-10 pb-2" lang={written}>
 				<p class="m-0 mb-[22px]" lang={lang}>
-					<a href={href("/news", lang)} class={ghostButton}><span aria-hidden="true">←&nbsp;</span>{str.back}</a>
+					<a href={href("/news", lang)} class={ghostButton}><span aria-hidden="true">←&nbsp;</span><span {...editOf(lang, str, "back")}>{str.back}</span></a>
 				</p>
 				{/* Its width comes from its shape (`--ratio`), up to 600px tall and 800px wide (as `sizes` says): sized by the picture itself, it took no room
 				    until the file came in, then pushed the post down. The height limit stays, should the saved size be wrong. */}
@@ -96,7 +98,7 @@ const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 						</p>
 					) : null}
 					{written !== lang ? (
-						<p class="text-muted-foreground mt-2.5 mb-0 text-sm" lang={lang}>
+						<p class="text-muted-foreground mt-2.5 mb-0 text-sm" lang={lang} {...editOf(lang, str, "otherLanguage")}>
 							{str.otherLanguage}
 						</p>
 					) : null}
@@ -105,7 +107,7 @@ const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 					<PortableText value={(post.body ?? []) as never} />
 				</div>
 				<p class="m-0 mt-7" lang={lang}>
-					<a href={href("/news", lang)} class={ghostButton}><span aria-hidden="true">←&nbsp;</span>{str.back}</a>
+					<a href={href("/news", lang)} class={ghostButton}><span aria-hidden="true">←&nbsp;</span><span {...editOf(lang, str, "back")}>{str.back}</span></a>
 				</p>
 			</article>
 		</Site>

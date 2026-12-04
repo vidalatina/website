@@ -11,6 +11,7 @@ import { originOf } from "@/lib/site-origin";
 import Site from "@/layouts/Site.astro";
 import NotFound from "@/site/NotFound.astro";
 import { ticketContact } from "@/site/shared";
+import { contactEdit, editOf, shown } from "@/content/sync";
 
 interface Props {
 	lang: Lang;
@@ -65,18 +66,19 @@ const accounts = {
 			<PageHead
 				lang={lang}
 				title={t(event.title, lang)}
+				titleEdit={editOf(lang, event.title)}
 				crumbs={[{ label: t(copy.events.title, lang), href: href("/events", lang) }, { label: t(event.title, lang) }]}
 				accounts={accounts}
 			/>
 			<div class="shell pt-10 pb-2">
 				<EventDetail
 					client:load
-					event={event}
+					event={shown(lang, event)}
 					lang={lang}
-					venue={venues[event.venue]}
+					venue={shown(lang, venues[event.venue])}
 					photo={photo}
 					backHref={href("/events", lang)}
-					contact={ticketContact}
+					contact={{ ...ticketContact, edit: contactEdit(lang) }}
 				/>
 			</div>
 		</Site>

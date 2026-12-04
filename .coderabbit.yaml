@@ -25,8 +25,9 @@ reviews:
     - path: "src/components/vl/**"
       instructions: >-
         Each editable text needs its own element, showing it whole and alone, or
-        edit mode cannot offer it for typing over. Texts compared or counted by
-        their words must go through plain() from src/lib/format.ts. Labels in
+        edit mode cannot offer it for typing over: a dashboard text carries its
+        edit attribute as `.edit` (through shown()), spread on the element that
+        shows it. Texts can be compared by their words directly. Labels in
         strings.ts are not editable in the admin. Use the shell utility for page
         gutters, never the class container; an outline-none focus style needs
         focus-visible:outline-solid next to it. Dark styles go through the dark:

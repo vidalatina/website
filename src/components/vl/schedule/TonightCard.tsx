@@ -1,8 +1,8 @@
 import { useId } from "react";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { Price, StyleDot, styleName } from "@/components/vl/common";
-import type { Lang, Night, Venue } from "@/data/types";
-import { plain, t, weekday } from "@/lib/format";
+import type { EditAttrs, Lang, Night, Venue } from "@/data/types";
+import { t, weekday } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { findVenue, isHotelNight, shortDate, slotTime } from "./helpers";
 import { strings } from "./strings";
@@ -10,6 +10,8 @@ import { strings } from "./strings";
 export interface ScheduleAction {
 	label: string;
 	href: string;
+	/** In edit mode, the label's dashboard field (`editOf()`). */
+	edit?: EditAttrs;
 }
 
 export interface TonightCardProps {
@@ -53,7 +55,7 @@ function NightFacts({ night, lang, venues }: { night: Night; lang: Lang; venues:
 	const hotel = isHotelNight(venues, night);
 	// A note every tier shares (one drink) is said once under the prices.
 	const notes = night.prices.map((tier) => (tier.note ? t(tier.note, lang) : ""));
-	const sharedNote = notes.length > 1 && notes[0] !== "" && notes.every((n) => plain(n) === plain(notes[0] ?? "")) ? notes[0] : undefined;
+	const sharedNote = notes.length > 1 && notes[0] !== "" && notes.every((n) => n === notes[0]) ? notes[0] : undefined;
 	return (
 		<div className="flex flex-col gap-5 sm:gap-7">
 			{hotel && venue ? (
@@ -93,8 +95,12 @@ function NightFacts({ night, lang, venues }: { night: Night; lang: Lang; venues:
 								className="col-span-2 grid grid-cols-subgrid items-baseline sm:flex sm:flex-col-reverse sm:items-stretch sm:gap-2"
 							>
 								<dt className="text-cream/80 text-sm leading-snug">
-									{t(tier.label, lang)}
-									{tier.note && !sharedNote ? <span className="block">{t(tier.note, lang)}</span> : null}
+									<span {...tier.label.edit}>{t(tier.label, lang)}</span>
+									{tier.note && !sharedNote ? (
+										<span {...tier.note.edit} className="block">
+											{t(tier.note, lang)}
+										</span>
+									) : null}
 								</dt>
 								<dd className="order-first sm:order-none">
 									{tier.soldOut ? (
@@ -106,7 +112,12 @@ function NightFacts({ night, lang, venues }: { night: Night; lang: Lang; venues:
 							</div>
 						))}
 					</dl>
-					{sharedNote ? <p className="text-cream/80 text-sm">{sharedNote}</p> : null}
+					{/* Said once, typed over as the first price's note (the others keep their own). */}
+					{sharedNote ? (
+						<p {...night.prices[0]?.note?.edit} className="text-cream/80 text-sm">
+							{sharedNote}
+						</p>
+					) : null}
 				</div>
 			) : null}
 
@@ -114,9 +125,9 @@ function NightFacts({ night, lang, venues }: { night: Night; lang: Lang; venues:
 				<p className="font-medium sm:text-lg">{s.booking[night.booking]}</p>
 				{venue ? (
 					<p className="text-cream/80 text-sm sm:text-base">
-						{t(venue.name, lang)}
+						<span {...venue.name.edit}>{t(venue.name, lang)}</span>
 						{/* The studio's own directions are a tap away on the button below; an away venue keeps them. */}
-						{venue.access && !venue.isHome ? <span className="block">{t(venue.access, lang)}</span> : null}
+						{venue.access && !venue.isHome ? <span {...venue.access.edit} className="block">{t(venue.access, lang)}</span> : null}
 					</p>
 				) : null}
 				{night.note ? <p className="text-cream/80 text-pretty">{t(night.note, lang)}</p> : null}
@@ -206,12 +217,13 @@ export function TonightCard({
 				{primaryAction?.label || secondaryAction?.label ? (
 					<div className="flex flex-wrap gap-3">
 						{primaryAction?.label ? (
-							<a href={primaryAction.href} className={cn(buttonVariants({ size: "lg" }), "h-12 px-6 text-base")}>
+							<a {...primaryAction.edit} href={primaryAction.href} className={cn(buttonVariants({ size: "lg" }), "h-12 px-6 text-base")}>
 								{primaryAction.label}
 							</a>
 						) : null}
 						{secondaryAction?.label ? (
 							<a
+								{...secondaryAction.edit}
 								href={secondaryAction.href}
 								className={cn(
 									buttonVariants({ variant: "outline", size: "lg" }),

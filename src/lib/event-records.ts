@@ -4,6 +4,8 @@ import type { Booking, DanceStyle, L10n, Lang, Photo, PriceTier, Slot, VenueId, 
 
 /** An event entry as the dashboard stores it. There is one per language. */
 export interface EventRecord {
+	/** The entry's database id. */
+	id?: string;
 	slug: string | null;
 	locale: string;
 	translationGroup: string;
@@ -162,9 +164,14 @@ export function toEvents(records: EventRecord[], fallbackPhotos: Record<string, 
 		const publishedAt = firstPublished([group.ja?.publishedAt, group.en?.publishedAt]);
 		const bring = say((r) => r.bring);
 
+		const entries = {
+			...(typeof group.ja?.id === "string" ? { ja: group.ja.id } : {}),
+			...(typeof group.en?.id === "string" ? { en: group.en.id } : {}),
+		};
 		events.push({
 			slug,
 			...(aliases.length ? { aliases } : {}),
+			...(entries.ja || entries.en ? { entries } : {}),
 			title,
 			date: osakaDay(main.date),
 			venue: oneOf(venues, main.venue, "studio"),

@@ -92,7 +92,10 @@ function DayColumn({
 						{hotel && venue ? (
 							<p className="m-0 flex flex-col items-start gap-1 text-sm leading-snug font-bold">
 								<span className="bg-wine text-on-wine rounded-full px-2.5 py-0.5 text-xs">{s.hotelShort}</span>
-								{t(venue.name, lang)}
+								{/* In edit mode it sits above the card's link, which covers the card, so a click reaches it. */}
+								<span {...venue.name.edit} className={venue.name.edit ? "relative" : undefined}>
+									{t(venue.name, lang)}
+								</span>
 								<span className="text-muted-foreground text-xs">{s.studioClosed}</span>
 							</p>
 						) : null}

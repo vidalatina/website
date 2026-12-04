@@ -1,7 +1,7 @@
 import type { BookingContact } from "@/components/vl/home/EventNoticeCard";
 import { card, dateBadge } from "@/components/vl/home/styles";
 import type { L10n, Lang, Photo, PriceTier, Slot, Venue } from "@/data/types";
-import { formatDay, formatYen, plain, t } from "@/lib/format";
+import { formatDay, formatYen, t } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { BookLine, inlineLink, Poster, titleLink } from "./PosterCard";
 import { s } from "./strings";
@@ -50,23 +50,23 @@ export function HotelNights({ items, lang, contact, className }: HotelNightsProp
 				<li key={item.id} className={cn(card, "flex min-w-0 flex-col")}>
 					{item.poster ? <Poster photo={item.poster} lang={lang} className="-mt-1" /> : null}
 					<p className="m-0">
-						<span className={dateBadge}>{t(item.when, lang)}</span>
+						<span {...item.when.edit} className={dateBadge}>{t(item.when, lang)}</span>
 					</p>
 					{item.moved ? (
 						<p className="mt-0 mb-3 rounded-[10px] bg-[#c8102e] px-3.5 py-[11px] text-center text-[19px] leading-[1.45] font-black tracking-[0.03em] text-white shadow-[0_6px_16px_rgba(200,16,46,0.35)]">
 							{t(item.moved, lang)}
 						</p>
 					) : null}
-					<h3 className="font-display m-0 mb-1.5 text-xl leading-[1.45]">
+					<h3 {...(item.href ? {} : item.title.edit)} className="font-display m-0 mb-1.5 text-xl leading-[1.45]">
 						{item.href && t(item.title, lang) ? (
-							<a href={item.href} className={titleLink}>
+							<a {...item.title.edit} href={item.href} className={titleLink}>
 								{t(item.title, lang)}
 							</a>
 						) : (
 							t(item.title, lang)
 						)}
 					</h3>
-					{item.body ? <p className="my-1.5">{t(item.body, lang)}</p> : null}
+					{item.body ? <p {...item.body.edit} className="my-1.5">{t(item.body, lang)}</p> : null}
 					{item.nextDate ? (
 						<p className="my-1.5 font-black">
 							<span>{str.nextDate}</span>{" "}
@@ -92,7 +92,7 @@ export function HotelNights({ items, lang, contact, className }: HotelNightsProp
 					<ul data-vl-edit={item.edit?.startsWith("events:") ? `${item.edit}:prices` : undefined} className="m-0 list-none p-0">
 						{item.prices.map((tier) => (
 							<li key={tier.id} className={cn(row, "justify-between")}>
-								<span>{t(tier.label, lang)}</span>
+								<span {...tier.label.edit}>{t(tier.label, lang)}</span>
 								<b
 									data-vl-edit={tier.edit ? `${tier.edit}:amount` : undefined}
 									className="text-highlight text-[16.5px] whitespace-nowrap tabular-nums"
@@ -104,15 +104,15 @@ export function HotelNights({ items, lang, contact, className }: HotelNightsProp
 					</ul>
 					{item.prices.some((tier) => tier.note) ? (
 						<p className="text-muted-foreground mt-2 mb-0 text-[13.5px] font-bold">
-							{[...new Map(item.prices.flatMap((tier) => (tier.note ? [[plain(t(tier.note, lang)), t(tier.note, lang)] as const] : []))).values()].join(" ")}
+							{[...new Set(item.prices.flatMap((tier) => (tier.note ? [t(tier.note, lang)] : [])))].join(" ")}
 						</p>
 					) : null}
 
 					<div className="mt-3 mb-3">
-						<p className="my-1.5 font-bold">{t(item.venue.name, lang)}</p>
-						<p className="text-muted-foreground my-1.5 text-[14.5px]">{t(item.venue.address, lang)}</p>
-						{item.note ? <p className="my-1.5 text-[14.5px]">{t(item.note, lang)}</p> : null}
-						<p className="text-muted-foreground my-1.5 text-[14.5px]">{item.closed ? t(item.closed, lang) : str.hotelClosed}</p>
+						<p {...item.venue.name.edit} className="my-1.5 font-bold">{t(item.venue.name, lang)}</p>
+						<p {...item.venue.address.edit} className="text-muted-foreground my-1.5 text-[14.5px]">{t(item.venue.address, lang)}</p>
+						{item.note ? <p {...item.note.edit} className="my-1.5 text-[14.5px]">{t(item.note, lang)}</p> : null}
+						<p {...item.closed?.edit} className="text-muted-foreground my-1.5 text-[14.5px]">{item.closed ? t(item.closed, lang) : str.hotelClosed}</p>
 						<p className="mt-2 mb-0 flex flex-wrap gap-x-4 gap-y-1 text-[14.5px]">
 							{str.map ? (
 								<a href={item.venue.mapUrl} target="_blank" rel="noopener noreferrer" className={inlineLink}>

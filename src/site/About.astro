@@ -1,5 +1,6 @@
 ---
 import { isEditing } from "@/content/editing";
+import { editOf } from "@/content/sync";
 import { viewTexts } from "@/data/view-texts";
 import { ZoomablePhoto } from "@/components/vl/content/PhotoViewer";
 import { PageHead } from "@/components/vl/events/PageHead";
@@ -26,6 +27,8 @@ const c = copy.about;
 const editing = isEditing(Astro);
 
 const text = viewTexts.about[lang];
+/** The edit attribute of one of the page's own texts. */
+const edit = (name: keyof typeof text) => editOf(lang, text, name);
 const social = {
 	instagramHandle: site.instagram.handle,
 	instagramUrl: site.instagram.url,
@@ -46,6 +49,8 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 		lang={lang}
 		title={t(c.title, lang)}
 		lead={text.lead}
+		titleEdit={editOf(lang, c.title)}
+		leadEdit={edit("lead")}
 		crumbs={[{ label: t(c.title, lang) }]}
 		accounts={social}
 	/>
@@ -54,10 +59,10 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 		<div class="shell">
 			<div class="grid items-center gap-[22px] min-[820px]:grid-cols-[1.05fr_0.95fr]">
 				<div>
-					<SectionHead lang={lang} id="story-title" title={text.aboutTitle} />
+					<SectionHead lang={lang} id="story-title" title={text.aboutTitle} titleEdit={edit("aboutTitle")} />
 					{
 						editing ? (
-							<p class="m-0 text-pretty whitespace-pre-line">{t(c.history, lang)}</p>
+							<p class="m-0 text-pretty whitespace-pre-line" {...editOf(lang, c.history)}>{t(c.history, lang)}</p>
 						) : (
 							paragraphs(t(c.history, lang)).map((p, i) => <p class:list={["text-pretty", i === 0 && "mt-0"]}>{p}</p>)
 						)
@@ -82,7 +87,7 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 
 	<section aria-labelledby="instructors-title" id="team" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="instructors-title" title={t(c.instructors.title, lang)} />
+			<SectionHead lang={lang} id="instructors-title" title={t(c.instructors.title, lang)} titleEdit={editOf(lang, c.instructors.title)} />
 			<div class="grid items-start gap-[22px] min-[820px]:grid-cols-[340px_1fr]">
 				<div
 					class="border-border relative mx-auto w-full max-w-[420px] overflow-hidden rounded-lg border shadow-(--shadow-card) min-[820px]:max-w-none"
@@ -92,18 +97,18 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 				</div>
 				<div>
 					<article class={card}>
-						<h3 class={h3}>{t(c.instructors.name, lang)}</h3>
-						<p class="text-highlight m-0 text-[17px] font-black">{t(c.instructors.roles, lang)}</p>
+						<h3 class={h3} {...editOf(lang, c.instructors.name)}>{t(c.instructors.name, lang)}</h3>
+						<p class="text-highlight m-0 text-[17px] font-black" {...editOf(lang, c.instructors.roles)}>{t(c.instructors.roles, lang)}</p>
 						{
 							editing ? (
-								<p class="mt-3 mb-0 text-pretty whitespace-pre-line">{t(c.instructors.profile, lang)}</p>
+								<p class="mt-3 mb-0 text-pretty whitespace-pre-line" {...editOf(lang, c.instructors.profile)}>{t(c.instructors.profile, lang)}</p>
 							) : (
 								paragraphs(t(c.instructors.profile, lang)).map((p) => <p class="mt-3 mb-0 text-pretty">{p}</p>)
 							)
 						}
 					</article>
 					<div class:list={[card, "mt-[18px]"]}>
-						<p class="m-0 text-pretty">{t(c.instructors.note, lang)}</p>
+						<p class="m-0 text-pretty" {...editOf(lang, c.instructors.note)}>{t(c.instructors.note, lang)}</p>
 					</div>
 				</div>
 			</div>
@@ -113,11 +118,11 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 	<section aria-labelledby="visit-title" class={section}>
 		<div class="shell">
 			<div class="bg-muted border-gold mt-2 rounded-lg border-[1.5px] border-dashed p-5 sm:p-6">
-				<h2 id="visit-title" class="font-display m-0 text-[21px] leading-[1.45]">{text.ctaTitle}</h2>
-				<p class="mt-1">{text.ctaBody}</p>
+				<h2 id="visit-title" class="font-display m-0 text-[21px] leading-[1.45]" {...edit("ctaTitle")}>{text.ctaTitle}</h2>
+				<p class="mt-1" {...edit("ctaBody")}>{text.ctaBody}</p>
 				<div class="mt-4 flex flex-wrap gap-3">
-					{text.ctaPrimary && <a href={href("/schedule", lang)} class={button}>{text.ctaPrimary}</a>}
-					{text.ctaSecondary && <a href={href("/access", lang)} class={ghostButton}>{text.ctaSecondary}</a>}
+					{text.ctaPrimary && <a href={href("/schedule", lang)} class={button} {...edit("ctaPrimary")}>{text.ctaPrimary}</a>}
+					{text.ctaSecondary && <a href={href("/access", lang)} class={ghostButton} {...edit("ctaSecondary")}>{text.ctaSecondary}</a>}
 				</div>
 			</div>
 		</div>

@@ -1,6 +1,6 @@
 ---
 import { isEditing } from "@/content/editing";
-import { getBranding, getEntryIds, getMarkDefs, getPendingEntries, getPhotoEntries, getRegularNights } from "@/content/sync";
+import { contactEdit, getBranding, getEntryIds, getPendingEntries, getPhotoEntries, getRegularNights, shown } from "@/content/sync";
 import { ClientRouter } from "astro:transitions";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
@@ -12,9 +12,9 @@ import type { SiteContact } from "@/components/vl/shell/strings";
 import { copy } from "@/data/copy";
 import { flyers, photos } from "@/data/photos";
 import { site } from "@/data/site";
-import type { Lang } from "@/data/types";
+import type { EditAttrs, Lang } from "@/data/types";
 import { viewTexts } from "@/data/view-texts";
-import { href, plain, snippet } from "@/lib/format";
+import { href, snippet } from "@/lib/format";
 import { originOf } from "@/lib/site-origin";
 import { pageGraph, postData, sharePicture } from "@/lib/structured-data";
 import "../styles/global.css";
@@ -33,7 +33,7 @@ interface Props {
 	description?: string;
 	/** Share image: a site path such as "/photos/floor.jpg", or an absolute URL. */
 	image?: string;
-	booking?: { label: string; href: string; secondaryLabel?: string; secondaryHref?: string };
+	booking?: { label: string; labelEdit?: EditAttrs; href: string; secondaryLabel?: string; secondaryHref?: string };
 	/** What search engines read about this page beyond the studio itself: an event, questions (see structured-data.ts). */
 	jsonLd?: object[];
 	/** A news post: when it was published and last changed, as ISO dates. Search engines then read it as an article. */
@@ -70,7 +70,7 @@ const searchTitles: Record<string, keyof typeof viewTexts> = {
 };
 const view = missing ? undefined : searchTitles[path];
 const searchTitle = view ? (viewTexts[view][lang] as { seoTitle?: string }).seoTitle : undefined;
-const fullTitle = (searchTitle && plain(searchTitle).trim()) || (title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline[lang]}`);
+const fullTitle = (searchTitle && searchTitle.trim()) || (title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline[lang]}`);
 // A search result prints about 155 letters: the description is the page's intro up to its last whole sentence.
 const metaDescription = snippet(description ?? site.description[lang], lang);
 const written = languages ?? { ja: href(path, "ja"), en: href(path, "en") };
@@ -98,21 +98,21 @@ const structured = JSON.stringify(
 		lang,
 		origin,
 		url: missing ? undefined : canonical,
-		name: plain(title ?? site.name),
+		name: title ?? site.name,
 		description: metaDescription,
 		image: ogImage,
 		trail,
 		regular: getRegularNights(),
 		nodes: [
 			...(article && !missing
-				? [postData({ url: canonical, title: plain(title ?? ""), description: metaDescription, image: ogImage, ...article }, lang, origin)]
+				? [postData({ url: canonical, title: title ?? "", description: metaDescription, image: ogImage, ...article }, lang, origin)]
 				: []),
 			...jsonLd,
 		],
 	}),
 ).replace(/</g, "\\u003c");
 
-const contact: SiteContact = {
+const contact: SiteContact = shown(lang, {
 	phone: site.phone,
 	phoneHref: site.phoneHref,
 	email: site.email,
@@ -124,7 +124,8 @@ const contact: SiteContact = {
 	access: site.access,
 	mapUrl: site.mapUrl,
 	hours: site.hours,
-};
+	edit: contactEdit(lang),
+});
 
 // Only pages with their own action (an event to book, the hire form) get the phone bar.
 const bar = booking ?? null;
@@ -152,8 +153,6 @@ const photosJson = editing ? JSON.stringify(getPhotoEntries(lang)).replace(/</g,
 // page shows: the toolbar's Publish publishes every entry it is told of, so telling it of all of them
 // would publish other pages' drafts too.
 const pendingJson = editing ? JSON.stringify(getPendingEntries(lang)).replace(/</g, "\\u003c") : "[]";
-// In edit mode every text ends with an invisible mark, a number into this list (see content/marks.ts).
-const marksJson = editing ? JSON.stringify(getMarkDefs(lang)).replace(/</g, "\\u003c") : "";
 ---
 
 <!doctype html>
@@ -288,7 +287,6 @@ const marksJson = editing ? JSON.stringify(getMarkDefs(lang)).replace(/</g, "\\u
 						}
 					</style>
 					<script type="application/json" id="vl-pending" set:html={pendingJson} />
-					<script type="application/json" id="vl-marks" set:html={marksJson} />
 					<script type="application/json" id="vl-entries" set:html={entriesJson} />
 					<script type="application/json" id="vl-photos" set:html={photosJson} />
 					<script is:inline set:html={editScript} />

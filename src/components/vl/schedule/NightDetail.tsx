@@ -86,9 +86,11 @@ export function NightDetail({
 								{night.prices.map((tier) => (
 									<div key={tier.id} className="border-border flex items-baseline gap-3 border-t border-dashed py-[7px]">
 										<dt className="min-w-0">
-											{t(tier.label, lang)}
+											<span {...tier.label.edit}>{t(tier.label, lang)}</span>
 											{tier.note ? (
-												<span className="text-muted-foreground block text-[13.5px] font-bold">{t(tier.note, lang)}</span>
+												<span {...tier.note.edit} className="text-muted-foreground block text-[13.5px] font-bold">
+													{t(tier.note, lang)}
+												</span>
 											) : null}
 										</dt>
 										<span aria-hidden="true" className="flex-1" />
@@ -111,9 +113,17 @@ export function NightDetail({
 
 					{venue ? (
 						<section aria-label={s.where} className="border-border flex flex-col gap-0.5 border-t border-dashed pt-3">
-							<p className="m-0 font-bold">{t(venue.name, lang)}</p>
-							<p className="text-muted-foreground text-sm">{t(venue.address, lang)}</p>
-							{venue.access ? <p className="text-muted-foreground text-sm">{t(venue.access, lang)}</p> : null}
+							<p {...venue.name.edit} className="m-0 font-bold">
+								{t(venue.name, lang)}
+							</p>
+							<p {...venue.address.edit} className="text-muted-foreground text-sm">
+								{t(venue.address, lang)}
+							</p>
+							{venue.access ? (
+								<p {...venue.access.edit} className="text-muted-foreground text-sm">
+									{t(venue.access, lang)}
+								</p>
+							) : null}
 							<a
 								href={venue.mapUrl}
 								target="_blank"

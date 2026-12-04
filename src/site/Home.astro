@@ -16,7 +16,7 @@ import { copy } from "@/data/copy";
 import { upcomingEvents } from "@/data/events";
 import { getPhoto, photoRoles } from "@/data/photos";
 import { hireRates, hireSpecs } from "@/data/prices";
-import { getCalendarChanges, getMonthCalendars, getRegularNights } from "@/content/sync";
+import { contactEdit, editOf, getCalendarChanges, getMonthCalendars, getRegularNights, shown } from "@/content/sync";
 import { createSchedule } from "@/data/schedule";
 import { site, venues } from "@/data/site";
 import type { Lang, Night, Photo, PriceTier, VLEvent } from "@/data/types";
@@ -57,6 +57,9 @@ const monthNights = getMonth(year, month);
 const calendars = getMonthCalendars(today.slice(0, 7));
 
 const str = viewTexts.home[lang];
+/** The edit attribute of one of the page's own texts. */
+const edit = (name: keyof typeof str) => editOf(lang, str, name);
+const contactEdits = contactEdit(lang);
 const shell = shellStrings[lang];
 const evStr = eventStrings(lang);
 const evText = viewTexts.events[lang];
@@ -72,6 +75,7 @@ const hotels = [
 		title: evText.wOsakaTitle,
 		when: evText.wOsakaWhen,
 		body: str.wOsakaBody,
+		edits: { title: editOf(lang, evText, "wOsakaTitle"), when: editOf(lang, evText, "wOsakaWhen"), body: edit("wOsakaBody") },
 		usualWeek: 1,
 		fallback: getPhoto("hotel-w-osaka-night"),
 	},
@@ -80,6 +84,7 @@ const hotels = [
 		title: evText.moxyTitle,
 		when: evText.moxyWhen,
 		body: str.moxyBody,
+		edits: { title: editOf(lang, evText, "moxyTitle"), when: editOf(lang, evText, "moxyWhen"), body: edit("moxyBody") },
 		usualWeek: 3,
 		fallback: getPhoto("hotel-moxy-dancers"),
 	},
@@ -103,6 +108,7 @@ const contact = {
 	phone: site.phone,
 	phoneHref: site.phoneHref,
 	email: site.email,
+	edit: contactEdits,
 };
 
 // The newest posts, once the studio has written any.
@@ -111,12 +117,17 @@ const newsText = viewTexts.news[lang];
 
 // Nights that want a booking lead with a message; walk-in nights lead with how to get there.
 const walkIn = !featured || featured.booking === "walk-in";
-const eventAction = featured?.eventSlug ? { label: str.eventDetails, href: toEvent(featured.eventSlug) } : undefined;
-const accessAction = { label: str.howToGet, href: h("/access") };
-const primaryAction = walkIn ? accessAction : { label: str.messageUs, href: site.instagram.dmUrl };
+const eventAction = featured?.eventSlug ? { label: str.eventDetails, href: toEvent(featured.eventSlug), edit: edit("eventDetails") } : undefined;
+const accessAction = { label: str.howToGet, href: h("/access"), edit: edit("howToGet") };
+const primaryAction = walkIn ? accessAction : { label: str.messageUs, href: site.instagram.dmUrl, edit: edit("messageUs") };
 const secondaryAction = eventAction ?? (walkIn ? undefined : accessAction);
 
-const steps = copy.home.firstNight.steps.map((step) => ({ title: t(step.title, lang), body: t(step.body, lang) }));
+const steps = copy.home.firstNight.steps.map((step) => ({
+	title: t(step.title, lang),
+	body: t(step.body, lang),
+	titleEdit: editOf(lang, step.title),
+	bodyEdit: editOf(lang, step.body),
+}));
 // Ordered by hand: the masonry fills column by column, and this order ends level at four columns and at two.
 const floor = [
 	"floor-social-bar",
@@ -139,7 +150,7 @@ const twoHours: PriceTier | undefined = hireRates.tiers[0];
 const spec = (id: string) => hireSpecs.find((s) => s.id === id);
 const specTags = ["main-room", "dressing-room", "seated", "standing"].flatMap((id) => {
 	const s = spec(id);
-	return s ? [{ label: t(s.label, lang), value: t(s.value, lang) }] : [];
+	return s ? [{ label: t(s.label, lang), value: t(s.value, lang), labelEdit: editOf(lang, s.label), valueEdit: editOf(lang, s.value) }] : [];
 });
 
 const section = "pt-10 pb-2";
@@ -172,9 +183,10 @@ const inlineLink =
 				>
 					VIDA LATINA
 				</h1>
-				<p class="font-display mt-2.5 mb-0.5 text-[clamp(19px,4.4vw,28px)] tracking-[0.06em]">{str.heroLine}</p>
+				<p class="font-display mt-2.5 mb-0.5 text-[clamp(19px,4.4vw,28px)] tracking-[0.06em]" {...edit("heroLine")}>{str.heroLine}</p>
 				<p
 					class="mt-4 rounded-full border border-[rgba(232,207,154,0.65)] bg-[rgba(67,11,22,0.45)] px-3.5 lift-[5px] text-[13.5px] font-bold"
+					{...editOf(lang, site.access)}
 				>
 					{site.access[lang]}
 				</p>
@@ -212,20 +224,20 @@ const inlineLink =
 	<!-- This month: tonight, the week and the month from the live schedule, then the printed calendars. -->
 	<section aria-labelledby="schedule-title" id="schedule" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="schedule-title" title={str.scheduleTitle} />
+			<SectionHead lang={lang} id="schedule-title" title={str.scheduleTitle} titleEdit={edit("scheduleTitle")} />
 			<ScheduleView
 				client:visible
-				tonight={{ night: tonight, isToday: true, nextOpen, primaryAction, secondaryAction }}
-				monthNights={monthNights}
-				weekNights={week}
+				tonight={shown(lang, { night: tonight, isToday: true, nextOpen, primaryAction, secondaryAction })}
+				monthNights={shown(lang, monthNights)}
+				weekNights={shown(lang, week)}
 				year={year}
 				month={month}
 				lang={lang}
-				venues={venueList}
+				venues={shown(lang, venueList)}
 				today={today}
 			/>
 			<div class="mt-4 flex flex-wrap gap-3">
-				{str.schedulePage && <a href={h("/schedule")} class={ghostButton}>{str.schedulePage}</a>}
+				{str.schedulePage && <a href={h("/schedule")} class={ghostButton} {...edit("schedulePage")}>{str.schedulePage}</a>}
 			</div>
 			{
 				calendars.length ? (
@@ -237,7 +249,7 @@ const inlineLink =
 									<div data-vl-edit={`month_calendars:${slug}:image`}>
 										<Poster client:visible photo={photo} lang={lang} className="-mt-1" />
 									</div>
-									<h3 class="font-display m-0 text-xl leading-[1.45]">{title[lang]}</h3>
+									<h3 class="font-display m-0 text-xl leading-[1.45]" {...editOf(lang, title)}>{title[lang]}</h3>
 								</article>
 							))}
 						</div>
@@ -249,13 +261,13 @@ const inlineLink =
 
 	<section aria-labelledby="events-title" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="events-title" title={str.eventsTitle} />
-			<p class="text-muted-foreground -mt-1.5 mb-[18px]">{str.eventsLead}</p>
+			<SectionHead lang={lang} id="events-title" title={str.eventsTitle} titleEdit={edit("eventsTitle")} />
+			<p class="text-muted-foreground -mt-1.5 mb-[18px]" {...edit("eventsLead")}>{str.eventsLead}</p>
 			{
 				comingUp.length ? (
 					<div class={grid3}>
 						{comingUp.map((event) => (
-							<EventNoticeCard event={event} lang={lang} href={toEvent(event.slug)} contact={contact} />
+							<EventNoticeCard event={shown(lang, event)} lang={lang} href={toEvent(event.slug)} contact={contact} />
 						))}
 					</div>
 				) : (
@@ -263,7 +275,7 @@ const inlineLink =
 				)
 			}
 			<div class="mt-4 flex flex-wrap gap-3">
-				{str.allEvents && <a href={h("/events")} class={button}>{str.allEvents}</a>}
+				{str.allEvents && <a href={h("/events")} class={button} {...edit("allEvents")}>{str.allEvents}</a>}
 			</div>
 		</div>
 	</section>
@@ -272,7 +284,7 @@ const inlineLink =
 		news.length ? (
 			<section aria-labelledby="news-title" class={section}>
 				<div class="shell">
-					<SectionHead lang={lang} id="news-title" title={newsText.homeTitle} />
+					<SectionHead lang={lang} id="news-title" title={newsText.homeTitle} titleEdit={editOf(lang, newsText, "homeTitle")} />
 					<ul role="list" class:list={[grid3, "m-0 list-none p-0"]}>
 						{news.map((post) => (
 							<li class:list={[card, "flex flex-col gap-2"]}>
@@ -286,7 +298,7 @@ const inlineLink =
 						))}
 					</ul>
 					<div class="mt-4 flex flex-wrap gap-3">
-						{newsText.all && <a href={h("/news")} class={button}>{newsText.all}</a>}
+						{newsText.all && <a href={h("/news")} class={button} {...editOf(lang, newsText, "all")}>{newsText.all}</a>}
 					</div>
 				</div>
 			</section>
@@ -296,11 +308,11 @@ const inlineLink =
 	<section aria-labelledby="lessons-title" class={section}>
 		<div class="shell grid items-center gap-[22px] min-[820px]:grid-cols-[1.05fr_0.95fr]">
 			<div>
-				<SectionHead lang={lang} id="lessons-title" title={str.lessonsTitle} />
-				<p class="font-display m-0 text-[21px] leading-[1.45]">{t(copy.home.hero.headline, lang)}</p>
-				<p class="mt-2.5">{t(copy.home.hero.lead, lang)}</p>
+				<SectionHead lang={lang} id="lessons-title" title={str.lessonsTitle} titleEdit={edit("lessonsTitle")} />
+				<p class="font-display m-0 text-[21px] leading-[1.45]" {...editOf(lang, copy.home.hero.headline)}>{t(copy.home.hero.headline, lang)}</p>
+				<p class="mt-2.5" {...editOf(lang, copy.home.hero.lead)}>{t(copy.home.hero.lead, lang)}</p>
 				<div class="mt-4 flex flex-wrap gap-3">
-					{str.lessonsLink && <a href={h("/lessons")} class={button}>{str.lessonsLink}</a>}
+					{str.lessonsLink && <a href={h("/lessons")} class={button} {...edit("lessonsLink")}>{str.lessonsLink}</a>}
 				</div>
 			</div>
 			{/* The frame has the photo's shape itself (`box-content`: the shape of the space inside its border), so it
@@ -320,9 +332,9 @@ const inlineLink =
 	<section aria-labelledby="first-title" class={section}>
 		<div class="shell">
 			<div class="bg-muted border-gold rounded-lg border-[1.5px] border-dashed p-5 sm:p-6">
-				<h2 id="first-title" class="font-display m-0 text-[21px] leading-[1.45]">{t(copy.home.firstNight.title, lang)}</h2>
-				<p class="text-highlight mt-1 mb-0 text-lg font-black">{str.firstPoints}</p>
-				<p class="mt-1">{str.firstLead}</p>
+				<h2 id="first-title" class="font-display m-0 text-[21px] leading-[1.45]" {...editOf(lang, copy.home.firstNight.title)}>{t(copy.home.firstNight.title, lang)}</h2>
+				<p class="text-highlight mt-1 mb-0 text-lg font-black" {...edit("firstPoints")}>{str.firstPoints}</p>
+				<p class="mt-1" {...edit("firstLead")}>{str.firstLead}</p>
 				<ol class="m-0 mt-3 grid list-none gap-3 p-0 min-[720px]:grid-cols-3">
 					{
 						steps.map((step, i) => (
@@ -330,14 +342,14 @@ const inlineLink =
 								<p class="font-display text-highlight m-0 text-2xl leading-none" aria-hidden="true">
 									{i + 1}
 								</p>
-								<h3 class="mt-2 mb-1 text-base font-bold">{step.title}</h3>
-								<p class="m-0 text-[15px]">{step.body}</p>
+								<h3 class="mt-2 mb-1 text-base font-bold" {...step.titleEdit}>{step.title}</h3>
+								<p class="m-0 text-[15px]" {...step.bodyEdit}>{step.body}</p>
 							</li>
 						))
 					}
 				</ol>
 				<div class="mt-4 flex flex-wrap gap-3">
-					{str.firstLink && <a href={h(firstTime.path)} class={button}>{str.firstLink}</a>}
+					{str.firstLink && <a href={h(firstTime.path)} class={button} {...edit("firstLink")}>{str.firstLink}</a>}
 				</div>
 			</div>
 		</div>
@@ -345,14 +357,14 @@ const inlineLink =
 
 	<section aria-labelledby="floor-title" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="floor-title" title={str.galleryTitle} />
+			<SectionHead lang={lang} id="floor-title" title={str.galleryTitle} titleEdit={edit("galleryTitle")} />
 		</div>
 		<PhotoGallery client:visible lang={lang} photos={floor} id="floor" className="py-0 sm:py-0" />
 	</section>
 
 	<section aria-labelledby="hire-title" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="hire-title" title={t(copy.home.hire.title, lang)} />
+			<SectionHead lang={lang} id="hire-title" title={t(copy.home.hire.title, lang)} titleEdit={editOf(lang, copy.home.hire.title)} />
 			<div class:list={[card, "flex items-start gap-5 max-[640px]:flex-col"]}>
 				<div
 					class="border-border relative aspect-[4/3] w-[248px] flex-none overflow-hidden rounded-[10px] border bg-[#111] max-[640px]:w-full"
@@ -369,7 +381,7 @@ const inlineLink =
 					<span aria-hidden="true" class:list={[enlargeChip, "end-2 bottom-2"]}>{cardStrings[lang].enlarge}</span>
 				</div>
 				<div class="min-w-0 flex-auto">
-					<p class="mt-0">{t(copy.home.hire.body, lang)}</p>
+					<p class="mt-0" {...editOf(lang, copy.home.hire.body)}>{t(copy.home.hire.body, lang)}</p>
 					<ul role="list" class="m-0 mt-3 list-none p-0">
 						{
 							twoHours ? (
@@ -383,13 +395,19 @@ const inlineLink =
 						{/* The name and the figure are two texts of the rental form: apart, each can be typed over. */}
 						{specTags.map((spec) => (
 							<li class={tag}>
-								<span>{spec.label}</span> <span>{spec.value}</span>
+								<span {...spec.labelEdit}>{spec.label}</span> <span {...spec.valueEdit}>{spec.value}</span>
 							</li>
 						))}
 					</ul>
-					{hireRates.notes[0] ? <p class="text-muted-foreground m-0 text-sm">{t(hireRates.notes[0], lang)}</p> : null}
+					{
+						hireRates.notes[0] ? (
+							<p class="text-muted-foreground m-0 text-sm" {...editOf(lang, hireRates.notes[0])}>
+								{t(hireRates.notes[0], lang)}
+							</p>
+						) : null
+					}
 					<div class="mt-4 flex flex-wrap gap-3">
-						{str.hireLink && <a href={h("/venue-hire")} class={goldButton}>{str.hireLink}</a>}
+						{str.hireLink && <a href={h("/venue-hire")} class={goldButton} {...edit("hireLink")}>{str.hireLink}</a>}
 					</div>
 				</div>
 			</div>
@@ -398,7 +416,7 @@ const inlineLink =
 
 	<section aria-labelledby="hotels-title" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="hotels-title" title={str.hotelsTitle} />
+			<SectionHead lang={lang} id="hotels-title" title={str.hotelsTitle} titleEdit={edit("hotelsTitle")} />
 			<div class={grid2}>
 				{
 					hotels.map((hotel) => (
@@ -406,7 +424,7 @@ const inlineLink =
 							{/* The same flyer as on the events page: held to the window's height, so it opens and closes in view. */}
 							<Poster client:visible photo={hotel.poster} lang={lang} className="-mt-1" />
 							<p class="m-0">
-								<span class={dateBadge}>{hotel.when}</span>
+								<span class={dateBadge} {...hotel.edits.when}>{hotel.when}</span>
 							</p>
 							{hotel.next ? (
 								<p
@@ -420,10 +438,10 @@ const inlineLink =
 									<span>{evStr.nextDate}</span> <time datetime={hotel.next.date}>{formatDay(hotel.next.date, lang, true)}</time>
 								</p>
 							) : null}
-							<h3 class="font-display m-0 mb-1.5 text-xl leading-[1.45]">{hotel.title}</h3>
-							<p class="my-1.5">{hotel.body}</p>
+							<h3 class="font-display m-0 mb-1.5 text-xl leading-[1.45]" {...hotel.edits.title}>{hotel.title}</h3>
+							<p class="my-1.5" {...hotel.edits.body}>{hotel.body}</p>
 							<p class="text-muted-foreground my-1.5 text-[14.5px] font-bold">
-								<span>{t(hotel.venue.name, lang)}</span> ・ <span>{str.hotelHours}</span>
+								<span {...editOf(lang, hotel.venue.name)}>{t(hotel.venue.name, lang)}</span> ・ <span {...edit("hotelHours")}>{str.hotelHours}</span>
 							</p>
 							<p class="border-border mt-auto flex flex-wrap gap-x-4 gap-y-1 border-t border-dashed pt-3 text-[14.5px]">
 								{hotel.next ? (
@@ -444,7 +462,7 @@ const inlineLink =
 
 	<section aria-labelledby="about-title" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="about-title" title={t(copy.home.about.title, lang)} />
+			<SectionHead lang={lang} id="about-title" title={t(copy.home.about.title, lang)} titleEdit={editOf(lang, copy.home.about.title)} />
 			<div class:list={[card, "grid items-start gap-[22px] min-[820px]:grid-cols-[280px_1fr]"]}>
 				<img
 					src={portrait.src}
@@ -456,10 +474,10 @@ const inlineLink =
 					class="mx-auto aspect-[4/5] w-full max-w-[340px] rounded-[10px] object-cover"
 				/>
 				<div>
-					<p class="mt-0">{t(copy.home.about.body, lang)}</p>
-					<p class="text-muted-foreground text-sm">{str.press}</p>
+					<p class="mt-0" {...editOf(lang, copy.home.about.body)}>{t(copy.home.about.body, lang)}</p>
+					<p class="text-muted-foreground text-sm" {...edit("press")}>{str.press}</p>
 					<div class="mt-4 flex flex-wrap gap-3">
-						{str.aboutLink && <a href={h("/about")} class={ghostButton}>{str.aboutLink}</a>}
+						{str.aboutLink && <a href={h("/about")} class={ghostButton} {...edit("aboutLink")}>{str.aboutLink}</a>}
 					</div>
 				</div>
 			</div>
@@ -468,16 +486,16 @@ const inlineLink =
 
 	<section aria-labelledby="contact-title" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="contact-title" title={str.contactTitle} />
+			<SectionHead lang={lang} id="contact-title" title={str.contactTitle} titleEdit={edit("contactTitle")} />
 			<div class={grid2}>
 				<div class={card}>
 					<h3 class="font-display m-0 mb-1.5 text-xl leading-[1.45]">{shell.visitHeading}</h3>
 					<p class="mt-2.5 mb-1.5"><b class="font-wordmark tracking-[0.12em]">VIDA LATINA</b></p>
-					<p class="my-1.5">{site.address[lang]}</p>
-					<p class="my-1.5">{site.access[lang]}</p>
+					<p class="my-1.5" {...editOf(lang, site.address)}>{site.address[lang]}</p>
+					<p class="my-1.5" {...editOf(lang, site.access)}>{site.access[lang]}</p>
 					<h4 class="mt-4 mb-1 text-base font-bold">{shell.hoursHeading}</h4>
-					<p class="my-1.5">{site.hours[lang]}</p>
-					<p class="text-muted-foreground my-1.5 text-[14.5px]">{str.studioBody}</p>
+					<p class="my-1.5" {...editOf(lang, site.hours)}>{site.hours[lang]}</p>
+					<p class="text-muted-foreground my-1.5 text-[14.5px]" {...edit("studioBody")}>{str.studioBody}</p>
 					<a
 						href={site.mapUrl}
 						rel="noopener"
@@ -493,7 +511,7 @@ const inlineLink =
 							>
 						</span>
 						<span class="font-wordmark text-wine dark:text-gold-soft text-[21px] font-bold tracking-[0.12em]">VIDA LATINA</span>
-						<span class="text-[15px] font-bold">{site.address[lang]}</span>
+						<span class="text-[15px] font-bold" {...editOf(lang, site.address)}>{site.address[lang]}</span>
 						<span class="bg-wine text-on-wine mt-3 inline-block rounded-full px-[22px] lift-[11px] text-[15px] leading-[1.35] font-black">
 							{shell.map}
 						</span>
@@ -502,13 +520,13 @@ const inlineLink =
 				<div class={card}>
 					<h3 class="font-display m-0 mb-1.5 text-xl leading-[1.45]">{shell.contactHeading}</h3>
 					<p class="mt-2.5 mb-1.5">
-						<span>{evStr.phone}</span>: <a href={site.phoneHref} class={inlineLink}>{site.phone}</a>
+						<span>{evStr.phone}</span>: <a href={site.phoneHref} class={inlineLink} {...contactEdits.phone}>{site.phone}</a>
 					</p>
 					<p class="my-1.5">
-						<span>{evStr.email}</span>: <a href={`mailto:${site.email}`} class:list={[inlineLink, "break-all"]}>{site.email}</a>
+						<span>{evStr.email}</span>: <a href={`mailto:${site.email}`} class:list={[inlineLink, "break-all"]} {...contactEdits.email}>{site.email}</a>
 					</p>
 					<p class="my-1.5">
-						{str.messageUs && <a href={site.instagram.dmUrl} rel="noopener" class={inlineLink}>{str.messageUs}</a>}
+						{str.messageUs && <a href={site.instagram.dmUrl} rel="noopener" class={inlineLink} {...edit("messageUs")}>{str.messageUs}</a>}
 					</p>
 					<SocialLinks
 						lang={lang}
@@ -521,7 +539,7 @@ const inlineLink =
 						}}
 					/>
 					<div class="mt-5 flex flex-wrap gap-3">
-						{str.howToGet && <a href={h("/access")} class={button}>{str.howToGet}</a>}
+						{str.howToGet && <a href={h("/access")} class={button} {...edit("howToGet")}>{str.howToGet}</a>}
 					</div>
 				</div>
 			</div>

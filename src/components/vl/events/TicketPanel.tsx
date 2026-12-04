@@ -2,7 +2,7 @@ import { useId } from "react";
 import { Price } from "@/components/vl/common";
 import { card, goldButton } from "@/components/vl/home/styles";
 import { inlineLink as link } from "./PosterCard";
-import type { Lang, VLEvent } from "@/data/types";
+import type { ContactEdit, Lang, VLEvent } from "@/data/types";
 import { t } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { s } from "./strings";
@@ -15,6 +15,8 @@ export interface TicketContact {
 	phoneHref: string;
 	/** The number as people read it, such as "090-8574-3272". */
 	phone: string;
+	/** In edit mode, the dashboard fields of the phone number and the email address (`contactEdit()`). */
+	edit?: ContactEdit;
 }
 
 export interface TicketPanelProps {
@@ -95,7 +97,7 @@ export function TicketPanel({ event, lang, contact, className }: TicketPanelProp
 						{str.email}
 					</a>
 					{lang === "ja" ? "、" : ", "}
-					<a href={contact.phoneHref} className={link}>
+					<a {...contact.edit?.phone} href={contact.phoneHref} className={link}>
 						{contact.phone}
 					</a>
 				</p>
@@ -107,10 +109,10 @@ export function TicketPanel({ event, lang, contact, className }: TicketPanelProp
 					<p className="m-0 text-[14.5px] font-bold">{str.payAtDoor}</p>
 					<div className="bg-muted border-border flex flex-col rounded-[10px] border px-4 py-3 text-[14.5px]">
 						<p className="text-muted-foreground m-0">{str.orContact}</p>
-						<a href={`mailto:${contact.email}`} className={cn(link, "inline-flex min-h-11 w-fit items-center [overflow-wrap:anywhere]")}>
+						<a {...contact.edit?.email} href={`mailto:${contact.email}`} className={cn(link, "inline-flex min-h-11 w-fit items-center [overflow-wrap:anywhere]")}>
 							{contact.email}
 						</a>
-						<a href={contact.phoneHref} className={cn(link, "inline-flex min-h-11 w-fit items-center text-[17px] tabular-nums")}>
+						<a {...contact.edit?.phone} href={contact.phoneHref} className={cn(link, "inline-flex min-h-11 w-fit items-center text-[17px] tabular-nums")}>
 							{contact.phone}
 						</a>
 					</div>

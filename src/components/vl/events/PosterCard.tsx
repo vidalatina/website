@@ -85,7 +85,7 @@ export function BookLine({
 				{contact.instagramHandle}
 			</a>
 			<span aria-hidden="true"> ／ </span>
-			<a href={contact.phoneHref} className={cn(inlineLink, "whitespace-nowrap")}>
+			<a {...contact.edit?.phone} href={contact.phoneHref} className={cn(inlineLink, "whitespace-nowrap")}>
 				{contact.phone}
 			</a>
 			<span aria-hidden="true"> ／ </span>
@@ -166,12 +166,13 @@ export function PosterDetails({ event, lang, href, venue, contact, children }: P
 			</p>
 			<h3 className="font-display m-0 mb-1.5 text-xl leading-[1.45] [word-break:auto-phrase]">
 				{t(event.title, lang) ? (
-					<a href={href} className={titleLink}>
+					<a {...event.title.edit} href={href} className={titleLink}>
 						{t(event.title, lang)}
 					</a>
 				) : null}
 			</h3>
-			<p className="my-1.5" data-vl-edit={`events:${event.slug}:summary`}>
+			{/* Typed over in edit mode; without its entry's id, a click opens the event. */}
+			<p {...event.summary.edit} className="my-1.5" data-vl-edit={event.summary.edit ? undefined : `events:${event.slug}:summary`}>
 				{t(event.summary, lang)}
 			</p>
 			{venue && !venue.isHome ? (

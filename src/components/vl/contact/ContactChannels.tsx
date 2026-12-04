@@ -2,7 +2,7 @@ import { MailIcon, PhoneIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { button, ghostButton, goldButton } from "@/components/vl/home/styles";
 import { iconLink, InstagramIcon } from "@/components/vl/shell/SocialIcons";
-import type { Lang } from "@/data/types";
+import type { EditAttrs, Lang } from "@/data/types";
 import { cn } from "@/lib/utils";
 import { strings } from "./strings";
 import type { ContactInfo } from "./types";
@@ -99,6 +99,7 @@ export function ContactChannels({ lang, contact, compact = false, variant = "lis
 				icon={<PhoneIcon aria-hidden="true" strokeWidth={2} />}
 				title={s.phone}
 				value={contact.phone}
+				valueEdit={contact.edit?.phone}
 				note={s.phoneNote}
 			/>
 			<Channel
@@ -106,6 +107,7 @@ export function ContactChannels({ lang, contact, compact = false, variant = "lis
 				icon={<MailIcon aria-hidden="true" strokeWidth={2} />}
 				title={s.email}
 				value={contact.email}
+				valueEdit={contact.edit?.email}
 				note={s.emailNote}
 			/>
 		</ul>
@@ -118,6 +120,7 @@ function Channel({
 	icon,
 	title,
 	value,
+	valueEdit,
 	note,
 	external,
 	srSuffix,
@@ -126,6 +129,8 @@ function Channel({
 	icon: ReactNode;
 	title: string;
 	value: string;
+	/** In edit mode, the value's dashboard field. */
+	valueEdit?: EditAttrs;
 	note: string;
 	external?: boolean;
 	srSuffix?: string;
@@ -142,7 +147,7 @@ function Channel({
 					<span>{title}</span>
 					{srSuffix ? <span className="sr-only">{srSuffix}</span> : null}
 					{" "}
-					<span className="[overflow-wrap:anywhere] tabular-nums">{value}</span>
+					<span {...valueEdit} className="[overflow-wrap:anywhere] tabular-nums">{value}</span>
 				</a>
 				<span className="text-muted-foreground text-[14.5px] text-pretty">{note}</span>
 			</span>

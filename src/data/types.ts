@@ -1,7 +1,11 @@
 export type Lang = "ja" | "en";
 
 /** A string in both site languages. */
-export type L10n = Record<Lang, string>;
+/**
+ * A text in both languages. In edit mode, a dashboard text handed to a component through `shown()`
+ * (content/sync.ts) also carries EmDash's edit attribute: spread `{...text.edit}` on the element showing it.
+ */
+export type L10n = Record<Lang, string> & { edit?: EditAttrs };
 
 export type DanceStyle = "salsa" | "bachata" | "zouk" | "kizomba" | "social" | "show";
 
@@ -73,6 +77,8 @@ export interface VLEvent {
 	slug: string;
 	/** Other slugs that lead to this event, when a translation has its own. */
 	aliases?: string[];
+	/** Its dashboard entry in each language that has one of its own: what edit mode saves a text into. */
+	entries?: Partial<Record<Lang, string>>;
 	title: L10n;
 	/** ISO date, Osaka time. */
 	date: string;
@@ -96,3 +102,11 @@ export interface VLEvent {
 	publishedAt?: string;
 	photoId?: string;
 }
+
+/** EmDash's edit attribute for one text, in edit mode only (`editOf()` in content/sync.ts): spread it on the element showing the text. */
+export interface EditAttrs {
+	"data-emdash-ref"?: string;
+}
+
+/** The edit attributes of the phone number and the email address, which are plain strings (`contactEdit()` in content/sync.ts). */
+export type ContactEdit = Partial<Record<"phone" | "email", EditAttrs>>;

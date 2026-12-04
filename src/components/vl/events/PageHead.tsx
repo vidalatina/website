@@ -1,6 +1,6 @@
 import { SocialLinks, type SocialAccounts } from "@/components/vl/shell/SocialLinks";
 import { strings as shellStrings } from "@/components/vl/shell/strings";
-import type { Lang } from "@/data/types";
+import type { EditAttrs, Lang } from "@/data/types";
 import { cn } from "@/lib/utils";
 
 export interface Crumb {
@@ -20,6 +20,8 @@ export function PageHead({
 	lang,
 	title,
 	lead,
+	titleEdit,
+	leadEdit,
 	crumbs,
 	accounts,
 	titleAs: Title = "h1",
@@ -28,6 +30,9 @@ export function PageHead({
 	lang: Lang;
 	title: string;
 	lead?: string;
+	/** In edit mode, the dashboard fields of the title and the lead (`editOf()`). */
+	titleEdit?: EditAttrs;
+	leadEdit?: EditAttrs;
 	/** After HOME, which always leads. */
 	crumbs: Crumb[];
 	accounts: SocialAccounts;
@@ -41,10 +46,10 @@ export function PageHead({
 		<div className={className}>
 			<div className="bg-wine text-on-wine border-t border-[rgba(232,207,154,0.25)] pt-[34px] pb-[30px]">
 				<div className="shell flex flex-col items-start">
-					<Title className="font-display m-0 text-[clamp(28px,6vw,40px)] leading-[1.3] font-bold [word-break:auto-phrase]">
+					<Title {...titleEdit} className="font-display m-0 text-[clamp(28px,6vw,40px)] leading-[1.3] font-bold [word-break:auto-phrase]">
 						{title}
 					</Title>
-					{lead ? <p className="mt-2.5 mb-0 max-w-[640px] text-[#f3e3cd]">{lead}</p> : null}
+					{lead ? <p {...leadEdit} className="mt-2.5 mb-0 max-w-[640px] text-[#f3e3cd]">{lead}</p> : null}
 				</div>
 			</div>
 			<nav aria-label={shell.breadcrumb} className="bg-wine-soft text-on-wine">

@@ -69,9 +69,9 @@ export interface ListLeaf extends Leaf {
 	initial: ListRow[];
 	/**
 	 * Rebuilds the list from the saved rows. With nothing saved, the starting list comes back.
-	 * `mark` is for edit mode: it is given each text of a saved row and returns it marked (see marks.ts).
+	 * `track` is for edit mode: it is told of each text of a saved row (see `Tracker`).
 	 */
-	apply: (saved: unknown, mark?: (text: L10n) => L10n) => void;
+	apply: (saved: unknown, track?: (text: L10n) => void) => void;
 }
 
 /** A page's form in the dashboard: its texts and lists, in the order the code holds them. */
@@ -108,8 +108,8 @@ export interface DetailLeaf extends Leaf {
 	initial: string;
 	/** Returns false when the value cannot be used, and leaves the current one in place. */
 	set: (value: string) => boolean;
-	/** For a detail the pages write out as it is (the phone number): replaces the words shown, not the link. */
-	show?: (text: string) => void;
+	/** For a detail the pages write out as it is (the phone number): the object and the name the pages read it from. */
+	at?: { holder: object; name: string };
 }
 
 export interface PhotoLeaf {
@@ -256,6 +256,27 @@ const pricePages: [RegExp, Page][] = [
 const asPage = (name: string, map: Record<string, Page>): Page =>
 	map[name] ?? (pages.includes(name as Page) ? (name as Page) : "site");
 
+/**
+ * Where each page text lives in the data modules: the `{ ja, en }` object of a text in `copy` and the others;
+ * or an object and a name, for a text of `viewTexts` (the language's table) and a detail (`site.phone`).
+ * Edit mode finds a text's field from it (`editOf()` in sync.ts).
+ */
+const leaves = new WeakMap<object, TextLeaf | Map<string, TextLeaf | DetailLeaf>>();
+
+const leaveAt = (holder: object, name: string, leaf: TextLeaf | DetailLeaf) => {
+	const found = leaves.get(holder);
+	const byName = found instanceof Map ? found : new Map<string, TextLeaf | DetailLeaf>();
+	byName.set(name, leaf);
+	leaves.set(holder, byName);
+};
+
+/** The page text or detail kept in `holder`, or in `holder[name]`. */
+export function leafAt(holder: object, name?: string): TextLeaf | DetailLeaf | undefined {
+	const found = leaves.get(holder);
+	if (found instanceof Map) return name === undefined ? undefined : found.get(name);
+	return name === undefined ? found : undefined;
+}
+
 function build(): Registry {
 	const texts: TextLeaf[] = [];
 	const lists: ListLeaf[] = [];
@@ -283,7 +304,7 @@ function build(): Registry {
 		if (/^prices\.groupPrices\.[^.]+\.times$/.test(path.join("."))) return;
 		// Texts the data needs but no page shows: a field for one would change nothing.
 		if (unshown.has(path.join("."))) return;
-		texts.push(
+		const count = texts.push(
 			place_({
 				field: "",
 				label: { ja: "", en: "" },
@@ -297,6 +318,7 @@ function build(): Registry {
 				},
 			}),
 		);
+		leaves.set(target, texts[count - 1]);
 	};
 
 	/** An item of a list that can be shown as one row: texts and plain values, nothing nested, no id other code relies on. */
@@ -347,7 +369,7 @@ function build(): Registry {
 				place: placeOf(place),
 				columns,
 				initial,
-				apply: (saved, mark) => {
+				apply: (saved, track) => {
 					if (!Array.isArray(saved)) return void target.splice(0, target.length, ...structuredClone(starting));
 					const items: unknown[] = [];
 					for (const row of saved as unknown[]) {
@@ -358,7 +380,8 @@ function build(): Registry {
 							const en = cell(row as Record<string, unknown>, `${name}_en`);
 							if (!ja && !en) return undefined;
 							const text = { ja: ja || en, en: en || ja };
-							return mark ? mark(text) : text;
+							track?.(text);
+							return text;
 						};
 						if (plain) {
 							const text = both("text");
@@ -446,7 +469,7 @@ function build(): Registry {
 			const en = table.en[name];
 			// A text that is empty in one language on purpose (a unit, say) is not offered for editing.
 			if (typeof ja !== "string" || typeof en !== "string" || !ja || !en) continue;
-			texts.push(
+			const count = texts.push(
 				place_({
 					field: "",
 					label: { ja: "", en: "" },
@@ -460,6 +483,7 @@ function build(): Registry {
 					},
 				}),
 			);
+			for (const lang of ["ja", "en"] as const) leaveAt(table[lang], name, texts[count - 1]);
 		}
 	}
 
@@ -494,7 +518,9 @@ function build(): Registry {
 		};
 	});
 
-	return { texts, lists, forms, prices: priceLeaves, details: buildDetails(), photos: photoLeaves };
+	const details = buildDetails();
+	for (const leaf of details) if (leaf.at) leaveAt(leaf.at.holder, leaf.at.name, leaf);
+	return { texts, lists, forms, prices: priceLeaves, details, photos: photoLeaves };
 }
 
 const instagramName = (value: string) => /^@?([A-Za-z0-9._]{1,30})$/.exec(value.trim())?.[1];
@@ -515,9 +541,7 @@ function buildDetails(): DetailLeaf[] {
 				site.phoneHref = `tel:+81${digits.slice(1)}`;
 				return true;
 			},
-			show: (text) => {
-				site.phone = text;
-			},
+			at: { holder: site, name: "phone" },
 		},
 		{
 			key: "site.email",
@@ -531,9 +555,7 @@ function buildDetails(): DetailLeaf[] {
 				site.email = email;
 				return true;
 			},
-			show: (text) => {
-				site.email = text;
-			},
+			at: { holder: site, name: "email" },
 		},
 		{
 			key: "site.mapUrl",
@@ -639,37 +661,36 @@ const resolve = (saved: SavedText | undefined, initial: L10n): L10n => {
 	return { ja: ja || initial.ja, en: en || initial.en };
 };
 
-/** What a text is, for the marker of edit mode: a page's text, a row of a list, a price's name or note, a detail. */
-export type MarkRef =
-	| { kind: "text"; leaf: TextLeaf }
-	| { kind: "list"; leaf: ListLeaf }
-	| { kind: "price"; leaf: PriceLeaf; part: "name" | "note" }
-	| { kind: "detail"; leaf: DetailLeaf };
+/**
+ * What a text written anew into the content is, for edit mode: a row of a list, or a price's name or note.
+ * (A page's text and a detail are found by where they live: `leafAt()`.)
+ */
+export type TrackRef = { kind: "list"; leaf: ListLeaf } | { kind: "price"; leaf: PriceLeaf; part: "name" | "note" };
 
-/** Given a text as the page will show it, returns it with the mark of its dashboard entry (see marks.ts). */
-export type Marker = (ref: MarkRef, text: L10n) => L10n;
+/** Told, in edit mode, of each text object `applyContent()` writes into the content, so a page can find its field. */
+export type Tracker = (ref: TrackRef, text: L10n) => void;
 
 /**
  * Puts the values saved in the dashboard into the site's content. Every value is written on each
  * call, saved or not, so an entry that was removed or unpublished goes back to the starting wording.
- * With `mark`, for an editor in edit mode, each text is written with the mark of its entry.
+ * `track` is for edit mode: it is told of the text objects written anew (see `Tracker`).
  */
-export function applyContent(saved: SavedContent, target: Registry = registry, mark?: Marker) {
+export function applyContent(saved: SavedContent, target: Registry = registry, track?: Tracker) {
 	for (const leaf of target.texts) {
 		// A required text the dashboard somehow holds empty (written around the form) keeps the starting wording.
 		const text = (leaf.required ? resolve : own)(saved.texts[leaf.key], leaf.initial);
-		leaf.set(mark ? mark({ kind: "text", leaf }, text) : text);
+		leaf.set(text);
 	}
-	for (const leaf of target.lists) leaf.apply(saved.lists?.[leaf.key], mark && ((text) => mark({ kind: "list", leaf }, text)));
+	for (const leaf of target.lists) leaf.apply(saved.lists?.[leaf.key], track && ((text) => track({ kind: "list", leaf }, text)));
 
 	for (const leaf of target.prices) {
 		const entry = saved.prices[leaf.key];
 		const amount = entry?.amount;
 		leaf.tier.amount = typeof amount === "number" && Number.isFinite(amount) && amount >= 0 ? amount : leaf.initial.amount;
-		const named = resolve(entry?.label, leaf.initial.label);
-		const label = mark ? mark({ kind: "price", leaf, part: "name" }, named) : named;
+		const label = resolve(entry?.label, leaf.initial.label);
 		leaf.tier.label.ja = label.ja;
 		leaf.tier.label.en = label.en;
+		track?.({ kind: "price", leaf, part: "name" }, leaf.tier.label);
 		// A saved price decides its own note, so clearing the note removes it. English falls back to Japanese.
 		const own = clean(entry?.note);
 		const note = entry
@@ -677,15 +698,16 @@ export function applyContent(saved: SavedContent, target: Registry = registry, m
 				? { ja: own.ja || own.en, en: own.en || own.ja }
 				: undefined
 			: leaf.initial.note && { ...leaf.initial.note };
-		if (note) leaf.tier.note = mark ? mark({ kind: "price", leaf, part: "note" }, note) : note;
-		else delete leaf.tier.note;
+		if (note) {
+			leaf.tier.note = note;
+			track?.({ kind: "price", leaf, part: "note" }, note);
+		} else delete leaf.tier.note;
 	}
 
 	for (const leaf of target.details) {
 		const value = saved.details[leaf.key]?.trim();
 		const used = value && leaf.set(value) ? value : leaf.initial;
 		if (used !== value) leaf.set(leaf.initial);
-		if (mark && leaf.show) leaf.show(mark({ kind: "detail", leaf }, { ja: used, en: used }).ja);
 	}
 
 	for (const leaf of target.photos) {

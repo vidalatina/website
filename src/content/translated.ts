@@ -31,7 +31,7 @@ export function eachLanguage(rows: Partial<Record<Lang, TranslatedRow>>, field: 
 }
 
 /**
- * Where a text of an entry is saved, in each language it has an entry in: what an edit-mode mark names. A
+ * Where a text of an entry is saved, in each language it has an entry in: what an edit attribute names. A
  * language without its own entry names nothing, so its page does not offer the other language's text for
  * typing over.
  */
@@ -80,4 +80,28 @@ export function sharedOf<T extends TranslatedRow>(rows: Partial<Record<Lang, T>>
 		if (!changed(main, field) || newer) merged[field] = other[field];
 	}
 	return merged as T;
+}
+
+/**
+ * One row per entry of a list that is the same in both languages (the contact details). A translation
+ * added from the Translations panel is only a copy: the Japanese row stands for the entry, or whichever
+ * row there is.
+ */
+export function oneRowEach<T extends TranslatedRow>(list: T[]): T[] {
+	const found = new Map<string, T>();
+	for (const row of list) {
+		const kept = found.get(row.translationGroup);
+		if (!kept || (kept.locale !== "ja" && row.locale === "ja")) found.set(row.translationGroup, row);
+	}
+	return [...found.values()];
+}
+
+/** The entries of a list with one entry per language, by their `key` (prices and photos are picked by it). */
+export function byKey<T extends TranslatedRow>(list: T[]): Map<string, Partial<Record<Lang, T>>> {
+	return new Map(
+		translated(list).flatMap((rows) => {
+			const key = textOf((rows.ja ?? rows.en)?.key);
+			return key ? [[key, rows] as const] : [];
+		}),
+	);
 }
