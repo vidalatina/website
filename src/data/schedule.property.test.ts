@@ -14,7 +14,7 @@ import type { Night, VLEvent } from "@/data/types";
 const DAY = 86_400_000;
 const dayFrom = (start: string, span: number) =>
 	fc.nat({ max: span }).map((n) => new Date(Date.parse(`${start}T00:00:00Z`) + n * DAY).toISOString().slice(0, 10));
-/** Late 2026 to early 2027, where the dated exceptions in code are, and 2027 to 2030, where there are none. */
+/** Late 2026 to early 2027, where the starting events are, and 2027 to 2030, where there are none. */
 const anyDay = fc.oneof(dayFrom("2026-10-01", 180), dayFrom("2027-01-01", 1400));
 const plainDay = dayFrom("2027-01-01", 1400);
 const slug = fc.stringMatching(/^[a-z]{1,6}$/);
