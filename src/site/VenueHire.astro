@@ -61,10 +61,6 @@ const rates: HireRate[] = shown(lang, hireRates.tiers).map((tier) => ({
 	note: tier.note,
 	edit: (tier as PriceTier).edit,
 }));
-const ratesNote: L10n = {
-	ja: hireRates.notes.map((n) => n.ja).join(""),
-	en: hireRates.notes.map((n) => n.en).join(" "),
-};
 const slides = hireSlideshow.map(getPhoto);
 const introPhoto = getPhoto(slides[0]?.id ?? photoRoles.room[0]);
 
@@ -105,7 +101,7 @@ const bullet =
 		<div class="shell">
 			<SectionHead lang={lang} id="rates-title" title={s.ratesTitle} titleEdit={edit("ratesTitle")} />
 			<p class="-mt-1.5 mb-[18px]" {...edit("ratesLead")}>{s.ratesLead}</p>
-			<HireRates lang={lang} rates={rates} note={ratesNote} notes={shown(lang, hireRates.notes)} />
+			<HireRates lang={lang} rates={rates} notes={shown(lang, [hireRates.taxNote, hireRates.note])} />
 			<p class="m-0 mt-1.5 font-bold" {...edit("cashOnly")}>{s.cashOnly}</p>
 			<p class="m-0 mt-[18px]">{s.spacemarketLink && <a {...spacemarket} {...edit("spacemarketLink")}>{s.spacemarketLink}</a>}</p>
 		</div>

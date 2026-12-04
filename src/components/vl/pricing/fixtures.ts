@@ -94,7 +94,10 @@ export const hireRates: HireRate[] = [
 	{ id: "full", name: { ja: "12時間", en: "12 hours" }, label: { ja: "1日", en: "Full day" }, amount: 90000 },
 ];
 
-export const hireNote: L10n = {
-	ja: "税込み。照明、音響、グランドピアノ、ドラムセット、バーカウンターも使えます。ご来場の方お一人につき1ドリンク（¥500）が別途かかります。受付スタッフもご相談ください。",
-	en: "Tax included, with the lighting, sound, grand piano, drum kit and bar. Each guest adds one ¥500 drink; further drinks are paid at the bar. Reception staff on request.",
-};
+export const hireNotes: L10n[] = [
+	{ ja: "料金はすべて税込です。", en: "All rates include tax." },
+	{
+		ja: "ご来場の方お一人につき1ドリンク（¥500）が別途かかります。\n受付スタッフもご相談ください。",
+		en: "Each guest adds one ¥500 drink; further drinks are paid at the bar.\nReception staff on request.",
+	},
+];

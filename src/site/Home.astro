@@ -401,11 +401,9 @@ const inlineLink =
 						))}
 					</ul>
 					{
-						hireRates.notes[0] ? (
-							<p class="text-muted-foreground m-0 text-sm" {...editOf(lang, hireRates.notes[0])}>
-								{t(hireRates.notes[0], lang)}
-							</p>
-						) : null
+						<p class="text-muted-foreground m-0 text-sm" {...editOf(lang, hireRates.taxNote)}>
+							{t(hireRates.taxNote, lang)}
+						</p>
 					}
 					<div class="mt-4 flex flex-wrap gap-3">
 						{str.hireLink && <a href={h("/venue-hire")} class={goldButton} {...edit("hireLink")}>{str.hireLink}</a>}

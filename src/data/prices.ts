@@ -258,15 +258,13 @@ export const hireRates = {
 		{ id: "full-day", label: { ja: "12時間", en: "12 hours" }, amount: 90000 },
 	] satisfies PriceTier[],
 	drinkPerGuest: 500,
-	notes: [
-		{ ja: "料金はすべて税込です。", en: "All rates include tax." },
-		{
-			ja: "ご来場の方お一人につき1ドリンク(500円)が加算されます。追加のドリンクはバーでお支払いください。",
-			en: "One ¥500 drink per guest is added. Further drinks are paid at the bar.",
-		},
-		{ ja: "時間帯は柔軟に調整できます。", en: "Time slots are flexible." },
-		{ ja: "ご希望があれば受付スタッフもご用意します。", en: "Reception staff are included on request." },
-	] satisfies L10n[],
+	/* Also shown on its own on the home page. */
+	taxNote: { ja: "料金はすべて税込です。", en: "All rates include tax." },
+	/* One text, drawn with the line breaks the studio types: one note per line. */
+	note: {
+		ja: "ご来場の方お一人につき1ドリンク(500円)が加算されます。追加のドリンクはバーでお支払いください。\n時間帯は柔軟に調整できます。\nご希望があれば受付スタッフもご用意します。",
+		en: "One ¥500 drink per guest is added. Further drinks are paid at the bar.\nTime slots are flexible.\nReception staff are included on request.",
+	} satisfies L10n,
 };
 
 export interface HireSpec {

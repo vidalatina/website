@@ -21,15 +21,16 @@ export interface HireRate {
 export interface HireRatesProps {
 	lang: Lang;
 	rates: HireRate[];
-	/** Drinks and what is included, such as "Each guest adds one ¥500 drink". */
-	note: L10n;
-	/** The same note sentence by sentence. Each one is a row in the dashboard, so each is shown as its own piece. */
-	notes?: L10n[];
+	/**
+	 * The notes under the cards: tax, drinks, what is included. Each is a text of its own, drawn with the line
+	 * breaks it was written with, so a note of several lines reads one line at a time.
+	 */
+	notes: L10n[];
 	className?: string;
 }
 
 /** Venue hire rates as the mockup's burgundy cards: the hours, the price, then a short note. */
-export function HireRates({ lang, rates, note, notes, className }: HireRatesProps) {
+export function HireRates({ lang, rates, notes, className }: HireRatesProps) {
 	return (
 		<div className={cn("flex flex-col gap-3.5", className)}>
 			<dl className="m-0 grid gap-[18px] min-[560px]:grid-cols-2 min-[900px]:grid-cols-4">
@@ -64,16 +65,11 @@ export function HireRates({ lang, rates, note, notes, className }: HireRatesProp
 					</div>
 				))}
 			</dl>
-			<p className="m-0 text-pretty">
-				{notes?.length
-					? notes.map((line, i) => (
-							<span key={line.en}>
-								{i > 0 && lang === "en" ? " " : ""}
-								<span {...line.edit}>{t(line, lang)}</span>
-							</span>
-						))
-					: <span {...note.edit}>{t(note, lang)}</span>}
-			</p>
+			{notes.map((note, i) => (
+				<p key={i} {...note.edit} className="m-0 text-pretty whitespace-pre-line">
+					{t(note, lang)}
+				</p>
+			))}
 		</div>
 	);
 }

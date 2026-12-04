@@ -360,7 +360,8 @@ export interface PageRental {
   spacemarket_link?: string;
   form_link?: string;
   hire_equipment?: unknown;
-  hire_rates_notes?: unknown;
+  hire_rates_tax_note?: string;
+  hire_rates_note?: string;
   hire_specs_main_room_label?: string;
   hire_specs_main_room_value?: string;
   hire_specs_dressing_room_label?: string;

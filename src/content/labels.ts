@@ -165,6 +165,8 @@ const whole: Record<string, Words> = {
 	// Lessons.
 	"copy.lessons.private.largeGroup": w("プライベートレッスンの大人数の欄", "Private lessons: large group"),
 	"copy.lessons.private.largeGroupPrice": w("プライベートレッスンの大人数の料金", "Private lessons: large group price"),
+	"prices.hireRates.taxNote": w("料金の税込の案内(ホームにも表示)", "Rates: tax note (also on Home)"),
+	"prices.hireRates.note": w("料金の補足(1行に1つ)", "Rates: notes (one per line)"),
 	"prices.privateLessonReasons": w("プライベートレッスンをおすすめする方", "Private lessons: who they suit"),
 	"prices.privateLessonRules": w("プライベートレッスンのきまり", "Private lessons: rules"),
 	"prices.privateStyles": w("プライベートレッスンのダンス", "Private lessons: dance styles"),
