@@ -115,6 +115,25 @@ test("shows one toast at a time: a send that works after one that failed takes t
 	await expect.element(page.getByText("Your message was not sent")).not.toBeInTheDocument();
 });
 
+test("keeps text typed while the message was on its way, and clears what was sent", async () => {
+	let answer: (response: Response) => void = () => {};
+	vi.stubGlobal(
+		"fetch",
+		vi.fn(() => new Promise<Response>((resolve) => (answer = resolve))),
+	);
+	const screen = await render(<ContactForm lang="en" />);
+	await screen.getByRole("textbox", { name: "Name" }).fill("Hanako");
+	await screen.getByRole("textbox", { name: "Email" }).fill("hanako@example.com");
+	await screen.getByRole("textbox", { name: "Message" }).fill("Hello");
+	await screen.getByRole("button", { name: "Send" }).click();
+	await expect.element(screen.getByRole("button", { name: "Sending…" })).toBeVisible();
+	await screen.getByRole("textbox", { name: "Message" }).fill("Hello, and one more thing");
+	answer(new Response(JSON.stringify({ success: true, data: { success: true } }), { status: 200 }));
+	await expect.element(page.getByText("Message sent")).toBeVisible();
+	await expect.element(screen.getByRole("textbox", { name: "Name" })).toHaveValue("");
+	await expect.element(screen.getByRole("textbox", { name: "Message" })).toHaveValue("Hello, and one more thing");
+});
+
 test("turns full-width digits, letters and dashes into ASCII", () => {
 	expect(normalize(" ０９０ー１２３４－５６７８ ")).toBe("090-1234-5678");
 	expect(normalize("ｙｏｕ＠ｍａｉｌ．ｃｏｍ")).toBe("you@mail.com");

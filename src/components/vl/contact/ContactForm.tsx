@@ -41,7 +41,10 @@ export function ContactForm({ lang, turnstileSiteKey }: ContactFormProps) {
 			const sent = await send(value);
 			if (sent === "sent") {
 				toast.success(s.toast.sent, { description: s.toast.sentBody, duration: 8000 });
-				formApi.reset();
+				// Clears what was sent; a field changed while the message was on its way keeps the new, unsent text.
+				for (const name of Object.keys(value) as (keyof ContactValues)[]) {
+					if (formApi.getFieldValue(name) === value[name]) formApi.resetField(name);
+				}
 			} else {
 				const description = sent === "refused" ? s.toast.refusedBody : s.toast.failedBody;
 				toast.error(s.toast.failed, { description, duration: Number.POSITIVE_INFINITY });

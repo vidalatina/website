@@ -2,7 +2,7 @@
  * Sets a running site up for the access page's contact form, which posts to the forms plugin
  * (@emdash-cms/plugin-forms): the plugin stores every message in the dashboard (Forms → Submissions) and emails it
  * to the studio. It creates the plugin's forms the page sends to (`contact` in Japanese, `contact-en` in English)
- * and sets the plugin's Turnstile keys.
+ * and sets the plugin's Turnstile keys when it has none (--replace-keys sets them again).
  *
  * A form the site already has is left alone, since an administrator may have changed who it notifies. After
  * changing the form's fields in code, delete the site's forms in the dashboard (Forms) and run this again; their
@@ -80,19 +80,31 @@ const formOf = (lang: Lang, name: string) => {
 const forms = [formOf("ja", "お問い合わせ"), formOf("en", "Contact (English)")];
 
 /**
- * The Turnstile keys the plugin checks a message with: Cloudflare's test keys on a local site, the "Contact form"
- * widget's on the live one (its secret from TURNSTILE_SECRET_KEY in .env). Set on every run, so a site always has
- * them; the secret is write-only in the dashboard.
+ * The Turnstile keys the plugin checks a message with, and the page draws its widget with: Cloudflare's test keys on
+ * a local site, the "Contact form" widget's on the live one (its secret from TURNSTILE_SECRET_KEY in .env). Set when
+ * the site has none yet; keys it has are left alone, since an administrator may have changed them (a new widget, a
+ * rotated secret), unless the run is given --replace-keys. The secret is write-only: the site says only whether one is
+ * set.
  */
 const local = ["localhost", "127.0.0.1"].includes(new URL(url).hostname);
-const secret = local ? testKeys.secret : process.env.TURNSTILE_SECRET_KEY;
-if (!secret) throw new Error("Put the Turnstile widget's secret in .env as TURNSTILE_SECRET_KEY");
-await patiently("set the Turnstile keys", () =>
-	request("PUT", "/admin/plugins/emdash-forms/settings", {
-		values: { turnstileSiteKey: local ? testKeys.site : liveSiteKey, turnstileSecretKey: secret },
-	}),
-);
-console.log(`Turnstile: ${local ? "test keys" : "the Contact form widget's keys"}`);
+const replaceKeys = process.argv.includes("--replace-keys");
+const current = (await patiently("read the Turnstile keys", () => request("GET", "/admin/plugins/emdash-forms/settings"))) as {
+	values: { turnstileSiteKey?: string | null };
+	secretsSet: { turnstileSecretKey?: boolean };
+};
+const haveKeys = Boolean(current.values.turnstileSiteKey) && current.secretsSet.turnstileSecretKey === true;
+if (haveKeys && !replaceKeys) {
+	console.log("Turnstile: the site's keys are left as they are (--replace-keys sets them again)");
+} else {
+	const secret = local ? testKeys.secret : process.env.TURNSTILE_SECRET_KEY;
+	if (!secret) throw new Error("Put the Turnstile widget's secret in .env as TURNSTILE_SECRET_KEY");
+	await patiently("set the Turnstile keys", () =>
+		request("PUT", "/admin/plugins/emdash-forms/settings", {
+			values: { turnstileSiteKey: local ? testKeys.site : liveSiteKey, turnstileSecretKey: secret },
+		}),
+	);
+	console.log(`Turnstile: ${local ? "test keys" : "the Contact form widget's keys"} set`);
+}
 
 type Form = ReturnType<typeof formOf>;
 const listed = (await patiently("list contact forms", () => request("GET", "/plugins/emdash-forms/forms/list"))) as {
