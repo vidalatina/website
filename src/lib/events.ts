@@ -1,14 +1,9 @@
-import { getEmDashCollection, getEmDashEntry } from "emdash";
-import { trackEvents } from "@/content/sync";
-import { findEvent, startingEvents } from "@/data/events";
+import { getEmDashEntry } from "emdash";
+import { getEvents } from "@/content/sync";
+import { findEvent } from "@/data/events";
 import { flyers, photos as sitePhotos } from "@/data/photos";
 import type { Lang, Photo, VLEvent } from "@/data/types";
 import { type EventRecord, type EventSet, toEvents } from "@/lib/event-records";
-
-// The starting events have no uploaded flyer: their pictures are files in /public.
-const startingPhotos = Object.fromEntries(
-	startingEvents.flatMap((event) => (event.photoId ? [[event.slug, event.photoId]] : [])),
-);
 
 export interface LoadedEvents extends EventSet {
 	/** Every photo an event can point to: the site's own, the starting flyers and uploaded flyers. */
@@ -16,32 +11,12 @@ export interface LoadedEvents extends EventSet {
 	photoFor: (event: VLEvent) => Photo | undefined;
 }
 
-const starting = (): EventSet => ({
-	events: [...startingEvents].sort((a, b) => a.date.localeCompare(b.date)),
-	photos: [],
-});
-
 /**
- * The published events from the dashboard, in both languages, soonest first.
- * A database without an Events collection answers with an empty list, the same as one with no events,
- * so an empty answer shows the starting events. They are all dated 2026 and drop off the pages by date.
+ * The published events from the dashboard, in both languages, soonest first. `syncContent()` reads them with
+ * the other lists, before each page (the middleware calls it), so this reads nothing itself.
  */
-export async function loadEvents(): Promise<LoadedEvents> {
-	let set: EventSet;
-	try {
-		const lists = await Promise.all(
-			(["ja", "en"] as const).map((locale) =>
-				getEmDashCollection("events", { locale, status: "published", orderBy: { date: "desc" }, limit: 100 }),
-			),
-		);
-		const records = lists.flatMap((list) => list.entries.map((entry) => entry.data as unknown as EventRecord));
-		set = records.length ? toEvents(records, startingPhotos) : starting();
-	} catch (error) {
-		console.warn("Events could not be read from the dashboard; showing the starting events.", error);
-		set = starting();
-	}
-	// For an editor in edit mode: which entry each event's texts come from (`editOf()`).
-	trackEvents(set.events);
+export function loadEvents(): LoadedEvents {
+	const set = getEvents();
 	const allPhotos = [...sitePhotos, ...Object.values(flyers), ...set.photos];
 	return {
 		...set,
@@ -65,7 +40,7 @@ export interface EventPageData {
  * link's signature, and only then does getEmDashEntry() hand over a draft.
  */
 export async function loadEventPage(slug: string, lang: Lang, url: URL): Promise<EventPageData> {
-	const { events, photoFor } = await loadEvents();
+	const { events, photoFor } = loadEvents();
 	const event = findEvent(events, slug);
 	const photo = event ? photoFor(event) : undefined;
 	if (url.searchParams.has("_preview")) {

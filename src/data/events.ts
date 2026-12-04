@@ -6,7 +6,7 @@ const withDrink: L10n = { ja: "1ドリンク付き", en: "Includes one drink" };
 
 /**
  * The events the site started with. `scripts/seed-events.ts` writes them into the seed, and the tests use them.
- * The pages read events from the dashboard through `loadEvents()` in `src/lib/events.ts`, not from this list.
+ * The pages read events from the dashboard (`loadEvents()` in `src/lib/events.ts`), and show this list only while the dashboard has none.
  */
 export const startingEvents: VLEvent[] = [
 	{
