@@ -9,7 +9,7 @@ import { card } from "@/components/vl/home/styles";
 import { copy } from "@/data/copy";
 import { splitFeatured, upcomingEvents } from "@/data/events";
 import { getPhoto } from "@/data/photos";
-import { editOf, getCalendarChanges, getRegularNights } from "@/content/sync";
+import { editOf, getCalendarChanges, getRegularNights, shown } from "@/content/sync";
 import { createSchedule } from "@/data/schedule";
 import { site, venues } from "@/data/site";
 import type { Lang, VenueId } from "@/data/types";
@@ -35,8 +35,9 @@ const list = upcomingEvents(events, today);
 // The next night at each hotel, read from the schedule (which knows the dates the hotels move).
 const ahead = getNights(today, 90);
 const ordinal = (n: number) => (["1st", "2nd", "3rd", "4th", "5th"] as const)[n - 1];
-const both = (key: keyof typeof viewTexts.events.ja) => ({ ja: viewTexts.events.ja[key], en: viewTexts.events.en[key] });
-const homeBoth = (key: keyof typeof viewTexts.home.ja) => ({ ja: viewTexts.home.ja[key], en: viewTexts.home.en[key] });
+/** One of the page's own texts (or the home page's) in both languages, with its edit attribute. */
+const both = (key: keyof typeof viewTexts.events.ja) => ({ ja: viewTexts.events.ja[key], en: viewTexts.events.en[key], edit: editOf(lang, viewTexts.events[lang], key) });
+const homeBoth = (key: keyof typeof viewTexts.home.ja) => ({ ja: viewTexts.home.ja[key], en: viewTexts.home.en[key], edit: editOf(lang, viewTexts.home[lang], key) });
 
 // The next night at each hotel has its card under the hotel nights; the special events are the rest.
 const hotelSlugs = new Set<string>();
@@ -82,10 +83,10 @@ function hotelItem(
 	};
 }
 
-const hotelItems = [
+const hotelItems = shown(lang, [
 	hotelItem("w-osaka", "w-osaka", both("wOsakaTitle"), 1, both("wOsakaWhen"), homeBoth("wOsakaBody"), "hotel-w-osaka-night", both("wOsakaDress")),
 	hotelItem("moxy", "moxy-honmachi", both("moxyTitle"), 3, both("moxyWhen"), homeBoth("moxyBody"), "hotel-moxy-dancers"),
-].filter((item) => item !== undefined);
+].filter((item) => item !== undefined));
 
 // The first special event with a banner (set in code, in `featuredBanners`) is shown on its own above the
 // others, and not again in the list.
@@ -131,7 +132,8 @@ const section = "pt-10 pb-2";
 						<FeaturedEvent
 							client:visible
 							heading={str.featuredTitle}
-							event={featured.event}
+							headingEdit={editOf(lang, str, "featuredTitle")}
+							event={shown(lang, featured.event)}
 							lang={lang}
 							href={toEvent(featured.event.slug)}
 							banner={getPhoto(featured.bannerId)}
@@ -148,7 +150,7 @@ const section = "pt-10 pb-2";
 							<li class="flex">
 								<PosterCard
 									client:visible
-									event={event}
+									event={shown(lang, event)}
 									lang={lang}
 									href={toEvent(event.slug)}
 									photo={photoFor(event)}

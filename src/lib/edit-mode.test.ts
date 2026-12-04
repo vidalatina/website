@@ -17,6 +17,7 @@ beforeAll(() => {
 			<p id="gone" ${ref("gone")}></p>
 			<p id="hidden" hidden ${ref("hidden")}></p>
 			<div id="amount" data-vl-edit="prices:one-class:amount"><span id="inside">One class</span> ¥2,000</div>
+			<ul id="no-times" data-vl-edit="prices:one-class:slots"></ul>
 			<div id="unknown" data-vl-edit="prices:no-such-price:amount">¥0</div>
 			<img id="photo" src="/photos/floor.jpg" alt="Welcome" />
 			<img id="other" src="/photos/elsewhere.jpg" alt="" />
@@ -44,6 +45,11 @@ describe("edit mode marks the page", () => {
 	test("an emptied text says it can be written again; a hidden one does not", () => {
 		expect(document.getElementById("gone")?.getAttribute("data-vl-empty")).toBeTruthy();
 		expect(document.getElementById("hidden")?.hasAttribute("data-vl-empty")).toBe(false);
+	});
+
+	test("an empty timetable opens its entry, and does not say it is an empty text", () => {
+		expect(refOf("no-times")).toEqual({ collection: "prices", id: "price-1", field: "slots" });
+		expect(document.getElementById("no-times")?.hasAttribute("data-vl-empty")).toBe(false);
 	});
 
 	test("an amount opens its entry; an entry the page was not told of is left alone", () => {

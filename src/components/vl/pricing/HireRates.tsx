@@ -72,7 +72,7 @@ export function HireRates({ lang, rates, note, notes, className }: HireRatesProp
 								<span {...line.edit}>{t(line, lang)}</span>
 							</span>
 						))
-					: t(note, lang)}
+					: <span {...note.edit}>{t(note, lang)}</span>}
 			</p>
 		</div>
 	);

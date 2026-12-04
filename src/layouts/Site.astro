@@ -13,7 +13,7 @@ import { contactEdit } from "@/site/shared";
 import { copy } from "@/data/copy";
 import { flyers, photos } from "@/data/photos";
 import { site } from "@/data/site";
-import type { Lang } from "@/data/types";
+import type { EditAttrs, Lang } from "@/data/types";
 import { viewTexts } from "@/data/view-texts";
 import { href, snippet } from "@/lib/format";
 import { originOf } from "@/lib/site-origin";
@@ -34,7 +34,7 @@ interface Props {
 	description?: string;
 	/** Share image: a site path such as "/photos/floor.jpg", or an absolute URL. */
 	image?: string;
-	booking?: { label: string; href: string; secondaryLabel?: string; secondaryHref?: string };
+	booking?: { label: string; labelEdit?: EditAttrs; href: string; secondaryLabel?: string; secondaryHref?: string };
 	/** What search engines read about this page beyond the studio itself: an event, questions (see structured-data.ts). */
 	jsonLd?: object[];
 	/** A news post: when it was published and last changed, as ISO dates. Search engines then read it as an article. */

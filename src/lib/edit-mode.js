@@ -56,8 +56,8 @@ document.addEventListener(
 				var ref = JSON.parse(el.getAttribute("data-emdash-ref") || "{}");
 				if (ref.collection && ref.id) shown.add(ref.collection + "/" + ref.id);
 				// An emptied text is left out of the page for visitors. In edit mode it is still there, empty,
-				// and says so, so it can be clicked and written again.
-				if (ref.field && !el.hidden && el.tagName !== "IMG" && !el.querySelector("img") && !tidy(el.textContent || "")) {
+				// and says so, so it can be clicked and written again. A timetable or an amount is not a text.
+				if (ref.field && !el.hidden && !el.hasAttribute("data-vl-edit") && el.tagName !== "IMG" && !el.querySelector("img") && !tidy(el.textContent || "")) {
 					el.setAttribute("data-vl-empty", document.documentElement.lang === "en" ? "Empty: click to write" : "空欄:クリックして入力");
 				}
 			} catch (e) {}

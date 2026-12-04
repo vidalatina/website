@@ -89,7 +89,7 @@ const bullet =
 	title={s.title}
 	description={t(c.lead, lang)}
 	image={introPhoto.src}
-	booking={{ label: s.booking, href: "#enquire" }}
+	booking={{ label: s.booking, labelEdit: editOf(lang, s, "booking"), href: "#enquire" }}
 >
 	<PageHead
 		lang={lang}

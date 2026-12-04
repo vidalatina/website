@@ -142,7 +142,7 @@ export function EventDetail({ event, lang, venue, photo, backHref, contact, clas
 				<section className={card}>
 					<h2 className={cardTitle}>
 						<span className="sr-only">{str.venue}: </span>
-						{t(venue.name, lang)}
+						<span {...venue.name.edit}>{t(venue.name, lang)}</span>
 					</h2>
 					{!venue.isHome ? <p className="my-1.5 font-bold">{str.awayFromStudio}</p> : null}
 					<a

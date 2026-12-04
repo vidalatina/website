@@ -1,10 +1,12 @@
-import type { Lang } from "@/data/types";
+import type { EditAttrs, Lang } from "@/data/types";
 import { cn } from "@/lib/utils";
 import { strings } from "./strings";
 
 export interface BookingBarProps {
 	lang: Lang;
 	label: string;
+	/** In edit mode, the label's dashboard field (`editOf()`). */
+	labelEdit?: EditAttrs;
 	href: string;
 	secondaryLabel?: string;
 	secondaryHref?: string;
@@ -15,7 +17,7 @@ const focusRing =
 	"outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-wine-deep";
 
 /** The page's main action, kept in reach of the thumb on phones. Pair it with BookingBarSpacer. */
-export function BookingBar({ lang, label, href, secondaryLabel, secondaryHref, note }: BookingBarProps) {
+export function BookingBar({ lang, label, labelEdit, href, secondaryLabel, secondaryHref, note }: BookingBarProps) {
 	const external = (url: string) => /^https?:/.test(url);
 	const second = secondaryLabel && secondaryHref;
 	// A link whose label was emptied in the dashboard is left out; with neither link, so is the bar.
@@ -37,7 +39,7 @@ export function BookingBar({ lang, label, href, secondaryLabel, secondaryHref, n
 								focusRing,
 							)}
 						>
-							<span className="truncate">{label}</span>
+							<span {...labelEdit} className="truncate">{label}</span>
 						</a>
 					) : null}
 					{second ? (

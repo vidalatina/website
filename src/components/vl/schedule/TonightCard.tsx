@@ -120,9 +120,9 @@ function NightFacts({ night, lang, venues }: { night: Night; lang: Lang; venues:
 				<p className="font-medium sm:text-lg">{s.booking[night.booking]}</p>
 				{venue ? (
 					<p className="text-cream/80 text-sm sm:text-base">
-						{t(venue.name, lang)}
+						<span {...venue.name.edit}>{t(venue.name, lang)}</span>
 						{/* The studio's own directions are a tap away on the button below; an away venue keeps them. */}
-						{venue.access && !venue.isHome ? <span className="block">{t(venue.access, lang)}</span> : null}
+						{venue.access && !venue.isHome ? <span {...venue.access.edit} className="block">{t(venue.access, lang)}</span> : null}
 					</p>
 				) : null}
 				{night.note ? <p className="text-cream/80 text-pretty">{t(night.note, lang)}</p> : null}

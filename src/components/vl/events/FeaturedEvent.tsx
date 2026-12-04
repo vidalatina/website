@@ -1,7 +1,7 @@
 import { ZoomablePhoto } from "@/components/vl/content/PhotoViewer";
 import { strings as cardStrings } from "@/components/vl/home/strings";
 import { card, enlargeChip } from "@/components/vl/home/styles";
-import type { Photo } from "@/data/types";
+import type { EditAttrs, Photo } from "@/data/types";
 import { cn } from "@/lib/utils";
 import { PosterDetails, type PosterDetailsProps } from "./PosterCard";
 
@@ -15,11 +15,14 @@ import { PosterDetails, type PosterDetailsProps } from "./PosterCard";
 export function FeaturedEvent({
 	banner,
 	heading,
+	headingEdit,
 	className,
 	...details
 }: PosterDetailsProps & {
 	/** "Featured event", inside the card, above the banner and the words. */
 	heading: string;
+	/** In edit mode, the heading's dashboard field (`editOf()`). */
+	headingEdit?: EditAttrs;
 	/** A landscape banner. */
 	banner: Photo;
 	className?: string;
@@ -37,7 +40,7 @@ export function FeaturedEvent({
 				{/* On a phone the banner has no free corner (its title, the prices and the two names fill them), so the
 				    "Tap to enlarge" chip sits beside the heading, above the banner. On a desktop it is in the corner. */}
 				<div className="flex items-center justify-between gap-3">
-					<h3 className="font-display text-highlight m-0 text-[clamp(18px,4vw,21px)] leading-[1.4] tracking-[0.06em]">{heading}</h3>
+					<h3 {...headingEdit} className="font-display text-highlight m-0 text-[clamp(18px,4vw,21px)] leading-[1.4] tracking-[0.06em]">{heading}</h3>
 					<span aria-hidden="true" className={cn(enlargeChip, "static flex-none min-[900px]:hidden")}>
 						{cardStrings[details.lang].enlarge}
 					</span>

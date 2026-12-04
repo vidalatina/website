@@ -120,7 +120,7 @@ export function NewsBoard({ lang, posts, texts }: { lang: Lang; posts: BoardPost
 								<div className="bg-muted border-gold mb-[18px] flex flex-wrap items-center justify-between gap-x-3.5 gap-y-2.5 rounded-lg border-[1.5px] border-dashed px-4 py-3">
 									<p className="m-0 font-black">{filterText}</p>
 									{texts.showAll ? (
-										<button type="button" onClick={() => apply(undefined)} className={cn(ghostButton, "min-h-11 px-5 lift-2 text-[14.5px]")}>
+										<button {...texts.edit?.showAll} type="button" onClick={() => apply(undefined)} className={cn(ghostButton, "min-h-11 px-5 lift-2 text-[14.5px]")}>
 											{texts.showAll}
 										</button>
 									) : null}
@@ -135,6 +135,7 @@ export function NewsBoard({ lang, posts, texts }: { lang: Lang; posts: BoardPost
 											post={post}
 											lang={lang}
 											readMore={texts.readMore}
+											readMoreEdit={texts.edit?.readMore}
 											category={post.category ? texts.categoryNames[post.category] : undefined}
 											categoryEdit={post.category ? texts.edit?.[`category:${post.category}`] : undefined}
 										/>
@@ -142,7 +143,7 @@ export function NewsBoard({ lang, posts, texts }: { lang: Lang; posts: BoardPost
 								))}
 							</ul>
 						) : (
-							<p className={card}>{texts.noMatch}</p>
+							<p {...texts.edit?.noMatch} className={card}>{texts.noMatch}</p>
 						)}
 					</div>
 
@@ -245,7 +246,7 @@ export function NewsBoard({ lang, posts, texts }: { lang: Lang; posts: BoardPost
 					</aside>
 				</div>
 			) : (
-				<p className={card}>{texts.empty}</p>
+				<p {...texts.edit?.empty} className={card}>{texts.empty}</p>
 			)}
 		</div>
 	);
@@ -266,12 +267,14 @@ function PostCard({
 	post,
 	lang,
 	readMore,
+	readMoreEdit,
 	category,
 	categoryEdit,
 }: {
 	post: BoardPost;
 	lang: Lang;
 	readMore: string;
+	readMoreEdit?: EditAttrs;
 	category?: string;
 	categoryEdit?: EditAttrs;
 }) {
@@ -322,7 +325,7 @@ function PostCard({
 						lang={lang}
 						className={cn(button, "mt-4 self-end px-6 lift-2.5 text-[14.5px] max-[640px]:self-stretch")}
 					>
-						{readMore}
+						<span {...readMoreEdit}>{readMore}</span>
 						<span className="sr-only">: {post.title}</span>
 					</a>
 				) : null}

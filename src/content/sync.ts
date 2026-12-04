@@ -1,7 +1,8 @@
 import { env } from "cloudflare:workers";
 import { createEditable, getSiteSettings } from "emdash";
-import { applyContent, applySocial, leafAt, registry, type SavedContent, type SavedText, type Tracker } from "@/content/registry";
-import { eachEntry, eachLanguage, sharedOf, translated } from "@/content/translated";
+import { applyContent, applySocial, registry, type SavedContent, type SavedText } from "@/content/registry";
+import { addEvents, createEdits, type Edits, targetIn, withEdits } from "@/content/edits";
+import { byKey, eachEntry, eachLanguage, oneRowEach, sharedOf, translated } from "@/content/translated";
 import { faq, type FaqGroup, type FaqItem } from "@/data/faq";
 import { type CalendarChange, changeKinds, priceGroupNames, type RegularNight, weekdays } from "@/data/schedule";
 import { sizeOf } from "@/data/photos";
@@ -102,20 +103,6 @@ async function rowsOfAll(lists: { collection: string; drafts: boolean }[]): Prom
 	}
 }
 
-/**
- * One row per entry of a list that is the same in both languages (the contact details). A translation
- * added from the Translations panel is only a copy: the Japanese row stands for the entry, or whichever
- * row there is.
- */
-function entries(list: Row[]) {
-	const found = new Map<string, Row>();
-	for (const row of list) {
-		const kept = found.get(row.translationGroup);
-		if (!kept || (kept.locale !== "ja" && row.locale === "ja")) found.set(row.translationGroup, row);
-	}
-	return [...found.values()];
-}
-
 /** A list or rows field read straight from the table is still text. */
 const parsed = (value: unknown): unknown => {
 	if (typeof value !== "string") return value;
@@ -131,15 +118,6 @@ const same = (a: unknown, b: unknown) => JSON.stringify(parsed(a) ?? null) === J
 
 /** A text of an entry in each language: what the entry in that language holds, "" without one. */
 const textsOf = (rows: Partial<Record<Lang, Row>>, field: string): SavedText => ({ ja: textOf(rows.ja?.[field]), en: textOf(rows.en?.[field]) });
-
-/** The entries of a list with one entry per language, by their `key` (prices and photos are picked by it). */
-const byKey = (list: Row[]) =>
-	new Map(
-		translated(list).flatMap((rows) => {
-			const key = textOf((rows.ja ?? rows.en)?.key);
-			return key ? [[key, rows] as const] : [];
-		}),
-	);
 
 const startingFaq = new Map(faq.map((group) => [group.id, group.items]));
 
@@ -164,80 +142,10 @@ function applyFaq(list: Row[], edits?: Edits) {
 	}
 }
 
-/*
- * Edit mode: which entry and field each text on the page comes from.
- *
- * A page puts EmDash's own edit attribute on the element that shows a text, with `editOf()`, as
- * `{...entry.edit.field}` does on a page that renders an entry itself. The texts reach the page from the
- * data modules, not from entries, so `editOf()` finds the field from the text's object: a page's text and a
- * detail by where they live in the modules (`leafAt()`), and a text written anew with the drafts (a row of a
- * list, a price's name or note, a question, an event's text) by the object written, noted here.
- */
-
-/** The entry and the field a text is saved in. */
-interface EditTarget {
-	id: string;
-	field: string;
-}
-type EditTargets = Partial<Record<Lang, EditTarget>>;
-interface Found {
-	collection: string;
-	targets: EditTargets;
-}
-
-interface Edits {
-	/** Notes that `text`, written into the content, is the field of these entries. */
-	add: (collection: string, targets: EditTargets, text: L10n) => void;
-	/** What `applyContent()` calls for the rows of the lists and the prices' names and notes. */
-	tracker: Tracker;
-	/** The entries and field of a text, by its object, or by the object it is kept in and its name. */
-	targetOf: (holder: object, key?: string) => Found | undefined;
-}
-
-const formOf = new Map(registry.forms.flatMap((form) => form.fields.map((leaf) => [leaf.key, form] as const)));
-
-function createEdits(lists: Record<string, Row[]>): Edits {
-	// A text written into the content with the drafts is a new object, so it names its entry by itself.
-	const written = new WeakMap<object, Found>();
-	const add: Edits["add"] = (collection, targets, text) => void written.set(text, { collection, targets });
-	const prices = byKey(lists.prices ?? []);
-	const detailIds = new Map(
-		entries(lists.details ?? []).flatMap((row) => (typeof row.id === "string" && textOf(row.key) ? [[textOf(row.key), row.id] as const] : [])),
-	);
-	/** A page's form has one entry per language, and a text is the same field in both. */
-	const inForm = (key: string, field: string): Found | undefined => {
-		const form = formOf.get(key);
-		if (!form) return undefined;
-		const targets: EditTargets = {};
-		for (const row of lists[form.collection] ?? []) {
-			if ((row.locale === "ja" || row.locale === "en") && typeof row.id === "string") targets[row.locale] = { id: row.id, field };
-		}
-		return { collection: form.collection, targets };
-	};
-	return {
-		add,
-		tracker: (ref, text) => {
-			if (ref.kind === "list") {
-				const found = inForm(ref.leaf.key, ref.leaf.field);
-				if (found) written.set(text, found);
-			} else add("prices", eachEntry(prices.get(ref.leaf.key) ?? {}, ref.part), text);
-		},
-		targetOf: (holder, key) => {
-			if (key === undefined && written.has(holder)) return written.get(holder);
-			const leaf = leafAt(holder, key);
-			if (!leaf) return undefined;
-			if ("field" in leaf) return inForm(leaf.key, leaf.field);
-			// A detail is one entry, shown in both languages.
-			const id = detailIds.get(leaf.key);
-			return { collection: "details", targets: id ? { ja: { id, field: "value" }, en: { id, field: "value" } } : {} };
-		},
-	};
-}
-
 // Only an editor in edit mode needs what follows, so it is worked out when asked for, from the rows of
 // the last sync, not on every sync.
 let lastRows: Record<string, Row[]> = {};
-/** Where the texts in the content come from: set while an editor's page is rendered, with the drafts. */
+/** Where the texts in the content come from (content/edits.ts): set while an editor's page is rendered, with the drafts. */
 let edits: Edits | undefined;
 
 /**
@@ -248,52 +156,25 @@ let edits: Edits | undefined;
  * for the phone number and the email address.
  */
 export function editOf(lang: Lang, text: object | undefined, name?: string): EditAttrs {
-	const found = edits && text ? edits.targetOf(text, name) : undefined;
-	const target = found?.targets[lang];
-	return target ? { ...createEditable(found.collection, target.id)[target.field] } : {};
+	const target = edits && text ? targetIn(edits, lang, text, name) : undefined;
+	return target ? { ...createEditable(target.collection, target.id)[target.field] } : {};
 }
-
-const isText = (value: object): value is L10n =>
-	typeof (value as L10n).ja === "string" && typeof (value as L10n).en === "string" && Object.keys(value).length === 2;
 
 /**
  * What a page hands a component, for an editor in edit mode: a copy of `value` in which every dashboard text
  * (`{ ja, en }`) carries its edit attribute as `edit`, so the component spreads `{...text.edit}` where it
- * shows the text. Outside edit mode, `value` itself. Only plain objects and arrays are copied.
+ * shows the text. Outside edit mode, `value` itself.
  */
 export function shown<T>(lang: Lang, value: T): T {
-	if (!edits) return value;
-	const walk = (item: unknown): unknown => {
-		if (Array.isArray(item)) return item.map(walk);
-		if (!item || typeof item !== "object" || Object.getPrototypeOf(item) !== Object.prototype) return item;
-		const copy = Object.fromEntries(Object.entries(item).map(([key, inner]) => [key, walk(inner)]));
-		if (!isText(item)) return copy;
-		const attrs = editOf(lang, item);
-		return attrs["data-emdash-ref"] ? { ...copy, edit: attrs } : copy;
-	};
-	return walk(value) as T;
+	return edits ? withEdits(value, (text) => editOf(lang, text)) : value;
 }
-
-/** The texts of an event that can be typed over on the page. An event has one entry per language. */
-const eventFields = ["title", "summary", "performer", "organizer", "bring"] as const;
 
 /**
  * In edit mode, notes which entries the texts of the events a page has just loaded come from. Events come
  * through their own loader (`loadEvents()`), not through the content the sync writes, so it calls this itself.
  */
 export function trackEvents(events: VLEvent[]) {
-	if (!edits) return;
-	const ids = getEntryIds("ja").events ?? {};
-	const idsEn = getEntryIds("en").events ?? {};
-	for (const event of events) {
-		for (const field of eventFields) {
-			const value = event[field];
-			if (!value) continue;
-			const ja = ids[event.slug];
-			const en = idsEn[event.slug];
-			edits.add("events", { ...(ja ? { ja: { id: ja, field } } : {}), ...(en ? { en: { id: en, field } } : {}) }, value);
-		}
-	}
+	if (edits) addEvents(edits, events, getEntryIds("ja").events ?? {}, getEntryIds("en").events ?? {});
 }
 
 /** The entries with an edit that is not published yet, in one language: the toolbar offers to publish them. */
@@ -301,7 +182,7 @@ export function getPendingEntries(lang: Lang): { collection: string; id: string 
 	const found = new Map<string, { collection: string; id: string }>();
 	for (const [collection, list] of Object.entries(lastRows)) {
 		// Every list has an entry per language, but the contact details, which are one entry for both.
-		const mine = collection === "details" ? entries(list) : list.filter((row) => row.locale === lang);
+		const mine = collection === "details" ? oneRowEach(list) : list.filter((row) => row.locale === lang);
 		for (const row of mine) {
 			if (row.hasDraft && typeof row.id === "string") found.set(`${collection}/${row.id}`, { collection, id: row.id });
 		}
@@ -572,7 +453,7 @@ async function load(drafts: boolean) {
 			note: textsOf(rows, "note"),
 		};
 	}
-	for (const main of entries(details ?? [])) {
+	for (const main of oneRowEach(details ?? [])) {
 		const key = textOf(main.key);
 		if (key) saved.details[key] = textOf(main.value);
 	}
@@ -708,6 +589,8 @@ export async function syncContent({ drafts = false, restore = false } = {}): Pro
 		return true;
 	} catch (error) {
 		console.warn("Content could not be read from the dashboard; showing what the site already had.", error);
+		// Never the drafts, nor an editor's attributes, left by an editor's page that was cut off.
+		if (published) show(published);
 		return false;
 	}
 }

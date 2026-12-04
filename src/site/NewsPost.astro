@@ -63,7 +63,7 @@ const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 			/>
 			<article class="shell pt-10 pb-2" lang={written}>
 				<p class="m-0 mb-[22px]" lang={lang}>
-					<a href={href("/news", lang)} class={ghostButton}><span aria-hidden="true">←&nbsp;</span>{str.back}</a>
+					<a href={href("/news", lang)} class={ghostButton}><span aria-hidden="true">←&nbsp;</span><span {...editOf(lang, str, "back")}>{str.back}</span></a>
 				</p>
 				{/* Its width comes from its shape (`--ratio`), up to 600px tall and 800px wide (as `sizes` says): sized by the picture itself, it took no room
 				    until the file came in, then pushed the post down. The height limit stays, should the saved size be wrong. */}
@@ -98,7 +98,7 @@ const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 						</p>
 					) : null}
 					{written !== lang ? (
-						<p class="text-muted-foreground mt-2.5 mb-0 text-sm" lang={lang}>
+						<p class="text-muted-foreground mt-2.5 mb-0 text-sm" lang={lang} {...editOf(lang, str, "otherLanguage")}>
 							{str.otherLanguage}
 						</p>
 					) : null}
@@ -107,7 +107,7 @@ const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 					<PortableText value={(post.body ?? []) as never} />
 				</div>
 				<p class="m-0 mt-7" lang={lang}>
-					<a href={href("/news", lang)} class={ghostButton}><span aria-hidden="true">←&nbsp;</span>{str.back}</a>
+					<a href={href("/news", lang)} class={ghostButton}><span aria-hidden="true">←&nbsp;</span><span {...editOf(lang, str, "back")}>{str.back}</span></a>
 				</p>
 			</article>
 		</Site>
