@@ -489,11 +489,11 @@ const inlineLink =
 			<SectionHead lang={lang} id="contact-title" title={str.contactTitle} titleEdit={edit("contactTitle")} />
 			<div class={grid2}>
 				<div class={card}>
-					<h3 class="font-display m-0 mb-1.5 text-xl leading-[1.45]">{shell.visitHeading}</h3>
+					<h3 class="font-display m-0 mb-1.5 text-xl leading-[1.45]" {...edit("visitTitle")}>{str.visitTitle}</h3>
 					<p class="mt-2.5 mb-1.5"><b class="font-wordmark tracking-[0.12em]">VIDA LATINA</b></p>
 					<p class="my-1.5" {...editOf(lang, site.address)}>{site.address[lang]}</p>
 					<p class="my-1.5" {...editOf(lang, site.access)}>{site.access[lang]}</p>
-					<h4 class="mt-4 mb-1 text-base font-bold">{shell.hoursHeading}</h4>
+					<h4 class="mt-4 mb-1 text-base font-bold" {...edit("hoursTitle")}>{str.hoursTitle}</h4>
 					<p class="my-1.5" {...editOf(lang, site.hours)}>{site.hours[lang]}</p>
 					<p class="text-muted-foreground my-1.5 text-[14.5px]" {...edit("studioBody")}>{str.studioBody}</p>
 					<a
@@ -518,7 +518,7 @@ const inlineLink =
 					</a>
 				</div>
 				<div class={card}>
-					<h3 class="font-display m-0 mb-1.5 text-xl leading-[1.45]">{shell.contactHeading}</h3>
+					<h3 class="font-display m-0 mb-1.5 text-xl leading-[1.45]" {...edit("contactCardTitle")}>{str.contactCardTitle}</h3>
 					<p class="mt-2.5 mb-1.5">
 						<span>{evStr.phone}</span>: <a href={site.phoneHref} class={inlineLink} {...contactEdits.phone}>{site.phone}</a>
 					</p>
