@@ -15,7 +15,7 @@
     "deploy": "bun run build && bun run deploy:live",
     "deploy:live": "emdash migrate --wrangler-config wrangler.jsonc --expected-target-fingerprint 5f64959cfd8b0ad0f11568d39a1f4dd48976062937175e849141c771167aca87 && wrangler deploy && bun run fill-store",
     "fill-store": "bun --env-file=.env run fill-store:request",
-    "fill-store:request": "curl --fail-with-body --silent --show-error --max-time 300 --request POST --header \"Authorization: Bearer $FILL_STORE_TOKEN\" https://uhmpbfvkzirk5gikgl3k6g54uu0dbfrl.lambda-url.ap-northeast-3.on.aws/",
+    "fill-store:request": "bun scripts/fill-store.ts",
     "fill-store:cfn": "bun --env-file=.env run fill-store:stack",
     "fill-store:stack": "aws cloudformation deploy --region ap-northeast-3 --stack-name vidalatina-fill-store --template-file aws/fill-store.yaml --capabilities CAPABILITY_IAM --no-fail-on-empty-changeset --parameter-overrides FillToken=$FILL_STORE_TOKEN",
     "typecheck": "astro check",

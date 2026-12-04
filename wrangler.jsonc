@@ -43,6 +43,9 @@
 	// astro.config.mjs), and the adapter then adds no Images binding of its own. EmDash's `/_image` route still
 	// uses it for the dashboard's media thumbnails; without it, they would load the full-size originals.
 	"images": { "binding": "IMAGES" },
+	// The id of the version that runs, answered at /_version (src/worker.ts) so the store fill after a deploy can
+	// wait for it. Not named CF_VERSION_METADATA, which Astro's cache provider would read to tag pages by version.
+	"version_metadata": { "binding": "WORKER_VERSION" },
 	"r2_buckets": [
 		{
 			"binding": "MEDIA",

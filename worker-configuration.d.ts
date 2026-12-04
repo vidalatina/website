@@ -5,6 +5,7 @@ declare namespace Cloudflare {
 	interface Env {
 		MEDIA: R2Bucket;
 		DB: D1Database;
+		WORKER_VERSION: WorkerVersionMetadata;
 	}
 }
 interface Env extends Cloudflare.Env {}

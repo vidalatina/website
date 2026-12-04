@@ -2,8 +2,10 @@ AWSTemplateFormatVersion: '2010-09-09'
 # Deployed with `bun run fill-store:cfn`, in Osaka. Cloudflare's Workers Cache keeps a copy of each page in the data
 # centre that asked for it and one in an upper tier it shares with nearby data centres: Osaka (KIX) and Tokyo (NRT)
 # share one, the United States another. So a request from Japan stores a page for visitors in Japan, through either
-# data centre. `bun run fill-store`, the last step of every deploy, calls this function's address. See "Visitors get
-# stored pages" in AGENTS.md.
+# data centre. `bun run fill-store`, the last step of every deploy, calls this function's address with the version it
+# deployed (`?version=`): Workers Cache keeps a store per Worker version, and a new version takes a few seconds to reach
+# every machine, so the function waits until the site answers that version at /_version before asking for any page.
+# Filled earlier, the pages would go into the old version's store. See "Visitors get stored pages" in AGENTS.md.
 Description: Asks vidalatinajapan.com for every page in its sitemap from AWS Osaka, so Cloudflare stores them there.
 
 Parameters:
@@ -52,8 +54,8 @@ Resources:
       Architectures: [arm64]
       Handler: index.handler
       MemorySize: 256
-      # About 40 pages, four at a time, two requests each: well under a minute.
-      Timeout: 300
+      # Up to three minutes waiting for the new version, then about 40 pages, four at a time, two requests each.
+      Timeout: 600
       Role: !GetAtt Role.Arn
       LoggingConfig:
         LogGroup: !Ref Logs
@@ -66,6 +68,10 @@ Resources:
           const { timingSafeEqual } = require("node:crypto");
 
           const site = process.env.SITE.replace(/\/$/, "");
+
+          /** How many answers in a row must name the new version, and how long to wait for them. */
+          const VERSION_IN_A_ROW = 8;
+          const VERSION_WAIT_MS = 180_000;
 
           /** Whether the request carries the token, compared in constant time. */
           function allowed(headers) {
@@ -83,6 +89,28 @@ Resources:
               cache: answer.headers.get("cf-cache-status") ?? "-",
               centre: answer.headers.get("cf-ray")?.split("-").pop() ?? "?",
             };
+          }
+
+          /**
+           * Waits until the site answers `version` at /_version, from whichever of Osaka and Tokyo Cloudflare picks,
+           * several times in a row. Returns how long that took, or the last answers when it never did.
+           */
+          async function waitForVersion(version) {
+            const started = Date.now();
+            const last = [];
+            let inARow = 0;
+            while (Date.now() - started < VERSION_WAIT_MS) {
+              const answer = await fetch(`${site}/_version`, { signal: AbortSignal.timeout(10_000) }).catch(() => undefined);
+              const running = answer?.ok ? (await answer.text()).trim() : `${answer?.status ?? "no answer"}`;
+              if (answer && !answer.ok) await answer.arrayBuffer();
+              const centre = answer?.headers.get("cf-ray")?.split("-").pop() ?? "?";
+              last.push(`${centre} ${running}`);
+              if (last.length > VERSION_IN_A_ROW) last.shift();
+              inARow = running === version ? inARow + 1 : 0;
+              if (inARow === VERSION_IN_A_ROW) return { ok: true, seconds: Math.round((Date.now() - started) / 1000) };
+              await new Promise((resolve) => setTimeout(resolve, 2000));
+            }
+            return { ok: false, last };
           }
 
           /** Asks for a page, again when the Worker answers 503 because it is busy. */
@@ -114,6 +142,14 @@ Resources:
           exports.handler = async (event) => {
             if (!allowed(event.headers)) return reply(401, { error: "Missing or wrong token." });
 
+            const version = event.queryStringParameters?.version ?? "";
+            if (!/^[0-9a-f-]{36}$/.test(version)) return reply(400, { error: "Give the deployed Worker version as ?version= (bun run fill-store does)." });
+            const live = await waitForVersion(version);
+            if (!live.ok) {
+              return reply(504, { error: `Version ${version} was not answering in Japan after ${VERSION_WAIT_MS / 1000} s; no page was asked for. Run \`bun run fill-store\` again.`, last: live.last });
+            }
+            const waited = live.seconds;
+
             const sitemap = await fetch(`${site}/sitemap.xml`);
             if (!sitemap.ok) return reply(502, { error: `The sitemap answered ${sitemap.status}; no page was asked for.` });
             const pages = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].replace(/&amp;/g, "&"));
@@ -126,7 +162,7 @@ Resources:
             const centres = {};
             for (const found of checks) centres[found.centre] = (centres[found.centre] ?? 0) + 1;
 
-            const result = { pages: pages.length, stored: pages.length - notStored.length, centres, notStored, failed };
+            const result = { version, waited, pages: pages.length, stored: pages.length - notStored.length, centres, notStored, failed };
             console.log(JSON.stringify(result));
             return reply(failed.length ? 502 : 200, result);
           };
