@@ -8,7 +8,8 @@
  * Edit `replaced`, `fields` and `added` below for each change, then run it once per site. They are empty
  * while every site was set up from the wording now in the code.
  */
-import { siteClient } from "./site-client";
+import { registry } from "../src/content/registry";
+import { patiently, siteClient } from "./site-client";
 
 /**
  * Old wording to new wording, in either language, wherever it is saved: a field of a list
@@ -34,22 +35,13 @@ const fields: { collection: string; field: string; from: Record<string, string>;
  */
 const added: { collection: string; field: string; row: Record<string, string> }[] = [];
 
-const collections = ["prices", "faq", "page_home", "page_schedule", "page_lessons", "page_events", "page_rental", "page_about", "page_access", "page_first_time", "page_site"];
+/** Where wording from the code is saved: every page's form, and the lists that start from the code. */
+const collections = [...registry.forms.map((form) => form.collection), "prices", "faq", "regular_nights"];
 
-const origin = new URL(process.argv[2] ?? "").origin;
+const address = process.argv[2];
+if (!address) throw new Error("Give the site's address, such as http://localhost:4321");
+const origin = new URL(address).origin;
 const api = siteClient(origin);
-
-/** The site fails a request now and then (a 503 while the Worker is busy); the same request passes a moment later. */
-async function patiently<T>(run: () => Promise<T>): Promise<T> {
-	for (let attempt = 1; ; attempt++) {
-		try {
-			return await run();
-		} catch (error) {
-			if (attempt >= 10) throw error;
-			await new Promise((resolve) => setTimeout(resolve, Math.min(attempt * 2000, 10_000)));
-		}
-	}
-}
 
 type Row = Record<string, unknown>;
 
@@ -73,9 +65,9 @@ for (const collection of collections) {
 	for (const locale of ["ja", "en"]) {
 		let cursor: string | undefined;
 		do {
-			const page = await patiently(() => api.list(collection, { locale, limit: 100, cursor }));
+			const page = await patiently(`list ${collection}`, () => api.list(collection, { locale, limit: 100, cursor }));
 			for (const listed of page.items) {
-				const item = await patiently(() => api.get(collection, listed.id));
+				const item = await patiently(`read ${collection}/${listed.slug}`, () => api.get(collection, listed.id));
 				const data = item.data as Row;
 				const next: Row = {};
 				for (const [field, value] of Object.entries(data)) {
@@ -94,11 +86,11 @@ for (const collection of collections) {
 				}
 				if (!Object.keys(next).length) continue;
 				// The entry is read again on each try: a save that failed half way has still changed its revision.
-				await patiently(async () => {
+				await patiently(`save ${collection}/${listed.slug}`, async () => {
 					const fresh = await api.get(collection, listed.id);
 					await api.update(collection, listed.id, { data: next, _rev: (fresh as { _rev?: string })._rev });
 				});
-				await patiently(() => api.publish(collection, listed.id));
+				await patiently(`publish ${collection}/${listed.slug}`, () => api.publish(collection, listed.id));
 				changed++;
 				console.log(`updated ${collection}/${listed.slug} (${locale}): ${Object.keys(next).join(", ")}`);
 			}

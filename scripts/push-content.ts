@@ -7,7 +7,10 @@
  *
  * - the names and help texts of our forms and fields follow the code, since editors do not change those; so do
  *   the height of a text box (`options.rows`), whether it has one line or several (`string` or `text`), a field's
- *   widget, the order of a form's fields, and the field each entry is titled by.
+ *   widget, whether it is searched and indexed, the order of a form's fields, and the field each entry is titled by.
+ * - a field the code makes one text per language is made so. One the code makes shared by both languages
+ *   (`translatable: false`) but the site still has per language is only reported: EmDash refuses that change
+ *   in place, since the two entries may already hold different values.
  *
  * Existing entries are never changed, and nothing is deleted. A seed only fills a new database,
  * so run this after adding a form or a text to a site that is already set up:
@@ -21,7 +24,7 @@
  * a run cut off half way through one leaves it short: add the missing entries in the dashboard.
  */
 import { readFileSync } from "node:fs";
-import { siteClient } from "./site-client";
+import { patiently, siteClient } from "./site-client";
 
 const url = process.argv[2];
 if (!url) throw new Error("Give the site's address, such as http://localhost:4321");
@@ -63,23 +66,6 @@ const api = siteClient(origin);
 const request = (method: string, path: string, body?: unknown) =>
 	(api as unknown as { request: (method: string, path: string, body?: unknown) => Promise<unknown> }).request(method, path, body);
 
-/** The site refuses a request now and then (a 503 while the Worker is busy); the same request passes a moment later. */
-async function patiently<T>(what: string, run: () => Promise<T>): Promise<T> {
-	for (let attempt = 1; ; attempt++) {
-		try {
-			return await run();
-		} catch (error) {
-			// A request the site answered with an error can still have gone through: the retry then finds
-			// the thing already there, which is what was wanted.
-			if (attempt > 1 && error instanceof Error && /already exists/i.test(error.message)) return undefined as T;
-			// A refused request will be refused again; only a failing site is worth another try.
-			const refused = error instanceof Error && /invalid|validation|not found|forbidden|unauthor/i.test(error.message);
-			if (refused || attempt >= 10) throw new Error(`${what} failed after ${attempt} tries: ${error instanceof Error ? error.message : error}`);
-			await new Promise((resolve) => setTimeout(resolve, Math.min(attempt * 2000, 10_000)));
-		}
-	}
-}
-
 const unpublished = new Set<string>();
 
 /** The entries a list already holds in one language: slug to id. */
@@ -104,6 +90,8 @@ const ours = seed.collections.map((collection) => collection.slug);
 const have = new Set((await patiently("list forms", () => api.collections())).map((collection) => collection.slug));
 let added = 0;
 const failed: string[] = [];
+/** Fields the code shares between the languages that the site still keeps one value per language for. */
+const unshared: string[] = [];
 
 for (const slug of ours) {
 	const form = seed.collections.find((collection) => collection.slug === slug);
@@ -153,6 +141,15 @@ for (const slug of ours) {
 			if (stable(existing.validation ?? null) !== stable(field.validation ?? null)) change.validation = field.validation ?? null;
 			if (stable(existing.options) !== stable(field.options)) change.options = field.options ?? {};
 			if ((existing.widget ?? null) !== (field.widget ?? null)) change.widget = field.widget ?? null;
+			if (!!existing.searchable !== !!field.searchable) change.searchable = !!field.searchable;
+			if (!!existing.indexed !== !!field.indexed) change.indexed = !!field.indexed;
+			// Shared by both languages, or one value per language. EmDash makes a field per language in place, but
+			// not the other way: that needs the two entries' values made the same first, by hand.
+			const perLanguage = field.translatable !== false;
+			if (existing.translatable !== perLanguage) {
+				if (perLanguage) change.translatable = true;
+				else unshared.push(`${slug}.${field.slug}`);
+			}
 			const texts = ["string", "text"];
 			if (existing.type !== field.type && texts.includes(existing.type) && texts.includes(String(field.type))) change.type = field.type;
 			if (!Object.keys(change).length) continue;
@@ -259,6 +256,12 @@ for (const slug of ours) {
 	}
 }
 
+if (unshared.length) {
+	console.log(
+		`These fields are shared by both languages in the code, but the site keeps a value per language, so EmDash does not copy them on publish:\n  ${unshared.join("\n  ")}\n` +
+			"EmDash will not change that in place. Make the Japanese and English values the same, then delete the field in the dashboard and run this again to add it back shared (its values are lost, so note them first).",
+	);
+}
 if (failed.length) {
 	console.log(`Added ${added} entries. ${failed.length} did not go through; run the script again:\n  ${failed.slice(0, 5).join("\n  ")}`);
 	process.exit(1);
