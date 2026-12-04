@@ -18,9 +18,13 @@
  * `/_version` answers the id of the Worker version that runs, never stored. Workers Cache keeps a store per
  * version, so the store fill after a deploy (aws/fill-store.yaml) waits until Japan answers with the new one;
  * filled earlier, the pages would go into the old version's store.
+ *
+ * Every answer leaves without EmDash's `Server-Timing` header (src/lib/server-timing.ts), so the pages stored
+ * after a deploy carry none; it stays for a signed-in editor's unstored answers, and in `astro dev`.
  */
 import { EmDashWorker } from "@emdash-cms/cloudflare/worker";
 import { withoutTrackingParams, withTrackingParams } from "@/lib/cache-key";
+import { withoutServerTiming } from "@/lib/server-timing";
 
 export { EmDashRoom, EmDashRoomSite, PluginBridge } from "@emdash-cms/cloudflare/worker";
 
@@ -30,6 +34,11 @@ const VERSION_PATH = "/_version";
 
 export default class Site extends EmDashWorker {
 	override async fetch(request: Request): Promise<Response> {
+		const response = await this.serve(request);
+		return import.meta.env.DEV ? response : withoutServerTiming(response, request.headers.get("Cookie"));
+	}
+
+	private async serve(request: Request): Promise<Response> {
 		// Only GET and HEAD are stored; a socket is never stored.
 		if ((request.method !== "GET" && request.method !== "HEAD") || request.headers.has("Upgrade")) {
 			return super.fetch(request);
