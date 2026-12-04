@@ -3,7 +3,6 @@ import type { ContactSubject } from "./types";
 
 const ja = {
 	channels: {
-		heading: "お問い合わせ",
 		instagram: "Instagramでメッセージ",
 		phone: "電話する",
 		email: "メールを送る",
@@ -58,7 +57,6 @@ type Strings = typeof ja;
 
 const en: Strings = {
 	channels: {
-		heading: "Get in touch",
 		instagram: "Message us on Instagram",
 		phone: "Call us",
 		email: "Email us",
