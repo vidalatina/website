@@ -12,7 +12,7 @@ import { getPhoto } from "@/data/photos";
 import { editOf, getCalendarChanges, getRegularNights, shown } from "@/content/sync";
 import { createSchedule } from "@/data/schedule";
 import { site, venues } from "@/data/site";
-import type { Lang, VenueId } from "@/data/types";
+import type { EditAttrs, L10n, Lang, VenueId } from "@/data/types";
 import { s as eventStrings } from "@/components/vl/events/strings";
 import { loadEvents } from "@/lib/events";
 import { dayOfMonth, parseDay, t, keepUntilMidnight, todayInOsaka } from "@/lib/format";
@@ -35,9 +35,12 @@ const list = upcomingEvents(events, today);
 // The next night at each hotel, read from the schedule (which knows the dates the hotels move).
 const ahead = getNights(today, 90);
 const ordinal = (n: number) => (["1st", "2nd", "3rd", "4th", "5th"] as const)[n - 1];
-/** One of the page's own texts (or the home page's) in both languages, with its edit attribute. */
-const both = (key: keyof typeof viewTexts.events.ja) => ({ ja: viewTexts.events.ja[key], en: viewTexts.events.en[key], edit: editOf(lang, viewTexts.events[lang], key) });
-const homeBoth = (key: keyof typeof viewTexts.home.ja) => ({ ja: viewTexts.home.ja[key], en: viewTexts.home.en[key], edit: editOf(lang, viewTexts.home[lang], key) });
+/** One of the page's own texts (or the home page's) in both languages, with its edit attribute in edit mode. */
+const withEdit = (text: L10n, edit: EditAttrs): L10n => (edit["data-emdash-ref"] ? { ...text, edit } : text);
+const both = (key: keyof typeof viewTexts.events.ja) =>
+	withEdit({ ja: viewTexts.events.ja[key], en: viewTexts.events.en[key] }, editOf(lang, viewTexts.events[lang], key));
+const homeBoth = (key: keyof typeof viewTexts.home.ja) =>
+	withEdit({ ja: viewTexts.home.ja[key], en: viewTexts.home.en[key] }, editOf(lang, viewTexts.home[lang], key));
 
 // The next night at each hotel has its card under the hotel nights; the special events are the rest.
 const hotelSlugs = new Set<string>();

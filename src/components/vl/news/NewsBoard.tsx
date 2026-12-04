@@ -120,8 +120,13 @@ export function NewsBoard({ lang, posts, texts }: { lang: Lang; posts: BoardPost
 								<div className="bg-muted border-gold mb-[18px] flex flex-wrap items-center justify-between gap-x-3.5 gap-y-2.5 rounded-lg border-[1.5px] border-dashed px-4 py-3">
 									<p className="m-0 font-black">{filterText}</p>
 									{texts.showAll ? (
-										<button {...texts.edit?.showAll} type="button" onClick={() => apply(undefined)} className={cn(ghostButton, "min-h-11 px-5 lift-2 text-[14.5px]")}>
-											{texts.showAll}
+										<button
+											type="button"
+											// In edit mode a click on the label types over it: clearing the filter would take the button away mid-edit.
+											onClick={() => texts.edit?.showAll?.["data-emdash-ref"] || apply(undefined)}
+											className={cn(ghostButton, "min-h-11 px-5 lift-2 text-[14.5px]")}
+										>
+											<span {...texts.edit?.showAll}>{texts.showAll}</span>
 										</button>
 									) : null}
 								</div>

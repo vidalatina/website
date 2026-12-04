@@ -590,7 +590,11 @@ export async function syncContent({ drafts = false, restore = false } = {}): Pro
 	} catch (error) {
 		console.warn("Content could not be read from the dashboard; showing what the site already had.", error);
 		// Never the drafts, nor an editor's attributes, left by an editor's page that was cut off.
-		if (published) show(published);
+		try {
+			if (published) show(published);
+		} catch {
+			// What failed may have been showing it: the page keeps what it had, as before.
+		}
 		return false;
 	}
 }

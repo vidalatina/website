@@ -182,6 +182,11 @@ describe("withEdits", () => {
 		);
 	});
 
+	test("a text is exactly its two languages: an object with more is copied, not given an attribute", () => {
+		const copied = withEdits({ ja: "あ", en: "a", extra: 1 }, () => ({ "data-emdash-ref": "x" }));
+		expect(copied).toEqual({ ja: "あ", en: "a", extra: 1 });
+	});
+
 	test("leaves what is not a plain object as it is", () => {
 		const day = new Date(0);
 		const map = new Map([["a", { ja: "あ", en: "a" }]]);

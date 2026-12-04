@@ -171,7 +171,8 @@ export function PosterDetails({ event, lang, href, venue, contact, children }: P
 					</a>
 				) : null}
 			</h3>
-			<p {...event.summary.edit} className="my-1.5" data-vl-edit={`events:${event.slug}:summary`}>
+			{/* Typed over in edit mode; without its entry's id, a click opens the event. */}
+			<p {...event.summary.edit} className="my-1.5" data-vl-edit={event.summary.edit ? undefined : `events:${event.slug}:summary`}>
 				{t(event.summary, lang)}
 			</p>
 			{venue && !venue.isHome ? (
