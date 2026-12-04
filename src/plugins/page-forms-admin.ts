@@ -11,10 +11,12 @@
  * - "Add New" is hidden, unless the form has no entry at all.
  *
  * Everything is found by link address, never by wording, so it works in the dashboard's every language.
- * It also shows the forms' "日本語 / English" labels in the dashboard's language (dashboard-language.ts).
+ * It also shows the forms' "日本語 / English" labels in the dashboard's language (dashboard-language.ts), and
+ * in a calendar change's editor hides the fields the chosen kind does not use (change-fields.ts).
  * It leans on EmDash's markup, which is not a public interface: check it after an EmDash update. The rule
  * itself does not depend on it (see page-guard.ts).
  */
+import { fieldsByKind, hiddenChangeFields, isChangeEditor } from "./change-fields";
 import { followDashboardLanguage } from "./dashboard-language";
 import { editedForm, entryToOpen, isNewEntryLink, listedForm, type PageEntry } from "./page-guard";
 
@@ -89,6 +91,20 @@ function hideListLinks() {
 	}
 }
 
+/**
+ * In a calendar change's editor, hides the rows of the fields the chosen kind does not use. The kind is read
+ * from the wording of the "What changes" box (`#field-change`, a select that keeps no value in the page);
+ * each field's row is the `fieldset` around its input (`#field-<slug>`).
+ */
+function showChangeFields() {
+	if (!isChangeEditor(location.pathname)) return;
+	const hidden = hiddenChangeFields(document.getElementById("field-change")?.textContent);
+	for (const field of Object.keys(fieldsByKind)) {
+		const row = document.getElementById(`field-${field}`)?.closest("fieldset");
+		if (row && hidden.includes(field) !== row.hasAttribute(hide)) row.toggleAttribute(hide, hidden.includes(field));
+	}
+}
+
 let lastPath = "";
 
 function onChange() {
@@ -100,6 +116,7 @@ function onChange() {
 		void openEntry();
 	}
 	hideListLinks();
+	showChangeFields();
 }
 
 if (typeof document !== "undefined") {
@@ -119,7 +136,7 @@ if (typeof document !== "undefined") {
 			onChange();
 		});
 	};
-	new MutationObserver(queue).observe(document.documentElement, { childList: true, subtree: true });
+	new MutationObserver(queue).observe(document.documentElement, { childList: true, characterData: true, subtree: true });
 	addEventListener("popstate", queue);
 }
 
