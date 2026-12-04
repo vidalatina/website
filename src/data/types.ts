@@ -96,3 +96,8 @@ export interface VLEvent {
 	publishedAt?: string;
 	photoId?: string;
 }
+
+/** EmDash's edit attribute for one text, in edit mode only (`editOf()` in content/sync.ts): spread it on the element showing the text. */
+export interface EditAttrs {
+	"data-emdash-ref"?: string;
+}

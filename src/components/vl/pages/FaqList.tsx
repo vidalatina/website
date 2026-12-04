@@ -1,13 +1,15 @@
 import { paragraphs } from "@/components/vl/content/strings";
 import { card } from "@/components/vl/home/styles";
-import type { Lang } from "@/data/types";
+import type { EditAttrs, Lang } from "@/data/types";
 import { cn } from "@/lib/utils";
 
 export interface FaqListGroup {
 	id: string;
 	/** Shown as an h3 above the group's card; leave out when the section heading says it already. */
 	title?: string;
-	items: { id: string; question: string; answer: string }[];
+	titleEdit?: EditAttrs;
+	/** `questionEdit`, `answerEdit`: in edit mode, the question's dashboard field (`editOf()`). */
+	items: { id: string; question: string; answer: string; questionEdit?: EditAttrs; answerEdit?: EditAttrs }[];
 }
 
 /**
@@ -20,14 +22,14 @@ export function FaqList({ lang, groups, className }: { lang: Lang; groups: FaqLi
 			{groups.map((group) => (
 				<div key={group.id} className={card}>
 					{group.title ? (
-						<h3 className="font-display text-wine dark:text-gold-soft m-0 mb-1.5 text-xl leading-[1.45]">{group.title}</h3>
+						<h3 {...group.titleEdit} className="font-display text-wine dark:text-gold-soft m-0 mb-1.5 text-xl leading-[1.45]">{group.title}</h3>
 					) : null}
 					<ul className="m-0 list-none p-0">
 						{group.items.map((item) => (
 							<li key={item.id} className="border-border border-t border-dashed first:border-t-0">
 								<details className="group">
 									<summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-2.5 font-bold outline-none focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
-										<span>{item.question}</span>
+										<span {...item.questionEdit}>{item.question}</span>
 										<svg
 											viewBox="0 0 24 24"
 											aria-hidden="true"
@@ -40,8 +42,9 @@ export function FaqList({ lang, groups, className }: { lang: Lang; groups: FaqLi
 										</svg>
 									</summary>
 									<div className="hidden pb-3 group-open:block">
-										{paragraphs(item.answer).map((p) => (
-											<p key={p} className="m-0 mt-1.5 first:mt-0">
+										{paragraphs(item.answer).map((p, _, all) => (
+											// An answer of one paragraph can be typed over; a longer one is several elements.
+											<p key={p} {...(all.length === 1 ? item.answerEdit : {})} className="m-0 mt-1.5 first:mt-0">
 												{p}
 											</p>
 										))}

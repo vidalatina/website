@@ -142,6 +142,10 @@ document.addEventListener(
 			try {
 				var ref = JSON.parse(el.getAttribute("data-emdash-ref") || "{}");
 				if (ref.collection && ref.id) shown.add(ref.collection + "/" + ref.id);
+				// A text given its attribute by the page (`editOf()`), emptied: the same placeholder as above.
+				if (ref.field && !el.hidden && el.tagName !== "IMG" && !el.querySelector("img") && !tidy(el.textContent || "")) {
+					el.setAttribute("data-vl-empty", document.documentElement.lang === "en" ? "Empty: click to write" : "空欄:クリックして入力");
+				}
 			} catch (e) {}
 		});
 		offerPublish();

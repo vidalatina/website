@@ -256,6 +256,19 @@ const pricePages: [RegExp, Page][] = [
 const asPage = (name: string, map: Record<string, Page>): Page =>
 	map[name] ?? (pages.includes(name as Page) ? (name as Page) : "site");
 
+/**
+ * Where each page text lives in the data modules: the `{ ja, en }` object of a text in `copy` and the others,
+ * or the language's table and the name, for a text of `viewTexts`. Edit mode finds a text's field from it
+ * (`editOf()` in sync.ts).
+ */
+const leaves = new WeakMap<object, TextLeaf | Map<string, TextLeaf>>();
+
+/** The page text kept in `holder`, or in `holder[key]` for a table of `viewTexts`. */
+export function textLeafAt(holder: object, key?: string): TextLeaf | undefined {
+	const found = leaves.get(holder);
+	return found instanceof Map ? (key === undefined ? undefined : found.get(key)) : key === undefined ? found : undefined;
+}
+
 function build(): Registry {
 	const texts: TextLeaf[] = [];
 	const lists: ListLeaf[] = [];
@@ -283,7 +296,7 @@ function build(): Registry {
 		if (/^prices\.groupPrices\.[^.]+\.times$/.test(path.join("."))) return;
 		// Texts the data needs but no page shows: a field for one would change nothing.
 		if (unshown.has(path.join("."))) return;
-		texts.push(
+		const count = texts.push(
 			place_({
 				field: "",
 				label: { ja: "", en: "" },
@@ -297,6 +310,7 @@ function build(): Registry {
 				},
 			}),
 		);
+		leaves.set(target, texts[count - 1]);
 	};
 
 	/** An item of a list that can be shown as one row: texts and plain values, nothing nested, no id other code relies on. */
@@ -446,7 +460,7 @@ function build(): Registry {
 			const en = table.en[name];
 			// A text that is empty in one language on purpose (a unit, say) is not offered for editing.
 			if (typeof ja !== "string" || typeof en !== "string" || !ja || !en) continue;
-			texts.push(
+			const count = texts.push(
 				place_({
 					field: "",
 					label: { ja: "", en: "" },
@@ -460,6 +474,12 @@ function build(): Registry {
 					},
 				}),
 			);
+			for (const lang of ["ja", "en"] as const) {
+				const names = leaves.get(table[lang]);
+				const byName = names instanceof Map ? names : new Map<string, TextLeaf>();
+				byName.set(name, texts[count - 1]);
+				leaves.set(table[lang], byName);
+			}
 		}
 	}
 

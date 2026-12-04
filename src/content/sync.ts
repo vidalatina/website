@@ -1,12 +1,12 @@
 import { env } from "cloudflare:workers";
-import { getSiteSettings } from "emdash";
+import { createEditable, getSiteSettings } from "emdash";
 import { markOf } from "@/content/marks";
-import { applyContent, applySocial, type Marker, registry, type SavedContent, type SavedText } from "@/content/registry";
+import { applyContent, applySocial, type Marker, registry, type SavedContent, type SavedText, textLeafAt } from "@/content/registry";
 import { eachEntry, eachLanguage, sharedOf, translated } from "@/content/translated";
 import { faq, type FaqGroup, type FaqItem } from "@/data/faq";
 import { type CalendarChange, changeKinds, priceGroupNames, type RegularNight, weekdays } from "@/data/schedule";
 import { sizeOf } from "@/data/photos";
-import type { L10n, Lang, Photo, VLEvent } from "@/data/types";
+import type { EditAttrs, L10n, Lang, Photo, VLEvent } from "@/data/types";
 import { bookings, clock, danceStyles, imageSrc, oneOf, toSlots, venues } from "@/lib/event-records";
 import { osakaDay, textOf } from "@/lib/format";
 import { syncedLists } from "@/site/routes";
@@ -196,16 +196,22 @@ interface Marks {
 	/** The marker `applyContent()` calls for the pages' texts, list rows, prices and details. */
 	marker: Marker;
 	defs: (lang: Lang) => (MarkDef | null)[];
+	/** The entry and field of a text: a row of a list, a question, an event's text, or a page text by where it lives. */
+	targetOf: (holder: object, key?: string) => { collection: string; targets: MarkTargets } | undefined;
 }
 
 const formOf = new Map(registry.forms.flatMap((form) => form.fields.map((leaf) => [leaf.key, form] as const)));
 
 function createMarks(lists: Record<string, Row[]>): Marks {
 	const listed: { collection: string; targets: MarkTargets; text: L10n }[] = [];
+	// A text written into the content here is a new object, so it names its entry by itself.
+	const written = new WeakMap<object, { collection: string; targets: MarkTargets }>();
 	const add: Marks["add"] = (collection, targets, text) => {
 		const mark = markOf(listed.length);
 		listed.push({ collection, targets, text });
-		return { ja: text.ja + mark, en: text.en + mark };
+		const marked = { ja: text.ja + mark, en: text.en + mark };
+		written.set(marked, { collection, targets });
+		return marked;
 	};
 	const prices = byKey(lists.prices ?? []);
 	const detailIds = new Map(
@@ -224,6 +230,12 @@ function createMarks(lists: Record<string, Row[]>): Marks {
 	return {
 		reset: () => void listed.splice(0),
 		add,
+		targetOf: (holder, key) => {
+			if (key === undefined && written.has(holder)) return written.get(holder);
+			const leaf = textLeafAt(holder, key);
+			const found = leaf && inForm(leaf.key, leaf.field);
+			return found && { collection: found[0], targets: found[1] };
+		},
 		marker: (ref, value) => {
 			if (ref.kind === "text" || ref.kind === "list") {
 				const found = inForm(ref.leaf.key, ref.leaf.field);
@@ -250,6 +262,18 @@ let marks: Marks | undefined;
 
 /** What each mark on the page stands for, in one language. Empty outside edit mode. */
 export const getMarkDefs = (lang: Lang) => marks?.defs(lang) ?? [];
+
+/**
+ * EmDash's edit attribute for a text, for an editor in edit mode, and nothing otherwise: what
+ * `{...entry.edit.field}` gives a page that renders an entry itself. Spread it on the element that shows the
+ * text, whole and alone. `holder` is the text's `{ ja, en }`, or a language's table of `viewTexts` with the
+ * text's name as `key`.
+ */
+export function editOf(lang: Lang, holder: object | undefined, key?: string): EditAttrs {
+	const found = marks && holder ? marks.targetOf(holder, key) : undefined;
+	const target = found?.targets[lang];
+	return target ? { ...createEditable(found.collection, target.id)[target.field] } : {};
+}
 
 /** The texts of an event that can be typed over on the page. An event has one entry per language. */
 const eventFields = ["title", "summary", "performer", "organizer", "bring"] as const;

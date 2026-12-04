@@ -1,4 +1,5 @@
 ---
+import { editOf } from "@/content/sync";
 import { questionData } from "@/lib/structured-data";
 import { viewTexts } from "@/data/view-texts";
 import { ZoomablePhoto } from "@/components/vl/content/PhotoViewer";
@@ -29,15 +30,26 @@ const groups = faq
 	.map((g) => ({
 		id: g.id,
 		title: t(g.title, lang),
-		items: g.items.map((item) => ({ id: item.id, question: t(item.question, lang), answer: t(item.answer, lang) })),
+		titleEdit: editOf(lang, g.title),
+		items: g.items.map((item) => ({
+			id: item.id,
+			question: t(item.question, lang),
+			answer: t(item.answer, lang),
+			questionEdit: editOf(lang, item.question),
+			answerEdit: editOf(lang, item.answer),
+		})),
 	}));
 
 const practical = [c.wear, c.languages, c.paying].map((block) => ({
 	title: t(block.title, lang),
 	body: t(block.body, lang),
+	titleEdit: editOf(lang, block.title),
+	bodyEdit: editOf(lang, block.body),
 }));
 
 const str = viewTexts.firstTime[lang];
+/** The edit attribute of one of the page's own texts (`viewTexts`). */
+const edit = (name: keyof typeof str) => editOf(lang, str, name);
 const mapText = contentStrings[lang];
 const photo = getPhoto("lesson-mio-teaching");
 const directions = copy.access.directions;
@@ -64,6 +76,8 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 		lang={lang}
 		title={t(c.headline, lang)}
 		lead={t(c.lead, lang)}
+		titleEdit={editOf(lang, c.headline)}
+		leadEdit={editOf(lang, c.lead)}
 		crumbs={[{ label: t(c.headline, lang) }]}
 		accounts={accounts}
 	/>
@@ -73,8 +87,8 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 		<div class="shell">
 			<div class="grid items-center gap-[22px] min-[820px]:grid-cols-[1.05fr_0.95fr]">
 				<div>
-					<SectionHead lang={lang} id="evening-title" title={t(c.evening.title, lang)} />
-					<p class="m-0">{str.eveningLead}</p>
+					<SectionHead lang={lang} id="evening-title" title={t(c.evening.title, lang)} titleEdit={editOf(lang, c.evening.title)} />
+					<p class="m-0" {...edit("eveningLead")}>{str.eveningLead}</p>
 				</div>
 				{/* The frame is 4:3 inside its border itself, before the picture inside it is read (see the party night on
 				    Home.astro); `box-content`, so its width leaves room for the border. */}
@@ -95,8 +109,8 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 					c.evening.steps.map((step) => (
 						<li class={card}>
 							<time class:list={[dateBadge, "tabular-nums"]}>{step.time}</time>
-							<h3 class={h3}>{t(step.title, lang)}</h3>
-							<p class="m-0">{t(step.body, lang)}</p>
+							<h3 class={h3} {...editOf(lang, step.title)}>{t(step.title, lang)}</h3>
+							<p class="m-0" {...editOf(lang, step.body)}>{t(step.body, lang)}</p>
 						</li>
 					))
 				}
@@ -106,13 +120,13 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 
 	<section aria-labelledby="practical-title" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="practical-title" title={str.practicalTitle} />
+			<SectionHead lang={lang} id="practical-title" title={str.practicalTitle} titleEdit={edit("practicalTitle")} />
 			<div class={grid3}>
 				{
 					practical.map((block) => (
 						<article class={card}>
-							<h3 class:list={[h3, "text-wine dark:text-gold-soft"]}>{block.title}</h3>
-							<p class="m-0">{block.body}</p>
+							<h3 class:list={[h3, "text-wine dark:text-gold-soft"]} {...block.titleEdit}>{block.title}</h3>
+							<p class="m-0" {...block.bodyEdit}>{block.body}</p>
 						</article>
 					))
 				}
@@ -122,7 +136,7 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 
 	<section id="faq" aria-labelledby="faq-title" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="faq-title" title={str.faqTitle} />
+			<SectionHead lang={lang} id="faq-title" title={str.faqTitle} titleEdit={edit("faqTitle")} />
 			<FaqList lang={lang} groups={groups} />
 		</div>
 	</section>
@@ -130,13 +144,13 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 	<!-- How to get there: the address and the walk from the station, beside the map. -->
 	<section aria-labelledby="access-title" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="access-title" title={t(directions.title, lang)} />
+			<SectionHead lang={lang} id="access-title" title={t(directions.title, lang)} titleEdit={editOf(lang, directions.title)} />
 			<div class="grid gap-[18px] min-[720px]:grid-cols-2">
 				<div class={card}>
 					<h3 class="sr-only">{mapText.address}</h3>
 					<p class="mt-0 mb-1.5"><b class="font-wordmark tracking-[0.12em]">VIDA LATINA</b></p>
-					<address class="my-1.5 not-italic">{t(site.address, lang)}</address>
-					<p class="my-1.5">{t(site.access, lang)}</p>
+					<address class="my-1.5 not-italic" {...editOf(lang, site.address)}>{t(site.address, lang)}</address>
+					<p class="my-1.5" {...editOf(lang, site.access)}>{t(site.access, lang)}</p>
 					<h3 class="mt-4 mb-1 text-base font-bold">{mapText.directions}</h3>
 					<ol class="m-0 list-none p-0">
 						{
@@ -145,7 +159,7 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 									<span aria-hidden="true" class="text-highlight font-black tabular-nums">
 										{i + 1}
 									</span>
-									<span>{t(step, lang)}</span>
+									<span {...editOf(lang, step)}>{t(step, lang)}</span>
 								</li>
 							))
 						}
@@ -170,11 +184,11 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 	<section aria-labelledby="cta-title" class={section}>
 		<div class="shell">
 			<div class="bg-muted border-gold rounded-lg border-[1.5px] border-dashed p-5 sm:p-6">
-				<h2 id="cta-title" class="font-display m-0 text-[21px] leading-[1.45]">{str.ctaTitle}</h2>
-				<p class="mt-1 mb-0">{str.ctaBody}</p>
+				<h2 id="cta-title" class="font-display m-0 text-[21px] leading-[1.45]" {...edit("ctaTitle")}>{str.ctaTitle}</h2>
+				<p class="mt-1 mb-0" {...edit("ctaBody")}>{str.ctaBody}</p>
 				<div class="mt-4 flex flex-wrap gap-3">
-					{str.ctaPrimary && <a href={h("/schedule")} class={button}>{str.ctaPrimary}</a>}
-					{str.ctaSecondary && <a href={site.instagram.dmUrl} rel="noopener" class={ghostButton}>{str.ctaSecondary}</a>}
+					{str.ctaPrimary && <a href={h("/schedule")} class={button} {...edit("ctaPrimary")}>{str.ctaPrimary}</a>}
+					{str.ctaSecondary && <a href={site.instagram.dmUrl} rel="noopener" class={ghostButton} {...edit("ctaSecondary")}>{str.ctaSecondary}</a>}
 				</div>
 			</div>
 		</div>
