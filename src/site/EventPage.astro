@@ -75,6 +75,7 @@ const accounts = {
 					client:load
 					event={shown(lang, event)}
 					lang={lang}
+					texts={shown(lang, copy.events.event)}
 					venue={shown(lang, venues[event.venue])}
 					photo={photo}
 					backHref={href("/events", lang)}

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { render } from "vitest-browser-react";
+import { copy } from "@/data/copy";
 import { featuredBanners, splitFeatured, startingEvents, upcomingEvents } from "@/data/events";
 import { getPhoto } from "@/data/photos";
 import { venues as siteVenues } from "@/data/site";
@@ -66,7 +67,7 @@ async function screenshots(name: string, ui: (lang: Lang) => React.ReactNode) {
 
 describe("TicketPanel", () => {
 	test("with no payment link, offers one reserve-by-message action plus email and phone", async () => {
-		const screen = await render(<TicketPanel event={palatchi} lang="en" contact={contact} />);
+		const screen = await render(<TicketPanel texts={copy.events.event} event={palatchi} lang="en" contact={contact} />);
 		const reserve = screen.getByRole("link", { name: "Reserve by Instagram message" });
 		await expect.element(reserve).toHaveAttribute("href", "https://ig.me/m/vidalatinajapan");
 		await expect
@@ -83,7 +84,7 @@ describe("TicketPanel", () => {
 	});
 
 	test("a tier with a payment link gets its own Buy ticket link", async () => {
-		const screen = await render(<TicketPanel event={palatchiOnSale} lang="en" contact={contact} />);
+		const screen = await render(<TicketPanel texts={copy.events.event} event={palatchiOnSale} lang="en" contact={contact} />);
 		const buy = screen.getByRole("link", { name: "Buy ticket (Booked in advance)" });
 		await expect.element(buy).toHaveAttribute("href", "https://pay.example.com/palatchi");
 		expect(screen.getByRole("link", { name: /Buy ticket/ }).elements()).toHaveLength(1);
@@ -92,14 +93,14 @@ describe("TicketPanel", () => {
 	});
 
 	test("a sold-out tier shows Sold out as a disabled button", async () => {
-		const screen = await render(<TicketPanel event={wNight} lang="ja" contact={contact} />);
+		const screen = await render(<TicketPanel texts={copy.events.event} event={wNight} lang="ja" contact={contact} />);
 		const soldOut = screen.getByRole("button", { name: "完売 (ソファ席)" });
 		await expect.element(soldOut).toBeDisabled();
 		await expect.element(screen.getByRole("link", { name: "チケットを購入 (一般)" })).toBeVisible();
 	});
 
 	test("shows capacity and the booking rule in words", async () => {
-		const screen = await render(<TicketPanel event={ikigai} lang="ja" contact={contact} />);
+		const screen = await render(<TicketPanel texts={copy.events.event} event={ikigai} lang="ja" contact={contact} />);
 		await expect.element(screen.getByText("定員20名")).toBeVisible();
 		await expect.element(screen.getByText(/ご予約が必要です/)).toBeVisible();
 		await expect.element(screen.getByRole("link", { name: "Instagramのメッセージで予約" })).toBeVisible();
@@ -109,9 +110,9 @@ describe("TicketPanel", () => {
 	test("screenshots", async () => {
 		await screenshots("ticket-panel", (lang) => (
 			<div className="grid max-w-5xl items-start gap-6 md:grid-cols-3">
-				<TicketPanel event={ikigai} lang={lang} contact={contact} />
-				<TicketPanel event={palatchiOnSale} lang={lang} contact={contact} />
-				<TicketPanel event={wNight} lang={lang} contact={contact} />
+				<TicketPanel texts={copy.events.event} event={ikigai} lang={lang} contact={contact} />
+				<TicketPanel texts={copy.events.event} event={palatchiOnSale} lang={lang} contact={contact} />
+				<TicketPanel texts={copy.events.event} event={wNight} lang={lang} contact={contact} />
 			</div>
 		));
 	});
@@ -120,7 +121,7 @@ describe("TicketPanel", () => {
 describe("EventDetail", () => {
 	test("renders the date, the story, the running order and the venue", async () => {
 		const screen = await render(
-			<EventDetail
+			<EventDetail texts={copy.events.event}
 				event={palatchi}
 				lang="en"
 				venue={studio}
@@ -144,7 +145,7 @@ describe("EventDetail", () => {
 	test("on phones the ticket panel follows the summary", async () => {
 		await page.viewport(390, 844);
 		const screen = await render(
-			<EventDetail event={ikigai} lang="ja" venue={studio} backHref="/events" contact={contact} />,
+			<EventDetail texts={copy.events.event} event={ikigai} lang="ja" venue={studio} backHref="/events" contact={contact} />,
 		);
 		const summary = screen.getByText(/^VIDA LATINA Dancersによる、客席20名様まで/).element();
 		const panel = screen.getByRole("heading", { name: "チケット" }).element();
@@ -158,7 +159,7 @@ describe("EventDetail", () => {
 	test("screenshots", async () => {
 		await screenshots("event-detail", (lang) => (
 			<div className="shell py-6">
-				<EventDetail
+				<EventDetail texts={copy.events.event}
 					event={palatchi}
 					lang={lang}
 					venue={studio}
@@ -170,7 +171,7 @@ describe("EventDetail", () => {
 		));
 		await screenshots("event-detail-ikigai", (lang) => (
 			<div className="shell py-6">
-				<EventDetail event={ikigai} lang={lang} venue={studio} backHref="#" contact={contact} />
+				<EventDetail texts={copy.events.event} event={ikigai} lang={lang} venue={studio} backHref="#" contact={contact} />
 			</div>
 		));
 	});

@@ -129,6 +129,9 @@ export const viewTexts = {
 			firstPoints: "パートナー不要 ・ 経験不要",
 			firstLink: "はじめての方へのご案内",
 			contactTitle: "アクセス・お問い合わせ",
+			visitTitle: "所在地",
+			hoursTitle: "営業日",
+			contactCardTitle: "お問い合わせ",
 		},
 		en: {
 			messageUs: "Message us on Instagram",
@@ -156,6 +159,9 @@ export const viewTexts = {
 			firstPoints: "No partner needed · No experience needed",
 			firstLink: "Before your first visit",
 			contactTitle: "Contact & Access",
+			visitTitle: "Find us",
+			hoursTitle: "Open",
+			contactCardTitle: "Get in touch",
 		},
 	},
 	lessons: {

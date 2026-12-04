@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
+import { copy } from "@/data/copy";
 import { SiteHeader } from "./SiteHeader";
 
 const shots = "../../../../.screenshots/shell";
@@ -16,7 +17,7 @@ afterEach(async () => {
 function Page({ lang, path, alt }: { lang: "ja" | "en"; path: string; alt: string }) {
 	return (
 		<div lang={lang}>
-			<SiteHeader lang={lang} currentPath={path} altHref={alt} />
+			<SiteHeader tagline={copy.shared.header.tagline} lang={lang} currentPath={path} altHref={alt} />
 			<div className="shell py-16">
 				<p className="font-display text-5xl">11.27 Fri</p>
 				<p className="text-muted-foreground mt-4 max-w-prose">

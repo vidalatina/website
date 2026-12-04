@@ -151,6 +151,9 @@ const whole: Record<string, Words> = {
 	"views.home.studioBody": w("スタジオの紹介文", "Studio: description"),
 	"views.home.wOsakaBody": w("W大阪の紹介文", "W Osaka: description"),
 	"views.home.moxyBody": w("モクシーの紹介文", "Moxy: description"),
+	"views.home.visitTitle": w("アクセス・お問い合わせの所在地の見出し", "Contact & Access: address heading"),
+	"views.home.hoursTitle": w("アクセス・お問い合わせの営業日の見出し", "Contact & Access: opening days heading"),
+	"views.home.contactCardTitle": w("アクセス・お問い合わせの連絡先の見出し", "Contact & Access: contact heading"),
 
 	// Schedule.
 	"prices.groupPrices.w-osaka.day": w("W大阪の日程", "W Osaka: when"),
@@ -172,9 +175,25 @@ const whole: Record<string, Words> = {
 	"views.lessons.caption": w("料金表の名前(読み上げ用)", "Prices: table name, read aloud"),
 	"views.lessons.hotelNote": w("ホテルの夜の料金の補足", "Hotel night prices: note"),
 	"views.lessons.hotelCaption": w("ホテルの夜の料金表の名前(読み上げ用)", "Hotel night prices: table name, read aloud"),
+	"copy.lessons.private.perPersonHour": w("プライベートレッスンの料金表の見出し", "Private lessons: price table heading"),
+	"copy.lessons.private.packsTitle": w("プライベートレッスンの回数券の見出し", "Private lessons: lesson packs heading"),
+	"copy.lessons.private.stylesTitle": w("プライベートレッスンのダンスの見出し", "Private lessons: dance styles heading"),
+	"copy.lessons.private.reasonsTitle": w("プライベートレッスンをおすすめする方の見出し", "Private lessons: who they suit, heading"),
 
 	// Events.
 	"views.events.hotelClosed": w("ホテルの夜のスタジオ休業のお知らせ", "Hotel nights: studio closed"),
+	"copy.events.event.tickets": w("イベントのページ: チケットの見出し", "Event page: tickets heading"),
+	"copy.events.event.booking.required": w("イベントのページ: 予約が必要なときの文", "Event page: booking required"),
+	"copy.events.event.booking.recommended": w("イベントのページ: 予約をおすすめするときの文", "Event page: booking recommended"),
+	"copy.events.event.booking.walk-in": w("イベントのページ: 予約が不要なときの文", "Event page: no booking needed"),
+	"copy.events.event.payAtDoor": w("イベントのページ: 当日払いの案内", "Event page: paying at the door"),
+	"copy.events.event.orContact": w("イベントのページ: Instagram以外の連絡先の案内", "Event page: if you are not on Instagram"),
+	"copy.events.event.questions": w("イベントのページ: 質問の受付の案内(オンライン販売)", "Event page: questions (sold online)"),
+	"copy.events.event.programme": w("イベントのページ: タイムテーブルの見出し", "Event page: running order heading"),
+	"copy.events.event.bring": w("イベントのページ: 持ち物の見出し", "Event page: what to bring heading"),
+	"copy.events.event.performer": w("イベントのページ: 出演の見出し", "Event page: performers heading"),
+	"copy.events.event.organizer": w("イベントのページ: 主催の見出し", "Event page: organiser heading"),
+	"copy.events.event.awayFromStudio": w("イベントのページ: スタジオ以外の会場の案内", "Event page: not at the studio"),
 
 	// Venue Hire.
 	"copy.hire.facilitiesNote": w("設備の補足", "Equipment: note"),
@@ -202,6 +221,9 @@ const whole: Record<string, Words> = {
 	"site.access": w("駅からの道順", "From the station"),
 	"views.access.closed": w("定休日の表示", "Closed-day label"),
 	"views.access.fridayNote": w("金曜日の補足", "Fridays: note"),
+	"copy.access.channels.instagramNote": w("お問い合わせのInstagramの補足", "Contact: Instagram note"),
+	"copy.access.channels.phoneNote": w("お問い合わせの電話の補足", "Contact: phone note"),
+	"copy.access.channels.emailNote": w("お問い合わせのメールの補足", "Contact: email note"),
 
 	// Shared texts.
 	"site.tagline": w("キャッチコピー(タブ・検索結果)", "Tagline (browser tab, search results)"),
@@ -233,6 +255,18 @@ const whole: Record<string, Words> = {
 	"views.news.showingMonth": w("ブログの月別の見出し", "Blog: heading for one month"),
 	"views.news.showingSearch": w("ブログの検索結果の見出し", "Blog: heading for search results"),
 	"views.news.noMatch": w("ブログの該当なしの文", "Blog: no results"),
+	"copy.shared.header.tagline": w("ヘッダーの店名の下の一行", "Header: line under the name"),
+	"copy.shared.nights.closedTonight": w("スケジュール: 今夜が休みの見出し", "Schedule: closed tonight"),
+	"copy.shared.nights.closedOnDay": w("スケジュール: 休みの日の見出し", "Schedule: closed day"),
+	"copy.shared.nights.privateTonight": w("スケジュール: 今夜が貸切の見出し", "Schedule: private event tonight"),
+	"copy.shared.nights.privateOnDay": w("スケジュール: 貸切の日の見出し", "Schedule: private event day"),
+	"copy.shared.nights.privateNote": w("スケジュール: 貸切の日の補足", "Schedule: private event note"),
+	"copy.shared.nights.closedNote": w("スケジュール: 今夜の欄の休みの補足", "Schedule: closed, in the Tonight view"),
+	"copy.shared.nights.booking.walk-in": w("スケジュール: 予約不要の夜", "Schedule: no booking needed"),
+	"copy.shared.nights.booking.recommended": w("スケジュール: 予約をおすすめする夜", "Schedule: booking recommended"),
+	"copy.shared.nights.booking.required": w("スケジュール: 予約が必要な夜", "Schedule: booking required"),
+	"copy.shared.nights.chooseDay": w("スケジュール: 月間カレンダーの日付の案内", "Schedule: month calendar, choose a day"),
+	"copy.shared.events.empty": w("イベントがないときの文(ホーム・イベント)", "No events announced (Home, Events)"),
 };
 
 /** The kinds a view text's name can end in, longest first: "eventsTitle" is the section "events" and the kind "title". */

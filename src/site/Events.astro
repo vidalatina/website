@@ -13,7 +13,6 @@ import { contactEdit, editOf, getCalendarChanges, getRegularNights, shown } from
 import { createSchedule } from "@/data/schedule";
 import { site, venues } from "@/data/site";
 import type { EditAttrs, L10n, Lang, VenueId } from "@/data/types";
-import { s as eventStrings } from "@/components/vl/events/strings";
 import { loadEvents } from "@/lib/events";
 import { dayOfMonth, parseDay, t, keepUntilMidnight, todayInOsaka } from "@/lib/format";
 import Site from "@/layouts/Site.astro";
@@ -96,7 +95,6 @@ const hotelItems = shown(lang, [
 const { featured, rest: special } = splitFeatured(list.filter((event) => !hotelSlugs.has(event.slug)));
 
 const str = viewTexts.events[lang];
-const evStr = eventStrings(lang);
 const title = t(copy.events.title, lang);
 const contact = {
 	instagramHandle: site.instagram.handle,
@@ -165,7 +163,7 @@ const section = "pt-10 pb-2";
 						))}
 					</ul>
 				) : featured ? null : (
-					<p class={card}>{evStr.emptyList}</p>
+					<p class={card} {...editOf(lang, copy.shared.events.empty)}>{t(copy.shared.events.empty, lang)}</p>
 				)
 			}
 		</div>

@@ -7,11 +7,12 @@ import { cn } from "@/lib/utils";
 import { findVenue, isHotelNight } from "./helpers";
 import { NightDetail } from "./NightDetail";
 import { card } from "@/components/vl/home/styles";
-import { strings } from "./strings";
+import { type NightTexts, strings } from "./strings";
 
 export interface DayStripProps {
 	nights: Night[];
 	lang: Lang;
+	texts: NightTexts;
 	venues: Venue[];
 	today: string;
 	eventHref?: (slug: string) => string;
@@ -37,6 +38,7 @@ function dayName(night: Night, lang: Lang, venues: Venue[], isToday: boolean) {
 export function DayStrip({
 	nights,
 	lang,
+	texts,
 	venues,
 	today,
 	eventHref,
@@ -128,7 +130,7 @@ export function DayStrip({
 			</div>
 			{nights.map((night) => (
 				<TabsPanel key={night.date} value={night.date} className={cn(card, "outline-none focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring")}>
-					<NightDetail night={night} lang={lang} venues={venues} eventHref={eventHref} />
+					<NightDetail night={night} lang={lang} texts={texts} venues={venues} eventHref={eventHref} />
 				</TabsPanel>
 			))}
 		</Tabs>

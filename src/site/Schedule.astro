@@ -5,6 +5,7 @@ import { SectionHead } from "@/components/vl/home/SectionHead";
 import { button, ghostButton } from "@/components/vl/home/styles";
 import { GroupPrices } from "@/components/vl/pricing/GroupPrices";
 import { StyleLegend } from "@/components/vl/schedule/StyleLegend";
+import { copy } from "@/data/copy";
 import { groupPrices } from "@/data/prices";
 import { editOf, getCalendarChanges, getRegularNights, shown } from "@/content/sync";
 import { createSchedule, scheduleRows } from "@/data/schedule";
@@ -78,6 +79,7 @@ const section = "pt-10 pb-2";
 				year={year}
 				month={month}
 				lang={lang}
+				texts={shown(lang, copy.shared.nights)}
 				venues={shown(lang, venueList)}
 				today={today}
 			/>

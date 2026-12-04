@@ -2,6 +2,8 @@
  * Everything on the site that can be changed from the dashboard, apart from events and news:
  * texts (a sentence in two languages), prices, photos and a few contact details. The short labels
  * inside the components (the `strings.ts` files under `src/components/vl/`) are not: they change in the code.
+ * A component's heading or sentence the studio may want to word differently lives in `copy` instead (`copy.shared`
+ * for one that several pages show), and the page hands it to the component through `shown()`.
  *
  * The wording in `src/data/` is the starting content. The registry walks those modules and gives
  * each editable value a stable key. `scripts/seed-content.ts` writes one dashboard entry per key,
@@ -38,8 +40,9 @@ export interface TextLeaf extends Leaf {
 	initial: L10n;
 	set: (value: L10n) => void;
 	/**
-	 * The page's title and its intro, which are also its title and description for search engines: the form
-	 * will not save them empty. Every other text may be emptied, and the page then leaves it out.
+	 * The page's title and its intro, which are also its title and description for search engines, and the
+	 * texts in `alsoRequired` (how to book and pay): the form will not save them empty. Every other text may be
+	 * emptied, and the page then leaves it out.
 	 */
 	required?: boolean;
 }
@@ -209,10 +212,25 @@ const titleKeys: Record<Page, string> = {
 };
 
 /**
- * Texts that are a page's title or description although they are not the first two of a form: the site's
- * description (the home page's, and any page's without its own), and the blog's and the missing page's own.
+ * Texts the form will not save empty although they are not the first two of a form: the site's description
+ * (the home page's, and any page's without its own), the blog's and the missing page's title and intro, and
+ * the sentences that tell visitors how to book, how to pay and that a night is private, which a page left
+ * empty would leave them guessing.
  */
-const alsoRequired = new Set(["site.description", "views.news.title", "views.news.lead", "views.notFound.title"]);
+const alsoRequired = new Set([
+	"site.description",
+	"views.news.title",
+	"views.news.lead",
+	"views.notFound.title",
+	"copy.events.event.booking.required",
+	"copy.events.event.booking.recommended",
+	"copy.events.event.booking.walk-in",
+	"copy.events.event.payAtDoor",
+	"copy.shared.nights.booking.required",
+	"copy.shared.nights.booking.recommended",
+	"copy.shared.nights.booking.walk-in",
+	"copy.shared.nights.privateNote",
+]);
 
 const isLong = (text: L10n) => text.ja.length > 40 || text.en.length > 80 || /\n/.test(text.ja + text.en);
 
@@ -445,7 +463,9 @@ function build(): Registry {
 		for (const [name, child] of Object.entries(value)) walk(child, [...path, name], page, [...place, name]);
 	};
 
-	for (const [name, section] of Object.entries(copy)) walk(section, ["copy", name], asPage(name, copyPages), []);
+	// The shared texts of `copy` come last, after the shared form's older texts (below).
+	const { shared, ...pageCopy } = copy;
+	for (const [name, section] of Object.entries(pageCopy)) walk(section, ["copy", name], asPage(name, copyPages), []);
 
 	// `tiers` first, so a price that the weekly rows share is named after the price, not after a row.
 	const { tiers, ...otherPrices } = prices;
@@ -486,6 +506,8 @@ function build(): Registry {
 			for (const lang of ["ja", "en"] as const) leaveAt(table[lang], name, texts[count - 1]);
 		}
 	}
+
+	walk(shared, ["copy", "shared"], "site", []);
 
 	// Every photo the pages use, and the event flyers that ship with the site.
 	const photoLeaves: PhotoLeaf[] = [...photos, ...Object.values(flyers)].map((photo) => ({

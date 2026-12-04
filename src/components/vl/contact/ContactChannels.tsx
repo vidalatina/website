@@ -2,7 +2,8 @@ import { MailIcon, PhoneIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { button, ghostButton, goldButton } from "@/components/vl/home/styles";
 import { iconLink, InstagramIcon } from "@/components/vl/shell/SocialIcons";
-import type { EditAttrs, Lang } from "@/data/types";
+import type { EditAttrs, L10n, Lang } from "@/data/types";
+import { t } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { strings } from "./strings";
 import type { ContactInfo } from "./types";
@@ -16,11 +17,19 @@ export interface ContactChannelsProps {
 	compact?: boolean;
 	/** "list": the mockup's contact rows with a note under each. "buttons": its row of three buttons. */
 	variant?: "list" | "buttons";
+	/** The note under each row of the list, from the Access page's form (`copy.access.channels`, through `shown()`). */
+	notes?: ContactNotes;
 	className?: string;
 }
 
+export interface ContactNotes {
+	instagramNote: L10n;
+	phoneNote: L10n;
+	emailNote: L10n;
+}
+
 /** The three ways to reach the studio, Instagram first. */
-export function ContactChannels({ lang, contact, compact = false, variant = "list", className }: ContactChannelsProps) {
+export function ContactChannels({ lang, contact, compact = false, variant = "list", notes, className }: ContactChannelsProps) {
 	const s = strings[lang].channels;
 	const newTab = lang === "ja" ? `（${s.opensInstagram}）` : ` (${s.opensInstagram})`;
 
@@ -91,8 +100,9 @@ export function ContactChannels({ lang, contact, compact = false, variant = "lis
 				icon={<InstagramIcon />}
 				title={s.instagram}
 				value={`@${contact.instagramHandle}`}
-				note={s.instagramNote}
+				note={notes?.instagramNote}
 				srSuffix={newTab}
+				lang={lang}
 			/>
 			<Channel
 				href={contact.phoneHref}
@@ -100,7 +110,8 @@ export function ContactChannels({ lang, contact, compact = false, variant = "lis
 				title={s.phone}
 				value={contact.phone}
 				valueEdit={contact.edit?.phone}
-				note={s.phoneNote}
+				note={notes?.phoneNote}
+				lang={lang}
 			/>
 			<Channel
 				href={`mailto:${contact.email}`}
@@ -108,7 +119,8 @@ export function ContactChannels({ lang, contact, compact = false, variant = "lis
 				title={s.email}
 				value={contact.email}
 				valueEdit={contact.edit?.email}
-				note={s.emailNote}
+				note={notes?.emailNote}
+				lang={lang}
 			/>
 		</ul>
 	);
@@ -124,6 +136,7 @@ function Channel({
 	note,
 	external,
 	srSuffix,
+	lang,
 }: {
 	href: string;
 	icon: ReactNode;
@@ -131,9 +144,10 @@ function Channel({
 	value: string;
 	/** In edit mode, the value's dashboard field. */
 	valueEdit?: EditAttrs;
-	note: string;
+	note?: L10n;
 	external?: boolean;
 	srSuffix?: string;
+	lang: Lang;
 }) {
 	return (
 		<li className="flex gap-2.5 border-t border-dashed py-[9px] text-[15px] first:border-t-0 [&>svg]:mt-0.5 [&>svg]:size-[23px] [&>svg]:flex-none [&>svg]:text-wine dark:[&>svg]:text-gold-soft">
@@ -149,7 +163,11 @@ function Channel({
 					{" "}
 					<span {...valueEdit} className="[overflow-wrap:anywhere] tabular-nums">{value}</span>
 				</a>
-				<span className="text-muted-foreground text-[14.5px] text-pretty">{note}</span>
+				{note ? (
+					<span {...note.edit} className="text-muted-foreground text-[14.5px] text-pretty">
+						{t(note, lang)}
+					</span>
+				) : null}
 			</span>
 		</li>
 	);

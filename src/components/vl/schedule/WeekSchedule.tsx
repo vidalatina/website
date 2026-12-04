@@ -6,11 +6,12 @@ import { DayStrip } from "./DayStrip";
 import { card } from "@/components/vl/home/styles";
 import { DayBadge } from "./DayBadge";
 import { findVenue, isHotelNight, lowestPrice, slotTime } from "./helpers";
-import { strings } from "./strings";
+import { type NightTexts, strings } from "./strings";
 
 export interface WeekScheduleProps {
 	nights: Night[];
 	lang: Lang;
+	texts: NightTexts;
 	venues: Venue[];
 	today: string;
 	eventHref?: (slug: string) => string;
@@ -109,7 +110,7 @@ function DayColumn({
 	);
 }
 
-export function WeekSchedule({ nights, lang, venues, today, eventHref, className }: WeekScheduleProps) {
+export function WeekSchedule({ nights, lang, texts, venues, today, eventHref, className }: WeekScheduleProps) {
 	const s = strings[lang];
 	return (
 		<div lang={lang} className={className}>
@@ -129,6 +130,7 @@ export function WeekSchedule({ nights, lang, venues, today, eventHref, className
 				className="lg:hidden"
 				nights={nights}
 				lang={lang}
+				texts={texts}
 				venues={venues}
 				today={today}
 				eventHref={eventHref}

@@ -1,16 +1,26 @@
 import { StyleTag } from "@/components/vl/common";
 import { card, ghostButton, tag } from "@/components/vl/home/styles";
-import type { Lang, Photo, Venue, VLEvent } from "@/data/types";
+import type { L10n, Lang, Photo, Venue, VLEvent } from "@/data/types";
 import { t } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { DateBadge, Poster } from "./PosterCard";
 import { s } from "./strings";
-import { type TicketContact, TicketPanel } from "./TicketPanel";
+import { type TicketContact, TicketPanel, type TicketTexts } from "./TicketPanel";
 import { bySlotTime, paragraphs, timesLine } from "./utils";
+
+/** The page's headings and notes, from the Events page's form (`copy.events.event`, through `shown()`). */
+export interface EventPageTexts extends TicketTexts {
+	programme: L10n;
+	bring: L10n;
+	performer: L10n;
+	organizer: L10n;
+	awayFromStudio: L10n;
+}
 
 export interface EventDetailProps {
 	event: VLEvent;
 	lang: Lang;
+	texts: EventPageTexts;
 	venue: Venue;
 	photo?: Photo;
 	backHref: string;
@@ -26,7 +36,7 @@ const cardTitle = "font-display text-wine dark:text-gold-soft m-0 mb-2 text-[21p
  * for one event, so this uses its cards: the flyer, the date badge, times and prices, then the tickets,
  * the story, the running order and the venue.
  */
-export function EventDetail({ event, lang, venue, photo, backHref, contact, className }: EventDetailProps) {
+export function EventDetail({ event, lang, texts, venue, photo, backHref, contact, className }: EventDetailProps) {
 	const str = s(lang);
 	const slots = bySlotTime(event.slots);
 	const times = timesLine(event.slots, lang);
@@ -73,7 +83,7 @@ export function EventDetail({ event, lang, venue, photo, backHref, contact, clas
 						) : null}
 						{notes.length ? <p className="my-1.5 font-bold">{notes.join(lang === "ja" ? "・" : " · ")}</p> : null}
 					</section>
-					<TicketPanel event={event} lang={lang} contact={contact} />
+					<TicketPanel event={event} lang={lang} texts={texts} contact={contact} />
 				</div>
 			</div>
 
@@ -91,7 +101,9 @@ export function EventDetail({ event, lang, venue, photo, backHref, contact, clas
 
 					{slots.length ? (
 						<section>
-							<h2 className={cardTitle}>{str.programme}</h2>
+							<h2 {...texts.programme.edit} className={cardTitle}>
+								{t(texts.programme, lang)}
+							</h2>
 							<ol data-vl-edit={`events:${event.slug}:slots`} className="m-0 list-none p-0">
 								{slots.map((slot) => (
 									<li
@@ -115,7 +127,9 @@ export function EventDetail({ event, lang, venue, photo, backHref, contact, clas
 
 					{event.bring ? (
 						<section>
-							<h2 className={cardTitle}>{str.bring}</h2>
+							<h2 {...texts.bring.edit} className={cardTitle}>
+								{t(texts.bring, lang)}
+							</h2>
 							<p {...event.bring.edit} className="m-0">
 								{t(event.bring, lang)}
 							</p>
@@ -124,14 +138,18 @@ export function EventDetail({ event, lang, venue, photo, backHref, contact, clas
 
 					{event.performer ? (
 						<section>
-							<h2 className={cardTitle}>{str.performer}</h2>
+							<h2 {...texts.performer.edit} className={cardTitle}>
+								{t(texts.performer, lang)}
+							</h2>
 							<p {...event.performer.edit} className="m-0">{t(event.performer, lang)}</p>
 						</section>
 					) : null}
 
 					{event.organizer ? (
 						<section>
-							<h2 className={cardTitle}>{str.organizer}</h2>
+							<h2 {...texts.organizer.edit} className={cardTitle}>
+								{t(texts.organizer, lang)}
+							</h2>
 							<p {...event.organizer.edit} className="m-0">
 								{t(event.organizer, lang)}
 							</p>
@@ -144,7 +162,11 @@ export function EventDetail({ event, lang, venue, photo, backHref, contact, clas
 						<span className="sr-only">{str.venue}: </span>
 						<span {...venue.name.edit}>{t(venue.name, lang)}</span>
 					</h2>
-					{!venue.isHome ? <p className="my-1.5 font-bold">{str.awayFromStudio}</p> : null}
+					{!venue.isHome ? (
+						<p {...texts.awayFromStudio.edit} className="my-1.5 font-bold">
+							{t(texts.awayFromStudio, lang)}
+						</p>
+					) : null}
 					<a
 						href={venue.mapUrl}
 						target="_blank"
