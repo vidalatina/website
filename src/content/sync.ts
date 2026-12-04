@@ -7,7 +7,7 @@ import { faq, type FaqGroup, type FaqItem } from "@/data/faq";
 import { type CalendarChange, changeKinds, priceGroupNames, type RegularNight, weekdays } from "@/data/schedule";
 import { sizeOf } from "@/data/photos";
 import type { L10n, Lang, Photo, VLEvent } from "@/data/types";
-import { bookings, danceStyles, imageSrc, oneOf, toSlots, venues } from "@/lib/event-records";
+import { bookings, clock, danceStyles, imageSrc, oneOf, toSlots, venues } from "@/lib/event-records";
 import { osakaDay, textOf } from "@/lib/format";
 import { syncedLists } from "@/site/routes";
 import { refreshContact } from "@/site/shared";
@@ -373,14 +373,26 @@ export const getCalendarChanges = () => calendarChanges;
 
 function toChanges(list: Row[]): CalendarChange[] {
 	return translated(list).flatMap((rows) => {
-		// The date, the change and the number are shared by both languages.
+		// The date, the change, the number and the hours are shared by both languages.
 		const main = sharedOf(rows, ["note"])!;
 		const kind = changeKinds.find((k) => k === main.change);
 		const date = main.date instanceof Date || typeof main.date === "string" ? main.date : undefined;
 		if (!kind || !date) return [];
 		const note = eachLanguage(rows, "note");
 		const volume = typeof main.volume === "number" && main.volume > 0 ? main.volume : undefined;
-		return [{ date: osakaDay(date), kind, ...(note ? { note } : {}), ...(volume ? { volume } : {}), ...(main.slug ? { slug: main.slug } : {}) }];
+		const start = clock(main.start);
+		const end = clock(main.end);
+		return [
+			{
+				date: osakaDay(date),
+				kind,
+				...(note ? { note } : {}),
+				...(volume ? { volume } : {}),
+				...(start ? { start } : {}),
+				...(end ? { end } : {}),
+				...(main.slug ? { slug: main.slug } : {}),
+			},
+		];
 	});
 }
 

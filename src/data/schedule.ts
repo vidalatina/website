@@ -426,7 +426,7 @@ export function scheduleRows(rows: GroupPriceRow[], regular: RegularNight[]): Gr
 
 /* Changes entered in the dashboard */
 
-export const changeKinds = ["closed", "private", "usual", "studio", "w-osaka", "moxy"] as const;
+export const changeKinds = ["closed", "private", "bar-time", "usual", "studio", "w-osaka", "moxy"] as const;
 
 /** A one-off change to a date, entered in the dashboard under Calendar changes. */
 export interface CalendarChange {
@@ -436,9 +436,22 @@ export interface CalendarChange {
 	note?: L10n;
 	/** The "Vol." number of a hotel night. */
 	volume?: number;
+	/** The hours of a bar-time night, as "21:00", when they are not the usual ones. */
+	start?: string;
+	end?: string;
 	/** The slug of its dashboard entry. */
 	slug?: string;
 }
+
+/** A night opened at other hours: the first time starts at `start`, the last one ends at `end`. */
+const withHours = (night: Night, start?: string, end?: string): Night => ({
+	...night,
+	slots: night.slots.map((slot, i) => ({
+		...slot,
+		...(i === 0 && start ? { start } : {}),
+		...(i === night.slots.length - 1 && end ? { end } : {}),
+	})),
+});
 
 const changed = (change: CalendarChange, usual: (date: string) => Night, regular: RegularNight[]): Night => {
 	const { date, note } = change;
@@ -454,6 +467,13 @@ const changed = (change: CalendarChange, usual: (date: string) => Night, regular
 			return closed(date, note);
 		case "private":
 			return privateBooking(date, note);
+		case "bar-time": {
+			// Bar time instead of the usual night (the studio is hired for the evening, say): the weekly
+			// schedule's bar-time night, at the hours the change gives.
+			const night = regular.find((n) => n.prices === "barTime" && n.venue === "studio");
+			const bar = night ? fromRegular(night, date, note) : { ...barTime(date), ...(note ? { note } : {}) };
+			return withHours(bar, change.start, change.end);
+		}
 		case "studio": {
 			// A studio night on a Friday that would usually be at a hotel.
 			const night = moved("studio");
