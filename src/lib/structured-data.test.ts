@@ -132,7 +132,7 @@ describe("the page's graph", () => {
 		const data = eventData({ ...event("studio"), kind: "concert", slots: [slot("19:00")] }, "en", siteOrigin);
 		expect(data.startDate).toBe("2026-12-11T19:00:00+09:00");
 		expect(data.endDate).toBe("2026-12-11");
-		expect(data).not.toHaveProperty("performer");
+		expect(data.performer).toBeUndefined();
 	});
 
 	test("a post is written and published by the studio", () => {

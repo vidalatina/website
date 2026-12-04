@@ -4,6 +4,7 @@
  * with an `@id` the others point at, so the publisher of a post, the organiser of an event and the place of a
  * night at the studio are all the one studio. A page hands its own nodes through the layout's `jsonLd` prop.
  */
+import type { EventLeaf, OfferLeaf, Organization, Person } from "schema-dts";
 import { tiers } from "@/data/prices";
 import { type RegularNight, startingRegularNights } from "@/data/schedule";
 import { site, venues } from "@/data/site";
@@ -113,10 +114,42 @@ const spanOf = (slots: VLEvent["slots"]): { start?: number; end?: number } => {
 };
 
 /**
+ * The keys of `T` that are in `K`, worked out so the mapped types below do not copy their `?`: a field must
+ * be written, even when its value is `undefined` (`-?` would not do: it also takes `undefined` out of the value).
+ */
+type Keys<T, K extends keyof T> = { [P in keyof T]-?: P extends K ? P : never }[keyof T];
+/** Fields that must have a value. */
+type Given<T, K extends keyof T> = Omit<T, K> & { [P in Keys<T, K>]: Exclude<T[P], undefined> };
+/** Fields the code must decide on: a value, or `undefined` when it has none to give (JSON leaves those out). */
+type Decided<T, K extends keyof T> = Omit<T, K> & { [P in Keys<T, K>]: T[P] | undefined };
+
+/** Who organises or performs, by name, and (for an organiser) the site Google asks for. */
+type Named = Exclude<Organization | Person, string> & { name: string };
+type GoogleOrganizer = Exclude<Organization, string> & { name: string; url: string | undefined };
+
+/** An offer as Google's event results read it: `validFrom` is recommended. */
+type GoogleOffer = Given<Decided<OfferLeaf, "validFrom">, "name" | "price" | "priceCurrency" | "url" | "availability">;
+
+/**
+ * An event as Google's event results read it (developers.google.com/search/docs/appearance/structured-data/event).
+ * schema.org makes every field optional; this type makes the ones Google requires or recommends either given
+ * or decided, so a field it adds to its list fails the type check here instead of in a Search Console email.
+ * When Google asks for a new field, add it to the lists below.
+ */
+export type GoogleEvent = Given<
+	Decided<Omit<EventLeaf, "organizer" | "performer" | "offers">, "image">,
+	"@id" | "name" | "description" | "url" | "startDate" | "endDate" | "eventStatus" | "eventAttendanceMode" | "location"
+> & {
+	organizer: GoogleOrganizer;
+	performer: Named | undefined;
+	offers: GoogleOffer[] | undefined;
+};
+
+/**
  * One event, with its date, place, prices and who puts it on. Google's event results ask for an end, a
  * performer, the organiser's site and when tickets went on sale (`validFrom`: the day the event was published).
  */
-export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Photo) {
+export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Photo): GoogleEvent {
 	const page = `${origin}${href(`/events/${event.slug}`, lang)}`;
 	const venue = venues[event.venue];
 	const { start, end } = spanOf(event.slots);
@@ -126,13 +159,13 @@ export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Ph
 			? event.date
 			: `${addDays(event.date, Math.floor(minutes / 1440))}T${two(Math.floor((minutes % 1440) / 60))}:${two(minutes % 60)}:00+09:00`;
 	// The studio is named in full as well as pointed at, so a reader that does not follow `@id` still finds its name and site.
-	const studio = { "@id": businessId(origin), "@type": "EntertainmentBusiness", name: site.name, url: `${origin}${href("/", lang)}` };
-	const organizer = event.organizer
-		? { "@type": "Organization", name: t(event.organizer, lang), ...(event.organizerUrl ? { url: event.organizerUrl } : {}) }
+	const studio: GoogleOrganizer = { "@id": businessId(origin), "@type": "EntertainmentBusiness", name: site.name, url: `${origin}${href("/", lang)}` };
+	const organizer: GoogleOrganizer = event.organizer
+		? { "@type": "Organization", name: t(event.organizer, lang), url: event.organizerUrl }
 		: studio;
 	// Who performs: the name the dashboard gives; without one, whoever puts the night on (the studio's teachers and
 	// DJs, or the outside organiser). A concert or a show without a name says nothing rather than name the wrong act.
-	const performer = event.performer
+	const performer: Named | undefined = event.performer
 		? { "@type": "PerformingGroup", name: t(event.performer, lang) }
 		: event.kind === "concert" || event.kind === "show"
 			? undefined
@@ -148,26 +181,24 @@ export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Ph
 		endDate: end !== undefined ? at(end) : event.date,
 		eventStatus: "https://schema.org/EventScheduled",
 		eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-		...(photo ? { image: new URL(photo.src, origin).href } : {}),
+		image: photo ? new URL(photo.src, origin).href : undefined,
 		// A night at the studio is at the studio the graph already describes; a hotel is named with its address.
 		location: venue.isHome
 			? { "@id": businessId(origin) }
 			: { "@type": "Place", name: t(venue.name, lang), address: t(venue.address, lang) },
 		organizer,
-		...(performer ? { performer } : {}),
-		...(event.prices.length
-			? {
-					offers: event.prices.map((tier) => ({
-						"@type": "Offer",
-						name: t(tier.label, lang),
-						price: tier.amount,
-						priceCurrency: "JPY",
-						url: tier.payUrl ?? page,
-						availability: tier.soldOut ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
-						...(event.publishedAt ? { validFrom: event.publishedAt } : {}),
-					})),
-				}
-			: {}),
+		performer,
+		offers: event.prices.length
+			? event.prices.map((tier) => ({
+					"@type": "Offer",
+					name: t(tier.label, lang),
+					price: tier.amount,
+					priceCurrency: "JPY",
+					url: tier.payUrl ?? page,
+					availability: tier.soldOut ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
+					validFrom: event.publishedAt,
+				}))
+			: undefined,
 	};
 }
 

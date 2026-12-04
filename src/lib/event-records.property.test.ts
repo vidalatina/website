@@ -96,14 +96,15 @@ describe("eventData", () => {
 			fc.property(event, lang, (events, l) =>
 				events.every((ev) => {
 					const data = eventData(ev, l, siteOrigin);
-					return data.endDate.includes("T") ? Date.parse(data.endDate) > Date.parse(data.startDate) : data.endDate === ev.date;
+					const [start, end] = [String(data.startDate), String(data.endDate)];
+					return end.includes("T") ? Date.parse(end) > Date.parse(start) : end === ev.date;
 				}),
 			),
 		);
 	});
 
 	test("an event starts on its own day", () => {
-		fc.assert(fc.property(event, lang, (events, l) => events.every((ev) => eventData(ev, l, siteOrigin).startDate.startsWith(ev.date))));
+		fc.assert(fc.property(event, lang, (events, l) => events.every((ev) => String(eventData(ev, l, siteOrigin).startDate).startsWith(ev.date))));
 	});
 
 	test("every address given to search engines names the domain", () => {
@@ -111,7 +112,7 @@ describe("eventData", () => {
 			fc.property(event, lang, (events, l) =>
 				events.every((ev) => {
 					const data = eventData(ev, l, siteOrigin, { id: "p", src: "/photos/x.jpg", width: 1, height: 1, alt: { ja: "", en: "" } });
-					return data.url.startsWith(`${siteOrigin}/`) && (!data.image || data.image.startsWith(`${siteOrigin}/`));
+					return String(data.url).startsWith(`${siteOrigin}/`) && (!data.image || String(data.image).startsWith(`${siteOrigin}/`));
 				}),
 			),
 		);
