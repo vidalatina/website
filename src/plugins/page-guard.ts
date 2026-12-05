@@ -22,12 +22,26 @@ const localeOf = (entry: { locale?: string | null }) => (entry.locale ?? default
 
 export const isPageForm = (collection: string) => /^page_[a-z0-9_]+$/.test(collection);
 
+/**
+ * The lists the code picks entries from by their hidden `key`: a price, a photo, a contact detail. An entry
+ * made in the dashboard has no key the code reads, so editors only change the ones there are (and add their
+ * English from Translations, which is not a new entry's link). push-content adds a key the code gains.
+ */
+const fixedLists = new Set(["prices", "photos", "details"]);
+export const isFixedList = (collection: string) => fixedLists.has(collection);
+const noNewEntries = (collection: string) => isPageForm(collection) || isFixedList(collection);
+
 const messages = {
 	exists:
 		"このページの入力欄はすでにあります。サイドバーの「Pages」から開いてください。英語は日本語の入力欄の Translations から追加します。 / This page already has its entry. Open it from “Pages” in the sidebar; the English one is added from the Japanese entry's Translations.",
 	duplicate:
 		"ページの入力欄は複製できません。いまの入力欄を書きかえてください。 / A page's entry cannot be duplicated. Edit the entry it already has.",
+	duplicateFixed:
+		"この一覧の項目は複製できません。サイトは決まった項目だけを読みます。いまの項目を書きかえてください。 / Entries of this list cannot be duplicated: the site reads only the entries it has. Edit the existing one.",
 };
+
+const duplicateMessage = (collection: string) =>
+	isPageForm(collection) ? messages.duplicate : isFixedList(collection) ? messages.duplicateFixed : undefined;
 
 /**
  * Why a new entry is refused, or nothing when it may be made. The first entry may be made in any language;
@@ -42,19 +56,19 @@ export function refuseNew(entries: PageEntry[], locale: string | undefined, tran
 }
 
 /**
- * Why a request to EmDash's API is refused before EmDash sees it: "Duplicate" on a page form's entry,
+ * Why a request to EmDash's API is refused before EmDash sees it: "Duplicate" on a page form's or a fixed list's entry,
  * from the dashboard (`POST /_emdash/api/content/<form>/<id>/duplicate`) or from an agent (the MCP tool
  * `content_duplicate`). `body` is the request's JSON, read only for the MCP address.
  */
 export function refuseRequest(method: string, path: string, body?: unknown): string | undefined {
 	if (method !== "POST") return undefined;
 	const rest = /^\/_emdash\/api\/content\/([^/]+)\/[^/]+\/duplicate\/?$/.exec(path);
-	if (rest) return isPageForm(rest[1]!) ? messages.duplicate : undefined;
+	if (rest) return duplicateMessage(rest[1]!);
 	if (path.replace(/\/$/, "") !== "/_emdash/api/mcp") return undefined;
 	const call = body as { method?: unknown; params?: { name?: unknown; arguments?: { collection?: unknown } } } | null;
 	const collection = call?.params?.arguments?.collection;
 	const duplicates = call?.method === "tools/call" && call.params?.name === "content_duplicate";
-	return duplicates && typeof collection === "string" && isPageForm(collection) ? messages.duplicate : undefined;
+	return duplicates && typeof collection === "string" ? duplicateMessage(collection) : undefined;
 }
 
 /** In the dashboard: the page form whose list is at `path`, or nothing for any other screen. */
@@ -67,8 +81,11 @@ export function editedForm(path: string, search: string): { collection: string; 
 	return { collection, locale: (new URLSearchParams(search).get("locale") ?? defaultLocale).toLowerCase() };
 }
 
-/** Whether a link in the dashboard is a page form's "Add New". */
-export const isNewEntryLink = (path: string) => /^\/_emdash\/admin\/content\/page_[a-z0-9_]+\/new\/?$/.test(path);
+/** Whether a link in the dashboard is the "Add New" of a page form or of a fixed list. */
+export const isNewEntryLink = (path: string) => {
+	const collection = /^\/_emdash\/admin\/content\/([a-z0-9_]+)\/new\/?$/.exec(path)?.[1];
+	return collection !== undefined && noNewEntries(collection);
+};
 
 /** The entry to open for a page form: the one in `locale`, or else the Japanese one, or else any. */
 export function entryToOpen(entries: PageEntry[], locale: string | undefined): PageEntry | undefined {

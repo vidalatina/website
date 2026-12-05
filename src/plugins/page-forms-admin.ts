@@ -9,6 +9,8 @@
  * - the editor's bar leaves out the way back to the list (the arrow and the form's name before the
  *   title): the form's sidebar item stays lit, and leads back to the entry;
  * - "Add New" is hidden, unless the form has no entry at all.
+ * The lists the code picks entries from by key (prices, photos, contact details) lose their "Add New" too:
+ * an entry made there has no key the site reads (page-guard.ts).
  *
  * Everything is found by link address, never by wording, so it works in the dashboard's every language.
  * It also shows the forms' "日本語 / English" labels in the dashboard's language (dashboard-language.ts), and
