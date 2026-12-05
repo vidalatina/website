@@ -22,8 +22,7 @@ export interface NavItem {
 }
 
 /**
- * The row of buttons in the header, with the wording of Lenny's mockup. The footer repeats it, then adds the
- * first-visit page, which has no button of its own.
+ * The row of buttons in the header, with the wording of Lenny's mockup. The footer repeats it.
  */
 export const siteMenu: NavItem[] = [
 	{ path: "/", label: { ja: "ホーム", en: "Home" } },
@@ -34,11 +33,6 @@ export const siteMenu: NavItem[] = [
 	{ path: "/news", label: { ja: "ブログ", en: "Blog" } },
 	{ path: "/access", label: { ja: "アクセス・お問い合わせ", en: "Contact & Access" } },
 ];
-
-export const firstTime: NavItem = {
-	path: "/first-time",
-	label: { ja: "はじめての方へ", en: "First time?" },
-};
 
 export const strings = {
 	ja: {

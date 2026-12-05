@@ -71,7 +71,7 @@ One hour with Lenny and Mio teaching together, which they describe as rare. The 
 | 5 or more | Ask |
 
 - Prices were revised in May 2024.
-- Packs: 5 lessons for 5% off (valid 6 months), 10 lessons for 10% off (valid 12 months).
+- Packs: 5 lessons for 10% off (valid 6 months), 10 lessons for 15% off (valid 12 months). Changed by the studio in the dashboard on 29 November 2026; the old site said 5% and 10%.
 - Styles: salsa On1, bachata, Brazilian zouk, kizomba, Brazilian samba, ladies styling, Latin fitness.
 - Who it suits: people who want their own pace or schedule, faster progress, review of group classes, detailed styling or leading work, a wedding dance, competition preparation, or a path to teaching professionally.
 

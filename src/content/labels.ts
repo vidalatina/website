@@ -166,7 +166,6 @@ const whole: Record<string, Words> = {
 	"prices.privateStyles": w("プライベートレッスンのダンス", "Private lessons: dance styles"),
 	"views.lessons.taughtBy": w("グループレッスンの講師", "Group classes: teachers"),
 	"views.lessons.schedule": w("スケジュールへのリンク", "Link to Schedule"),
-	"views.lessons.firstTime": w("はじめての方のページへのリンク", "Link to First time"),
 	"views.lessons.priceNote": w("料金表の補足", "Prices: note"),
 	"views.lessons.caption": w("料金表の名前(読み上げ用)", "Prices: table name, read aloud"),
 	"views.lessons.hotelNote": w("ホテルの夜の料金の補足", "Hotel night prices: note"),
@@ -205,9 +204,6 @@ const whole: Record<string, Words> = {
 	"views.venueHire.slideshowLabel": w("写真スライドの名前(読み上げ用)", "Slideshow: name, read aloud"),
 	"views.venueHire.cashOnly": w("お支払い方法の案内", "Payment note"),
 	"views.venueHire.spacemarketLink": w("スペースマーケットのボタン", "Spacemarket button"),
-
-	// First time. Its steps are a timeline of one evening.
-	"copy.firstTime.evening.steps": w("ある夜の流れの時間割", "An evening: timeline"),
 
 	// About.
 	"copy.about.history": w("ストーリーの本文", "Our story: text"),

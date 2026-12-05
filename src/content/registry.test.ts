@@ -73,16 +73,18 @@ describe("registry", () => {
 			rental: "title",
 			about: "title",
 			access: "title",
-			"first-time": "headline",
 			site: "tagline",
 		});
 		for (const form of registry.forms) expect(form.fields[0]?.field, form.collection).toBe(form.titleField);
 		const lessons = registry.forms.find((form) => form.page === "lessons");
 		expect(lessons?.fields.slice(0, 2).map((leaf) => leaf.field)).toEqual(["title", "intro"]);
-		// The class nights' and the prices' texts come after the page's own.
+		// The class nights' and the prices' texts come after the page's own, then the headings of the questions at
+		// its foot.
 		const firstPrice = lessons?.fields.findIndex((leaf) => leaf.key.startsWith("prices.")) ?? -1;
 		expect(firstPrice).toBeGreaterThan(0);
-		expect(lessons?.fields.slice(firstPrice).every((leaf) => leaf.key.startsWith("prices."))).toBe(true);
+		const rest = lessons?.fields.slice(firstPrice).map((leaf) => leaf.key.split(".")[0]) ?? [];
+		expect(rest.slice(-2)).toEqual(["faq", "faq"]);
+		expect(rest.slice(0, -2).every((root) => root === "prices")).toBe(true);
 		// A hotel night's heading comes from the weekly schedule, so it is no field.
 		expect(lessons?.fields.some((leaf) => leaf.key === "prices.groupPrices.w-osaka.day")).toBe(false);
 	});
@@ -139,13 +141,9 @@ describe("lists", () => {
 
 	test("bullets and steps are lists; prices and items picked by id are not", () => {
 		const keys = registry.lists.map((leaf) => leaf.key);
-		expect(keys).toEqual(expect.arrayContaining([key, "copy.home.firstNight.steps", "copy.firstTime.evening.steps"]));
+		expect(keys).toEqual(expect.arrayContaining([key, "copy.home.firstNight.steps"]));
 		expect(keys.some((k) => k.includes("tiers") || k.includes("groupPrices") || k.includes("hireSpecs"))).toBe(false);
-		expect(registry.lists.find((leaf) => leaf.key === "copy.firstTime.evening.steps")?.columns).toMatchObject([
-			{ key: "time", shared: true },
-			{ key: "title" },
-			{ key: "body" },
-		]);
+		expect(registry.lists.find((leaf) => leaf.key === "copy.home.firstNight.steps")?.columns).toMatchObject([{ key: "title" }, { key: "body" }]);
 	});
 
 	test("rows can be added, removed and reordered, and the same array is kept", () => {
@@ -164,21 +162,19 @@ describe("lists", () => {
 	test("a list of steps keeps its columns, and empty rows are dropped", () => {
 		save({
 			lists: {
-				"copy.firstTime.evening.steps": [
-					{ time: "18:30", title_ja: "受付", title_en: "Reception", body_ja: "料金を払います。", body_en: "" },
-					{ time: "19:00", title_ja: " ", title_en: "", body_ja: "" },
+				"copy.home.firstNight.steps": [
+					{ title_ja: "受付", title_en: "Reception", body_ja: "料金を払います。", body_en: "" },
+					{ title_ja: " ", title_en: "", body_ja: "" },
 				],
 			},
 		});
-		expect(copy.firstTime.evening.steps).toEqual([
-			{ time: "18:30", title: { ja: "受付", en: "Reception" }, body: { ja: "料金を払います。", en: "料金を払います。" } },
-		]);
+		expect(copy.home.firstNight.steps).toEqual([{ title: { ja: "受付", en: "Reception" }, body: { ja: "料金を払います。", en: "料金を払います。" } }]);
 	});
 
 	test("the starting rows are what the form is seeded with", () => {
 		expect(list()?.initial).toEqual(hireEquipment.map((item) => ({ text_ja: item.ja, text_en: item.en })));
-		const steps = registry.lists.find((leaf) => leaf.key === "copy.firstTime.evening.steps")?.initial[0];
-		expect(Object.keys(steps ?? {})).toEqual(expect.arrayContaining(["time", "title_ja", "title_en", "body_ja", "body_en"]));
+		const steps = registry.lists.find((leaf) => leaf.key === "copy.home.firstNight.steps")?.initial[0];
+		expect(Object.keys(steps ?? {})).toEqual(expect.arrayContaining(["title_ja", "title_en", "body_ja", "body_en"]));
 	});
 });
 

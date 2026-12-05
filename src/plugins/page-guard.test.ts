@@ -7,7 +7,7 @@ const en = { id: "en", locale: "en" };
 describe("a page form holds one entry per language", () => {
 	test("only the page forms are guarded", () => {
 		expect(isPageForm("page_home")).toBe(true);
-		expect(isPageForm("page_first_time")).toBe(true);
+		expect(isPageForm("page_venue_hire")).toBe(true);
 		expect(isPageForm("events")).toBe(false);
 	});
 

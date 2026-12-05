@@ -65,7 +65,6 @@ const searchTitles: Record<string, keyof typeof viewTexts> = {
 	"/about": "about",
 	"/news": "news",
 	"/access": "access",
-	"/first-time": "firstTime",
 };
 const view = missing ? undefined : searchTitles[path];
 const searchTitle = view ? (viewTexts[view][lang] as { seoTitle?: string }).seoTitle : undefined;
