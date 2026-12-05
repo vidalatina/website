@@ -1,0 +1,153 @@
+import { describe, expect, test } from "vitest";
+import nodeVersion from "../../.node-version?raw";
+import globalCss from "../styles/global.css?raw";
+
+// The project's rules that code can check, read from the source files as text. Each failure message says what to
+// do instead; the reason is next to each check.
+
+const sources: Record<string, string> = import.meta.glob(["/src/**/*.{ts,tsx,astro,js}", "!/src/**/*.test.{ts,tsx}", "!/src/dev/**", "!/src/pages/dev/**"], {
+	query: "?raw",
+	import: "default",
+	eager: true,
+});
+const files = Object.entries(sources);
+const under = (...dirs: string[]) => files.filter(([path]) => dirs.some((dir) => path.startsWith(dir)));
+
+/** Every string literal in a file (quotes and template literals), the places class names are written. */
+const literals = (text: string) => [...text.matchAll(/"([^"\n]*)"|'([^'\n]*)'|`([^`]*)`/g)].map((m) => m[1] ?? m[2] ?? m[3]);
+const markup = under("/src/components/", "/src/site/", "/src/layouts/", "/src/pages/");
+
+describe("styles", () => {
+	test("Tailwind's data-selected: variant is not used", () => {
+		// shadcn's stylesheet makes `data-selected:` mean [data-selected="true"], which ui-sdk never writes.
+		for (const [path, text] of markup) expect(text, `${path}: write data-[selected]: instead of data-selected:`).not.toMatch(/(^|[\s"'`])data-selected:/m);
+	});
+
+	test("page gutters use the shell utility, not the class container", () => {
+		for (const [path, text] of markup) {
+			for (const literal of literals(text)) expect(literal.split(/\s+/), `${path}: use "shell" for the page column`).not.toContain("container");
+		}
+	});
+
+	test("an outline-none focus outline also says focus-visible:outline-solid", () => {
+		// Tailwind v4's outline-none sets the style to none, so a focus outline's width and colour alone never show.
+		for (const [path, text] of under("/src/components/", "/src/site/", "/src/layouts/")) {
+			for (const literal of literals(text)) {
+				const classes = literal.split(/\s+/);
+				if (!classes.includes("outline-none")) continue;
+				const outlined = classes.some((c) => /^focus(-visible)?:outline-(?!none|hidden|solid)/.test(c));
+				if (outlined) expect(classes, `${path}: "${literal.slice(0, 60)}…"`).toContain("focus-visible:outline-solid");
+			}
+		}
+	});
+
+	test("dark styles follow the theme button, not the device alone", () => {
+		// The dark: variant (global.css) lets data-theme on <html> win over the device's choice; src/lib/theme.js sets it.
+		const allowed = ["/src/lib/theme.js"];
+		for (const [path, text] of files) {
+			if (allowed.includes(path)) continue;
+			expect(text, `${path}: use the dark: / light: variants, not prefers-color-scheme`).not.toMatch(/prefers-color-scheme/);
+			expect(text, `${path}: there is no dark class; the theme is data-theme on <html>`).not.toMatch(/classList\.(add|toggle)\(\s*["']dark["']/);
+		}
+	});
+
+	test("Tailwind scans every file that writes classes", () => {
+		// global.css imports Tailwind with source(none): a class in a file no @source line names is never generated.
+		const sourcesInCss = [...globalCss.matchAll(/@source\s+"([^"]+)"/g)].map((m) => new URL(m[1], "file:///src/styles/").pathname);
+		const scanned = (path: string) =>
+			sourcesInCss.some((source) => {
+				if (source.endsWith("/**/*.tsx")) return path.endsWith(".tsx") && path.startsWith(source.slice(0, -"**/*.tsx".length));
+				return path === source || path.startsWith(`${source}/`);
+			});
+		const writesClasses = (path: string, text: string) =>
+			path.endsWith(".tsx") || (path.endsWith(".astro") && /\bclass(:list)?=/.test(text)) || (/\.(ts|js)$/.test(path) && /\bcva\(/.test(text));
+		for (const [path, text] of files) {
+			if (writesClasses(path, text)) expect(scanned(path), `${path}: add an @source line for it to src/styles/global.css`).toBe(true);
+		}
+	});
+
+	test("the font list is not imported by global.css", () => {
+		// Site.astro loads src/styles/fonts.css on its own; imported here it would block every first paint.
+		expect(globalCss).not.toMatch(/@import\s+["'][^"']*(fontsource|fonts\.css)/);
+	});
+});
+
+describe("pictures", () => {
+	test("every <img> spreads sizedPhoto (or sizedPhotoAttrs in Astro)", () => {
+		// Gives the browser Cloudflare's smaller copies (src/lib/photo-sizes.ts).
+		for (const [path, text] of markup) {
+			for (const tag of (text.match(/<img\s(?:=>|[^>])*>/g) ?? []).filter((tag) => /\bsrc=/.test(tag))) {
+				expect(tag, `${path}: spread {...sizedPhoto(src, sizes)} on the <img>`).toMatch(/\.\.\.sizedPhoto(Attrs)?\(/);
+			}
+		}
+	});
+});
+
+describe("pages", () => {
+	test("no page is prerendered", () => {
+		// Content comes from the dashboard on each request; EmDash needs output: "server".
+		for (const [path, text] of under("/src/pages/")) {
+			expect(text, `${path}: render on request, no getStaticPaths()`).not.toMatch(/getStaticPaths|prerender\s*=\s*true/);
+		}
+	});
+
+	test("a 404 is decided in the page file, before the view renders", () => {
+		// A status set inside a view after an await comes too late: the page is already streaming.
+		for (const [path, text] of under("/src/site/", "/src/layouts/", "/src/components/")) {
+			expect(text, `${path}: set Astro.response.status in src/pages/**/[slug].astro`).not.toMatch(/Astro\.response\.status\s*=/);
+		}
+	});
+
+	test("a page that shows today's date is stored only until midnight", () => {
+		// Stored pages are kept for a day; without this, yesterday's "tonight" is served until the next publish.
+		for (const [path, text] of under("/src/site/", "/src/layouts/")) {
+			if (/todayInOsaka\(/.test(text)) expect(text, `${path}: Astro.cache.set(keepUntilMidnight())`).toMatch(/Astro\.cache\.set\(keepUntilMidnight\(\)\)/);
+		}
+	});
+
+	test("dashboard lists are read by sync.ts, not through getEmDashCollection()", () => {
+		// sync.ts reads the content tables in plain SQL before every page (about 2 ms, against 27 ms through EmDash).
+		// News posts (rich text, paged) are the one list read through EmDash.
+		for (const [path, text] of files) {
+			if (path === "/src/lib/news.ts" || path === "/src/live.config.ts") continue;
+			expect(text, `${path}: add the list to src/content/sync.ts instead`).not.toMatch(/getEmDashCollection\(/);
+		}
+	});
+
+	test("nothing on a page depends on the request's address", () => {
+		// Pages are stored by path alone; absolute links go through originOf()/siteOrigin (src/lib/site-origin.ts).
+		for (const [path, text] of under("/src/site/", "/src/layouts/", "/src/components/", "/src/pages/")) {
+			expect(text, `${path}: use originOf(Astro.url) or siteOrigin`).not.toMatch(/Astro\.(url|request\.url)\.(origin|host|hostname|href|port|protocol)|Astro\.site\b|new URL\(Astro\.request\.url\)/);
+		}
+	});
+});
+
+describe("modules", () => {
+	test("code that runs in the browser does not import the content sync", () => {
+		// sync.ts loads EmDash ("astro:content is only available server-side"). Components get edit attributes as
+		// props (`text.edit` from shown()), never by calling editOf() themselves.
+		const browser = [...under("/src/components/", "/src/site/islands/"), ...under("/src/site/shared.ts")];
+		for (const [path, text] of browser) expect(text, path).not.toMatch(/from\s+["'](@\/content\/sync|[./]+content\/sync)["']/);
+	});
+
+	test("hand-kept shadcn files keep their changes after an add --overwrite", () => {
+		const ui = Object.fromEntries(under("/src/components/ui/").map(([path, text]) => [path.split("/").pop(), text]));
+		// A link styled as a button takes the classes without loading ui-sdk's button.
+		expect(ui["button.tsx"], "button.tsx: import buttonVariants from ./button-variants").toMatch(/from\s+["']@\/components\/ui\/button-variants["']/);
+		expect(ui["button.tsx"], "button.tsx: keep the variants in button-variants.ts").not.toMatch(/\bcva\(/);
+		// ui-sdk's carousel left a trackpad to native snapping, which sprang swipes back: do not `add carousel`.
+		// (The slideshow passes it embla-carousel-wheel-gestures.)
+		expect(ui["carousel.tsx"], "carousel.tsx stays on Embla").toMatch(/from\s+["']embla-carousel-react["']/);
+		// The site's link colour in field descriptions.
+		expect(ui["field.tsx"], "field.tsx: put back [&>a:hover]:text-highlight").toContain("[&>a:hover]:text-highlight");
+		// The contact form's toasts come in from the top centre.
+		expect(ui["toast.tsx"], "toast.tsx: put back the top-centre region (translate-none)").toContain("translate-none");
+		for (const [path, text] of under("/src/components/vl/", "/src/site/")) {
+			expect(text, `${path}: import buttonVariants from @/components/ui/button-variants`).not.toMatch(/import\s*\{[^}]*buttonVariants[^}]*\}\s*from\s*["']@\/components\/ui\/button["']/);
+		}
+	});
+});
+
+test(".node-version names the Node major only", () => {
+	expect(nodeVersion.trim()).toMatch(/^\d+$/);
+});
