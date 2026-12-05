@@ -260,48 +260,6 @@ export interface PageLesson {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
-export interface PageSchedule {
-  id: string;
-  slug: string | null;
-  status: string;
-  title?: string;
-  lead?: string;
-  seo_title?: string;
-  hotel_note?: string;
-  calendar_title?: string;
-  legend?: string;
-  prices_title?: string;
-  prices_lead?: string;
-  events_title?: string;
-  events_body?: string;
-  events_link?: string;
-  lessons_link?: string;
-  prices_note?: string;
-  prices_caption?: string;
-  group_prices_tuesday_day?: string;
-  group_prices_tuesday_title?: string;
-  group_prices_tuesday_note?: string;
-  group_prices_wednesday_day?: string;
-  group_prices_wednesday_note?: string;
-  group_prices_thursday_day?: string;
-  group_prices_thursday_note?: string;
-  group_prices_friday_day?: string;
-  group_prices_friday_note?: string;
-  group_prices_saturday_day?: string;
-  group_prices_saturday_note?: string;
-  group_prices_w_osaka_day?: string;
-  group_prices_w_osaka_title?: string;
-  group_prices_w_osaka_note?: string;
-  group_prices_moxy_day?: string;
-  group_prices_moxy_title?: string;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
 export interface PageEvent {
   id: string;
   slug: string | null;
@@ -312,10 +270,10 @@ export interface PageEvent {
   hotel_nights_title?: string;
   hotel_nights_intro?: string;
   event_tickets?: string;
-  event_booking_required?: string;
-  event_booking_recommended?: string;
-  event_booking_walk_in?: string;
-  event_pay_at_door?: string;
+  event_booking_required: string;
+  event_booking_recommended: string;
+  event_booking_walk_in: string;
+  event_pay_at_door: string;
   event_or_contact?: string;
   event_questions?: string;
   event_programme?: string;
@@ -498,11 +456,11 @@ export interface PageSite {
   nights_closed_on_day?: string;
   nights_private_tonight?: string;
   nights_private_on_day?: string;
-  nights_private_note?: string;
+  nights_private_note: string;
   nights_closed_note?: string;
-  nights_booking_walk_in?: string;
-  nights_booking_recommended?: string;
-  nights_booking_required?: string;
+  nights_booking_walk_in: string;
+  nights_booking_recommended: string;
+  nights_booking_required: string;
   nights_choose_day?: string;
   events_empty?: string;
   createdAt: Date;
@@ -540,7 +498,6 @@ declare module "emdash" {
     news: New;
     page_home: PageHome;
     page_lessons: PageLesson;
-    page_schedule: PageSchedule;
     page_events: PageEvent;
     page_rental: PageRental;
     page_about: PageAbout;
