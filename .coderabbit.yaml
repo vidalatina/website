@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
-# CodeRabbit reviews pull requests. It reads AGENTS.md as the project's rules
-# (on by default), so the rules live there, not here.
+# CodeRabbit reviews pull requests. The project's rules are tests; the few that
+# no test can check are the path instructions below.
 language: en-US
 reviews:
   profile: chill
@@ -21,38 +21,21 @@ reviews:
     - "!worker-configuration.d.ts"
     - "!src/data/photo-sizes.json"
     - "!src/data/photo-dimensions.json"
+  # The rules code can check are tests (src/test/conventions.test.ts); these are the ones it cannot.
   path_instructions:
     - path: "src/components/vl/**"
       instructions: >-
-        Each editable text needs its own element, showing it whole and alone, or
-        edit mode cannot offer it for typing over: a dashboard text carries its
-        edit attribute as `.edit` (through shown()), spread on the element that
-        shows it. Texts can be compared by their words directly. Labels in
-        strings.ts are not editable in the admin. Use the shell utility for page
-        gutters, never the class container; an outline-none focus style needs
-        focus-visible:outline-solid next to it. Dark styles go through the dark:
-        variant, never the prefers-color-scheme media query alone. Every <img>
-        spreads sizedPhoto() and has its box before the file arrives.
+        Each dashboard text needs its own element, showing it whole and alone, carrying its edit attribute
+        (`{...text.edit}`, from shown()); texts are found by object, never by their words. Nothing fails when one
+        is forgotten, so flag a new text without it.
     - path: "src/data/**"
       instructions: >-
-        Facts (prices, dates, times, claims) must come from
-        docs/content-inventory.md; flag any that look invented. A new text whose
-        words are not in src/content/labels.ts fails a test. A new form or text
-        needs scripts/seed-content.ts and push-content run afterwards.
+        Facts (prices, dates, times, claims) must come from docs/content-inventory.md; flag any that look
+        invented. A new form or text needs scripts/seed-content.ts run (seed/seed.json changes with it).
     - path: "src/content/**"
       instructions: >-
-        sync.ts runs before every page render and reads the content tables with
-        plain SQL for CPU reasons; flag anything that hydrates entries through
-        getEmDashCollection() or adds per-request work. Edit mode swaps in drafts
-        on shared objects, so an editor's page must be rendered alone (turns.ts).
-    - path: "src/pages/**"
-      instructions: >-
-        Route files stay thin and render a view from src/site/ with a lang prop.
-        A 404 is decided in the page file before rendering. A new page needs a
-        line in src/site/routes.ts and both the Japanese and English route files.
-        Nothing on a page may depend on the request's address (pages are stored
-        by path); use siteOrigin for absolute links.
+        sync.ts runs before every page render; flag anything that adds per-request work.
     - path: "scripts/**"
       instructions: >-
-        Scripts that write to a live site must never overwrite a value an editor
-        may have set, and must be safe to run again after being cut off.
+        Scripts that write to a live site must never overwrite a value an editor may have set, and must be safe
+        to run again after being cut off.

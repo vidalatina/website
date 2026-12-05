@@ -1,0 +1,47 @@
+# Operations
+
+How the live site is hosted, deployed and kept running. For people and agents doing that work; coding rules are in `src/test/conventions.test.ts`.
+
+## Hosting and domain
+
+- The studio's own Cloudflare account (`account_id` in `wrangler.jsonc`), served at `https://vidalatinajapan.com` only (`routes`, `workers_dev: false`). A passkey works only at the address where it was made.
+- The bare domain must have no address record (A, AAAA, CNAME) but the Worker's: a deploy does not replace one. `www` is a proxied `AAAA 100::` record that a Redirect Rule sends to the bare domain.
+- Cloudflare Web Analytics (no cookies) is set to manual setup in the dashboard; the script is in the layout's head.
+
+## Email
+
+- Outgoing mail (sign-in links, invitations, form notifications) goes through Resend's SMTP server, from `noreply@vidalatinajapan.com`: the Worker's `EMAIL_SMTP_*` secrets, and Resend's records `resend._domainkey`, `send` and `rsend` in the zone.
+- Mail to the domain is received by Cloudflare Email Routing (its MX and SPF records in the zone, forwarding rules in the dashboard). There is no mailbox.
+
+## Secrets
+
+- `EMDASH_ENCRYPTION_KEY` encrypts plugin secrets (the Turnstile secret) and is in no database backup. A copy is in `.env` as `LIVE_EMDASH_ENCRYPTION_KEY`; the `.env`'s `EMDASH_ENCRYPTION_KEY` is the local site's. To rotate it, put the new key first and keep the old one after a comma.
+- `FILL_STORE_TOKEN` is in `.env` and in Workers Builds.
+
+## Deploys and CI
+
+- GitHub Actions (`.github/workflows/ci.yml`, Blacksmith runners) typechecks, builds and tests every pull request and every push to `main`.
+- Cloudflare Workers Builds deploys `main` with `bun run deploy:live`: EmDash's migrations first (refusing any database but the live one, `--expected-target-fingerprint`), then the deploy, then a fill of the page store. Settings (Workers → vidalatina → Settings → Build): `BUN_VERSION` variable, `FILL_STORE_TOKEN` secret, build cache on, preview builds off (a preview would share the live database). Its API token needs D1 edit.
+- Workers Builds does not wait for GitHub's checks, so the ruleset "Protect main" refuses direct pushes and merges a pull request only once both CI jobs pass (the `website-admins` team can bypass it).
+- `bun run deploy` builds and runs `deploy:live` by hand.
+- Renovate (`renovate.json`) opens dependency updates on Monday mornings (Tokyo) and merges minor and patch ones itself once CI passes, so they go live; majors wait for a person.
+- `.node-version` holds the Node major only. The Bun version is `packageManager` in `package.json`; keep `BUN_VERSION` in Workers Builds in step.
+
+## The page store
+
+- Visitors get pages stored by Cloudflare's Workers Cache for a day, tagged with every list the site reads; EmDash clears them by tag on publish. `astro dev` never stores pages: check `cf-cache-status` with `curl -I` on the live site.
+- A deploy (a new secret included) empties the store. `bun run fill-store` calls a function in AWS Osaka (`aws/fill-store.yaml`, stack `vidalatina-fill-store` in `ap-northeast-3`): it waits until `/_version` answers the deployed version eight times in a row, asks for every page in the sitemap and reports how many are stored. It has to run from Japan: Osaka and Tokyo share an upper tier, the United States another.
+- After changing the template or the token: `aws login`, then `bun run fill-store:cfn`. Run `fill-store` by hand after a lot of publishing or a run of deploys.
+
+## Content scripts
+
+- `bun scripts/seed-content.ts`, then `bun scripts/push-content.ts <site address>` for each site already set up, after adding a form or a text. A run cut off by a 503 can be run again.
+- `bun scripts/update-wording.ts <site address>` replaces saved wording that still equals the old text in code, after a fact changes in the code.
+- `bun scripts/emptied.ts <site address>` lists the texts editors emptied, with key and file.
+
+## Contact form
+
+- Messages go to the forms plugin (`@emdash-cms/plugin-forms`), forms `contact` (Japanese) and `contact-en` (English); the plugin keeps them under Forms → Submissions and emails them.
+- Spam is stopped by Cloudflare Turnstile, the "Contact form" widget (vidalatinajapan.com only). A local site holds Cloudflare's test keys.
+- `bun scripts/push-contact-forms.ts <site address>` creates missing forms from the form's wording and sets the Turnstile keys when the site has none (live secret from `TURNSTILE_SECRET_KEY` in `.env`; `--replace-keys` to set them again). It fails when a form no longer matches the code: export its messages, delete it in the dashboard and run it again.
+- A form it creates notifies `dev@vidalatinajapan.com`. After testing, switch it to `info@vidalatinajapan.com` (Forms → the form; administrators only).
