@@ -1,6 +1,6 @@
 /**
  * Writes the dashboard's forms and their starting entries into seed/seed.json: events, calendar changes,
- * prices, questions, page texts and contact details.
+ * prices, page texts and contact details.
  * Run with `bun scripts/seed-content.ts` after changing a form below or the content in src/data/.
  * A seed only applies to a new, empty database; change a live site in the admin under Content Types.
  *
@@ -16,7 +16,6 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fieldLabel } from "../src/content/labels";
 import { isLongText, pages, registry, rowsOf, slugOf } from "../src/content/registry";
 import { startingEvents as events } from "../src/data/events";
-import { faq } from "../src/data/faq";
 import { site } from "../src/data/site";
 import { sizeOf, startingCalendars } from "../src/data/photos";
 import { changeKinds, priceGroupNames, startingRegularNights, weekdays } from "../src/data/schedule";
@@ -321,7 +320,7 @@ const pricesCollection = {
 	label: "Prices",
 	labelSingular: "Price",
 	description:
-		"サイトに表示する料金です。文章の中に書かれた金額は Pages と FAQ で直してください。英語は右の Translations から EN を開き、それぞれ公開します。日英共通の項目は、公開すると英語にも写ります。金額は日英共通です。 / The prices shown on the site. Amounts written inside sentences are changed under Pages and FAQ. For English, open EN under Translations on the right, and publish each. Values both languages share are copied to the other language on publish. The amount is one of them. Do not add or remove entries: the pages pick each price by its slug.",
+		"サイトに表示する料金です。文章の中に書かれた金額は Pages で直してください。英語は右の Translations から EN を開き、それぞれ公開します。日英共通の項目は、公開すると英語にも写ります。金額は日英共通です。 / The prices shown on the site. Amounts written inside sentences are changed under Pages. For English, open EN under Translations on the right, and publish each. Values both languages share are copied to the other language on publish. The amount is one of them. Do not add or remove entries: the pages pick each price by its slug.",
 	icon: "currency-jpy",
 	supports: ["drafts", "revisions", "search"],
 	titleField: "name",
@@ -334,27 +333,6 @@ const pricesCollection = {
 		pageField,
 		placeField,
 		idField,
-	],
-};
-
-const sections = faq.map((group) => group.id);
-const faqCollection = {
-	slug: "faq",
-	label: "FAQ",
-	labelSingular: "Question",
-	description:
-		"よくある質問。「レッスンと料金」のページのいちばん下に出ます。はじめての方の疑問だけを置きます(料金・講師・ダンスの種類はページの上にあるので、ここではくり返しません)。セクションは first-visit = はじめての方。質問ごとに日本語の入力欄があり、英語は右の Translations から EN を開きます。セクションと並び順は日英共通で、公開すると英語にも写ります。 / Questions and answers, shown at the foot of the Lessons & Prices page. It holds what a first-timer asks; prices, teachers and dance styles are on the page above it, so they are not repeated here. Section: first-visit (Your first visit). Each question is a Japanese entry with its English translation: for English, open EN under Translations on the right, and publish each. The section and order are shared: publishing one language copies them to the other. A question without English shows its Japanese on the English page.",
-	icon: "question",
-	supports: ["drafts", "revisions", "search"],
-	titleField: "question",
-	admin: { listColumns: ["section", "order"] },
-	sortOrder: 5,
-	fields: [
-		// One entry per language: the texts are the entry's own, the rest is shared by both languages.
-		{ slug: "question", label: "質問 / Question", type: "string", required: true, searchable: true },
-		{ slug: "answer", label: "答え / Answer", type: "text", required: true, searchable: true },
-		{ slug: "section", label: "セクション / Section", type: "select", required: true, translatable: false, indexed: true, validation: { options: sections } },
-		{ slug: "order", label: "並び順 / Order (small first)", type: "integer", translatable: false, indexed: true },
 	],
 };
 
@@ -600,17 +578,6 @@ const posts = [
 	})),
 );
 
-const questions = faq.flatMap((group) =>
-	group.items.flatMap((item, index) =>
-		inBothLanguages("faq", `${group.id}.${item.id}`, (lang) => ({
-			question: item.question[lang],
-			answer: item.answer[lang],
-			section: group.id,
-			order: (index + 1) * 10,
-		})),
-	),
-);
-
 const groupName = (group: string) => Object.entries(priceGroupNames).find(([, name]) => name === group)?.[0] ?? "none";
 const regular = startingRegularNights().flatMap((night) =>
 	inBothLanguages("regular", `${weekdays[night.weekday]}.${night.weeks.join("") || "every"}`, (lang) => ({
@@ -660,7 +627,6 @@ const ours = [
 	changesCollection,
 	calendarsCollection,
 	pricesCollection,
-	faqCollection,
 	newsCollection,
 	photosCollection,
 	...pageCollections,
@@ -685,8 +651,8 @@ seed.meta = { name: "Vida Latina", description: "Vida Latina, a Latin dance stud
 delete seed.content.pages;
 delete seed.content.texts;
 delete seed.content.labels;
-seed.content = { ...seed.content, events: content, regular_nights: regular, month_calendars: calendars, prices, faq: questions, news: posts, photos: photoEntries, ...pageEntries, details };
+seed.content = { ...seed.content, events: content, regular_nights: regular, month_calendars: calendars, prices, news: posts, photos: photoEntries, ...pageEntries, details };
 writeFileSync(seedPath, `${JSON.stringify(seed, null, "\t")}\n`);
 console.log(
-	`Wrote ${ours.length} forms: ${events.length} events, ${regular.length} regular nights, ${prices.length} prices, ${questions.length} questions, ${registry.forms.length} page forms with ${registry.texts.length} texts and ${registry.lists.length} lists, ${photoEntries.length} photos, ${calendars.length / 2} monthly calendar(s) and ${details.length} contact details.`,
+	`Wrote ${ours.length} forms: ${events.length} events, ${regular.length} regular nights, ${prices.length} prices, ${registry.forms.length} page forms with ${registry.texts.length} texts and ${registry.lists.length} lists, ${photoEntries.length} photos, ${calendars.length / 2} monthly calendar(s) and ${details.length} contact details.`,
 );

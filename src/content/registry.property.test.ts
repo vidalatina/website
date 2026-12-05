@@ -11,7 +11,6 @@ import fc from "fast-check";
 import { afterEach, describe, expect, test } from "vitest";
 import { applyContent, applySocial, registry, rowsOf, type SavedContent, slugOf } from "@/content/registry";
 import { copy } from "@/data/copy";
-import { faq } from "@/data/faq";
 import { groupPrices, hireEquipment, tiers } from "@/data/prices";
 import { site, venues } from "@/data/site";
 import type { L10n } from "@/data/types";
@@ -24,7 +23,7 @@ afterEach(() => {
 });
 
 /** Everything the pages read. */
-const snapshot = () => JSON.stringify({ copy, viewTexts, site, venues, tiers, groupPrices, hireEquipment, faq });
+const snapshot = () => JSON.stringify({ copy, viewTexts, site, venues, tiers, groupPrices, hireEquipment });
 
 const textKeys = registry.texts.map((leaf) => leaf.key);
 const listKeys = registry.lists.map((leaf) => leaf.key);

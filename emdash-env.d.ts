@@ -106,22 +106,6 @@ export interface Price {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
-export interface Faq {
-  id: string;
-  slug: string | null;
-  status: string;
-  question: string;
-  answer: string;
-  section: "first-visit";
-  order?: number;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
 export interface Photo {
   id: string;
   slug: string | null;
@@ -190,7 +174,6 @@ export interface PageHome {
   lessons_link?: string;
   hotels_title?: string;
   first_points?: string;
-  first_link?: string;
   contact_title?: string;
   visit_title?: string;
   hours_title?: string;
@@ -225,7 +208,6 @@ export interface PageLesson {
   no_booking_title?: string;
   no_booking_body?: string;
   schedule?: string;
-  faq_title?: string;
   price_note?: string;
   caption?: string;
   hotel_note?: string;
@@ -250,7 +232,6 @@ export interface PageLesson {
   private_lesson_reasons?: unknown;
   private_lesson_rules?: string;
   private_styles?: unknown;
-  faq_first_visit_title?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -492,7 +473,6 @@ declare module "emdash" {
     calendar_changes: CalendarChange;
     month_calendars: MonthCalendar;
     prices: Price;
-    faq: Faq;
     photos: Photo;
     news: New;
     page_home: PageHome;

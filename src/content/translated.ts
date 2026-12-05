@@ -1,7 +1,8 @@
 /**
- * Reading a list kept the way EmDash is built (the questions, so far): one entry per language, the Japanese
- * one and its English translation, joined by their translation group. Its texts are each entry's own
- * fields; the rest (a section, an order) is shared, and EmDash copies it to the other language on publish.
+ * Reading a list kept the way EmDash is built (calendar changes, the weekly schedule, monthly calendars): one
+ * entry per language, the Japanese one and its English translation, joined by their translation group. Its texts
+ * are each entry's own fields; the rest (a date, an order) is shared, and EmDash copies it to the other language
+ * on publish.
  *
  * Apart from sync.ts, which reads the database, so the tests can run it in a browser.
  */

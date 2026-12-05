@@ -105,7 +105,6 @@ export const viewTexts = {
 			lessonsLink: "レッスン案内を見る",
 			hotelsTitle: "ホテルイベント",
 			firstPoints: "パートナー不要 ・ 経験不要",
-			firstLink: "はじめての方へのご案内",
 			contactTitle: "アクセス・お問い合わせ",
 			visitTitle: "所在地",
 			hoursTitle: "営業日",
@@ -135,7 +134,6 @@ export const viewTexts = {
 			lessonsLink: "See lessons",
 			hotelsTitle: "Hotel Nights",
 			firstPoints: "No partner needed · No experience needed",
-			firstLink: "Before your first visit",
 			contactTitle: "Contact & Access",
 			visitTitle: "Find us",
 			hoursTitle: "Open",
@@ -150,7 +148,6 @@ export const viewTexts = {
 			noBookingBody:
 				"レッスンの夜は、初めての方もおひとりの方も歓迎です。パートナーを連れてくる必要はありません。料金は受付で現金でお支払いください。",
 			schedule: "今月のスケジュールを見る",
-			faqTitle: "よくある質問",
 			priceNote: "料金にはすべて1ドリンクが含まれます。",
 			caption: "グループレッスンとパーティーの料金",
 			hotelNote: "月に2回の金曜日は、ホテルで初心者向けのレッスンとパーティー。",
@@ -163,7 +160,6 @@ export const viewTexts = {
 			noBookingBody:
 				"Beginners and people coming on their own are welcome on every class night, and you don't need to bring a partner. Pay in cash at the door.",
 			schedule: "See this month's schedule",
-			faqTitle: "Questions",
 			priceNote: "Every price includes one drink.",
 			caption: "Group class and party prices",
 			hotelNote: "Two Fridays a month, a beginner lesson and party at a hotel.",

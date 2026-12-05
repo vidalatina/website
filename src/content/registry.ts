@@ -11,7 +11,6 @@
  * pages keep reading `copy`, `site`, `tiers` and the rest as before.
  */
 import { copy } from "@/data/copy";
-import { faq } from "@/data/faq";
 import { flyers, photos, sizeOf } from "@/data/photos";
 import * as prices from "@/data/prices";
 import { site, venues } from "@/data/site";
@@ -478,7 +477,6 @@ function build(): Registry {
 		walk(section, ["site", name], page, [name]);
 	}
 	walk(venues, ["venues"], "access", ["venues"]);
-	for (const group of faq) walk(group.title, ["faq", group.id, "title"], "lessons", ["questions", group.id, "heading"]);
 
 	// The pages' own texts are kept as one table per language.
 	for (const [view, table] of Object.entries(viewTexts) as [string, Record<Lang, Record<string, string>>][]) {
@@ -520,7 +518,7 @@ function build(): Registry {
 		const title = fields.find((leaf) => leaf.key === titleKeys[page]);
 		if (!title || "columns" in title) throw new Error(`The ${page} form has no title text ${titleKeys[page]}`);
 		// The page's title and intro, its title in search results, then the texts the page holds itself, then
-		// those it shows from shared data (prices, contact details, venues, questions). Within each, the order
+		// those it shows from shared data (prices, contact details, venues). Within each, the order
 		// the code holds them. The blog's title in search results stays with the blog's texts in the shared form.
 		const own = (leaf: TextLeaf | ListLeaf) => /^(copy|views)\./.test(leaf.key) || (page === "site" && leaf.key.startsWith("site."));
 		const rank = (leaf: TextLeaf | ListLeaf) =>

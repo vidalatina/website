@@ -34,7 +34,7 @@ interface Props {
 	/** Share image: a site path such as "/photos/floor.jpg", or an absolute URL. */
 	image?: string;
 	booking?: { label: string; labelEdit?: EditAttrs; href: string; secondaryLabel?: string; secondaryHref?: string };
-	/** What search engines read about this page beyond the studio itself: an event, questions (see structured-data.ts). */
+	/** What search engines read about this page beyond the studio itself: an event (see structured-data.ts). */
 	jsonLd?: object[];
 	/** A news post: when it was published and last changed, as ISO dates. Search engines then read it as an article. */
 	article?: { published?: string; modified?: string };

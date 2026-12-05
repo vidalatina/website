@@ -36,7 +36,7 @@ const fields: { collection: string; field: string; from: Record<string, string>;
 const added: { collection: string; field: string; row: Record<string, string> }[] = [];
 
 /** Where wording from the code is saved: every page's form, and the lists that start from the code. */
-const collections = [...registry.forms.map((form) => form.collection), "prices", "faq", "regular_nights"];
+const collections = [...registry.forms.map((form) => form.collection), "prices", "regular_nights"];
 
 const address = process.argv[2];
 if (!address) throw new Error("Give the site's address, such as http://localhost:4321");
