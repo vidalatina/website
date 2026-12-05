@@ -185,14 +185,14 @@ export const lessonPacks: LessonPack[] = [
 		lessons: 5,
 		label: { ja: "5回パック", en: "5 lessons" },
 		validity: { ja: "有効期限6か月", en: "Valid for 6 months" },
-		saving: { ja: "5%オフ", en: "5% off" },
+		saving: { ja: "10%オフ", en: "10% off" },
 	},
 	{
 		id: "pack-10",
 		lessons: 10,
 		label: { ja: "10回パック", en: "10 lessons" },
 		validity: { ja: "有効期限12か月", en: "Valid for 12 months" },
-		saving: { ja: "10%オフ", en: "10% off" },
+		saving: { ja: "15%オフ", en: "15% off" },
 	},
 ];
 
