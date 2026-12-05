@@ -83,8 +83,9 @@ describe("registry", () => {
 		const firstPrice = lessons?.fields.findIndex((leaf) => leaf.key.startsWith("prices.")) ?? -1;
 		expect(firstPrice).toBeGreaterThan(0);
 		const rest = lessons?.fields.slice(firstPrice).map((leaf) => leaf.key.split(".")[0]) ?? [];
-		expect(rest.slice(-2)).toEqual(["faq", "faq"]);
-		expect(rest.slice(0, -2).every((root) => root === "prices")).toBe(true);
+		const headings = faq.length;
+		expect(rest.slice(-headings)).toEqual(faq.map(() => "faq"));
+		expect(rest.slice(0, -headings).every((root) => root === "prices")).toBe(true);
 		// A hotel night's heading comes from the weekly schedule, so it is no field.
 		expect(lessons?.fields.some((leaf) => leaf.key === "prices.groupPrices.w-osaka.day")).toBe(false);
 	});
@@ -113,7 +114,7 @@ describe("registry", () => {
 		expect(keys).toContain("copy.home.hero.headline");
 		expect(keys).toContain("views.home.eventsTitle");
 		expect(keys).toContain("site.address");
-		expect(keys).toContain("faq.classes.title");
+		expect(keys).toContain("faq.first-visit.title");
 		expect(registry.prices.map((leaf) => leaf.key)).toContain("prices.tiers.twoClasses.two-classes");
 		expect(registry.details.map((leaf) => leaf.key)).toEqual(expect.arrayContaining(["site.phone", "site.email"]));
 	});
@@ -307,8 +308,8 @@ describe("applyContent", () => {
 	});
 
 	test("question headings can be changed; the questions themselves live in their own list", () => {
-		save({ texts: { "faq.classes.title": { en: "About the classes" } } });
-		expect(faq.find((group) => group.id === "classes")?.title.en).toBe("About the classes");
+		save({ texts: { "faq.first-visit.title": { en: "Before you come" } } });
+		expect(faq.find((group) => group.id === "first-visit")?.title.en).toBe("Before you come");
 		expect(registry.texts.filter((leaf) => leaf.key.startsWith("faq.")).every((leaf) => leaf.key.endsWith(".title"))).toBe(true);
 	});
 });

@@ -191,7 +191,6 @@ export function getPendingEntries(lang: Lang): { collection: string; id: string 
 const pagePaths: Record<string, string> = { schedule: "/lessons", lessons: "/lessons", rental: "/venue-hire" };
 const faqPaths: Record<string, string> = {
 	"first-visit": "/lessons#faq",
-	classes: "/lessons#faq",
 };
 const listPaths: Record<string, string> = {
 	regular_nights: "/#schedule",

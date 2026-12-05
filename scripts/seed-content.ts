@@ -343,7 +343,7 @@ const faqCollection = {
 	label: "FAQ",
 	labelSingular: "Question",
 	description:
-		"よくある質問。「レッスンと料金」のページのいちばん下に出ます。セクションで見出しが決まります: first-visit = はじめての方、classes = レッスン。質問ごとに日本語の入力欄があり、英語は右の Translations から EN を開きます。セクションと並び順は日英共通で、公開すると英語にも写ります。 / Questions and answers, shown at the foot of the Lessons & Prices page. The section decides the heading one sits under: first-visit or classes. Each question is a Japanese entry with its English translation: for English, open EN under Translations on the right, and publish each. The section and order are shared: publishing one language copies them to the other. A question without English shows its Japanese on the English page.",
+		"よくある質問。「レッスンと料金」のページのいちばん下に出ます。はじめての方の疑問だけを置きます(料金・講師・ダンスの種類はページの上にあるので、ここではくり返しません)。セクションは first-visit = はじめての方。質問ごとに日本語の入力欄があり、英語は右の Translations から EN を開きます。セクションと並び順は日英共通で、公開すると英語にも写ります。 / Questions and answers, shown at the foot of the Lessons & Prices page. It holds what a first-timer asks; prices, teachers and dance styles are on the page above it, so they are not repeated here. Section: first-visit (Your first visit). Each question is a Japanese entry with its English translation: for English, open EN under Translations on the right, and publish each. The section and order are shared: publishing one language copies them to the other. A question without English shows its Japanese on the English page.",
 	icon: "question",
 	supports: ["drafts", "revisions", "search"],
 	titleField: "question",

@@ -7,7 +7,7 @@ export interface FaqItem {
 }
 
 export interface FaqGroup {
-	id: "first-visit" | "classes";
+	id: "first-visit";
 	title: L10n;
 	items: FaqItem[];
 }
@@ -73,50 +73,12 @@ export const faq: FaqGroup[] = [
 					en: "On the 7th floor of the Peony Building, 2 minutes on foot from exit 2 of Awaza Station on the Osaka Metro.",
 				},
 			},
-		],
-	},
-	{
-		id: "classes",
-		title: { ja: "レッスンについて", en: "Classes" },
-		items: [
 			{
 				id: "language",
 				question: { ja: "レッスンは何語ですか?", en: "What language are classes taught in?" },
 				answer: {
 					ja: "日本語と英語です。バータイムには、ネイティブスピーカーと英語やスペイン語で話すこともできます。",
 					en: "English and Japanese. At bar time you can also chat in English or Spanish with native speakers.",
-				},
-			},
-			{
-				id: "styles",
-				question: { ja: "どんなダンスを習えますか?", en: "Which dances can I learn?" },
-				answer: {
-					ja: "グループレッスンはサルサ(On1)、バチャータ、ブラジリアン・ズークです。プライベートレッスンでは、キゾンバ、ブラジリアン・サンバ、レディーススタイリング、ラテンフィットネスも習えます。",
-					en: "Group classes cover salsa On1, bachata and Brazilian zouk. Private lessons add kizomba, Brazilian samba, ladies styling and Latin fitness.",
-				},
-			},
-			{
-				id: "teachers",
-				question: { ja: "誰が教えていますか?", en: "Who teaches?" },
-				answer: {
-					ja: "オーナーのレニーとミオです。ふたりは20年以上、プロとしてラテンダンスを教えています。",
-					en: "Lenny and Mio, who run the studio. They have taught Latin dance professionally for more than 20 years.",
-				},
-			},
-			{
-				id: "private",
-				question: { ja: "プライベートレッスンの予約方法は?", en: "How do I book a private lesson?" },
-				answer: {
-					ja: "インスタグラムのDM、電話、メールでご希望の日時と人数をお知らせください。レニーとミオから折り返しご連絡します。",
-					en: "Send your preferred times and the number of people by Instagram message, phone or email. Lenny and Mio will get back to you to agree a time.",
-				},
-			},
-			{
-				id: "packs",
-				question: { ja: "回数券はありますか?", en: "Are there lesson packs?" },
-				answer: {
-					ja: "プライベートレッスンには5回パックと10回パックがあります。割引と有効期限は、このページのプライベートレッスンの料金をご覧ください。",
-					en: "For private lessons, yes: packs of 5 and of 10 lessons. Their discounts and how long each lasts are with the private lesson prices on this page.",
 				},
 			},
 		],

@@ -112,7 +112,7 @@ export interface Faq {
   status: string;
   question: string;
   answer: string;
-  section: "first-visit" | "classes";
+  section: "first-visit";
   order?: number;
   createdAt: Date;
   updatedAt: Date;
@@ -251,7 +251,6 @@ export interface PageLesson {
   private_lesson_rules?: string;
   private_styles?: unknown;
   faq_first_visit_title?: string;
-  faq_classes_title?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
