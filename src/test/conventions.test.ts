@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import nodeVersion from "../../.node-version?raw";
-import globalCss from "../styles/global.css?raw";
+import globalCssText from "../styles/global.css?raw";
 
 // The project's rules that code can check, read from the source files as text. Each failure message says what to
 // do instead; the reason is next to each check.
@@ -12,11 +12,23 @@ const sources: Record<string, string> = import.meta.glob(["/src/**/*.{ts,tsx,ast
 });
 /** The file without its comments, so a rule is not broken by a comment that names what it forbids. */
 const code = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/<!--[\s\S]*?-->/g, "").replace(/(^|[\s;{}(])\/\/.*$/gm, "$1");
+/** global.css without its comments, so a commented-out directive counts for nothing. */
+const globalCss = globalCssText.replace(/("[^"]*"|'[^']*')|\/\*[\s\S]*?\*\//g, (_, quoted) => quoted ?? "");
 const files = Object.entries(sources).map(([path, text]) => [path, code(text)] as [string, string]);
 const under = (...dirs: string[]) => files.filter(([path]) => dirs.some((dir) => path.startsWith(dir)));
 
 /** Every string literal in a file (quotes and template literals), the places class names are written. */
 const literals = (text: string) => [...text.matchAll(/"([^"\n]*)"|'([^'\n]*)'|`([^`]*)`/g)].map((m) => m[1] ?? m[2] ?? m[3]);
+/** A literal that reads as a list of Tailwind classes: lowercase class-shaped words, one with a variant or a dash. */
+const classy = (literal: string) => {
+	const words = literal.trim().split(/\s+/);
+	return words.every((w) => /^!?-?[a-z0-9@][\w:/.\[\]&>()%#=*,'"!-]*$/.test(w)) && words.some((w) => /[-:]/.test(w));
+};
+/** Class lists in a file: class and className attributes, and literals that read as class lists (cn(), cva(), style modules). */
+const classLists = (text: string) => [
+	...[...text.matchAll(/\bclass(?:Name)?=\s*(?:"([^"]*)"|'([^']*)'|\{\s*["'`]([^"'`]*)["'`]\s*\})/g)].map((m) => m[1] ?? m[2] ?? m[3]),
+	...literals(text).filter(classy),
+];
 const markup = under("/src/components/", "/src/site/", "/src/layouts/", "/src/pages/");
 
 describe("styles", () => {
@@ -27,7 +39,7 @@ describe("styles", () => {
 
 	test("page gutters use the shell utility, not the class container", () => {
 		for (const [path, text] of markup) {
-			for (const literal of literals(text)) expect(literal.split(/\s+/), `${path}: use "shell" for the page column`).not.toContain("container");
+			for (const list of classLists(text)) expect(list.split(/\s+/), `${path}: use "shell" for the page column`).not.toContain("container");
 		}
 	});
 
@@ -62,7 +74,7 @@ describe("styles", () => {
 				return path === source || path.startsWith(`${source}/`);
 			});
 		const writesClasses = (path: string, text: string) =>
-			path.endsWith(".tsx") || (path.endsWith(".astro") && /\bclass(:list)?=/.test(text)) || (/\.(ts|js)$/.test(path) && /\bcva\(/.test(text));
+			path.endsWith(".tsx") || (path.endsWith(".astro") && /\bclass(:list)?=/.test(text)) || (/\.(ts|js)$/.test(path) && (/\bcva\(/.test(text) || literals(text).some((l) => classy(l) && /(^|\s)((hover|focus|md|sm|lg|dark):|(bg|text|px|py|rounded|gap|font|border)-)/.test(l))));
 		for (const [path, text] of files) {
 			if (writesClasses(path, text)) expect(scanned(path), `${path}: add an @source line for it to src/styles/global.css`).toBe(true);
 		}
@@ -78,7 +90,7 @@ describe("pictures", () => {
 	test("every <img> spreads sizedPhoto (or sizedPhotoAttrs in Astro)", () => {
 		// Gives the browser Cloudflare's smaller copies (src/lib/photo-sizes.ts).
 		for (const [path, text] of markup) {
-			for (const tag of (text.match(/<img\s(?:=>|[^>])*>/g) ?? []).filter((tag) => /\bsrc=/.test(tag))) {
+			for (const tag of (text.match(/<img\s(?:"[^"]*"|'[^']*'|\{(?:[^{}]|\{[^{}]*\})*\}|[^>"'{])*>/g) ?? []).filter((tag) => /\bsrc=/.test(tag))) {
 				expect(tag, `${path}: spread {...sizedPhoto(src, sizes)} on the <img>`).toMatch(/\.\.\.sizedPhoto(Attrs)?\(/);
 			}
 		}
