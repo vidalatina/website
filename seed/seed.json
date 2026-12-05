@@ -846,7 +846,7 @@
 					"searchable": true,
 					"type": "text",
 					"options": {
-						"rows": 7
+						"rows": 6
 					}
 				},
 				{
@@ -1121,7 +1121,7 @@
 					"searchable": true,
 					"type": "text",
 					"options": {
-						"rows": 4
+						"rows": 6
 					}
 				},
 				{
@@ -1140,10 +1140,7 @@
 					"slug": "group_intro",
 					"label": "グループレッスンのリード文 / Group classes: intro",
 					"searchable": true,
-					"type": "text",
-					"options": {
-						"rows": 6
-					}
+					"type": "string"
 				},
 				{
 					"slug": "private_title",
@@ -1206,7 +1203,10 @@
 					"slug": "no_booking_title",
 					"label": "予約不要の案内の見出し / No booking needed: heading",
 					"searchable": true,
-					"type": "string"
+					"type": "text",
+					"options": {
+						"rows": 4
+					}
 				},
 				{
 					"slug": "no_booking_body",
@@ -1733,7 +1733,10 @@
 					"slug": "rates_lead",
 					"label": "料金のリード文 / Rates: intro",
 					"searchable": true,
-					"type": "string"
+					"type": "text",
+					"options": {
+						"rows": 4
+					}
 				},
 				{
 					"slug": "enquire_title",
@@ -1795,48 +1798,6 @@
 				{
 					"slug": "uses_title",
 					"label": "使い方の例の見出し / Uses: heading",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "main_room_size",
-					"label": "メインフロアの広さ / Main room: size",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "dressing_room_size",
-					"label": "控室の広さ / Dressing room: size",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "dressing_room_note",
-					"label": "控室の補足 / Dressing room: note",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "seated_count",
-					"label": "着席の人数 / Seated: capacity",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "seated_note",
-					"label": "着席の補足 / Seated: note",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "standing_count",
-					"label": "立席の人数 / Standing: capacity",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "standing_note",
-					"label": "立席の補足 / Standing: note",
 					"searchable": true,
 					"type": "string"
 				},
@@ -1916,7 +1877,7 @@
 				},
 				{
 					"slug": "hire_specs_main_room_value",
-					"label": "メインフロアのホームでの表示 / Main room: shown on Home",
+					"label": "メインフロアの広さ・人数 / Main room: figure",
 					"searchable": true,
 					"type": "string"
 				},
@@ -1928,7 +1889,13 @@
 				},
 				{
 					"slug": "hire_specs_dressing_room_value",
-					"label": "控室のホームでの表示 / Dressing room: shown on Home",
+					"label": "控室の広さ・人数 / Dressing room: figure",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "hire_specs_dressing_room_note",
+					"label": "控室の補足 / Dressing room: note",
 					"searchable": true,
 					"type": "string"
 				},
@@ -1940,7 +1907,13 @@
 				},
 				{
 					"slug": "hire_specs_seated_value",
-					"label": "着席のホームでの表示 / Seated: shown on Home",
+					"label": "着席の広さ・人数 / Seated: figure",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "hire_specs_seated_note",
+					"label": "着席の補足 / Seated: note",
 					"searchable": true,
 					"type": "string"
 				},
@@ -1952,7 +1925,13 @@
 				},
 				{
 					"slug": "hire_specs_standing_value",
-					"label": "立席のホームでの表示 / Standing: shown on Home",
+					"label": "立席の広さ・人数 / Standing: figure",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "hire_specs_standing_note",
+					"label": "立席の補足 / Standing: note",
 					"searchable": true,
 					"type": "string"
 				},
@@ -4032,7 +4011,7 @@
 				"status": "published",
 				"data": {
 					"name": "2名",
-					"amount": 11000,
+					"amount": 10000,
 					"note": "1名あたり・1時間",
 					"page": "lessons",
 					"place": "Private lessons, per person per hour",
@@ -4047,7 +4026,7 @@
 				"status": "published",
 				"data": {
 					"name": "2 people",
-					"amount": 11000,
+					"amount": 10000,
 					"note": "Per person, per hour",
 					"page": "lessons",
 					"place": "Private lessons, per person per hour",
@@ -6655,8 +6634,8 @@
 				"status": "published",
 				"data": {
 					"hero_line": "ラテンバー＆ダンススクール｜阿波座",
-					"hero_headline": "8時に習って、9時にはもう踊っている。",
-					"hero_lead": "大阪・阿波座のビル7階にある、ラテンダンスのスタジオ兼バーです。1時間のレッスンのあと、同じフロアがそのままパーティーになります。レッスンは水曜から土曜、火曜はバータイム。初めての方も、おひとりの方も歓迎です。",
+					"hero_headline": "ラテンダンスは初めてですか？",
+					"hero_lead": "VIDA LATINAは、大阪・阿波座の7階にあるフレンドリーなラテンバー＆ダンススタジオです。お一人でも、パートナーなしでも大丈夫。経験は必要ありません。",
 					"first_night_title": "はじめての夜",
 					"first_night_steps": [
 						{
@@ -6668,8 +6647,8 @@
 						{
 							"title_ja": "レッスンを受ける",
 							"title_en": "Take the class",
-							"body_ja": "1時間、レニーとミオが日本語と英語で基本のステップから教えます。パートナーがいなくても大丈夫です。",
-							"body_en": "An hour with Lenny and Mio, in English and Japanese, starting from the basic step. You don't need to bring a partner."
+							"body_ja": "レニーとミオが日本語と英語で基本のステップから教えます。パートナーがいなくても大丈夫です。",
+							"body_en": "Lenny and Mio will teach you, starting from the basic steps, in both Japanese and English. You don't need to bring a partner."
 						},
 						{
 							"title_ja": "そのままパーティーへ",
@@ -6678,9 +6657,9 @@
 							"body_en": "When the class ends, the same floor becomes the party. Try out what you just learned."
 						}
 					],
-					"about_title": "レニーとミオ",
+					"about_title": "私たちについて",
 					"about_body": "チリ・サンティアゴ出身のレニーと、広島出身のミオ。2002年にブリスベンで出会ってペアで踊りはじめ、2011年に大阪へ。20年以上、教えることと舞台に立つことを続けてきました。",
-					"hire_title": "スタジオを貸し切る",
+					"hire_title": "会場貸出",
 					"hire_body": "赤いカーテンのステージ、グランドピアノ、バーカウンターのある80㎡のフロアです。発表会、コンサート、撮影、パーティーに。着席40名、立席80名まで。",
 					"message_us": "Instagramでメッセージ",
 					"how_to_get": "行き方を見る",
@@ -6691,7 +6670,7 @@
 					"gallery_title": "パーティーの夜のフロア",
 					"about_link": "Vida Latinaについて",
 					"press": "大阪日日新聞(2024年)、テレビ番組「このへんトラベラー」(2012年)などで紹介されました。",
-					"hire_link": "貸し切りについて",
+					"hire_link": "会場貸出の詳細を見る",
 					"first_lead": "はじめての方も、おひとりの方も、流れはいつも同じです。",
 					"studio_body": "水曜から土曜はレッスンのあとにパーティー。火曜はレッスンのないバータイムです。",
 					"w_osaka_body": "リビングルームで初心者向けサルサレッスン、そのあとDJパーティー。通常は第1金曜日です。",
@@ -6700,7 +6679,7 @@
 					"schedule_title": "今月のスケジュール",
 					"legend": "色はダンスの種類を表しています。",
 					"lessons_title": "レッスン＆パーティー",
-					"lessons_link": "レッスン案内を見る",
+					"lessons_link": "レッスンと料金を見る",
 					"hotels_title": "ホテルイベント",
 					"first_points": "パートナー不要 ・ 経験不要",
 					"contact_title": "アクセス・お問い合わせ",
@@ -6717,8 +6696,8 @@
 				"status": "published",
 				"data": {
 					"hero_line": "Latin Bar & Dance School, Awaza, Osaka",
-					"hero_headline": "Learn it at eight. Dance it by nine.",
-					"hero_lead": "A Latin dance studio and bar on the 7th floor of a building in Awaza, Osaka. You take a one-hour class, then the same floor turns into a party. Classes run Wednesday to Saturday, with bar time on Tuesday. Beginners and people on their own are welcome.",
+					"hero_headline": "Never danced before?",
+					"hero_lead": "Vida Latina is a friendly Latin dance studio and bar on the 7th floor of a building in Awaza, Osaka. Come on your own or with friends — you don’t need a partner, and you don’t need experience.",
 					"first_night_title": "Your first night",
 					"first_night_steps": [
 						{
@@ -6730,8 +6709,8 @@
 						{
 							"title_ja": "レッスンを受ける",
 							"title_en": "Take the class",
-							"body_ja": "1時間、レニーとミオが日本語と英語で基本のステップから教えます。パートナーがいなくても大丈夫です。",
-							"body_en": "An hour with Lenny and Mio, in English and Japanese, starting from the basic step. You don't need to bring a partner."
+							"body_ja": "レニーとミオが日本語と英語で基本のステップから教えます。パートナーがいなくても大丈夫です。",
+							"body_en": "Lenny and Mio will teach you, starting from the basic steps, in both Japanese and English. You don't need to bring a partner."
 						},
 						{
 							"title_ja": "そのままパーティーへ",
@@ -6740,20 +6719,20 @@
 							"body_en": "When the class ends, the same floor becomes the party. Try out what you just learned."
 						}
 					],
-					"about_title": "Lenny and Mio",
+					"about_title": "About us",
 					"about_body": "Lenny is from Santiago, Chile, and Mio is from Hiroshima. They met in Brisbane in 2002, started dancing as a pair, and came to Osaka in 2011. They have been teaching and performing for more than twenty years.",
-					"hire_title": "Rent the studio",
+					"hire_title": "Venue Hire",
 					"hire_body": "An 80 m² floor with a red-curtained stage, a grand piano and a bar. For recitals, concerts, shoots and parties: 40 seated or 80 standing.",
 					"message_us": "Message us on Instagram",
 					"how_to_get": "How to get here",
 					"event_details": "Event details",
-					"events_title": "Coming up",
+					"events_title": "Coming Events",
 					"events_lead": "Concerts, shows and hotel parties. Some of them need a booking.",
 					"all_events": "All events",
 					"gallery_title": "What the floor looks like on a party night",
 					"about_link": "About Vida Latina",
 					"press": "Featured in the Osaka Nichinichi Shimbun (2024) and on the TV programme Konohen Traveler (2012).",
-					"hire_link": "Renting the studio",
+					"hire_link": "See Venue Hire details",
 					"first_lead": "Whether it is your first time or you are coming on your own, the night always runs the same way.",
 					"studio_body": "A class then a party, Wednesday to Saturday. Tuesday is bar time, with no class.",
 					"w_osaka_body": "A beginner salsa lesson in the Living Room, then a DJ party. Usually the 1st Friday.",
@@ -6762,7 +6741,7 @@
 					"schedule_title": "Monthly Schedule",
 					"legend": "The colours mark the dance styles.",
 					"lessons_title": "Lessons & Party",
-					"lessons_link": "See lessons",
+					"lessons_link": "See lessons & prices",
 					"hotels_title": "Hotel Nights",
 					"first_points": "No partner needed · No experience needed",
 					"contact_title": "Contact & Access",
@@ -6859,10 +6838,10 @@
 				"status": "published",
 				"data": {
 					"title": "レッスンと料金",
-					"intro": "レッスンの夜は毎回同じ流れです。1時間のレッスンのあと、同じフロアでパーティー。料金にはすべて1ドリンクが含まれます。",
+					"intro": "お一人での参加、初心者さんも大歓迎です！！VIDA LATINAの空間はとてもお洒落で、インターナショナルでフレンドリーな雰囲気です！きっと新しいお友達も沢山できると思います。ご予約なしでも参加OK！",
 					"seo_title": "サルサ・バチャータ・ズークのレッスンと料金｜Vida Latina 大阪",
 					"group_title": "グループレッスン",
-					"group_intro": "水曜はズークとサルサまたはバチャータ、木曜と土曜はサルサかバチャータ、金曜はバチャータとサルサ。初心者の方も、予約なしでそのままお越しください。",
+					"group_intro": "初心者の方も、予約なしでそのままお越しください。",
 					"private_title": "プライベートレッスン",
 					"private_intro": "レニーとミオのふたりが、1時間つきっきりで教えます。ふたりそろって教わる機会はなかなかありません。どちらか1人を希望される場合も料金は同じです。",
 					"private_large_group": "5名以上",
@@ -6872,8 +6851,8 @@
 					"private_styles_title": "教えられるスタイル",
 					"private_reasons_title": "こんな方に",
 					"taught_by": "担当：Lenny & Mio",
-					"no_booking_title": "予約はいりません。そのまま7階へどうぞ。",
-					"no_booking_body": "レッスンの夜は、初めての方もおひとりの方も歓迎です。パートナーを連れてくる必要はありません。料金は受付で現金でお支払いください。",
+					"no_booking_title": "予約はいりません。スケジュールを見てお時間の合う時にいつでもお越しくださいませ。",
+					"no_booking_body": "日曜・月曜は定休日です（祝日は特別営業の場合があります）。ゲストDJ・アーティスト出演日は別料金となります。",
 					"schedule": "今月のスケジュールを見る",
 					"price_note": "料金にはすべて1ドリンクが含まれます。",
 					"caption": "グループレッスンとパーティーの料金",
@@ -6898,16 +6877,16 @@
 					"lesson_packs_pack_10_saving": "15%オフ",
 					"private_lesson_reasons": [
 						{
-							"text_ja": "自分のペースや都合のいい時間で習いたい",
-							"text_en": "You want your own pace, at times that suit you"
-						},
-						{
 							"text_ja": "早く上達したい",
 							"text_en": "You want to progress faster"
 						},
 						{
 							"text_ja": "グループレッスンの内容を復習したい",
 							"text_en": "You want to go over what you learned in group classes"
+						},
+						{
+							"text_ja": "自分のペースや都合のいい時間で習いたい",
+							"text_en": "You want your own pace, at times that suit you"
 						},
 						{
 							"text_ja": "スタイリングやリードを細かく見てほしい",
@@ -6967,10 +6946,10 @@
 				"status": "published",
 				"data": {
 					"title": "Lessons and prices",
-					"intro": "Every class night has the same shape: a one-hour class, then a party on the same floor. Every price includes a drink.",
+					"intro": "Learn to dance, make new friends! No booking required.  VIDA LATINA offers a stylish, international, and friendly atmosphere. You’re sure to make plenty of new friends here! Feel free to drop by. No reservation required!",
 					"seo_title": "Salsa, bachata and zouk lessons in Osaka — Vida Latina",
 					"group_title": "Group classes",
-					"group_intro": "Zouk and then salsa or bachata on Wednesdays, salsa or bachata on Thursdays and Saturdays, bachata and salsa on Fridays. Beginners are welcome, and you don't need to book: just come.",
+					"group_intro": "Beginners are welcome, and you don't need to book: just come along!",
 					"private_title": "Private lessons",
 					"private_intro": "One hour with Lenny and Mio teaching together, which is rare. The price is the same if you would rather work with just one of them.",
 					"private_large_group": "5 or more",
@@ -6980,8 +6959,8 @@
 					"private_styles_title": "Styles we teach",
 					"private_reasons_title": "Good for",
 					"taught_by": "Taught by Lenny & Mio",
-					"no_booking_title": "No booking needed. Just come up to the 7th floor.",
-					"no_booking_body": "Beginners and people coming on their own are welcome on every class night, and you don't need to bring a partner. Pay in cash at the door.",
+					"no_booking_title": "No reservation is required. Please check the schedule and feel free to drop by whenever it suits you.",
+					"no_booking_body": "We are closed on Sundays and Mondays (though we may open on public holidays). Special admission fees apply on days featuring guest DJs or artists.",
 					"schedule": "See this month's schedule",
 					"price_note": "Every price includes one drink.",
 					"caption": "Group class and party prices",
@@ -7006,16 +6985,16 @@
 					"lesson_packs_pack_10_saving": "15% off",
 					"private_lesson_reasons": [
 						{
-							"text_ja": "自分のペースや都合のいい時間で習いたい",
-							"text_en": "You want your own pace, at times that suit you"
-						},
-						{
 							"text_ja": "早く上達したい",
 							"text_en": "You want to progress faster"
 						},
 						{
 							"text_ja": "グループレッスンの内容を復習したい",
 							"text_en": "You want to go over what you learned in group classes"
+						},
+						{
+							"text_ja": "自分のペースや都合のいい時間で習いたい",
+							"text_en": "You want your own pace, at times that suit you"
 						},
 						{
 							"text_ja": "スタイリングやリードを細かく見てほしい",
@@ -7144,7 +7123,7 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"title": "貸切・レンタル",
+					"title": "会場貸出",
 					"lead": "阿波座のビル7階、80㎡のフロアと控室をまるごとお貸しします。照明、音響、グランドピアノ、ドラムセット、ダンス用の床と鏡張りの壁まで、すべて料金に含まれます。",
 					"seo_title": "大阪・阿波座のレンタルスペース・貸切会場｜Vida Latina",
 					"enquire_checklist": [
@@ -7193,7 +7172,7 @@
 						}
 					],
 					"rates_title": "レンタル料金",
-					"rates_lead": "照明、音響、ピアノなどの設備はすべて料金に含まれます。",
+					"rates_lead": "照明・音響・楽屋など設備全ての使用(希望であれば受付のスタッフ付)",
 					"enquire_title": "空き状況を確認する",
 					"enquire_body": "お問い合わせフォームから送るか、直接ご連絡ください。次の内容を書いていただくとすぐにお返事できます。",
 					"directly": "インスタグラムのDM、電話、メールでも受け付けています。",
@@ -7204,13 +7183,6 @@
 					"specs_title": "スペースと設備",
 					"equipment_title": "設備",
 					"uses_title": "こんな使い方ができます",
-					"main_room_size": "80㎡",
-					"dressing_room_size": "10㎡",
-					"dressing_room_note": "ドレッサー付き",
-					"seated_count": "40名",
-					"seated_note": "コンサート、発表会",
-					"standing_count": "80名",
-					"standing_note": "ダンスパーティー",
 					"rules_title": "ご利用ルール",
 					"slideshow_label": "会場の写真",
 					"cash_only": "お支払いは現金のみです。",
@@ -7222,12 +7194,12 @@
 							"text_en": "Stage with a red curtain"
 						},
 						{
-							"text_ja": "舞台照明",
-							"text_en": "Stage lighting"
+							"text_ja": "舞台照明（社内スタッフが運営）",
+							"text_en": "Stage lighting (Operated by in-house staff)"
 						},
 						{
-							"text_ja": "音響設備",
-							"text_en": "Sound system"
+							"text_ja": "音響設備（社内スタッフが運営）",
+							"text_en": "Sound system (Operated by in-house staff)"
 						},
 						{
 							"text_ja": "グランドピアノ",
@@ -7255,15 +7227,18 @@
 						}
 					],
 					"hire_rates_tax_note": "料金はすべて税込です。",
-					"hire_rates_note": "ご来場の方お一人につき1ドリンク(500円)が加算されます。追加のドリンクはバーでお支払いください。\n時間帯は柔軟に調整できます。\nご希望があれば受付スタッフもご用意します。",
+					"hire_rates_note": "別途　1ドリンク ¥500 x 人数分\n(2杯目からの追加ドリンクはキャッシュオンでバーで直接購入をお願い致します。)\n時間帯は柔軟に調整できます。\nご希望があれば受付スタッフもご用意します。",
 					"hire_specs_main_room_label": "メインフロア",
 					"hire_specs_main_room_value": "80㎡",
 					"hire_specs_dressing_room_label": "控室",
-					"hire_specs_dressing_room_value": "10㎡(ドレッサー付き)",
+					"hire_specs_dressing_room_value": "10㎡",
+					"hire_specs_dressing_room_note": "ドレッサー付き",
 					"hire_specs_seated_label": "着席",
 					"hire_specs_seated_value": "40名",
+					"hire_specs_seated_note": "コンサート、発表会",
 					"hire_specs_standing_label": "立席",
 					"hire_specs_standing_value": "80名",
+					"hire_specs_standing_note": "ダンスパーティー",
 					"hire_specs_floor_value": "7階",
 					"hire_uses": [
 						{
@@ -7304,9 +7279,9 @@
 				"translationOf": "page_rental",
 				"status": "published",
 				"data": {
-					"title": "Venue rental",
+					"title": "Venue Hire",
 					"lead": "Rent the whole 7th floor in Awaza: an 80 m² room and a dressing room. Lighting, sound, the grand piano, a drum kit, a sprung floor and a mirror wall are all included in the price.",
-					"seo_title": "Venue rental in Awaza, Osaka — Vida Latina",
+					"seo_title": "Venue hire in Awaza, Osaka — Vida Latina",
 					"enquire_checklist": [
 						{
 							"text_ja": "希望の日付",
@@ -7353,7 +7328,7 @@
 						}
 					],
 					"rates_title": "Rates",
-					"rates_lead": "Lighting, sound, the piano and everything else in the room are included.",
+					"rates_lead": "Use of all equipment including lighting, sound, dressing room, etc.(Reception staff included if desired)",
 					"enquire_title": "Check availability",
 					"enquire_body": "Send us the enquiry form, or write to us directly. Include these and we can answer straight away:",
 					"directly": "Or message us on Instagram, call or email.",
@@ -7364,13 +7339,6 @@
 					"specs_title": "The room",
 					"equipment_title": "What's in the room",
 					"uses_title": "What people rent it for",
-					"main_room_size": "80 m²",
-					"dressing_room_size": "10 m²",
-					"dressing_room_note": "With dressing tables",
-					"seated_count": "40",
-					"seated_note": "Concerts and recitals",
-					"standing_count": "80",
-					"standing_note": "Dance parties",
 					"rules_title": "House rules",
 					"slideshow_label": "Photos of the room",
 					"cash_only": "Payment is in cash only.",
@@ -7382,12 +7350,12 @@
 							"text_en": "Stage with a red curtain"
 						},
 						{
-							"text_ja": "舞台照明",
-							"text_en": "Stage lighting"
+							"text_ja": "舞台照明（社内スタッフが運営）",
+							"text_en": "Stage lighting (Operated by in-house staff)"
 						},
 						{
-							"text_ja": "音響設備",
-							"text_en": "Sound system"
+							"text_ja": "音響設備（社内スタッフが運営）",
+							"text_en": "Sound system (Operated by in-house staff)"
 						},
 						{
 							"text_ja": "グランドピアノ",
@@ -7415,15 +7383,18 @@
 						}
 					],
 					"hire_rates_tax_note": "All rates include tax.",
-					"hire_rates_note": "One ¥500 drink per guest is added. Further drinks are paid at the bar.\nTime slots are flexible.\nReception staff are included on request.",
+					"hire_rates_note": "Plus 1 drink @ 500yen per person (Additional drinks can be purchased at the bar)\nTime slots are flexible.\nReception staff are included on request.",
 					"hire_specs_main_room_label": "Main room",
 					"hire_specs_main_room_value": "80 m²",
 					"hire_specs_dressing_room_label": "Dressing room",
-					"hire_specs_dressing_room_value": "10 m², with dressing tables",
+					"hire_specs_dressing_room_value": "10 m²",
+					"hire_specs_dressing_room_note": "With dressing tables",
 					"hire_specs_seated_label": "Seated",
-					"hire_specs_seated_value": "40 people",
+					"hire_specs_seated_value": "40",
+					"hire_specs_seated_note": "Concerts and recitals",
 					"hire_specs_standing_label": "Standing",
-					"hire_specs_standing_value": "80 people",
+					"hire_specs_standing_value": "80",
+					"hire_specs_standing_note": "Dance parties",
 					"hire_specs_floor_value": "7th floor",
 					"hire_uses": [
 						{
@@ -7465,7 +7436,7 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"title": "Vida Latina について",
+					"title": "私たちについて",
 					"lead": "レニーとミオは20年以上、ふたりでラテンダンスを教え、舞台に立ってきました。ブリスベンから大阪へ、そして阿波座の今の部屋へ。",
 					"seo_title": "Vida Latina について｜大阪・阿波座のラテンダンススタジオ＆バー",
 					"history": "レニーはチリのサンティアゴ出身、ミオは広島出身です。ふたりは2002年にオーストラリアのブリスベンで出会い、ペアで踊りはじめました。\n\n2005年にブリスベンでスタジオを開き、ダンサーを育てながら、ラテンダンスとアクロバットを組み合わせた舞台で各地をまわりました。\n\n2011年に日本へ移り、大阪・十三でスタジオを始めます。2015年7月30日、より広い阿波座の今の部屋へ。ここはスタジオであり、バーであり、小さな劇場とライブ会場でもあります。2026年10月には24周年を迎えました。",
@@ -7474,7 +7445,7 @@
 					"instructors_roles": "Salsa & Latin Dancers / Choreographers / Instructors",
 					"instructors_profile": "南米チリ・サンティアゴ出身のレニーと、広島出身のミオ。2002年、オーストラリア・ブリスベンで出会い、ダンスパートナーとしての活動をスタート。2005年に同地でラテンダンスカンパニー VIDA LATINA（ヴィダ・ラティーナ） を設立し、スタジオをオープン。2011年には活動拠点を日本へ移し、大阪にスタジオを開設した。\n\nサルサをはじめとする多彩なラテンダンスをベースに、アクロバットを取り入れたダイナミックで躍動感あふれるパフォーマンスを得意とし、独自のスタイルでダンスショーの振付・演出・制作を手がける。これまでオーストラリア、ニュージーランド、マレーシア、シンガポール、日本など、国内外のさまざまな都市でショーやワークショップを開催し、多くのダンサーを育成してきた。\n\n日本を代表するサルサバンド「オルケスタ・デ・ラ・ルス」の30周年記念ライブや、世界的なサルサシンガー、ビクトル・マヌエルの日本公演にもダンサーとして出演。\n\n現在は大阪を拠点に、ダンスレッスンやパフォーマンス、アーティストとのコラボレーション、イベントやショーのプロデュースなど幅広く活動している。また、ライブハウス＆多目的アートスペース VIDA LATINA の運営・クリエイティブプロデュースにも携わり、ダンスと音楽、アートを通じて人々が出会い、新たなライフスタイルを楽しめる場を創造している。\n\nオーストラリアで培った国際的な経験と独自の表現力を生かし、ラテンダンスの魅力をより多くの人々へ届けるとともに、ダンスを通じた人と人とのつながり、新しい文化やコミュニティの創出を目指している。",
 					"instructors_note": "Lenny & Mio は、日本のラテンダンス界を代表するアーティストとして知られています。トップアーティストのショーを間近で見られるのも、VIDA LATINA の魅力の一つです。",
-					"cta_title": "阿波座で会いましょう",
+					"cta_title": "VIDA LATINAで会いましょう",
 					"cta_body": "火曜から土曜の夜、スタジオは開いています。初めての方もおひとりの方も、予約なしでどうぞ。",
 					"cta_primary": "スケジュールを見る",
 					"cta_secondary": "アクセス",
@@ -7512,7 +7483,7 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"title": "アクセスとお問い合わせ",
+					"title": "アクセス・お問い合わせ",
 					"intro": "スタジオは阿波座駅のすぐ近く、ピオーニビルの7階です。営業は火曜から土曜の夜。ご質問はインスタグラムのDM、電話、メールでどうぞ。",
 					"seo_title": "アクセス・お問い合わせ｜Vida Latina（大阪・阿波座）",
 					"directions_title": "行き方",
@@ -7530,8 +7501,8 @@
 							"text_en": "Walk about 2 minutes to the Peony Building at 4-3-16 Itachibori."
 						},
 						{
-							"text_ja": "エレベーターで7階へ上がります。",
-							"text_en": "Take the lift to the 7th floor."
+							"text_ja": "エレベーターで7階へ上がります。降りて目の前が入口です。",
+							"text_en": "Take the lift to the 7th floor. The entrance is right in front of the lift."
 						}
 					],
 					"channels_instagram_note": "いちばん早くお返事できる窓口です。",
@@ -7562,7 +7533,7 @@
 				"translationOf": "page_access",
 				"status": "published",
 				"data": {
-					"title": "Access and contact",
+					"title": "Contact & Access",
 					"intro": "The studio is a short walk from Awaza Station, on the 7th floor of the Peony Building. We are open Tuesday to Saturday evenings. For questions, message us on Instagram, call or email.",
 					"seo_title": "Access and contact — Vida Latina, Awaza, Osaka",
 					"directions_title": "Getting here",
@@ -7580,8 +7551,8 @@
 							"text_en": "Walk about 2 minutes to the Peony Building at 4-3-16 Itachibori."
 						},
 						{
-							"text_ja": "エレベーターで7階へ上がります。",
-							"text_en": "Take the lift to the 7th floor."
+							"text_ja": "エレベーターで7階へ上がります。降りて目の前が入口です。",
+							"text_en": "Take the lift to the 7th floor. The entrance is right in front of the lift."
 						}
 					],
 					"channels_instagram_note": "Where we reply first.",
