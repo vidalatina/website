@@ -144,7 +144,8 @@ function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
       <div
         className={cn(
           "flex",
-          orientation === "horizontal" ? "-ml-4" : "-mt-4 flex-col",
+          // The browser keeps vertical scrolling and pinch zoom; Embla takes the sideways swipe.
+          orientation === "horizontal" ? "-ml-4 touch-pan-y touch-pinch-zoom" : "-mt-4 flex-col touch-pan-x touch-pinch-zoom",
           className
         )}
         {...props}

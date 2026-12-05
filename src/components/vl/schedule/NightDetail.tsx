@@ -37,7 +37,7 @@ export function NightDetail({
 	const heading = open ? undefined : night.status === "closed" ? texts.closedOnDay : texts.privateOnDay;
 
 	return (
-		<article className={cn("flex flex-col gap-4", className)} lang={lang}>
+		<article className={cn("flex min-w-0 flex-col gap-4 [overflow-wrap:anywhere]", className)} lang={lang}>
 			<header className="flex flex-col items-start gap-1.5">
 				{showDate ? <DayBadge date={night.date} lang={lang} /> : null}
 				<Heading
@@ -70,7 +70,7 @@ export function NightDetail({
 
 					{night.slots.length ? (
 						<section aria-label={s.times}>
-							<ol data-vl-edit={night.edit ? `${night.edit}:slots` : undefined} className="m-0 grid list-none grid-cols-[max-content_1fr] gap-x-3 p-0">
+							<ol data-vl-edit={night.edit ? `${night.edit}:slots` : undefined} className="m-0 grid list-none grid-cols-[max-content_minmax(0,1fr)] gap-x-3 p-0">
 								{night.slots.map((slot) => (
 									<li
 										key={`${slot.start}-${slot.kind}`}

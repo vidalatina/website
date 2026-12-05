@@ -1,0 +1,108 @@
+---
+/**
+ * Dev only (answers 404 in a build): the event, news and night components with demo data or with the worst an
+ * editor can realistically save, behind a toggle at the foot of the page (`?data=worst`, `?lang=en`). The data
+ * is in src/dev/worst-case.ts.
+ */
+import Site from "@/layouts/Site.astro";
+import { EventDetail } from "@/components/vl/events/EventDetail";
+import { FeaturedEvent } from "@/components/vl/events/FeaturedEvent";
+import { HotelNights } from "@/components/vl/events/HotelNights";
+import { PosterCard } from "@/components/vl/events/PosterCard";
+import { NewsBoard } from "@/components/vl/news/NewsBoard";
+import { NightDetail } from "@/components/vl/schedule/NightDetail";
+import { TonightCard } from "@/components/vl/schedule/TonightCard";
+import { copy } from "@/data/copy";
+import { getPhoto } from "@/data/photos";
+import { venues } from "@/data/site";
+import type { Lang } from "@/data/types";
+import { contacts, dataSets, type DataSet, events, hotelItems, newsTexts, nights, posts, venueList } from "@/dev/worst-case";
+
+if (!import.meta.env.DEV) return new Response(null, { status: 404 });
+
+const params = Astro.url.searchParams;
+const data = (dataSets as string[]).includes(params.get("data") ?? "") ? (params.get("data") as DataSet) : "demo";
+const lang: Lang = params.get("lang") === "en" ? "en" : "ja";
+const contact = data === "worst" ? contacts.worst : contacts.demo;
+const flyer = getPhoto("gabriel-palatchi");
+const banner = getPhoto("nye-moxy-banner");
+const list = events[data];
+const link = (next: Partial<{ data: string; lang: string }>) => `?data=${next.data ?? data}&lang=${next.lang ?? lang}`;
+const h2 = "font-display text-highlight mt-12 mb-4 text-2xl";
+---
+
+<Site lang={lang} path="/dev/break-ui" title="Break UI" description="Worst-case data for the site's components.">
+	<div class="shell pt-6 pb-40">
+		<h2 class={h2}>PosterCard</h2>
+		{list.length ? (
+			<ul role="list" class="m-0 grid list-none gap-[18px] p-0 min-[720px]:grid-cols-2">
+				{list.map((event, i) => (
+					<li class="flex min-w-0">
+						<PosterCard event={event} lang={lang} href="#" photo={i === 0 ? flyer : undefined} venue={venues[event.venue]} contact={contact} className="w-full" />
+					</li>
+				))}
+			</ul>
+		) : <p>No events.</p>}
+
+		<h2 class={h2}>FeaturedEvent</h2>
+		{list[0] ? (
+			<FeaturedEvent heading={lang === "ja" ? "注目のイベント" : "Featured event"} event={list[0]} lang={lang} href="#" banner={banner} venue={venues[list[0].venue]} contact={contact} />
+		) : null}
+
+		<h2 class={h2}>EventDetail + TicketPanel</h2>
+		{list.map((event, i) => (
+			<div class="mb-8">
+				<EventDetail client:load event={event} lang={lang} texts={copy.events.event} venue={venues[event.venue]} photo={i === 0 ? flyer : undefined} backHref="#" contact={contact} />
+			</div>
+		))}
+
+		<h2 class={h2}>HotelNights</h2>
+		<HotelNights items={hotelItems[data]} lang={lang} contact={contact} />
+
+		<h2 class={h2}>TonightCard</h2>
+		{nights[data].map((night) => (
+			<div class="mb-6">
+				<TonightCard
+					night={night}
+					lang={lang}
+					texts={copy.shared.nights}
+					venues={venueList}
+					isToday
+					nextOpen={night.status === "open" ? undefined : nights.demo[0]}
+					primaryAction={{ label: data === "worst" ? (lang === "ja" ? "クラスとパーティーの料金・ご予約方法を見る" : "See class and party prices and how to book") : lang === "ja" ? "料金" : "Prices", href: "#" }}
+					secondaryAction={{ label: lang === "ja" ? "アクセス" : "Getting here", href: "#" }}
+				/>
+			</div>
+		))}
+
+		<h2 class={h2}>NightDetail</h2>
+		{nights[data].map((night) => (
+			<div class="bg-card mb-6 rounded-lg border p-5">
+				<NightDetail night={night} lang={lang} texts={copy.shared.nights} venues={venueList} />
+			</div>
+		))}
+
+		<h2 class={h2}>NewsBoard</h2>
+		<NewsBoard client:load lang={lang} posts={posts[data]} texts={newsTexts(lang)} />
+	</div>
+
+	<nav
+		aria-label="Dev data"
+		style="position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:100;display:flex;gap:6px;align-items:center;font:12px system-ui,sans-serif;white-space:nowrap;"
+	>
+		<span style="display:flex;background:#e5e5e5;border-radius:999px;padding:3px;">
+			{dataSets.map((set) => (
+				<a
+					href={link({ data: set })}
+					data-astro-reload
+					style={`padding:6px 9px;border-radius:999px;color:#111;text-decoration:none;${set === data ? "background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);" : ""}`}
+				>
+					{set === "demo" ? "Demo data" : set === "worst" ? "Worst case" : set === "empty" ? "Empty" : "One"}
+				</a>
+			))}
+		</span>
+		<a href={link({ lang: lang === "ja" ? "en" : "ja" })} data-astro-reload style="padding:6px 9px;border-radius:999px;background:#e5e5e5;color:#111;text-decoration:none;">
+			{lang === "ja" ? "EN" : "JA"}
+		</a>
+	</nav>
+</Site>
