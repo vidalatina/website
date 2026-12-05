@@ -18,13 +18,7 @@ import { patiently, siteClient } from "./site-client";
  *   "1日(12時間)": "1日(9時間)",
  *   "Full day (12 hours)": "Full day (9 hours)",
  */
-// The answer about lesson packs, which gave the discounts the studio has since changed on the Lessons page.
-const replaced: Record<string, string> = {
-	"プライベートレッスンには5回パック(5%オフ、有効期限6か月)と10回パック(10%オフ、有効期限12か月)があります。":
-		"プライベートレッスンには5回パックと10回パックがあります。割引と有効期限は、このページのプライベートレッスンの料金をご覧ください。",
-	"For private lessons, yes: 5 lessons at 5% off (valid for 6 months) or 10 lessons at 10% off (valid for 12 months).":
-		"For private lessons, yes: packs of 5 and of 10 lessons. Their discounts and how long each lasts are with the private lesson prices on this page.",
-};
+const replaced: Record<string, string> = {};
 
 /**
  * Wording that is too short to replace wherever it appears ("News" could be anyone's text): one text of
