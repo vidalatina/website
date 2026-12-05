@@ -33,7 +33,7 @@ const panel = "text-base data-ending-style:hidden";
 const trigger =
 	"z-10 h-10 lift-0 min-w-20 px-4 text-sm text-muted-foreground transition-colors duration-200 sm:min-w-24 sm:px-5 data-[selected]:bg-transparent data-[selected]:text-background data-[selected]:hover:text-background dark:data-[selected]:border-transparent dark:data-[selected]:bg-transparent dark:data-[selected]:text-background dark:data-[selected]:hover:text-background group-has-[[data-slot=tabs-indicator]:not([data-visible])]/tabs-list:data-[selected]:bg-cream! motion-reduce:transition-none";
 const pill =
-	"bg-cream absolute top-(--active-tab-top) left-(--active-tab-left) h-(--active-tab-height) w-(--active-tab-width) rounded-xl transition-[left,width] duration-300 ease-out not-data-visible:hidden data-[activation-direction=none]:transition-none motion-reduce:transition-none";
+	"bg-cream absolute top-(--active-tab-top) left-0 translate-x-(--active-tab-left) h-(--active-tab-height) w-(--active-tab-width) rounded-xl transition-[translate,width] duration-250 ease-out not-data-visible:hidden data-[activation-direction=none]:transition-none motion-reduce:transition-none";
 
 export function ScheduleExplorer({
 	monthNights,

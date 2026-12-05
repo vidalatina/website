@@ -66,7 +66,7 @@ function NightFacts({ night, lang, texts, venues }: { night: Night; lang: Lang; 
 			) : null}
 
 			{night.slots.length ? (
-				<ol aria-label={s.times} data-vl-edit={night.edit ? `${night.edit}:slots` : undefined} className="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-3 sm:gap-x-5">
+				<ol aria-label={s.times} data-vl-edit={night.edit ? `${night.edit}:slots` : undefined} className="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-4 gap-y-3 sm:gap-x-5">
 					{night.slots.map((slot) => (
 						<li key={`${slot.start}-${slot.kind}`} className="col-span-2 grid grid-cols-subgrid items-center">
 							<span className="font-display text-2xl leading-none tabular-nums sm:text-4xl">{slotTime(slot)}</span>
@@ -87,7 +87,7 @@ function NightFacts({ night, lang, texts, venues }: { night: Night; lang: Lang; 
 				<div className="flex flex-col gap-2 sm:gap-3">
 					<dl
 						aria-label={s.prices}
-						className="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1.5 sm:flex sm:flex-wrap sm:gap-x-8 sm:gap-y-4"
+						className="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-4 gap-y-1.5 sm:flex sm:flex-wrap sm:gap-x-8 sm:gap-y-4"
 					>
 						{night.prices.map((tier) => (
 							// Phones: one row per price, the figure first. From sm up: the figure over its label.
@@ -170,7 +170,7 @@ export function TonightCard({
 			lang={lang}
 			className={cn(
 				"bg-wine text-cream relative isolate overflow-hidden rounded-[1.75rem]",
-				"grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]",
+				"grid grid-cols-[minmax(0,1fr)] [overflow-wrap:anywhere] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]",
 				className,
 			)}
 		>
@@ -227,7 +227,7 @@ export function TonightCard({
 				{primaryAction?.label || secondaryAction?.label ? (
 					<div className="flex flex-wrap gap-3">
 						{primaryAction?.label ? (
-							<a {...primaryAction.edit} href={primaryAction.href} className={cn(buttonVariants({ size: "lg" }), "h-12 px-6 text-base")}>
+							<a {...primaryAction.edit} href={primaryAction.href} className={cn(buttonVariants({ size: "lg" }), "h-auto min-h-12 px-6 py-2.5 text-center text-base whitespace-normal")}>
 								{primaryAction.label}
 							</a>
 						) : null}
@@ -237,7 +237,7 @@ export function TonightCard({
 								href={secondaryAction.href}
 								className={cn(
 									buttonVariants({ variant: "outline", size: "lg" }),
-									"border-cream/40 h-12 bg-transparent px-6 text-base",
+									"border-cream/40 h-auto min-h-12 bg-transparent px-6 py-2.5 text-center text-base whitespace-normal",
 								)}
 							>
 								{secondaryAction.label}

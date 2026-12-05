@@ -5,7 +5,8 @@ import { cn } from "@/lib/utils";
 /** Keyboard focus on the page: a solid outline in the ring colour (berry on cream, gold on burgundy). */
 export const focus = "outline-none focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-export const card = "bg-card text-card-foreground border-border rounded-lg border p-[22px] shadow-(--shadow-card)";
+/** A card holds editors' words: `min-w-0` and `overflow-wrap: anywhere` keep a long URL, email or Japanese phrase from widening it past the screen. */
+export const card = "bg-card text-card-foreground border-border min-w-0 rounded-lg border p-[22px] shadow-(--shadow-card) [overflow-wrap:anywhere]";
 
 /** The three buttons, for a link that should look like one. A real button uses `<Button>`. */
 export const button = cn(buttonVariants({ variant: "wine" }));

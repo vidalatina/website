@@ -113,6 +113,28 @@
     descent-override: 34.20%;
     line-gap-override: 0%;
 }
+/* The yen sign: Zen Kaku draws it wide (0.92em regular, 0.85em bold) and Hiragino narrow (0.69em, 0.77em), so a
+   price grew by a quarter of an em when the font came in. Scaled to Zen Kaku's width, line metrics kept. */
+@font-face {
+    font-family: "Zen Kaku Gothic New Fallback";
+    src: local("Hiragino Kaku Gothic ProN W3"), local("HiraKakuProN-W3"), local("Hiragino Sans W3"), local("HiraginoSans-W3");
+    font-weight: 100 599;
+    unicode-range: U+00A5;
+    size-adjust: 133.43%;
+    ascent-override: 86.94%;
+    descent-override: 21.73%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Zen Kaku Gothic New Fallback";
+    src: local("Hiragino Kaku Gothic ProN W6"), local("HiraKakuProN-W6"), local("Hiragino Sans W6"), local("HiraginoSans-W6");
+    font-weight: 600 1000;
+    unicode-range: U+00A5;
+    size-adjust: 110.95%;
+    ascent-override: 104.55%;
+    descent-override: 26.14%;
+    line-gap-override: 0%;
+}
 
 /* Light by default and dark when the device asks for it, as in Lenny's mockup, unless the visitor picked one
    with the header's theme button: the layout's head script then sets data-theme="light" or "dark" on <html>.
@@ -140,6 +162,9 @@
 }
 
 @theme inline {
+    /* Stronger than Tailwind's stock curves: `ease-out` answers at once and settles softly. */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     --font-heading: var(--font-sans);
     --font-sans: 'Zen Kaku Gothic New', 'Zen Kaku Gothic New Fallback', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
     --font-display: 'Shippori Mincho B1', 'Shippori Mincho B1 Fallback', 'Hiragino Mincho ProN', serif;
@@ -366,6 +391,21 @@
       scroll-padding-top: 10rem;
     }
   }
+  /* On a phone: no grey flash over a tapped link or button (each has its own pressed state instead), no text
+     made larger in landscape, no wait for a double tap on a control, and no selecting a control's label with a
+     long press. Text that is content stays selectable. */
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  a, button, summary, label, [role="button"], [role="tab"], [role="radio"], [role="option"] {
+    touch-action: manipulation;
+  }
+  button, [role="button"], [role="tab"], [role="radio"] {
+    -webkit-user-select: none;
+    user-select: none;
+  }
   body {
     @apply bg-background text-foreground antialiased;
     font-size: 16.5px;
@@ -405,8 +445,9 @@
 
 /* Page gutter and width. Not named "container": the template owns that class. */
 /* Page gutter and width: the mockup's 1060px column with 20px gutters. Not named "container": Tailwind owns that. */
+/* The gutters grow to clear the notch on a phone held sideways (the viewport has `viewport-fit=cover`). */
 @utility shell {
-  width: min(100% - 2.5rem, 1020px);
+  width: min(100% - 2.5rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px), 1020px);
   margin-inline: auto;
 }
 
@@ -448,8 +489,11 @@
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
-  .vl-prose a:hover {
-    text-decoration-thickness: 2px;
+  /* Gated, as Tailwind's hover: is: a tap on a phone would leave the link thick until the next tap. */
+  @media (hover: hover) {
+    .vl-prose a:hover {
+      text-decoration-thickness: 2px;
+    }
   }
   .vl-prose :is(ul, ol) {
     padding-inline-start: 1.4em;

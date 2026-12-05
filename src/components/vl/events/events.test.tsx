@@ -210,7 +210,7 @@ describe("PosterCard", () => {
 		await expect.element(screen.getByRole("link", { name: "Gabriel Palatchi, solo piano" })).toHaveAttribute("href", "/en/events/palatchi");
 		expect(screen.container.querySelector("time[datetime='2026-11-27']")?.textContent).toBe("11/27 (Fri)");
 		await expect.element(screen.getByText("Doors 19:00, start 20:00")).toBeVisible();
-		await expect.element(screen.getByText(/Booked in advance ¥4,000/)).toBeVisible();
+		await expect.element(screen.getByText(/Booked in advance\s¥4,000/)).toBeVisible();
 		await expect.element(screen.getByText("Bookings & enquiries:")).toBeVisible();
 		await expect.element(screen.getByRole("button", { name: /Flyer for Gabriel Palatchi/ })).toBeVisible();
 		// A studio event does not name its venue; an event away from the studio does.

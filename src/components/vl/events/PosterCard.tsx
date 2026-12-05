@@ -106,9 +106,10 @@ function PriceLine({ event, lang, className }: { event: VLEvent; lang: Lang; cla
 				<span key={tier.id}>
 					{i ? <span aria-hidden="true"> ・ </span> : null}
 					<span className={tier.soldOut ? "line-through" : undefined}>
-						{t(tier.label, lang)} {formatYen(tier.amount)}
+						{/* A no-break space keeps each amount on the line of its name. */}
+						{t(tier.label, lang)}{"\u00a0"}{formatYen(tier.amount)}
 					</span>
-					{tier.note ? <span className="text-[15px] font-bold">({t(tier.note, lang)})</span> : null}
+					{tier.note ? <span className="text-[15px] font-bold">{lang === "ja" ? "" : " "}({t(tier.note, lang)})</span> : null}
 					{tier.soldOut ? <span> {str.soldOut}</span> : null}
 				</span>
 			))}

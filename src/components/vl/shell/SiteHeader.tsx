@@ -54,7 +54,7 @@ function ThemeToggle({ lang }: { lang: Lang }) {
 			type="button"
 			data-vl-theme-toggle=""
 			className={cn(
-				"text-on-wine border-on-wine/35 hover:border-gold-soft hover:text-gold-soft grid size-11 flex-none cursor-pointer place-items-center rounded-full border-[1.5px] transition-colors duration-150 motion-reduce:transition-none",
+				"text-on-wine border-on-wine/35 hover:border-gold-soft hover:text-gold-soft grid size-11 flex-none cursor-pointer place-items-center rounded-full border-[1.5px] transition-[color,border-color,scale] duration-150 ease-out motion-safe:active:scale-[0.94] motion-reduce:transition-none",
 				goldFocus,
 			)}
 		>
@@ -95,7 +95,7 @@ export function SiteHeader({
 	const s = strings[lang];
 	return (
 		<header className="bg-wine text-on-wine z-40 shadow-[0_4px_18px_rgba(43,5,12,0.35)] sm:sticky sm:top-0">
-			<div className="mx-auto max-w-[1060px] px-5 pt-3.5 pb-3">
+			<div className="mx-auto max-w-[1060px] ps-[max(1.25rem,env(safe-area-inset-left,0px))] pe-[max(1.25rem,env(safe-area-inset-right,0px))] pt-3.5 pb-3">
 				<div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
 					<a
 						href={href("/", lang)}
@@ -117,7 +117,7 @@ export function SiteHeader({
 							lang={other(lang)}
 							hrefLang={other(lang)}
 							className={cn(
-								"inline-flex min-h-11 flex-none items-center gap-1 rounded-full border-[1.5px] px-5 lift-[9px] text-[15px] leading-[1.3] font-black no-underline shadow-[0_6px_16px_rgba(0,0,0,0.25)] max-[560px]:px-3.5 max-[560px]:lift-2 max-[560px]:text-sm",
+								"inline-flex min-h-11 flex-none items-center gap-1 rounded-full border-[1.5px] transition-[color,background-color,border-color,scale] duration-150 ease-out motion-safe:active:scale-[0.97] px-5 lift-[9px] text-[15px] leading-[1.3] font-black no-underline shadow-[0_6px_16px_rgba(0,0,0,0.25)] max-[560px]:px-3.5 max-[560px]:lift-2 max-[560px]:text-sm",
 								lang === "ja"
 									? "bg-gold border-gold text-on-gold hover:bg-gold-soft hover:border-gold-soft"
 									: "border-on-wine bg-on-wine text-wine hover:bg-gold-soft hover:border-gold-soft",
@@ -142,7 +142,7 @@ export function SiteHeader({
 										href={href(item.path, lang)}
 										aria-current={state}
 										className={cn(
-											"group/pill flex min-h-11 w-full flex-col items-center justify-center rounded-full border-[1.5px] border-on-wine/35 px-2.5 lift-[7px] text-center text-[14.5px] leading-[1.25] font-bold text-on-wine no-underline transition-colors duration-150 hover:border-gold-soft motion-reduce:transition-none",
+											"group/pill flex min-h-11 w-full flex-col items-center justify-center rounded-full border-[1.5px] border-on-wine/35 px-2.5 lift-[7px] text-center text-[14.5px] leading-[1.25] font-bold text-on-wine no-underline transition-[color,background-color,border-color,scale] duration-150 ease-out hover:border-gold-soft motion-safe:active:scale-[0.97] motion-reduce:transition-none",
 											"aria-[current]:bg-gold aria-[current]:border-gold aria-[current]:text-on-gold",
 											goldFocus,
 										)}

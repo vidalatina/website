@@ -4,7 +4,7 @@ import { cva } from "class-variance-authority"
 // sending), `wine` the burgundy one, `line` the outlined one. Links styled as buttons (home/styles.ts and
 // others) take these classes too. Kept out of button.tsx so they don't load ui-sdk's button with them.
 export const buttonVariants = cva(
-  "group/button inline-flex items-center justify-center rounded-full border-[1.5px] text-center font-black no-underline transition-colors outline-none select-none focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex items-center justify-center rounded-full border-[1.5px] text-center font-black no-underline transition-[color,background-color,border-color,box-shadow,scale] duration-150 ease-out outline-none select-none motion-safe:active:scale-[0.97] focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {

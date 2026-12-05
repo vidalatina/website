@@ -164,7 +164,7 @@ export function NewsBoard({ lang, posts, texts }: { lang: Lang; posts: BoardPost
 										className="border-border flex items-center gap-3.5 border-t border-dashed py-3 first:border-t-0 first:pt-0.5"
 									>
 										<Thumb post={post} className="h-[66px] w-[88px] flex-none rounded-lg" />
-										<div className="min-w-0">
+										<div className="min-w-0 [overflow-wrap:anywhere]">
 											<a
 												href={post.href}
 												lang={post.lang}
@@ -287,7 +287,7 @@ function PostCard({
 	return (
 		<article
 			aria-labelledby={titleId}
-			className="bg-card border-border flex overflow-hidden rounded-lg border shadow-(--shadow-card) max-[640px]:flex-col"
+			className="bg-card border-border flex overflow-hidden rounded-lg border shadow-(--shadow-card) [overflow-wrap:anywhere] max-[640px]:flex-col"
 		>
 			{post.cover ? (
 				<div className="relative min-h-[216px] flex-[0_0_33%] bg-[#111] max-[640px]:h-[230px] max-[640px]:min-h-0 max-[640px]:flex-none">
@@ -323,7 +323,8 @@ function PostCard({
 						<time dateTime={post.date}>{postDate(post.date, lang)}</time>
 					</p>
 				) : null}
-				{post.summary ? <p className="mt-2.5 mb-0">{post.summary}</p> : null}
+				{/* The list shows the start of a long summary; the post has it whole. */}
+				{post.summary ? <p className="mt-2.5 mb-0 line-clamp-4">{post.summary}</p> : null}
 				{readMore ? (
 					<a
 						href={post.href}

@@ -176,11 +176,13 @@ describe("ScheduleExplorer", () => {
 		await expect.element(indicator).toHaveAttribute("data-visible");
 		const under = (name: string) => () => {
 			const tab = screen.getByRole("tab", { name }).element() as HTMLElement;
-			return [indicator?.offsetLeft, indicator?.offsetWidth, getComputedStyle(tab).backgroundColor].join(" ");
+			// Where the pill is drawn: it slides by `translate`, which `offsetLeft` does not count.
+			const box = indicator?.getBoundingClientRect();
+			return [Math.round(box?.left ?? 0), Math.round(box?.width ?? 0), getComputedStyle(tab).backgroundColor].join(" ");
 		};
 		const tabBox = (name: string) => {
-			const tab = screen.getByRole("tab", { name }).element() as HTMLElement;
-			return [tab.offsetLeft, tab.offsetWidth, "rgba(0, 0, 0, 0)"].join(" ");
+			const box = (screen.getByRole("tab", { name }).element() as HTMLElement).getBoundingClientRect();
+			return [Math.round(box.left), Math.round(box.width), "rgba(0, 0, 0, 0)"].join(" ");
 		};
 		await expect.poll(under("Week")).toBe(tabBox("Week"));
 		expect(getComputedStyle(indicator as HTMLElement).backgroundColor).toBe(cream());

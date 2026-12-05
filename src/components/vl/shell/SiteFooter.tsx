@@ -12,7 +12,7 @@ export function SiteFooter({ lang, site }: { lang: Lang; site: SiteContact }) {
 
 	return (
 		<footer className="bg-wine-deep mt-[52px] text-[#f3e3cd]">
-			<div className="mx-auto max-w-[1060px] px-5 pt-9 pb-[30px] text-center">
+			<div className="mx-auto max-w-[1060px] ps-[max(1.25rem,env(safe-area-inset-left,0px))] pe-[max(1.25rem,env(safe-area-inset-right,0px))] pt-9 pb-[30px] text-center">
 				<p className="font-wordmark text-on-wine text-[26px] leading-normal">VIDA LATINA</p>
 				<address className="my-1.5 text-[14.5px] not-italic">
 					<span {...site.address.edit}>{site.address[lang]}</span>

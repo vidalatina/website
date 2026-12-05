@@ -35,7 +35,7 @@ export function BookingBar({ lang, label, labelEdit, href, secondaryLabel, secon
 							href={href}
 							rel={external(href) ? "noopener" : undefined}
 							className={cn(
-								"bg-primary text-primary-foreground hover:bg-primary/85 flex h-12 lift-0 min-w-0 flex-1 items-center justify-center rounded-full px-5 text-base font-semibold",
+								"bg-primary text-primary-foreground hover:bg-primary/85 transition-[background-color,scale] duration-150 ease-out motion-safe:active:scale-[0.97] flex h-12 lift-0 min-w-0 flex-1 items-center justify-center rounded-full px-5 text-base font-semibold",
 								focusRing,
 							)}
 						>
@@ -47,7 +47,7 @@ export function BookingBar({ lang, label, labelEdit, href, secondaryLabel, secon
 							href={secondaryHref}
 							rel={external(secondaryHref) ? "noopener" : undefined}
 							className={cn(
-								"text-cream ring-cream/35 hover:bg-cream/10 flex h-12 lift-0 shrink-0 items-center justify-center rounded-full px-5 text-base font-medium ring-1 ring-inset",
+								"text-cream ring-cream/35 hover:bg-cream/10 transition-[background-color,scale] duration-150 ease-out motion-safe:active:scale-[0.97] flex h-12 lift-0 shrink-0 items-center justify-center rounded-full px-5 text-base font-medium ring-1 ring-inset",
 								focusRing,
 							)}
 						>
