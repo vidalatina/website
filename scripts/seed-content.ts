@@ -324,7 +324,8 @@ const pricesCollection = {
 	icon: "currency-jpy",
 	supports: ["drafts", "revisions", "search"],
 	titleField: "name",
-	admin: { listColumns: ["amount", "place"] },
+	// Picked by key: no "+ New" on the dashboard, and no "Add New" on the list (src/plugins/page-guard.ts).
+	admin: { listColumns: ["amount", "place"], quickCreate: false },
 	sortOrder: 4,
 	fields: [
 		{ slug: "name", label: "名前 / Name", type: "string", required: true, searchable: true },
@@ -448,6 +449,8 @@ const photosCollection = {
 	icon: "image",
 	supports: ["drafts", "revisions", "search"],
 	titleField: "name",
+	// Picked by key: no "+ New" on the dashboard, and no "Add New" on the list (src/plugins/page-guard.ts).
+	admin: { quickCreate: false },
 	sortOrder: 6,
 	fields: [
 		{ slug: "name", label: "名前 / Name", type: "string", required: true, translatable: false, searchable: true },
@@ -468,7 +471,8 @@ const detailsCollection = {
 	group: "Pages",
 	supports: ["revisions"],
 	titleField: "name",
-	admin: { listColumns: ["value"] },
+	// Picked by key: no "+ New" on the dashboard, and no "Add New" on the list (src/plugins/page-guard.ts).
+	admin: { listColumns: ["value"], quickCreate: false },
 	sortOrder: 25,
 	fields: [
 		{ slug: "name", label: "項目 / Detail", type: "string", required: true, translatable: false },

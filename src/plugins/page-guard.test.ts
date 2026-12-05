@@ -30,6 +30,8 @@ describe("Duplicate is refused before EmDash sees it", () => {
 	test("from the dashboard, on a page form only", () => {
 		expect(refuseRequest("POST", "/_emdash/api/content/page_home/01ABC/duplicate")).toMatch(/duplicated/);
 		expect(refuseRequest("POST", "/_emdash/api/content/events/01ABC/duplicate")).toBeUndefined();
+		expect(refuseRequest("POST", "/_emdash/api/content/prices/01ABC/duplicate")).toMatch(/duplicated/);
+		expect(refuseRequest("POST", "/_emdash/api/content/photos/01ABC/duplicate")).toMatch(/duplicated/);
 		expect(refuseRequest("GET", "/_emdash/api/content/page_home/01ABC/duplicate")).toBeUndefined();
 		expect(refuseRequest("POST", "/_emdash/api/content/page_home/01ABC/restore")).toBeUndefined();
 		expect(refuseRequest("POST", "/_emdash/api/content/page_home")).toBeUndefined();
@@ -44,6 +46,7 @@ describe("Duplicate is refused before EmDash sees it", () => {
 		});
 		expect(refuseRequest("POST", "/_emdash/api/mcp", call("content_duplicate", "page_about"))).toBeDefined();
 		expect(refuseRequest("POST", "/_emdash/api/mcp", call("content_duplicate", "events"))).toBeUndefined();
+		expect(refuseRequest("POST", "/_emdash/api/mcp", call("content_duplicate", "details"))).toBeDefined();
 		expect(refuseRequest("POST", "/_emdash/api/mcp", call("content_update", "page_about"))).toBeUndefined();
 		expect(refuseRequest("POST", "/_emdash/api/mcp", undefined)).toBeUndefined();
 	});
@@ -60,6 +63,10 @@ describe("the dashboard opens a page form's entry, not its list", () => {
 		expect(editedForm("/_emdash/admin/content/page_home/new", "")).toBeUndefined();
 		expect(isNewEntryLink("/_emdash/admin/content/page_home/new")).toBe(true);
 		expect(isNewEntryLink("/_emdash/admin/content/events/new")).toBe(false);
+		expect(isNewEntryLink("/_emdash/admin/content/prices/new")).toBe(true);
+		expect(isNewEntryLink("/_emdash/admin/content/photos/new")).toBe(true);
+		expect(isNewEntryLink("/_emdash/admin/content/details/new")).toBe(true);
+		expect(isNewEntryLink("/_emdash/admin/content/calendar_changes/new")).toBe(false);
 	});
 
 	test("the entry opened is in the language asked for, else Japanese", () => {

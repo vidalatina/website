@@ -633,7 +633,8 @@
 				"listColumns": [
 					"amount",
 					"place"
-				]
+				],
+				"quickCreate": false
 			},
 			"sortOrder": 4,
 			"fields": [
@@ -771,6 +772,9 @@
 				"search"
 			],
 			"titleField": "name",
+			"admin": {
+				"quickCreate": false
+			},
 			"sortOrder": 6,
 			"fields": [
 				{
@@ -2654,7 +2658,8 @@
 			"admin": {
 				"listColumns": [
 					"value"
-				]
+				],
+				"quickCreate": false
 			},
 			"sortOrder": 25,
 			"fields": [
