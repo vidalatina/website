@@ -18,7 +18,11 @@ import { patiently, siteClient } from "./site-client";
  *   "1日(12時間)": "1日(9時間)",
  *   "Full day (12 hours)": "Full day (9 hours)",
  */
-const replaced: Record<string, string> = {};
+const replaced: Record<string, string> = {
+	// Access: the 7F entrance faces the lift, as Lenny's mockup says.
+	"エレベーターで7階へ上がります。": "エレベーターで7階へ上がります。降りて目の前が入口です。",
+	"Take the lift to the 7th floor.": "Take the lift to the 7th floor. The entrance is right in front of the lift.",
+};
 
 /**
  * Wording that is too short to replace wherever it appears ("News" could be anyone's text): one text of
@@ -26,7 +30,32 @@ const replaced: Record<string, string> = {};
  *
  *   { collection: "page_site", field: "home_title", from: { ja: "お知らせ", en: "News" }, to: { ja: "ブログ", en: "Blog" } },
  */
-const fields: { collection: string; field: string; from: Record<string, string>; to: Record<string, string> }[] = [];
+const fields: { collection: string; field: string; from: Record<string, string>; to: Record<string, string> }[] = [
+	// Page titles as the menu and Lenny's mockup name them.
+	{ collection: "page_about", field: "title", from: { ja: "Vida Latina について" }, to: { ja: "私たちについて" } },
+	{
+		collection: "page_access",
+		field: "title",
+		from: { ja: "アクセスとお問い合わせ", en: "Access and contact" },
+		to: { ja: "アクセス・お問い合わせ", en: "Contact & Access" },
+	},
+	// "Venue Hire", the name Mio gave the page.
+	{
+		collection: "page_rental",
+		field: "seo_title",
+		from: { en: "Venue rental in Awaza, Osaka — Vida Latina" },
+		to: { en: "Venue hire in Awaza, Osaka — Vida Latina" },
+	},
+	// The room's figures, now one set both pages read: the figure alone, its note a field of its own.
+	{
+		collection: "page_rental",
+		field: "hire_specs_dressing_room_value",
+		from: { ja: "10㎡(ドレッサー付き)", en: "10 m², with dressing tables" },
+		to: { ja: "10㎡", en: "10 m²" },
+	},
+	{ collection: "page_rental", field: "hire_specs_seated_value", from: { en: "40 people" }, to: { en: "40" } },
+	{ collection: "page_rental", field: "hire_specs_standing_value", from: { en: "80 people" }, to: { en: "80" } },
+];
 
 /**
  * Rows to add at the end of a page's list: collection, field, then the row as the form keeps it.

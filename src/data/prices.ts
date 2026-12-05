@@ -158,7 +158,7 @@ export const groupPrices: GroupPriceRow[] = [
 
 export const privateLessonPrices: PriceTier[] = [
 	{ id: "1", label: { ja: "1名", en: "1 person" }, amount: 15000, note: { ja: "1名あたり・1時間", en: "Per person, per hour" } },
-	{ id: "2", label: { ja: "2名", en: "2 people" }, amount: 11000, note: { ja: "1名あたり・1時間", en: "Per person, per hour" } },
+	{ id: "2", label: { ja: "2名", en: "2 people" }, amount: 10000, note: { ja: "1名あたり・1時間", en: "Per person, per hour" } },
 	{ id: "3", label: { ja: "3名", en: "3 people" }, amount: 9000, note: { ja: "1名あたり・1時間", en: "Per person, per hour" } },
 	{ id: "4", label: { ja: "4名", en: "4 people" }, amount: 8000, note: { ja: "1名あたり・1時間", en: "Per person, per hour" } },
 ];
@@ -207,9 +207,9 @@ export const privateStyles: L10n[] = [
 ];
 
 export const privateLessonReasons: L10n[] = [
-	{ ja: "自分のペースや都合のいい時間で習いたい", en: "You want your own pace, at times that suit you" },
 	{ ja: "早く上達したい", en: "You want to progress faster" },
 	{ ja: "グループレッスンの内容を復習したい", en: "You want to go over what you learned in group classes" },
+	{ ja: "自分のペースや都合のいい時間で習いたい", en: "You want your own pace, at times that suit you" },
 	{ ja: "スタイリングやリードを細かく見てほしい", en: "You want detailed work on styling or leading" },
 	{ ja: "結婚式でダンスを披露したい", en: "You are preparing a wedding dance" },
 	{ ja: "競技会に向けて準備したい", en: "You are preparing for a competition" },
@@ -235,33 +235,51 @@ export const hireRates = {
 	taxNote: { ja: "料金はすべて税込です。", en: "All rates include tax." },
 	/* One text, drawn with the line breaks the studio types: one note per line. */
 	note: {
-		ja: "ご来場の方お一人につき1ドリンク(500円)が加算されます。追加のドリンクはバーでお支払いください。\n時間帯は柔軟に調整できます。\nご希望があれば受付スタッフもご用意します。",
-		en: "One ¥500 drink per guest is added. Further drinks are paid at the bar.\nTime slots are flexible.\nReception staff are included on request.",
+		ja: "別途　1ドリンク ¥500 x 人数分\n(2杯目からの追加ドリンクはキャッシュオンでバーで直接購入をお願い致します。)\n時間帯は柔軟に調整できます。\nご希望があれば受付スタッフもご用意します。",
+		en: "Plus 1 drink @ 500yen per person (Additional drinks can be purchased at the bar)\nTime slots are flexible.\nReception staff are included on request.",
 	} satisfies L10n,
 };
 
 export interface HireSpec {
 	id: string;
 	label: L10n;
+	/** A short figure, such as "80 m²" or "40". */
 	value: L10n;
+	/** Under the figure on the Venue Hire page, such as what the seats are for. */
+	note?: L10n;
 }
 
+/**
+ * The room's sizes and capacity, the one place they are kept: the home page's hire card shows the label and
+ * figure of the first four, the Venue Hire page each figure with its note (the floor is the main room's).
+ */
 export const hireSpecs: HireSpec[] = [
 	{ id: "main-room", label: { ja: "メインフロア", en: "Main room" }, value: { ja: "80㎡", en: "80 m²" } },
 	{
 		id: "dressing-room",
 		label: { ja: "控室", en: "Dressing room" },
-		value: { ja: "10㎡(ドレッサー付き)", en: "10 m², with dressing tables" },
+		value: { ja: "10㎡", en: "10 m²" },
+		note: { ja: "ドレッサー付き", en: "With dressing tables" },
 	},
-	{ id: "seated", label: { ja: "着席", en: "Seated" }, value: { ja: "40名", en: "40 people" } },
-	{ id: "standing", label: { ja: "立席", en: "Standing" }, value: { ja: "80名", en: "80 people" } },
+	{
+		id: "seated",
+		label: { ja: "着席", en: "Seated" },
+		value: { ja: "40名", en: "40" },
+		note: { ja: "コンサート、発表会", en: "Concerts and recitals" },
+	},
+	{
+		id: "standing",
+		label: { ja: "立席", en: "Standing" },
+		value: { ja: "80名", en: "80" },
+		note: { ja: "ダンスパーティー", en: "Dance parties" },
+	},
 	{ id: "floor", label: { ja: "階数", en: "Floor" }, value: { ja: "7階", en: "7th floor" } },
 ];
 
 export const hireEquipment: L10n[] = [
 	{ ja: "赤いカーテンのステージ", en: "Stage with a red curtain" },
-	{ ja: "舞台照明", en: "Stage lighting" },
-	{ ja: "音響設備", en: "Sound system" },
+	{ ja: "舞台照明（社内スタッフが運営）", en: "Stage lighting (Operated by in-house staff)" },
+	{ ja: "音響設備（社内スタッフが運営）", en: "Sound system (Operated by in-house staff)" },
 	{ ja: "グランドピアノ", en: "Grand piano" },
 	{ ja: "ドラムセット", en: "Drum kit" },
 	{ ja: "バーカウンター", en: "Bar counter" },

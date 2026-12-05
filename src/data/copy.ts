@@ -9,12 +9,12 @@ export const copy = {
 	home: {
 		hero: {
 			headline: {
-				ja: "8時に習って、9時にはもう踊っている。",
-				en: "Learn it at eight. Dance it by nine.",
+				ja: "ラテンダンスは初めてですか？",
+				en: "Never danced before?",
 			},
 			lead: {
-				ja: "大阪・阿波座のビル7階にある、ラテンダンスのスタジオ兼バーです。1時間のレッスンのあと、同じフロアがそのままパーティーになります。レッスンは水曜から土曜、火曜はバータイム。初めての方も、おひとりの方も歓迎です。",
-				en: "A Latin dance studio and bar on the 7th floor of a building in Awaza, Osaka. You take a one-hour class, then the same floor turns into a party. Classes run Wednesday to Saturday, with bar time on Tuesday. Beginners and people on their own are welcome.",
+				ja: "VIDA LATINAは、大阪・阿波座の7階にあるフレンドリーなラテンバー＆ダンススタジオです。お一人でも、パートナーなしでも大丈夫。経験は必要ありません。",
+				en: "Vida Latina is a friendly Latin dance studio and bar on the 7th floor of a building in Awaza, Osaka. Come on your own or with friends — you don’t need a partner, and you don’t need experience.",
 			},
 		},
 		firstNight: {
@@ -30,8 +30,8 @@ export const copy = {
 				{
 					title: { ja: "レッスンを受ける", en: "Take the class" },
 					body: {
-						ja: "1時間、レニーとミオが日本語と英語で基本のステップから教えます。パートナーがいなくても大丈夫です。",
-						en: "An hour with Lenny and Mio, in English and Japanese, starting from the basic step. You don't need to bring a partner.",
+						ja: "レニーとミオが日本語と英語で基本のステップから教えます。パートナーがいなくても大丈夫です。",
+						en: "Lenny and Mio will teach you, starting from the basic steps, in both Japanese and English. You don't need to bring a partner.",
 					},
 				},
 				{
@@ -44,14 +44,14 @@ export const copy = {
 			] satisfies CopyStep[],
 		},
 		about: {
-			title: { ja: "レニーとミオ", en: "Lenny and Mio" },
+			title: { ja: "私たちについて", en: "About us" },
 			body: {
 				ja: "チリ・サンティアゴ出身のレニーと、広島出身のミオ。2002年にブリスベンで出会ってペアで踊りはじめ、2011年に大阪へ。20年以上、教えることと舞台に立つことを続けてきました。",
 				en: "Lenny is from Santiago, Chile, and Mio is from Hiroshima. They met in Brisbane in 2002, started dancing as a pair, and came to Osaka in 2011. They have been teaching and performing for more than twenty years.",
 			},
 		},
 		hire: {
-			title: { ja: "スタジオを貸し切る", en: "Rent the studio" },
+			title: { ja: "会場貸出", en: "Venue Hire" },
 			body: {
 				ja: "赤いカーテンのステージ、グランドピアノ、バーカウンターのある80㎡のフロアです。発表会、コンサート、撮影、パーティーに。着席40名、立席80名まで。",
 				en: "An 80 m² floor with a red-curtained stage, a grand piano and a bar. For recitals, concerts, shoots and parties: 40 seated or 80 standing.",
@@ -61,14 +61,14 @@ export const copy = {
 	lessons: {
 		title: { ja: "レッスンと料金", en: "Lessons and prices" },
 		intro: {
-			ja: "レッスンの夜は毎回同じ流れです。1時間のレッスンのあと、同じフロアでパーティー。料金にはすべて1ドリンクが含まれます。",
-			en: "Every class night has the same shape: a one-hour class, then a party on the same floor. Every price includes a drink.",
+			ja: "お一人での参加、初心者さんも大歓迎です！！VIDA LATINAの空間はとてもお洒落で、インターナショナルでフレンドリーな雰囲気です！きっと新しいお友達も沢山できると思います。ご予約なしでも参加OK！",
+			en: "Learn to dance, make new friends! No booking required.\u00a0\u00a0VIDA LATINA offers a stylish, international, and friendly atmosphere. You’re sure to make plenty of new friends here! Feel free to drop by. No reservation required!",
 		},
 		group: {
 			title: { ja: "グループレッスン", en: "Group classes" },
 			intro: {
-				ja: "水曜はズークとサルサまたはバチャータ、木曜と土曜はサルサかバチャータ、金曜はバチャータとサルサ。初心者の方も、予約なしでそのままお越しください。",
-				en: "Zouk and then salsa or bachata on Wednesdays, salsa or bachata on Thursdays and Saturdays, bachata and salsa on Fridays. Beginners are welcome, and you don't need to book: just come.",
+				ja: "初心者の方も、予約なしでそのままお越しください。",
+				en: "Beginners are welcome, and you don't need to book: just come along!",
 			},
 		},
 		private: {
@@ -166,7 +166,7 @@ export const copy = {
 		] satisfies L10n[],
 	},
 	about: {
-		title: { ja: "Vida Latina について", en: "About Vida Latina" },
+		title: { ja: "私たちについて", en: "About Vida Latina" },
 		/* One text, so it is typed over in place as a whole. A blank line starts a new paragraph. */
 		history: {
 			ja: "レニーはチリのサンティアゴ出身、ミオは広島出身です。ふたりは2002年にオーストラリアのブリスベンで出会い、ペアで踊りはじめました。\n\n2005年にブリスベンでスタジオを開き、ダンサーを育てながら、ラテンダンスとアクロバットを組み合わせた舞台で各地をまわりました。\n\n2011年に日本へ移り、大阪・十三でスタジオを始めます。2015年7月30日、より広い阿波座の今の部屋へ。ここはスタジオであり、バーであり、小さな劇場とライブ会場でもあります。2026年10月には24周年を迎えました。",
@@ -192,7 +192,7 @@ export const copy = {
 		},
 	},
 	access: {
-		title: { ja: "アクセスとお問い合わせ", en: "Access and contact" },
+		title: { ja: "アクセス・お問い合わせ", en: "Contact & Access" },
 		intro: {
 			ja: "スタジオは阿波座駅のすぐ近く、ピオーニビルの7階です。営業は火曜から土曜の夜。ご質問はインスタグラムのDM、電話、メールでどうぞ。",
 			en: "The studio is a short walk from Awaza Station, on the 7th floor of the Peony Building. We are open Tuesday to Saturday evenings. For questions, message us on Instagram, call or email.",
@@ -213,8 +213,8 @@ export const copy = {
 					en: "Walk about 2 minutes to the Peony Building at 4-3-16 Itachibori.",
 				},
 				{
-					ja: "エレベーターで7階へ上がります。",
-					en: "Take the lift to the 7th floor.",
+					ja: "エレベーターで7階へ上がります。降りて目の前が入口です。",
+					en: "Take the lift to the 7th floor. The entrance is right in front of the lift.",
 				},
 			] satisfies L10n[],
 		},

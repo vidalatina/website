@@ -27,7 +27,7 @@ const kinds: Record<string, Words & { page?: Words }> = {
 	name: { ja: "名前", en: "name" },
 	address: { ja: "住所", en: "address" },
 	label: { ja: "名前", en: "name" },
-	value: { ja: "ホームでの表示", en: "shown on Home" },
+	value: { ja: "広さ・人数", en: "figure" },
 	day: { ja: "曜日名", en: "day name" },
 	when: { ja: "日程", en: "when" },
 	dress: { ja: "服装", en: "dress code" },

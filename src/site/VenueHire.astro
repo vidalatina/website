@@ -32,19 +32,20 @@ const specById = Object.fromEntries(hireSpecs.map((spec) => [spec.id, spec]));
 const both = (key: keyof typeof text.ja): L10n => ({ ja: text.ja[key], en: text.en[key], edit: editOf(lang, s, key) });
 /** The edit attribute of a text, whether it carries it or is a dashboard text itself. */
 const editOfText = (value: L10n) => value.edit ?? editOf(lang, value);
-const spec = (id: string, value: L10n, note?: L10n): VenueSpec => ({
-	value: t(value, lang),
+/** One of the room's figures from the hire specs, the ones the home page's hire card shows too. */
+const spec = (id: string, note = specById[id].note): VenueSpec => ({
+	value: t(specById[id].value, lang),
 	label: t(specById[id].label, lang),
 	note: note ? t(note, lang) : undefined,
-	edits: { value: editOfText(value), label: editOfText(specById[id].label), note: note && editOfText(note) },
+	edits: { value: editOfText(specById[id].value), label: editOfText(specById[id].label), note: note && editOfText(note) },
 });
 /** The edit attribute of one of the page's own texts. */
 const edit = (name: keyof typeof s) => editOf(lang, s, name);
 const specs: VenueSpec[] = [
-	spec("main-room", both("mainRoomSize"), specById.floor.value),
-	spec("dressing-room", both("dressingRoomSize"), both("dressingRoomNote")),
-	spec("seated", both("seatedCount"), both("seatedNote")),
-	spec("standing", both("standingCount"), both("standingNote")),
+	spec("main-room", specById.floor.value),
+	spec("dressing-room"),
+	spec("seated"),
+	spec("standing"),
 ];
 
 const rateLabels: Record<string, L10n> = {
