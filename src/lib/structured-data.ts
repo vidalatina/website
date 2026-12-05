@@ -1,5 +1,5 @@
 /**
- * What search engines read about the studio, a page, an event, a post and the questions (schema.org JSON-LD).
+ * What search engines read about the studio, a page, an event and a post (schema.org JSON-LD).
  * The layout writes one graph per page (`pageGraph`): the site, the studio, the page and its breadcrumb, each
  * with an `@id` the others point at, so the publisher of a post, the organiser of an event and the place of a
  * night at the studio are all the one studio. A page hands its own nodes through the layout's `jsonLd` prop.
@@ -209,18 +209,6 @@ export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Ph
 	};
 }
 
-/** Questions and answers, as the page shows them. */
-export function questionData(items: { question: string; answer: string }[]) {
-	return {
-		"@type": "FAQPage",
-		mainEntity: items.map((item) => ({
-			"@type": "Question",
-			name: item.question,
-			acceptedAnswer: { "@type": "Answer", text: item.answer },
-		})),
-	};
-}
-
 /** A news post, written and published by the studio. */
 export function postData(post: { url: string; title: string; description?: string; image?: string; published?: string; modified?: string }, lang: Lang, origin: string) {
 	return {
@@ -261,15 +249,14 @@ export interface GraphPage {
 	image?: string;
 	/** The way down to the page; empty on the home page. */
 	trail?: { name: string; path: string }[];
-	/** What the page is about: an event, a post, the questions. */
+	/** What the page is about: an event, a post. */
 	nodes?: object[];
 	regular?: RegularNight[];
 }
 
 /**
  * Everything a page tells search engines, as one graph: the site, the studio, the page, its breadcrumb and
- * what it is about. The questions are the page itself (a `FAQPage` is a kind of page); an event or a post
- * names the page as the one written about it.
+ * what it is about. An event or a post names the page as the one written about it.
  */
 export function pageGraph({ lang, origin, url, name, description, image, trail = [], nodes = [], regular }: GraphPage) {
 	const graph: object[] = [
@@ -278,11 +265,8 @@ export function pageGraph({ lang, origin, url, name, description, image, trail =
 	];
 	if (url) {
 		const id = `${url}#webpage`;
-		const typed = nodes as { "@type"?: string }[];
-		const questions = typed.find((node) => node["@type"] === "FAQPage");
 		graph.push({
 			"@type": "WebPage",
-			...questions,
 			"@id": id,
 			url,
 			name,
@@ -294,7 +278,7 @@ export function pageGraph({ lang, origin, url, name, description, image, trail =
 			...(trail.length ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
 		});
 		if (trail.length) graph.push({ ...crumbData(lang, origin, trail), "@id": `${url}#breadcrumb` });
-		for (const node of typed) if (node !== questions) graph.push({ ...node, mainEntityOfPage: { "@id": id } });
+		for (const node of nodes) graph.push({ ...node, mainEntityOfPage: { "@id": id } });
 	}
 	return { "@context": "https://schema.org", "@graph": graph };
 }

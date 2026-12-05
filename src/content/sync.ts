@@ -4,7 +4,6 @@ import { applyContent, applySocial, registry, type SavedContent, type SavedText 
 import { addEvents, createEdits, type Edits, targetIn, withEdits } from "@/content/edits";
 import { byKey, eachEntry, eachLanguage, oneRowEach, sharedOf, translated } from "@/content/translated";
 import { startingEvents } from "@/data/events";
-import { faq, type FaqGroup, type FaqItem } from "@/data/faq";
 import { type CalendarChange, changeKinds, priceGroupNames, type RegularNight, weekdays } from "@/data/schedule";
 import { sizeOf } from "@/data/photos";
 import type { ContactEdit, EditAttrs, L10n, Lang, Photo } from "@/data/types";
@@ -121,29 +120,6 @@ const same = (a: unknown, b: unknown) => JSON.stringify(parsed(a) ?? null) === J
 /** A text of an entry in each language: what the entry in that language holds, "" without one. */
 const textsOf = (rows: Partial<Record<Lang, Row>>, field: string): SavedText => ({ ja: textOf(rows.ja?.[field]), en: textOf(rows.en?.[field]) });
 
-const startingFaq = new Map(faq.map((group) => [group.id, group.items]));
-
-function applyFaq(list: Row[], edits?: Edits) {
-	const items = new Map<FaqGroup["id"], (FaqItem & { order: number })[]>();
-	for (const rows of translated(list)) {
-		// The section, the order and the slug are shared by both languages.
-		const main = sharedOf(rows, ["question", "answer"]);
-		const asked = eachLanguage(rows, "question");
-		const answered = eachLanguage(rows, "answer");
-		const group = faq.find((g) => g.id === main?.section);
-		if (!main?.slug || !asked || !answered || !group) continue;
-		const order = typeof main.order === "number" ? main.order : 1000;
-		edits?.add("faq", eachEntry(rows, "question"), asked);
-		edits?.add("faq", eachEntry(rows, "answer"), answered);
-		items.set(group.id, [...(items.get(group.id) ?? []), { id: main.slug, question: asked, answer: answered, order }]);
-	}
-	// With no questions saved at all, the dashboard has not been filled yet: keep the starting ones.
-	for (const group of faq) {
-		const saved = items.get(group.id)?.sort((a, b) => a.order - b.order);
-		group.items = items.size ? (saved ?? []).map(({ order: _order, ...item }) => item) : (startingFaq.get(group.id) ?? []);
-	}
-}
-
 // Only an editor in edit mode needs what follows, so it is worked out when asked for, from the rows of
 // the last sync, not on every sync.
 let lastRows: Record<string, Row[]> = {};
@@ -189,10 +165,6 @@ export function getPendingEntries(lang: Lang): { collection: string; id: string 
 
 // A class-night price saved before December 2026 names the schedule page, which is now the Lessons page's cards.
 const pagePaths: Record<string, string> = { schedule: "/lessons", lessons: "/lessons", rental: "/venue-hire" };
-const faqPaths: Record<string, string> = {
-	"first-visit": "/lessons#faq",
-	classes: "/lessons#faq",
-};
 const listPaths: Record<string, string> = {
 	regular_nights: "/#schedule",
 	calendar_changes: "/#schedule",
@@ -208,10 +180,10 @@ const listPaths: Record<string, string> = {
  */
 export function whereShown(collection: string, slug: string): string | undefined {
 	if (listPaths[collection]) return listPaths[collection];
-	if (collection !== "prices" && collection !== "faq") return undefined;
+	if (collection !== "prices") return undefined;
 	const row = lastRows[collection]?.find((entry) => entry.slug === slug);
 	if (!row) return undefined;
-	return collection === "faq" ? faqPaths[textOf(row.section)] : (pagePaths[textOf(row.page)] ?? "/");
+	return pagePaths[textOf(row.page)] ?? "/";
 }
 
 type EntryIds = Record<string, Record<string, string>>;
@@ -415,10 +387,9 @@ async function load(drafts: boolean) {
 	const answers = await rowsOfAll(names.map((collection) => ({ collection, drafts })));
 	const found = new Map(names.map((name, index) => [name, answers[index] ?? []]));
 	const listed = (name: (typeof syncedLists)[number]) => found.get(name) ?? [];
-	const [prices, details, questions, changes, events, regular, photos, calendars] = [
+	const [prices, details, changes, events, regular, photos, calendars] = [
 		listed("prices"),
 		listed("details"),
-		listed("faq"),
 		listed("calendar_changes"),
 		listed("events"),
 		listed("regular_nights"),
@@ -489,7 +460,6 @@ async function load(drafts: boolean) {
 		saved,
 		edits,
 		events: eventsShown,
-		questions: questions ?? [],
 		changes: toChanges(changes ?? []),
 		regular: toRegularNights(regular ?? []),
 		calendars: calendars ?? [],
@@ -498,7 +468,6 @@ async function load(drafts: boolean) {
 			...pageRows,
 			details: details ?? [],
 			prices: prices ?? [],
-			faq: questions ?? [],
 			events: events ?? [],
 			regular_nights: regular ?? [],
 			calendar_changes: changes ?? [],
@@ -568,7 +537,6 @@ function show(loaded: Loaded) {
 	edits = loaded.edits;
 	applyContent(loaded.saved, registry, edits?.tracker);
 	applySocial(loaded.brand.social);
-	applyFaq(loaded.questions, edits);
 	calendarChanges = loaded.changes;
 	regularNights = loaded.regular;
 	monthCalendars = toCalendars(loaded.calendars, edits);

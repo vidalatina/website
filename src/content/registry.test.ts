@@ -2,7 +2,6 @@ import { afterEach, describe, expect, test } from "vitest";
 import { isNamed } from "@/content/labels";
 import { applyContent, applySocial, isLongText, leafAt, pages, registry, rowsOf, type SavedContent, type TrackRef } from "@/content/registry";
 import { copy } from "@/data/copy";
-import { faq } from "@/data/faq";
 import { groupPrices, hireEquipment, tiers } from "@/data/prices";
 import { site, venues } from "@/data/site";
 import { viewTexts } from "@/data/view-texts";
@@ -78,13 +77,10 @@ describe("registry", () => {
 		for (const form of registry.forms) expect(form.fields[0]?.field, form.collection).toBe(form.titleField);
 		const lessons = registry.forms.find((form) => form.page === "lessons");
 		expect(lessons?.fields.slice(0, 2).map((leaf) => leaf.field)).toEqual(["title", "intro"]);
-		// The class nights' and the prices' texts come after the page's own, then the headings of the questions at
-		// its foot.
+		// The class nights' and the prices' texts come after the page's own.
 		const firstPrice = lessons?.fields.findIndex((leaf) => leaf.key.startsWith("prices.")) ?? -1;
 		expect(firstPrice).toBeGreaterThan(0);
-		const rest = lessons?.fields.slice(firstPrice).map((leaf) => leaf.key.split(".")[0]) ?? [];
-		expect(rest.slice(-2)).toEqual(["faq", "faq"]);
-		expect(rest.slice(0, -2).every((root) => root === "prices")).toBe(true);
+		expect(lessons?.fields.slice(firstPrice).every((leaf) => leaf.key.startsWith("prices."))).toBe(true);
 		// A hotel night's heading comes from the weekly schedule, so it is no field.
 		expect(lessons?.fields.some((leaf) => leaf.key === "prices.groupPrices.w-osaka.day")).toBe(false);
 	});
@@ -113,7 +109,6 @@ describe("registry", () => {
 		expect(keys).toContain("copy.home.hero.headline");
 		expect(keys).toContain("views.home.eventsTitle");
 		expect(keys).toContain("site.address");
-		expect(keys).toContain("faq.classes.title");
 		expect(registry.prices.map((leaf) => leaf.key)).toContain("prices.tiers.twoClasses.two-classes");
 		expect(registry.details.map((leaf) => leaf.key)).toEqual(expect.arrayContaining(["site.phone", "site.email"]));
 	});
@@ -304,12 +299,6 @@ describe("applyContent", () => {
 		save({ details: { "site.phone": "call me", "site.email": "not an email" } });
 		expect(site.phone).toBe("090-8574-3272");
 		expect(site.email).toBe("vidalatinajapan@hotmail.com");
-	});
-
-	test("question headings can be changed; the questions themselves live in their own list", () => {
-		save({ texts: { "faq.classes.title": { en: "About the classes" } } });
-		expect(faq.find((group) => group.id === "classes")?.title.en).toBe("About the classes");
-		expect(registry.texts.filter((leaf) => leaf.key.startsWith("faq.")).every((leaf) => leaf.key.endsWith(".title"))).toBe(true);
 	});
 });
 

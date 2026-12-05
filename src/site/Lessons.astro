@@ -13,9 +13,7 @@ import {
 	type PrivateLessonPrice,
 	PrivateLessons,
 } from "@/components/vl/pricing/PrivateLessons";
-import { FaqList } from "@/components/vl/pages/FaqList";
 import { copy } from "@/data/copy";
-import { faq } from "@/data/faq";
 import { getPhoto } from "@/data/photos";
 import {
 	groupPrices,
@@ -29,7 +27,6 @@ import { site } from "@/data/site";
 import type { L10n, Lang } from "@/data/types";
 import Site from "@/layouts/Site.astro";
 import { href, scheduleHref, t } from "@/lib/format";
-import { questionData } from "@/lib/structured-data";
 import { mockupOrder, nightCard } from "./night-cards";
 
 interface Props {
@@ -74,20 +71,6 @@ const packs: LessonPack[] = lessonPacks.map((pack) => ({
 
 const terms: L10n = privateLessonRules;
 
-// The questions and answers of the dashboard's FAQ list, under the headings of their sections.
-const questions = faq.map((g) => ({
-	id: g.id,
-	title: t(g.title, lang),
-	titleEdit: editOf(lang, g.title),
-	items: g.items.map((item) => ({
-		id: item.id,
-		question: t(item.question, lang),
-		answer: t(item.answer, lang),
-		questionEdit: editOf(lang, item.question),
-		answerEdit: editOf(lang, item.answer),
-	})),
-}));
-
 const introPhoto = getPhoto("lesson-mio-teaching");
 const painting = getPhoto("lesson-floor-painting");
 const accounts = {
@@ -99,14 +82,7 @@ const accounts = {
 const section = "pt-10 pb-2";
 ---
 
-<Site
-	lang={lang}
-	path="/lessons"
-	title={t(c.title, lang)}
-	description={t(c.intro, lang)}
-	image={introPhoto.src}
-	jsonLd={[questionData(questions.flatMap((group) => group.items))]}
->
+<Site lang={lang} path="/lessons" title={t(c.title, lang)} description={t(c.intro, lang)} image={introPhoto.src}>
 	<PageHead
 		lang={lang}
 		title={t(c.title, lang)}
@@ -187,13 +163,6 @@ const section = "pt-10 pb-2";
 				note={shown(lang, terms)}
 				className="mt-[22px]"
 			/>
-		</div>
-	</section>
-
-	<section id="faq" aria-labelledby="faq-title" class={section}>
-		<div class="shell">
-			<SectionHead lang={lang} id="faq-title" title={text.faqTitle} titleEdit={edit("faqTitle")} />
-			<FaqList lang={lang} groups={questions} />
 		</div>
 	</section>
 

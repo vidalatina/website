@@ -20,7 +20,7 @@
  *   bun scripts/push-content.ts https://example.com     (after `bunx emdash login --url https://example.com`)
  *
  * A run that was cut off can be run again: it picks up the forms, fields and fixed entries it missed.
- * A list editors add to (events, FAQ, news, the weekly schedule) is only filled while it is empty, so
+ * A list editors add to (events, news, the weekly schedule) is only filled while it is empty, so
  * a run cut off half way through one leaves it short: add the missing entries in the dashboard.
  */
 import { readFileSync } from "node:fs";

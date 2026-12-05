@@ -10,7 +10,7 @@ import type { Slot, VLEvent } from "@/data/types";
 import { viewTexts } from "@/data/view-texts";
 import { snippet } from "@/lib/format";
 import { siteOrigin } from "@/lib/site-origin";
-import { eventData, openingHours, pageGraph, postData, priceRange, questionData } from "@/lib/structured-data";
+import { eventData, openingHours, pageGraph, postData, priceRange } from "@/lib/structured-data";
 
 const label = { ja: "パーティー", en: "Party" };
 const slot = (start: string, end?: string): Slot => ({ start, ...(end ? { end } : {}), label, kind: "party" });
@@ -95,7 +95,6 @@ describe("the page's graph", () => {
 			pageGraph({ ...page, trail, nodes: [eventData(event("studio"), "en", siteOrigin)] }),
 			pageGraph({ ...page, trail, nodes: [eventData(event("w-osaka"), "en", siteOrigin)] }),
 			pageGraph({ ...page, trail, nodes: [post] }),
-			pageGraph({ ...page, trail, nodes: [questionData([{ question: "Q", answer: "A" }])] }),
 			pageGraph({ ...page, url: undefined }),
 		];
 		for (const { "@graph": graph } of graphs) {
@@ -149,11 +148,8 @@ describe("the page's graph", () => {
 		expect(post.dateModified).toBe(post.datePublished);
 	});
 
-	test("the questions are the page itself, and the missing page has no page node", () => {
+	test("the missing page has no page node", () => {
 		const types = (graph: object[]) => graph.map((node) => (node as { "@type": string })["@type"]);
-		const questions = pageGraph({ ...page, trail, nodes: [questionData([{ question: "Q", answer: "A" }])] })["@graph"];
-		expect(types(questions)).toEqual(["WebSite", "EntertainmentBusiness", "FAQPage", "BreadcrumbList"]);
-		expect(questions[2]).toMatchObject({ "@id": `${page.url}#webpage`, mainEntity: [{ name: "Q" }] });
 		expect(types(pageGraph({ ...page, url: undefined })["@graph"])).toEqual(["WebSite", "EntertainmentBusiness"]);
 	});
 

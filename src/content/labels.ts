@@ -115,8 +115,6 @@ const sections: Record<string, Words | null> = {
 	languages: { ja: "言葉", en: "Languages" },
 	paying: { ja: "お支払い", en: "Paying" },
 	practical: { ja: "知っておくこと", en: "Good to know" },
-	faq: { ja: "よくある質問", en: "FAQ" },
-	"first-visit": { ja: "はじめての方", en: "first visit" },
 	classes: { ja: "レッスン", en: "classes" },
 	notFound: { ja: "見つからないページ", en: "Page not found" },
 	news: { ja: "ブログ", en: "Blog" },
@@ -277,7 +275,6 @@ function partsOf(key: string): string[] {
 		// The 404 page and the blog keep their texts in the shared form: say which they belong to.
 		return view === "notFound" || view === "news" ? [view, ...words] : words;
 	}
-	if (root === "faq") return [root, ...rest];
 	return rest.length ? rest : [root];
 }
 

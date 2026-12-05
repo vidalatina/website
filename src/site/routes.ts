@@ -15,7 +15,7 @@ export const pageForms = ["home", "lessons", "events", "rental", "about", "acces
 export const formCollection = (page: string) => `page_${page.replace(/-/g, "_")}`;
 
 /** The dashboard lists the site reads itself, each time something changes (content/sync.ts). */
-export const syncedLists = ["prices", "details", "faq", "calendar_changes", "events", "regular_nights", "photos", "month_calendars"] as const;
+export const syncedLists = ["prices", "details", "calendar_changes", "events", "regular_nights", "photos", "month_calendars"] as const;
 
 /** Every list a public page can show something of: a stored page is cleared when one of them is published. */
 export const lists = [...syncedLists, "news", ...pageForms.map(formCollection)];
