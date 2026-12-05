@@ -10,7 +10,9 @@ const sources: Record<string, string> = import.meta.glob(["/src/**/*.{ts,tsx,ast
 	import: "default",
 	eager: true,
 });
-const files = Object.entries(sources);
+/** The file without its comments, so a rule is not broken by a comment that names what it forbids. */
+const code = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/<!--[\s\S]*?-->/g, "").replace(/(^|[\s;{}(])\/\/.*$/gm, "$1");
+const files = Object.entries(sources).map(([path, text]) => [path, code(text)] as [string, string]);
 const under = (...dirs: string[]) => files.filter(([path]) => dirs.some((dir) => path.startsWith(dir)));
 
 /** Every string literal in a file (quotes and template literals), the places class names are written. */
