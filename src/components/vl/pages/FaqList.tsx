@@ -8,9 +8,15 @@ export interface FaqListGroup {
 	/** Shown as an h3 above the group's card; leave out when the section heading says it already. */
 	title?: string;
 	titleEdit?: EditAttrs;
-	/** `questionEdit`, `answerEdit`: in edit mode, the question's dashboard field (`editOf()`). */
-	items: { id: string; question: string; answer: string; questionEdit?: EditAttrs; answerEdit?: EditAttrs }[];
+	/**
+	 * `questionEdit`, `answerEdit`: in edit mode, the question's dashboard field (`editOf()`). `lines`: rows shown
+	 * under the answer, worded from other texts (a price's name and amount, say); each part carries its own field.
+	 */
+	items: { id: string; question: string; answer: string; questionEdit?: EditAttrs; answerEdit?: EditAttrs; lines?: FaqLine[] }[];
 }
+
+/** A row under an answer, in parts: a text with its field, or the punctuation between them (no field). */
+export type FaqLine = { text: string; edit?: EditAttrs }[];
 
 /**
  * Questions as the mockup draws lists: a paper card with dashed rules between the rows. Each question opens
@@ -54,6 +60,23 @@ export function FaqList({ lang, groups, className }: { lang: Lang; groups: FaqLi
 												</p>
 											))
 										)}
+										{item.lines?.length ? (
+											<ul className="m-0 mt-1.5 list-none p-0">
+												{item.lines.map((line) => (
+													<li key={line.map((part) => part.text).join("")} className="m-0">
+														{line.map((part, i) =>
+															part.edit ? (
+																<span key={i} {...part.edit}>
+																	{part.text}
+																</span>
+															) : (
+																part.text
+															),
+														)}
+													</li>
+												))}
+											</ul>
+										) : null}
 									</div>
 								</details>
 							</li>

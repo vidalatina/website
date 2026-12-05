@@ -699,7 +699,7 @@
 			"slug": "faq",
 			"label": "FAQ",
 			"labelSingular": "Question",
-			"description": "よくある質問。「レッスンと料金」のページのいちばん下に出ます。セクションで見出しが決まります: first-visit = はじめての方、classes = レッスン。質問ごとに日本語の入力欄があり、英語は右の Translations から EN を開きます。セクションと並び順は日英共通で、公開すると英語にも写ります。 / Questions and answers, shown at the foot of the Lessons & Prices page. The section decides the heading one sits under: first-visit or classes. Each question is a Japanese entry with its English translation: for English, open EN under Translations on the right, and publish each. The section and order are shared: publishing one language copies them to the other. A question without English shows its Japanese on the English page.",
+			"description": "よくある質問。「レッスンと料金」のページのいちばん下に出ます。classes-packs の答えの下には、レッスンのフォームの回数券(名前・割引・有効期限)が自動で並ぶので、答えにはくり返さないでください。セクションで見出しが決まります: first-visit = はじめての方、classes = レッスン。質問ごとに日本語の入力欄があり、英語は右の Translations から EN を開きます。セクションと並び順は日英共通で、公開すると英語にも写ります。 / Questions and answers, shown at the foot of the Lessons & Prices page. Under the answer of classes-packs the site lists the private lesson packs from the Lessons form (name, discount, validity), so that answer must not repeat them. The section decides the heading one sits under: first-visit or classes. Each question is a Japanese entry with its English translation: for English, open EN under Translations on the right, and publish each. The section and order are shared: publishing one language copies them to the other. A question without English shows its Japanese on the English page.",
 			"icon": "question",
 			"supports": [
 				"drafts",
@@ -4477,7 +4477,7 @@
 				"status": "published",
 				"data": {
 					"question": "回数券はありますか?",
-					"answer": "プライベートレッスンには5回パックと10回パックがあります。割引と有効期限は、このページのプライベートレッスンの料金をご覧ください。",
+					"answer": "プライベートレッスンには、次の回数券があります。",
 					"section": "classes",
 					"order": 50
 				}
@@ -4490,7 +4490,7 @@
 				"status": "published",
 				"data": {
 					"question": "Are there lesson packs?",
-					"answer": "For private lessons, yes: packs of 5 and of 10 lessons. Their discounts and how long each lasts are with the private lesson prices on this page.",
+					"answer": "For private lessons, yes:",
 					"section": "classes",
 					"order": 50
 				}

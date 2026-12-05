@@ -13,9 +13,9 @@ import {
 	type PrivateLessonPrice,
 	PrivateLessons,
 } from "@/components/vl/pricing/PrivateLessons";
-import { FaqList } from "@/components/vl/pages/FaqList";
+import { type FaqLine, FaqList } from "@/components/vl/pages/FaqList";
 import { copy } from "@/data/copy";
-import { faq } from "@/data/faq";
+import { faq, packsQuestion, questionSlug } from "@/data/faq";
 import { getPhoto } from "@/data/photos";
 import {
 	groupPrices,
@@ -74,6 +74,19 @@ const packs: LessonPack[] = lessonPacks.map((pack) => ({
 
 const terms: L10n = privateLessonRules;
 
+const shownPacks = shown(lang, packs);
+
+// Under the answer about lesson packs, the packs themselves, from the same texts as the private lesson prices
+// above, so the answer cannot drift from them: "5回パック：10%オフ・有効期限6か月".
+const [colon, dot] = lang === "ja" ? ["：", "・"] : [": ", " · "];
+const packLines: FaqLine[] = shown(lang, lessonPacks).map((pack) => {
+	// A pack without a name is left out; an emptied saving or validity goes with the punctuation before it.
+	if (!t(pack.label, lang)) return [];
+	const part = (text: L10n) => ({ text: t(text, lang), edit: text.edit });
+	const rest = [pack.saving, pack.validity].filter((text) => t(text, lang));
+	return [part(pack.label), ...rest.flatMap((text, i) => [{ text: i ? dot : colon }, part(text)])];
+}).filter((line) => line.length);
+
 // The questions and answers of the dashboard's FAQ list, under the headings of their sections.
 const questions = faq.map((g) => ({
 	id: g.id,
@@ -85,8 +98,12 @@ const questions = faq.map((g) => ({
 		answer: t(item.answer, lang),
 		questionEdit: editOf(lang, item.question),
 		answerEdit: editOf(lang, item.answer),
+		lines: questionSlug(g, item) === packsQuestion ? packLines : undefined,
 	})),
 }));
+/** An answer as search engines read it: with the rows under it, one per line. */
+const fullAnswer = (item: { answer: string; lines?: FaqLine[] }) =>
+	[item.answer, ...(item.lines ?? []).map((line) => line.map((part) => part.text).join(""))].join("\n");
 
 const introPhoto = getPhoto("lesson-mio-teaching");
 const painting = getPhoto("lesson-floor-painting");
@@ -105,7 +122,7 @@ const section = "pt-10 pb-2";
 	title={t(c.title, lang)}
 	description={t(c.intro, lang)}
 	image={introPhoto.src}
-	jsonLd={[questionData(questions.flatMap((group) => group.items))]}
+	jsonLd={[questionData(questions.flatMap((group) => group.items).map((item) => ({ question: item.question, answer: fullAnswer(item) })))]}
 >
 	<PageHead
 		lang={lang}
@@ -180,7 +197,7 @@ const section = "pt-10 pb-2";
 					reasonsTitle: c.private.reasonsTitle,
 				})}
 				prices={shown(lang, lessonPrices)}
-				packs={shown(lang, packs)}
+				packs={shownPacks}
 				styles={shown(lang, privateStyles)}
 				reasons={shown(lang, privateLessonReasons)}
 				requestHref={`${href("/access", lang)}#message`}

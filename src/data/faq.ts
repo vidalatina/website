@@ -12,6 +12,15 @@ export interface FaqGroup {
 	items: FaqItem[];
 }
 
+/**
+ * The question about lesson packs, by the slug its dashboard entry has (`<section>-<id>`). The Lessons page shows
+ * the packs under its answer, worded from the Lessons form's pack texts, so the answer need not repeat them.
+ */
+export const packsQuestion = "classes-packs";
+
+/** A question's slug: the dashboard entry's own, or `<section>-<id>` for one still in code. */
+export const questionSlug = (group: FaqGroup, item: FaqItem) => (item.id.startsWith(`${group.id}-`) ? item.id : `${group.id}-${item.id}`);
+
 export const faq: FaqGroup[] = [
 	{
 		id: "first-visit",
@@ -115,8 +124,8 @@ export const faq: FaqGroup[] = [
 				id: "packs",
 				question: { ja: "回数券はありますか?", en: "Are there lesson packs?" },
 				answer: {
-					ja: "プライベートレッスンには5回パックと10回パックがあります。割引と有効期限は、このページのプライベートレッスンの料金をご覧ください。",
-					en: "For private lessons, yes: packs of 5 and of 10 lessons. Their discounts and how long each lasts are with the private lesson prices on this page.",
+					ja: "プライベートレッスンには、次の回数券があります。",
+					en: "For private lessons, yes:",
 				},
 			},
 		],
