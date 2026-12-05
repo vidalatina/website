@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
-# CodeRabbit reviews pull requests. It reads AGENTS.md as the project's rules
-# (on by default), so the rules live there, not here.
+# CodeRabbit reviews pull requests. The project's rules are tests; the few that
+# no test can check are the path instructions below.
 language: en-US
 reviews:
   profile: chill

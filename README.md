@@ -11,4 +11,4 @@ bun run test     # component tests, headless Chromium
 bun run deploy   # build and deploy to Cloudflare
 ```
 
-How the site is put together, and the rules for changing it, are in [AGENTS.md](AGENTS.md). The facts on the site come from [docs/content-inventory.md](docs/content-inventory.md).
+The rules for changing the code are tests (`src/test/conventions.test.ts` and the tests beside each module). The facts on the site come from [docs/content-inventory.md](docs/content-inventory.md).

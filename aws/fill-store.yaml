@@ -5,7 +5,7 @@ AWSTemplateFormatVersion: '2010-09-09'
 # data centre. `bun run fill-store`, the last step of every deploy, calls this function's address with the version it
 # deployed (`?version=`): Workers Cache keeps a store per Worker version, and a new version takes a few seconds to reach
 # every machine, so the function waits until the site answers that version at /_version before asking for any page.
-# Filled earlier, the pages would go into the old version's store. See "Visitors get stored pages" in AGENTS.md.
+# Filled earlier, the pages would go into the old version's store.
 Description: Asks vidalatinajapan.com for every page in its sitemap from AWS Osaka, so Cloudflare stores them there.
 
 Parameters:
