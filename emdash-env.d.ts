@@ -299,13 +299,6 @@ export interface PageRental {
   specs_title?: string;
   equipment_title?: string;
   uses_title?: string;
-  main_room_size?: string;
-  dressing_room_size?: string;
-  dressing_room_note?: string;
-  seated_count?: string;
-  seated_note?: string;
-  standing_count?: string;
-  standing_note?: string;
   rules_title?: string;
   slideshow_label?: string;
   cash_only?: string;
@@ -318,10 +311,13 @@ export interface PageRental {
   hire_specs_main_room_value?: string;
   hire_specs_dressing_room_label?: string;
   hire_specs_dressing_room_value?: string;
+  hire_specs_dressing_room_note?: string;
   hire_specs_seated_label?: string;
   hire_specs_seated_value?: string;
+  hire_specs_seated_note?: string;
   hire_specs_standing_label?: string;
   hire_specs_standing_value?: string;
+  hire_specs_standing_note?: string;
   hire_specs_floor_value?: string;
   hire_uses?: unknown;
   createdAt: Date;
