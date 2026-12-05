@@ -95,7 +95,7 @@ export interface Price {
   name: string;
   amount: number;
   note?: string;
-  page?: "home" | "schedule" | "lessons" | "events" | "rental" | "about" | "access" | "first-time" | "site";
+  page?: "home" | "lessons" | "events" | "rental" | "about" | "access" | "site";
   place?: string;
   key: string;
   createdAt: Date;
@@ -160,7 +160,7 @@ export interface PageHome {
   id: string;
   slug: string | null;
   status: string;
-  hero_line: string;
+  hero_line?: string;
   hero_headline?: string;
   hero_lead?: string;
   first_night_title?: string;
@@ -185,7 +185,7 @@ export interface PageHome {
   moxy_body?: string;
   hotel_hours?: string;
   schedule_title?: string;
-  schedule_page?: string;
+  legend?: string;
   lessons_title?: string;
   lessons_link?: string;
   hotels_title?: string;
@@ -195,48 +195,7 @@ export interface PageHome {
   visit_title?: string;
   hours_title?: string;
   contact_card_title?: string;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
-export interface PageSchedule {
-  id: string;
-  slug: string | null;
-  status: string;
-  title: string;
-  lead: string;
-  seo_title?: string;
-  hotel_note?: string;
-  calendar_title?: string;
-  legend?: string;
-  prices_title?: string;
-  prices_lead?: string;
-  events_title?: string;
-  events_body?: string;
-  events_link?: string;
-  lessons_link?: string;
-  prices_note?: string;
-  prices_caption?: string;
-  group_prices_tuesday_day?: string;
-  group_prices_tuesday_title?: string;
-  group_prices_tuesday_note?: string;
-  group_prices_wednesday_day?: string;
-  group_prices_wednesday_note?: string;
-  group_prices_thursday_day?: string;
-  group_prices_thursday_note?: string;
-  group_prices_friday_day?: string;
-  group_prices_friday_note?: string;
-  group_prices_saturday_day?: string;
-  group_prices_saturday_note?: string;
-  group_prices_w_osaka_day?: string;
-  group_prices_w_osaka_title?: string;
-  group_prices_w_osaka_note?: string;
-  group_prices_moxy_day?: string;
-  group_prices_moxy_title?: string;
+  schedule_page?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -249,8 +208,8 @@ export interface PageLesson {
   id: string;
   slug: string | null;
   status: string;
-  title: string;
-  intro: string;
+  title?: string;
+  intro?: string;
   seo_title?: string;
   group_title?: string;
   group_intro?: string;
@@ -266,11 +225,22 @@ export interface PageLesson {
   no_booking_title?: string;
   no_booking_body?: string;
   schedule?: string;
-  first_time?: string;
+  faq_title?: string;
   price_note?: string;
   caption?: string;
   hotel_note?: string;
   hotel_caption?: string;
+  group_prices_tuesday_day?: string;
+  group_prices_tuesday_title?: string;
+  group_prices_tuesday_note?: string;
+  group_prices_wednesday_day?: string;
+  group_prices_thursday_day?: string;
+  group_prices_friday_day?: string;
+  group_prices_saturday_day?: string;
+  group_prices_saturday_note?: string;
+  group_prices_w_osaka_title?: string;
+  group_prices_w_osaka_note?: string;
+  group_prices_moxy_title?: string;
   lesson_packs_pack_5_label?: string;
   lesson_packs_pack_5_validity?: string;
   lesson_packs_pack_5_saving?: string;
@@ -280,6 +250,8 @@ export interface PageLesson {
   private_lesson_reasons?: unknown;
   private_lesson_rules?: string;
   private_styles?: unknown;
+  faq_first_visit_title?: string;
+  faq_classes_title?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -292,8 +264,8 @@ export interface PageEvent {
   id: string;
   slug: string | null;
   status: string;
-  title: string;
-  intro: string;
+  title?: string;
+  intro?: string;
   seo_title?: string;
   hotel_nights_title?: string;
   hotel_nights_intro?: string;
@@ -329,8 +301,8 @@ export interface PageRental {
   id: string;
   slug: string | null;
   status: string;
-  title: string;
-  lead: string;
+  title?: string;
+  lead?: string;
   seo_title?: string;
   enquire_checklist?: unknown;
   facilities_note?: string;
@@ -384,8 +356,8 @@ export interface PageAbout {
   id: string;
   slug: string | null;
   status: string;
-  title: string;
-  lead: string;
+  title?: string;
+  lead?: string;
   seo_title?: string;
   history?: string;
   instructors_title?: string;
@@ -410,8 +382,8 @@ export interface PageAccess {
   id: string;
   slug: string | null;
   status: string;
-  title: string;
-  intro: string;
+  title?: string;
+  intro?: string;
   seo_title?: string;
   directions_title?: string;
   directions_steps?: unknown;
@@ -442,54 +414,22 @@ export interface PageAccess {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
-export interface PageFirstTime {
-  id: string;
-  slug: string | null;
-  status: string;
-  headline: string;
-  lead: string;
-  seo_title?: string;
-  evening_title?: string;
-  evening_steps?: unknown;
-  wear_title?: string;
-  wear_body?: string;
-  languages_title?: string;
-  languages_body?: string;
-  paying_title?: string;
-  paying_body?: string;
-  evening_lead?: string;
-  practical_title?: string;
-  faq_title?: string;
-  cta_title?: string;
-  cta_body?: string;
-  cta_primary?: string;
-  cta_secondary?: string;
-  faq_first_visit_title?: string;
-  faq_classes_title?: string;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
 export interface PageSite {
   id: string;
   slug: string | null;
   status: string;
-  tagline: string;
-  description: string;
+  tagline?: string;
+  description?: string;
   hours?: string;
-  title: string;
+  title?: string;
   lead?: string;
   home?: string;
   schedule?: string;
   events?: string;
   other?: string;
   seo_title?: string;
-  title_2: string;
-  lead_2: string;
+  title_2?: string;
+  lead_2?: string;
   empty?: string;
   back?: string;
   home_title?: string;
@@ -511,6 +451,7 @@ export interface PageSite {
   showing_search?: string;
   no_match?: string;
   header_tagline?: string;
+  nights_hotel_note?: string;
   nights_closed_tonight?: string;
   nights_closed_on_day?: string;
   nights_private_tonight?: string;
@@ -556,13 +497,11 @@ declare module "emdash" {
     photos: Photo;
     news: New;
     page_home: PageHome;
-    page_schedule: PageSchedule;
     page_lessons: PageLesson;
     page_events: PageEvent;
     page_rental: PageRental;
     page_about: PageAbout;
     page_access: PageAccess;
-    page_first_time: PageFirstTime;
     page_site: PageSite;
     details: Detail;
   }

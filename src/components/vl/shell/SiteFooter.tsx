@@ -3,12 +3,11 @@ import { href } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { goldFocus } from "./SiteHeader";
 import { SocialLinks } from "./SocialLinks";
-import { firstTime, siteMenu, strings, type SiteContact } from "./strings";
+import { siteMenu, strings, type SiteContact } from "./strings";
 
 /** The mockup's footer: the wordmark, address, email and phone, the social pills and a row of page pills. */
 export function SiteFooter({ lang, site }: { lang: Lang; site: SiteContact }) {
 	const s = strings[lang];
-	const pages = [...siteMenu, firstTime];
 	const link = cn("text-gold-soft font-bold underline underline-offset-2 hover:text-on-wine", goldFocus);
 
 	return (
@@ -47,7 +46,7 @@ export function SiteFooter({ lang, site }: { lang: Lang; site: SiteContact }) {
 				/>
 				<nav aria-label={s.footerNav}>
 					<ul className="mx-0 mt-4 mb-1.5 flex list-none flex-wrap justify-center gap-2 p-0">
-						{pages.map((item) => (
+						{siteMenu.map((item) => (
 							<li key={item.path}>
 								<a
 									href={href(item.path, lang)}

@@ -80,28 +80,6 @@ export const viewTexts = {
 			hotelClosed: "The Awaza studio is closed that night.",
 		},
 	},
-	firstTime: {
-		ja: {
-			seoTitle: "はじめてのサルサ・ラテンダンス（初心者歓迎）｜Vida Latina 大阪",
-			eveningLead: "木曜日のサルサやバチャータの夜を例にすると、こんな流れです。水曜と金曜は19:00からレッスンが2つ続きます。",
-			practicalTitle: "知っておくと安心なこと",
-			faqTitle: "よくある質問",
-			ctaTitle: "今週の夜を見てみる",
-			ctaBody: "どの夜も、はじめての方向けに基本から教えます。予約はいりません。気になることがあれば、先にメッセージをどうぞ。",
-			ctaPrimary: "今週のスケジュール",
-			ctaSecondary: "Instagramでメッセージ",
-		},
-		en: {
-			seoTitle: "Your first salsa class in Osaka — Vida Latina",
-			eveningLead: "Take a Thursday salsa or bachata night as an example. On Wednesdays and Fridays there are two classes in a row from 19:00.",
-			practicalTitle: "Good to know",
-			faqTitle: "Questions",
-			ctaTitle: "Pick a night this week",
-			ctaBody: "Every class starts from the basics, and there is nothing to book. If you want to ask something first, send us a message.",
-			ctaPrimary: "See this week",
-			ctaSecondary: "Message us on Instagram",
-		},
-	},
 	home: {
 		ja: {
 			messageUs: "Instagramでメッセージ",
@@ -172,7 +150,7 @@ export const viewTexts = {
 			noBookingBody:
 				"レッスンの夜は、初めての方もおひとりの方も歓迎です。パートナーを連れてくる必要はありません。料金は受付で現金でお支払いください。",
 			schedule: "今月のスケジュールを見る",
-			firstTime: "はじめての方へ",
+			faqTitle: "よくある質問",
 			priceNote: "料金にはすべて1ドリンクが含まれます。",
 			caption: "グループレッスンとパーティーの料金",
 			hotelNote: "月に2回の金曜日は、ホテルで初心者向けのレッスンとパーティー。",
@@ -185,7 +163,7 @@ export const viewTexts = {
 			noBookingBody:
 				"Beginners and people coming on their own are welcome on every class night, and you don't need to bring a partner. Pay in cash at the door.",
 			schedule: "See this month's schedule",
-			firstTime: "Your first night",
+			faqTitle: "Questions",
 			priceNote: "Every price includes one drink.",
 			caption: "Group class and party prices",
 			hotelNote: "Two Fridays a month, a beginner lesson and party at a hotel.",

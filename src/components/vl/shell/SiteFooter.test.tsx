@@ -35,8 +35,8 @@ test("footer lists contact channels and page links in English", async () => {
 	await expect.element(nav.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/en");
 	await expect.element(nav.getByRole("link", { name: "Lessons & Prices" })).toHaveAttribute("href", "/en/lessons");
 	await expect.element(nav.getByRole("link", { name: "Venue Hire" })).toHaveAttribute("href", "/en/venue-hire");
-	// The page without a header pill is reachable from here.
-	await expect.element(nav.getByRole("link", { name: "First time?" })).toHaveAttribute("href", "/en/first-time");
+	// The header's seven pages, and no more.
+	expect(nav.getByRole("link").elements()).toHaveLength(7);
 	await expect.element(screen.getByText("© Vida Latina Dance Co. Est. 2002")).toBeVisible();
 	await page.screenshot({ path: `${shots}/footer-en-desktop.png` });
 });
@@ -48,7 +48,6 @@ test("footer in Japanese on a phone", async () => {
 	await expect.element(nav.getByRole("link", { name: "ホーム" })).toHaveAttribute("href", "/");
 	await expect.element(nav.getByRole("link", { name: "レッスンと料金" })).toHaveAttribute("href", "/lessons");
 	await expect.element(nav.getByRole("link", { name: "アクセス・お問い合わせ" })).toHaveAttribute("href", "/access");
-	await expect.element(nav.getByRole("link", { name: "はじめての方へ" })).toHaveAttribute("href", "/first-time");
 	await expect.element(screen.getByText(contactFixture.address.ja)).toBeVisible();
 	expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(390);
 	await page.screenshot({ path: `${shots}/footer-ja-phone.png`, element: screen.container.firstElementChild as HTMLElement });

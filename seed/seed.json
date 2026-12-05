@@ -673,7 +673,6 @@
 							"rental",
 							"about",
 							"access",
-							"first-time",
 							"site"
 						]
 					}
@@ -700,7 +699,7 @@
 			"slug": "faq",
 			"label": "FAQ",
 			"labelSingular": "Question",
-			"description": "よくある質問。「はじめての方へ」のページに出ます。セクションで見出しが決まります: first-visit = はじめての方、classes = レッスン。質問ごとに日本語の入力欄があり、英語は右の Translations から EN を開きます。セクションと並び順は日英共通で、公開すると英語にも写ります。 / Questions and answers, shown on the First time page. The section decides the heading one sits under: first-visit or classes. Each question is a Japanese entry with its English translation: for English, open EN under Translations on the right, and publish each. The section and order are shared: publishing one language copies them to the other. A question without English shows its Japanese on the English page.",
+			"description": "よくある質問。「レッスンと料金」のページのいちばん下に出ます。セクションで見出しが決まります: first-visit = はじめての方、classes = レッスン。質問ごとに日本語の入力欄があり、英語は右の Translations から EN を開きます。セクションと並び順は日英共通で、公開すると英語にも写ります。 / Questions and answers, shown at the foot of the Lessons & Prices page. The section decides the heading one sits under: first-visit or classes. Each question is a Japanese entry with its English translation: for English, open EN under Translations on the right, and publish each. The section and order are shared: publishing one language copies them to the other. A question without English shows its Japanese on the English page.",
 			"icon": "question",
 			"supports": [
 				"drafts",
@@ -1288,8 +1287,8 @@
 					"type": "string"
 				},
 				{
-					"slug": "first_time",
-					"label": "はじめての方のページへのリンク / Link to First time",
+					"slug": "faq_title",
+					"label": "よくある質問の見出し / FAQ: heading",
 					"searchable": true,
 					"type": "string"
 				},
@@ -1482,6 +1481,18 @@
 							}
 						]
 					}
+				},
+				{
+					"slug": "faq_first_visit_title",
+					"label": "よくある質問・はじめての方の見出し / FAQ, first visit: heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "faq_classes_title",
+					"label": "よくある質問・レッスンの見出し / FAQ, classes: heading",
+					"searchable": true,
+					"type": "string"
 				}
 			]
 		},
@@ -1817,7 +1828,7 @@
 					"searchable": true,
 					"type": "text",
 					"options": {
-						"rows": 5
+						"rows": 4
 					}
 				},
 				{
@@ -2330,7 +2341,7 @@
 					"searchable": true,
 					"type": "text",
 					"options": {
-						"rows": 5
+						"rows": 4
 					}
 				},
 				{
@@ -2390,208 +2401,6 @@
 			]
 		},
 		{
-			"slug": "page_first_time",
-			"label": "First time",
-			"labelSingular": "First time",
-			"description": "このページの文章です。サイトのページ上で文章をクリックして書きかえることもできます。英語は右の Translations から EN を開きます。 / The texts of this page. You can also click a text on the site's page and type over it. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. A list (steps, bullets) is shared by both entries and holds both languages in each row. Do not add or remove entries.",
-			"icon": "file-text",
-			"group": "Pages",
-			"hidden": false,
-			"admin": {
-				"quickCreate": false
-			},
-			"urlPattern": "/{slug}",
-			"supports": [
-				"drafts",
-				"revisions",
-				"search"
-			],
-			"titleField": "headline",
-			"sortOrder": 16,
-			"fields": [
-				{
-					"slug": "headline",
-					"label": "ページタイトル / Page title",
-					"required": true,
-					"validation": {
-						"minLength": 1
-					},
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "lead",
-					"label": "ページのリード文 / Page intro",
-					"required": true,
-					"validation": {
-						"minLength": 1
-					},
-					"searchable": true,
-					"type": "text",
-					"options": {
-						"rows": 5
-					}
-				},
-				{
-					"slug": "seo_title",
-					"label": "検索結果のタイトル / Title in search results",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "evening_title",
-					"label": "ある夜の流れの見出し / An evening: heading",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "evening_steps",
-					"label": "ある夜の流れの時間割(日英共通) / An evening: timeline (both languages)",
-					"type": "json",
-					"widget": "field-kit:list",
-					"translatable": false,
-					"options": {
-						"itemLabel": "row",
-						"summary": "{{title_ja}}",
-						"fields": [
-							{
-								"key": "time",
-								"label": "時刻 / Time",
-								"type": "text"
-							},
-							{
-								"key": "title_ja",
-								"label": "見出し(日本語) / Heading (Japanese)",
-								"type": "text"
-							},
-							{
-								"key": "title_en",
-								"label": "見出し(英語) / Heading (English)",
-								"type": "text"
-							},
-							{
-								"key": "body_ja",
-								"label": "本文(日本語) / Text (Japanese)",
-								"type": "textarea",
-								"rows": 3
-							},
-							{
-								"key": "body_en",
-								"label": "本文(英語) / Text (English)",
-								"type": "textarea",
-								"rows": 3
-							}
-						]
-					}
-				},
-				{
-					"slug": "wear_title",
-					"label": "服装の見出し / What to wear: heading",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "wear_body",
-					"label": "服装の本文 / What to wear: text",
-					"searchable": true,
-					"type": "text",
-					"options": {
-						"rows": 7
-					}
-				},
-				{
-					"slug": "languages_title",
-					"label": "言葉の見出し / Languages: heading",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "languages_body",
-					"label": "言葉の本文 / Languages: text",
-					"searchable": true,
-					"type": "text",
-					"options": {
-						"rows": 4
-					}
-				},
-				{
-					"slug": "paying_title",
-					"label": "お支払いの見出し / Paying: heading",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "paying_body",
-					"label": "お支払いの本文 / Paying: text",
-					"searchable": true,
-					"type": "text",
-					"options": {
-						"rows": 4
-					}
-				},
-				{
-					"slug": "evening_lead",
-					"label": "ある夜の流れのリード文 / An evening: intro",
-					"searchable": true,
-					"type": "text",
-					"options": {
-						"rows": 4
-					}
-				},
-				{
-					"slug": "practical_title",
-					"label": "知っておくことの見出し / Good to know: heading",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "faq_title",
-					"label": "よくある質問の見出し / FAQ: heading",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "cta_title",
-					"label": "ページ下の案内の見出し / Closing box: heading",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "cta_body",
-					"label": "ページ下の案内の本文 / Closing box: text",
-					"searchable": true,
-					"type": "text",
-					"options": {
-						"rows": 4
-					}
-				},
-				{
-					"slug": "cta_primary",
-					"label": "ページ下の案内のメインボタン / Closing box: main button",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "cta_secondary",
-					"label": "ページ下の案内のサブボタン / Closing box: second button",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "faq_first_visit_title",
-					"label": "よくある質問・はじめての方の見出し / FAQ, first visit: heading",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "faq_classes_title",
-					"label": "よくある質問・レッスンの見出し / FAQ, classes: heading",
-					"searchable": true,
-					"type": "string"
-				}
-			]
-		},
-		{
 			"slug": "page_site",
 			"label": "Shared texts",
 			"labelSingular": "Shared texts",
@@ -2608,7 +2417,7 @@
 				"search"
 			],
 			"titleField": "tagline",
-			"sortOrder": 17,
+			"sortOrder": 16,
 			"fields": [
 				{
 					"slug": "tagline",
@@ -4668,7 +4477,7 @@
 				"status": "published",
 				"data": {
 					"question": "回数券はありますか?",
-					"answer": "プライベートレッスンには5回パック(5%オフ、有効期限6か月)と10回パック(10%オフ、有効期限12か月)があります。",
+					"answer": "プライベートレッスンには5回パックと10回パックがあります。割引と有効期限は、このページのプライベートレッスンの料金をご覧ください。",
 					"section": "classes",
 					"order": 50
 				}
@@ -4681,7 +4490,7 @@
 				"status": "published",
 				"data": {
 					"question": "Are there lesson packs?",
-					"answer": "For private lessons, yes: 5 lessons at 5% off (valid for 6 months) or 10 lessons at 10% off (valid for 12 months).",
+					"answer": "For private lessons, yes: packs of 5 and of 10 lessons. Their discounts and how long each lasts are with the private lesson prices on this page.",
 					"section": "classes",
 					"order": 50
 				}
@@ -7249,7 +7058,7 @@
 					"no_booking_title": "予約はいりません。そのまま7階へどうぞ。",
 					"no_booking_body": "レッスンの夜は、初めての方もおひとりの方も歓迎です。パートナーを連れてくる必要はありません。料金は受付で現金でお支払いください。",
 					"schedule": "今月のスケジュールを見る",
-					"first_time": "はじめての方へ",
+					"faq_title": "よくある質問",
 					"price_note": "料金にはすべて1ドリンクが含まれます。",
 					"caption": "グループレッスンとパーティーの料金",
 					"hotel_note": "月に2回の金曜日は、ホテルで初心者向けのレッスンとパーティー。",
@@ -7267,10 +7076,10 @@
 					"group_prices_moxy_title": "モクシー ラテンダンスパーティー",
 					"lesson_packs_pack_5_label": "5回パック",
 					"lesson_packs_pack_5_validity": "有効期限6か月",
-					"lesson_packs_pack_5_saving": "5%オフ",
+					"lesson_packs_pack_5_saving": "10%オフ",
 					"lesson_packs_pack_10_label": "10回パック",
 					"lesson_packs_pack_10_validity": "有効期限12か月",
-					"lesson_packs_pack_10_saving": "10%オフ",
+					"lesson_packs_pack_10_saving": "15%オフ",
 					"private_lesson_reasons": [
 						{
 							"text_ja": "自分のペースや都合のいい時間で習いたい",
@@ -7331,7 +7140,9 @@
 							"text_ja": "ラテンフィットネス",
 							"text_en": "Latin fitness"
 						}
-					]
+					],
+					"faq_first_visit_title": "はじめての方へ",
+					"faq_classes_title": "レッスンについて"
 				}
 			},
 			{
@@ -7358,7 +7169,7 @@
 					"no_booking_title": "No booking needed. Just come up to the 7th floor.",
 					"no_booking_body": "Beginners and people coming on their own are welcome on every class night, and you don't need to bring a partner. Pay in cash at the door.",
 					"schedule": "See this month's schedule",
-					"first_time": "Your first night",
+					"faq_title": "Questions",
 					"price_note": "Every price includes one drink.",
 					"caption": "Group class and party prices",
 					"hotel_note": "Two Fridays a month, a beginner lesson and party at a hotel.",
@@ -7376,10 +7187,10 @@
 					"group_prices_moxy_title": "Moxy Latin Dance Party",
 					"lesson_packs_pack_5_label": "5 lessons",
 					"lesson_packs_pack_5_validity": "Valid for 6 months",
-					"lesson_packs_pack_5_saving": "5% off",
+					"lesson_packs_pack_5_saving": "10% off",
 					"lesson_packs_pack_10_label": "10 lessons",
 					"lesson_packs_pack_10_validity": "Valid for 12 months",
-					"lesson_packs_pack_10_saving": "10% off",
+					"lesson_packs_pack_10_saving": "15% off",
 					"private_lesson_reasons": [
 						{
 							"text_ja": "自分のペースや都合のいい時間で習いたい",
@@ -7440,7 +7251,9 @@
 							"text_ja": "ラテンフィットネス",
 							"text_en": "Latin fitness"
 						}
-					]
+					],
+					"faq_first_visit_title": "Your first visit",
+					"faq_classes_title": "Classes"
 				}
 			}
 		],
@@ -7571,7 +7384,7 @@
 					"rates_title": "レンタル料金",
 					"rates_lead": "照明、音響、ピアノなどの設備はすべて料金に含まれます。",
 					"enquire_title": "空き状況を確認する",
-					"enquire_body": "フォームに答えると、そのまま送れるメッセージができあがります。直接ご連絡いただく場合も、次の内容を書いていただくとすぐにお返事できます。",
+					"enquire_body": "お問い合わせフォームから送るか、直接ご連絡ください。次の内容を書いていただくとすぐにお返事できます。",
 					"directly": "インスタグラムのDM、電話、メールでも受け付けています。",
 					"booking": "空き状況を確認",
 					"label_short": "短時間",
@@ -7731,7 +7544,7 @@
 					"rates_title": "Rates",
 					"rates_lead": "Lighting, sound, the piano and everything else in the room are included.",
 					"enquire_title": "Check availability",
-					"enquire_body": "Answer the form and we turn it into a message ready to send. If you write to us directly, include these and we can answer straight away:",
+					"enquire_body": "Send us the enquiry form, or write to us directly. Include these and we can answer straight away:",
 					"directly": "Or message us on Instagram, call or email.",
 					"booking": "Check availability",
 					"label_short": "Short rental",
@@ -7919,7 +7732,7 @@
 					"friday_note": "月に2回の金曜日はホテルでのイベントのため、スタジオはお休みです。",
 					"schedule_link": "日ごとのスケジュールを見る",
 					"contact_title": "お問い合わせ",
-					"contact_lead": "いちばん早くお返事できるのはインスタグラムのDMです。メッセージの下書きをこちらで用意することもできます。コピーしてDMに貼るか、そのままメールで送れます。",
+					"contact_lead": "いちばん早くお返事できるのはインスタグラムのDMです。下のフォームからもメッセージを送れます。お返事はメールでお送りします。",
 					"address_title": "住所・アクセス",
 					"form_title": "お問い合わせフォーム",
 					"address": "〒550-0012 大阪市西区立売堀4丁目3-16 ピオーニビル7F",
@@ -7969,7 +7782,7 @@
 					"friday_note": "On two Fridays a month the night moves to a hotel and the studio is closed.",
 					"schedule_link": "See the schedule night by night",
 					"contact_title": "Get in touch",
-					"contact_lead": "Instagram messages get the quickest reply. We can also draft a message for you to copy into Instagram or send by email.",
+					"contact_lead": "Instagram messages get the quickest reply. You can also send us a message with the form below, and we reply by email.",
 					"address_title": "Address and access",
 					"form_title": "Contact form",
 					"address": "Peony Building 7F, 4-3-16 Itachibori, Nishi-ku, Osaka 550-0012",

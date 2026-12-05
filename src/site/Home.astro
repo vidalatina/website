@@ -11,7 +11,7 @@ import { strings as cardStrings } from "@/components/vl/home/strings";
 import { button, card, dateBadge, enlargeChip, ghostButton, goldButton, tag } from "@/components/vl/home/styles";
 import { LogoMark } from "@/components/vl/shell/SiteHeader";
 import { SocialLinks } from "@/components/vl/shell/SocialLinks";
-import { strings as shellStrings, firstTime } from "@/components/vl/shell/strings";
+import { strings as shellStrings } from "@/components/vl/shell/strings";
 import { copy } from "@/data/copy";
 import { upcomingEvents } from "@/data/events";
 import { getPhoto, photoRoles } from "@/data/photos";
@@ -336,7 +336,7 @@ const inlineLink =
 		</div>
 	</section>
 
-	<section aria-labelledby="first-title" class={section}>
+	<section id="first-night" aria-labelledby="first-title" class={section}>
 		<div class="shell">
 			<div class="bg-muted border-gold rounded-lg border-[1.5px] border-dashed p-5 sm:p-6">
 				<h2 id="first-title" class="font-display m-0 text-[21px] leading-[1.45]" {...editOf(lang, copy.home.firstNight.title)}>{t(copy.home.firstNight.title, lang)}</h2>
@@ -356,7 +356,8 @@ const inlineLink =
 					}
 				</ol>
 				<div class="mt-4 flex flex-wrap gap-3">
-					{str.firstLink && <a href={h(firstTime.path)} class={button} {...edit("firstLink")}>{str.firstLink}</a>}
+					{/* The questions first-timers ask are at the foot of the Lessons page. */}
+					{str.firstLink && <a href={`${h("/lessons")}#faq`} class={button} {...edit("firstLink")}>{str.firstLink}</a>}
 				</div>
 			</div>
 		</div>

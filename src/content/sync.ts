@@ -190,8 +190,8 @@ export function getPendingEntries(lang: Lang): { collection: string; id: string 
 // A class-night price saved before December 2026 names the schedule page, which is now the Lessons page's cards.
 const pagePaths: Record<string, string> = { schedule: "/lessons", lessons: "/lessons", rental: "/venue-hire" };
 const faqPaths: Record<string, string> = {
-	"first-visit": "/first-time#faq",
-	classes: "/first-time#faq",
+	"first-visit": "/lessons#faq",
+	classes: "/lessons#faq",
 };
 const listPaths: Record<string, string> = {
 	regular_nights: "/#schedule",

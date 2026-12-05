@@ -178,7 +178,6 @@ const formNames: Record<Page, { slug: string; label: string }> = {
 	rental: { slug: "venue-hire", label: "Venue hire" },
 	about: { slug: "about", label: "About" },
 	access: { slug: "access", label: "Access" },
-	"first-time": { slug: "first-time", label: "First time" },
 	site: { slug: "shared", label: "Shared texts" },
 };
 
@@ -205,7 +204,6 @@ const titleKeys: Record<Page, string> = {
 	rental: "views.venueHire.title",
 	about: "copy.about.title",
 	access: "copy.access.title",
-	"first-time": "copy.firstTime.headline",
 	site: "site.tagline",
 };
 
@@ -265,8 +263,8 @@ const unshown = new Set([
 	"prices.hireSpecs.floor.label",
 ]);
 
-const copyPages: Record<string, Page> = { hire: "rental", firstTime: "first-time" };
-const viewPages: Record<string, Page> = { firstTime: "first-time", notFound: "site", venueHire: "rental" };
+const copyPages: Record<string, Page> = { hire: "rental" };
+const viewPages: Record<string, Page> = { notFound: "site", venueHire: "rental" };
 const pricePages: [RegExp, Page][] = [
 	[/^(tiers|groupPrices)/, "lessons"],
 	[/^(private|lessonPacks)/, "lessons"],
@@ -480,7 +478,7 @@ function build(): Registry {
 		walk(section, ["site", name], page, [name]);
 	}
 	walk(venues, ["venues"], "access", ["venues"]);
-	for (const group of faq) walk(group.title, ["faq", group.id, "title"], "first-time", ["questions", group.id, "heading"]);
+	for (const group of faq) walk(group.title, ["faq", group.id, "title"], "lessons", ["questions", group.id, "heading"]);
 
 	// The pages' own texts are kept as one table per language.
 	for (const [view, table] of Object.entries(viewTexts) as [string, Record<Lang, Record<string, string>>][]) {

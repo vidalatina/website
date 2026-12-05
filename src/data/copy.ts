@@ -5,11 +5,6 @@ export interface CopyStep {
 	body: L10n;
 }
 
-export interface CopyTimedStep extends CopyStep {
-	/** Display time, such as "19:30". */
-	time: string;
-}
-
 export const copy = {
 	home: {
 		hero: {
@@ -228,63 +223,6 @@ export const copy = {
 			instagramNote: { ja: "いちばん早くお返事できる窓口です。", en: "Where we reply first." },
 			phoneNote: { ja: "出られなかったときは、こちらから折り返します。", en: "If we miss your call, we call you back." },
 			emailNote: { ja: "日程や人数など、詳しいご相談に。", en: "For dates, numbers and longer questions." },
-		},
-	},
-	firstTime: {
-		headline: { ja: "はじめてのラテンダンス", en: "Your first time" },
-		lead: {
-			ja: "踊ったことがなくても、ひとりでも大丈夫です。レッスンの夜は予約不要。7階に上がって、レッスンを受けて、そのままパーティーで踊ってみてください。",
-			en: "You don't need any experience, and you don't need to bring anyone. Class nights need no booking: come up to the 7th floor, take the class, and stay for the party.",
-		},
-		evening: {
-			title: { ja: "ある木曜日の夜", en: "What an evening looks like" },
-			steps: [
-				{
-					time: "19:15",
-					title: { ja: "到着", en: "Arrive" },
-					body: {
-						ja: "受付で料金を現金で払い、ドリンクを受け取ります。少し早めに来ると、落ち着いて準備できます。",
-						en: "Pay at the door in cash and get your drink. Coming a little early gives you time to settle in.",
-					},
-				},
-				{
-					time: "19:30",
-					title: { ja: "レッスン", en: "The class" },
-					body: {
-						ja: "1時間のレッスン。基本のステップから始めるので、初めてでもついていけます。",
-						en: "An hour of class, starting from the basic step, so you can follow it on your first night.",
-					},
-				},
-				{
-					time: "20:30",
-					title: { ja: "パーティー", en: "The party" },
-					body: {
-						ja: "23:00まで同じフロアでパーティー。誘い合って踊ったり、バーで話したり。帰りたい時間に帰ってかまいません。",
-						en: "The party runs on the same floor until 23:00. Dance, or talk at the bar. Leave whenever you like.",
-					},
-				},
-			] satisfies CopyTimedStep[],
-		},
-		wear: {
-			title: { ja: "服装", en: "What to wear" },
-			body: {
-				ja: "スタジオでは決まりはありません。ダンスの夜なので、おしゃれをして来てくださるとうれしいですが、ジーンズとTシャツでも大丈夫です。W大阪の夜は少しきちんと。男性は長ズボンと、きちんとした靴でお越しください(ランニングシューズは不可、きれいなスニーカーは可)。",
-				en: "At the studio there are no rules. It is a dance night, so dressing up is lovely, but jeans and a T-shirt are fine. W Osaka is a little smarter: men should wear long trousers and proper shoes. No running shoes; clean sneakers are fine.",
-			},
-		},
-		languages: {
-			title: { ja: "言葉", en: "Languages" },
-			body: {
-				ja: "レッスンは日本語と英語で行います。バータイムには、ネイティブスピーカーと英語やスペイン語でおしゃべりもできます。",
-				en: "Classes are taught in English and Japanese. At the bar you can chat in English or Spanish with native speakers.",
-			},
-		},
-		paying: {
-			title: { ja: "お支払い", en: "Paying" },
-			body: {
-				ja: "お支払いは現金のみです。当日、受付でお支払いください。料金にはすべて1ドリンクが含まれます。",
-				en: "Cash only, at the door on the night. Every price includes a drink.",
-			},
 		},
 	},
 	/*

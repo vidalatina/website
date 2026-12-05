@@ -115,8 +115,8 @@ export const faq: FaqGroup[] = [
 				id: "packs",
 				question: { ja: "回数券はありますか?", en: "Are there lesson packs?" },
 				answer: {
-					ja: "プライベートレッスンには5回パック(5%オフ、有効期限6か月)と10回パック(10%オフ、有効期限12か月)があります。",
-					en: "For private lessons, yes: 5 lessons at 5% off (valid for 6 months) or 10 lessons at 10% off (valid for 12 months).",
+					ja: "プライベートレッスンには5回パックと10回パックがあります。割引と有効期限は、このページのプライベートレッスンの料金をご覧ください。",
+					en: "For private lessons, yes: packs of 5 and of 10 lessons. Their discounts and how long each lasts are with the private lesson prices on this page.",
 				},
 			},
 		],

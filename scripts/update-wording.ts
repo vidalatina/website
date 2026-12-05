@@ -18,17 +18,7 @@ import { patiently, siteClient } from "./site-client";
  *   "1日(12時間)": "1日(9時間)",
  *   "Full day (12 hours)": "Full day (9 hours)",
  */
-// The access page's and the venue hire page's wording about the contact form, which now sends the message itself.
-const replaced: Record<string, string> = {
-	"いちばん早くお返事できるのはインスタグラムのDMです。メッセージの下書きをこちらで用意することもできます。コピーしてDMに貼るか、そのままメールで送れます。":
-		"いちばん早くお返事できるのはインスタグラムのDMです。下のフォームからもメッセージを送れます。お返事はメールでお送りします。",
-	"Instagram messages get the quickest reply. We can also draft a message for you to copy into Instagram or send by email.":
-		"Instagram messages get the quickest reply. You can also send us a message with the form below, and we reply by email.",
-	"フォームに答えると、そのまま送れるメッセージができあがります。直接ご連絡いただく場合も、次の内容を書いていただくとすぐにお返事できます。":
-		"お問い合わせフォームから送るか、直接ご連絡ください。次の内容を書いていただくとすぐにお返事できます。",
-	"Answer the form and we turn it into a message ready to send. If you write to us directly, include these and we can answer straight away:":
-		"Send us the enquiry form, or write to us directly. Include these and we can answer straight away:",
-};
+const replaced: Record<string, string> = {};
 
 /**
  * Wording that is too short to replace wherever it appears ("News" could be anyone's text): one text of
