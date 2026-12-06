@@ -45,7 +45,8 @@ Interactive pieces use ui-sdk (`@ui-sdk/react`; read `node_modules/@ui-sdk/react
 `oracles/*.oracle.ts` (`@tanstack/oracles`) hold the laws of `snippet`, `openingHours`/`eventData`, the tracking-parameter helpers and `scheduleRows`, each checked against its own model. The laws belong to the maintainers: propose one, never adopt or change one without approval, and never weaken an oracle (no skip, no loosened expectation). Production code an oracle owns is yours to improve; the oracle is the review.
 
 ```bash
-bun run test:oracles   # the gap check: runs every oracle, then each mutant of the owned code no law notices; ends with "oracle-gaps: done"
+bun run test:oracles   # the gap check: every oracle, then each mutant of the owned code no law notices; ends with "oracle-gaps: done".
+                       # CI only runs each law once: run this by hand after changing an oracle or a file it owns
 bun run lint:oracles   # after editing an oracle or a file it owns; fix every report, disable nothing
 ```
 

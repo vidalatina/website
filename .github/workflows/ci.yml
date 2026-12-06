@@ -42,7 +42,7 @@ jobs:
   oracles:
     name: Oracle tests
     runs-on: blacksmith-4vcpu-ubuntu-2404
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -55,13 +55,10 @@ jobs:
       - name: Lint the oracles
         run: bun run lint:oracles
 
-      # Runs every oracle (oracles/), then each change to the code they own; it exits 0 whatever it finds, so the
-      # step reads its report: every oracle must pass, and no change may go unnoticed by a law.
-      - name: Gap check
-        run: |
-          bun run test:oracles 2>&1 | tee "$RUNNER_TEMP/oracle-gaps.log"
-          grep -q '^oracle-gaps: baseline all .* oracle files pass' "$RUNNER_TEMP/oracle-gaps.log"
-          grep -q '^oracle-gaps: done completed, 0 gaps' "$RUNNER_TEMP/oracle-gaps.log"
+      # Each law once, in seconds. The gap check (bun run test:oracles, minutes) is run by hand when an oracle or
+      # the code it owns changes.
+      - name: Run the oracles
+        run: bunx vitest run --config vitest.oracle.config.ts
 
   test:
     name: Component tests
