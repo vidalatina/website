@@ -2099,6 +2099,57 @@
 					"label": "ストーリーの見出し / Our story: heading",
 					"searchable": true,
 					"type": "string"
+				},
+				{
+					"slug": "statement_title",
+					"label": "Statement: title / Statement: title",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "statement_body",
+					"label": "Statement: body / Statement: body",
+					"searchable": true,
+					"type": "text",
+					"options": {
+						"rows": 8
+					}
+				},
+				{
+					"slug": "vision_title",
+					"label": "Vision: title / Vision: title",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "vision_body",
+					"label": "Vision: body / Vision: body",
+					"searchable": true,
+					"type": "text",
+					"options": {
+						"rows": 5
+					}
+				},
+				{
+					"slug": "goals_title",
+					"label": "Goals: title / Goals: title",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "goals_body",
+					"label": "Goals: body / Goals: body",
+					"searchable": true,
+					"type": "text",
+					"options": {
+						"rows": 8
+					}
+				},
+				{
+					"slug": "sign_off",
+					"label": "Sign off / Sign off",
+					"searchable": true,
+					"type": "string"
 				}
 			]
 		},
@@ -7454,7 +7505,14 @@
 					"cta_body": "火曜から土曜の夜、スタジオは開いています。初めての方もおひとりの方も、予約なしでどうぞ。",
 					"cta_primary": "スケジュールを見る",
 					"cta_secondary": "アクセス",
-					"about_title": "VIDA LATINA について"
+					"about_title": "VIDA LATINA について",
+					"statement_title": "私たちの理念",
+					"statement_body": "Vida Latinaは、2人のダンサーが20年以上かけて築いてきた、大阪にあるラテンバー&ダンススクールです。私たちは、分かりやすくシンプルでついていきやすい指導を心がけ、どなたにも誠実に向き合います。すべてのお客様に、私たちが誇れる水準のおもてなしを届けられるように常に心がけています。",
+					"vision_title": "私たちのビジョン",
+					"vision_body": "「大阪でラテンダンスといえば」と信頼される場所であること。初心者が温かく迎え入れられ、ダンサーが一歩ずつ成長していくことを実感できる。そんな場所を目指します。",
+					"goals_title": "私たちの目標",
+					"goals_body": "すべての生徒が、自分の可能性を最大限に発揮できるよう教えること。\nレッスン、パーティー、バー、会場貸出のすべてで、同じ水準を守ること。お客様がいつ来ても「Vida Latinaらしさ」を感じられるように。\n着実に成長すること。生徒が増え、共に楽しい時間を過ごす仲間が増え、最高の時間を過ごすこと。",
+					"sign_off": "— Lenny & Mio"
 				}
 			},
 			{
@@ -7477,7 +7535,14 @@
 					"cta_body": "The studio is open Tuesday to Saturday evenings. Beginners and people coming on their own are welcome, with no booking needed.",
 					"cta_primary": "See the schedule",
 					"cta_secondary": "How to get here",
-					"about_title": "About VIDA LATINA"
+					"about_title": "About VIDA LATINA",
+					"statement_title": "Our Statement",
+					"statement_body": "Vida Latina is a Latin dance school and bar in Osaka, built by two dancers over more than twenty years. We teach with clear, simple directions that are easy to follow, we welcome people honestly, and we run our house to a standard we are proud of — every night, for every guest.",
+					"vision_title": "Our Vision",
+					"vision_body": "To be the house Osaka trusts for Latin dance: where beginners are welcomed in, dancers grow step by step, and every night feels prepared with care.",
+					"goals_title": "Our Goals",
+					"goals_body": "Teach every student to achieve their full potential.\nKeep the same standard every night — lessons, party, bar and hire — so guests always know what Vida Latina means.\nGrow steadily: more students, more celebrations in our room, more people discovering Latin dance — without ever losing who we are.",
+					"sign_off": "— Lenny & Mio"
 				}
 			}
 		],
