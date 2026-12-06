@@ -78,21 +78,44 @@ document.addEventListener(
 			bottom && left ? style.borderBottomLeftRadius : "0px",
 		].join(" ");
 	}
-	// A picture marked through the element around it (data-vl-edit="…:image", such as a monthly calendar) got
-	// EmDash's ring on that element: square, outside the picture, and wider than it when the picture is
-	// narrower than its card. The ring is drawn on the picture's own rounded frame instead.
+	// A photo that fills its box is ringed on the box instead, above everything in it: drawn on the photo,
+	// the ring faded with a photo shown see-through, lay under a shade laid over the photo (the home
+	// painting), and was cut off where the photo is shown larger than its box (that painting on a phone).
+	// A picture marked through the element around it (data-vl-edit="…:image", such as a monthly calendar)
+	// got EmDash's ring on that element: square, outside the picture, and wider than it when the picture
+	// is narrower than its card. It is ringed on the picture's own rounded frame. The ring takes the box's
+	// rounding, or the corners it shares with a rounded frame around it (a cover at the side of a card).
 	var ringed = null;
+	function covers(img, box) {
+		var a = img.getBoundingClientRect();
+		var b = box.getBoundingClientRect();
+		return a.left <= b.left + 2 && a.top <= b.top + 2 && a.right >= b.right - 2 && a.bottom >= b.bottom - 2;
+	}
+	function ring(holder, box) {
+		var style = getComputedStyle(box);
+		var outer = parseFloat(style.borderTopLeftRadius) ? null : roundedFrame(box, null);
+		box.style.setProperty("--vl-ring-radius", outer ? sharedCorners(box, outer) || "0px" : style.borderRadius);
+		if (style.position === "static") box.setAttribute("data-vl-ring-static", "");
+		box.setAttribute("data-vl-ring", "");
+		holder.setAttribute("data-vl-ringed", "");
+		ringed = { holder: holder, frame: box };
+	}
 	function unring() {
 		if (!ringed) return;
 		ringed.holder.removeAttribute("data-vl-ringed");
 		ringed.frame.removeAttribute("data-vl-ring");
+		ringed.frame.removeAttribute("data-vl-ring-static");
+		ringed.frame.style.removeProperty("--vl-ring-radius");
 		ringed = null;
 	}
 	document.addEventListener("mouseover", function (event) {
 		var target = event.target;
 		if (!target || !target.closest) return;
 		if (target.tagName === "IMG" && target.hasAttribute("data-emdash-ref")) {
+			if (ringed && ringed.holder === target) return;
+			unring();
 			target.style.borderRadius = "";
+			if (target.parentElement && covers(target, target.parentElement)) return ring(target, target.parentElement);
 			if (parseFloat(getComputedStyle(target).borderTopLeftRadius)) return;
 			var frame = roundedFrame(target, null);
 			if (frame) target.style.borderRadius = sharedCorners(target, frame);
@@ -103,10 +126,7 @@ document.addEventListener(
 		unring();
 		var img = holder && holder.querySelector("img");
 		var around = img && roundedFrame(img, holder);
-		if (!around) return;
-		holder.setAttribute("data-vl-ringed", "");
-		around.setAttribute("data-vl-ring", "");
-		ringed = { holder: holder, frame: around };
+		if (around) ring(holder, around);
 	});
 	document.addEventListener("mouseout", function (event) {
 		if (ringed && !(event.relatedTarget && ringed.holder.contains(event.relatedTarget))) unring();

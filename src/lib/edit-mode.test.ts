@@ -23,6 +23,8 @@ beforeAll(() => {
 			<img id="other" src="/photos/elsewhere.jpg" alt="" />
 			<div style="width: 100px; height: 80px; overflow: hidden; border-radius: 16px"><img id="framed" src="/photos/floor.jpg" alt="" style="display: block; width: 100%; height: 100%" /></div>
 			<div style="width: 100px; height: 80px; overflow: hidden; border-radius: 16px"><img id="smaller" src="/photos/floor.jpg" alt="" style="display: block; width: 50%; height: 50%; margin: 10px" /></div>
+			<div style="width: 100px; height: 80px; overflow: hidden; border-radius: 16px"><img id="corner" src="/photos/floor.jpg" alt="" style="display: block; width: 50%; height: 50%" /></div>
+			<div id="hero" style="position: relative; width: 100px; height: 60px; overflow: hidden"><img id="larger" src="/photos/floor.jpg" alt="" style="display: block; width: 100%; height: 60px; transform: scale(1.4); opacity: 0.9" /><div style="position: absolute; inset: 0; pointer-events: none"></div></div>
 			<article style="display: flex; width: 200px; height: 80px; overflow: hidden; border-radius: 8px"><div style="position: relative; width: 70px"><img id="side" src="/photos/floor.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%" /></div><p>Text</p></article>
 			<div id="calendar" data-vl-edit="month_calendars:2026-12:image"><div style="width: 80px; margin: auto"><button id="calendar-frame" style="display: block; overflow: hidden; border-radius: 10px"><img src="/calendars/dec.jpg" alt="" style="display: block; width: 80px; height: 100px" /></button></div></div>
 			<a id="link" href="/en/about">About us</a>
@@ -62,18 +64,33 @@ describe("edit mode marks the page", () => {
 		expect(refOf("unknown")).toBeNull();
 	});
 
-	test("a photo is ringed with the rounding of the frame corners it shares; one inside the frame, square", () => {
+	test("a photo that fills its box is ringed on the box, with its rounding or the corners it shares with a rounded card", () => {
 		const hover = (id: string) => {
 			const img = document.getElementById(id) as HTMLImageElement;
 			img.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
-			return getComputedStyle(img).borderTopLeftRadius;
+			const box = img.parentElement as HTMLElement;
+			return box.hasAttribute("data-vl-ring") ? box.style.getPropertyValue("--vl-ring-radius") : null;
 		};
 		expect(hover("framed")).toBe("16px");
-		expect(hover("smaller")).toBe("0px");
-		// A photo on one side of a rounded card: rounded where it meets the card's corners, square beside the text.
-		hover("side");
-		const side = getComputedStyle(document.getElementById("side") as HTMLElement);
-		expect([side.borderTopLeftRadius, side.borderTopRightRadius, side.borderBottomRightRadius, side.borderBottomLeftRadius]).toEqual(["8px", "0px", "0px", "8px"]);
+		// A cover on one side of a rounded card: rounded where it meets the card's corners, square beside the text.
+		expect(hover("side")).toBe("8px 0px 0px 8px");
+		// Shown larger than its box and see-through, under a shade: the box is ringed, square.
+		expect(hover("larger")).toBe("0px");
+		expect(document.getElementById("hero")?.hasAttribute("data-vl-ring")).toBe(true);
+		// Only one box is ringed at a time.
+		expect(document.querySelectorAll("[data-vl-ring]")).toHaveLength(1);
+	});
+
+	test("a photo smaller than its box is ringed itself, rounded only at a corner it shares with a rounded frame", () => {
+		const hover = (id: string) => {
+			const img = document.getElementById(id) as HTMLImageElement;
+			img.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+			expect(img.parentElement?.hasAttribute("data-vl-ring")).toBe(false);
+			const style = getComputedStyle(img);
+			return [style.borderTopLeftRadius, style.borderTopRightRadius, style.borderBottomRightRadius, style.borderBottomLeftRadius].join(" ");
+		};
+		expect(hover("smaller")).toBe("0px 0px 0px 0px");
+		expect(hover("corner")).toBe("16px 0px 0px 0px");
 	});
 
 	test("a picture marked through the element around it is ringed on its own rounded frame while hovered", () => {
