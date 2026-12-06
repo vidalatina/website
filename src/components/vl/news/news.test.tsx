@@ -68,6 +68,25 @@ describe("NewsBoard", () => {
 		await expect.element(screen.getByText("No posts match.")).toBeVisible();
 	});
 
+	test("in edit mode a post's title, date, summary and cover each carry that post's own field", async () => {
+		const ref = (field: string) => ({ "data-emdash-ref": JSON.stringify({ collection: "news", id: "post-w", field }) });
+		const edited: BoardPost = {
+			...posts[0],
+			cover: { src: "/flyers/w.jpg", width: 1080, height: 1920, alt: "W Osaka night", edit: ref("cover") },
+			edit: { title: ref("title"), summary: ref("summary"), date: ref("date") },
+		};
+		const screen = await render(<NewsBoard lang="en" posts={[edited]} texts={texts} />);
+		const card = screen.container.querySelector("article") as HTMLElement;
+		const fieldOf = (text: string) => {
+			const el = [...card.querySelectorAll("[data-emdash-ref]")].find((node) => node.textContent === text);
+			return el && JSON.parse(el.getAttribute("data-emdash-ref") ?? "{}").field;
+		};
+		expect(fieldOf("W Osaka night")).toBe("title");
+		expect(fieldOf("Salsa on 11 December.")).toBe("summary");
+		expect(fieldOf("23 November 2026")).toBe("date");
+		expect(JSON.parse(card.querySelector("img")?.getAttribute("data-emdash-ref") ?? "{}").field).toBe("cover");
+	});
+
 	test("with no posts, says so and leaves out the sidebar", async () => {
 		const screen = await render(<NewsBoard lang="en" posts={[]} texts={texts} />);
 		await expect.element(screen.getByText("Nothing has been posted yet.")).toBeVisible();

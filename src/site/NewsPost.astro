@@ -90,7 +90,7 @@ const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 					{date ? (
 						<p class="text-muted-foreground m-0 flex items-center gap-[7px] text-sm font-bold" lang={lang}>
 							<CalendarMark />
-							<time datetime={date}>{postDate(date, lang)}</time>
+							<time datetime={date} {...edit?.date}>{postDate(date, lang)}</time>
 						</p>
 					) : null}
 					{post.summary ? (

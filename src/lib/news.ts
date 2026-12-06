@@ -13,6 +13,8 @@ export interface NewsItem {
 	category?: NewsCategory;
 	/** `edit`: in edit mode, EmDash's attribute that opens the post's cover to replace it. */
 	cover?: { src: string; width: number; height: number; alt: string; edit?: Record<string, string> };
+	/** In edit mode, EmDash's attribute for each field the list shows: a click types over the title or summary, or opens the post for its date. */
+	edit?: Partial<Record<"title" | "summary" | "date", Record<string, string>>>;
 	/** The language the post is written in, when it is not the page's. */
 	lang: Lang;
 	/** When the post last changed, as an ISO date and time. */
@@ -39,9 +41,11 @@ interface NewsRecord {
 	updatedAt?: Date | string | null;
 	date?: Date | string | null;
 	category?: string | null;
-	/** In edit mode: EmDash's attribute for the cover field (not a stored field). */
-	coverEdit?: Record<string, string>;
+	/** In edit mode: EmDash's attribute for each field the pages show (not stored fields). */
+	edits?: Partial<Record<(typeof shownFields)[number], Record<string, string>>>;
 }
+
+const shownFields = ["title", "summary", "date", "cover"] as const;
 
 const day = (value: Date | string | null | undefined) =>
 	value ? osakaDay(value) : undefined;
@@ -70,13 +74,14 @@ export async function loadNews(lang: Lang, limit = 50): Promise<NewsItem[]> {
 				getEmDashCollection("news" as never, { locale, status: "published", orderBy: { published_at: "desc" }, limit }),
 			),
 		);
-		// In edit mode an entry also carries EmDash's attributes per field; the cover's is kept, as a plain object
-		// (it goes to a component in the browser), so a click on the picture replaces this post's cover.
+		// In edit mode an entry also carries EmDash's attributes per field. Those of the fields the list shows are
+		// kept, as plain objects (they go to a component in the browser), so a click edits this post's own field.
 		const records = lists.flatMap((list) =>
 			list.entries.map((entry) => {
 				const data = entry.data as unknown as NewsRecord;
-				const coverEdit = (entry as { edit?: Record<string, Record<string, string> | undefined> }).edit?.cover;
-				return coverEdit ? { ...data, coverEdit: { ...coverEdit } } : data;
+				const edit = (entry as { edit?: Record<string, Record<string, string> | undefined> }).edit;
+				const edits = Object.fromEntries(shownFields.flatMap((field) => (edit?.[field] ? [[field, { ...edit[field] }]] : [])));
+				return Object.keys(edits).length ? { ...data, edits } : data;
 			}),
 		);
 		const groups = new Map<string, Partial<Record<Lang, NewsRecord>>>();
@@ -95,7 +100,8 @@ export async function loadNews(lang: Lang, limit = 50): Promise<NewsItem[]> {
 						summary: record.summary?.trim() ?? "",
 						date: dateOf(record),
 						category: categoryOf(record.category),
-						cover: withEdit(coverOf(record), record.coverEdit),
+						cover: withEdit(coverOf(record), record.edits?.cover),
+						edit: record.edits && { title: record.edits.title, summary: record.edits.summary, date: record.edits.date },
 						lang: record.locale as Lang,
 						updated: record.updatedAt ? new Date(record.updatedAt).toISOString() : undefined,
 						addresses: Object.fromEntries(
