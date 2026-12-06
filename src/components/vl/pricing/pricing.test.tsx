@@ -157,7 +157,13 @@ describe("GroupPrices", () => {
 		);
 		// Nothing runs past the card at phone width.
 		const card = salsa.element().closest("article") ?? salsa.element().parentElement?.parentElement;
-		expect((card as HTMLElement).scrollWidth).toBeLessThanOrEqual((card as HTMLElement).clientWidth);
+		expect((card as HTMLElement).scrollWidth).toBeLessThanOrEqual((card as HTMLElement).clientWidth);		// A timetable whose night has no dashboard entry opens nothing, not another night's entry.
+		await screen.unmount();
+		const unnamed: GroupPriceGroup = { ...alternating, timetables: alternating.timetables?.map((t, i) => (i === 1 ? { ...t, edit: undefined } : t)) };
+		const second = await render(<GroupPrices lang="en" rows={[unnamed]} note={groupNote} />);
+		expect(second.getByText("Bachata (2nd and 4th weeks)").element().closest("[data-vl-edit]")).toBeNull();
+		expect(second.getByText("20:00–21:00").element().closest("[data-vl-edit]")).toBeNull();
+		await second.unmount();
 	});
 
 	test("screenshots", async () => {

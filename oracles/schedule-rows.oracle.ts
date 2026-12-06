@@ -1246,8 +1246,8 @@ oracleProperty({
 	id: "schedule-rows/whole-row",
 	law: {
 		statement:
-			"For every weekly schedule, each row is the code's row with, from its shown nights in the order of their first week: a hotel's heading (S5); its hours, or one timetable per set of hours (D1, S2, S3); its lines (S4, S6, D4; none on a hotel row with one timetable); the union of their styles; their price group's tiers when they share one; and the edit link of the first with a slug. A night never shown adds nothing (S9). A row with no night, or none shown, is the code's (S7, S9).",
-		authority: `${DECISION}: S2-S9, D1, D2, D4; schedule.ts:352-357 and :395 ("a click on its hours opens the first of them"); prices.ts:79-86.`,
+			"For every weekly schedule, each row is the code's row with, from its shown nights in the order of their first week: a hotel's heading (S5); its hours, or one timetable per set of hours (D1, S2, S3); its lines (S4, S6, D4; none on a hotel row with one timetable); the union of their styles; their price group's tiers when they share one; and the edit link of the first with a slug, each timetable the edit link of its own first night with a slug (D5). A night never shown adds nothing (S9). A row with no night, or none shown, is the code's (S7, S9).",
+		authority: `${DECISION}: S2-S9, D1, D2, D4, D5; schedule.ts:352-357 and :395 ("a click on its hours opens the first of them"); prices.ts:79-86.`,
 		limits: "Rows holding one instant written two ways, or a hotel row whose nights fall on several weekdays, are not judged here. Hours at the same minutes may come in either order.",
 	},
 	owns: ["src/data/schedule.ts#scheduleRows", "src/data/schedule.ts#weeksOf", "src/data/schedule.ts#monthlyDay"],
@@ -1277,5 +1277,11 @@ oracleProperty({
 	calibrations: [
 		{ name: "styles of a hidden night", law: "whole row", history: { constructed: "same hours" }, corrupt: onRow("thursday", (r) => ({ ...r, styles: [...r.styles, "zouk"] })) },
 		{ name: "the second night's edit link", law: "whole row", history: { constructed: "different hours" }, corrupt: onRow("thursday", (r) => ({ ...r, edit: "regular_nights:night-1" })) },
+		{
+			name: "the second timetable opens the first night",
+			law: "whole row",
+			history: { constructed: "different hours" },
+			corrupt: onRow("thursday", (r) => ({ ...r, timetables: r.timetables?.map((t, i) => (i === 1 ? { ...t, edit: r.timetables?.[0]?.edit } : t)) })),
+		},
 	],
 });

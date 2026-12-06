@@ -186,7 +186,8 @@ export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Ph
 		description: t(event.summary, lang),
 		url: page,
 		startDate: at(start),
-		// Without an end time, the day its last time row starts, with no hour: it ends that day, it is not known when.
+		// Without an end time, the day its latest time row starts (whatever the rows' order), with no hour: it ends that day,
+		// it is not known when.
 		endDate: end !== undefined ? at(end) : addDays(event.date, Math.floor((timed ? Math.max(...starts) : 0) / 1440)),
 		eventStatus: "https://schema.org/EventScheduled",
 		eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",

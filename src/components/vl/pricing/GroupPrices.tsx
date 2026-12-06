@@ -131,11 +131,11 @@ export function GroupPrices({ lang, rows, note, noteEdit, caption, className }: 
 							{/* The night's flyer sits under its words, above its hours and prices. It opens full size like the
 							    events' flyers: the page must start this component in the browser (`client:visible`). */}
 							{group.poster ? <Poster photo={group.poster} lang={lang} className="mt-3.5 mb-2.5" /> : null}
-							{/* Nights at different hours: each one's weeks, then its hours. */}
+							{/* Nights at different hours: each one's weeks, then its hours. Each opens its own night, never another. */}
 							{group.timetables?.map((table) => (
 								<div key={table.lines[0]?.en ?? table.slots[0]?.time}>
-									{table.lines.length ? <WeekLines lines={table.lines} lang={lang} edit={table.edit ?? group.edit} /> : null}
-									<Hours slots={table.slots} lang={lang} edit={table.edit ?? group.edit} />
+									{table.lines.length ? <WeekLines lines={table.lines} lang={lang} edit={table.edit} /> : null}
+									<Hours slots={table.slots} lang={lang} edit={table.edit} />
 								</div>
 							))}
 							{group.slots?.length ? (

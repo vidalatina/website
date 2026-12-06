@@ -74,7 +74,8 @@ function tracks(name: string) {
 
 /**
  * application/x-www-form-urlencoded decoding (WHATWG URL, "percent-decode" after `+` → space): `%` and two hex
- * digits is a byte, any other `%` stays, and the bytes read as UTF-8 with replacement.
+ * digits is a byte, any other `%` stays, and the bytes read as UTF-8 with replacement, a leading byte-order mark kept
+ * ("UTF-8 decode without BOM").
  */
 function formDecode(text: string) {
 	const bytes: number[] = [];
@@ -93,7 +94,7 @@ function formDecode(text: string) {
 			i += char.length;
 		}
 	}
-	return new TextDecoder().decode(new Uint8Array(bytes));
+	return new TextDecoder("utf-8", { ignoreBOM: true }).decode(new Uint8Array(bytes));
 }
 
 /** A piece of the raw query: its text, its decoded pair (none for an empty piece), and whether it tracks. */
@@ -422,7 +423,7 @@ const locOf = (forms: readonly string[]) =>
 const locationOf = (l: Loc) => `${l.form}${l.path.join("/")}${query(l.pieces)}${fragment(l.hash)}`;
 
 /** A tracking list as stripping gives it: decoded strings, so no lone surrogates. */
-const TEXT_UNITS = ["a", "_", " ", "+", "%", "%20", "&", "=", "#", "?", "/", "日", "é", "\u0000", "\n"];
+const TEXT_UNITS = ["a", "_", " ", "+", "%", "%20", "&", "=", "#", "?", "/", "日", "é", "\u0000", "\n", "\uFEFF", "%EF%BB%BF"];
 const text = fc.oneof(fc.string({ unit: fc.constantFrom(...TEXT_UNITS), maxLength: 5 }), fc.string({ unit: "binary", maxLength: 5 }));
 const trackingList = (min: number, max: number) => fc.array(fc.tuple(fc.oneof(fc.constantFrom("utm_source", "fbclid", "gclid", "utm_"), text), text), { minLength: min, maxLength: max });
 
