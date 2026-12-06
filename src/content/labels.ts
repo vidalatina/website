@@ -172,6 +172,7 @@ const whole: Record<string, Words> = {
 	"copy.lessons.private.packsTitle": w("プライベートレッスンの回数券の見出し", "Private lessons: lesson packs heading"),
 	"copy.lessons.private.stylesTitle": w("プライベートレッスンのダンスの見出し", "Private lessons: dance styles heading"),
 	"copy.lessons.private.reasonsTitle": w("プライベートレッスンをおすすめする方の見出し", "Private lessons: who they suit, heading"),
+	"copy.lessons.private.askDate": w("プライベートレッスンの日程相談ボタン", "Private lessons: ask about a date button"),
 
 	// Events.
 	"views.events.hotelClosed": w("ホテルの夜のスタジオ休業のお知らせ", "Hotel nights: studio closed"),

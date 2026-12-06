@@ -1198,6 +1198,12 @@
 					"type": "string"
 				},
 				{
+					"slug": "private_ask_date",
+					"label": "プライベートレッスンの日程相談ボタン / Private lessons: ask about a date button",
+					"searchable": true,
+					"type": "string"
+				},
+				{
 					"slug": "taught_by",
 					"label": "グループレッスンの講師 / Group classes: teachers",
 					"searchable": true,
@@ -6906,6 +6912,7 @@
 					"private_packs_title": "回数券",
 					"private_styles_title": "教えられるスタイル",
 					"private_reasons_title": "こんな方に",
+					"private_ask_date": "日程を相談する",
 					"taught_by": "担当：Lenny & Mio",
 					"no_booking_title": "予約はいりません。スケジュールを見てお時間の合う時にいつでもお越しくださいませ。",
 					"no_booking_body": "日曜・月曜は定休日です（祝日は特別営業の場合があります）。ゲストDJ・アーティスト出演日は別料金となります。",
@@ -7014,6 +7021,7 @@
 					"private_packs_title": "Lesson packs",
 					"private_styles_title": "Styles we teach",
 					"private_reasons_title": "Good for",
+					"private_ask_date": "Ask about a date",
 					"taught_by": "Taught by Lenny & Mio",
 					"no_booking_title": "No reservation is required. Please check the schedule and feel free to drop by whenever it suits you.",
 					"no_booking_body": "We are closed on Sundays and Mondays (though we may open on public holidays). Special admission fees apply on days featuring guest DJs or artists.",

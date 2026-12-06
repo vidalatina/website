@@ -85,6 +85,8 @@ export const copy = {
 			packsTitle: { ja: "回数券", en: "Lesson packs" },
 			stylesTitle: { ja: "教えられるスタイル", en: "Styles we teach" },
 			reasonsTitle: { ja: "こんな方に", en: "Good for" },
+			/* The button under the cards, to the contact form. */
+			askDate: { ja: "日程を相談する", en: "Ask about a date" },
 		},
 	},
 	events: {
