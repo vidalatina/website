@@ -263,7 +263,7 @@ export function NewsBoard({ lang, posts, texts }: { lang: Lang; posts: BoardPost
 function Thumb({ post, className }: { post: BoardPost; className?: string }) {
 	return post.cover ? (
 		<div className={cn("relative overflow-hidden bg-[#111]", className)}>
-			<img src={post.cover.src} {...sizedPhoto(post.cover.src, "88px", post.cover.width)} alt="" loading="lazy" className="absolute inset-0 size-full object-contain" />
+			<img src={post.cover.src} {...sizedPhoto(post.cover.src, "88px", post.cover.width)} alt="" loading="lazy" {...post.cover.edit} className="absolute inset-0 size-full object-contain" />
 		</div>
 	) : (
 		<div aria-hidden="true" className={cn("bg-muted border-border border", className)} />
