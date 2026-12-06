@@ -20,7 +20,9 @@
     "fill-store:stack": "aws cloudformation deploy --region ap-northeast-3 --stack-name vidalatina-fill-store --template-file aws/fill-store.yaml --capabilities CAPABILITY_IAM --no-fail-on-empty-changeset --parameter-overrides FillToken=$FILL_STORE_TOKEN",
     "typecheck": "astro check",
     "test": "vitest run --browser.headless",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:oracles": "oracle-gaps --package . --config vitest.oracle.config.ts --source src/lib/format.ts,src/lib/structured-data.ts,src/lib/cache-key.ts,src/data/schedule.ts --seed 1",
+    "lint:oracles": "eslint oracles src"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.10",
@@ -51,11 +53,15 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@cloudflare/workers-types": "^5.20261201.1",
+    "@tanstack/eslint-plugin-oracles": "0.0.1",
+    "@tanstack/oracles": "0.0.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@typescript-eslint/parser": "^8",
     "@ui-sdk/core": "^0.1.0-beta.24",
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/browser-playwright": "^5.1.2",
+    "eslint": "^9",
     "fast-check": "^4.11.0",
     "playwright": "^1.65.2",
     "schema-dts": "^2.1.0",

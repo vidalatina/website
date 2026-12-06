@@ -281,14 +281,16 @@ function toRegularNights(list: Row[]): RegularNight[] {
 		const title = eachLanguage(rows, "title");
 		const weekday = weekdays.findIndex((day) => day === main.weekday);
 		if (!title || weekday < 0) return [];
-		const weeks = parsed(main.weeks);
+		// Weeks once each, ascending, and all five the same as none (every week), as the calendar and the cards read them.
+		const ticked = parsed(main.weeks);
+		const weeks = Array.isArray(ticked) ? [...new Set(ticked.map(Number).filter((week) => week >= 1 && week <= 5))].sort((a, b) => a - b) : [];
 		const styles = parsed(main.styles);
 		const note = eachLanguage(rows, "note");
 		const prices = priceGroupNames[textOf(main.price_group)];
 		return [
 			{
 				weekday,
-				weeks: Array.isArray(weeks) ? weeks.map(Number).filter((week) => week >= 1 && week <= 5) : [],
+				weeks: weeks.length === 5 ? [] : weeks,
 				title,
 				venue: oneOf(venues, main.venue, "studio"),
 				styles: danceStyles.filter((style) => Array.isArray(styles) && styles.includes(style)),

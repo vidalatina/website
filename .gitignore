@@ -49,3 +49,6 @@ VLNewWebsite/
 __screenshots__/
 .vitest/
 
+
+# Working files of a running gap check (bun run test:oracles)
+.oracle-gaps-*/

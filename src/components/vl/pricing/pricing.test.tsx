@@ -112,10 +112,63 @@ describe("GroupPrices", () => {
 		expect(Math.round((single?.getBoundingClientRect().height ?? 0) / lineHeight)).toBe(1);
 	});
 
+	// Two Thursday nights that alternate by week at different hours (a shape scheduleRows can make, not a real night).
+	const alternating: GroupPriceGroup = {
+		...(groupRows[2] as GroupPriceGroup),
+		id: "thu-alternating",
+		times: undefined,
+		edit: "regular_nights:thu-salsa",
+		timetables: [
+			{
+				lines: [{ ja: "サルサ（第1・第3週）", en: "Salsa (1st and 3rd weeks)" }],
+				slots: [
+					{ time: "19:30–20:30", label: { ja: "サルサ", en: "Salsa" } },
+					{ time: "20:30–23:00", label: { ja: "パーティー", en: "Party" } },
+				],
+				edit: "regular_nights:thu-salsa",
+			},
+			{
+				lines: [{ ja: "バチャータ（第2・第4週）", en: "Bachata (2nd and 4th weeks)" }],
+				slots: [
+					{ time: "20:00–21:00", label: { ja: "バチャータ", en: "Bachata" } },
+					{ time: "21:00–24:00", label: { ja: "パーティー", en: "Party" } },
+				],
+				edit: "regular_nights:thu-bachata",
+			},
+		],
+	};
+
+	test("nights at different hours show their weeks then their hours, each opening its own night in edit mode", async () => {
+		await page.viewport(390, 844);
+		const screen = await render(<GroupPrices lang="en" rows={[alternating]} note={groupNote} />);
+		const salsa = screen.getByText("Salsa (1st and 3rd weeks)");
+		const bachata = screen.getByText("Bachata (2nd and 4th weeks)");
+		await expect.element(salsa).toBeVisible();
+		await expect.element(bachata).toBeVisible();
+		// Weeks, then hours, for each night in turn.
+		const order = [salsa, screen.getByText("19:30–20:30"), bachata, screen.getByText("20:00–21:00")].map((l) => l.element());
+		for (let i = 1; i < order.length; i++) {
+			expect(order[i - 1]?.compareDocumentPosition(order[i] as Node) ?? 0).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+		}
+		expect(salsa.element().closest("[data-vl-edit]")?.getAttribute("data-vl-edit")).toBe("regular_nights:thu-salsa:weeks");
+		expect(bachata.element().closest("[data-vl-edit]")?.getAttribute("data-vl-edit")).toBe("regular_nights:thu-bachata:weeks");
+		expect(screen.getByText("20:00–21:00").element().closest("[data-vl-edit]")?.getAttribute("data-vl-edit")).toBe(
+			"regular_nights:thu-bachata:slots",
+		);
+		// Nothing runs past the card at phone width.
+		const card = salsa.element().closest("article") ?? salsa.element().parentElement?.parentElement;
+		expect((card as HTMLElement).scrollWidth).toBeLessThanOrEqual((card as HTMLElement).clientWidth);
+	});
+
 	test("screenshots", async () => {
 		await screenshots("group-prices-poster", (lang) => (
 			<div className="shell">
 				<GroupPrices lang={lang} rows={[withPoster, groupRows[1] as GroupPriceGroup]} note={groupNote} />
+			</div>
+		));
+		await screenshots("group-prices-timetables", (lang) => (
+			<div className="shell">
+				<GroupPrices lang={lang} rows={[alternating, groupRows[1] as GroupPriceGroup]} note={groupNote} />
 			</div>
 		));
 		await screenshots("group-prices", (lang) => (

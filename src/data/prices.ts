@@ -82,6 +82,11 @@ export interface GroupPriceRow {
 	hours?: { start: string; end?: string; label: L10n }[];
 	/** Which classes run on which weeks, one line per night, from the weekly schedule (`scheduleRows()`). */
 	lines?: L10n[];
+	/**
+	 * Nights that alternate by week at different hours, in place of `hours` and `lines`: one timetable for each set
+	 * of hours, its nights' lines above them (`scheduleRows()`).
+	 */
+	timetables?: { lines: L10n[]; hours: { start: string; end?: string; label: L10n }[]; edit?: string }[];
 	/** The weekly night its hours come from, as "collection:slug". Set when the dashboard has one. */
 	edit?: string;
 }

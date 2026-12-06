@@ -30,23 +30,26 @@ const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Frida
 
 /**
  * The hours of a usual week at the studio, from the weekly schedule: each weekday from its first time to its
- * last. Days with the same hours share a line. A night that runs on some weeks only (a Friday the party is at
+ * last, each night's times read the way `timesOf` reads an event's ("01:00" after "20:00" is the next day).
+ * A night that starts at 24:00 or later is the next weekday's: Saturday "25:00–27:00" is Sunday 01:00–03:00.
+ * Days with the same hours share a line. A night that runs on some weeks only (a Friday the party is at
  * a hotel) still counts as that weekday's hours: search engines take one week, and the calendar has the rest.
  */
 export function openingHours(regular: RegularNight[]) {
 	const hours = new Map<string, string[]>();
 	const clock = (minutes: number) => `${String(Math.floor(minutes / 60) % 24).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
-	dayNames.forEach((name, weekday) => {
-		const slots = regular.filter((night) => night.weekday === weekday && night.venue === "studio").flatMap((night) => night.slots);
-		const starts = slots.flatMap((slot) => minutesOf(slot.start) ?? []);
-		if (!starts.length) return;
-		const opens = Math.min(...starts);
-		const ends = slots.flatMap((slot) => {
-			const end = minutesOf(slot.end);
-			return end === undefined ? [] : [end <= opens ? end + 24 * 60 : end];
+	const nights = regular
+		.filter((night) => night.venue === "studio")
+		.map((night) => {
+			const { starts, ends } = timesOf(night.slots);
+			const back = Math.min(...starts) >= 24 * 60 ? 24 * 60 : 0;
+			return { weekday: (night.weekday + back / (24 * 60)) % 7, starts: starts.map((minutes) => minutes - back), ends: ends.map((minutes) => minutes - back) };
 		});
+	dayNames.forEach((name, weekday) => {
+		const own = nights.filter((night) => night.weekday === weekday);
+		const ends = own.flatMap((night) => night.ends);
 		if (!ends.length) return;
-		const key = `${clock(opens)}/${clock(Math.max(...ends))}`;
+		const key = `${clock(Math.min(...own.flatMap((night) => night.starts)))}/${clock(Math.max(...ends))}`;
 		hours.set(key, [...(hours.get(key) ?? []), name]);
 	});
 	return [...hours].map(([key, days]) => {
@@ -100,23 +103,18 @@ function minutesOf(time?: string) {
 }
 
 /**
- * When an event starts and ends, in minutes after the start of its day. It ends when its last time row
- * does; a row that ends at or before the start ("20:00 to 01:00") ends the next day. `lastStart` is when
- * its last row starts, worked out the same way ("25:00", or "01:00" after "20:00", is the next day).
+ * When the rows of an event or a night start and end, in minutes after the start of its day. A row whose
+ * start is not a time is left out, as the dashboard leaves it out (`toSlots`), and an end that is not a time
+ * is no end. A time before the first row's start ("01:00" after "20:00") is the next day, one at it is the
+ * same day, and one written 24:00 or later ("25:00") is the next day already.
  */
-const spanOf = (slots: VLEvent["slots"]): { start?: number; end?: number; lastStart?: number } => {
-	const start = minutesOf(slots[0]?.start);
-	if (start === undefined || start >= 24 * 60) return {};
-	const after = (minutes: number) => (minutes < start ? minutes + 24 * 60 : minutes);
-	const starts = slots.flatMap((slot) => {
-		const minutes = minutesOf(slot.start);
-		return minutes === undefined ? [] : [after(minutes)];
+const timesOf = (slots: VLEvent["slots"]) => {
+	const rows = slots.flatMap((slot) => {
+		const start = minutesOf(slot.start);
+		return start === undefined ? [] : [{ start, end: minutesOf(slot.end) }];
 	});
-	const ends = slots.flatMap((slot) => {
-		const end = minutesOf(slot.end);
-		return end === undefined ? [] : [end <= start ? end + 24 * 60 : end];
-	});
-	return { start, lastStart: Math.max(start, ...starts), ...(ends.length ? { end: Math.max(...ends) } : {}) };
+	const placed = (minutes: number) => (minutes < rows[0]!.start && minutes < 24 * 60 ? minutes + 24 * 60 : minutes);
+	return { starts: rows.map((row) => placed(row.start)), ends: rows.flatMap((row) => (row.end === undefined ? [] : [placed(row.end)])) };
 };
 
 /**
@@ -159,7 +157,11 @@ export type GoogleEvent = Given<
 export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Photo): GoogleEvent {
 	const page = `${origin}${href(`/events/${event.slug}`, lang)}`;
 	const venue = venues[event.venue];
-	const { start, end, lastStart } = spanOf(event.slots);
+	// An event with no time, or whose first time is 24:00 or later, is given no time of day, only its date.
+	const { starts, ends } = timesOf(event.slots);
+	const timed = Math.min(...starts) < 24 * 60;
+	const start = timed ? Math.min(...starts) : undefined;
+	const end = timed && ends.length ? Math.max(...ends) : undefined;
 	const two = (n: number) => String(n).padStart(2, "0");
 	const at = (minutes?: number) =>
 		minutes === undefined
@@ -185,7 +187,7 @@ export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Ph
 		url: page,
 		startDate: at(start),
 		// Without an end time, the day its last time row starts, with no hour: it ends that day, it is not known when.
-		endDate: end !== undefined ? at(end) : addDays(event.date, Math.floor((lastStart ?? 0) / 1440)),
+		endDate: end !== undefined ? at(end) : addDays(event.date, Math.floor((timed ? Math.max(...starts) : 0) / 1440)),
 		eventStatus: "https://schema.org/EventScheduled",
 		eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
 		image: photo ? new URL(photo.src, origin).href : undefined,

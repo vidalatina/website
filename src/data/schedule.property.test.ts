@@ -131,12 +131,20 @@ describe("createSchedule", () => {
 
 describe("the weekly schedule from the dashboard", () => {
 	test("a day follows the night that runs on it, one on its week of the month first, and is closed without one", () => {
+		// Between two of a kind, whatever the order of the list: the first by weeks (ascending, week by week), then by title,
+		// then by slug.
+		const key = (n: RegularNight) => [n.weeks.length ? 0 : 1, ...[...n.weeks].sort((a, b) => a - b), 0, n.title.ja, n.title.en, n.slug ?? ""];
+		const before = (a: RegularNight, b: RegularNight) => {
+			const [x, y] = [key(a), key(b)];
+			const i = x.findIndex((v, k) => v !== y[k]);
+			return i < 0 ? 0 : (x[i] ?? "") < (y[i] ?? "") ? -1 : 1;
+		};
 		fc.assert(
 			fc.property(regular.filter((r) => r.length > 0), plainDay, (r, day) => {
 				const night = createSchedule([], [], r).getNight(day);
 				const runs = r.filter((n) => n.weekday === weekdayOf(day) && (n.weeks.length === 0 || n.weeks.includes(weekOfMonth(day))));
 				if (!runs.length) return night.status === "closed";
-				const expected = runs.find((n) => n.weeks.length) ?? runs[0];
+				const expected = [...runs].sort(before)[0];
 				return night.status === "open" && night.edit === `regular_nights:${expected?.slug}`;
 			}),
 		);

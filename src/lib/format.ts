@@ -63,22 +63,21 @@ export const keepUntilMidnight = (now: Date = new Date()) => {
 
 /**
  * A page's description as a search result prints it: the whole sentences that fit in the room a result has
- * (about 155 letters, 120 in Japanese), so it ends on a full stop instead of being cut mid-sentence. A first
- * sentence longer than that is cut at a word, with "…".
+ * (about 155 letters, 120 in Japanese), so it ends on a full stop, and any closing bracket or quote after it,
+ * instead of being cut mid-sentence. A first sentence longer than that is cut at a word, with "…".
  */
 export function snippet(text: string, lang: Lang): string {
 	const max = lang === "ja" ? 120 : 155;
 	const clean = text.replace(/\s+/g, " ").trim();
 	if (clean.length <= max) return clean;
-	const sentences = clean.match(lang === "ja" ? /[^。！？]+[。！？]*/g : /.+?(?:[.!?]+(?=\s|$)|$)/g) ?? [clean];
-	let kept = "";
-	for (const sentence of sentences) {
-		if ((kept + sentence).length > max) break;
-		kept += sentence;
-	}
-	if (kept.trim()) return kept.trim();
-	const cut = clean.slice(0, max - 1);
-	return `${(lang === "ja" ? cut : cut.replace(/\s+\S*$/, "")).replace(/[\s,、;:]+$/, "")}…`;
+	const ends = lang === "ja" ? /[。！？!?．]+[」』）】〕]*/g : /[.!?]["'”’)\]]*(?=\s|$)/g;
+	let kept = 0;
+	for (const end of clean.matchAll(ends)) if (end.index + end[0].length <= max) kept = end.index + end[0].length;
+	if (kept) return clean.slice(0, kept);
+	const space = lang === "ja" ? -1 : clean.lastIndexOf(" ", max - 1);
+	let end = space === -1 ? max - 1 : space;
+	if (/[\uD800-\uDBFF][\uDC00-\uDFFF]/.test(clean.slice(end - 1, end + 1))) end--; // never half an emoji
+	return `${clean.slice(0, end).replace(/[\s,、;:]+$/, "")}…`;
 }
 
 /** Site paths: Japanese at the root, English under /en. */

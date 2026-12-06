@@ -34,8 +34,16 @@ export function withoutTrackingParams(url: URL): { url: URL; tracking: [string, 
 	const params = [...url.searchParams];
 	const tracking = params.filter(([name]) => isTrackingParam(name));
 	if (tracking.length === 0) return { url, tracking };
+	// The store keys the query as it is written, so the other pieces keep their bytes (`_edit`, `%20`, `~`): only the
+	// tracking ones are cut out. Each non-empty piece between `&`s is one of `params`, in order.
+	const names = params.map(([name]) => name).values();
+	const query = url.search
+		.slice(1)
+		.split("&")
+		.filter((piece) => piece === "" || !isTrackingParam(names.next().value ?? ""))
+		.join("&");
 	const stripped = new URL(url);
-	stripped.search = new URLSearchParams(params.filter(([name]) => !isTrackingParam(name))).toString();
+	stripped.search = query && `?${query}`;
 	return { url: stripped, tracking };
 }
 
@@ -46,8 +54,8 @@ export function withoutTrackingParams(url: URL): { url: URL; tracking: [string, 
  * form it was written in.
  */
 export function withTrackingParams(location: string, tracking: [string, string][], origin: string) {
-	if (tracking.length === 0 || location.startsWith("//")) return location;
-	const isPath = location.startsWith("/");
+	const isPath = /^\/(?![/\\])/.test(location);
+	if (tracking.length === 0 || !(isPath || /^[a-z][a-z\d+.-]*:\/\//i.test(location))) return location;
 	let url: URL;
 	try {
 		url = new URL(location, origin);
@@ -55,6 +63,8 @@ export function withTrackingParams(location: string, tracking: [string, string][
 		return location;
 	}
 	if (url.origin !== new URL(origin).origin) return location;
-	for (const [name, value] of tracking) url.searchParams.append(name, value);
+	// Added after the query as it is written, so the page keeps its store key.
+	const added = new URLSearchParams(tracking).toString();
+	url.search = url.search ? `${url.search}&${added}` : added;
 	return isPath ? url.pathname + url.search + url.hash : url.href;
 }
