@@ -68,7 +68,7 @@ describe("NewsBoard", () => {
 		await expect.element(screen.getByText("No posts match.")).toBeVisible();
 	});
 
-	test("in edit mode a post's title, date, summary and cover each carry that post's own field", async () => {
+	test("in edit mode a post's title, date, summary and cover each carry that post's own field, in the list and the side list", async () => {
 		const ref = (field: string) => ({ "data-emdash-ref": JSON.stringify({ collection: "news", id: "post-w", field }) });
 		const edited: BoardPost = {
 			...posts[0],
@@ -85,6 +85,10 @@ describe("NewsBoard", () => {
 		expect(fieldOf("Salsa on 11 December.")).toBe("summary");
 		expect(fieldOf("23 November 2026")).toBe("date");
 		expect(JSON.parse(card.querySelector("img")?.getAttribute("data-emdash-ref") ?? "{}").field).toBe("cover");
+		// The same post in the side list of recent posts.
+		const recent = screen.container.querySelector("aside li") as HTMLElement;
+		const refs = [...recent.querySelectorAll("[data-emdash-ref]")].map((el) => JSON.parse(el.getAttribute("data-emdash-ref") ?? "{}").field);
+		expect(refs).toEqual(["cover", "title", "date"]);
 	});
 
 	test("with no posts, says so and leaves out the sidebar", async () => {
