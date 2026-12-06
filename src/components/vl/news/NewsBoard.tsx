@@ -173,10 +173,10 @@ export function NewsBoard({ lang, posts, texts }: { lang: Lang; posts: BoardPost
 												lang={post.lang}
 												className={cn("text-foreground hover:text-highlight block text-[15.5px] leading-normal font-black no-underline", focus)}
 											>
-												{post.title}
+												<span {...post.edit?.title}>{post.title}</span>
 											</a>
 											{post.date ? (
-												<p className="text-muted-foreground m-0 mt-0.5 text-[13px] font-bold">{postDate(post.date, lang)}</p>
+												<p className="text-muted-foreground m-0 mt-0.5 text-[13px] font-bold" {...post.edit?.date}>{postDate(post.date, lang)}</p>
 											) : null}
 										</div>
 									</li>

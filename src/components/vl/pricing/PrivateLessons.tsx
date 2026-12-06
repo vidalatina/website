@@ -41,6 +41,8 @@ export interface PrivateLessonTexts {
 	packsTitle: L10n;
 	stylesTitle: L10n;
 	reasonsTitle: L10n;
+	/** The button to the contact form. Left out when emptied. */
+	askDate: L10n;
 }
 
 export interface PrivateLessonsProps {
@@ -179,11 +181,13 @@ export function PrivateLessons({
 				</ul>
 			</section>
 
-			<div className="min-[720px]:col-span-2">
-				<a href={requestHref} className={button}>
-					{str.askDate}
-				</a>
-			</div>
+			{t(texts.askDate, lang) ? (
+				<div className="min-[720px]:col-span-2">
+					<a href={requestHref} className={button} {...texts.askDate.edit}>
+						{t(texts.askDate, lang)}
+					</a>
+				</div>
+			) : null}
 		</div>
 	);
 }

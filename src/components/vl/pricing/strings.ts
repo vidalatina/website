@@ -9,7 +9,6 @@ const strings = {
 		peopleOrMore: (n: number) => `${n}名以上`,
 		ask: "お問い合わせください",
 		packDiscount: (pct: number) => `${pct}%オフ`,
-		askDate: "日程を相談する",
 		hours: (h: number) => `${h}時間`,
 	},
 	en: {
@@ -20,7 +19,6 @@ const strings = {
 		peopleOrMore: (n: number) => `${n} or more`,
 		ask: "Ask us",
 		packDiscount: (pct: number) => `${pct}% off`,
-		askDate: "Ask about a date",
 		hours: (h: number) => (h === 1 ? "1 hour" : `${h} hours`),
 	},
 } satisfies Record<Lang, unknown>;
