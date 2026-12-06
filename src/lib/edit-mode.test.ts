@@ -21,6 +21,8 @@ beforeAll(() => {
 			<div id="unknown" data-vl-edit="prices:no-such-price:amount">¥0</div>
 			<img id="photo" src="/photos/floor.jpg" alt="Welcome" />
 			<img id="other" src="/photos/elsewhere.jpg" alt="" />
+			<div style="width: 100px; height: 80px; overflow: hidden; border-radius: 16px"><img id="framed" src="/photos/floor.jpg" alt="" style="display: block; width: 100%; height: 100%" /></div>
+			<div style="width: 100px; height: 80px; overflow: hidden; border-radius: 16px"><img id="smaller" src="/photos/floor.jpg" alt="" style="display: block; width: 50%; height: 50%" /></div>
 			<a id="link" href="/en/about">About us</a>
 			<a id="anchor" href="${location.pathname}#faq">Questions</a>
 		</main>
@@ -56,6 +58,16 @@ describe("edit mode marks the page", () => {
 		expect(refOf("amount")).toEqual({ collection: "prices", id: "price-1", field: "amount" });
 		expect(refOf("inside")).toBeNull();
 		expect(refOf("unknown")).toBeNull();
+	});
+
+	test("a photo that fills a rounded frame is ringed with the frame's corners; one that does not, square", () => {
+		const hover = (id: string) => {
+			const img = document.getElementById(id) as HTMLImageElement;
+			img.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+			return getComputedStyle(img).borderTopLeftRadius;
+		};
+		expect(hover("framed")).toBe("16px");
+		expect(hover("smaller")).toBe("0px");
 	});
 
 	test("a photo is found by its address", () => {

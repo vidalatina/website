@@ -48,6 +48,25 @@ document.addEventListener(
 			if (id) img.setAttribute("data-emdash-ref", JSON.stringify({ collection: "photos", id: id, field: "image" }));
 		});
 	}
+	// A photo is ringed on its inside (Site.astro). Most photos have square corners and are cut round by the
+	// frame they fill, which cut the ring off at each corner too: a photo that fills its frame takes the
+	// frame's corners, read on hover so a frame that rounds more on a wider screen is followed.
+	document.addEventListener("mouseover", function (event) {
+		var img = event.target;
+		if (!img || img.tagName !== "IMG" || !img.hasAttribute("data-emdash-ref")) return;
+		img.style.borderRadius = "";
+		if (parseFloat(getComputedStyle(img).borderTopLeftRadius)) return;
+		var box = img.getBoundingClientRect();
+		for (var el = img.parentElement, depth = 0; el && depth < 4; el = el.parentElement, depth++) {
+			var style = getComputedStyle(el);
+			if (style.overflow === "visible" || !parseFloat(style.borderTopLeftRadius)) continue;
+			var frame = el.getBoundingClientRect();
+			var fills =
+				Math.abs(frame.left - box.left) < 1.5 && Math.abs(frame.top - box.top) < 1.5 && Math.abs(frame.right - box.right) < 1.5 && Math.abs(frame.bottom - box.bottom) < 1.5;
+			if (fills) img.style.borderRadius = style.borderRadius;
+			return;
+		}
+	});
 	function mark() {
 		markEntries();
 		markPhotos();
