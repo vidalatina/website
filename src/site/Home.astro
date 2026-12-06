@@ -179,10 +179,11 @@ const inlineLink =
 			fetchpriority="high"
 			class="block h-[min(62svh,520px)] max-[640px]:h-[min(130vw,520px)] w-full object-cover opacity-[0.92] max-[640px]:origin-[50%_68%] max-[640px]:scale-[1.38] max-[640px]:object-[50%_72%]"
 		/>
+		<!-- The shade lets the pointer through to the picture (in edit mode a click on it replaces it); its texts take it. -->
 		<div
-			class="text-on-wine absolute inset-0 flex flex-col justify-end bg-[linear-gradient(to_top,rgba(43,5,12,0.88)_0%,rgba(43,5,12,0.45)_42%,rgba(43,5,12,0.05)_75%)]"
+			class="text-on-wine pointer-events-none absolute inset-0 flex flex-col justify-end bg-[linear-gradient(to_top,rgba(43,5,12,0.88)_0%,rgba(43,5,12,0.45)_42%,rgba(43,5,12,0.05)_75%)]"
 		>
-			<div class="mx-auto flex w-full max-w-[1060px] flex-col items-start px-5 pt-7 pb-[30px]">
+			<div class="mx-auto flex w-full max-w-[1060px] flex-col items-start px-5 pt-7 pb-[30px] *:pointer-events-auto">
 				<h1
 					class="font-wordmark m-0 text-[clamp(42px,9vw,76px)] leading-[1.05] font-bold tracking-[0.1em] [text-shadow:0_3px_18px_rgba(0,0,0,0.5)]"
 				>
