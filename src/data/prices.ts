@@ -80,8 +80,11 @@ export interface GroupPriceRow {
 	note?: L10n;
 	/** The night hour by hour, from the weekly schedule (`scheduleRows()`). */
 	hours?: { start: string; end?: string; label: L10n }[];
-	/** Which classes run on which weeks, one line per night, from the weekly schedule (`scheduleRows()`). */
-	lines?: L10n[];
+	/**
+	 * Which classes run on which weeks, one line per night, from the weekly schedule (`scheduleRows()`), each with
+	 * the dashboard entry of its night ("collection:slug") when it has one.
+	 */
+	lines?: (L10n & { entry?: string })[];
 	/** The weekly night its hours come from, as "collection:slug". Set when the dashboard has one. */
 	edit?: string;
 }

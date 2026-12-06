@@ -6,7 +6,7 @@ const site = "https://vidalatinajapan.com";
 describe("withoutTrackingParams", () => {
 	it("drops campaign parameters and keeps the others, in order", () => {
 		const { url, tracking } = withoutTrackingParams(new URL(`${site}/events?utm_source=ig&_edit&page=2&fbclid=abc`));
-		expect(url.pathname + url.search).toBe("/events?_edit=&page=2");
+		expect(url.pathname + url.search).toBe("/events?_edit&page=2");
 		expect(tracking).toEqual([
 			["utm_source", "ig"],
 			["fbclid", "abc"],

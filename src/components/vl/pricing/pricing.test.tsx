@@ -112,6 +112,28 @@ describe("GroupPrices", () => {
 		expect(Math.round((single?.getBoundingClientRect().height ?? 0) / lineHeight)).toBe(1);
 	});
 
+	test("each week line opens the night it names in edit mode, and the hours the row's night", async () => {
+		const alternating: GroupPriceGroup = {
+			...(groupRows[2] as GroupPriceGroup),
+			id: "thu-alternating",
+			edit: "regular_nights:thu-salsa",
+			lines: [
+				{ ja: "サルサ（第1・第3週）", en: "Salsa (1st and 3rd weeks)", entry: "regular_nights:thu-salsa" },
+				{ ja: "バチャータ（第2・第4週）", en: "Bachata (2nd and 4th weeks)", entry: "regular_nights:thu-bachata" },
+				// A night without a dashboard entry opens nothing, not another night's entry.
+				{ ja: "ズーク（第5週）", en: "Zouk (5th week)" },
+			],
+			slots: [{ time: "19:30–20:30", label: { ja: "サルサまたはバチャータ", en: "Salsa or Bachata" } }],
+			times: undefined,
+		};
+		const screen = await render(<GroupPrices lang="en" rows={[alternating]} note={groupNote} />);
+		const target = (text: string) => screen.getByText(text).element().closest("[data-vl-edit]")?.getAttribute("data-vl-edit");
+		expect(target("Salsa (1st and 3rd weeks)")).toBe("regular_nights:thu-salsa:weeks");
+		expect(target("Bachata (2nd and 4th weeks)")).toBe("regular_nights:thu-bachata:weeks");
+		expect(target("Zouk (5th week)")).toBeUndefined();
+		expect(target("19:30–20:30")).toBe("regular_nights:thu-salsa:slots");
+	});
+
 	test("screenshots", async () => {
 		await screenshots("group-prices-poster", (lang) => (
 			<div className="shell">

@@ -25,8 +25,11 @@ export interface GroupPriceGroup {
 	name?: L10n;
 	/** Where it is, when not at the studio. */
 	venue?: L10n;
-	/** Which classes run on which weeks, one line per night: "Zouk + Salsa On1 (1st, 3rd and 5th weeks)". */
-	lines?: L10n[];
+	/**
+	 * Which classes run on which weeks, one line per night: "Zouk + Salsa On1 (1st, 3rd and 5th weeks)", each with
+	 * the dashboard entry of its night ("collection:slug") when it has one.
+	 */
+	lines?: (L10n & { entry?: string })[];
 	/** A line about the night the weekly schedule does not give. A line break in it shows as one. */
 	note?: L10n;
 	/** The night's flyer, under its name and note, above its hours. */
@@ -92,11 +95,11 @@ export function GroupPrices({ lang, rows, note, noteEdit, caption, className }: 
 									{t(group.venue, lang)}
 								</p>
 							) : null}
-							{/* Made from the weekly schedule: in edit mode a click opens the night's entry, at its weeks. */}
+							{/* Made from the weekly schedule: in edit mode a click on a line opens the night it names, at its weeks. */}
 							{group.lines?.length ? (
-								<div data-vl-edit={group.edit ? `${group.edit}:weeks` : undefined} className="mt-2">
+								<div className="mt-2">
 									{group.lines.map((line) => (
-										<p key={line.en} className="m-0 text-[15px] leading-[1.6] font-bold">
+										<p key={line.en} data-vl-edit={line.entry ? `${line.entry}:weeks` : undefined} className="m-0 text-[15px] leading-[1.6] font-bold">
 											{t(line, lang)}
 										</p>
 									))}

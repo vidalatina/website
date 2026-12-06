@@ -38,3 +38,18 @@ Hosting, email, secrets, CI and the page store in detail: `docs/operations.md`.
 The design is Lenny's mockup, in `src/styles/global.css`. Light by default, dark through the `dark:` variant. Text accents use `text-highlight` (gold text is too pale on the light page). `bg-wine`, `bg-wine-deep` and `bg-wine-soft` panels set light text for everything inside. Headings `font-display`; page column `shell`. A new font weight needs its own fallback face in `global.css`, fitted to the font's metrics, or text jumps when the font arrives. A script that must run on every page listens for `astro:page-load` (links swap pages in place). React components hydrated from Astro cannot take function props: wrap them in `src/site/islands/`.
 
 Interactive pieces use ui-sdk (`@ui-sdk/react`; read `node_modules/@ui-sdk/react/docs/llms.txt`) through shadcn components in `src/components/ui/` (`bunx --bun shadcn@latest add <name>`; never `add carousel`).
+
+<!-- BEGIN @tanstack/oracles (template 4, shortened) -->
+## Oracle tests
+
+`oracles/*.oracle.ts` (`@tanstack/oracles`) hold the laws of `snippet`, `openingHours`/`eventData`, the tracking-parameter helpers and `scheduleRows`, each checked against its own model. The laws belong to the maintainers: propose one, never adopt or change one without approval, and never weaken an oracle (no skip, no loosened expectation). Production code an oracle owns is yours to improve; the oracle is the review.
+
+```bash
+bun run test:oracles   # the gap check: every oracle, then each mutant of the owned code no law notices; ends with "oracle-gaps: done".
+                       # CI only runs each law once: run this by hand after changing an oracle or a file it owns
+bun run lint:oracles   # after editing an oracle or a file it owns; fix every report, disable nothing
+```
+
+- A bug becomes a law and a history that fail on the unchanged code first; then fix production and show it green. A gap is a missed bug: widen the histories or the check, never call a mutant equivalent.
+- Before you explore for, create or change an oracle (or code it owns), read `node_modules/@tanstack/oracles/skills/<oracles-explore | oracles-design>/SKILL.md` in full; before reviewing oracle work, `oracles-review`; before acting on a review, `oracles-evaluate-review`.
+<!-- END @tanstack/oracles -->

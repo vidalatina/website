@@ -39,6 +39,27 @@ jobs:
       - name: Build
         run: bun run build
 
+  oracles:
+    name: Oracle tests
+    runs-on: blacksmith-4vcpu-ubuntu-2404
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Lint the oracles
+        run: bun run lint:oracles
+
+      # Each law once, in seconds. The gap check (bun run test:oracles, minutes) is run by hand when an oracle or
+      # the code it owns changes.
+      - name: Run the oracles
+        run: bunx vitest run --config vitest.oracle.config.ts
+
   test:
     name: Component tests
     runs-on: blacksmith-4vcpu-ubuntu-2404

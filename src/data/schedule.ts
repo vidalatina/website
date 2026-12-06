@@ -258,14 +258,18 @@ export interface RegularNight {
 	slug?: string;
 }
 
-const runsOn = (night: RegularNight, date: string) =>
-	night.weekday === parseDay(date).getUTCDay() && (night.weeks.length === 0 || night.weeks.includes(weekOfMonth(date)));
+/**
+ * The weekly night the calendar shows on a weekday's week of the month: one on some weeks of the month before one
+ * that runs every week, then the one whose dashboard entry has the smaller slug, whatever the order of the list.
+ */
+const nightOn = (regular: RegularNight[], weekday: number, week: number) => {
+	const runs = regular.filter((night) => night.weekday === weekday && (!night.weeks.length || night.weeks.includes(week)));
+	const some = runs.filter((night) => night.weeks.length);
+	return (some.length ? some : runs).reduce<RegularNight | undefined>((first, night) => (first && (first.slug ?? "") <= (night.slug ?? "") ? first : night), undefined);
+};
 
-/** A night on one week of the month wins over one that runs every week. */
 const regularFor = (regular: RegularNight[], date: string, wanted?: (night: RegularNight) => boolean) =>
-	regular
-		.filter((night) => runsOn(night, date) && (!wanted || wanted(night)))
-		.sort((a, b) => (a.weeks.length ? 0 : 1) - (b.weeks.length ? 0 : 1))[0];
+	nightOn(wanted ? regular.filter(wanted) : regular, parseDay(date).getUTCDay(), weekOfMonth(date));
 
 const fromRegular = (night: RegularNight, date: string, note?: L10n): Night => ({
 	...base(date),
@@ -309,14 +313,15 @@ export function startingRegularNights(): RegularNight[] {
 }
 
 /** Which weekday and place each row of the price tables stands for. */
-const rowNights: Record<string, { weekday: number; venue: Night["venue"] }> = {
+const rowNights: Record<string, { weekday?: number; venue: Night["venue"] }> = {
 	tuesday: { weekday: 2, venue: "studio" },
 	wednesday: { weekday: 3, venue: "studio" },
 	thursday: { weekday: 4, venue: "studio" },
 	friday: { weekday: 5, venue: "studio" },
 	saturday: { weekday: 6, venue: "studio" },
-	"w-osaka": { weekday: 5, venue: "w-osaka" },
-	moxy: { weekday: 5, venue: "moxy-honmachi" },
+	// A night away from the studio is on the weekday of its nights.
+	"w-osaka": { venue: "w-osaka" },
+	moxy: { venue: "moxy-honmachi" },
 };
 
 /** "1st", "2nd", "3rd", "4th", "5th". */
@@ -339,9 +344,9 @@ export const weeksOf = (weeks: number[]): L10n => ({
 	en: `${andList(weeks.map(ordinal))} week${weeks.length > 1 ? "s" : ""}`,
 });
 
-/** The day of a night away from the studio: "毎月第1金曜日", "1st Friday of the month". */
+/** The day of a night away from the studio: "毎月第1金曜日", "1st Friday of the month". A weekday is 0-6 (Sunday-Saturday). */
 export const monthlyDay = (weekday: number, weeks: number[]): L10n => {
-	const day = dayNames[weekday] ?? { ja: "", en: "" };
+	const day = dayNames[weekday]!;
 	if (!weeks.length) return { ja: `毎週${day.ja}`, en: `Every ${day.en}` };
 	return {
 		ja: `毎月${weeks.map((week) => `第${week}`).join("・")}${day.ja}`,
@@ -349,56 +354,65 @@ export const monthlyDay = (weekday: number, weeks: number[]): L10n => {
 	};
 };
 
+/** Minutes into the night: 00:00–05:59 comes after 23:59, as a night is ordered on the events page; 24:00–29:59 already does. */
+const nightMinutes = (time: string) => (time < "06:00" ? 24 * 60 : 0) + Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
+
+/** Nights' hours: each start and end once, in the order of the night, named by every class at that time. */
+const hoursOf = (nights: RegularNight[]): NonNullable<GroupPriceRow["hours"]> => {
+	const slots = nights.flatMap((night) => night.slots);
+	const times = [...new Map(slots.map((slot) => [`${slot.start}–${slot.end ?? ""}`, slot])).values()];
+	return times
+		.sort((a, b) => nightMinutes(a.start) - nightMinutes(b.start))
+		.map(({ start, end }) => {
+			const same = slots.filter((slot) => slot.start === start && slot.end === end);
+			const names = (lang: "ja" | "en") => [...new Set(same.map((slot) => slot.label[lang]))];
+			return { start, ...(end ? { end } : {}), label: { ja: names("ja").join("または"), en: names("en").join(" or ") } };
+		});
+};
+
 /**
  * The price tables' rows with their hours, styles and prices taken from the weekly schedule, so a class time
  * is changed in one place, and the lines that say which weeks have which classes ("Zouk + Salsa On1 (1st, 3rd
- * and 5th weeks)"), so they follow the schedule too. A class that alternates by week lists both names on its
- * hour. A night away from the studio is headed by the Fridays it falls on. A row the weekly schedule has no
- * night for keeps what the code says.
+ * and 5th weeks)"), so they follow the schedule too. A row shows the nights the calendar shows on its day and
+ * place, on the weeks it shows them, the earliest first, in one list of hours: an hour names each class at it. A
+ * night away from the studio is headed by the days it falls on. A row the weekly schedule has no night for keeps
+ * what the code says.
  */
 export function scheduleRows(rows: GroupPriceRow[], regular: RegularNight[]): GroupPriceRow[] {
 	return rows.map((row) => {
 		const match = rowNights[row.id];
-		const nights = match ? regular.filter((night) => night.weekday === match.weekday && night.venue === match.venue) : [];
-		if (!match || !nights.length) return row;
+		if (!match) return row;
+		const weekday = match.weekday ?? Math.min(...regular.filter((night) => night.venue === match.venue).map((night) => night.weekday));
+		// The weeks on which the calendar shows each of this row's nights, in the order of the first one. A night it
+		// never shows is left off.
+		const shown = new Map<RegularNight, number[]>();
+		for (const week of [1, 2, 3, 4, 5]) {
+			const night = nightOn(regular, weekday, week);
+			if (night?.venue === match.venue) shown.set(night, [...(shown.get(night) ?? []), week]);
+		}
+		const nights = [...shown.keys()];
+		if (!nights.length) return row;
 
-		const starts = [...new Set(nights.flatMap((night) => night.slots.map((slot) => slot.start)))].sort();
-		const hours = starts.map((start) => {
-			const slots = nights.flatMap((night) => night.slots.filter((slot) => slot.start === start));
-			const names = (lang: "ja" | "en") => [...new Set(slots.map((slot) => slot.label[lang]))];
-			return {
-				start,
-				...(slots.find((slot) => slot.end)?.end ? { end: slots.find((slot) => slot.end)?.end } : {}),
-				label: { ja: names("ja").join("または"), en: names("en").join(" or ") },
-			};
-		});
-
-		// Nights that alternate by week each get a line: their classes, then their weeks. A night on every
-		// week says nothing more than its hours.
-		const ordered = [...nights].sort((a, b) => (a.weeks[0] ?? 0) - (b.weeks[0] ?? 0));
 		const away = match.venue !== "studio";
-		const lines = away
-			? []
-			: ordered
-					.filter((night) => night.weeks.length)
-					.map((night) => {
-						const classes = night.slots.filter((slot) => slot.kind === "lesson");
-						const named = (lang: "ja" | "en") =>
-							classes.length ? [...new Set(classes.map((slot) => slot.label[lang]))] : [night.title[lang]];
-						const weeks = weeksOf(night.weeks);
-						return { ja: `${named("ja").join(" ＋ ")}（${weeks.ja}）`, en: `${named("en").join(" + ")} (${weeks.en})` };
-					});
-
+		// A studio night shown on some weeks only gets a line: its classes, then those weeks. In edit mode the line
+		// opens the night it names. A night away is headed by its days instead.
+		const lines = [...shown].flatMap(([night, weeks]) => {
+			if (away || weeks.length === 5) return [];
+			const classes = night.slots.filter((slot) => slot.kind === "lesson");
+			const named = (lang: "ja" | "en") => (classes.length ? [...new Set(classes.map((slot) => slot.label[lang]))] : [night.title[lang]]);
+			const words = weeksOf(weeks);
+			return [{ ja: `${named("ja").join(" ＋ ")}（${words.ja}）`, en: `${named("en").join(" + ")} (${words.en})`, ...(night.slug ? { entry: `regular_nights:${night.slug}` } : {}) }];
+		});
+		const weeks = [...shown.values()].flat().sort((a, b) => a - b);
 		const groups = [...new Set(nights.map((night) => night.prices))];
 		const group = groups.length === 1 ? groups[0] : undefined;
 		const styles = [...new Set(nights.flatMap((night) => night.styles))];
-		// Two nights that alternate by week share a row; a click on its hours opens the first of them.
-		const slug = ordered.find((night) => night.slug)?.slug;
-		const weeks = [...new Set(nights.flatMap((night) => night.weeks))].sort();
+		// Nights that alternate by week share a row; a click on its hours opens the first of them.
+		const slug = nights.find((night) => night.slug)?.slug;
 		return {
 			...row,
-			...(away ? { day: monthlyDay(match.weekday, weeks) } : {}),
-			hours,
+			...(away ? { day: monthlyDay(weekday, weeks.length === 5 ? [] : weeks) } : {}),
+			hours: hoursOf(nights),
 			...(lines.length ? { lines } : {}),
 			...(styles.length ? { styles } : {}),
 			...(group ? { tiers: tiers[group] } : {}),
