@@ -2102,13 +2102,13 @@
 				},
 				{
 					"slug": "statement_title",
-					"label": "Statement: title / Statement: title",
+					"label": "私たちの理念の見出し / Our Statement: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "statement_body",
-					"label": "Statement: body / Statement: body",
+					"label": "私たちの理念の本文 / Our Statement: text",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2117,13 +2117,13 @@
 				},
 				{
 					"slug": "vision_title",
-					"label": "Vision: title / Vision: title",
+					"label": "私たちのビジョンの見出し / Our Vision: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "vision_body",
-					"label": "Vision: body / Vision: body",
+					"label": "私たちのビジョンの本文 / Our Vision: text",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2132,13 +2132,13 @@
 				},
 				{
 					"slug": "goals_title",
-					"label": "Goals: title / Goals: title",
+					"label": "私たちの目標の見出し / Our Goals: heading",
 					"searchable": true,
 					"type": "string"
 				},
 				{
 					"slug": "goals_body",
-					"label": "Goals: body / Goals: body",
+					"label": "私たちの目標の本文 / Our Goals: text",
 					"searchable": true,
 					"type": "text",
 					"options": {
@@ -2147,7 +2147,7 @@
 				},
 				{
 					"slug": "sign_off",
-					"label": "Sign off / Sign off",
+					"label": "締めの署名 / Sign-off",
 					"searchable": true,
 					"type": "string"
 				}

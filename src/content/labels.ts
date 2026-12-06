@@ -205,6 +205,13 @@ const whole: Record<string, Words> = {
 
 	// About.
 	"copy.about.history": w("ストーリーの本文", "Our story: text"),
+	"views.about.statementTitle": w("私たちの理念の見出し", "Our Statement: heading"),
+	"views.about.statementBody": w("私たちの理念の本文", "Our Statement: text"),
+	"views.about.visionTitle": w("私たちのビジョンの見出し", "Our Vision: heading"),
+	"views.about.visionBody": w("私たちのビジョンの本文", "Our Vision: text"),
+	"views.about.goalsTitle": w("私たちの目標の見出し", "Our Goals: heading"),
+	"views.about.goalsBody": w("私たちの目標の本文", "Our Goals: text"),
+	"views.about.signOff": w("締めの署名", "Sign-off"),
 
 	// Access.
 	"site.address": w("スタジオの住所", "Studio address"),
