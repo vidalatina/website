@@ -95,17 +95,17 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 					) : (
 						paragraphs(text.statementBody).map((p, i) => <p class:list={["max-w-[68ch] text-pretty", i === 0 && "mt-0"]}>{p}</p>)
 					)}
-					<h3 class={h3} {...edit("visionTitle")}>{text.visionTitle}</h3>
+					<h3 class={h3 + " mt-7"} {...edit("visionTitle")}>{text.visionTitle}</h3>
 					{editing ? (
 						<p class="m-0 max-w-[68ch] text-pretty whitespace-pre-line" {...edit("visionBody")}>{text.visionBody}</p>
 					) : (
 						paragraphs(text.visionBody).map((p, i) => <p class:list={["max-w-[68ch] text-pretty", i === 0 && "mt-0"]}>{p}</p>)
 					)}
-					<h3 class={h3} {...edit("goalsTitle")}>{text.goalsTitle}</h3>
+					<h3 class={h3 + " mt-7"} {...edit("goalsTitle")}>{text.goalsTitle}</h3>
 					{editing ? (
 						<p class="m-0 max-w-[68ch] text-pretty whitespace-pre-line" {...edit("goalsBody")}>{text.goalsBody}</p>
 					) : (
-						<ul class="m-0 max-w-[68ch] space-y-1.5 ps-5 text-pretty">
+						<ul class="m-0 max-w-[68ch] list-disc space-y-1.5 ps-5 text-pretty">
 							{text.goalsBody.split("\n").filter(Boolean).map((goal) => <li>{goal}</li>)}
 						</ul>
 					)}
