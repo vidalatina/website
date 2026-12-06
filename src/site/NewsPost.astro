@@ -75,6 +75,7 @@ const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 						height={cover.height}
 						alt={cover.alt}
 						style={`--ratio:${cover.width / cover.height}`}
+						{...edit?.cover}
 						class="mx-auto mb-5 block h-auto max-h-[600px] w-[min(100%,calc(600px*var(--ratio)))] rounded-lg object-contain shadow-(--shadow-card) min-[840px]:w-[min(100%,800px,calc(600px*var(--ratio)))]"
 					/>
 				) : null}

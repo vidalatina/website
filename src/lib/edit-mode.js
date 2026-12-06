@@ -48,24 +48,68 @@ document.addEventListener(
 			if (id) img.setAttribute("data-emdash-ref", JSON.stringify({ collection: "photos", id: id, field: "image" }));
 		});
 	}
-	// A photo is ringed on its inside (Site.astro). Most photos have square corners and are cut round by the
-	// frame they fill, which cut the ring off at each corner too: a photo that fills its frame takes the
-	// frame's corners, read on hover so a frame that rounds more on a wider screen is followed.
-	document.addEventListener("mouseover", function (event) {
-		var img = event.target;
-		if (!img || img.tagName !== "IMG" || !img.hasAttribute("data-emdash-ref")) return;
-		img.style.borderRadius = "";
-		if (parseFloat(getComputedStyle(img).borderTopLeftRadius)) return;
-		var box = img.getBoundingClientRect();
-		for (var el = img.parentElement, depth = 0; el && depth < 4; el = el.parentElement, depth++) {
+	// A photo is ringed on its inside (Site.astro). Most photos have square corners and are cut round by a
+	// frame around them, which cut the ring off at those corners too. So on hover a photo takes the frame's
+	// rounding at each corner it shares with the frame (all four when it fills it, the outer two in a card
+	// with the photo to one side), read then so a frame that rounds more on a wider screen is followed.
+	function roundedFrame(img, stop) {
+		for (var el = img.parentElement, depth = 0; el && el !== stop && depth < 4; el = el.parentElement, depth++) {
 			var style = getComputedStyle(el);
-			if (style.overflow === "visible" || !parseFloat(style.borderTopLeftRadius)) continue;
-			var frame = el.getBoundingClientRect();
-			var fills =
-				Math.abs(frame.left - box.left) < 1.5 && Math.abs(frame.top - box.top) < 1.5 && Math.abs(frame.right - box.right) < 1.5 && Math.abs(frame.bottom - box.bottom) < 1.5;
-			if (fills) img.style.borderRadius = style.borderRadius;
+			if (style.overflow !== "visible" && parseFloat(style.borderTopLeftRadius)) return el;
+		}
+		return null;
+	}
+	function sharedCorners(img, frame) {
+		var a = img.getBoundingClientRect();
+		var b = frame.getBoundingClientRect();
+		var style = getComputedStyle(frame);
+		var near = function (x, y) {
+			return Math.abs(x - y) < 2;
+		};
+		var left = near(a.left, b.left);
+		var right = near(a.right, b.right);
+		var top = near(a.top, b.top);
+		var bottom = near(a.bottom, b.bottom);
+		if (!(top || bottom) || !(left || right)) return "";
+		return [
+			top && left ? style.borderTopLeftRadius : "0px",
+			top && right ? style.borderTopRightRadius : "0px",
+			bottom && right ? style.borderBottomRightRadius : "0px",
+			bottom && left ? style.borderBottomLeftRadius : "0px",
+		].join(" ");
+	}
+	// A picture marked through the element around it (data-vl-edit="…:image", such as a monthly calendar) got
+	// EmDash's ring on that element: square, outside the picture, and wider than it when the picture is
+	// narrower than its card. The ring is drawn on the picture's own rounded frame instead.
+	var ringed = null;
+	function unring() {
+		if (!ringed) return;
+		ringed.holder.removeAttribute("data-vl-ringed");
+		ringed.frame.removeAttribute("data-vl-ring");
+		ringed = null;
+	}
+	document.addEventListener("mouseover", function (event) {
+		var target = event.target;
+		if (!target || !target.closest) return;
+		if (target.tagName === "IMG" && target.hasAttribute("data-emdash-ref")) {
+			target.style.borderRadius = "";
+			if (parseFloat(getComputedStyle(target).borderTopLeftRadius)) return;
+			var frame = roundedFrame(target, null);
+			if (frame) target.style.borderRadius = sharedCorners(target, frame);
 			return;
 		}
+		var holder = target.closest('[data-emdash-ref][data-vl-edit$=":image"]');
+		if (ringed && ringed.holder === holder) return;
+		unring();
+		var img = holder && holder.querySelector("img");
+		var around = img && roundedFrame(img, holder);
+		if (!around) return;
+		holder.setAttribute("data-vl-ringed", "");
+		around.setAttribute("data-vl-ring", "");
+		ringed = { holder: holder, frame: around };
+	});
+	document.addEventListener("mouseout", function (event) {
+		if (ringed && !(event.relatedTarget && ringed.holder.contains(event.relatedTarget))) unring();
 	});
 	function mark() {
 		markEntries();
