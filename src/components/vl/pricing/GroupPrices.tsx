@@ -25,10 +25,11 @@ export interface GroupPriceGroup {
 	name?: L10n;
 	/** Where it is, when not at the studio. */
 	venue?: L10n;
-	/** Which classes run on which weeks, one line per night: "Zouk + Salsa On1 (1st, 3rd and 5th weeks)". */
-	lines?: WeekLine[];
-	/** Nights that alternate by week at different hours, in place of `lines` and `slots`: each its lines, then its hours. */
-	timetables?: { lines: WeekLine[]; slots: GroupPriceSlot[]; edit?: string }[];
+	/**
+	 * Which classes run on which weeks, one line per night: "Zouk + Salsa On1 (1st, 3rd and 5th weeks)", each with
+	 * the dashboard entry of its night ("collection:slug") when it has one.
+	 */
+	lines?: (L10n & { entry?: string })[];
 	/** A line about the night the weekly schedule does not give. A line break in it shows as one. */
 	note?: L10n;
 	/** The night's flyer, under its name and note, above its hours. */
@@ -48,36 +49,6 @@ export interface GroupPricesProps {
 	/** Visible caption naming the prices. */
 	caption?: L10n;
 	className?: string;
-}
-
-/** A night's classes and weeks, and the dashboard entry of that night ("collection:slug"), set when it has one. */
-export type WeekLine = L10n & { entry?: string };
-
-/** Made from the weekly schedule: in edit mode a click on a line opens the night it names, at its weeks. */
-function WeekLines({ lines, lang }: { lines: WeekLine[]; lang: Lang }) {
-	return (
-		<div className="mt-2">
-			{lines.map((line) => (
-				<p key={line.en} data-vl-edit={line.entry ? `${line.entry}:weeks` : undefined} className="m-0 text-[15px] leading-[1.6] font-bold">
-					{t(line, lang)}
-				</p>
-			))}
-		</div>
-	);
-}
-
-/** The night hour by hour; in edit mode a click opens the night's entry, at its times. */
-function Hours({ slots, lang, edit }: { slots: GroupPriceSlot[]; lang: Lang; edit?: string }) {
-	return (
-		<ul data-vl-edit={edit ? `${edit}:slots` : undefined} className="m-0 mt-2.5 list-none p-0">
-			{slots.map((slot) => (
-				<li key={slot.time} className="border-border flex gap-3 border-t border-dashed py-[7px]">
-					<b className="text-highlight font-black whitespace-nowrap tabular-nums">{slot.time}</b>
-					<span>{t(slot.label, lang)}</span>
-				</li>
-			))}
-		</ul>
-	);
 }
 
 /**
@@ -124,7 +95,16 @@ export function GroupPrices({ lang, rows, note, noteEdit, caption, className }: 
 									{t(group.venue, lang)}
 								</p>
 							) : null}
-							{group.lines?.length ? <WeekLines lines={group.lines} lang={lang} /> : null}
+							{/* Made from the weekly schedule: in edit mode a click on a line opens the night it names, at its weeks. */}
+							{group.lines?.length ? (
+								<div className="mt-2">
+									{group.lines.map((line) => (
+										<p key={line.en} data-vl-edit={line.entry ? `${line.entry}:weeks` : undefined} className="m-0 text-[15px] leading-[1.6] font-bold">
+											{t(line, lang)}
+										</p>
+									))}
+								</div>
+							) : null}
 							{/* A line break the editor types into the note shows as one. */}
 							{group.note ? (
 								<p {...group.note.edit} className="m-0 mt-2 text-[15px] leading-[1.6] font-bold whitespace-pre-line">
@@ -134,15 +114,15 @@ export function GroupPrices({ lang, rows, note, noteEdit, caption, className }: 
 							{/* The night's flyer sits under its words, above its hours and prices. It opens full size like the
 							    events' flyers: the page must start this component in the browser (`client:visible`). */}
 							{group.poster ? <Poster photo={group.poster} lang={lang} className="mt-3.5 mb-2.5" /> : null}
-							{/* Nights at different hours: each one's weeks, then its hours. Each opens its own night, never another. */}
-							{group.timetables?.map((table) => (
-								<div key={table.lines[0]?.en ?? table.slots[0]?.time}>
-									{table.lines.length ? <WeekLines lines={table.lines} lang={lang} /> : null}
-									<Hours slots={table.slots} lang={lang} edit={table.edit} />
-								</div>
-							))}
 							{group.slots?.length ? (
-								<Hours slots={group.slots} lang={lang} edit={group.edit} />
+								<ul data-vl-edit={group.edit ? `${group.edit}:slots` : undefined} className="m-0 mt-2.5 list-none p-0">
+									{group.slots.map((slot) => (
+										<li key={slot.time} className="border-border flex gap-3 border-t border-dashed py-[7px]">
+											<b className="text-highlight font-black whitespace-nowrap tabular-nums">{slot.time}</b>
+											<span>{t(slot.label, lang)}</span>
+										</li>
+									))}
+								</ul>
 							) : group.times ? (
 								<p data-vl-edit={group.edit ? `${group.edit}:slots` : undefined} className="text-muted-foreground m-0 mt-1 text-[15px] font-black">
 									{t(group.times, lang)}

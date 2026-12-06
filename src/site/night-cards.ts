@@ -21,7 +21,6 @@ export function nightCard(row: GroupPriceRow, options: { poster?: Photo; tiers?:
 		lines: row.lines,
 		note: row.note,
 		slots: single ? undefined : hours.map((hour) => ({ time: time(hour), label: hour.label })),
-		timetables: row.timetables?.map((table) => ({ lines: table.lines, slots: table.hours.map((hour) => ({ time: time(hour), label: hour.label })), edit: table.edit })),
 		times: single ? { ja: time(single), en: time(single) } : undefined,
 		edit: row.edit,
 		poster: options.poster,

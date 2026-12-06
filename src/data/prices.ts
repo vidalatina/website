@@ -65,9 +65,6 @@ export const tiers = {
 	],
 } satisfies Record<string, PriceTier[]>;
 
-/** A line of a night card: a night's classes and weeks, and the dashboard entry ("collection:slug") a click opens in edit mode. */
-export type WeekLine = L10n & { entry?: string };
-
 export interface GroupPriceRow {
 	id: string;
 	/**
@@ -83,13 +80,11 @@ export interface GroupPriceRow {
 	note?: L10n;
 	/** The night hour by hour, from the weekly schedule (`scheduleRows()`). */
 	hours?: { start: string; end?: string; label: L10n }[];
-	/** Which classes run on which weeks, one line per night, from the weekly schedule (`scheduleRows()`). */
-	lines?: WeekLine[];
 	/**
-	 * Nights that alternate by week at different hours, in place of `hours` and `lines`: one timetable for each set
-	 * of hours, its nights' lines above them (`scheduleRows()`).
+	 * Which classes run on which weeks, one line per night, from the weekly schedule (`scheduleRows()`), each with
+	 * the dashboard entry of its night ("collection:slug") when it has one.
 	 */
-	timetables?: { lines: WeekLine[]; hours: { start: string; end?: string; label: L10n }[]; edit?: string }[];
+	lines?: (L10n & { entry?: string })[];
 	/** The weekly night its hours come from, as "collection:slug". Set when the dashboard has one. */
 	edit?: string;
 }

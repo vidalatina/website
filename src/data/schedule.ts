@@ -258,25 +258,18 @@ export interface RegularNight {
 	slug?: string;
 }
 
-const runsOn = (night: RegularNight, date: string) =>
-	night.weekday === parseDay(date).getUTCDay() && (night.weeks.length === 0 || night.weeks.includes(weekOfMonth(date)));
-
-const ticked = (night: RegularNight) => [...new Set(night.weeks)].sort((a, b) => a - b);
 /**
- * Which of two nights on the same day the calendar shows, whatever the order of the list: one on some weeks of the
- * month before one that runs every week, then by their weeks (the earliest first, week by week), then by title, then
- * by the slug of its dashboard entry.
+ * The weekly night the calendar shows on a weekday's week of the month: one on some weeks of the month before one
+ * that runs every week, then the one whose dashboard entry has the smaller slug, whatever the order of the list.
  */
-const byPrecedence = (a: RegularNight, b: RegularNight) => {
-	const [x, y] = [ticked(a), ticked(b)];
-	const week = x.findIndex((w, i) => w !== y[i]);
-	const byWeeks = week < 0 ? x.length - y.length : week < y.length ? x[week]! - y[week]! : 1;
-	const text = (p: string, q: string) => (p < q ? -1 : p > q ? 1 : 0);
-	return (x.length ? 0 : 1) - (y.length ? 0 : 1) || byWeeks || text(a.title.ja, b.title.ja) || text(a.title.en, b.title.en) || text(a.slug ?? "", b.slug ?? "");
+const nightOn = (regular: RegularNight[], weekday: number, week: number) => {
+	const runs = regular.filter((night) => night.weekday === weekday && (!night.weeks.length || night.weeks.includes(week)));
+	const some = runs.filter((night) => night.weeks.length);
+	return (some.length ? some : runs).reduce<RegularNight | undefined>((first, night) => (first && (first.slug ?? "") <= (night.slug ?? "") ? first : night), undefined);
 };
 
 const regularFor = (regular: RegularNight[], date: string, wanted?: (night: RegularNight) => boolean) =>
-	regular.filter((night) => runsOn(night, date) && (!wanted || wanted(night))).sort(byPrecedence)[0];
+	nightOn(wanted ? regular.filter(wanted) : regular, parseDay(date).getUTCDay(), weekOfMonth(date));
 
 const fromRegular = (night: RegularNight, date: string, note?: L10n): Night => ({
 	...base(date),
@@ -345,14 +338,11 @@ const dayNames: L10n[] = [
 	{ ja: "土曜日", en: "Saturday" },
 ];
 
-/**
- * The weeks of the month a night runs on: "第1・第3・第5週", "1st, 3rd and 5th weeks". No weeks are the weeks the
- * other nights of its day leave: "その他の週", "other weeks".
- */
-export const weeksOf = (weeks: number[]): L10n =>
-	weeks.length
-		? { ja: `${weeks.map((week) => `第${week}`).join("・")}週`, en: `${andList(weeks.map(ordinal))} week${weeks.length > 1 ? "s" : ""}` }
-		: { ja: "その他の週", en: "other weeks" };
+/** The weeks of the month a night runs on: "第1・第3・第5週", "1st, 3rd and 5th weeks". */
+export const weeksOf = (weeks: number[]): L10n => ({
+	ja: `${weeks.map((week) => `第${week}`).join("・")}週`,
+	en: `${andList(weeks.map(ordinal))} week${weeks.length > 1 ? "s" : ""}`,
+});
 
 /** The day of a night away from the studio: "毎月第1金曜日", "1st Friday of the month". A weekday is 0-6 (Sunday-Saturday). */
 export const monthlyDay = (weekday: number, weeks: number[]): L10n => {
@@ -367,17 +357,10 @@ export const monthlyDay = (weekday: number, weeks: number[]): L10n => {
 /** Minutes into the night: 00:00–05:59 comes after 23:59, as a night is ordered on the events page; 24:00–29:59 already does. */
 const nightMinutes = (time: string) => (time < "06:00" ? 24 * 60 : 0) + Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
 
-/** The weekly night the calendar shows on a weekday's week of the month, by its rule (`regularFor`). */
-const nightOn = (regular: RegularNight[], weekday: number, week: number) =>
-	regular.filter((night) => night.weekday === weekday && (!night.weeks.length || night.weeks.includes(week))).sort(byPrecedence)[0];
-
-type Hour = NonNullable<GroupPriceRow["hours"]>[number];
-const timeOf = (slot: Slot) => `${slot.start}–${slot.end ?? ""}`;
-
 /** Nights' hours: each start and end once, in the order of the night, named by every class at that time. */
-const hoursOf = (nights: RegularNight[]): Hour[] => {
+const hoursOf = (nights: RegularNight[]): NonNullable<GroupPriceRow["hours"]> => {
 	const slots = nights.flatMap((night) => night.slots);
-	const times = [...new Map(slots.map((slot) => [timeOf(slot), slot])).values()];
+	const times = [...new Map(slots.map((slot) => [`${slot.start}–${slot.end ?? ""}`, slot])).values()];
 	return times
 		.sort((a, b) => nightMinutes(a.start) - nightMinutes(b.start))
 		.map(({ start, end }) => {
@@ -391,9 +374,9 @@ const hoursOf = (nights: RegularNight[]): Hour[] => {
  * The price tables' rows with their hours, styles and prices taken from the weekly schedule, so a class time
  * is changed in one place, and the lines that say which weeks have which classes ("Zouk + Salsa On1 (1st, 3rd
  * and 5th weeks)"), so they follow the schedule too. A row shows the nights the calendar shows on its day and
- * place, on the weeks it shows them, the earliest first. Nights at the same hours share them, an hour naming each
- * class at it; nights at other hours get a timetable each. A night away from the studio is headed by the Fridays
- * it falls on. A row the weekly schedule has no night for keeps what the code says.
+ * place, on the weeks it shows them, the earliest first, in one list of hours: an hour names each class at it. A
+ * night away from the studio is headed by the days it falls on. A row the weekly schedule has no night for keeps
+ * what the code says.
  */
 export function scheduleRows(rows: GroupPriceRow[], regular: RegularNight[]): GroupPriceRow[] {
 	return rows.map((row) => {
@@ -410,32 +393,16 @@ export function scheduleRows(rows: GroupPriceRow[], regular: RegularNight[]): Gr
 		const nights = [...shown.keys()];
 		if (!nights.length) return row;
 
-		// A night on some weeks gets a line: its classes, then their weeks. One on every week says "other weeks" next to
-		// others of this row, and nothing more than its hours on its own (a hotel night elsewhere does not count). A
-		// night shown on all five weeks is one of those.
-		const lineOf = (night: RegularNight) => {
-			const weeks = shown.get(night) ?? [];
+		const away = match.venue !== "studio";
+		// A studio night shown on some weeks only gets a line: its classes, then those weeks. In edit mode the line
+		// opens the night it names. A night away is headed by its days instead.
+		const lines = [...shown].flatMap(([night, weeks]) => {
+			if (away || weeks.length === 5) return [];
 			const classes = night.slots.filter((slot) => slot.kind === "lesson");
 			const named = (lang: "ja" | "en") => (classes.length ? [...new Set(classes.map((slot) => slot.label[lang]))] : [night.title[lang]]);
-			const every = [0, 5].includes(ticked(night).length);
-			if (every && nights.length === 1) return [];
-			const words = weeksOf(every ? [] : weeks);
-			// In edit mode a line opens the night it names.
+			const words = weeksOf(weeks);
 			return [{ ja: `${named("ja").join(" ＋ ")}（${words.ja}）`, en: `${named("en").join(" + ")} (${words.en})`, ...(night.slug ? { entry: `regular_nights:${night.slug}` } : {}) }];
-		};
-		const byHours = new Map<string, RegularNight[]>();
-		for (const night of nights) {
-			const key = [...new Set(night.slots.map(timeOf))].sort().join();
-			byHours.set(key, [...(byHours.get(key) ?? []), night]);
-		}
-		// In edit mode a click on a timetable opens its own night.
-		const timetables = [...byHours.values()].map((group) => {
-			const own = group.find((night) => night.slug)?.slug;
-			return { lines: group.flatMap(lineOf), hours: hoursOf(group), ...(own ? { edit: `regular_nights:${own}` } : {}) };
 		});
-
-		const away = match.venue !== "studio";
-		const lines = away ? [] : nights.flatMap(lineOf);
 		const weeks = [...shown.values()].flat().sort((a, b) => a - b);
 		const groups = [...new Set(nights.map((night) => night.prices))];
 		const group = groups.length === 1 ? groups[0] : undefined;
@@ -445,7 +412,8 @@ export function scheduleRows(rows: GroupPriceRow[], regular: RegularNight[]): Gr
 		return {
 			...row,
 			...(away ? { day: monthlyDay(weekday, weeks.length === 5 ? [] : weeks) } : {}),
-			...(timetables.length > 1 ? { timetables } : { hours: hoursOf(nights), ...(lines.length ? { lines } : {}) }),
+			hours: hoursOf(nights),
+			...(lines.length ? { lines } : {}),
 			...(styles.length ? { styles } : {}),
 			...(group ? { tiers: tiers[group] } : {}),
 			...(slug ? { edit: `regular_nights:${slug}` } : {}),
