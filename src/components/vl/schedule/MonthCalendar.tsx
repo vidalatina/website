@@ -133,7 +133,7 @@ export function MonthCalendar({
 											<span className="flex w-full items-center justify-center gap-1 sm:justify-between">
 												<span
 													className={cn(
-														"font-display grid size-7 place-items-center rounded-full text-xl leading-none tabular-nums sm:text-2xl",
+														"font-display grid size-7 shrink-0 place-items-center rounded-full whitespace-nowrap sm:size-8 text-xl leading-none tabular-nums sm:text-2xl",
 														!open && "text-muted-foreground group-data-[selected]:text-on-wine",
 														day.today && "bg-gold text-on-gold",
 													)}
@@ -143,7 +143,7 @@ export function MonthCalendar({
 												{hotel ? (
 													<span
 														aria-hidden="true"
-														className="bg-wine text-on-wine hidden rounded-full px-1.5 py-0.5 text-[0.625rem] leading-none sm:inline group-data-[selected]:bg-gold group-data-[selected]:text-on-gold"
+														className="bg-wine text-on-wine hidden rounded-full whitespace-nowrap px-1.5 py-0.5 text-[0.625rem] leading-none sm:inline group-data-[selected]:bg-gold group-data-[selected]:text-on-gold"
 													>
 														{s.hotelShort}
 													</span>

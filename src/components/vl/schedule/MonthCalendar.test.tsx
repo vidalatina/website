@@ -32,6 +32,31 @@ describe("MonthCalendar", () => {
 		}
 	}
 
+	test("two-digit day numbers stay on one line inside the card", async () => {
+		// The card sets overflow-wrap: anywhere for editors' words; a day number must not break under it.
+		await page.viewport(1280, 900);
+		const screen = await render(
+			<Frame>
+				<MonthCalendar texts={copy.shared.nights} nights={novemberNights} year={2026} month={11} lang="ja" venues={venues} today={TODAY} />
+			</Frame>,
+		);
+		await expect.element(screen.getByRole("gridcell", { name: /30/ })).toBeVisible();
+		const sizes = new Set<string>();
+		for (const cell of document.querySelectorAll('[role="gridcell"]')) {
+			const box = [...cell.querySelectorAll("span")].findLast((el) => /^\d+$/.test(el.textContent ?? ""));
+			expect(box, cell.getAttribute("aria-label") ?? "").toBeTruthy();
+			const range = document.createRange();
+			range.selectNodeContents(box!);
+			const lines = [...range.getClientRects()];
+			expect(new Set(lines.map((r) => Math.round(r.top))).size, `day ${box!.textContent} on one line`).toBe(1);
+			// The digits fit their circle (the gold mark of today), and every circle is the same size.
+			const { width, height } = box!.getBoundingClientRect();
+			expect(lines[0]!.width, `day ${box!.textContent} fits`).toBeLessThanOrEqual(width);
+			sizes.add(`${width}x${height}`);
+		}
+		expect([...sizes]).toHaveLength(1);
+	});
+
 	test("today is marked and selected, and its detail shows", async () => {
 		const screen = await render(
 			<MonthCalendar texts={copy.shared.nights} nights={novemberNights} year={2026} month={11} lang="en" venues={venues} today={TODAY} />,
