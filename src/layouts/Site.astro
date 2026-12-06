@@ -272,6 +272,23 @@ const pendingJson = editing ? JSON.stringify(getPendingEntries(lang)).replace(/<
 							outline: 3px solid rgba(59, 130, 246, 0.85);
 							outline-offset: -3px;
 						}
+						/* A picture marked through the element around it is ringed on its own rounded frame, not on that
+						   element (edit-mode.js sets the two attributes on hover). */
+						html body:has(#emdash-toolbar[data-edit-mode="true"]) [data-vl-ringed]:hover {
+							box-shadow: none;
+						}
+						[data-vl-ring] {
+							position: relative;
+						}
+						[data-vl-ring]::after {
+							content: "";
+							position: absolute;
+							inset: 0;
+							z-index: 1;
+							border-radius: inherit;
+							box-shadow: inset 0 0 0 3px rgba(59, 130, 246, 0.85);
+							pointer-events: none;
+						}
 						/* An emptied text, in edit mode only: a faint placeholder that goes once something is typed. */
 						[data-vl-empty]:empty::before {
 							content: attr(data-vl-empty);

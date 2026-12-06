@@ -22,11 +22,13 @@ beforeAll(() => {
 			<img id="photo" src="/photos/floor.jpg" alt="Welcome" />
 			<img id="other" src="/photos/elsewhere.jpg" alt="" />
 			<div style="width: 100px; height: 80px; overflow: hidden; border-radius: 16px"><img id="framed" src="/photos/floor.jpg" alt="" style="display: block; width: 100%; height: 100%" /></div>
-			<div style="width: 100px; height: 80px; overflow: hidden; border-radius: 16px"><img id="smaller" src="/photos/floor.jpg" alt="" style="display: block; width: 50%; height: 50%" /></div>
+			<div style="width: 100px; height: 80px; overflow: hidden; border-radius: 16px"><img id="smaller" src="/photos/floor.jpg" alt="" style="display: block; width: 50%; height: 50%; margin: 10px" /></div>
+			<article style="display: flex; width: 200px; height: 80px; overflow: hidden; border-radius: 8px"><div style="position: relative; width: 70px"><img id="side" src="/photos/floor.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%" /></div><p>Text</p></article>
+			<div id="calendar" data-vl-edit="month_calendars:2026-12:image"><div style="width: 80px; margin: auto"><button id="calendar-frame" style="display: block; overflow: hidden; border-radius: 10px"><img src="/calendars/dec.jpg" alt="" style="display: block; width: 80px; height: 100px" /></button></div></div>
 			<a id="link" href="/en/about">About us</a>
 			<a id="anchor" href="${location.pathname}#faq">Questions</a>
 		</main>
-		<script type="application/json" id="vl-entries">${JSON.stringify({ prices: { "one-class": "price-1" } })}</script>
+		<script type="application/json" id="vl-entries">${JSON.stringify({ prices: { "one-class": "price-1" }, month_calendars: { "2026-12": "calendar-1" } })}</script>
 		<script type="application/json" id="vl-photos">${JSON.stringify({ "/photos/floor.jpg": "photo-1" })}</script>
 		<script type="application/json" id="vl-pending">${JSON.stringify([
 			{ collection: "page_home", id: "home-en" },
@@ -60,7 +62,7 @@ describe("edit mode marks the page", () => {
 		expect(refOf("unknown")).toBeNull();
 	});
 
-	test("a photo that fills a rounded frame is ringed with the frame's corners; one that does not, square", () => {
+	test("a photo is ringed with the rounding of the frame corners it shares; one inside the frame, square", () => {
 		const hover = (id: string) => {
 			const img = document.getElementById(id) as HTMLImageElement;
 			img.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
@@ -68,6 +70,21 @@ describe("edit mode marks the page", () => {
 		};
 		expect(hover("framed")).toBe("16px");
 		expect(hover("smaller")).toBe("0px");
+		// A photo on one side of a rounded card: rounded where it meets the card's corners, square beside the text.
+		hover("side");
+		const side = getComputedStyle(document.getElementById("side") as HTMLElement);
+		expect([side.borderTopLeftRadius, side.borderTopRightRadius, side.borderBottomRightRadius, side.borderBottomLeftRadius]).toEqual(["8px", "0px", "0px", "8px"]);
+	});
+
+	test("a picture marked through the element around it is ringed on its own rounded frame while hovered", () => {
+		const holder = document.getElementById("calendar") as HTMLElement;
+		const frame = document.getElementById("calendar-frame") as HTMLElement;
+		frame.querySelector("img")?.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+		expect(holder.hasAttribute("data-vl-ringed")).toBe(true);
+		expect(frame.hasAttribute("data-vl-ring")).toBe(true);
+		frame.dispatchEvent(new MouseEvent("mouseout", { bubbles: true, relatedTarget: document.body }));
+		expect(holder.hasAttribute("data-vl-ringed")).toBe(false);
+		expect(frame.hasAttribute("data-vl-ring")).toBe(false);
 	});
 
 	test("a photo is found by its address", () => {

@@ -11,7 +11,8 @@ export interface NewsItem {
 	/** ISO date of the post, in Osaka time: the date set on it, or else the day it was published. */
 	date?: string;
 	category?: NewsCategory;
-	cover?: { src: string; width: number; height: number; alt: string };
+	/** `edit`: in edit mode, EmDash's attribute that opens the post's cover to replace it. */
+	cover?: { src: string; width: number; height: number; alt: string; edit?: Record<string, string> };
 	/** The language the post is written in, when it is not the page's. */
 	lang: Lang;
 	/** When the post last changed, as an ISO date and time. */
@@ -38,6 +39,8 @@ interface NewsRecord {
 	updatedAt?: Date | string | null;
 	date?: Date | string | null;
 	category?: string | null;
+	/** In edit mode: EmDash's attribute for the cover field (not a stored field). */
+	coverEdit?: Record<string, string>;
 }
 
 const day = (value: Date | string | null | undefined) =>
@@ -53,6 +56,9 @@ export function coverOf(record: Pick<NewsRecord, "cover" | "title">) {
 	return { src, width, height, alt: record.cover.alt || record.title };
 }
 
+const withEdit = <T extends object>(cover: T | undefined, edit: Record<string, string> | undefined) =>
+	cover && edit ? { ...cover, edit } : cover;
+
 /**
  * The published posts, newest first. A post written in one language only shows on both sites,
  * as events do; one with a translation shows in the page's language.
@@ -64,7 +70,15 @@ export async function loadNews(lang: Lang, limit = 50): Promise<NewsItem[]> {
 				getEmDashCollection("news" as never, { locale, status: "published", orderBy: { published_at: "desc" }, limit }),
 			),
 		);
-		const records = lists.flatMap((list) => list.entries.map((entry) => entry.data as unknown as NewsRecord));
+		// In edit mode an entry also carries EmDash's attributes per field; the cover's is kept, as a plain object
+		// (it goes to a component in the browser), so a click on the picture replaces this post's cover.
+		const records = lists.flatMap((list) =>
+			list.entries.map((entry) => {
+				const data = entry.data as unknown as NewsRecord;
+				const coverEdit = (entry as { edit?: Record<string, Record<string, string> | undefined> }).edit?.cover;
+				return coverEdit ? { ...data, coverEdit: { ...coverEdit } } : data;
+			}),
+		);
 		const groups = new Map<string, Partial<Record<Lang, NewsRecord>>>();
 		for (const record of records) {
 			if (!record.slug || (record.locale !== "ja" && record.locale !== "en")) continue;
@@ -81,7 +95,7 @@ export async function loadNews(lang: Lang, limit = 50): Promise<NewsItem[]> {
 						summary: record.summary?.trim() ?? "",
 						date: dateOf(record),
 						category: categoryOf(record.category),
-						cover: coverOf(record),
+						cover: withEdit(coverOf(record), record.coverEdit),
 						lang: record.locale as Lang,
 						updated: record.updatedAt ? new Date(record.updatedAt).toISOString() : undefined,
 						addresses: Object.fromEntries(

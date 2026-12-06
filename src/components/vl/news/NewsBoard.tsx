@@ -17,7 +17,8 @@ export interface BoardPost {
 	summary: string;
 	/** ISO date of publication. */
 	date?: string;
-	cover?: { src: string; width: number; height: number; alt: string };
+	/** `edit`: in edit mode, the attribute that opens the post's cover to replace it. */
+	cover?: { src: string; width: number; height: number; alt: string; edit?: Record<string, string> };
 	/** The language the post is written in. */
 	lang: Lang;
 	category?: string;
@@ -298,6 +299,7 @@ function PostCard({
 						height={post.cover.height}
 						alt={post.cover.alt}
 						loading="lazy"
+						{...post.cover.edit}
 						className="absolute inset-0 size-full object-contain"
 					/>
 					{category ? (
