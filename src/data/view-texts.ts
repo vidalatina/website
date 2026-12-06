@@ -17,13 +17,16 @@ export const viewTexts = {
 			ctaPrimary: "スケジュールを見る",
 			ctaSecondary: "アクセス",
 			aboutTitle: "VIDA LATINA について",
-			statementTitle: "",
-			statementBody: "",
-			visionTitle: "",
-			visionBody: "",
-			goalsTitle: "",
-			goalsBody: "",
-			signOff: "",
+			statementTitle: "私たちの理念",
+			statementBody:
+				"Vida Latinaは、2人のダンサーが20年以上かけて築いてきた、大阪にあるラテンバー&ダンススクールです。私たちは、分かりやすくシンプルでついていきやすい指導を心がけ、どなたにも誠実に向き合います。すべてのお客様に、私たちが誇れる水準のおもてなしを届けられるように常に心がけています。",
+			visionTitle: "私たちのビジョン",
+			visionBody:
+				"「大阪でラテンダンスといえば」と信頼される場所であること。初心者が温かく迎え入れられ、ダンサーが一歩ずつ成長していくことを実感できる。そんな場所を目指します。",
+			goalsTitle: "私たちの目標",
+			goalsBody:
+				"すべての生徒が、自分の可能性を最大限に発揮できるよう教えること。\nレッスン、パーティー、バー、会場貸出のすべてで、同じ水準を守ること。お客様がいつ来ても「Vida Latinaらしさ」を感じられるように。\n着実に成長すること。生徒が増え、共に楽しい時間を過ごす仲間が増え、最高の時間を過ごすこと。",
+			signOff: "— Lenny & Mio",
 		},
 		en: {
 			seoTitle: "About Vida Latina — Latin dance studio and bar in Osaka",
