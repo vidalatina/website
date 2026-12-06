@@ -8,7 +8,7 @@ import type { EventLeaf, OfferLeaf, Organization, PerformingGroupLeaf, PersonLea
 import { tiers } from "@/data/prices";
 import { type RegularNight, startingRegularNights } from "@/data/schedule";
 import { site, venues } from "@/data/site";
-import type { Lang, Photo, VLEvent } from "@/data/types";
+import type { Lang, Photo, Slot, VLEvent } from "@/data/types";
 import { addDays, href, t } from "@/lib/format";
 
 /** The address of `site.address`, in the parts search engines ask for. Change both when the studio moves. */
@@ -151,22 +151,35 @@ export type GoogleEvent = Given<
 };
 
 /**
+ * When an event starts and ends, from its date and its time rows, read as `timesOf` reads them. An event with no
+ * time, or whose first time is 24:00 or later, is given no time of day, only its date. It never ends before one of
+ * its rows starts.
+ */
+export function eventDates(date: string, slots: Slot[]) {
+	const { starts, ends } = timesOf(slots);
+	const timed = Math.min(...starts) < 24 * 60;
+	const start = timed ? Math.min(...starts) : undefined;
+	const latest = timed ? Math.max(...starts) : 0;
+	const end = timed && ends.length ? Math.max(...ends) : undefined;
+	const two = (n: number) => String(n).padStart(2, "0");
+	const at = (minutes?: number) =>
+		minutes === undefined ? date : `${addDays(date, Math.floor(minutes / 1440))}T${two(Math.floor((minutes % 1440) / 60))}:${two(minutes % 60)}:00+09:00`;
+	return {
+		startDate: at(start),
+		// The latest end, unless a row starts after it (20:00–21:00, then 25:00): then, as without an end time, the day
+		// its latest row starts (whatever the rows' order), with no hour. It ends that day, it is not known when.
+		endDate: end !== undefined && end >= latest ? at(end) : addDays(date, Math.floor(latest / 1440)),
+	};
+}
+
+/**
  * One event, with its date, place, prices and who puts it on. Google's event results ask for an end, a
  * performer, the organiser's site and when tickets went on sale (`validFrom`: the day the event was published).
  */
 export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Photo): GoogleEvent {
 	const page = `${origin}${href(`/events/${event.slug}`, lang)}`;
 	const venue = venues[event.venue];
-	// An event with no time, or whose first time is 24:00 or later, is given no time of day, only its date.
-	const { starts, ends } = timesOf(event.slots);
-	const timed = Math.min(...starts) < 24 * 60;
-	const start = timed ? Math.min(...starts) : undefined;
-	const end = timed && ends.length ? Math.max(...ends) : undefined;
-	const two = (n: number) => String(n).padStart(2, "0");
-	const at = (minutes?: number) =>
-		minutes === undefined
-			? event.date
-			: `${addDays(event.date, Math.floor(minutes / 1440))}T${two(Math.floor((minutes % 1440) / 60))}:${two(minutes % 60)}:00+09:00`;
+	const { startDate, endDate } = eventDates(event.date, event.slots);
 	// The studio is named in full as well as pointed at, so a reader that does not follow `@id` still finds its name and site.
 	const studio: GoogleOrganizer = { "@id": businessId(origin), "@type": "EntertainmentBusiness", name: site.name, url: `${origin}${href("/", lang)}` };
 	const organizer: GoogleOrganizer = event.organizer
@@ -185,10 +198,8 @@ export function eventData(event: VLEvent, lang: Lang, origin: string, photo?: Ph
 		name: t(event.title, lang),
 		description: t(event.summary, lang),
 		url: page,
-		startDate: at(start),
-		// Without an end time, the day its latest time row starts (whatever the rows' order), with no hour: it ends that day,
-		// it is not known when.
-		endDate: end !== undefined ? at(end) : addDays(event.date, Math.floor((timed ? Math.max(...starts) : 0) / 1440)),
+		startDate,
+		endDate,
 		eventStatus: "https://schema.org/EventScheduled",
 		eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
 		image: photo ? new URL(photo.src, origin).href : undefined,

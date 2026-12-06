@@ -42,7 +42,7 @@
  * merged "A or B" hour. D2: the rows do not depend on the order of `regular`; two nights ticked on one week are
  * decided by weeks, then title, then slug, in the calendar too. D4: an every-week class next to a class on some weeks at the same
  * place gets its own line, "Salsa (other weeks)" / "Salsa（その他の週）"; a night at another place (a hotel) does not
- * give it one. D5: in edit mode each timetable opens its own night's entry, not the row's first night (melkir, 2026-12-06). D3 normalizes ticked weeks where the dashboard is read (sync.ts toRegularNights); here weeks come as
+ * give it one. D5: in edit mode each week line opens its own night's entry, and a timetable's hours the first of its nights with an entry, never another night's. D3 normalizes ticked weeks where the dashboard is read (sync.ts toRegularNights); here weeks come as
  * clicked. A broken law shows as a card that disagrees with the calendar a visitor sees beside it.
  *
  * The model reads the plan and the calendar only: the week map comes from createSchedule's getNight on a date of each
@@ -171,8 +171,10 @@ const timetableKey = (night: RegularNight) => unique(night.slots.map(pair)).sort
 // The model: the week map from the calendar, then each row.
 
 type Hour = { start: string; end?: string; label: L10n };
-type Table = { lines: L10n[]; hours: Hour[]; edit?: string };
-type Row = { id: string; day: L10n; venue: string; styles: string[]; tiers: unknown; hours?: Hour[]; lines?: L10n[]; timetables?: Table[]; edit?: string; [k: string]: unknown };
+/** A week line, and the dashboard entry ("collection:slug") of the night it names (D5). */
+type Line = L10n & { entry?: string };
+type Table = { lines: Line[]; hours: Hour[]; edit?: string };
+type Row = { id: string; day: L10n; venue: string; styles: string[]; tiers: unknown; hours?: Hour[]; lines?: Line[]; timetables?: Table[]; edit?: string; [k: string]: unknown };
 
 type Facts = {
 	id: string;
@@ -250,12 +252,14 @@ function rowFacts(code: (typeof groupPrices)[number], regular: RegularNight[], m
 	if (facts.unsettled.length) return facts;
 
 	const away = venue !== "studio";
-	const line = (s: { index: number; weeks: number[] }) => {
+	// D5: in edit mode each line opens its own night, when that night has a dashboard entry.
+	const line = (s: { index: number; weeks: number[] }): Line[] => {
 		const night = regular[s.index]!;
+		const own = night.slug ? { entry: `regular_nights:${night.slug}` } : {};
 		if (s.weeks.length === 5) return [];
 		// D4: an every-week night says "other weeks" only beside another night of this row; beside a night elsewhere, nothing.
-		if (everyWeek(night)) return shown.length > 1 ? [lineText(classNames(night), "other")] : [];
-		return [lineText(classNames(night), s.weeks)];
+		if (everyWeek(night)) return shown.length > 1 ? [{ ...lineText(classNames(night), "other"), ...own }] : [];
+		return [{ ...lineText(classNames(night), s.weeks), ...own }];
 	};
 	const tables: { key: string; members: typeof shown }[] = [];
 	for (const s of shown) {
@@ -539,7 +543,7 @@ const C = {
 	differentEnds: (b: History) =>
 		at(b, [N(4, 1, [S(0, 1, SALSA), S(1, 2, PARTY, "party")], { title: 0, styles: ["salsa"], slug: 0 }), N(4, 2, [S(0, 3, BACHATA), S(3, 2, PARTY, "party")], { title: 1, styles: ["bachata"], slug: 1 })]),
 	sameHours: (b: History) =>
-		at(b, [N(4, 1, [S(0, 1, SALSA), S(1, 2, PARTY, "party")], { prices: 2, styles: ["salsa"] }), N(4, 2, [S(0, 1, BACHATA), S(1, 2, PARTY, "party")], { prices: 2, styles: ["bachata"] })]),
+		at(b, [N(4, 1, [S(0, 1, SALSA), S(1, 2, PARTY, "party")], { prices: 2, styles: ["salsa"], slug: 0 }), N(4, 2, [S(0, 1, BACHATA), S(1, 2, PARTY, "party")], { prices: 2, styles: ["bachata"], slug: 1 })]),
 	clickOrder: (b: History) =>
 		at(b, [N(3, 2, [S(0, 1, BACHATA), S(1, 2, PARTY, "party")], { slug: 1 }), N(3, 1, [S(0, 1, SALSA), S(1, 2, PARTY, "party")], { slug: 0 })], { half: [5, 1, 3], backwards: true }),
 	duplicates: (b: History) => at(b, [N(4, 3, [S(0, 1, SALSA)], { weeks: [3, 1, 1] }), N(4, 3, [S(0, 1, BACHATA)], { weeks: [4, 2, 4] })]),
@@ -1246,7 +1250,7 @@ oracleProperty({
 	id: "schedule-rows/whole-row",
 	law: {
 		statement:
-			"For every weekly schedule, each row is the code's row with, from its shown nights in the order of their first week: a hotel's heading (S5); its hours, or one timetable per set of hours (D1, S2, S3); its lines (S4, S6, D4; none on a hotel row with one timetable); the union of their styles; their price group's tiers when they share one; and the edit link of the first with a slug, each timetable the edit link of its own first night with a slug (D5). A night never shown adds nothing (S9). A row with no night, or none shown, is the code's (S7, S9).",
+			"For every weekly schedule, each row is the code's row with, from its shown nights in the order of their first week: a hotel's heading (S5); its hours, or one timetable per set of hours (D1, S2, S3); its lines (S4, S6, D4; none on a hotel row with one timetable); the union of their styles; their price group's tiers when they share one; and the edit link of the first with a slug, each timetable the edit link of its own first night with a slug, and each line the edit link of the night it names, when that night has a slug (D5). A night never shown adds nothing (S9). A row with no night, or none shown, is the code's (S7, S9).",
 		authority: `${DECISION}: S2-S9, D1, D2, D4, D5; schedule.ts:352-357 and :395 ("a click on its hours opens the first of them"); prices.ts:79-86.`,
 		limits: "Rows holding one instant written two ways, or a hotel row whose nights fall on several weekdays, are not judged here. Hours at the same minutes may come in either order.",
 	},
@@ -1277,6 +1281,12 @@ oracleProperty({
 	calibrations: [
 		{ name: "styles of a hidden night", law: "whole row", history: { constructed: "same hours" }, corrupt: onRow("thursday", (r) => ({ ...r, styles: [...r.styles, "zouk"] })) },
 		{ name: "the second night's edit link", law: "whole row", history: { constructed: "different hours" }, corrupt: onRow("thursday", (r) => ({ ...r, edit: "regular_nights:night-1" })) },
+		{
+			name: "the second line opens the first night",
+			law: "whole row",
+			history: { constructed: "same hours" },
+			corrupt: onRow("thursday", (r) => ({ ...r, lines: r.lines?.map((l, i, all) => (i === 1 ? { ...l, entry: all[0]?.entry } : l)) })),
+		},
 		{
 			name: "the second timetable opens the first night",
 			law: "whole row",

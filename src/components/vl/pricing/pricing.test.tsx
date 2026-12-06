@@ -120,15 +120,19 @@ describe("GroupPrices", () => {
 		edit: "regular_nights:thu-salsa",
 		timetables: [
 			{
-				lines: [{ ja: "サルサ（第1・第3週）", en: "Salsa (1st and 3rd weeks)" }],
+				// Two nights at the same hours share a timetable; each line names its own night.
+				lines: [
+					{ ja: "サルサ（第1・第3週）", en: "Salsa (1st and 3rd weeks)", entry: "regular_nights:thu-salsa" },
+					{ ja: "ズーク（第5週）", en: "Zouk (5th week)", entry: "regular_nights:thu-zouk" },
+				],
 				slots: [
-					{ time: "19:30–20:30", label: { ja: "サルサ", en: "Salsa" } },
+					{ time: "19:30–20:30", label: { ja: "サルサまたはズーク", en: "Salsa or Zouk" } },
 					{ time: "20:30–23:00", label: { ja: "パーティー", en: "Party" } },
 				],
 				edit: "regular_nights:thu-salsa",
 			},
 			{
-				lines: [{ ja: "バチャータ（第2・第4週）", en: "Bachata (2nd and 4th weeks)" }],
+				lines: [{ ja: "バチャータ（第2・第4週）", en: "Bachata (2nd and 4th weeks)", entry: "regular_nights:thu-bachata" }],
 				slots: [
 					{ time: "20:00–21:00", label: { ja: "バチャータ", en: "Bachata" } },
 					{ time: "21:00–24:00", label: { ja: "パーティー", en: "Party" } },
@@ -138,28 +142,35 @@ describe("GroupPrices", () => {
 		],
 	};
 
-	test("nights at different hours show their weeks then their hours, each opening its own night in edit mode", async () => {
+	test("nights at different hours show their weeks then their hours, each line and hour opening its own night in edit mode", async () => {
 		await page.viewport(390, 844);
 		const screen = await render(<GroupPrices lang="en" rows={[alternating]} note={groupNote} />);
 		const salsa = screen.getByText("Salsa (1st and 3rd weeks)");
+		const zouk = screen.getByText("Zouk (5th week)");
 		const bachata = screen.getByText("Bachata (2nd and 4th weeks)");
 		await expect.element(salsa).toBeVisible();
 		await expect.element(bachata).toBeVisible();
-		// Weeks, then hours, for each night in turn.
-		const order = [salsa, screen.getByText("19:30–20:30"), bachata, screen.getByText("20:00–21:00")].map((l) => l.element());
+		// Weeks, then hours, for each timetable in turn.
+		const order = [salsa, zouk, screen.getByText("19:30–20:30"), bachata, screen.getByText("20:00–21:00")].map((l) => l.element());
 		for (let i = 1; i < order.length; i++) {
 			expect(order[i - 1]?.compareDocumentPosition(order[i] as Node) ?? 0).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
 		}
-		expect(salsa.element().closest("[data-vl-edit]")?.getAttribute("data-vl-edit")).toBe("regular_nights:thu-salsa:weeks");
-		expect(bachata.element().closest("[data-vl-edit]")?.getAttribute("data-vl-edit")).toBe("regular_nights:thu-bachata:weeks");
-		expect(screen.getByText("20:00–21:00").element().closest("[data-vl-edit]")?.getAttribute("data-vl-edit")).toBe(
-			"regular_nights:thu-bachata:slots",
-		);
+		const target = (text: string) => screen.getByText(text).element().closest("[data-vl-edit]")?.getAttribute("data-vl-edit");
+		// Each line opens the night it names, even beside another night's line; the hours open their timetable's night.
+		expect(target("Salsa (1st and 3rd weeks)")).toBe("regular_nights:thu-salsa:weeks");
+		expect(target("Zouk (5th week)")).toBe("regular_nights:thu-zouk:weeks");
+		expect(target("19:30–20:30")).toBe("regular_nights:thu-salsa:slots");
+		expect(target("Bachata (2nd and 4th weeks)")).toBe("regular_nights:thu-bachata:weeks");
+		expect(target("20:00–21:00")).toBe("regular_nights:thu-bachata:slots");
 		// Nothing runs past the card at phone width.
 		const card = salsa.element().closest("article") ?? salsa.element().parentElement?.parentElement;
-		expect((card as HTMLElement).scrollWidth).toBeLessThanOrEqual((card as HTMLElement).clientWidth);		// A timetable whose night has no dashboard entry opens nothing, not another night's entry.
+		expect((card as HTMLElement).scrollWidth).toBeLessThanOrEqual((card as HTMLElement).clientWidth);
 		await screen.unmount();
-		const unnamed: GroupPriceGroup = { ...alternating, timetables: alternating.timetables?.map((t, i) => (i === 1 ? { ...t, edit: undefined } : t)) };
+		// A night without a dashboard entry opens nothing, not another night's entry.
+		const unnamed: GroupPriceGroup = {
+			...alternating,
+			timetables: alternating.timetables?.map((t, i) => (i === 1 ? { ...t, edit: undefined, lines: t.lines.map(({ entry: _, ...line }) => line) } : t)),
+		};
 		const second = await render(<GroupPrices lang="en" rows={[unnamed]} note={groupNote} />);
 		expect(second.getByText("Bachata (2nd and 4th weeks)").element().closest("[data-vl-edit]")).toBeNull();
 		expect(second.getByText("20:00–21:00").element().closest("[data-vl-edit]")).toBeNull();

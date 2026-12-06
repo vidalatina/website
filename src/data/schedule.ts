@@ -420,7 +420,8 @@ export function scheduleRows(rows: GroupPriceRow[], regular: RegularNight[]): Gr
 			const every = [0, 5].includes(ticked(night).length);
 			if (every && nights.length === 1) return [];
 			const words = weeksOf(every ? [] : weeks);
-			return [{ ja: `${named("ja").join(" ＋ ")}（${words.ja}）`, en: `${named("en").join(" + ")} (${words.en})` }];
+			// In edit mode a line opens the night it names.
+			return [{ ja: `${named("ja").join(" ＋ ")}（${words.ja}）`, en: `${named("en").join(" + ")} (${words.en})`, ...(night.slug ? { entry: `regular_nights:${night.slug}` } : {}) }];
 		};
 		const byHours = new Map<string, RegularNight[]>();
 		for (const night of nights) {

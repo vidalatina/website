@@ -29,7 +29,8 @@
  * its span, by the night's day above (hours span); which weeks of the month a night runs on changes nothing
  * (weeks of the month), and nor do nights away from the studio, added, changed or removed (nights away); no
  * schedule of 00:00–29:59 times with known price groups throws (no throw); and the price range is
- * `¥min-¥max` over the tiers of the studio nights' price groups, undefined when they have none (price range).
+ * `¥min-¥max` over the tiers of the studio nights' price groups, undefined when they have none (price range);
+ * decision by melkir (GitHub melkir), 2026-12-06: every studio night's group counts, with hours or not.
  * Decision by melkir (GitHub melkir), 2026-12-06: a night whose first start is 24:00 or later belongs to the
  * next weekday, neither dropped nor kept on its own; an end equal to its night's first start is the same day,
  * so `[20:00–20:00, 21:00–23:00]` closes at 23:00, not after 24 hours. Decision by melkir (GitHub melkir),
@@ -51,8 +52,7 @@
  *
  * Limits, each held open as an allowed set or a free choice rather than decided: a full day 00:00–24:00
  * closes "00:00" or "23:59"; when two studio nights share a weekday, an end is read against its night's
- * first start or the weekday's opening; the price range counts every studio night or only those on a weekday
- * with hours; line order and the order of days in a line are free. Text that is not a time comes from a fixed
+ * first start or the weekday's opening; line order and the order of days in a line are free. Text that is not a time comes from a fixed
  * list ("9:00", "", "30:00", "ab:cd", "24:60", "7:5", a trailing space, full-width digits), not every string;
  * weekdays outside 0–6 and price groups other than the five are not generated: editors cannot save them.
  */
@@ -144,8 +144,8 @@ const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Frida
 type Day = { kind: "closed" } | { kind: "open"; hours: string[] };
 interface Expected {
 	days: Day[];
-	/** Every price range an allowed reading gives. */
-	price: (string | undefined)[];
+	/** The price range every studio night's group gives. */
+	price: string | undefined;
 }
 
 const atStudio = (s: Schedule) => s.nights.filter((night) => night.venue === "studio" && night.rows.length > 0);
@@ -190,14 +190,14 @@ function model(raw: Schedule): Expected {
 	const s = readable(raw);
 	const studio = atStudio(s);
 	const days = dayNames.map((_, weekday) => dayOf(studio.filter((night) => weekdayOf(night) === weekday)));
-	// Price range: every studio night's group, or only those of studio nights on a weekday with hours.
-	const range = (nights: Night[]) => {
-		const amounts = nights.flatMap((night) => (night.prices ? s.amounts[night.prices] : []));
-		return amounts.length ? `¥${Math.min(...amounts)}-¥${Math.max(...amounts)}` : undefined;
-	};
-	const everyStudio = s.nights.filter((night) => night.venue === "studio");
-	const withHours = everyStudio.filter((night) => night.rows.length > 0 && days[weekdayOf(night)]?.kind !== "closed");
-	return { days, price: [...new Set([range(everyStudio), range(withHours)])] };
+	// Price range: every studio night's group, whether or not its weekday has hours.
+	return { days, price: priceOf(s, s.nights.filter((night) => night.venue === "studio")) };
+}
+
+/** "¥min-¥max" over the tiers of the nights' price groups, undefined when they have none. */
+function priceOf(s: Schedule, nights: Night[]) {
+	const amounts = nights.flatMap((night) => (night.prices ? s.amounts[night.prices] : []));
+	return amounts.length ? `¥${Math.min(...amounts)}-¥${Math.max(...amounts)}` : undefined;
 }
 
 /* Reach: the edges, as predicates over the schedule */
@@ -250,7 +250,10 @@ const reach: Record<string, (s: Schedule, e: Expected, raw: Schedule) => boolean
 	"priced studio night with hours": (s) => atStudio(s).some((night) => night.prices !== undefined && night.rows.some((r) => r.end !== undefined)),
 	"no priced studio night": (s) => !s.nights.some((night) => night.venue === "studio" && night.prices !== undefined),
 	"free tier": (s) => s.nights.some((night) => night.venue === "studio" && night.prices !== undefined && s.amounts[night.prices].includes(0)),
-	"priced night without hours": (_, e) => e.price.length > 1,
+	"priced night without hours": (s, e) => {
+		const withHours = s.nights.filter((night) => night.venue === "studio" && night.rows.length > 0 && e.days[weekdayOf(night)]?.kind !== "closed");
+		return priceOf(s, withHours) !== e.price;
+	},
 	"other weeks": (s) => atStudio(s).some((night) => night.weeks.join() !== night.weeksAlt.join()),
 	"nights away added": (s) => s.elsewhere.length > 0,
 };
@@ -490,8 +493,7 @@ function checkNoThrow(_: Schedule, trace: ReadonlyArray<Observation>): Verdict {
 /** Price range: the text is one the allowed readings give. */
 function checkPrice(_: Schedule, trace: ReadonlyArray<Observation>, e: Expected): Verdict {
 	const run = seen(trace, "price");
-	const owed = run && run.error === undefined && e.price.includes(run.value as string | undefined) ? run : { value: e.price.length > 1 ? e.price : e.price[0] };
-	return differs("price", laws.price, run, owed, "the price range is not the studio nights' range") ?? pass;
+	return differs("price", laws.price, run, { value: e.price }, "the price range is not the studio nights' range") ?? pass;
 }
 
 /* Calibrations: one wrong answer per law, on the history it corrupts */
@@ -509,17 +511,19 @@ const lawText: Record<keyof typeof laws, string> = {
 	weeks: "For every weekly schedule, changing which weeks of the month a night runs on changes neither the lines nor the price range.",
 	away: "For every weekly schedule, adding, changing or removing nights away from the studio changes neither the lines nor the price range.",
 	noThrow: "For every weekly schedule whose times are 00:00–29:59, two-digit, or text that is not a time, and whose price groups are known, openingHours and priceRange return.",
-	price: "For every weekly schedule, priceRange is \"¥min-¥max\" over the amounts of the tiers of the studio nights' price groups, and undefined when there are none.",
+	price: "For every weekly schedule, priceRange is \"¥min-¥max\" over the amounts of the tiers of every studio night's price group, whether or not its weekday has hours, and undefined when there are none.",
 };
 const authority =
-	"Decision by melkir (GitHub melkir), 2026-12-05: the comments of openingHours and priceRange in src/lib/structured-data.ts, spanOf's next-day rule, and src/lib/structured-data.test.ts (opening hours). Decision by melkir (GitHub melkir), 2026-12-06: a night whose first start is 24:00 or later belongs to the next weekday, and an end equal to its night's first start is the same day. Decision by melkir (GitHub melkir), 2026-12-06: a night is read from its rows whose start is a time, as toSlots drops an unreadable row and keeps the rest.";
+	"Decision by melkir (GitHub melkir), 2026-12-05: the comments of openingHours and priceRange in src/lib/structured-data.ts, spanOf's next-day rule, and src/lib/structured-data.test.ts (opening hours). Decision by melkir (GitHub melkir), 2026-12-06: a night whose first start is 24:00 or later belongs to the next weekday, and an end equal to its night's first start is the same day. Decision by melkir (GitHub melkir), 2026-12-06: a night is read from its rows whose start is a time, as toSlots drops an unreadable row and keeps the rest. Decision by melkir (GitHub melkir), 2026-12-06: the price range counts every studio night's price group, with hours or not (structured-data.test.ts, the price range).";
 const sharedLimits =
-	"Undecided, held as allowed sets: a full day 00:00–24:00 closes 00:00 or 23:59; with two studio nights on a weekday an end is read against its night's first start or the weekday's opening; the price range counts every studio night or only those on a weekday with hours; line order, day order in a line, and the order of the input list are free. Text that is not a time is drawn from a fixed list (one-digit hours, empty, 30:00, letters, 24:60, 7:5, a trailing space, full-width digits), not from every string. Not generated: weekdays outside 0–6, unknown price groups, added or removed tier rows.";
+	"Undecided, held as allowed sets: a full day 00:00–24:00 closes 00:00 or 23:59; with two studio nights on a weekday an end is read against its night's first start or the weekday's opening; line order, day order in a line, and the order of the input list are free. Text that is not a time is drawn from a fixed list (one-digit hours, empty, 30:00, letters, 24:60, 7:5, a trailing space, full-width digits), not from every string. Not generated: weekdays outside 0–6, unknown price groups, added or removed tier rows.";
 
 interface LawSetup {
 	check: (s: Schedule, trace: ReadonlyArray<Observation>, e: Expected) => Verdict;
 	states: State[];
 	calibration: { name: string; history: string; corrupt: (trace: ReadonlyArray<Observation>) => ReadonlyArray<Observation> };
+	/** Further wrong answers, beside the first. */
+	more?: { name: string; history: string; corrupt: (trace: ReadonlyArray<Observation>) => ReadonlyArray<Observation> }[];
 }
 const setups: Record<keyof typeof laws, LawSetup> = {
 	lines: {
@@ -613,6 +617,13 @@ const setups: Record<keyof typeof laws, LawSetup> = {
 			history: "Tuesday priced two classes",
 			corrupt: (trace) => replace(trace, "price", () => ({ value: undefined })),
 		},
+		more: [
+			{
+				name: "the priced night without an end left out",
+				history: "Wednesday priced without an end",
+				corrupt: (trace) => replace(trace, "price", () => ({ value: "¥1500-¥1500" })),
+			},
+		],
 	},
 };
 
@@ -636,6 +647,6 @@ for (const [key, setup] of Object.entries(setups) as [keyof typeof laws, LawSetu
 		reached: (s, _, e) => (Object.keys(reach) as State[]).filter((state) => reach[state](readable(s), e, s)),
 		driver,
 		check: setup.check,
-		calibrations: [{ name: setup.calibration.name, law: laws[key], history: { constructed: setup.calibration.history }, corrupt: (trace) => setup.calibration.corrupt(trace) }],
+		calibrations: [setup.calibration, ...(setup.more ?? [])].map((c) => ({ name: c.name, law: laws[key], history: { constructed: c.history }, corrupt: (trace: ReadonlyArray<Observation>) => c.corrupt(trace) })),
 	});
 }

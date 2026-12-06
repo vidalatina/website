@@ -26,9 +26,9 @@ export interface GroupPriceGroup {
 	/** Where it is, when not at the studio. */
 	venue?: L10n;
 	/** Which classes run on which weeks, one line per night: "Zouk + Salsa On1 (1st, 3rd and 5th weeks)". */
-	lines?: L10n[];
+	lines?: WeekLine[];
 	/** Nights that alternate by week at different hours, in place of `lines` and `slots`: each its lines, then its hours. */
-	timetables?: { lines: L10n[]; slots: GroupPriceSlot[]; edit?: string }[];
+	timetables?: { lines: WeekLine[]; slots: GroupPriceSlot[]; edit?: string }[];
 	/** A line about the night the weekly schedule does not give. A line break in it shows as one. */
 	note?: L10n;
 	/** The night's flyer, under its name and note, above its hours. */
@@ -50,12 +50,15 @@ export interface GroupPricesProps {
 	className?: string;
 }
 
-/** Made from the weekly schedule: in edit mode a click opens the night's entry, at its weeks. */
-function WeekLines({ lines, lang, edit }: { lines: L10n[]; lang: Lang; edit?: string }) {
+/** A night's classes and weeks, and the dashboard entry of that night ("collection:slug"), set when it has one. */
+export type WeekLine = L10n & { entry?: string };
+
+/** Made from the weekly schedule: in edit mode a click on a line opens the night it names, at its weeks. */
+function WeekLines({ lines, lang }: { lines: WeekLine[]; lang: Lang }) {
 	return (
-		<div data-vl-edit={edit ? `${edit}:weeks` : undefined} className="mt-2">
+		<div className="mt-2">
 			{lines.map((line) => (
-				<p key={line.en} className="m-0 text-[15px] leading-[1.6] font-bold">
+				<p key={line.en} data-vl-edit={line.entry ? `${line.entry}:weeks` : undefined} className="m-0 text-[15px] leading-[1.6] font-bold">
 					{t(line, lang)}
 				</p>
 			))}
@@ -121,7 +124,7 @@ export function GroupPrices({ lang, rows, note, noteEdit, caption, className }: 
 									{t(group.venue, lang)}
 								</p>
 							) : null}
-							{group.lines?.length ? <WeekLines lines={group.lines} lang={lang} edit={group.edit} /> : null}
+							{group.lines?.length ? <WeekLines lines={group.lines} lang={lang} /> : null}
 							{/* A line break the editor types into the note shows as one. */}
 							{group.note ? (
 								<p {...group.note.edit} className="m-0 mt-2 text-[15px] leading-[1.6] font-bold whitespace-pre-line">
@@ -134,7 +137,7 @@ export function GroupPrices({ lang, rows, note, noteEdit, caption, className }: 
 							{/* Nights at different hours: each one's weeks, then its hours. Each opens its own night, never another. */}
 							{group.timetables?.map((table) => (
 								<div key={table.lines[0]?.en ?? table.slots[0]?.time}>
-									{table.lines.length ? <WeekLines lines={table.lines} lang={lang} edit={table.edit} /> : null}
+									{table.lines.length ? <WeekLines lines={table.lines} lang={lang} /> : null}
 									<Hours slots={table.slots} lang={lang} edit={table.edit} />
 								</div>
 							))}
