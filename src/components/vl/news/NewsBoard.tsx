@@ -19,6 +19,8 @@ export interface BoardPost {
 	date?: string;
 	/** `edit`: in edit mode, the attribute that opens the post's cover to replace it. */
 	cover?: { src: string; width: number; height: number; alt: string; edit?: Record<string, string> };
+	/** In edit mode, the attribute of each field shown: title and summary are typed over, the date opens the post. */
+	edit?: Partial<Record<"title" | "summary" | "date", Record<string, string>>>;
 	/** The language the post is written in. */
 	lang: Lang;
 	category?: string;
@@ -315,18 +317,18 @@ function PostCard({
 			<div className="flex min-w-0 flex-auto flex-col px-[22px] py-5" lang={post.lang}>
 				<h3 id={titleId} className="font-display m-0 text-[21px] leading-[1.45] [word-break:auto-phrase]">
 					<a href={post.href} className={cn("text-foreground hover:text-highlight no-underline", focus)}>
-						{post.title}
+						<span {...post.edit?.title}>{post.title}</span>
 					</a>
 				</h3>
 				<hr className="border-border mt-3 mb-2.5 w-full border-t" />
 				{post.date ? (
 					<p className="text-muted-foreground m-0 flex items-center gap-[7px] text-sm font-bold" lang={lang}>
 						<CalendarMark />
-						<time dateTime={post.date}>{postDate(post.date, lang)}</time>
+						<time dateTime={post.date} {...post.edit?.date}>{postDate(post.date, lang)}</time>
 					</p>
 				) : null}
 				{/* The list shows the start of a long summary; the post has it whole. */}
-				{post.summary ? <p className="mt-2.5 mb-0 line-clamp-4">{post.summary}</p> : null}
+				{post.summary ? <p className="mt-2.5 mb-0 line-clamp-4" {...post.edit?.summary}>{post.summary}</p> : null}
 				{readMore ? (
 					<a
 						href={post.href}
