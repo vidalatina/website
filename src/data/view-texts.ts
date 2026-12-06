@@ -17,6 +17,13 @@ export const viewTexts = {
 			ctaPrimary: "スケジュールを見る",
 			ctaSecondary: "アクセス",
 			aboutTitle: "VIDA LATINA について",
+			statementTitle: "",
+			statementBody: "",
+			visionTitle: "",
+			visionBody: "",
+			goalsTitle: "",
+			goalsBody: "",
+			signOff: "",
 		},
 		en: {
 			seoTitle: "About Vida Latina — Latin dance studio and bar in Osaka",
@@ -26,6 +33,16 @@ export const viewTexts = {
 			ctaPrimary: "See the schedule",
 			ctaSecondary: "How to get here",
 			aboutTitle: "About VIDA LATINA",
+			statementTitle: "Our Statement",
+			statementBody:
+				"Vida Latina is a Latin dance school and bar in Osaka, built by two dancers over more than twenty years. We teach with clear, simple directions that are easy to follow, we welcome people honestly, and we run our house to a standard we are proud of — every night, for every guest.",
+			visionTitle: "Our Vision",
+			visionBody:
+				"To be the house Osaka trusts for Latin dance: where beginners are welcomed in, dancers grow step by step, and every night feels prepared with care.",
+			goalsTitle: "Our Goals",
+			goalsBody:
+				"Teach every student to achieve their full potential.\nKeep the same standard every night — lessons, party, bar and hire — so guests always know what Vida Latina means.\nGrow steadily: more students, more celebrations in our room, more people discovering Latin dance — without ever losing who we are.",
+			signOff: "— Lenny & Mio",
 		},
 	},
 	access: {

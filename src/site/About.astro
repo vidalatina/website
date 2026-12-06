@@ -85,6 +85,36 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 		</div>
 	</section>
 
+	{
+		text.statementTitle && (
+			<section aria-labelledby="statement-title" id="statement" class={section}>
+				<div class="shell">
+					<SectionHead lang={lang} id="statement-title" title={text.statementTitle} titleEdit={edit("statementTitle")} />
+					{editing ? (
+						<p class="m-0 max-w-[68ch] text-pretty whitespace-pre-line" {...edit("statementBody")}>{text.statementBody}</p>
+					) : (
+						paragraphs(text.statementBody).map((p, i) => <p class:list={["max-w-[68ch] text-pretty", i === 0 && "mt-0"]}>{p}</p>)
+					)}
+					<h3 class={h3 + " mt-7"} {...edit("visionTitle")}>{text.visionTitle}</h3>
+					{editing ? (
+						<p class="m-0 max-w-[68ch] text-pretty whitespace-pre-line" {...edit("visionBody")}>{text.visionBody}</p>
+					) : (
+						paragraphs(text.visionBody).map((p, i) => <p class:list={["max-w-[68ch] text-pretty", i === 0 && "mt-0"]}>{p}</p>)
+					)}
+					<h3 class={h3 + " mt-7"} {...edit("goalsTitle")}>{text.goalsTitle}</h3>
+					{editing ? (
+						<p class="m-0 max-w-[68ch] text-pretty whitespace-pre-line" {...edit("goalsBody")}>{text.goalsBody}</p>
+					) : (
+						<ul class="m-0 max-w-[68ch] list-disc space-y-1.5 ps-5 text-pretty">
+							{text.goalsBody.split("\n").filter(Boolean).map((goal) => <li>{goal}</li>)}
+						</ul>
+					)}
+					<p class="font-display mt-4 text-lg" {...edit("signOff")}>{text.signOff}</p>
+				</div>
+			</section>
+		)
+	}
+
 	<section aria-labelledby="instructors-title" id="team" class={section}>
 		<div class="shell">
 			<SectionHead lang={lang} id="instructors-title" title={t(c.instructors.title, lang)} titleEdit={editOf(lang, c.instructors.title)} />
