@@ -36,6 +36,25 @@ export function sizedPhoto(src: string | undefined, shown = "100vw", width?: num
 	return { srcSet: widths.map((width) => `${transformed(src, width)} ${width}w`).join(", "), sizes: shown };
 }
 
+/** A part of a picture, in the picture's own pixels. */
+export interface Crop {
+	left: number;
+	top: number;
+	width: number;
+	height: number;
+}
+
+/**
+ * A part of a picture at its own resolution, cut by Cloudflare's Image Transformations: for a picture of which a
+ * page shows only a part, so that a phone loads that part alone. As with `sizedPhoto`, only the site's own
+ * pictures and uploaded ones, and nothing under `astro dev`.
+ */
+export function croppedPhoto(src: string | undefined, crop: Crop): string | undefined {
+	if (!src || import.meta.env.DEV || !(uploaded.test(src) || measured[src])) return undefined;
+	const { left, top, width, height } = crop;
+	return `/cdn-cgi/image/trim.left=${left},trim.top=${top},trim.width=${width},trim.height=${height},quality=78,format=auto${src}`;
+}
+
 /** The same for an Astro template, where the attribute is spelled `srcset`. */
 export function sizedPhotoAttrs(src: string | undefined, shown?: string, width?: number): { srcset?: string; sizes?: string } {
 	const { srcSet, sizes: value } = sizedPhoto(src, shown, width);

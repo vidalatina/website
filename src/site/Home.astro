@@ -1,7 +1,8 @@
 ---
 import { pageEntry } from "@/content/page";
 import { getStudio } from "@/content/studio";
-import { sizedPhotoAttrs } from "@/lib/photo-sizes";
+import { croppedPhoto, sizedPhotoAttrs } from "@/lib/photo-sizes";
+import { phoneHero, phoneHeroCrop } from "@/site/hero-crop";
 import { PhotoGallery } from "@/components/vl/content/PhotoGallery";
 import { ZoomablePhoto } from "@/components/vl/content/PhotoViewer";
 import { s as eventStrings } from "@/components/vl/events/strings";
@@ -139,6 +140,13 @@ const floor = [
 	"floor-moxy-honmachi",
 ].map(getPhoto);
 const painting = getPhoto(photoRoles.heroPainting);
+// On a phone the opening picture is enlarged, so only its middle shows: a phone loads that part alone, cut at
+// the picture's own resolution (as sharp as now, a third of the size), up to 440 pixels wide and up to 640.
+const phoneParts = [440, phoneHero.widest].flatMap((screen) => {
+	const crop = phoneHeroCrop(painting.width, painting.height, screen);
+	const src = crop && croppedPhoto(painting.src, crop);
+	return src ? [{ media: `(max-width: ${screen}px)`, src }] : [];
+});
 const partyNight = getPhoto(photoRoles.partyNight);
 const room = getPhoto(photoRoles.roomView);
 // The portrait the About page shows beside the instructors.
@@ -172,15 +180,23 @@ const inlineLink =
 	     height follows the screen's width, never its height: an in-app browser such as LINE's resizes the
 	     page as its bars slide away, and a height in vh (or svh) made the picture zoom while scrolling. -->
 	<div class="bg-wine-deep relative overflow-hidden">
-		<img
-			src={painting.src}
-			{...sizedPhotoAttrs(painting.src, "(max-width: 640px) 150vw, 100vw", painting.width)}
-			width={painting.width}
-			height={painting.height}
-			alt={t(painting.alt, lang)}
-			fetchpriority="high"
-			class="block h-[min(62svh,520px)] max-[640px]:h-[min(130vw,520px)] w-full object-cover opacity-[0.92] max-[640px]:origin-[50%_68%] max-[640px]:scale-[1.38] max-[640px]:object-[50%_72%]"
-		/>
+		<!-- A phone draws the part it shows (phoneParts) filling the box; without those parts (under `astro dev`, or
+		     a picture too narrow) it enlarges the whole picture as hero-crop.ts describes. -->
+		<picture class="contents">
+			{phoneParts.map((part) => <source media={part.media} srcset={part.src} />)}
+			<img
+				src={painting.src}
+				{...sizedPhotoAttrs(painting.src, "(max-width: 640px) 150vw, 100vw", painting.width)}
+				width={painting.width}
+				height={painting.height}
+				alt={t(painting.alt, lang)}
+				fetchpriority="high"
+				class:list={[
+					"block h-[min(62svh,520px)] max-[640px]:h-[min(130vw,520px)] w-full object-cover opacity-[0.92]",
+					phoneParts.length === 0 && "max-[640px]:origin-[50%_68%] max-[640px]:scale-[1.38] max-[640px]:object-[50%_72%]",
+				]}
+			/>
+		</picture>
 		<!-- The shade lets the pointer through to the picture (in edit mode a click on it replaces it); its texts take it. -->
 		<div
 			class="text-on-wine pointer-events-none absolute inset-0 flex flex-col justify-end bg-[linear-gradient(to_top,rgba(43,5,12,0.88)_0%,rgba(43,5,12,0.45)_42%,rgba(43,5,12,0.05)_75%)]"
