@@ -1,7 +1,8 @@
 /**
  * Replaces the preview's database (preview.vidalatinajapan.com, `env.preview` in wrangler.jsonc) with a copy of
  * live. Live is only read. Messages sent through the contact form stay out of the copy.
- * Run with `bun scripts/preview-copy.ts`, then `bun run deploy:preview` if the code changed too.
+ * Run with `bun scripts/preview-copy.ts`, then always `bun run deploy:preview`: the import publishes nothing, so
+ * pages the preview already stored would keep the old content, and a deploy empties the store.
  */
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";

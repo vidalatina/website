@@ -32,7 +32,7 @@ How the live site is hosted, deployed and kept running. For people and agents do
 A copy of the site at `preview.vidalatinajapan.com` (Worker `vidalatina-preview`, `env.preview` in `wrangler.jsonc`), to try a branch on Cloudflare before it reaches visitors. Nothing it does reaches the live site.
 
 - `bun run deploy:preview` builds the current checkout for the preview and deploys it. It runs no migrations: a branch that adds one runs `bunx emdash migrate --wrangler-config wrangler.jsonc --wrangler-env preview` (needs `CLOUDFLARE_API_TOKEN`).
-- `bun scripts/preview-copy.ts` replaces the preview's database (`vidalatina-preview`) with a copy of live, leaving out messages sent through the contact form. Live is only read.
+- `bun scripts/preview-copy.ts` replaces the preview's database (`vidalatina-preview`) with a copy of live, leaving out messages sent through the contact form. Live is only read. Deploy the preview after each copy (`bun run deploy:preview`), even with no code change: the import clears no stored page, and a deploy empties the store.
 - Its own sessions (KV `vidalatina-preview-session`), media bucket (`vidalatina-preview-media`) and page store. No `EMAIL_SMTP_*` secrets, so it sends no mail; `EMDASH_ENCRYPTION_KEY` is live's, so the copied Turnstile secret can be read.
 - Every answer carries `X-Robots-Tag: noindex` (`ROBOTS` in its vars, src/middleware.ts). Its canonical links name the live site.
 - Editors sign in with their live passkeys at `https://preview.vidalatinajapan.com/_emdash/admin/login`: the canonical address is the domain (`EMDASH_SITE_URL`) and the preview is allowed beside it (`EMDASH_ALLOWED_ORIGINS`). Opening `/_emdash/admin` signed out sends you to the live sign-in instead.
