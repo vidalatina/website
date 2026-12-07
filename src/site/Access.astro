@@ -1,6 +1,6 @@
 ---
+import { pageEntry } from "@/content/page";
 import { getStudio } from "@/content/studio";
-import { getEmDashEntry } from "emdash";
 import { ContactChannels } from "@/components/vl/contact/ContactChannels";
 import { strings as contentStrings } from "@/components/vl/content/strings";
 import { PageHead } from "@/components/vl/events/PageHead";
@@ -21,14 +21,14 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const studio = await getStudio(lang);
-const { entry, error } = await getEmDashEntry("page_access", "access", { locale: lang });
-if (error) throw error;
-if (!entry) throw new Error(`The Access page has no ${lang} entry.`);
+const [studio, entry, turnstileSiteKey] = await Promise.all([
+	getStudio(lang),
+	pageEntry("page_access", "access", lang),
+	contactSiteKey(Astro.locals, Astro.url, lang),
+]);
 const text = entry.data;
 const edit = entry.edit;
 const cs = contentStrings[lang];
-const turnstileSiteKey = await contactSiteKey(Astro.locals, Astro.url, lang);
 
 const title = text.title ?? "";
 const intro = text.intro ?? "";
@@ -58,7 +58,7 @@ const link =
 	"text-highlight font-bold underline underline-offset-2 outline-none focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring";
 ---
 
-<Site lang={lang} path="/access" title={title} description={intro} image={introPhoto.src}>
+<Site lang={lang} path="/access" title={title} searchTitle={text.seo_title} description={intro} image={introPhoto.src}>
 	<PageHead
 		lang={lang}
 		title={title}

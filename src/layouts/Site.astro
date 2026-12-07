@@ -30,6 +30,8 @@ interface Props {
 	/** Language-neutral path, such as "/lessons". */
 	path: string;
 	title?: string;
+	/** The page's title in search results and the browser's tab, from its form; without one, the title and the studio's name. */
+	searchTitle?: string;
 	description?: string;
 	/** Share image: a site path such as "/photos/floor.jpg", or an absolute URL. */
 	image?: string;
@@ -51,7 +53,7 @@ interface Props {
 	languages?: Partial<Record<Lang, string>>;
 }
 
-const { lang, path, title, description, image, booking, noindex, jsonLd = [], article, missing, languages } = Astro.props;
+const { lang, path, title, searchTitle: ownSearchTitle, description, image, booking, noindex, jsonLd = [], article, missing, languages } = Astro.props;
 const otherLang: Lang = lang === "ja" ? "en" : "ja";
 const origin = originOf(Astro.url);
 const studio = await getStudio(lang);
@@ -63,12 +65,10 @@ const searchTitles: Record<string, keyof typeof viewTexts> = {
 	"/lessons": "lessons",
 	"/events": "events",
 	"/venue-hire": "venueHire",
-	"/about": "about",
 	"/news": "news",
-	"/access": "access",
 };
 const view = missing ? undefined : searchTitles[path];
-const searchTitle = view ? (viewTexts[view][lang] as { seoTitle?: string }).seoTitle : undefined;
+const searchTitle = ownSearchTitle ?? (view ? (viewTexts[view][lang] as { seoTitle?: string }).seoTitle : undefined);
 const fullTitle = (searchTitle && searchTitle.trim()) || (title ? `${title} — ${site.name}` : `${site.name} — ${studio.tagline}`);
 // A search result prints about 155 letters: the description is the page's intro up to its last whole sentence.
 const metaDescription = snippet(description ?? studio.description, lang);
