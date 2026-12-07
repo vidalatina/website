@@ -34,7 +34,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const [studio, home, eventsPage, rental, shared] = await Promise.all([
+const [studio, home, eventsPage, rental, shared, news] = await Promise.all([
 	getStudio(lang),
 	pageEntry("page_home", "home", lang),
 	// The hotel nights' names and days are the Events page's; the room's figures and the tax note, Venue Hire's;
@@ -42,6 +42,8 @@ const [studio, home, eventsPage, rental, shared] = await Promise.all([
 	pageEntry("page_events", "events", lang),
 	pageEntry("page_rental", "venue-hire", lang),
 	pageEntry("page_site", "shared", lang),
+	// The newest posts, once the studio has written any.
+	loadNews(lang, 3),
 ]);
 const text = home.data;
 const edit = home.edit;
@@ -115,8 +117,6 @@ const hotelSlugs = new Set(hotels.flatMap((hotel) => (hotel.next ? [hotel.next.s
 const comingUp = upcoming.filter((event) => !hotelSlugs.has(event.slug)).slice(0, 3);
 
 
-// The newest posts, once the studio has written any.
-const news = await loadNews(lang, 3);
 
 // Nights that want a booking lead with a message; walk-in nights lead with how to get there.
 const walkIn = !featured || featured.booking === "walk-in";
