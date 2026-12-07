@@ -22,6 +22,7 @@ import fontsHref from "../styles/fonts.css?url";
 import themeScript from "../lib/theme.js?raw";
 import toolbarScript from "../lib/toolbar-after-swap.js?raw";
 import editScript from "../lib/edit-mode.js?raw";
+import linkedPhotoScript from "../lib/show-linked-photo.js?raw";
 import bodyLatin from "@fontsource/zen-kaku-gothic-new/files/zen-kaku-gothic-new-latin-400-normal.woff2?url";
 import headingLatin from "@fontsource/shippori-mincho-b1/files/shippori-mincho-b1-latin-700-normal.woff2?url";
 
@@ -208,6 +209,8 @@ const pendingJson = editing ? JSON.stringify([...lists.editing.pending, ...pendi
 		{/* EmDash puts its "Edit" button on the page with a script that runs once per load. After a swap the
 		    button is gone with the old page, so the script is run again for a signed-in editor. */}
 		<script is:inline set:html={toolbarScript} />
+		{/* An address naming a photo (`?photo=`) scrolls to its viewer, which then opens it. */}
+		<script is:inline set:html={linkedPhotoScript} />
 		{/* Cloudflare Web Analytics (the studio's account): visits, no cookies, so no consent banner. Its automatic
 		    setup does not reach pages a Worker serves, so the script is here. It is left out of a page rendered for
 		    a signed-in editor; a stored page has it, and an editor who opens one is counted. It sits in the head,

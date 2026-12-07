@@ -5,6 +5,8 @@ import { PhotoGallery } from "./PhotoGallery";
 import { fullBleed, photos, shoot } from "./test-fixtures";
 
 beforeEach(fullBleed);
+// A viewer left open by a test keeps its photo in the address, and the next gallery would open on it.
+beforeEach(() => history.replaceState(history.state, "", location.pathname));
 
 const set = [
 	photos.floor,
@@ -101,4 +103,24 @@ test("PhotoGallery keeps photos past the limit in the viewer, behind a +N on the
 	await last.click();
 	await expect.element(page.getByRole("dialog").getByText("4 of 9", { exact: true })).toBeVisible();
 	await shoot("gallery-more", screen.container);
+});
+
+test("PhotoGallery keeps the open photo in the address, and opens on it when the page loads again", async () => {
+	const photo = () => new URL(location.href).searchParams.get("photo");
+	const first = await render(<PhotoGallery morph={false} lang="en" photos={set} />);
+	await first.getByRole("button", { name: set[2]!.alt.en }).click();
+	await expect.poll(photo).toBe(set[2]!.id);
+	await userEvent.keyboard("{ArrowRight}");
+	await expect.poll(photo).toBe(set[3]!.id);
+	const back = history.length;
+	await first.unmount();
+
+	// EmDash's toolbar loads the same address again to turn edit mode on.
+	await render(<PhotoGallery morph={false} lang="en" photos={set} />);
+	const dialog = page.getByRole("dialog");
+	await expect.element(dialog.getByText("4 of 9", { exact: true })).toBeVisible();
+	await dialog.getByRole("button", { name: "Close" }).click();
+	await expect.element(dialog).not.toBeInTheDocument();
+	expect(photo()).toBeNull();
+	expect(history.length).toBe(back);
 });

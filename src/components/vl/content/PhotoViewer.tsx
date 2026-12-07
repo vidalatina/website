@@ -2,6 +2,7 @@ import { sizedPhoto } from "@/lib/photo-sizes";
 import * as Lightbox from "@ramka/react/lightbox";
 import { ChevronLeftIcon, ChevronRightIcon, XIcon, ZoomInIcon, ZoomOutIcon } from "lucide-react";
 import type { Lang, Photo } from "@/data/types";
+import { usePhotoInUrl } from "@/lib/photo-in-url";
 import { cn } from "@/lib/utils";
 import { strings } from "./strings";
 
@@ -150,8 +151,10 @@ export function ZoomablePhoto({
 	viewTransition = true,
 }: ZoomablePhotoProps) {
 	const s = strings[lang];
+	const inUrl = usePhotoInUrl([photo.id]);
 	return (
 		<Lightbox.Root
+			{...inUrl}
 			awaitImageDecode={false}
 			viewTransition={viewTransition}
 			// As in the photo gallery: a picture that is partly off the screen (or under the top bar) is brought
@@ -163,6 +166,7 @@ export function ZoomablePhoto({
 		>
 			<Lightbox.Trigger
 				itemId={photo.id}
+				data-photos={photo.id}
 				aria-label={`${s.openPhoto}: ${photo.alt[lang]}`}
 				className={cn(
 					"focus-visible:ring-ring block w-full scroll-my-4 overflow-hidden rounded-lg focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none",
