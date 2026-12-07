@@ -61,14 +61,8 @@ const studio = await getStudio(lang);
 // A page's title in a search result and the browser's tab is its own text in the page's form, with the words
 // people search for. Emptied, or on a page without one (an event, a post), it is the page's title and the
 // studio's name. The home page's is the studio's name and the tagline.
-const searchTitles: Record<string, keyof typeof viewTexts> = {
-	"/lessons": "lessons",
-	"/events": "events",
-	"/venue-hire": "venueHire",
-	"/news": "news",
-};
-const view = missing ? undefined : searchTitles[path];
-const searchTitle = ownSearchTitle ?? (view ? (viewTexts[view][lang] as { seoTitle?: string }).seoTitle : undefined);
+// The blog's pages still pass none: theirs is read here from the copy content/sync.ts keeps.
+const searchTitle = ownSearchTitle ?? (path === "/news" && !missing ? viewTexts.news[lang].seoTitle : undefined);
 const fullTitle = (searchTitle && searchTitle.trim()) || (title ? `${title} — ${site.name}` : `${site.name} — ${studio.tagline}`);
 // A search result prints about 155 letters: the description is the page's intro up to its last whole sentence.
 const metaDescription = snippet(description ?? studio.description, lang);
