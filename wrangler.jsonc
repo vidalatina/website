@@ -12,7 +12,7 @@
 	"routes": [{ "pattern": "vidalatinajapan.com", "custom_domain": true }],
 	// The site answers at its domain only. workers.dev served it while editors moved their sign-in to the domain
 	// (a passkey works only where it was made). Preview URLs stay off: a preview would share the live database
-	// and bucket.
+	// and bucket. The `preview` environment below is the copy to try things on.
 	"workers_dev": false,
 	"preview_urls": false,
 	// The database runs in Japan (D1 "APAC"). Without this, Cloudflare sometimes ran the Worker in Seattle
@@ -69,5 +69,40 @@
 	// General maintenance cron trigger
 	"triggers": {
 		"crons": ["* * * * *"],
+	},
+	// A copy of the site at preview.vidalatinajapan.com, to try a change on Cloudflare before it reaches visitors
+	// (`bun run deploy:preview`, docs/operations.md). Its own database, filled from live by
+	// `bun scripts/preview-copy.ts`, its own sessions and bucket, and no mail secrets, so its contact form never
+	// writes to the studio. Editors sign in with their live passkeys: the canonical address is the domain, and the
+	// preview's address is allowed beside it. Every key not inherited by an environment is repeated here.
+	"env": {
+		"preview": {
+			"name": "vidalatina-preview",
+			"routes": [{ "pattern": "preview.vidalatinajapan.com", "custom_domain": true }],
+			"vars": {
+				"EMDASH_SITE_URL": "https://vidalatinajapan.com",
+				"EMDASH_ALLOWED_ORIGINS": "https://preview.vidalatinajapan.com",
+				// Sent as X-Robots-Tag on every answer (src/middleware.ts): search engines list only the live site.
+				"ROBOTS": "noindex",
+			},
+			"d1_databases": [
+				{
+					"binding": "DB",
+					"database_name": "vidalatina-preview",
+					"database_id": "e954ef0d-0258-4a2b-ba0f-e752a2500d1e",
+				},
+			],
+			"kv_namespaces": [{ "binding": "SESSION", "id": "e11ed36acf12478fa7f57028d88b5a67" }],
+			"images": { "binding": "IMAGES" },
+			"version_metadata": { "binding": "WORKER_VERSION" },
+			"r2_buckets": [{ "binding": "MEDIA", "bucket_name": "vidalatina-preview-media" }],
+			"durable_objects": {
+				"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
+			},
+			"exports": {
+				"EmDashRoom": { "type": "durable-object", "storage": "sqlite" },
+				"default": { "type": "worker", "cache": { "enabled": true } },
+			},
+		},
 	},
 }

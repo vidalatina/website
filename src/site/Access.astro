@@ -1,18 +1,18 @@
 ---
-import { contactEdit, editOf, shown } from "@/content/sync";
-import { viewTexts } from "@/data/view-texts";
+import { getEmDashEntry } from "emdash";
+import { contactEdit } from "@/content/sync";
 import { ContactChannels } from "@/components/vl/contact/ContactChannels";
 import { strings as contentStrings } from "@/components/vl/content/strings";
 import { PageHead } from "@/components/vl/events/PageHead";
 import { SectionHead } from "@/components/vl/home/SectionHead";
 import { card, focus } from "@/components/vl/home/styles";
 import { SocialLinks } from "@/components/vl/shell/SocialLinks";
-import { copy } from "@/data/copy";
 import { getPhoto } from "@/data/photos";
 import { site } from "@/data/site";
 import type { Lang } from "@/data/types";
 import Site from "@/layouts/Site.astro";
-import { scheduleHref, t } from "@/lib/format";
+import { scheduleHref } from "@/lib/format";
+import { rowTexts } from "@/lib/rows";
 import { ContactForm } from "@/components/vl/contact/ContactForm";
 import { contactSiteKey } from "@/lib/contact-site-key";
 import { contactInfo } from "./shared";
@@ -22,29 +22,31 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const c = copy.access;
+const { entry, error } = await getEmDashEntry("page_access", "access", { locale: lang });
+if (error) throw error;
+if (!entry) throw new Error(`The Access page has no ${lang} entry.`);
+const text = entry.data;
+const edit = entry.edit;
 const cs = contentStrings[lang];
 const turnstileSiteKey = await contactSiteKey(Astro.locals, Astro.url, lang);
 
-const own = viewTexts.access[lang];
-/** The edit attribute of one of the page's own texts. */
-const edit = (name: keyof typeof own) => editOf(lang, own, name);
-const contactShown = { ...contactInfo, edit: contactEdit(lang) };
-const text = {
-	...viewTexts.access[lang],
-	...{
-		ja: {
-			days: ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"],
-		},
-		en: {
-			days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-		},
-	}[lang],
+const title = text.title ?? "";
+const intro = text.intro ?? "";
+const steps = rowTexts(text.directions_steps, lang);
+const notes = {
+	instagramNote: { text: text.channels_instagram_note ?? "", edit: edit.channels_instagram_note },
+	phoneNote: { text: text.channels_phone_note ?? "", edit: edit.channels_phone_note },
+	emailNote: { text: text.channels_email_note ?? "", edit: edit.channels_email_note },
 };
+const contactShown = { ...contactInfo, edit: contactEdit(lang) };
 
 // Monday first. Times from the weekly timetable in src/data/prices.ts.
+const days = {
+	ja: ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"],
+	en: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+}[lang];
 const hours: (string | null)[] = [null, "19:00–23:00", "19:00–23:00", "19:30–23:00", "19:00–24:00", "19:30–24:00", null];
-const week = text.days.map((day, i) => ({ day, hours: hours[i], friday: i === 4 }));
+const week = days.map((day, i) => ({ day, hours: hours[i], friday: i === 4 }));
 
 const introPhoto = getPhoto("room-bar-counter");
 const social = {
@@ -62,27 +64,27 @@ const link =
 	"text-highlight font-bold underline underline-offset-2 outline-none focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring";
 ---
 
-<Site lang={lang} path="/access" title={t(c.title, lang)} description={t(c.intro, lang)} image={introPhoto.src}>
+<Site lang={lang} path="/access" title={title} description={intro} image={introPhoto.src}>
 	<PageHead
 		lang={lang}
-		title={t(c.title, lang)}
-		lead={t(c.intro, lang)}
-		titleEdit={editOf(lang, c.title)}
-		leadEdit={editOf(lang, c.intro)}
-		crumbs={[{ label: t(c.title, lang) }]}
+		title={title}
+		lead={intro}
+		titleEdit={edit.title}
+		leadEdit={edit.intro}
+		crumbs={[{ label: title }]}
 		accounts={social}
 	/>
 
-	<section aria-label={t(c.title, lang)} id="map" class={section}>
+	<section aria-label={title} id="map" class={section}>
 		<div class="shell grid items-start gap-[18px] min-[720px]:grid-cols-2">
 			<div class={card}>
-				<h2 class={h3} {...edit("addressTitle")}>{text.addressTitle}</h2>
+				<h2 class={h3} {...edit.address_title}>{text.address_title}</h2>
 				<p class="mt-2.5 mb-1.5"><b class="font-wordmark tracking-[0.12em]">VIDA LATINA</b></p>
-				<address class="my-1.5 not-italic" {...editOf(lang, site.address)}>{t(site.address, lang)}</address>
-				<p class="my-1.5" {...editOf(lang, site.access)}>{t(site.access, lang)}</p>
-				<h3 class="mt-4 mb-1 text-base font-bold" {...editOf(lang, c.directions.title)}>{t(c.directions.title, lang)}</h3>
+				<address class="my-1.5 not-italic" {...edit.address}>{text.address}</address>
+				<p class="my-1.5" {...edit.access}>{text.access}</p>
+				<h3 class="mt-4 mb-1 text-base font-bold" {...edit.directions_title}>{text.directions_title}</h3>
 				<ol role="list" class="m-0 list-none p-0">
-					{c.directions.steps.map((step) => <li class={check} {...editOf(lang, step)}>{t(step, lang)}</li>)}
+					{steps.map((step) => <li class={check} {...edit.directions_steps}>{step}</li>)}
 				</ol>
 				<a
 					href={site.mapUrl}
@@ -102,7 +104,7 @@ const link =
 						>
 					</span>
 					<span class="font-wordmark text-wine dark:text-gold-soft text-[21px] font-bold tracking-[0.12em]">VIDA LATINA</span>
-					<span class="text-[15px] font-bold" {...editOf(lang, site.address)}>{t(site.address, lang)}</span>
+					<span class="text-[15px] font-bold" {...edit.address}>{text.address}</span>
 					<span class="bg-wine text-on-wine mt-3 inline-block rounded-full px-[22px] lift-[11px] text-[15px] leading-[1.35] font-black">
 						{cs.openInMaps}
 					</span>
@@ -117,9 +119,9 @@ const link =
 				</div>
 			</div>
 			<div class={card} id="contact">
-				<h2 class={h3} {...edit("contactTitle")}>{text.contactTitle}</h2>
-				<p class="mt-2.5 mb-3 text-pretty" {...edit("contactLead")}>{text.contactLead}</p>
-				<ContactChannels lang={lang} contact={contactShown} notes={shown(lang, copy.access.channels)} />
+				<h2 class={h3} {...edit.contact_title}>{text.contact_title}</h2>
+				<p class="mt-2.5 mb-3 text-pretty" {...edit.contact_lead}>{text.contact_lead}</p>
+				<ContactChannels lang={lang} contact={contactShown} notes={notes} />
 				<SocialLinks lang={lang} accounts={social} className="border-border mt-2 border-t border-dashed pt-3" />
 			</div>
 		</div>
@@ -127,8 +129,8 @@ const link =
 
 	<section aria-labelledby="hours-title" id="hours" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="hours-title" title={text.openTitle} titleEdit={edit("openTitle")} />
-			<p class="-mt-1.5 mb-[18px]" {...edit("openLead")}>{text.openLead}</p>
+			<SectionHead lang={lang} id="hours-title" title={text.open_title ?? ""} titleEdit={edit.open_title} />
+			<p class="-mt-1.5 mb-[18px]" {...edit.open_lead}>{text.open_lead}</p>
 			<table class="bg-card border-border w-full border-separate border-spacing-0 overflow-hidden rounded-lg border shadow-(--shadow-card)">
 				<tbody>
 					{
@@ -141,9 +143,9 @@ const link =
 									{row.hours ? (
 										<span class="tabular-nums">{row.hours}</span>
 									) : (
-										<span class="text-wine font-bold dark:text-[#e79aab]" {...edit("closed")}>{text.closed}</span>
+										<span class="text-wine font-bold dark:text-[#e79aab]" {...edit.closed}>{text.closed}</span>
 									)}
-									{row.friday ? <p class="text-muted-foreground m-0 mt-1 text-sm text-pretty" {...edit("fridayNote")}>{text.fridayNote}</p> : null}
+									{row.friday ? <p class="text-muted-foreground m-0 mt-1 text-sm text-pretty" {...edit.friday_note}>{text.friday_note}</p> : null}
 								</td>
 							</tr>
 						))
@@ -151,14 +153,14 @@ const link =
 				</tbody>
 			</table>
 			<p class="mt-3 mb-0">
-				{text.scheduleLink && <a href={scheduleHref(lang)} class:list={[link, "inline-flex min-h-11 items-center"]} {...edit("scheduleLink")}>{text.scheduleLink}</a>}
+				{text.schedule_link && <a href={scheduleHref(lang)} class:list={[link, "inline-flex min-h-11 items-center"]} {...edit.schedule_link}>{text.schedule_link}</a>}
 			</p>
 		</div>
 	</section>
 
 	<section aria-labelledby="form-title" id="message" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="form-title" title={text.formTitle} titleEdit={edit("formTitle")} />
+			<SectionHead lang={lang} id="form-title" title={text.form_title ?? ""} titleEdit={edit.form_title} />
 			<div class={card}>
 				<ContactForm client:visible lang={lang} turnstileSiteKey={turnstileSiteKey} />
 			</div>

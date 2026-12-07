@@ -204,6 +204,7 @@ export interface PageLesson {
   private_packs_title?: string;
   private_styles_title?: string;
   private_reasons_title?: string;
+  private_ask_date?: string;
   taught_by?: string;
   no_booking_title?: string;
   no_booking_body?: string;
@@ -320,6 +321,13 @@ export interface PageRental {
   hire_specs_standing_note?: string;
   hire_specs_floor_value?: string;
   hire_uses?: unknown;
+  main_room_size?: string;
+  dressing_room_size?: string;
+  dressing_room_note?: string;
+  seated_count?: string;
+  seated_note?: string;
+  standing_count?: string;
+  standing_note?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -346,6 +354,13 @@ export interface PageAbout {
   cta_primary?: string;
   cta_secondary?: string;
   about_title?: string;
+  statement_title?: string;
+  statement_body?: string;
+  vision_title?: string;
+  vision_body?: string;
+  goals_title?: string;
+  goals_body?: string;
+  sign_off?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;

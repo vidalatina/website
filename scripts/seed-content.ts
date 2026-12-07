@@ -652,10 +652,8 @@ seed.collections = ours;
 delete seed.blockTypes;
 delete seed.menus;
 seed.meta = { name: "Vida Latina", description: "Vida Latina, a Latin dance studio and bar in Awaza, Osaka." };
-delete seed.content.pages;
-delete seed.content.texts;
-delete seed.content.labels;
-seed.content = { ...seed.content, events: content, regular_nights: regular, month_calendars: calendars, prices, news: posts, photos: photoEntries, ...pageEntries, details };
+// Written whole each time: entries of a form that was removed (an old FAQ or page) would make setting up a site fail.
+seed.content = { events: content, regular_nights: regular, month_calendars: calendars, prices, news: posts, photos: photoEntries, ...pageEntries, details };
 writeFileSync(seedPath, `${JSON.stringify(seed, null, "\t")}\n`);
 console.log(
 	`Wrote ${ours.length} forms: ${events.length} events, ${regular.length} regular nights, ${prices.length} prices, ${registry.forms.length} page forms with ${registry.texts.length} texts and ${registry.lists.length} lists, ${photoEntries.length} photos, ${calendars.length / 2} monthly calendar(s) and ${details.length} contact details.`,

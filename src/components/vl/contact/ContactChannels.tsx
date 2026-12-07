@@ -2,8 +2,7 @@ import { MailIcon, PhoneIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { button, ghostButton, goldButton } from "@/components/vl/home/styles";
 import { iconLink, InstagramIcon } from "@/components/vl/shell/SocialIcons";
-import type { EditAttrs, L10n, Lang } from "@/data/types";
-import { t } from "@/lib/format";
+import type { EditAttrs, Lang, Shown } from "@/data/types";
 import { cn } from "@/lib/utils";
 import { strings } from "./strings";
 import type { ContactInfo } from "./types";
@@ -17,15 +16,15 @@ export interface ContactChannelsProps {
 	compact?: boolean;
 	/** "list": the mockup's contact rows with a note under each. "buttons": its row of three buttons. */
 	variant?: "list" | "buttons";
-	/** The note under each row of the list, from the Access page's form (`copy.access.channels`, through `shown()`). */
+	/** The note under each row of the list, from the Access page's entry. */
 	notes?: ContactNotes;
 	className?: string;
 }
 
 export interface ContactNotes {
-	instagramNote: L10n;
-	phoneNote: L10n;
-	emailNote: L10n;
+	instagramNote: Shown;
+	phoneNote: Shown;
+	emailNote: Shown;
 }
 
 /** The three ways to reach the studio, Instagram first. */
@@ -102,7 +101,6 @@ export function ContactChannels({ lang, contact, compact = false, variant = "lis
 				value={`@${contact.instagramHandle}`}
 				note={notes?.instagramNote}
 				srSuffix={newTab}
-				lang={lang}
 			/>
 			<Channel
 				href={contact.phoneHref}
@@ -111,7 +109,6 @@ export function ContactChannels({ lang, contact, compact = false, variant = "lis
 				value={contact.phone}
 				valueEdit={contact.edit?.phone}
 				note={notes?.phoneNote}
-				lang={lang}
 			/>
 			<Channel
 				href={`mailto:${contact.email}`}
@@ -120,7 +117,6 @@ export function ContactChannels({ lang, contact, compact = false, variant = "lis
 				value={contact.email}
 				valueEdit={contact.edit?.email}
 				note={notes?.emailNote}
-				lang={lang}
 			/>
 		</ul>
 	);
@@ -136,7 +132,6 @@ function Channel({
 	note,
 	external,
 	srSuffix,
-	lang,
 }: {
 	href: string;
 	icon: ReactNode;
@@ -144,10 +139,9 @@ function Channel({
 	value: string;
 	/** In edit mode, the value's dashboard field. */
 	valueEdit?: EditAttrs;
-	note?: L10n;
+	note?: Shown;
 	external?: boolean;
 	srSuffix?: string;
-	lang: Lang;
 }) {
 	return (
 		<li className="flex gap-2.5 border-t border-dashed py-[9px] text-[15px] first:border-t-0 [&>svg]:mt-0.5 [&>svg]:size-[23px] [&>svg]:flex-none [&>svg]:text-wine dark:[&>svg]:text-gold-soft">
@@ -165,7 +159,7 @@ function Channel({
 				</a>
 				{note ? (
 					<span {...note.edit} className="text-muted-foreground text-[14.5px] text-pretty">
-						{t(note, lang)}
+						{note.text}
 					</span>
 				) : null}
 			</span>

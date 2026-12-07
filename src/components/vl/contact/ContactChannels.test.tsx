@@ -6,6 +6,13 @@ import { copy } from "@/data/copy";
 import { ContactChannels } from "./ContactChannels";
 import { contact, shot } from "./test-fixtures";
 
+/** The notes as a page reads them from the Access page's entry. */
+const notes = (lang: Lang) => ({
+	instagramNote: { text: copy.access.channels.instagramNote[lang] },
+	phoneNote: { text: copy.access.channels.phoneNote[lang] },
+	emailNote: { text: copy.access.channels.emailNote[lang] },
+});
+
 afterEach(async () => {
 	await page.viewport(1280, 800);
 });
@@ -14,7 +21,7 @@ for (const lang of ["en", "ja"] as Lang[]) {
 	test(`names each channel and links it (${lang})`, async () => {
 		const screen = await render(
 			<div lang={lang} className="flex max-w-5xl flex-col gap-12">
-				<ContactChannels lang={lang} contact={contact} notes={copy.access.channels} />
+				<ContactChannels lang={lang} contact={contact} notes={notes(lang)} />
 				<ContactChannels lang={lang} contact={contact} compact />
 			</div>,
 		);

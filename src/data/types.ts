@@ -108,5 +108,11 @@ export interface EditAttrs {
 	"data-emdash-ref"?: string;
 }
 
+/** A text in the page's language, read from its EmDash entry, with the entry's edit attribute (`{...entry.edit.field}`). */
+export interface Shown {
+	text: string;
+	edit?: EditAttrs;
+}
+
 /** The edit attributes of the phone number and the email address, which are plain strings (`contactEdit()` in content/sync.ts). */
 export type ContactEdit = Partial<Record<"phone" | "email", EditAttrs>>;

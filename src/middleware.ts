@@ -1,3 +1,5 @@
+import { env } from "cloudflare:workers";
+import type { APIContext, MiddlewareNext } from "astro";
 import { defineMiddleware } from "astro:middleware";
 import { isEditing } from "@/content/editing";
 import { syncContent } from "@/content/sync";
@@ -39,8 +41,21 @@ async function refusedRequest(request: Request, path: string): Promise<Response 
 	return new Response(JSON.stringify({ error: { code: "PAGE_FORM_DUPLICATE", message: reason } }), { status: 409, headers });
 }
 
-/** Pages read their texts, prices and contact details from the dashboard; the admin and files do not. */
+/**
+ * The preview copy (`env.preview` in wrangler.jsonc) sets `ROBOTS` to "noindex": every answer then tells search
+ * engines to leave it out, so they only ever list the live site.
+ */
 export const onRequest = defineMiddleware(async (context, next) => {
+	const response = await pages(context, next);
+	const robots: unknown = Reflect.get(env, "ROBOTS");
+	if (typeof robots !== "string" || !robots) return response;
+	const answer = new Response(response.body, response);
+	answer.headers.set("X-Robots-Tag", robots);
+	return answer;
+});
+
+/** Pages read their texts, prices and contact details from the dashboard; the admin and files do not. */
+async function pages(context: APIContext, next: MiddlewareNext): Promise<Response> {
 	const path = context.url.pathname;
 	if (path.startsWith("/_emdash/api/")) {
 		const refused = await refusedRequest(context.request, path);
@@ -105,4 +120,4 @@ export const onRequest = defineMiddleware(async (context, next) => {
 			await syncContent({ restore: true });
 		}
 	});
-});
+}

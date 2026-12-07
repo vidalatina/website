@@ -27,6 +27,17 @@ How the live site is hosted, deployed and kept running. For people and agents do
 - Renovate (`renovate.json`) opens dependency updates on Monday mornings (Tokyo) and merges minor and patch ones itself once CI passes, so they go live; majors wait for a person.
 - `.node-version` holds the Node major only. The Bun version is `packageManager` in `package.json`; keep `BUN_VERSION` in Workers Builds in step.
 
+## Preview
+
+A copy of the site at `preview.vidalatinajapan.com` (Worker `vidalatina-preview`, `env.preview` in `wrangler.jsonc`), to try a branch on Cloudflare before it reaches visitors. Nothing it does reaches the live site.
+
+- `bun run deploy:preview` builds the current checkout for the preview and deploys it. It runs no migrations: a branch that adds one runs `bunx emdash migrate --wrangler-config wrangler.jsonc --wrangler-env preview` (needs `CLOUDFLARE_API_TOKEN`).
+- `bun scripts/preview-copy.ts` replaces the preview's database (`vidalatina-preview`) with a copy of live, leaving out messages sent through the contact form. Live is only read.
+- Its own sessions (KV `vidalatina-preview-session`), media bucket (`vidalatina-preview-media`) and page store. No `EMAIL_SMTP_*` secrets, so it sends no mail; `EMDASH_ENCRYPTION_KEY` is live's, so the copied Turnstile secret can be read.
+- Every answer carries `X-Robots-Tag: noindex` (`ROBOTS` in its vars, src/middleware.ts). Its canonical links name the live site.
+- Editors sign in with their live passkeys at `https://preview.vidalatinajapan.com/_emdash/admin/login`: the canonical address is the domain (`EMDASH_SITE_URL`) and the preview is allowed beside it (`EMDASH_ALLOWED_ORIGINS`). Opening `/_emdash/admin` signed out sends you to the live sign-in instead.
+- Processing time per request: `bunx wrangler tail vidalatina-preview --format json` gives `cpuTime` and `wallTime`. Add a throwaway query (`?m=1`) so the page is rendered, not answered from the store.
+
 ## The page store
 
 - Visitors get pages stored by Cloudflare's Workers Cache for a day, tagged with every list the site reads; EmDash clears them by tag on publish. `astro dev` never stores pages: check `cf-cache-status` with `curl -I` on the live site.
