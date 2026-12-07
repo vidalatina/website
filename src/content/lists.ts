@@ -147,7 +147,9 @@ function toCalendars(pairs: Pair<"month_calendars">[], lang: Lang): MonthCalenda
 			// Saved without a size (a picture of the site's own): its size from the photo list.
 			const size = main.image.width && main.image.height ? { width: main.image.width, height: main.image.height } : (sizeOf(src) ?? { width: 1200, height: 1500 });
 			const { edit: _edit, ...words } = title;
-			const photo = { id: `calendar:${main.slug}`, src, ...size, alt: bothOf(pair, "alt") ?? words };
+			// Its description is typed over under the picture opened large; one left empty shows the heading there.
+			const edit = attrs(pair[lang], "alt");
+			const photo = { id: `calendar:${main.slug}`, src, ...size, alt: { ...(bothOf(pair, "alt") ?? words), ...(edit ? { edit } : {}) } };
 			return [{ slug: main.slug, month, title, photo, order: main.id }];
 		})
 		.sort((a, b) => a.month.localeCompare(b.month) || a.order.localeCompare(b.order))
@@ -216,10 +218,11 @@ function toPhoto(photo: Photo, pair: Pair<"photos"> | undefined, lang: Lang): Ph
 	const image = mainOf(pair, lang)?.data.image;
 	const src = imageSrc(image);
 	const alt = (pair && bothOf(pair, "alt")) ?? photo.alt;
+	const edit = attrs(pair?.[lang], "alt");
 	return {
 		...photo,
 		...(src && !gone(src) ? { src, width: image?.width || photo.width, height: image?.height || photo.height } : {}),
-		alt: { ja: alt.ja || photo.alt.ja, en: alt.en || photo.alt.en },
+		alt: { ja: alt.ja || photo.alt.ja, en: alt.en || photo.alt.en, ...(edit ? { edit } : {}) },
 	};
 }
 

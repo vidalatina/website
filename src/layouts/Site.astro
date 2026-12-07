@@ -305,6 +305,11 @@ const pendingJson = editing ? JSON.stringify([...lists.editing.pending, ...pendi
 							font-style: italic;
 							opacity: 0.5;
 						}
+						/* A photo opened large has its description at the foot of the screen, where EmDash's bar sits:
+						   the description stands above the bar, so it can be read and typed over. */
+						[data-vl-caption] {
+							padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+						}
 						body [data-emdash-editing] {
 							background-color: var(--background) !important;
 							color: var(--cream) !important;

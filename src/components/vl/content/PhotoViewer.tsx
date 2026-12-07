@@ -56,7 +56,7 @@ export function PhotoViewer({ lang, photos, label }: PhotoViewerProps) {
 								aria-label={s.photoCount(i + 1, total)}
 								caption={
 									<>
-										<span className="text-base leading-snug text-pretty">{p.alt[lang]}</span>
+										<span {...p.alt.edit} className="text-base leading-snug text-pretty">{p.alt[lang]}</span>
 										{p.credit ? <span className="text-cream/60 text-sm">{p.credit}</span> : null}
 									</>
 								}
@@ -115,6 +115,7 @@ export function PhotoViewer({ lang, photos, label }: PhotoViewerProps) {
 				) : null}
 
 				<div
+					data-vl-caption=""
 					className={cn(
 						chrome,
 						"pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))]",
