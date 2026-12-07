@@ -53,7 +53,7 @@ describe("WeekSchedule", () => {
 			</Frame>,
 		);
 		const week = screen.getByRole("list", { name: "This week" }).elements()[0]!;
-		const friday = [...week.querySelectorAll(":scope > li")].find((li) => li.textContent?.includes("11/20"))!;
+		const friday = [...week.querySelectorAll(":scope > li")].find((li) => li.textContent.includes("11/20"))!;
 		expect(friday.textContent).toContain("Moxy Osaka Honmachi");
 		expect(friday.textContent).toContain("Studio closed");
 		await shoot("week-hotel-en-desktop", 1280, 900);

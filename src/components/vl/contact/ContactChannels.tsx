@@ -104,7 +104,7 @@ export function ContactChannels({ lang, contact, compact = false, variant = "lis
 				icon={<PhoneIcon aria-hidden="true" strokeWidth={2} />}
 				title={s.phone}
 				value={contact.phone}
-				valueEdit={contact.edit?.phone}
+				valueEdit={contact.edit.phone}
 				note={notes?.phoneNote}
 			/>
 			<Channel
@@ -112,7 +112,7 @@ export function ContactChannels({ lang, contact, compact = false, variant = "lis
 				icon={<MailIcon aria-hidden="true" strokeWidth={2} />}
 				title={s.email}
 				value={contact.email}
-				valueEdit={contact.edit?.email}
+				valueEdit={contact.edit.email}
 				note={notes?.emailNote}
 			/>
 		</ul>

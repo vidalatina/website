@@ -71,7 +71,7 @@ describe("NewsBoard", () => {
 	test("in edit mode a post's title, date, summary and cover each carry that post's own field, in the list and the side list", async () => {
 		const ref = (field: string) => ({ "data-emdash-ref": JSON.stringify({ collection: "news", id: "post-w", field }) });
 		const edited: BoardPost = {
-			...posts[0],
+			...posts[0]!,
 			cover: { src: "/flyers/w.jpg", width: 1080, height: 1920, alt: "W Osaka night", edit: ref("cover") },
 			edit: { title: ref("title"), summary: ref("summary"), date: ref("date") },
 		};

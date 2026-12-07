@@ -20,10 +20,9 @@ export async function contactSiteKey(locals: PublicPluginRuntimeLocals, url: URL
 			headers: { "Content-Type": "application/json" },
 			body: JSON.stringify({ id: formIds[lang] }),
 		});
-		const answer = (await handle("emdash-forms", "POST", "/definition", request)) as {
-			success?: boolean;
-			data?: { _turnstileSiteKey?: string | null };
-		};
+		const answer = (await handle("emdash-forms", "POST", "/definition", request)) as
+			| { success?: boolean; data?: { _turnstileSiteKey?: string | null } }
+			| undefined;
 		const key = answer?.success === true ? answer.data?._turnstileSiteKey : undefined;
 		return typeof key === "string" && key ? key : fallback;
 	} catch {

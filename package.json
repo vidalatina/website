@@ -19,7 +19,8 @@
     "fill-store:request": "bun scripts/fill-store.ts",
     "fill-store:cfn": "bun --env-file=.env run fill-store:stack",
     "fill-store:stack": "aws cloudformation deploy --region ap-northeast-3 --stack-name vidalatina-fill-store --template-file aws/fill-store.yaml --capabilities CAPABILITY_IAM --no-fail-on-empty-changeset --parameter-overrides FillToken=$FILL_STORE_TOKEN",
-    "typecheck": "astro check",
+    "typecheck": "astro check && tsc -p oracles",
+    "lint": "astro sync && eslint oracles src scripts",
     "test": "vitest run --browser.headless",
     "test:watch": "vitest",
     "test:oracles": "oracle-gaps --package . --config vitest.oracle.config.ts --source src/lib/format.ts,src/lib/structured-data.ts,src/lib/cache-key.ts,src/data/schedule.ts --seed 1",
@@ -66,6 +67,7 @@
     "fast-check": "^4.11.0",
     "playwright": "^1.65.2",
     "schema-dts": "^2.1.0",
+    "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.2",
     "vitest-browser-react": "^2.3.0",
     "wrangler": "^4.171.0"

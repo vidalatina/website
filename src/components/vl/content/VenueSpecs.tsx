@@ -28,7 +28,7 @@ export function VenueSpecs({ lang, specs, className }: VenueSpecsProps) {
 			{pairs(specs).map((group) => (
 				// Each figure takes half of the card, so the two cards read as four even columns, not as two
 				// clumps at the left with the rest of each card empty.
-				<dl key={group[0].label} className={cn(card, "m-0 grid grid-cols-2 gap-x-6 gap-y-4")}>
+				<dl key={group[0]?.label} className={cn(card, "m-0 grid grid-cols-2 gap-x-6 gap-y-4")}>
 					{group.map((spec) => (
 						<div key={spec.label} className="flex min-w-0 flex-col">
 							<dt {...spec.edits?.label} className="order-2 text-[15px] font-bold">

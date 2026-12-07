@@ -1,5 +1,5 @@
 import dimensions from "./photo-dimensions.json";
-import type { L10n, Photo } from "./types";
+import type { Photo } from "./types";
 
 /*
  * Photographs curated from Vida Latina's own Instagram accounts
@@ -526,8 +526,8 @@ export const photoRoles: {
 	heroPainting: string;
 	partyNight: string;
 	roomView: string;
-	room: string[];
-	about: string[];
+	room: [string, ...string[]];
+	about: [string, ...string[]];
 } = {
 	heroPainting: "hero-painting",
 	partyNight: "party-night-floor",

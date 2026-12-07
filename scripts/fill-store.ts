@@ -12,8 +12,10 @@ const FUNCTION_URL = "https://uhmpbfvkzirk5gikgl3k6g54uu0dbfrl.lambda-url.ap-nor
 const token = process.env.FILL_STORE_TOKEN;
 if (!token) throw new Error("FILL_STORE_TOKEN is not set (.env, or a Workers Builds secret).");
 
-const status = JSON.parse(execFileSync("bunx", ["wrangler", "deployments", "status", "--json"], { encoding: "utf8" }));
-const versions: { version_id: string; percentage: number }[] = status.versions ?? [];
+const status = JSON.parse(execFileSync("bunx", ["wrangler", "deployments", "status", "--json"], { encoding: "utf8" })) as {
+	versions?: { version_id: string; percentage: number }[];
+};
+const versions = status.versions ?? [];
 const version = versions.find((entry) => entry.percentage === 100)?.version_id;
 if (!version) throw new Error(`No version takes every request, so there is none to fill for: ${JSON.stringify(versions)}`);
 

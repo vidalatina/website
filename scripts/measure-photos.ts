@@ -20,7 +20,7 @@ const dimensions: Record<string, [number, number]> = {};
 for (const folder of ["photos", "flyers"]) {
 	for (const file of readdirSync(join(root, folder)).sort()) {
 		if (!/\.jpe?g$/i.test(file)) continue;
-		const { width = 0, height = 0, orientation = 1 } = await sharp(join(root, folder, file)).metadata();
+		const { width, height, orientation = 1 } = await sharp(join(root, folder, file)).metadata();
 		// EXIF orientations 5 to 8 turn the picture on its side: shown, its width is the file's height.
 		dimensions[`/${folder}/${file}`] = orientation >= 5 ? [height, width] : [width, height];
 	}

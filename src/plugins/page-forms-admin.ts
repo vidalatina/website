@@ -46,7 +46,7 @@ const empty = new Set<string>();
 async function entriesOf(collection: string): Promise<PageEntry[]> {
 	const response = await fetch(`/_emdash/api/content/${collection}?limit=50`, { headers: { Accept: "application/json" } });
 	if (!response.ok) throw new Error(`${response.status}`);
-	const body = (await response.json()) as { data?: { items?: PageEntry[] } };
+	const body = await response.json<{ data?: { items?: PageEntry[] } }>();
 	return body.data?.items ?? [];
 }
 
@@ -88,7 +88,7 @@ function hideListLinks() {
 			link.setAttribute(hide, "");
 			// The "/" between the form's name and the entry's title.
 			const next = link.nextElementSibling;
-			if (backToList && next?.tagName === "SPAN" && next.textContent?.trim() === "/") next.setAttribute(hide, "");
+			if (backToList && next?.tagName === "SPAN" && next.textContent.trim() === "/") next.setAttribute(hide, "");
 		}
 	}
 }

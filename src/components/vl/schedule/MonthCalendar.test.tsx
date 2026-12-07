@@ -42,7 +42,7 @@ describe("MonthCalendar", () => {
 		await expect.element(screen.getByRole("gridcell", { name: /30/ })).toBeVisible();
 		const sizes = new Set<string>();
 		for (const cell of document.querySelectorAll('[role="gridcell"]')) {
-			const box = [...cell.querySelectorAll("span")].findLast((el) => /^\d+$/.test(el.textContent ?? ""));
+			const box = [...cell.querySelectorAll("span")].findLast((el) => /^\d+$/.test(el.textContent));
 			expect(box, cell.getAttribute("aria-label") ?? "").toBeTruthy();
 			const range = document.createRange();
 			range.selectNodeContents(box!);

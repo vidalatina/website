@@ -43,7 +43,7 @@ describe("events", () => {
 
 	test("upcoming from today starts with Gabriel Palatchi", () => {
 		const upcoming = upcomingEvents(events, "2026-11-25");
-		expect(upcoming[0].slug).toBe("gabriel-palatchi-solo-piano");
+		expect(upcoming[0]?.slug).toBe("gabriel-palatchi-solo-piano");
 		expect(upcoming.every((e) => e.date >= "2026-11-25")).toBe(true);
 		expect(upcoming.map((e) => e.date)).toEqual([...upcoming.map((e) => e.date)].sort());
 		expect(upcomingEvents(events, "2026-11-25", 2)).toHaveLength(2);

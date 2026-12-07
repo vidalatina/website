@@ -3,7 +3,8 @@ The Vida Latina website (a Latin dance studio and bar in Awaza, Osaka): Astro wi
 ```bash
 bun dev                          # Astro dev server, http://localhost:4321
 bun run test                     # browser tests (Vitest, Chromium); src/test/conventions.test.ts holds the project's code rules
-bun run typecheck                # astro check
+bun run typecheck                # astro check, then the oracle files
+bun run lint                     # strict type-aware rules (eslint.config.js): no `any`, casts or `!` in place of a check, no branch that cannot run; fix the code, a file cannot switch a rule off
 bun scripts/measure-photos.ts    # after adding, replacing or removing a picture
 ```
 

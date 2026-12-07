@@ -635,7 +635,7 @@ oracleProperty({
 	law: {
 		statement: "For every valid weekly schedule (times 00:00–29:59 with two-digit hours, weeks 1-5 in any order with repeats, any venue on any weekday, nights with or without slots), scheduleRows returns one row per code row.",
 		authority: `${DECISION}: S1. The Lessons page calls it on whatever the dashboard holds (src/site/Lessons.astro:48); clock() accepts 00:00-29:59 (event-records.ts:51).`,
-		limits: "Rows are the code's groupPrices and one row that stands for no night; weeks outside 1-5 never come from the dashboard (sync.ts toRegularNights).",
+		limits: "Rows are the code's groupPrices and one row that stands for no night; weeks outside 1-5 never come from the dashboard (content/lists.ts toRegularNights).",
 	},
 	owns: ["src/data/schedule.ts#scheduleRows", "src/data/schedule.ts#weeksOf", "src/data/schedule.ts#monthlyDay"],
 	histories: {

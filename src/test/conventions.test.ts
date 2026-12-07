@@ -18,15 +18,15 @@ const files = Object.entries(sources).map(([path, text]) => [path, code(text)] a
 const under = (...dirs: string[]) => files.filter(([path]) => dirs.some((dir) => path.startsWith(dir)));
 
 /** Every string literal in a file (quotes and template literals), the places class names are written. */
-const literals = (text: string) => [...text.matchAll(/"([^"\n]*)"|'([^'\n]*)'|`([^`]*)`/g)].map((m) => m[1] ?? m[2] ?? m[3]);
+const literals = (text: string) => [...text.matchAll(/"([^"\n]*)"|'([^'\n]*)'|`([^`]*)`/g)].map((m) => m[1] ?? m[2] ?? m[3] ?? "");
 /** A literal that reads as a list of Tailwind classes: lowercase class-shaped words, one with a variant or a dash. */
 const classy = (literal: string) => {
 	const words = literal.trim().split(/\s+/);
 	return words.every((w) => /^!?-?[a-z0-9@][\w:/.\[\]&>()%#=*,'"!-]*$/.test(w)) && words.some((w) => /[-:]/.test(w));
 };
 /** Class lists in a file: class and className attributes, and literals that read as class lists (cn(), cva(), style modules). */
-const classLists = (text: string) => [
-	...[...text.matchAll(/\bclass(?:Name)?=\s*(?:"([^"]*)"|'([^']*)'|\{\s*["'`]([^"'`]*)["'`]\s*\})/g)].map((m) => m[1] ?? m[2] ?? m[3]),
+const classLists = (text: string): string[] => [
+	...[...text.matchAll(/\bclass(?:Name)?=\s*(?:"([^"]*)"|'([^']*)'|\{\s*["'`]([^"'`]*)["'`]\s*\})/g)].map((m) => m[1] ?? m[2] ?? m[3] ?? ""),
 	...literals(text).filter(classy),
 ];
 const markup = under("/src/components/", "/src/site/", "/src/layouts/", "/src/pages/");
@@ -67,7 +67,7 @@ describe("styles", () => {
 
 	test("Tailwind scans every file that writes classes", () => {
 		// global.css imports Tailwind with source(none): a class in a file no @source line names is never generated.
-		const sourcesInCss = [...globalCss.matchAll(/@source\s+"([^"]+)"/g)].map((m) => new URL(m[1], "file:///src/styles/").pathname);
+		const sourcesInCss = [...globalCss.matchAll(/@source\s+"([^"]+)"/g)].map((m) => new URL(m[1] ?? "", "file:///src/styles/").pathname);
 		const scanned = (path: string) =>
 			sourcesInCss.some((source) => {
 				if (source.endsWith("/**/*.tsx")) return path.endsWith(".tsx") && path.startsWith(source.slice(0, -"**/*.tsx".length));

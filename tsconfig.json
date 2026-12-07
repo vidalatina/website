@@ -5,10 +5,12 @@
 		"**/*"
 	],
 	"exclude": [
-		"dist"
+		"dist",
+		"oracles",
+		".claude"
 	],
 	"compilerOptions": {
-		"baseUrl": ".",
+		"noUncheckedIndexedAccess": true,
 		"paths": {
 			"@/*": [
 				"./src/*"

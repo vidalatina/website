@@ -1,6 +1,6 @@
 import { StyleTag } from "@/components/vl/common";
 import { card, ghostButton, tag } from "@/components/vl/home/styles";
-import type { Contact, L10n, Lang, Photo, Shown, Venue, VLEvent } from "@/data/types";
+import type { Contact, Lang, Photo, Shown, Venue, VLEvent } from "@/data/types";
 import { t } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { DateBadge, Poster } from "./PosterCard";

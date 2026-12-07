@@ -16,7 +16,7 @@ test("an event card shows the date badge, times, prices and how to book", async 
 	);
 	const date = screen.container.querySelector("time");
 	expect(date?.getAttribute("datetime")).toBe("2026-11-27");
-	expect(date?.textContent?.replace(/\s+/g, " ")).toBe("11/27 (金)");
+	expect(date?.textContent.replace(/\s+/g, " ")).toBe("11/27 (金)");
 	await expect
 		.element(screen.getByRole("heading", { level: 3 }).getByRole("link"))
 		.toHaveAttribute("href", "/events/2026-11-27-gabriel-palatchi");

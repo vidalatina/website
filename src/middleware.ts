@@ -69,7 +69,11 @@ async function pages(context: APIContext, next: MiddlewareNext): Promise<Respons
 		return new Response(null, { status: 301, headers: { Location: `${path.replace(/\/+$/, "")}${context.url.search}` } });
 	}
 
-	const response = await next();
+	return wholePage(context, await next());
+}
+
+/** A rendered page read to the end: one that arrives cut off is neither kept nor shown. */
+async function wholePage(context: APIContext, response: Response): Promise<Response> {
 	if (response.status !== 200 || !response.headers.get("content-type")?.includes("text/html")) return response;
 	// Cloudflare keeps a rendered page for visitors (see `routeRules` in astro.config.mjs). A page whose
 	// rendering failed part way, say because the database refused a read, arrives cut off with status 200.
@@ -81,7 +85,8 @@ async function pages(context: APIContext, next: MiddlewareNext): Promise<Respons
 		console.error("The page could not be rendered to the end.", error);
 	}
 	if (!html.trimEnd().endsWith("</html>")) {
-		context.cache?.set(false);
+		context.cache.set(false);
+		const path = context.url.pathname;
 		return unavailablePage(path === "/en" || path.startsWith("/en/") ? "en" : "ja");
 	}
 	const page = new Response(html, response);

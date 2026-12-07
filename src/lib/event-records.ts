@@ -37,13 +37,13 @@ const slotKinds: Slot["kind"][] = ["doors", "lesson", "party", "show", "other"];
 export const oneOf = <T extends string>(options: T[], value: unknown, fallback: T): T =>
 	options.includes(value as T) ? (value as T) : fallback;
 
-const rows = (value: unknown): Record<string, unknown>[] =>
-	Array.isArray(value) ? value.filter((row) => row !== null && typeof row === "object") : [];
+const isRow = (row: unknown): row is Record<string, unknown> => row !== null && typeof row === "object";
+const rows = (value: unknown): Record<string, unknown>[] => (Array.isArray(value) ? value.filter(isRow) : []);
 
 /** Where an uploaded image is served from: its own address, or the site's media route for a stored file. */
-export const imageSrc = (image: { src?: string; meta?: { storageKey?: unknown } }) => {
-	if (image.src) return image.src;
-	const key = image.meta?.storageKey;
+export const imageSrc = (image: { src?: string; meta?: { storageKey?: unknown } } | null | undefined) => {
+	if (image?.src) return image.src;
+	const key = image?.meta?.storageKey;
 	return typeof key === "string" && /^[A-Za-z0-9._-]+$/.test(key) ? `/_emdash/api/media/file/${key}` : undefined;
 };
 
@@ -121,76 +121,85 @@ export function toEvents(records: EventRecord[], fallbackPhotos: Record<string, 
 	const groups = new Map<string, Partial<Record<Lang, EventRecord>>>();
 	for (const record of records) {
 		if (!record.slug || (record.locale !== "ja" && record.locale !== "en")) continue;
-		const group = groups.get(record.translationGroup) ?? {};
-		group[record.locale] = record;
-		groups.set(record.translationGroup, group);
+		groups.set(record.translationGroup, { ...groups.get(record.translationGroup), [record.locale]: record });
 	}
+	const found = [...groups.values()].flatMap((group) => toEvent(group, fallbackPhotos) ?? []);
+	return {
+		events: found.map(({ event }) => event).sort((a, b) => a.date.localeCompare(b.date)),
+		photos: found.flatMap(({ photo }) => photo ?? []),
+	};
+}
 
-	const events: VLEvent[] = [];
-	const photos: Photo[] = [];
-	for (const group of groups.values()) {
-		const main = group.ja ?? group.en;
-		if (!main?.slug) continue;
-		const ja = group.ja ?? main;
-		const en = group.en ?? main;
-		const say = (pick: (record: EventRecord) => string | null | undefined): L10n | undefined => {
-			const a = textOf(pick(ja));
-			const b = textOf(pick(en));
-			return a || b ? { ja: a || b, en: b || a } : undefined;
-		};
-		const title = say((r) => r.title);
-		if (!title) continue;
+/** `value` without its undefined properties, so a fact that is missing is a missing key. */
+const defined = <T extends object>(value: T) => Object.fromEntries(Object.entries(value).filter(([, item]) => item !== undefined)) as T;
 
-		const slug = main.slug;
-		const aliases = [group.ja?.slug, group.en?.slug].filter((s): s is string => !!s && s !== slug);
-		const flyerSrc = main.flyer ? imageSrc(main.flyer) : undefined;
-		const flyer = flyerSrc ? main.flyer : undefined;
-		if (flyer && flyerSrc) {
-			// Saved without a size (one of the site's own flyers, picked in the dashboard): its size from the photo list.
-			const { width, height } =
-				flyer.width && flyer.height ? { width: flyer.width, height: flyer.height } : (sizeOf(flyerSrc) ?? { width: 1200, height: 1500 });
-			photos.push({
-				id: `flyer:${slug}`,
-				src: flyerSrc,
-				width,
-				height,
-				alt: { ja: flyer.alt || title.ja, en: flyer.alt || title.en },
-			});
-		}
-		const photoId = flyer ? `flyer:${slug}` : fallbackPhotos[slug];
-		const organizer = say((r) => r.organizer);
-		const organizerUrl = textOf(main.organizer_url);
-		const performer = say((r) => r.performer);
-		const publishedAt = firstPublished([group.ja?.publishedAt, group.en?.publishedAt]);
-		const bring = say((r) => r.bring);
+/** An entry's database id, when it has one. */
+const idOf = (record: EventRecord | undefined) => record?.id || undefined;
 
-		const entries = {
-			...(typeof group.ja?.id === "string" ? { ja: group.ja.id } : {}),
-			...(typeof group.en?.id === "string" ? { en: group.en.id } : {}),
-		};
-		events.push({
-			slug,
-			...(aliases.length ? { aliases } : {}),
-			...(entries.ja || entries.en ? { entries } : {}),
-			title,
-			date: osakaDay(main.date),
-			venue: oneOf(venues, main.venue, "studio"),
-			styles: danceStyles.filter((s) => main.styles?.includes(s)),
-			kind: oneOf(kinds, main.kind, "party"),
-			summary: say((r) => r.summary) ?? { ja: "", en: "" },
-			body: say((r) => r.body) ?? { ja: "", en: "" },
-			slots: toSlots(main.slots),
-			prices: toPrices(main.prices),
-			booking: oneOf(bookings, main.booking, "recommended"),
-			...(main.capacity ? { capacity: main.capacity } : {}),
-			...(organizer ? { organizer } : {}),
-			...(/^https?:\/\//.test(organizerUrl) ? { organizerUrl } : {}),
-			...(performer ? { performer } : {}),
-			...(publishedAt ? { publishedAt } : {}),
-			...(bring ? { bring } : {}),
-			...(photoId ? { photoId } : {}),
-		});
-	}
-	events.sort((a, b) => a.date.localeCompare(b.date));
-	return { events, photos };
+/** An event's other address (the slug of the entry that does not name it) and its entries' ids, each when there is one. */
+function entriesOf(group: Partial<Record<Lang, EventRecord>>, slug: string) {
+	const aliases = [group.ja?.slug, group.en?.slug].filter((s): s is string => !!s && s !== slug);
+	const entries = defined({ ja: idOf(group.ja), en: idOf(group.en) });
+	return { aliases: aliases.length ? aliases : undefined, entries: Object.keys(entries).length ? entries : undefined };
+}
+
+/** The flyer uploaded for an event, described by its own words or else by the event's title. */
+function flyerOf(flyer: EventRecord["flyer"], slug: string, title: L10n): Photo | undefined {
+	const src = imageSrc(flyer);
+	if (!flyer || !src) return undefined;
+	// Saved without a size (one of the site's own flyers, picked in the dashboard): its size from the photo list.
+	const size = flyer.width && flyer.height ? { width: flyer.width, height: flyer.height } : (sizeOf(src) ?? { width: 1200, height: 1500 });
+	return { id: `flyer:${slug}`, src, ...size, alt: { ja: flyer.alt || title.ja, en: flyer.alt || title.en } };
+}
+
+type EventText = "title" | "summary" | "body" | "organizer" | "performer" | "bring";
+/** Reads a text in both languages, each entry falling back to the other's; nothing when both are empty. */
+const textsIn =
+	(ja: EventRecord, en: EventRecord) =>
+	(field: EventText): L10n | undefined => {
+		const a = textOf(ja[field]);
+		const b = textOf(en[field]);
+		return a || b ? { ja: a || b, en: b || a } : undefined;
+	};
+
+/** The facts both languages of an event share: they come from one entry, the Japanese one when there is one. */
+function factsOf(main: EventRecord) {
+	const organizerUrl = textOf(main.organizer_url);
+	return {
+		date: osakaDay(main.date),
+		venue: oneOf(venues, main.venue, "studio"),
+		styles: danceStyles.filter((s) => main.styles?.includes(s)),
+		kind: oneOf(kinds, main.kind, "party"),
+		slots: toSlots(main.slots),
+		prices: toPrices(main.prices),
+		booking: oneOf(bookings, main.booking, "recommended"),
+		capacity: main.capacity || undefined,
+		organizerUrl: /^https?:\/\//.test(organizerUrl) ? organizerUrl : undefined,
+	};
+}
+
+/** One event from its entries, with its uploaded flyer if it has one; nothing for an event without a title. */
+function toEvent(group: Partial<Record<Lang, EventRecord>>, fallbackPhotos: Record<string, string>): { event: VLEvent; photo?: Photo } | undefined {
+	const main = group.ja ?? group.en;
+	if (!main?.slug) return undefined;
+	const say = textsIn(group.ja ?? main, group.en ?? main);
+	const title = say("title");
+	if (!title) return undefined;
+
+	const slug = main.slug;
+	const photo = flyerOf(main.flyer, slug, title);
+	const event = defined({
+		slug,
+		...entriesOf(group, slug),
+		title,
+		...factsOf(main),
+		summary: say("summary") ?? { ja: "", en: "" },
+		body: say("body") ?? { ja: "", en: "" },
+		organizer: say("organizer"),
+		performer: say("performer"),
+		publishedAt: firstPublished([group.ja?.publishedAt, group.en?.publishedAt]),
+		bring: say("bring"),
+		photoId: photo?.id ?? fallbackPhotos[slug],
+	});
+	return { event, photo };
 }

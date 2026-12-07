@@ -63,7 +63,7 @@ export function refuseNew(entries: PageEntry[], locale: string | undefined, tran
 export function refuseRequest(method: string, path: string, body?: unknown): string | undefined {
 	if (method !== "POST") return undefined;
 	const rest = /^\/_emdash\/api\/content\/([^/]+)\/[^/]+\/duplicate\/?$/.exec(path);
-	if (rest) return duplicateMessage(rest[1]!);
+	if (rest?.[1]) return duplicateMessage(rest[1]);
 	if (path.replace(/\/$/, "") !== "/_emdash/api/mcp") return undefined;
 	const call = body as { method?: unknown; params?: { name?: unknown; arguments?: { collection?: unknown } } } | null;
 	const collection = call?.params?.arguments?.collection;

@@ -9,11 +9,13 @@ import { formCollection, pageForms } from "@/site/routes";
  */
 export async function pendingForms(lang: Lang): Promise<{ collection: string; id: string }[]> {
 	const reads = [...pageForms.map((page) => ({ collection: formCollection(page), locale: lang })), { collection: "details", locale: "ja" as Lang }];
-	const answers = await Promise.all(reads.map(({ collection, locale }) => getEmDashCollection(collection as "details", { locale, status: "published" })));
-	return answers.flatMap((answer, index) =>
+	const answers = await Promise.all(
+		reads.map(async ({ collection, locale }) => ({ collection, answer: await getEmDashCollection(collection as "details", { locale, status: "published" }) })),
+	);
+	return answers.flatMap(({ collection, answer }) =>
 		answer.entries.flatMap((entry) => {
 			const data = entry.data as { id: string; draftRevisionId?: string | null; liveRevisionId?: string | null };
-			return data.draftRevisionId && data.draftRevisionId !== data.liveRevisionId ? [{ collection: reads[index]!.collection, id: data.id }] : [];
+			return data.draftRevisionId && data.draftRevisionId !== data.liveRevisionId ? [{ collection, id: data.id }] : [];
 		}),
 	);
 }

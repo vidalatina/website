@@ -96,7 +96,7 @@ export function ContactForm({ lang, turnstileSiteKey }: ContactFormProps) {
 				onSubmit={(e) => {
 					e.preventDefault();
 					// Not disabled while sending, so the button keeps focus; a second press waits for the first.
-					if (!form.state.isSubmitting) form.handleSubmit();
+					if (!form.state.isSubmitting) void form.handleSubmit();
 				}}
 				className="grid gap-[14px]"
 			>
