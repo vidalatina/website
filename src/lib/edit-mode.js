@@ -169,6 +169,87 @@ document.addEventListener(
 			document.dispatchEvent(new CustomEvent("emdash:content-changed", { detail: { collection: entry.collection, id: entry.id } }));
 		});
 	}
+	// EmDash's picture popup has a description box for the alt kept inside the picture: both languages share
+	// it, and the site never shows it. A calendar and a site photo have a description of their own, one per
+	// language (their entry's "alt"). For those, the box shows and saves that one instead: the entry is read
+	// when the popup opens, and what is typed is kept from EmDash's own handler and saved to the entry.
+	// On a page whose language has no entry of its own the picture opens the other language's entry, and
+	// typing there would replace that language's words: the box is switched off and says where to go.
+	var described = { month_calendars: true, photos: true };
+	var english = document.documentElement.lang === "en";
+	var api = function (ref) {
+		return "/_emdash/api/content/" + encodeURIComponent(ref.collection) + "/" + encodeURIComponent(ref.id);
+	};
+	var clicked = null;
+	var box = null;
+	document.addEventListener(
+		"click",
+		function (event) {
+			// As EmDash does: the nearest marked element that names a field.
+			for (var el = event.target; el && el.getAttribute; el = el.parentElement) {
+				try {
+					var ref = JSON.parse(el.getAttribute("data-emdash-ref") || "null");
+					if (ref && ref.field) {
+						clicked = ref;
+						return;
+					}
+				} catch (e) {}
+			}
+		},
+		true,
+	);
+	function takeOver() {
+		var input = document.getElementById("emdash-img-alt");
+		if (!input) box = null;
+		if (!input || (box && box.input === input) || !clicked || !described[clicked.collection]) return;
+		var mine = (box = { input: input, ref: clicked, timer: 0 });
+		input.disabled = true;
+		input.value = "";
+		fetch(api(mine.ref), { credentials: "same-origin", headers: { "X-EmDash-Request": "1" } })
+			.then(function (res) {
+				return res.json();
+			})
+			.then(function (body) {
+				var item = body.data.item;
+				if (item.locale !== document.documentElement.lang) {
+					input.placeholder = english ? "Add the English version in the dashboard first (Translations)" : "先にダッシュボードの Translations で日本語版を追加してください";
+					return;
+				}
+				input.value = item.data.alt || "";
+				input.disabled = false;
+			})
+			.catch(function () {
+				input.placeholder = english ? "Could not be loaded: close and open again" : "読み込めませんでした。閉じてもう一度開いてください";
+			});
+	}
+	document.addEventListener(
+		"input",
+		function (event) {
+			var mine = box;
+			if (!mine || event.target !== mine.input) return;
+			event.stopPropagation();
+			clearTimeout(mine.timer);
+			mine.timer = setTimeout(function () {
+				fetch(api(mine.ref), {
+					method: "PUT",
+					credentials: "same-origin",
+					headers: { "Content-Type": "application/json", "X-EmDash-Request": "1" },
+					body: JSON.stringify({ data: { alt: mine.input.value } }),
+				})
+					.then(function (res) {
+						mine.input.style.outline = res.ok ? "" : "2px solid #e5484d";
+						// The toolbar then offers to publish the entry.
+						if (res.ok) document.dispatchEvent(new CustomEvent("emdash:content-changed", { detail: { collection: mine.ref.collection, id: mine.ref.id } }));
+					})
+					.catch(function () {
+						mine.input.style.outline = "2px solid #e5484d";
+					});
+			}, 500);
+		},
+		true,
+	);
+	// The popup is added to <body> itself.
+	new MutationObserver(takeOver).observe(document.body, { childList: true });
 	mark();
 	var timer;
 	new MutationObserver(function () {

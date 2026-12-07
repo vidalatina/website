@@ -1,8 +1,9 @@
-import { afterAll, beforeAll, describe, expect, test } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 import editScript from "@/lib/edit-mode.js?raw";
 import toolbarScript from "@/lib/toolbar-after-swap.js?raw";
 // EmDash's own script, as shipped: the one the layout's script looks for after a page swap.
 import emdashBootstrap from "/node_modules/emdash/src/visual-editing/toolbar-bootstrap.ts?raw";
+import emdashToolbar from "/node_modules/emdash/src/visual-editing/toolbar.ts?raw";
 
 const ref = (field: string) => `data-emdash-ref='${JSON.stringify({ collection: "page_home", id: "home-en", field })}'`;
 const refOf = (id: string) => JSON.parse(document.getElementById(id)?.getAttribute("data-emdash-ref") ?? "null");
@@ -27,6 +28,7 @@ beforeAll(() => {
 			<div id="hero" style="position: relative; width: 100px; height: 60px; overflow: hidden"><img id="larger" src="/photos/floor.jpg" alt="" style="display: block; width: 100%; height: 60px; transform: scale(1.4); opacity: 0.9" /><div style="position: absolute; inset: 0; pointer-events: none"></div></div>
 			<article style="display: flex; width: 200px; height: 80px; overflow: hidden; border-radius: 8px"><div style="position: relative; width: 70px"><img id="side" src="/photos/floor.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%" /></div><p>Text</p></article>
 			<div id="calendar" data-vl-edit="month_calendars:2026-12:image"><div style="width: 80px; margin: auto"><button id="calendar-frame" style="display: block; overflow: hidden; border-radius: 10px"><img src="/calendars/dec.jpg" alt="" style="display: block; width: 80px; height: 100px" /></button></div></div>
+			<div id="flyer" data-emdash-ref='${JSON.stringify({ collection: "events", id: "event-1", field: "flyer" })}'><img src="/flyers/night.jpg" alt="" /></div>
 			<a id="link" href="/en/about">About us</a>
 			<a id="anchor" href="${location.pathname}#faq">Questions</a>
 		</main>
@@ -37,6 +39,7 @@ beforeAll(() => {
 			{ collection: "page_about", id: "about-en" },
 		])}</script>`;
 	document.body.appendChild(root);
+	document.documentElement.lang = "en";
 	new Function(editScript)();
 });
 
@@ -123,6 +126,74 @@ describe("edit mode marks the page", () => {
 		};
 		expect(click("link").searchParams.get("_edit")).toBe("1");
 		expect(click("anchor").searchParams.has("_edit")).toBe(false);
+	});
+});
+
+describe("the description box of EmDash's picture popup", () => {
+	let popup: HTMLElement | undefined;
+	afterEach(() => {
+		popup?.remove();
+		vi.restoreAllMocks();
+	});
+
+	/** Clicks the picture in `holder`, then shows a popup as EmDash builds it, its box holding the picture's shared alt. */
+	async function open(holder: string, entry: { locale: string; alt: string }) {
+		const calls: { url: string; method: string; body: unknown }[] = [];
+		vi.spyOn(window, "fetch").mockImplementation((url, init) => {
+			calls.push({ url: String(url), method: init?.method ?? "GET", body: typeof init?.body === "string" ? JSON.parse(init.body) : undefined });
+			return Promise.resolve(Response.json({ success: true, data: { item: { locale: entry.locale, data: { alt: entry.alt } } } }));
+		});
+		document.querySelector(`#${holder} img`)?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+		popup = document.createElement("div");
+		popup.innerHTML = `<input type="text" id="emdash-img-alt" value="Shared" placeholder="Describe the image" />`;
+		document.body.appendChild(popup);
+		const input = popup.querySelector("input") as HTMLInputElement;
+		// EmDash's own handler, which saves what is typed into the picture.
+		const emdash = vi.fn();
+		input.addEventListener("input", emdash);
+		const type = (value: string) => {
+			input.value = value;
+			input.dispatchEvent(new Event("input", { bubbles: true }));
+		};
+		await new Promise((done) => setTimeout(done, 50));
+		return { input, calls, emdash, type };
+	}
+
+	test("for a calendar it shows the entry's own description, and saves what is typed to the entry, not to the picture", async () => {
+		const { input, calls, emdash, type } = await open("calendar", { locale: "en", alt: "December's calendar" });
+		expect(input.value).toBe("December's calendar");
+		expect(input.disabled).toBe(false);
+		const changed = vi.fn();
+		document.addEventListener("emdash:content-changed", changed, { once: true });
+		type("December 2026");
+		await expect.poll(() => calls.find((call) => call.method === "PUT")).toEqual({
+			url: "/_emdash/api/content/month_calendars/calendar-1",
+			method: "PUT",
+			body: { data: { alt: "December 2026" } },
+		});
+		expect(emdash).not.toHaveBeenCalled();
+		await expect.poll(() => changed.mock.calls.length).toBe(1);
+	});
+
+	test("on a page whose language has no entry of its own, the box is off: typing would replace the other language's words", async () => {
+		const { input, calls } = await open("calendar", { locale: "ja", alt: "12月のカレンダー" });
+		expect(input.disabled).toBe(true);
+		expect(input.value).toBe("");
+		expect(input.placeholder).toContain("Translations");
+		expect(calls.every((call) => call.method === "GET")).toBe(true);
+	});
+
+	test("a picture with no description of its own (an event's flyer) keeps EmDash's box as it is", async () => {
+		const { input, calls, emdash, type } = await open("flyer", { locale: "en", alt: "" });
+		expect(input.value).toBe("Shared");
+		type("A flyer");
+		expect(emdash).toHaveBeenCalledOnce();
+		expect(calls).toEqual([]);
+	});
+
+	test("EmDash's script still builds the box the page looks for", () => {
+		expect(emdashToolbar).toContain('id="emdash-img-alt"');
+		expect(emdashToolbar).toContain("document.body.appendChild(backdrop)");
 	});
 });
 
