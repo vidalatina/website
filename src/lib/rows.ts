@@ -1,4 +1,4 @@
-import type { Lang } from "@/data/types";
+import type { L10n, Lang, Shown } from "@/data/types";
 
 const cell = (row: object, key: string): string => {
 	const value: unknown = Reflect.get(row, key);
@@ -18,3 +18,6 @@ export const rowTexts = (value: unknown, lang: Lang, column = "text"): string[] 
 		return text ? [text] : [];
 	});
 };
+
+/** A text kept in both languages (a price's name, a venue's), in one, with its edit attribute. */
+export const shownIn = (value: L10n, lang: Lang): Shown => ({ text: value[lang], edit: value.edit });

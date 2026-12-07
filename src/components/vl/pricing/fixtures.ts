@@ -1,8 +1,9 @@
 // Test fixtures from docs/content-inventory.md (sections 2.1, 2.2, 2.3, 2.5, 2.7).
-import type { L10n } from "@/data/types";
+import { copy } from "@/data/copy";
+import type { L10n, Lang, Shown } from "@/data/types";
 import type { GroupPriceGroup } from "./GroupPrices";
 import type { HireRate } from "./HireRates";
-import type { LessonPack, PrivateLessonPrice } from "./PrivateLessons";
+import type { PrivateLessonPrice } from "./PrivateLessons";
 
 export const groupNote: L10n = {
 	ja: "どの料金にも1ドリンクが含まれます。",
@@ -48,7 +49,7 @@ export const privatePrices: PrivateLessonPrice[] = [
 	{ people: 5, orMore: true },
 ];
 
-export const packs: LessonPack[] = [
+const packs = [
 	{
 		id: "pack-5",
 		label: { ja: "5回券", en: "5 lessons" },
@@ -89,15 +90,37 @@ export const privateNote: L10n = {
 	en: "Lenny and Mio teach together. The price is the same if you ask for only one of them.",
 };
 
-export const hireRates: HireRate[] = [
-	{ id: "half", name: { ja: "6時間", en: "6 hours" }, label: { ja: "半日", en: "Half day" }, amount: 60000 },
-	{ id: "full", name: { ja: "12時間", en: "12 hours" }, label: { ja: "1日", en: "Full day" }, amount: 90000 },
+export const hireRates = (lang: Lang): HireRate[] => [
+	{ id: "half", name: { text: { ja: "6時間", en: "6 hours" }[lang] }, label: { text: { ja: "半日", en: "Half day" }[lang] }, amount: 60000 },
+	{ id: "full", name: { text: { ja: "12時間", en: "12 hours" }[lang] }, label: { text: { ja: "1日", en: "Full day" }[lang] }, amount: 90000 },
 ];
 
-export const hireNotes: L10n[] = [
-	{ ja: "料金はすべて税込です。", en: "All rates include tax." },
-	{
-		ja: "ご来場の方お一人につき1ドリンク（¥500）が別途かかります。\n受付スタッフもご相談ください。",
-		en: "Each guest adds one ¥500 drink; further drinks are paid at the bar.\nReception staff on request.",
-	},
-];
+export const hireNotes = (lang: Lang): Shown[] =>
+	[
+		{ ja: "料金はすべて税込です。", en: "All rates include tax." },
+		{
+			ja: "ご来場の方お一人につき1ドリンク（¥500）が別途かかります。\n受付スタッフもご相談ください。",
+			en: "Each guest adds one ¥500 drink; further drinks are paid at the bar.\nReception staff on request.",
+		},
+	].map((note) => ({ text: note[lang] }));
+
+/** The private lesson cards' props in one language. */
+export function privateLessons(lang: Lang) {
+	const one = (text: L10n): Shown => ({ text: text[lang] });
+	const t = copy.lessons.private;
+	return {
+		texts: {
+			perPersonHour: one(t.perPersonHour),
+			packsTitle: one(t.packsTitle),
+			stylesTitle: one(t.stylesTitle),
+			reasonsTitle: one(t.reasonsTitle),
+			askDate: one(t.askDate),
+		},
+		prices: privatePrices,
+		packs: packs.map((pack) => ({ ...pack, label: one(pack.label), validity: one(pack.validity) })),
+		styles: privateStyles.map(one),
+		reasons: privateReasons.map(one),
+		note: one(privateNote),
+		requestHref: "https://ig.me/m/vidalatinajapan",
+	};
+}

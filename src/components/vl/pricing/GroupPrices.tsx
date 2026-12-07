@@ -2,7 +2,7 @@ import { useId } from "react";
 import { Price } from "@/components/vl/common";
 import { Poster } from "@/components/vl/events/PosterCard";
 import { card } from "@/components/vl/home/styles";
-import type { EditAttrs, L10n, Lang, Photo, PriceTier } from "@/data/types";
+import type { L10n, Lang, Photo, PriceTier, Shown } from "@/data/types";
 import { t } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { s } from "./strings";
@@ -43,11 +43,9 @@ export interface GroupPricesProps {
 	lang: Lang;
 	rows: GroupPriceGroup[];
 	/** Shown above the cards: "Every price includes one drink." */
-	note: L10n;
-	/** In edit mode, the note's dashboard field. */
-	noteEdit?: EditAttrs;
+	note: Shown;
 	/** Visible caption naming the prices. */
-	caption?: L10n;
+	caption?: string;
 	className?: string;
 }
 
@@ -55,7 +53,7 @@ export interface GroupPricesProps {
  * Class-night prices as the mockup's schedule cards: one card per night with its day, its hours and its
  * prices, two to a row from 720px.
  */
-export function GroupPrices({ lang, rows, note, noteEdit, caption, className }: GroupPricesProps) {
+export function GroupPrices({ lang, rows, note, caption, className }: GroupPricesProps) {
 	const str = s(lang);
 	const noteId = useId();
 	// The line above the cards already says the note most tiers repeat (one drink),
@@ -68,8 +66,8 @@ export function GroupPrices({ lang, rows, note, noteEdit, caption, className }: 
 	const repeated = uses !== undefined && uses > 1 ? commonNote : undefined;
 	return (
 		<div className={className}>
-			<p {...noteEdit} id={noteId} className="text-highlight m-0 mb-[18px] text-[17.5px] leading-normal font-black">
-				{t(note, lang)}
+			<p {...note.edit} id={noteId} className="text-highlight m-0 mb-[18px] text-[17.5px] leading-normal font-black">
+				{note.text}
 			</p>
 			<div className="grid gap-[18px] min-[720px]:grid-cols-2">
 				{rows.map((group) => {
@@ -131,7 +129,7 @@ export function GroupPrices({ lang, rows, note, noteEdit, caption, className }: 
 							<table className="mt-3.5 w-full border-collapse text-left" aria-describedby={noteId}>
 								{caption ? (
 									<caption className="sr-only">
-										{t(caption, lang)}: {t(group.title, lang)}
+										{caption}: {t(group.title, lang)}
 									</caption>
 								) : null}
 								<thead className="sr-only">
