@@ -32,5 +32,5 @@ export function contactSchema(lang: Lang): z.ZodType<ContactValues, ContactValue
 		phone: z.string().refine((v) => !v.trim() || isPhone(normalize(v)), f.errorPhone),
 		subject: z.enum(contactSubjects),
 		message: required(f.errorMessage),
-	}) as unknown as z.ZodType<ContactValues, ContactValues>;
+	});
 }

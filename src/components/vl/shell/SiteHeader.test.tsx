@@ -46,7 +46,7 @@ test("English header: the mockup's seven pills under /en, the current one marked
 	expect(links).toHaveLength(expected.length);
 	for (const [i, [name, path]] of expected.entries()) {
 		// Each pill shows the Japanese name small under the English one.
-		expect(links[i]?.textContent?.startsWith(name)).toBe(true);
+		expect(links[i]?.textContent.startsWith(name)).toBe(true);
 		expect(links[i]?.getAttribute("href")).toBe(path);
 	}
 	expect(links[2]?.getAttribute("aria-current")).toBe("page");

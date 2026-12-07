@@ -305,9 +305,11 @@ export function splitFeatured(events: VLEvent[]): {
 	featured?: { event: VLEvent; bannerId: string };
 	rest: VLEvent[];
 } {
-	const event = events.find((item) => featuredBanners[item.slug]);
-	if (!event) return { rest: events };
-	return { featured: { event, bannerId: featuredBanners[event.slug] }, rest: events.filter((item) => item !== event) };
+	for (const event of events) {
+		const bannerId = featuredBanners[event.slug];
+		if (bannerId) return { featured: { event, bannerId }, rest: events.filter((item) => item !== event) };
+	}
+	return { rest: events };
 }
 
 /** Events on or after `from` (ISO date), soonest first. */

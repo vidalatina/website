@@ -192,9 +192,11 @@ describe("HireRates", () => {
 		const screen = await render(<HireRates lang="en" rates={hireRates("en")} notes={hireNotes("en")} />);
 		const notes = screen.container.querySelectorAll("p");
 		expect(notes).toHaveLength(2);
-		expect(getComputedStyle(notes[1]).whiteSpace).toBe("pre-line");
+		const typed = notes[1];
+		if (!typed) throw new Error("The rates have no second note.");
+		expect(getComputedStyle(typed).whiteSpace).toBe("pre-line");
 		// The line break the studio typed is kept, and pre-line draws it.
-		expect(notes[1].textContent).toContain("\n");
+		expect(typed.textContent).toContain("\n");
 	});
 
 	test("screenshots", async () => {

@@ -51,7 +51,10 @@ export function followDashboardLanguage() {
 	};
 
 	const fixAll = (root: Node) => {
-		if (root.nodeType === Node.TEXT_NODE) return fix(root as Text);
+		if (root.nodeType === Node.TEXT_NODE) {
+			fix(root as Text);
+			return;
+		}
 		const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
 		for (let node = walker.nextNode(); node; node = walker.nextNode()) fix(node as Text);
 	};
@@ -62,7 +65,8 @@ export function followDashboardLanguage() {
 		if (next !== lang) {
 			// A new language: every text it changed goes back to both halves, then the new half is taken.
 			lang = next;
-			return fixAll(document.body);
+			fixAll(document.body);
+			return;
 		}
 		for (const record of records) {
 			if (record.type === "characterData") fix(record.target as Text);

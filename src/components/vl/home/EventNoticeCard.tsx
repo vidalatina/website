@@ -80,11 +80,11 @@ export function EventNoticeCard({
 						{contact.social.instagramHandle}
 					</a>
 					<span aria-hidden="true"> ／ </span>
-					<a {...contact.edit?.phone} href={contact.phoneHref} className={cn(link, "whitespace-nowrap")}>
+					<a {...contact.edit.phone} href={contact.phoneHref} className={cn(link, "whitespace-nowrap")}>
 						{contact.phone}
 					</a>
 					<span aria-hidden="true"> ／ </span>
-					<a {...contact.edit?.email} href={`mailto:${contact.email}`} className={cn(link, "inline-block max-w-full [overflow-wrap:anywhere]")}>
+					<a {...contact.edit.email} href={`mailto:${contact.email}`} className={cn(link, "inline-block max-w-full [overflow-wrap:anywhere]")}>
 						{contact.email}
 					</a>
 				</p>

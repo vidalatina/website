@@ -6,7 +6,7 @@ import type { Lang } from "@/data/types";
  * Start it in the same `Promise.all` as the page's other reads: EmDash sends reads begun together to the database
  * as one batch, and each trip there costs about 80 ms.
  */
-export async function pageEntry<T extends keyof EmDashCollections & string>(
+export async function pageEntry<T extends keyof EmDashCollections>(
 	type: T,
 	slug: string,
 	lang: Lang,

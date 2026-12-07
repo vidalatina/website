@@ -24,10 +24,13 @@ export const GET: APIRoute = async ({ url }) => {
 	const current = events.filter((event) => event.date >= cutoff);
 	// The same page in each language, and the one to show a reader of neither: the Japanese, or else the first.
 	const alternates = (addresses: Partial<Record<Lang, string>>) => {
-		const written = langs.flatMap((lang) => (addresses[lang] ? [[lang, addresses[lang]]] : []));
+		const written = langs.flatMap((lang): [string, string][] => {
+			const to = addresses[lang];
+			return to ? [[lang, to]] : [];
+		});
 		const first = written[0];
 		return first && written.length > 1
-			? [...written, ["x-default", first[1]]].map(([code, to]) => `<xhtml:link rel="alternate" hreflang="${code}" href="${escape(origin + to)}"/>`).join("")
+			? [...written, ["x-default", first[1]] satisfies [string, string]].map(([code, to]) => `<xhtml:link rel="alternate" hreflang="${code}" href="${escape(origin + to)}"/>`).join("")
 			: "";
 	};
 	const paired = [...pages, ...current.map((event) => `/events/${event.slug}`)].flatMap((path) =>

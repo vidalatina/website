@@ -2,7 +2,7 @@ import { useId } from "react";
 import { Price } from "@/components/vl/common";
 import { card, goldButton } from "@/components/vl/home/styles";
 import { inlineLink as link } from "./PosterCard";
-import type { Booking, Contact, L10n, Lang, Shown, VLEvent } from "@/data/types";
+import type { Booking, Contact, Lang, Shown, VLEvent } from "@/data/types";
 import { t } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { s } from "./strings";
@@ -97,7 +97,7 @@ export function TicketPanel({ event, lang, texts, contact, className }: TicketPa
 						{str.email}
 					</a>
 					{lang === "ja" ? "、" : ", "}
-					<a {...contact.edit?.phone} href={contact.phoneHref} className={link}>
+					<a {...contact.edit.phone} href={contact.phoneHref} className={link}>
 						{contact.phone}
 					</a>
 				</p>
@@ -113,10 +113,10 @@ export function TicketPanel({ event, lang, texts, contact, className }: TicketPa
 						<p {...texts.orContact.edit} className="text-muted-foreground m-0">
 							{texts.orContact.text}
 						</p>
-						<a {...contact.edit?.email} href={`mailto:${contact.email}`} className={cn(link, "inline-flex min-h-11 w-fit items-center [overflow-wrap:anywhere]")}>
+						<a {...contact.edit.email} href={`mailto:${contact.email}`} className={cn(link, "inline-flex min-h-11 w-fit items-center [overflow-wrap:anywhere]")}>
 							{contact.email}
 						</a>
-						<a {...contact.edit?.phone} href={contact.phoneHref} className={cn(link, "inline-flex min-h-11 w-fit items-center text-[17px] tabular-nums")}>
+						<a {...contact.edit.phone} href={contact.phoneHref} className={cn(link, "inline-flex min-h-11 w-fit items-center text-[17px] tabular-nums")}>
 							{contact.phone}
 						</a>
 					</div>

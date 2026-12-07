@@ -41,7 +41,7 @@ export async function patiently<T>(what: string, run: () => Promise<T>): Promise
 			// the thing already there, which is what was wanted.
 			if (attempt > 1 && error instanceof Error && /already exists/i.test(error.message)) return undefined as T;
 			const refused = error instanceof Error && /invalid|validation|not found|forbidden|unauthor|migration/i.test(error.message);
-			if (refused || attempt >= 10) throw new Error(`${what} failed after ${attempt} tries: ${error instanceof Error ? error.message : error}`);
+			if (refused || attempt >= 10) throw new Error(`${what} failed after ${attempt} tries: ${error instanceof Error ? error.message : String(error)}`);
 			await new Promise((resolve) => setTimeout(resolve, Math.min(attempt * 2000, 10_000)));
 		}
 	}

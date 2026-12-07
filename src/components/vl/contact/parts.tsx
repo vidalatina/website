@@ -74,7 +74,7 @@ export function TextField({
 	const hintId = hint ? `${id}-hint` : undefined;
 	const common = {
 		id,
-		name: field.name,
+		name: String(field.name),
 		value: field.state.value as string,
 		onBlur: field.handleBlur,
 		"aria-invalid": invalid,
@@ -126,7 +126,7 @@ export function SelectField({
 			</FieldLabel>
 			<NativeSelect
 				id={id}
-				name={field.name}
+				name={String(field.name)}
 				value={field.state.value as string}
 				onChange={(e) => field.handleChange(e.target.value)}
 				onBlur={field.handleBlur}

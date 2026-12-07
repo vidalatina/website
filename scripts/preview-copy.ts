@@ -20,14 +20,16 @@ wrangler("d1", "export", live, "--remote", "--output", dump);
 const listed: unknown = JSON.parse(
 	wrangler("d1", "execute", preview, "--remote", "--json", "--command", "SELECT name, sql FROM sqlite_master WHERE type = 'table'"),
 );
-const rows: unknown[] = Array.isArray(listed) && Array.isArray(listed[0]?.results) ? listed[0].results : [];
+const first: unknown = Array.isArray(listed) ? listed[0] : undefined;
+const results: unknown = typeof first === "object" && first ? Reflect.get(first, "results") : undefined;
+const rows: unknown[] = Array.isArray(results) ? results : [];
 /** Each table and the tables it points to (`REFERENCES`), read from how it was created. */
 const pointsTo = new Map<string, Set<string>>();
 for (const row of rows) {
 	const name: unknown = typeof row === "object" && row ? Reflect.get(row, "name") : undefined;
 	const create: unknown = typeof row === "object" && row ? Reflect.get(row, "sql") : undefined;
 	if (typeof name !== "string" || name.startsWith("_cf_") || name.startsWith("sqlite_")) continue;
-	const parents = [...String(create ?? "").matchAll(/REFERENCES\s+"?([\w]+)"?/gi)].map((match) => match[1] ?? "");
+	const parents = [...(typeof create === "string" ? create : "").matchAll(/REFERENCES\s+"?([\w]+)"?/gi)].map((match) => match[1] ?? "");
 	pointsTo.set(name, new Set(parents.filter((parent) => parent !== name)));
 }
 // A table goes only once nothing left points to it: the database checks every foreign key at the end.

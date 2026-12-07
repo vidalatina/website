@@ -42,6 +42,9 @@ async function pairsOf<C extends Collection>(type: C): Promise<{ pairs: Pair<C>[
 	return { pairs: [...groups.values()], entries };
 }
 
+/** The entry that speaks for a pair's shared values: the page language's own (it shows an editor's draft), or the other. */
+const mainOf = <C extends Collection>(pair: Pair<C> | undefined, lang: Lang) => pair?.[lang] ?? pair?.ja ?? pair?.en;
+
 /** A text of an entry in both languages, each falling back to the other; nothing when both are empty. */
 function bothOf(pair: Partial<Record<Lang, { data: object }>>, field: string): L10n | undefined {
 	const ja = textOf(pair.ja && Reflect.get(pair.ja.data, field));
@@ -68,10 +71,10 @@ const parsedDate = (value: unknown) => (value instanceof Date || typeof value ==
 function toRegularNights(pairs: Pair<"regular_nights">[], lang: Lang): RegularNight[] {
 	return pairs.flatMap((pair) => {
 		// All but the name and the note is shared by both languages: the page's own entry shows an editor's draft.
-		const main = (pair[lang] ?? pair.ja ?? pair.en)!.data;
+		const main = mainOf(pair, lang)?.data;
 		const title = bothOf(pair, "title");
-		const weekday = weekdays.findIndex((day) => day === main.weekday);
-		if (!title || weekday < 0) return [];
+		const weekday = weekdays.findIndex((day) => day === main?.weekday);
+		if (!main || !title || weekday < 0) return [];
 		const note = bothOf(pair, "note");
 		const prices = priceGroupNames[textOf(main.price_group)];
 		return [
@@ -94,10 +97,10 @@ function toRegularNights(pairs: Pair<"regular_nights">[], lang: Lang): RegularNi
 function toChanges(pairs: Pair<"calendar_changes">[], lang: Lang): CalendarChange[] {
 	return pairs.flatMap((pair) => {
 		// The date, the change, the number and the hours are shared by both languages.
-		const main = (pair[lang] ?? pair.ja ?? pair.en)!.data;
-		const kind = changeKinds.find((k) => k === main.change);
-		const date = parsedDate(main.date);
-		if (!kind || !date) return [];
+		const main = mainOf(pair, lang)?.data;
+		const kind = changeKinds.find((k) => k === main?.change);
+		const date = parsedDate(main?.date);
+		if (!main || !kind || !date) return [];
 		const note = bothOf(pair, "note");
 		const volume = typeof main.volume === "number" && main.volume > 0 ? main.volume : undefined;
 		const start = clock(main.start);
@@ -136,11 +139,11 @@ function toCalendars(pairs: Pair<"month_calendars">[], lang: Lang): MonthCalenda
 	return pairs
 		.flatMap((pair) => {
 			// The month and the picture are shared by both languages; the heading and the description are each language's own.
-			const main = (pair[lang] ?? pair.ja ?? pair.en)!.data;
+			const main = mainOf(pair, lang)?.data;
 			const title = editable(bothOf(pair, "title"), pair[lang], "title");
-			const src = main.image ? imageSrc(main.image) : undefined;
-			const month = parsedDate(main.month)?.slice(0, 7);
-			if (!title || !src || !month || !main.slug) return [];
+			const src = imageSrc(main?.image);
+			const month = parsedDate(main?.month)?.slice(0, 7);
+			if (!main || !title || !src || !month || !main.slug) return [];
 			// Saved without a size (a picture of the site's own): its size from the photo list.
 			const size = main.image.width && main.image.height ? { width: main.image.width, height: main.image.height } : (sizeOf(src) ?? { width: 1200, height: 1500 });
 			const { edit: _edit, ...words } = title;
@@ -188,13 +191,16 @@ const priceKeys = new Map<PriceTier, string>([
 	...privateLessonPrices.map((tier) => [tier, `prices.privateLessonPrices.${tier.id}`] as const),
 ]);
 
+const validAmount = (amount: unknown): amount is number => typeof amount === "number" && Number.isFinite(amount) && amount >= 0;
+
 /** A price as the dashboard holds it: its amount, its name, and its note, which a saved price decides itself. */
 function toPrice(tier: PriceTier, pair: Pair<"prices"> | undefined, lang: Lang): PriceTier {
-	const main = (pair?.[lang] ?? pair?.ja ?? pair?.en)?.data;
+	const main = mainOf(pair, lang)?.data;
 	if (!pair || !main) return tier;
-	const amount = typeof main.amount === "number" && Number.isFinite(main.amount) && main.amount >= 0 ? main.amount : tier.amount;
-	const name = bothOf(pair, "name");
-	const label = editable({ ja: name?.ja || tier.label.ja, en: name?.en || tier.label.en }, pair[lang], "name")!;
+	const amount = validAmount(main.amount) ? main.amount : tier.amount;
+	const name = bothOf(pair, "name") ?? tier.label;
+	const edit = attrs(pair[lang], "name");
+	const label: L10n = { ja: name.ja || tier.label.ja, en: name.en || tier.label.en, ...(edit ? { edit } : {}) };
 	// Clearing the note removes it.
 	const note = editable(bothOf(pair, "note"), pair[lang], "note");
 	const { note: _note, ...rest } = tier;
@@ -203,17 +209,18 @@ function toPrice(tier: PriceTier, pair: Pair<"prices"> | undefined, lang: Lang):
 
 /* Photos */
 
+/** A site file that is no longer there (renamed or removed in the code since): the photo in the code shows instead. */
+const gone = (src: string) => /^\/(photos|flyers)\//.test(src) && !sizeOf(src);
+
 /** A photo as the dashboard holds it: a file replaced there, and its description. */
 function toPhoto(photo: Photo, pair: Pair<"photos"> | undefined, lang: Lang): Photo {
-	const image = (pair?.[lang] ?? pair?.ja ?? pair?.en)?.data.image;
-	const src = image ? imageSrc(image) : undefined;
-	// A site file that is no longer there (renamed or removed in the code since) gives way to the photo in the code.
-	const replaced = src && !(/^\/(photos|flyers)\//.test(src) && !sizeOf(src)) ? src : undefined;
-	const alt = pair ? bothOf(pair, "alt") : undefined;
+	const image = mainOf(pair, lang)?.data.image;
+	const src = imageSrc(image);
+	const alt = (pair && bothOf(pair, "alt")) ?? photo.alt;
 	return {
 		...photo,
-		...(replaced ? { src: replaced, width: image?.width || photo.width, height: image?.height || photo.height } : {}),
-		alt: { ja: alt?.ja || photo.alt.ja, en: alt?.en || photo.alt.en },
+		...(src && !gone(src) ? { src, width: image?.width || photo.width, height: image?.height || photo.height } : {}),
+		alt: { ja: alt.ja || photo.alt.ja, en: alt.en || photo.alt.en },
 	};
 }
 
@@ -318,7 +325,7 @@ export async function getLists(lang: Lang): Promise<Lists> {
 		photo,
 		photos: [...shownPhotos.values()],
 		priced,
-		venues: venuesIn(access.data as unknown as Record<string, unknown>, access.edit as Record<string, EditAttrs | undefined>, lang),
+		venues: venuesIn(access.data as unknown as Record<string, unknown>, access.edit, lang),
 		brand: {
 			...(settings?.logo?.url ? { logo: settings.logo.url } : {}),
 			...(settings?.favicon?.url ? { favicon: { url: settings.favicon.url, type: settings.favicon.contentType } } : {}),

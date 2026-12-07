@@ -285,7 +285,7 @@ describe("FeaturedEvent", () => {
 	test("the banner sits beside the words on a desktop and above them on a phone, never cropped", async () => {
 		const event = startingEvents.find((item) => item.slug === nye);
 		if (!event) throw new Error("no event");
-		const banner = getPhoto(featuredBanners[nye]);
+		const banner = getPhoto(featuredBanners[nye] ?? "");
 		await screenshots("featured", (lang) => (
 			<div className="shell py-6">
 				<FeaturedEvent heading="FEATURED EVENT" event={event} lang={lang} href={`/events/${nye}`} banner={banner} venue={siteVenues[event.venue]} contact={contact} />

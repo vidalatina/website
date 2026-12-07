@@ -39,7 +39,7 @@ for (const lang of ["en", "ja"] as Lang[]) {
 			.toBeVisible();
 		for (const link of screen.getByRole("link").elements()) {
 			// The compact row is icons only, so its links are named by aria-label.
-			const name = link.getAttribute("aria-label") ?? link.textContent ?? "";
+			const name = link.getAttribute("aria-label") ?? link.textContent;
 			expect(name.trim().length).toBeGreaterThan(0);
 		}
 		await page.screenshot({ path: shot(`channels-${lang}-desktop`) });

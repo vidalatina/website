@@ -139,8 +139,8 @@ const bullet =
 				usesTitle={text.uses_title ?? ""}
 				equipmentNote={text.facilities_note ?? ""}
 				edits={{
-					equipment: equipment.map(() => edit.hire_equipment),
-					uses: uses.map(() => edit.hire_uses),
+					equipment: equipment.map(() => edit.hire_equipment ?? {}),
+					uses: uses.map(() => edit.hire_uses ?? {}),
 					equipmentTitle: edit.equipment_title,
 					usesTitle: edit.uses_title,
 					equipmentNote: edit.facilities_note,

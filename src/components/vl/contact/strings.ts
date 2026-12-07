@@ -69,7 +69,7 @@ const en: Strings = {
 			hire: "About venue hire",
 			private: "About private lessons",
 			other: "Other",
-		} as Record<ContactSubject, string>,
+		},
 		message: "Message",
 		messagePlaceholder: "Write your message here",
 		submit: "Send",

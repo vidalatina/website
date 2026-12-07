@@ -7,7 +7,7 @@ import { photos, shoot } from "./test-fixtures";
 const slides = [photos.room, photos.bar, photos.mio, photos.band];
 // Twelve, as on the venue hire page, each with its own name so a button can be told from the others.
 const twelve = Array.from({ length: 12 }, (_, i) => {
-	const photo = slides[i % slides.length];
+	const photo = slides[i % slides.length]!;
 	return { ...photo, id: `${photo.id}-${i}`, alt: { en: `${photo.alt.en} ${i + 1}`, ja: `${photo.alt.ja} ${i + 1}` } };
 });
 
@@ -52,7 +52,7 @@ test("the viewer opens on the photo pressed, and the slideshow is on the viewer'
 	const counter = counterOf(screen.container);
 	const viewer = screen.getByRole("dialog", { name: "Photos of the room" });
 	const open = async (n: number) => {
-		await screen.getByRole("button", { name: `Enlarge photo: ${twelve[n - 1].alt.en}` }).click();
+		await screen.getByRole("button", { name: `Enlarge photo: ${twelve[n - 1]!.alt.en}` }).click();
 		await expect.element(viewer.getByText(`${n} of 12`, { exact: true }).first()).toBeVisible();
 	};
 	const close = async () => {

@@ -17,7 +17,7 @@ describe("November and December 2026", () => {
 	test("every day has a night", () => {
 		expect(getMonth(2026, 11)).toHaveLength(30);
 		expect(getMonth(2026, 12)).toHaveLength(31);
-		expect(allDays[0].date).toBe("2026-11-01");
+		expect(allDays[0]?.date).toBe("2026-11-01");
 		expect(allDays.at(-1)?.date).toBe("2026-12-31");
 		for (const night of allDays) {
 			expect(night.title.ja).not.toBe("");

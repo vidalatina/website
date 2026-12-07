@@ -52,8 +52,9 @@ jobs:
       - name: Setup
         uses: ./.github/actions/setup
 
-      - name: Lint the oracles
-        run: bun run lint:oracles
+      # The oracle plugin's rules for oracles/, and the strict type-aware rules for the site's own code.
+      - name: Lint
+        run: bun run lint
 
       # Each law once, in seconds. The gap check (bun run test:oracles, minutes) is run by hand when an oracle or
       # the code it owns changes.
