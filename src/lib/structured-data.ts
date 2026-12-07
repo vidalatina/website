@@ -5,10 +5,9 @@
  * night at the studio are all the one studio. A page hands its own nodes through the layout's `jsonLd` prop.
  */
 import type { EventLeaf, OfferLeaf, Organization, PerformingGroupLeaf, PersonLeaf } from "schema-dts";
-import { tiers } from "@/data/prices";
-import { type RegularNight, startingRegularNights } from "@/data/schedule";
+import { type PriceGroup, type RegularNight, startingRegularNights } from "@/data/schedule";
 import { site, venues } from "@/data/site";
-import type { Lang, Photo, Slot, VLEvent } from "@/data/types";
+import type { Lang, Photo, Slot, Studio, VLEvent } from "@/data/types";
 import { addDays, href, t } from "@/lib/format";
 
 /** The address of `site.address`, in the parts search engines ask for. Change both when the studio moves. */
@@ -58,41 +57,44 @@ export function openingHours(regular: RegularNight[]) {
 	});
 }
 
-/** What a usual night at the studio costs, from the cheapest way in to the dearest: "¥1500-¥3500". */
-export function priceRange(regular: RegularNight[]) {
+/** The price list by price group: the dashboard's (`getLists().priced(tiers)`). */
+export type Prices = Record<PriceGroup, { amount: number }[]>;
+
+/** What a usual night at the studio costs in `prices`, from the cheapest way in to the dearest: "¥1500-¥3500". */
+export function priceRange(regular: RegularNight[], prices: Prices) {
 	const amounts = regular
-		.filter((night) => night.venue === "studio" && night.prices)
-		.flatMap((night) => tiers[night.prices as keyof typeof tiers].map((tier) => tier.amount));
+		.filter((night) => night.venue === "studio")
+		.flatMap((night) => (night.prices ? prices[night.prices].map((tier) => tier.amount) : []));
 	return amounts.length ? `¥${Math.min(...amounts)}-¥${Math.max(...amounts)}` : undefined;
 }
 
 /**
  * The studio as a local business: where it is, how to reach it and when it is open. `regular` is the weekly
- * schedule from the dashboard; while that list is empty, the one in the code.
+ * schedule from the dashboard; while that list is empty, the one in the code. `prices` is the dashboard's price list.
  */
-export function studioData(lang: Lang, origin: string, regular: RegularNight[] = []) {
+export function studioData(lang: Lang, origin: string, prices: Prices, regular: RegularNight[] = [], studio?: Studio) {
 	const nights = regular.length ? regular : startingRegularNights();
 	const hours = openingHours(nights);
-	const range = priceRange(nights);
+	const range = priceRange(nights, prices);
 	return {
 		// A kind of local business: a place people go out to, which the studio is on every night it opens.
 		"@type": "EntertainmentBusiness",
 		"@id": businessId(origin),
 		name: site.name,
 		alternateName: site.fullName,
-		description: site.description[lang],
+		description: studio?.description ?? site.description[lang],
 		url: `${origin}${href("/", lang)}`,
 		image: `${origin}${sharePicture}`,
 		logo: `${origin}${logo}`,
-		telephone: site.phoneHref.replace("tel:", ""),
-		email: site.email,
+		telephone: (studio?.phoneHref ?? site.phoneHref).replace("tel:", ""),
+		email: studio?.email ?? site.email,
 		foundingDate: String(site.established),
 		address: { "@type": "PostalAddress", ...postal[lang], postalCode: "550-0012", addressCountry: "JP" },
 		...(geo ? { geo: { "@type": "GeoCoordinates", latitude: Number(geo[1]), longitude: Number(geo[2]) } } : {}),
-		hasMap: site.mapUrl,
+		hasMap: studio?.mapUrl ?? site.mapUrl,
 		...(hours.length ? { openingHoursSpecification: hours } : {}),
 		...(range ? { priceRange: range } : {}),
-		sameAs: [site.instagram.url, site.facebook.url, site.youtube.url],
+		sameAs: studio ? [studio.social.instagramUrl, studio.social.facebookUrl, studio.social.youtubeUrl] : [site.instagram.url, site.facebook.url, site.youtube.url],
 	};
 }
 
@@ -266,16 +268,20 @@ export interface GraphPage {
 	/** What the page is about: an event, a post. */
 	nodes?: object[];
 	regular?: RegularNight[];
+	/** The price list, from the dashboard: the studio's price range. */
+	prices: Prices;
+	/** How to reach the studio, from the dashboard. */
+	studio?: Studio;
 }
 
 /**
  * Everything a page tells search engines, as one graph: the site, the studio, the page, its breadcrumb and
  * what it is about. An event or a post names the page as the one written about it.
  */
-export function pageGraph({ lang, origin, url, name, description, image, trail = [], nodes = [], regular }: GraphPage) {
+export function pageGraph({ lang, origin, url, name, description, image, trail = [], nodes = [], regular, prices, studio }: GraphPage) {
 	const graph: object[] = [
 		{ "@type": "WebSite", "@id": websiteId(origin), name: site.name, url: `${origin}/`, inLanguage: ["ja", "en"], publisher: { "@id": businessId(origin) } },
-		studioData(lang, origin, regular),
+		studioData(lang, origin, prices, regular, studio),
 	];
 	if (url) {
 		const id = `${url}#webpage`;

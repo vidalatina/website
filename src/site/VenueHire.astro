@@ -1,4 +1,6 @@
 ---
+import { pageEntry } from "@/content/page";
+import { getStudio } from "@/content/studio";
 import { ContactChannels } from "@/components/vl/contact/ContactChannels";
 import { HireSlideshow } from "@/components/vl/content/HireSlideshow";
 import { type VenueSpec, VenueFacilities, VenueSpecs } from "@/components/vl/content/VenueSpecs";
@@ -6,74 +8,83 @@ import { PageHead } from "@/components/vl/events/PageHead";
 import { SectionHead } from "@/components/vl/home/SectionHead";
 import { button, card, ghostButton } from "@/components/vl/home/styles";
 import { type HireRate, HireRates } from "@/components/vl/pricing/HireRates";
-import { copy } from "@/data/copy";
-import { viewTexts } from "@/data/view-texts";
-import { getPhoto, hireSlideshow, photoRoles } from "@/data/photos";
-import { hireEquipment, hireRates, hireSpecs, hireUses } from "@/data/prices";
-import { site } from "@/data/site";
-import type { L10n, Lang, PriceTier } from "@/data/types";
+import { hireSlideshow, photoRoles } from "@/data/photos";
+import { hireRates } from "@/data/prices";
+import type { EditAttrs, Lang, PriceTier, Shown } from "@/data/types";
 import Site from "@/layouts/Site.astro";
-import { href, t } from "@/lib/format";
-import { contactInfo } from "./shared";
-import { contactEdit, editOf, shown } from "@/content/sync";
+import { href } from "@/lib/format";
+import { rowTexts, shownIn } from "@/lib/rows";
+import { getLists } from "@/content/lists";
 
 interface Props {
 	lang: Lang;
 }
 
 const { lang } = Astro.props;
-const c = copy.hire;
+const [studio, { photo: getPhoto, priced }, entry] = await Promise.all([getStudio(lang), getLists(lang), pageEntry("page_rental", "venue-hire", lang)]);
+const text = entry.data;
+const edit = entry.edit;
+const title = text.title ?? "";
+const lead = text.lead ?? "";
+/** One of the page's own texts with its edit attribute. */
+const own = (value: string | undefined, attrs: EditAttrs | undefined): Shown => ({ text: value ?? "", edit: attrs });
 
-const text = viewTexts.venueHire;
-const s = text[lang];
-
-const specById = Object.fromEntries(hireSpecs.map((spec) => [spec.id, spec]));
-/** One of the page's own texts in both languages, with its edit attribute. */
-const both = (key: keyof typeof text.ja): L10n => ({ ja: text.ja[key], en: text.en[key], edit: editOf(lang, s, key) });
-/** The edit attribute of a text, whether it carries it or is a dashboard text itself. */
-const editOfText = (value: L10n) => value.edit ?? editOf(lang, value);
-/** One of the room's figures from the hire specs, the ones the home page's hire card shows too. */
-const spec = (id: string, note = specById[id].note): VenueSpec => ({
-	value: t(specById[id].value, lang),
-	label: t(specById[id].label, lang),
-	note: note ? t(note, lang) : undefined,
-	edits: { value: editOfText(specById[id].value), label: editOfText(specById[id].label), note: note && editOfText(note) },
+/** One of the room's figures. The home page's hire card shows them too. */
+const spec = (value: Shown, label: Shown, note?: Shown): VenueSpec => ({
+	value: value.text,
+	label: label.text,
+	note: note?.text || undefined,
+	edits: { value: value.edit, label: label.edit, note: note?.edit },
 });
-/** The edit attribute of one of the page's own texts. */
-const edit = (name: keyof typeof s) => editOf(lang, s, name);
 const specs: VenueSpec[] = [
-	spec("main-room", specById.floor.value),
-	spec("dressing-room"),
-	spec("seated"),
-	spec("standing"),
+	spec(
+		own(text.hire_specs_main_room_value, edit.hire_specs_main_room_value),
+		own(text.hire_specs_main_room_label, edit.hire_specs_main_room_label),
+		own(text.hire_specs_floor_value, edit.hire_specs_floor_value),
+	),
+	spec(
+		own(text.hire_specs_dressing_room_value, edit.hire_specs_dressing_room_value),
+		own(text.hire_specs_dressing_room_label, edit.hire_specs_dressing_room_label),
+		own(text.hire_specs_dressing_room_note, edit.hire_specs_dressing_room_note),
+	),
+	spec(
+		own(text.hire_specs_seated_value, edit.hire_specs_seated_value),
+		own(text.hire_specs_seated_label, edit.hire_specs_seated_label),
+		own(text.hire_specs_seated_note, edit.hire_specs_seated_note),
+	),
+	spec(
+		own(text.hire_specs_standing_value, edit.hire_specs_standing_value),
+		own(text.hire_specs_standing_label, edit.hire_specs_standing_label),
+		own(text.hire_specs_standing_note, edit.hire_specs_standing_note),
+	),
 ];
 
-const rateLabels: Record<string, L10n> = {
-	"2h": both("labelShort"),
-	"3h": both("labelShort"),
-	"half-day": both("labelHalfDay"),
-	"full-day": both("labelFullDay"),
+const short = own(text.label_short, edit.label_short);
+const rateLabels: Record<string, Shown> = {
+	"2h": short,
+	"3h": short,
+	"half-day": own(text.label_half_day, edit.label_half_day),
+	"full-day": own(text.label_full_day, edit.label_full_day),
 };
-const rates: HireRate[] = shown(lang, hireRates.tiers).map((tier) => ({
+// The rates themselves are the dashboard's price list (`priced()` lays it over the code's).
+const rates: HireRate[] = priced(hireRates.tiers).map((tier) => ({
 	id: tier.id,
-	name: tier.label,
-	label: rateLabels[tier.id],
+	name: shownIn(tier.label, lang),
+	label: rateLabels[tier.id] ?? { text: "" },
 	amount: tier.amount,
-	note: tier.note,
+	note: tier.note && shownIn(tier.note, lang),
 	edit: (tier as PriceTier).edit,
 }));
-const slides = hireSlideshow.map(getPhoto);
+const notes = [own(text.hire_rates_tax_note, edit.hire_rates_tax_note), own(text.hire_rates_note, edit.hire_rates_note)];
+const equipment = rowTexts(text.hire_equipment, lang);
+const uses = rowTexts(text.hire_uses, lang);
+const rules = rowTexts(text.rules, lang);
+const checklist = rowTexts(text.enquire_checklist, lang);
+const slides = hireSlideshow.map((id) => getPhoto(id));
 const introPhoto = getPhoto(slides[0]?.id ?? photoRoles.room[0]);
 
-const accounts = {
-	instagramHandle: site.instagram.handle,
-	instagramUrl: site.instagram.url,
-	facebookUrl: site.facebook.url,
-	youtubeUrl: site.youtube.url,
-};
-
 // Lenny asked for the listing three times down the page, so nobody misses it.
-const spacemarket = { href: site.spacemarketUrl, target: "_blank", rel: "noopener noreferrer", class: button };
+const spacemarket = { href: studio.spacemarketUrl, target: "_blank", rel: "noopener noreferrer", class: button };
 
 const section = "scroll-mt-4 pt-10 pb-2 sm:scroll-mt-40";
 const bullet =
@@ -83,55 +94,56 @@ const bullet =
 <Site
 	lang={lang}
 	path="/venue-hire"
-	title={s.title}
-	description={t(c.lead, lang)}
+	title={title}
+	searchTitle={text.seo_title}
+	description={lead}
 	image={introPhoto.src}
-	booking={{ label: s.booking, labelEdit: editOf(lang, s, "booking"), href: "#enquire" }}
+	booking={{ label: text.booking ?? "", labelEdit: edit.booking, href: "#enquire" }}
 >
 	<PageHead
 		lang={lang}
-		title={s.title}
-		lead={t(c.lead, lang)}
-		titleEdit={edit("title")}
-		leadEdit={editOf(lang, c.lead)}
-		crumbs={[{ label: s.title }]}
-		accounts={accounts}
+		title={title}
+		lead={lead}
+		titleEdit={edit.title}
+		leadEdit={edit.lead}
+		crumbs={[{ label: title }]}
+		accounts={studio.social}
 	/>
 
 	<section aria-labelledby="rates-title" id="rates" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="rates-title" title={s.ratesTitle} titleEdit={edit("ratesTitle")} />
-			<p class="-mt-1.5 mb-[18px]" {...edit("ratesLead")}>{s.ratesLead}</p>
-			<HireRates lang={lang} rates={rates} notes={shown(lang, [hireRates.taxNote, hireRates.note])} />
-			<p class="m-0 mt-1.5 font-bold" {...edit("cashOnly")}>{s.cashOnly}</p>
-			<p class="m-0 mt-[18px]">{s.spacemarketLink && <a {...spacemarket} {...edit("spacemarketLink")}>{s.spacemarketLink}</a>}</p>
+			<SectionHead lang={lang} id="rates-title" title={text.rates_title ?? ""} titleEdit={edit.rates_title} />
+			<p class="-mt-1.5 mb-[18px]" {...edit.rates_lead}>{text.rates_lead}</p>
+			<HireRates lang={lang} rates={rates} notes={notes} />
+			<p class="m-0 mt-1.5 font-bold" {...edit.cash_only}>{text.cash_only}</p>
+			<p class="m-0 mt-[18px]">{text.spacemarket_link && <a {...spacemarket} {...edit.spacemarket_link}>{text.spacemarket_link}</a>}</p>
 		</div>
 	</section>
 
 	<section aria-labelledby="space-title" id="space" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="space-title" title={s.specsTitle} titleEdit={edit("specsTitle")} />
+			<SectionHead lang={lang} id="space-title" title={text.specs_title ?? ""} titleEdit={edit.specs_title} />
 			<VenueSpecs lang={lang} specs={specs} />
-			<HireSlideshow client:visible lang={lang} photos={slides} label={s.slideshowLabel} className="mt-[18px]" />
-			<p class="m-0 mt-[18px]">{s.spacemarketLink && <a {...spacemarket} {...edit("spacemarketLink")}>{s.spacemarketLink}</a>}</p>
+			<HireSlideshow client:visible lang={lang} photos={slides} label={text.slideshow_label ?? ""} className="mt-[18px]" />
+			<p class="m-0 mt-[18px]">{text.spacemarket_link && <a {...spacemarket} {...edit.spacemarket_link}>{text.spacemarket_link}</a>}</p>
 		</div>
 	</section>
 
-	<section aria-label={s.equipmentTitle} class={section}>
+	<section aria-label={text.equipment_title} class={section}>
 		<div class="shell">
 			<VenueFacilities
 				lang={lang}
-				equipment={hireEquipment.map((x) => t(x, lang))}
-				uses={hireUses.map((x) => t(x, lang))}
-				equipmentTitle={s.equipmentTitle}
-				usesTitle={s.usesTitle}
-				equipmentNote={t(c.facilitiesNote, lang)}
+				equipment={equipment}
+				uses={uses}
+				equipmentTitle={text.equipment_title ?? ""}
+				usesTitle={text.uses_title ?? ""}
+				equipmentNote={text.facilities_note ?? ""}
 				edits={{
-					equipment: hireEquipment.map((x) => editOf(lang, x)),
-					uses: hireUses.map((x) => editOf(lang, x)),
-					equipmentTitle: edit("equipmentTitle"),
-					usesTitle: edit("usesTitle"),
-					equipmentNote: editOf(lang, c.facilitiesNote),
+					equipment: equipment.map(() => edit.hire_equipment),
+					uses: uses.map(() => edit.hire_uses),
+					equipmentTitle: edit.equipment_title,
+					usesTitle: edit.uses_title,
+					equipmentNote: edit.facilities_note,
 				}}
 			/>
 		</div>
@@ -139,29 +151,29 @@ const bullet =
 
 	<section aria-labelledby="rules-title" id="rules" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="rules-title" title={s.rulesTitle} titleEdit={edit("rulesTitle")} />
+			<SectionHead lang={lang} id="rules-title" title={text.rules_title ?? ""} titleEdit={edit.rules_title} />
 			<div class={card}>
 				<ul role="list" class="m-0 list-none p-0">
-					{c.rules.map((rule) => <li class={bullet} {...editOf(lang, rule)}>{t(rule, lang)}</li>)}
+					{rules.map((rule) => <li class={bullet} {...edit.rules}>{rule}</li>)}
 				</ul>
 			</div>
 		</div>
 	</section>
 	<section aria-labelledby="enquire-title" id="enquire" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="enquire-title" title={s.enquireTitle} titleEdit={edit("enquireTitle")} />
+			<SectionHead lang={lang} id="enquire-title" title={text.enquire_title ?? ""} titleEdit={edit.enquire_title} />
 			<div class={card}>
-				<p class="mt-0" {...edit("enquireBody")}>{s.enquireBody}</p>
+				<p class="mt-0" {...edit.enquire_body}>{text.enquire_body}</p>
 				<ul role="list" class="m-0 list-none p-0">
-					{c.enquire.checklist.map((item) => <li class={bullet} {...editOf(lang, item)}>{t(item, lang)}</li>)}
+					{checklist.map((item) => <li class={bullet} {...edit.enquire_checklist}>{item}</li>)}
 				</ul>
-				<p class="text-muted-foreground mt-4 mb-0 text-[14.5px]" {...edit("directly")}>{s.directly}</p>
-				<ContactChannels lang={lang} contact={{ ...contactInfo, edit: contactEdit(lang) }} variant="buttons" className="mt-3" />
+				<p class="text-muted-foreground mt-4 mb-0 text-[14.5px]" {...edit.directly}>{text.directly}</p>
+				<ContactChannels lang={lang} contact={studio} variant="buttons" className="mt-3" />
 				<p class="mt-4 mb-0">
-					{s.formLink && <a href={`${href("/access", lang)}#message`} class={ghostButton} {...edit("formLink")}>{s.formLink}</a>}
+					{text.form_link && <a href={`${href("/access", lang)}#message`} class={ghostButton} {...edit.form_link}>{text.form_link}</a>}
 				</p>
 			</div>
-			<p class="m-0 mt-[18px]">{s.spacemarketLink && <a {...spacemarket} {...edit("spacemarketLink")}>{s.spacemarketLink}</a>}</p>
+			<p class="m-0 mt-[18px]">{text.spacemarket_link && <a {...spacemarket} {...edit.spacemarket_link}>{text.spacemarket_link}</a>}</p>
 		</div>
 	</section>
 

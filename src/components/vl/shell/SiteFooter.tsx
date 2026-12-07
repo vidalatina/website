@@ -1,12 +1,12 @@
-import type { Lang } from "@/data/types";
+import type { Lang, Studio } from "@/data/types";
 import { href } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { goldFocus } from "./SiteHeader";
 import { SocialLinks } from "./SocialLinks";
-import { siteMenu, strings, type SiteContact } from "./strings";
+import { siteMenu, strings } from "./strings";
 
 /** The mockup's footer: the wordmark, address, email and phone, the social pills and a row of page pills. */
-export function SiteFooter({ lang, site }: { lang: Lang; site: SiteContact }) {
+export function SiteFooter({ lang, studio }: { lang: Lang; studio: Studio }) {
 	const s = strings[lang];
 	const link = cn("text-gold-soft font-bold underline underline-offset-2 hover:text-on-wine", goldFocus);
 
@@ -15,34 +15,29 @@ export function SiteFooter({ lang, site }: { lang: Lang; site: SiteContact }) {
 			<div className="mx-auto max-w-[1060px] ps-[max(1.25rem,env(safe-area-inset-left,0px))] pe-[max(1.25rem,env(safe-area-inset-right,0px))] pt-9 pb-[30px] text-center">
 				<p className="font-wordmark text-on-wine text-[26px] leading-normal">VIDA LATINA</p>
 				<address className="my-1.5 text-[14.5px] not-italic">
-					<span {...site.address.edit}>{site.address[lang]}</span>
+					<span {...studio.address.edit}>{studio.address.text}</span>
 					<span aria-hidden="true"> ・ </span>
-					<a href={site.mapUrl} target="_blank" rel="noreferrer" className={link}>
+					<a href={studio.mapUrl} target="_blank" rel="noreferrer" className={link}>
 						{s.map}
 					</a>
 				</address>
-				<p {...site.hours.edit} className="my-1.5 text-[14.5px]">
-					{site.hours[lang]}
+				<p {...studio.hours.edit} className="my-1.5 text-[14.5px]">
+					{studio.hours.text}
 				</p>
 				<p className="my-1.5 text-[14.5px]">
-					<a {...site.edit?.email} href={`mailto:${site.email}`} className={cn(link, "break-all")}>
-						{site.email}
+					<a {...studio.edit.email} href={`mailto:${studio.email}`} className={cn(link, "break-all")}>
+						{studio.email}
 					</a>
 					<span aria-hidden="true"> ・ </span>
-					<a {...site.edit?.phone} href={site.phoneHref} className={cn(link, "whitespace-nowrap")}>
-						{site.phone}
+					<a {...studio.edit.phone} href={studio.phoneHref} className={cn(link, "whitespace-nowrap")}>
+						{studio.phone}
 					</a>
 				</p>
 				<SocialLinks
 					lang={lang}
 					tone="footer"
 					className="mt-4 mb-1"
-					accounts={{
-						instagramHandle: site.instagramHandle,
-						instagramUrl: site.instagramUrl,
-						facebookUrl: site.facebookUrl,
-						youtubeUrl: site.youtubeUrl,
-					}}
+					accounts={studio.social}
 				/>
 				<nav aria-label={s.footerNav}>
 					<ul className="mx-0 mt-4 mb-1.5 flex list-none flex-wrap justify-center gap-2 p-0">

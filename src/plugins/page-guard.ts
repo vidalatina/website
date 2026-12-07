@@ -25,7 +25,7 @@ export const isPageForm = (collection: string) => /^page_[a-z0-9_]+$/.test(colle
 /**
  * The lists the code picks entries from by their hidden `key`: a price, a photo, a contact detail. An entry
  * made in the dashboard has no key the code reads, so editors only change the ones there are (and add their
- * English from Translations, which is not a new entry's link). push-content adds a key the code gains.
+ * English from Translations, which is not a new entry's link). A key the code gains is an entry added on each site.
  */
 const fixedLists = new Set(["prices", "photos", "details"]);
 export const isFixedList = (collection: string) => fixedLists.has(collection);

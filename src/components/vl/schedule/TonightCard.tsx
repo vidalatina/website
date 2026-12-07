@@ -124,7 +124,7 @@ function NightFacts({ night, lang, texts, venues }: { night: Night; lang: Lang; 
 
 			<div className="flex flex-col gap-1">
 				<p {...texts.booking[night.booking].edit} className="font-medium sm:text-lg">
-					{t(texts.booking[night.booking], lang)}
+					{texts.booking[night.booking].text}
 				</p>
 				{venue ? (
 					<p className="text-cream/80 text-sm sm:text-base">
@@ -184,7 +184,7 @@ export function TonightCard({
 				</div>
 				<div className="flex flex-col gap-3">
 					<h2 id={titleId} className="font-display text-3xl leading-[1.05] text-balance sm:text-5xl">
-						{open ? <span data-vl-edit={night.edit ? `${night.edit}:title` : undefined}>{t(night.title, lang)}</span> : <span {...closedHeading.edit}>{t(closedHeading, lang)}</span>}
+						{open ? <span data-vl-edit={night.edit ? `${night.edit}:title` : undefined}>{t(night.title, lang)}</span> : <span {...closedHeading.edit}>{closedHeading.text}</span>}
 					</h2>
 					{open && night.styles.length ? (
 						<ul className="hidden flex-wrap gap-x-4 gap-y-1 sm:flex">
@@ -198,7 +198,7 @@ export function TonightCard({
 					) : null}
 					{night.status === "private" ? (
 						<p {...texts.privateNote.edit} className="text-cream/80 text-pretty">
-							{t(texts.privateNote, lang)}
+							{texts.privateNote.text}
 						</p>
 					) : null}
 				</div>
@@ -220,7 +220,7 @@ export function TonightCard({
 					</div>
 				) : (
 					<p {...texts.closedNote.edit} className="text-cream/80 text-lg">
-						{t(texts.closedNote, lang)}
+						{texts.closedNote.text}
 					</p>
 				)}
 

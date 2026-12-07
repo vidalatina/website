@@ -1,6 +1,9 @@
 ---
 import { isEditing } from "@/content/editing";
-import { contactEdit, getBranding, getEntryIds, getPendingEntries, getPhotoEntries, getRegularNights, shown } from "@/content/sync";
+import { getLists } from "@/content/lists";
+import { pageEntry } from "@/content/page";
+import { pendingForms } from "@/content/pending";
+import { getStudio } from "@/content/studio";
 import { ClientRouter } from "astro:transitions";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
@@ -8,12 +11,9 @@ import { BookingBar, BookingBarSpacer } from "@/components/vl/shell/BookingBar";
 import { SiteFooter } from "@/components/vl/shell/SiteFooter";
 import { SiteHeader } from "@/components/vl/shell/SiteHeader";
 import { SkipLink } from "@/components/vl/shell/SkipLink";
-import type { SiteContact } from "@/components/vl/shell/strings";
-import { copy } from "@/data/copy";
-import { flyers, photos } from "@/data/photos";
+import { tiers } from "@/data/prices";
 import { site } from "@/data/site";
 import type { EditAttrs, Lang } from "@/data/types";
-import { viewTexts } from "@/data/view-texts";
 import { href, snippet } from "@/lib/format";
 import { originOf } from "@/lib/site-origin";
 import { pageGraph, postData, sharePicture } from "@/lib/structured-data";
@@ -30,6 +30,8 @@ interface Props {
 	/** Language-neutral path, such as "/lessons". */
 	path: string;
 	title?: string;
+	/** The page's title in search results and the browser's tab, from its form; without one, the title and the studio's name. */
+	searchTitle?: string;
 	description?: string;
 	/** Share image: a site path such as "/photos/floor.jpg", or an absolute URL. */
 	image?: string;
@@ -51,26 +53,26 @@ interface Props {
 	languages?: Partial<Record<Lang, string>>;
 }
 
-const { lang, path, title, description, image, booking, noindex, jsonLd = [], article, missing, languages } = Astro.props;
+const { lang, path, title, searchTitle, description, image, booking, noindex, jsonLd = [], article, missing, languages } = Astro.props;
 const otherLang: Lang = lang === "ja" ? "en" : "ja";
 const origin = originOf(Astro.url);
+// A signed-in editor in edit mode gets the list of texts that can be changed by clicking them.
+const editing = isEditing(Astro);
+// The page has read these already: EmDash hands back what it read earlier in the request.
+const [studio, lists, shared, events, pending] = await Promise.all([
+	getStudio(lang),
+	getLists(lang),
+	pageEntry("page_site", "shared", lang),
+	path.startsWith("/events/") ? pageEntry("page_events", "events", lang) : undefined,
+	editing ? pendingForms(lang) : [],
+]);
 
 // A page's title in a search result and the browser's tab is its own text in the page's form, with the words
 // people search for. Emptied, or on a page without one (an event, a post), it is the page's title and the
 // studio's name. The home page's is the studio's name and the tagline.
-const searchTitles: Record<string, keyof typeof viewTexts> = {
-	"/lessons": "lessons",
-	"/events": "events",
-	"/venue-hire": "venueHire",
-	"/about": "about",
-	"/news": "news",
-	"/access": "access",
-};
-const view = missing ? undefined : searchTitles[path];
-const searchTitle = view ? (viewTexts[view][lang] as { seoTitle?: string }).seoTitle : undefined;
-const fullTitle = (searchTitle && searchTitle.trim()) || (title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline[lang]}`);
+const fullTitle = (searchTitle && searchTitle.trim()) || (title ? `${title} — ${site.name}` : `${site.name} — ${studio.tagline}`);
 // A search result prints about 155 letters: the description is the page's intro up to its last whole sentence.
-const metaDescription = snippet(description ?? site.description[lang], lang);
+const metaDescription = snippet(description ?? studio.description, lang);
 const written = languages ?? { ja: href(path, "ja"), en: href(path, "en") };
 const canonical = `${origin}${written[lang] ?? written[otherLang] ?? href(path, lang)}`;
 // The language button always leads somewhere: a post in one language only is shown on both sites.
@@ -80,16 +82,16 @@ if (alternates[0]) alternates.push({ code: "x-default", to: alternates[0].to });
 // A page without a picture of its own is shared with the picture of the room.
 const ogImage = new URL(image ?? sharePicture, origin).href;
 // One of the site's own pictures says how large it is, so a shared link can lay itself out before it loads.
-const ogSize = [...photos, ...Object.values(flyers)].find((photo) => photo.src === (image ?? sharePicture));
+const ogSize = lists.photos.find((photo) => photo.src === (image ?? sharePicture));
 // The way down to this page: the home page, the list an event or a post belongs to, then the page itself.
-const lists = [
-	{ under: "/events/", name: copy.events.title[lang], path: "/events" },
-	{ under: "/news/", name: viewTexts.news[lang].title, path: "/news" },
+const parents = [
+	{ under: "/events/", name: events?.data.title ?? "", path: "/events" },
+	{ under: "/news/", name: shared.data.title_2 ?? "", path: "/news" },
 ];
 const trail =
 	missing || path === "/" || !title
 		? []
-		: [{ name: site.name, path: "/" }, ...lists.filter((list) => path.startsWith(list.under)), { name: title, path }];
+		: [{ name: site.name, path: "/" }, ...parents.filter((parent) => path.startsWith(parent.under)), { name: title, path }];
 // One graph for the page: the site, the studio, the page, its breadcrumb and what it is about, linked by id.
 const structured = JSON.stringify(
 	pageGraph({
@@ -100,7 +102,9 @@ const structured = JSON.stringify(
 		description: metaDescription,
 		image: ogImage,
 		trail,
-		regular: getRegularNights(),
+		regular: lists.regular,
+		prices: lists.priced(tiers),
+		studio,
 		nodes: [
 			...(article && !missing
 				? [postData({ url: canonical, title: title ?? "", description: metaDescription, image: ogImage, ...article }, lang, origin)]
@@ -109,21 +113,6 @@ const structured = JSON.stringify(
 		],
 	}),
 ).replace(/</g, "\\u003c");
-
-const contact: SiteContact = shown(lang, {
-	phone: site.phone,
-	phoneHref: site.phoneHref,
-	email: site.email,
-	instagramHandle: site.instagram.handle,
-	instagramUrl: site.instagram.url,
-	facebookUrl: site.facebook.url,
-	youtubeUrl: site.youtube.url,
-	address: site.address,
-	access: site.access,
-	mapUrl: site.mapUrl,
-	hours: site.hours,
-	edit: contactEdit(lang),
-});
 
 // Only pages with their own action (an event to book, the hire form) get the phone bar.
 const bar = booking ?? null;
@@ -142,15 +131,13 @@ const pageCtx = createPublicPageContext({
 	...(article ? { articleMeta: { publishedTime: article.published, modifiedTime: article.modified, author: site.name } } : {}),
 	seo: { ogImage },
 });
-const brand = getBranding();
-// A signed-in editor in edit mode gets the list of texts that can be changed by clicking them.
-const editing = isEditing(Astro);
-const entriesJson = editing ? JSON.stringify(getEntryIds(lang)).replace(/</g, "\\u003c") : "{}";
-const photosJson = editing ? JSON.stringify(getPhotoEntries(lang)).replace(/</g, "\\u003c") : "{}";
+const brand = lists.brand;
+const entriesJson = editing ? JSON.stringify(lists.editing.entryIds).replace(/</g, "\\u003c") : "{}";
+const photosJson = editing ? JSON.stringify(lists.editing.photoIds).replace(/</g, "\\u003c") : "{}";
 // The entries with an unpublished edit. The script below offers to publish only those whose texts this
 // page shows: the toolbar's Publish publishes every entry it is told of, so telling it of all of them
 // would publish other pages' drafts too.
-const pendingJson = editing ? JSON.stringify(getPendingEntries(lang)).replace(/</g, "\\u003c") : "[]";
+const pendingJson = editing ? JSON.stringify([...lists.editing.pending, ...pending]).replace(/</g, "\\u003c") : "[]";
 ---
 
 <!doctype html>
@@ -239,11 +226,11 @@ const pendingJson = editing ? JSON.stringify(getPendingEntries(lang)).replace(/<
 	<body class="flex min-h-dvh flex-col">
 		<EmDashBodyStart page={pageCtx} />
 		<SkipLink lang={lang} />
-		<SiteHeader lang={lang} tagline={shown(lang, copy.shared.header.tagline)} currentPath={path} altHref={altHref} />
+		<SiteHeader lang={lang} tagline={studio.headerTagline} currentPath={path} altHref={altHref} />
 		<main id="main" tabindex="-1" class="flex-1 outline-none">
 			<slot />
 		</main>
-		<SiteFooter lang={lang} site={contact} />
+		<SiteFooter lang={lang} studio={studio} />
 		{
 			bar && (
 				<>

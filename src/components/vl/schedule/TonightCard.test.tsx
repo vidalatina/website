@@ -1,9 +1,8 @@
 import { beforeEach, describe, expect, test } from "vitest";
-import { copy } from "@/data/copy";
 import { page } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import type { Lang } from "@/data/types";
-import { nightOn, venues } from "./test-fixtures";
+import { nightOn, venues, nightTexts } from "./test-fixtures";
 import { Frame, shoot, widths } from "./test-utils";
 import { TonightCard } from "./TonightCard";
 
@@ -29,7 +28,7 @@ describe("TonightCard", () => {
 				await page.viewport(w.width, w.height);
 				await render(
 					<Frame>
-						<TonightCard texts={copy.shared.nights} night={nightOn("2026-11-25")} lang={lang} venues={venues} isToday {...actions(lang)} />
+						<TonightCard texts={nightTexts(lang)} night={nightOn("2026-11-25")} lang={lang} venues={venues} isToday {...actions(lang)} />
 					</Frame>,
 				);
 				await shoot(`tonight-open-${lang}-${w.name}`, w.width, w.height);
@@ -39,7 +38,7 @@ describe("TonightCard", () => {
 
 	test("an open night answers what, when, how much and whether to book", async () => {
 		const screen = await render(
-			<TonightCard texts={copy.shared.nights} night={nightOn("2026-11-25")} lang="en" venues={venues} isToday {...actions("en")} />,
+			<TonightCard texts={nightTexts("en")} night={nightOn("2026-11-25")} lang="en" venues={venues} isToday {...actions("en")} />,
 		);
 		await expect.element(screen.getByText("Tonight", { exact: true })).toBeVisible();
 		await expect.element(screen.getByRole("heading", { level: 2, name: "Zouk and bachata" })).toBeVisible();
@@ -56,7 +55,7 @@ describe("TonightCard", () => {
 
 	test("is labelled as the next night when it is not today", async () => {
 		const screen = await render(
-			<TonightCard texts={copy.shared.nights} night={nightOn("2026-11-26")} lang="en" venues={venues} isToday={false} />,
+			<TonightCard texts={nightTexts("en")} night={nightOn("2026-11-26")} lang="en" venues={venues} isToday={false} />,
 		);
 		await expect.element(screen.getByText("Next night", { exact: true })).toBeVisible();
 		expect(screen.container.textContent).not.toContain("Tonight");
@@ -64,7 +63,7 @@ describe("TonightCard", () => {
 
 	test("a closed night says so and features the next open night", async () => {
 		const screen = await render(
-			<TonightCard texts={copy.shared.nights}
+			<TonightCard texts={nightTexts("en")}
 				night={nightOn("2026-11-23")}
 				nextOpen={nightOn("2026-11-24")}
 				lang="en"
@@ -82,7 +81,7 @@ describe("TonightCard", () => {
 
 	test("a private night says so in Japanese", async () => {
 		const screen = await render(
-			<TonightCard texts={copy.shared.nights} night={nightOn("2026-11-14")} nextOpen={nightOn("2026-11-17")} lang="ja" venues={venues} isToday />,
+			<TonightCard texts={nightTexts("ja")} night={nightOn("2026-11-14")} nextOpen={nightOn("2026-11-17")} lang="ja" venues={venues} isToday />,
 		);
 		await expect.element(screen.getByRole("heading", { level: 2, name: "今夜は貸切です" })).toBeVisible();
 		await expect.element(screen.getByText("今夜", { exact: true })).toBeVisible();
@@ -91,7 +90,7 @@ describe("TonightCard", () => {
 
 	test("a hotel night says the studio is closed", async () => {
 		const screen = await render(
-			<TonightCard texts={copy.shared.nights} night={nightOn("2026-11-20")} lang="en" venues={venues} isToday />,
+			<TonightCard texts={nightTexts("en")} night={nightOn("2026-11-20")} lang="en" venues={venues} isToday />,
 		);
 		await expect
 			.element(screen.getByText("Tonight is at Moxy Osaka Honmachi. The Awaza studio is closed."))
@@ -104,7 +103,7 @@ describe("TonightCard", () => {
 			await page.viewport(w.width, w.height);
 			const { unmount } = await render(
 				<Frame>
-					<TonightCard texts={copy.shared.nights}
+					<TonightCard texts={nightTexts("ja")}
 						night={nightOn("2026-11-23")}
 						nextOpen={nightOn("2026-11-24")}
 						lang="ja"
@@ -118,7 +117,7 @@ describe("TonightCard", () => {
 			await unmount();
 			await render(
 				<Frame>
-					<TonightCard texts={copy.shared.nights} night={nightOn("2026-11-20")} lang="en" venues={venues} isToday {...actions("en")} />
+					<TonightCard texts={nightTexts("en")} night={nightOn("2026-11-20")} lang="en" venues={venues} isToday {...actions("en")} />
 				</Frame>,
 			);
 			await shoot(`tonight-hotel-en-${w.name}`, w.width, w.height);

@@ -196,7 +196,7 @@ export function MonthCalendar({
 						<NightDetail night={selectedNight} lang={lang} texts={texts} venues={venues} eventHref={eventHref} />
 					) : (
 						<p {...texts.chooseDay.edit} className="text-muted-foreground">
-							{t(texts.chooseDay, lang)}
+							{texts.chooseDay.text}
 						</p>
 					)}
 				</div>

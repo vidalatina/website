@@ -1,6 +1,5 @@
-import type { BookingContact } from "@/components/vl/home/EventNoticeCard";
 import { card, dateBadge } from "@/components/vl/home/styles";
-import type { L10n, Lang, Photo, PriceTier, Slot, Venue } from "@/data/types";
+import type { Contact, Lang, Photo, PriceTier, Shown, Slot, Venue } from "@/data/types";
 import { formatDay, formatYen, t } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { BookLine, inlineLink, Poster, titleLink } from "./PosterCard";
@@ -8,10 +7,10 @@ import { s } from "./strings";
 
 export interface HotelNightItem {
 	id: string;
-	title: L10n;
+	title: Shown;
 	venue: Venue;
 	/** When it repeats, such as "1st Friday of the month". */
-	when: L10n;
+	when: Shown;
 	slots: Slot[];
 	/** The dashboard entry the times come from, as "collection:slug": in edit mode a click on them opens it. */
 	edit?: string;
@@ -19,12 +18,12 @@ export interface HotelNightItem {
 	/** ISO date of the next one. */
 	nextDate?: string;
 	/** Said in red when the next one is off its usual Friday. */
-	moved?: L10n;
-	note?: L10n;
+	moved?: Shown;
+	note?: Shown;
 	/** That the studio is closed that night, as the events page words it. */
-	closed?: L10n;
+	closed?: Shown;
 	/** One line on what the night is. */
-	body?: L10n;
+	body?: Shown;
 	/** The next night's flyer, or a photo of the night. */
 	poster?: Photo;
 	/** Event page for the next one, when it has its own page. */
@@ -35,7 +34,7 @@ export interface HotelNightsProps {
 	items: HotelNightItem[];
 	lang: Lang;
 	/** For the "Enquiries" line at the foot of each card. */
-	contact?: BookingContact;
+	contact?: Contact;
 	className?: string;
 }
 
@@ -50,23 +49,23 @@ export function HotelNights({ items, lang, contact, className }: HotelNightsProp
 				<li key={item.id} className={cn(card, "flex min-w-0 flex-col")}>
 					{item.poster ? <Poster photo={item.poster} lang={lang} className="-mt-1" /> : null}
 					<p className="m-0">
-						<span {...item.when.edit} className={dateBadge}>{t(item.when, lang)}</span>
+						<span {...item.when.edit} className={dateBadge}>{item.when.text}</span>
 					</p>
 					{item.moved ? (
 						<p className="mt-0 mb-3 rounded-[10px] bg-[#c8102e] px-3.5 py-[11px] text-center text-[19px] leading-[1.45] font-black tracking-[0.03em] text-white shadow-[0_6px_16px_rgba(200,16,46,0.35)]">
-							{t(item.moved, lang)}
+							{item.moved.text}
 						</p>
 					) : null}
 					<h3 {...(item.href ? {} : item.title.edit)} className="font-display m-0 mb-1.5 text-xl leading-[1.45]">
-						{item.href && t(item.title, lang) ? (
+						{item.href && item.title.text ? (
 							<a {...item.title.edit} href={item.href} className={titleLink}>
-								{t(item.title, lang)}
+								{item.title.text}
 							</a>
 						) : (
-							t(item.title, lang)
+							item.title.text
 						)}
 					</h3>
-					{item.body ? <p {...item.body.edit} className="my-1.5">{t(item.body, lang)}</p> : null}
+					{item.body ? <p {...item.body.edit} className="my-1.5">{item.body.text}</p> : null}
 					{item.nextDate ? (
 						<p className="my-1.5 font-black">
 							<span>{str.nextDate}</span>{" "}
@@ -111,8 +110,8 @@ export function HotelNights({ items, lang, contact, className }: HotelNightsProp
 					<div className="mt-3 mb-3">
 						<p {...item.venue.name.edit} className="my-1.5 font-bold">{t(item.venue.name, lang)}</p>
 						<p {...item.venue.address.edit} className="text-muted-foreground my-1.5 text-[14.5px]">{t(item.venue.address, lang)}</p>
-						{item.note ? <p {...item.note.edit} className="my-1.5 text-[14.5px]">{t(item.note, lang)}</p> : null}
-						<p {...item.closed?.edit} className="text-muted-foreground my-1.5 text-[14.5px]">{item.closed ? t(item.closed, lang) : str.hotelClosed}</p>
+						{item.note ? <p {...item.note.edit} className="my-1.5 text-[14.5px]">{item.note.text}</p> : null}
+						<p {...item.closed?.edit} className="text-muted-foreground my-1.5 text-[14.5px]">{item.closed ? item.closed.text : str.hotelClosed}</p>
 						<p className="mt-2 mb-0 flex flex-wrap gap-x-4 gap-y-1 text-[14.5px]">
 							{str.map ? (
 								<a href={item.venue.mapUrl} target="_blank" rel="noopener noreferrer" className={inlineLink}>
@@ -123,7 +122,7 @@ export function HotelNights({ items, lang, contact, className }: HotelNightsProp
 							{item.href && str.nextDetails ? (
 								<a href={item.href} className={inlineLink}>
 									{str.nextDetails}
-									<span className="sr-only"> ({t(item.title, lang)})</span>
+									<span className="sr-only"> ({item.title.text})</span>
 								</a>
 							) : null}
 						</p>

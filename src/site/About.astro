@@ -1,40 +1,36 @@
 ---
+import { pageEntry } from "@/content/page";
+import { getStudio } from "@/content/studio";
 import { isEditing } from "@/content/editing";
-import { editOf } from "@/content/sync";
-import { viewTexts } from "@/data/view-texts";
 import { ZoomablePhoto } from "@/components/vl/content/PhotoViewer";
 import { PageHead } from "@/components/vl/events/PageHead";
 import { SectionHead } from "@/components/vl/home/SectionHead";
 import { strings as cardStrings } from "@/components/vl/home/strings";
 import { paragraphs } from "@/components/vl/content/strings";
 import { button, card, enlargeChip, ghostButton } from "@/components/vl/home/styles";
-import { copy } from "@/data/copy";
-import { getPhoto, photoRoles } from "@/data/photos";
-import { site } from "@/data/site";
+import { photoRoles } from "@/data/photos";
+import { getLists } from "@/content/lists";
 import type { Lang } from "@/data/types";
 import Site from "@/layouts/Site.astro";
-import { href, scheduleHref, t } from "@/lib/format";
+import { href, scheduleHref } from "@/lib/format";
 
 interface Props {
 	lang: Lang;
 }
 
 const { lang } = Astro.props;
-const c = copy.about;
+const [studio, { photo: getPhoto }, entry] = await Promise.all([getStudio(lang), getLists(lang), pageEntry("page_about", "about", lang)]);
+const text = entry.data;
+const edit = entry.edit;
+const title = text.title ?? "";
+const lead = text.lead ?? "";
+const history = text.history ?? "";
+const profile = text.instructors_profile ?? "";
 // The story and the profile are one text each. Visitors get it as paragraphs. An editor in edit mode gets it
 // as one element of plain text, which is the only shape EmDash lets someone type over on the page; there a
 // blank line shows as a slightly wider gap.
 const editing = isEditing(Astro);
 
-const text = viewTexts.about[lang];
-/** The edit attribute of one of the page's own texts. */
-const edit = (name: keyof typeof text) => editOf(lang, text, name);
-const social = {
-	instagramHandle: site.instagram.handle,
-	instagramUrl: site.instagram.url,
-	facebookUrl: site.facebook.url,
-	youtubeUrl: site.youtube.url,
-};
 
 const introPhoto = getPhoto(photoRoles.about[0]);
 const painting = getPhoto(photoRoles.heroPainting);
@@ -44,27 +40,27 @@ const section = "pt-10 pb-2";
 const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 ---
 
-<Site lang={lang} path="/about" title={t(c.title, lang)} description={text.lead} image={introPhoto.src}>
+<Site lang={lang} path="/about" title={title} searchTitle={text.seo_title} description={lead} image={introPhoto.src}>
 	<PageHead
 		lang={lang}
-		title={t(c.title, lang)}
-		lead={text.lead}
-		titleEdit={editOf(lang, c.title)}
-		leadEdit={edit("lead")}
-		crumbs={[{ label: t(c.title, lang) }]}
-		accounts={social}
+		title={title}
+		lead={lead}
+		titleEdit={edit.title}
+		leadEdit={edit.lead}
+		crumbs={[{ label: title }]}
+		accounts={studio.social}
 	/>
 
 	<section aria-labelledby="story-title" id="story" class={section}>
 		<div class="shell">
 			<div class="grid items-center gap-[22px] min-[820px]:grid-cols-[1.05fr_0.95fr]">
 				<div>
-					<SectionHead lang={lang} id="story-title" title={text.aboutTitle} titleEdit={edit("aboutTitle")} />
+					<SectionHead lang={lang} id="story-title" title={text.about_title ?? ""} titleEdit={edit.about_title} />
 					{
 						editing ? (
-							<p class="m-0 text-pretty whitespace-pre-line" {...editOf(lang, c.history)}>{t(c.history, lang)}</p>
+							<p class="m-0 text-pretty whitespace-pre-line" {...edit.history}>{history}</p>
 						) : (
-							paragraphs(t(c.history, lang)).map((p, i) => <p class:list={["text-pretty", i === 0 && "mt-0"]}>{p}</p>)
+							paragraphs(history).map((p, i) => <p class:list={["text-pretty", i === 0 && "mt-0"]}>{p}</p>)
 						)
 					}
 				</div>
@@ -86,30 +82,30 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 	</section>
 
 	{
-		text.statementTitle && (
+		text.statement_title && (
 			<section aria-labelledby="statement-title" id="statement" class={section}>
 				<div class="shell">
-					<SectionHead lang={lang} id="statement-title" title={text.statementTitle} titleEdit={edit("statementTitle")} />
+					<SectionHead lang={lang} id="statement-title" title={text.statement_title} titleEdit={edit.statement_title} />
 					{editing ? (
-						<p class="m-0 max-w-[68ch] text-pretty whitespace-pre-line" {...edit("statementBody")}>{text.statementBody}</p>
+						<p class="m-0 max-w-[68ch] text-pretty whitespace-pre-line" {...edit.statement_body}>{text.statement_body}</p>
 					) : (
-						paragraphs(text.statementBody).map((p, i) => <p class:list={["max-w-[68ch] text-pretty", i === 0 && "mt-0"]}>{p}</p>)
+						paragraphs(text.statement_body ?? "").map((p, i) => <p class:list={["max-w-[68ch] text-pretty", i === 0 && "mt-0"]}>{p}</p>)
 					)}
-					<h3 class={h3 + " mt-7"} {...edit("visionTitle")}>{text.visionTitle}</h3>
+					<h3 class={h3 + " mt-7"} {...edit.vision_title}>{text.vision_title}</h3>
 					{editing ? (
-						<p class="m-0 max-w-[68ch] text-pretty whitespace-pre-line" {...edit("visionBody")}>{text.visionBody}</p>
+						<p class="m-0 max-w-[68ch] text-pretty whitespace-pre-line" {...edit.vision_body}>{text.vision_body}</p>
 					) : (
-						paragraphs(text.visionBody).map((p, i) => <p class:list={["max-w-[68ch] text-pretty", i === 0 && "mt-0"]}>{p}</p>)
+						paragraphs(text.vision_body ?? "").map((p, i) => <p class:list={["max-w-[68ch] text-pretty", i === 0 && "mt-0"]}>{p}</p>)
 					)}
-					<h3 class={h3 + " mt-7"} {...edit("goalsTitle")}>{text.goalsTitle}</h3>
+					<h3 class={h3 + " mt-7"} {...edit.goals_title}>{text.goals_title}</h3>
 					{editing ? (
-						<p class="m-0 max-w-[68ch] text-pretty whitespace-pre-line" {...edit("goalsBody")}>{text.goalsBody}</p>
+						<p class="m-0 max-w-[68ch] text-pretty whitespace-pre-line" {...edit.goals_body}>{text.goals_body}</p>
 					) : (
 						<ul class="m-0 max-w-[68ch] list-disc space-y-1.5 ps-5 text-pretty">
-							{text.goalsBody.split("\n").filter(Boolean).map((goal) => <li>{goal}</li>)}
+							{(text.goals_body ?? "").split("\n").filter(Boolean).map((goal) => <li>{goal}</li>)}
 						</ul>
 					)}
-					<p class="font-display mt-4 text-lg" {...edit("signOff")}>{text.signOff}</p>
+					<p class="font-display mt-4 text-lg" {...edit.sign_off}>{text.sign_off}</p>
 				</div>
 			</section>
 		)
@@ -117,7 +113,7 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 
 	<section aria-labelledby="instructors-title" id="team" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="instructors-title" title={t(c.instructors.title, lang)} titleEdit={editOf(lang, c.instructors.title)} />
+			<SectionHead lang={lang} id="instructors-title" title={text.instructors_title ?? ""} titleEdit={edit.instructors_title} />
 			<div class="grid items-start gap-[22px] min-[820px]:grid-cols-[340px_1fr]">
 				<div
 					class="border-border relative mx-auto w-full max-w-[420px] overflow-hidden rounded-lg border shadow-(--shadow-card) min-[820px]:max-w-none"
@@ -127,18 +123,18 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 				</div>
 				<div>
 					<article class={card}>
-						<h3 class={h3} {...editOf(lang, c.instructors.name)}>{t(c.instructors.name, lang)}</h3>
-						<p class="text-highlight m-0 text-[17px] font-black" {...editOf(lang, c.instructors.roles)}>{t(c.instructors.roles, lang)}</p>
+						<h3 class={h3} {...edit.instructors_name}>{text.instructors_name}</h3>
+						<p class="text-highlight m-0 text-[17px] font-black" {...edit.instructors_roles}>{text.instructors_roles}</p>
 						{
 							editing ? (
-								<p class="mt-3 mb-0 text-pretty whitespace-pre-line" {...editOf(lang, c.instructors.profile)}>{t(c.instructors.profile, lang)}</p>
+								<p class="mt-3 mb-0 text-pretty whitespace-pre-line" {...edit.instructors_profile}>{profile}</p>
 							) : (
-								paragraphs(t(c.instructors.profile, lang)).map((p) => <p class="mt-3 mb-0 text-pretty">{p}</p>)
+								paragraphs(profile).map((p) => <p class="mt-3 mb-0 text-pretty">{p}</p>)
 							)
 						}
 					</article>
 					<div class:list={[card, "mt-[18px]"]}>
-						<p class="m-0 text-pretty" {...editOf(lang, c.instructors.note)}>{t(c.instructors.note, lang)}</p>
+						<p class="m-0 text-pretty" {...edit.instructors_note}>{text.instructors_note}</p>
 					</div>
 				</div>
 			</div>
@@ -148,11 +144,11 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 	<section aria-labelledby="visit-title" class={section}>
 		<div class="shell">
 			<div class="bg-muted border-gold mt-2 rounded-lg border-[1.5px] border-dashed p-5 sm:p-6">
-				<h2 id="visit-title" class="font-display m-0 text-[21px] leading-[1.45]" {...edit("ctaTitle")}>{text.ctaTitle}</h2>
-				<p class="mt-1" {...edit("ctaBody")}>{text.ctaBody}</p>
+				<h2 id="visit-title" class="font-display m-0 text-[21px] leading-[1.45]" {...edit.cta_title}>{text.cta_title}</h2>
+				<p class="mt-1" {...edit.cta_body}>{text.cta_body}</p>
 				<div class="mt-4 flex flex-wrap gap-3">
-					{text.ctaPrimary && <a href={scheduleHref(lang)} class={button} {...edit("ctaPrimary")}>{text.ctaPrimary}</a>}
-					{text.ctaSecondary && <a href={href("/access", lang)} class={ghostButton} {...edit("ctaSecondary")}>{text.ctaSecondary}</a>}
+					{text.cta_primary && <a href={scheduleHref(lang)} class={button} {...edit.cta_primary}>{text.cta_primary}</a>}
+					{text.cta_secondary && <a href={href("/access", lang)} class={ghostButton} {...edit.cta_secondary}>{text.cta_secondary}</a>}
 				</div>
 			</div>
 		</div>

@@ -2,9 +2,16 @@ import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import type { Lang } from "@/data/types";
-import { copy } from "@/data/copy";
+import { texts } from "@/test/texts";
 import { ContactChannels } from "./ContactChannels";
 import { contact, shot } from "./test-fixtures";
+
+/** The notes as a page reads them from the Access page's entry. */
+const notes = (lang: Lang) => ({
+	instagramNote: { text: texts.channels.instagramNote[lang] },
+	phoneNote: { text: texts.channels.phoneNote[lang] },
+	emailNote: { text: texts.channels.emailNote[lang] },
+});
 
 afterEach(async () => {
 	await page.viewport(1280, 800);
@@ -14,12 +21,12 @@ for (const lang of ["en", "ja"] as Lang[]) {
 	test(`names each channel and links it (${lang})`, async () => {
 		const screen = await render(
 			<div lang={lang} className="flex max-w-5xl flex-col gap-12">
-				<ContactChannels lang={lang} contact={contact} notes={copy.access.channels} />
+				<ContactChannels lang={lang} contact={contact} notes={notes(lang)} />
 				<ContactChannels lang={lang} contact={contact} compact />
 			</div>,
 		);
 		const ig = screen.getByRole("link", { name: lang === "en" ? /Message us on Instagram/ : /Instagramでメッセージ/ }).first();
-		await expect.element(ig).toHaveAttribute("href", contact.dmUrl);
+		await expect.element(ig).toHaveAttribute("href", contact.social.dmUrl);
 		await expect.element(ig).toHaveAttribute("target", "_blank");
 		await expect
 			.element(screen.getByRole("link", { name: lang === "en" ? /Call us/ : /電話する/ }).first())

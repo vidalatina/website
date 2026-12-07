@@ -1,6 +1,7 @@
 ---
-import { editOf } from "@/content/sync";
-import { viewTexts } from "@/data/view-texts";
+import { getLists } from "@/content/lists";
+import { pageEntry } from "@/content/page";
+import { getStudio } from "@/content/studio";
 import type { Lang } from "@/data/types";
 import { href, scheduleHref } from "@/lib/format";
 import Site from "@/layouts/Site.astro";
@@ -13,9 +14,17 @@ const { lang } = Astro.props;
 const h = (path: string) => href(path, lang);
 const other: Lang = lang === "ja" ? "en" : "ja";
 
-const str = viewTexts.notFound[lang];
-/** The edit attribute of one of the page's own texts. */
-const edit = (name: keyof typeof str) => editOf(lang, str, name);
+// Its texts are the shared form's. The layout's reads start here too, so all go to the database in one trip.
+const [entry] = await Promise.all([pageEntry("page_site", "shared", lang), getStudio(lang), getLists(lang)]);
+const str = {
+	title: entry.data.title ?? "",
+	lead: entry.data.lead ?? "",
+	home: entry.data.home ?? "",
+	schedule: entry.data.schedule ?? "",
+	events: entry.data.events ?? "",
+	other: entry.data.other ?? "",
+};
+const edit = (name: keyof typeof str) => entry.edit[name];
 
 const links = [
 	{ label: str.schedule, href: scheduleHref(lang), edit: edit("schedule") },

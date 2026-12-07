@@ -1,19 +1,18 @@
 import { Price } from "@/components/vl/common";
-import type { L10n, Lang } from "@/data/types";
-import { t } from "@/lib/format";
+import type { Lang, Shown } from "@/data/types";
 import { cn } from "@/lib/utils";
 
 export interface HireRate {
 	id: string;
 	/** The hours, as the price is named in the dashboard: "12 hours". */
-	name: L10n;
+	name: Shown;
 	/** "Half day", "Full day". */
-	label: L10n;
+	label: Shown;
 	/** Yen, tax included. */
 	amount: number;
 	/** Shows the amount as a starting price ("from ¥24,000"). */
 	from?: boolean;
-	note?: L10n;
+	note?: Shown;
 	/** The dashboard entry of this price ("collection:slug"). */
 	edit?: string;
 }
@@ -25,7 +24,7 @@ export interface HireRatesProps {
 	 * The notes under the cards: tax, drinks, what is included. Each is a text of its own, drawn with the line
 	 * breaks it was written with, so a note of several lines reads one line at a time.
 	 */
-	notes: L10n[];
+	notes: Shown[];
 	className?: string;
 }
 
@@ -42,10 +41,10 @@ export function HireRates({ lang, rates, notes, className }: HireRatesProps) {
 						<dt className="flex flex-col items-center">
 							{/* The price's own name, whole and alone, so an editor types over it in place. */}
 							<span {...rate.name.edit} className="font-display text-[19px] leading-[1.45] font-bold">
-								{t(rate.name, lang)}
+								{rate.name.text}
 							</span>
 							<span {...rate.label.edit} className="text-gold-soft text-[14.5px] leading-[1.55] font-bold">
-								{t(rate.label, lang)}
+								{rate.label.text}
 							</span>
 						</dt>
 						<dd className="m-0 mt-2 flex flex-col items-center">
@@ -58,7 +57,7 @@ export function HireRates({ lang, rates, notes, className }: HireRatesProps) {
 							/>
 							{rate.note ? (
 								<span {...rate.note.edit} className="mt-1 text-sm text-pretty text-[#ecd9bd]">
-									{t(rate.note, lang)}
+									{rate.note.text}
 								</span>
 							) : null}
 						</dd>
@@ -67,7 +66,7 @@ export function HireRates({ lang, rates, notes, className }: HireRatesProps) {
 			</dl>
 			{notes.map((note, i) => (
 				<p key={i} {...note.edit} className="m-0 text-pretty whitespace-pre-line">
-					{t(note, lang)}
+					{note.text}
 				</p>
 			))}
 		</div>

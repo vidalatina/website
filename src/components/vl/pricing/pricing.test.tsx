@@ -2,18 +2,13 @@ import { afterEach, describe, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { flyer } from "@/components/vl/events/fixtures";
-import { copy } from "@/data/copy";
 import type { Lang } from "@/data/types";
 import {
 	groupNote,
 	groupRows,
 	hireNotes,
 	hireRates,
-	packs,
-	privateNote,
-	privatePrices,
-	privateReasons,
-	privateStyles,
+	privateLessons,
 } from "./fixtures";
 import { type GroupPriceGroup, GroupPrices } from "./GroupPrices";
 import { HireRates } from "./HireRates";
@@ -51,7 +46,7 @@ async function screenshots(name: string, ui: (lang: Lang) => React.ReactNode) {
 
 describe("GroupPrices", () => {
 	test("groups prices by night under the one-drink note", async () => {
-		const screen = await render(<GroupPrices lang="en" rows={groupRows} note={groupNote} />);
+		const screen = await render(<GroupPrices lang="en" rows={groupRows} note={{ text: groupNote.en }} />);
 		// One card, with its own price table, per night.
 		const tables = screen.getByRole("table");
 		expect(tables.elements()).toHaveLength(groupRows.length);
@@ -76,7 +71,7 @@ describe("GroupPrices", () => {
 	};
 
 	test("a night with a flyer says its day, name, venue and note first, then the flyer, then its hours and prices", async () => {
-		const screen = await render(<GroupPrices lang="en" rows={[withPoster, ...groupRows]} note={groupNote} />);
+		const screen = await render(<GroupPrices lang="en" rows={[withPoster, ...groupRows]} note={{ text: groupNote.en }} />);
 		const card = screen.getByRole("article").first().element();
 		const order = [
 			screen.getByRole("heading", { name: "Tuesday" }).element(),
@@ -104,7 +99,7 @@ describe("GroupPrices", () => {
 			note: { ja: "19:00 ズーク、20:00 サルサ\n19:00 ズーク、20:00 バチャータ", en: "Zouk and salsa\nZouk and bachata" },
 		};
 		const oneLine: GroupPriceGroup = { ...twoLines, id: "one-line", note: { ja: "ズークとサルサ", en: "Zouk and salsa" } };
-		const screen = await render(<GroupPrices lang="en" rows={[twoLines, oneLine]} note={groupNote} />);
+		const screen = await render(<GroupPrices lang="en" rows={[twoLines, oneLine]} note={{ text: groupNote.en }} />);
 		const [broken, single] = screen.getByText(/^Zouk and salsa/).elements() as HTMLElement[];
 		expect(broken?.textContent).toBe("Zouk and salsa\nZouk and bachata");
 		const lineHeight = Number.parseFloat(getComputedStyle(broken as HTMLElement).lineHeight);
@@ -126,7 +121,7 @@ describe("GroupPrices", () => {
 			slots: [{ time: "19:30–20:30", label: { ja: "サルサまたはバチャータ", en: "Salsa or Bachata" } }],
 			times: undefined,
 		};
-		const screen = await render(<GroupPrices lang="en" rows={[alternating]} note={groupNote} />);
+		const screen = await render(<GroupPrices lang="en" rows={[alternating]} note={{ text: groupNote.en }} />);
 		const target = (text: string) => screen.getByText(text).element().closest("[data-vl-edit]")?.getAttribute("data-vl-edit");
 		expect(target("Salsa (1st and 3rd weeks)")).toBe("regular_nights:thu-salsa:weeks");
 		expect(target("Bachata (2nd and 4th weeks)")).toBe("regular_nights:thu-bachata:weeks");
@@ -137,30 +132,21 @@ describe("GroupPrices", () => {
 	test("screenshots", async () => {
 		await screenshots("group-prices-poster", (lang) => (
 			<div className="shell">
-				<GroupPrices lang={lang} rows={[withPoster, groupRows[1] as GroupPriceGroup]} note={groupNote} />
+				<GroupPrices lang={lang} rows={[withPoster, groupRows[1] as GroupPriceGroup]} note={{ text: groupNote[lang] }} />
 			</div>
 		));
 		await screenshots("group-prices", (lang) => (
 			<div className="shell">
-				<GroupPrices lang={lang} rows={groupRows} note={groupNote} />
+				<GroupPrices lang={lang} rows={groupRows} note={{ text: groupNote[lang] }} />
 			</div>
 		));
 	});
 });
 
 describe("PrivateLessons", () => {
-	const props = {
-		texts: copy.lessons.private,
-		prices: privatePrices,
-		packs,
-		styles: privateStyles,
-		reasons: privateReasons,
-		note: privateNote,
-		requestHref: "https://ig.me/m/vidalatinajapan",
-	};
 
 	test("shows the hourly price by group size, packs, styles and the request action", async () => {
-		const screen = await render(<PrivateLessons lang="en" {...props} />);
+		const screen = await render(<PrivateLessons lang="en" {...privateLessons("en")} />);
 		await expect.element(screen.getByRole("table", { name: "Per person, per hour" })).toBeVisible();
 		await expect.element(screen.getByRole("rowheader", { name: "1 person" })).toBeVisible();
 		await expect.element(screen.getByText("¥15,000")).toBeVisible();
@@ -177,7 +163,7 @@ describe("PrivateLessons", () => {
 	});
 
 	test("Japanese labels", async () => {
-		const screen = await render(<PrivateLessons lang="ja" {...props} />);
+		const screen = await render(<PrivateLessons lang="ja" {...privateLessons("ja")} />);
 		await expect.element(screen.getByRole("rowheader", { name: "2名" })).toBeVisible();
 		await expect.element(screen.getByRole("rowheader", { name: "5名以上" })).toBeVisible();
 		await expect.element(screen.getByRole("link", { name: "日程を相談する" })).toBeVisible();
@@ -186,7 +172,7 @@ describe("PrivateLessons", () => {
 	test("screenshots", async () => {
 		await screenshots("private-lessons", (lang) => (
 			<div className="shell">
-				<PrivateLessons lang={lang} {...props} />
+				<PrivateLessons lang={lang} {...privateLessons(lang)} />
 			</div>
 		));
 	});
@@ -194,7 +180,7 @@ describe("PrivateLessons", () => {
 
 describe("HireRates", () => {
 	test("shows each rate with its hours and the drinks note", async () => {
-		const screen = await render(<HireRates lang="en" rates={hireRates} notes={hireNotes} />);
+		const screen = await render(<HireRates lang="en" rates={hireRates("en")} notes={hireNotes("en")} />);
 		await expect.element(screen.getByText("Half day")).toBeVisible();
 		await expect.element(screen.getByText("6 hours")).toBeVisible();
 		await expect.element(screen.getByText("¥60,000")).toBeVisible();
@@ -203,7 +189,7 @@ describe("HireRates", () => {
 	});
 
 	test("draws each note on its own line, as it was typed", async () => {
-		const screen = await render(<HireRates lang="en" rates={hireRates} notes={hireNotes} />);
+		const screen = await render(<HireRates lang="en" rates={hireRates("en")} notes={hireNotes("en")} />);
 		const notes = screen.container.querySelectorAll("p");
 		expect(notes).toHaveLength(2);
 		expect(getComputedStyle(notes[1]).whiteSpace).toBe("pre-line");
@@ -214,7 +200,7 @@ describe("HireRates", () => {
 	test("screenshots", async () => {
 		await screenshots("hire-rates", (lang) => (
 			<div className="shell">
-				<HireRates lang={lang} rates={hireRates} notes={hireNotes} />
+				<HireRates lang={lang} rates={hireRates(lang)} notes={hireNotes(lang)} />
 			</div>
 		));
 	});

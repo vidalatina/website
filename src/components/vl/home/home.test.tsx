@@ -1,3 +1,4 @@
+import { contact } from "@/test/studio";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { render } from "vitest-browser-react";
@@ -5,13 +6,6 @@ import { palatchi } from "@/components/vl/events/fixtures";
 import { EventNoticeCard } from "./EventNoticeCard";
 import { SectionHead } from "./SectionHead";
 
-const contact = {
-	instagramHandle: "@vidalatinajapan",
-	instagramUrl: "https://www.instagram.com/vidalatinajapan/",
-	phone: "090-8574-3272",
-	phoneHref: "tel:+819085743272",
-	email: "vidalatinajapan@hotmail.com",
-};
 
 test("an event card shows the date badge, times, prices and how to book", async () => {
 	await page.viewport(420, 800);

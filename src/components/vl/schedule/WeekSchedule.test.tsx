@@ -1,10 +1,9 @@
 import { checkPattern } from "@ui-sdk/core/testing";
-import { copy } from "@/data/copy";
 import { describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { DayStrip } from "./DayStrip";
-import { TODAY, novemberNights, venues, weekNights } from "./test-fixtures";
+import { TODAY, novemberNights, venues, weekNights, nightTexts } from "./test-fixtures";
 import { eventHref, Frame, shoot, widths } from "./test-utils";
 import { WeekSchedule } from "./WeekSchedule";
 
@@ -15,7 +14,7 @@ describe("WeekSchedule", () => {
 				await page.viewport(w.width, w.height);
 				await render(
 					<Frame>
-						<WeekSchedule texts={copy.shared.nights} nights={weekNights} lang={lang} venues={venues} today={TODAY} eventHref={eventHref} />
+						<WeekSchedule texts={nightTexts(lang)} nights={weekNights} lang={lang} venues={venues} today={TODAY} eventHref={eventHref} />
 					</Frame>,
 				);
 				await shoot(`week-${lang}-${w.name}`, w.width, w.height);
@@ -26,7 +25,7 @@ describe("WeekSchedule", () => {
 	test("desktop: seven days, today marked, lowest price, event days link through", async () => {
 		await page.viewport(1280, 900);
 		const screen = await render(
-			<WeekSchedule texts={copy.shared.nights} nights={weekNights} lang="en" venues={venues} today={TODAY} eventHref={eventHref} />,
+			<WeekSchedule texts={nightTexts("en")} nights={weekNights} lang="en" venues={venues} today={TODAY} eventHref={eventHref} />,
 		);
 		const week = screen.getByRole("list", { name: "This week" });
 		await expect.element(week).toBeVisible();
@@ -50,7 +49,7 @@ describe("WeekSchedule", () => {
 		await page.viewport(1280, 900);
 		const screen = await render(
 			<Frame>
-				<WeekSchedule texts={copy.shared.nights} nights={novemberNights.slice(15, 22)} lang="en" venues={venues} today={TODAY} />
+				<WeekSchedule texts={nightTexts("en")} nights={novemberNights.slice(15, 22)} lang="en" venues={venues} today={TODAY} />
 			</Frame>,
 		);
 		const week = screen.getByRole("list", { name: "This week" }).elements()[0]!;
@@ -63,7 +62,7 @@ describe("WeekSchedule", () => {
 	test("phone: the day strip starts on today and shows its detail", async () => {
 		await page.viewport(390, 844);
 		const screen = await render(
-			<WeekSchedule texts={copy.shared.nights} nights={weekNights} lang="en" venues={venues} today={TODAY} eventHref={eventHref} />,
+			<WeekSchedule texts={nightTexts("en")} nights={weekNights} lang="en" venues={venues} today={TODAY} eventHref={eventHref} />,
 		);
 		const selected = screen.getByRole("tab", { selected: true });
 		await expect.element(selected).toHaveAccessibleName(/^Wed 25 November, Today, Zouk and bachata/);
@@ -76,7 +75,7 @@ describe("DayStrip", () => {
 		await page.viewport(390, 844);
 		const changes: string[] = [];
 		const screen = await render(
-			<DayStrip texts={copy.shared.nights}
+			<DayStrip texts={nightTexts("en")}
 				nights={weekNights}
 				lang="en"
 				venues={venues}
@@ -104,7 +103,7 @@ describe("DayStrip", () => {
 
 	test("follows the tabs pattern", async () => {
 		await page.viewport(390, 844);
-		const screen = await render(<DayStrip texts={copy.shared.nights} nights={weekNights} lang="ja" venues={venues} today={TODAY} />);
+		const screen = await render(<DayStrip texts={nightTexts("ja")} nights={weekNights} lang="ja" venues={venues} today={TODAY} />);
 		await checkPattern(screen.getByRole("tablist").elements()[0]!.parentElement!, "tabs");
 		await expect.element(screen.getByRole("tablist", { name: "日付を選ぶ" })).toBeVisible();
 		await expect.element(screen.getByRole("tab", { selected: true })).toHaveAccessibleName(/^11月25日\(水\)、今日/);

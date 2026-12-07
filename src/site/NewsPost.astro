@@ -1,4 +1,5 @@
 ---
+import { getStudio } from "@/content/studio";
 import { sizedPhotoAttrs } from "@/lib/photo-sizes";
 import { PortableText } from "emdash/ui";
 import { PageHead } from "@/components/vl/events/PageHead";
@@ -6,8 +7,8 @@ import { ghostButton } from "@/components/vl/home/styles";
 import { CalendarMark, postDate } from "@/components/vl/news/parts";
 import { site } from "@/data/site";
 import type { Lang } from "@/data/types";
-import { viewTexts } from "@/data/view-texts";
-import { editOf } from "@/content/sync";
+import { getLists } from "@/content/lists";
+import { pageEntry } from "@/content/page";
 import { href } from "@/lib/format";
 import { coverOf, dateOf, newsAddresses } from "@/lib/news";
 import Site from "@/layouts/Site.astro";
@@ -22,7 +23,21 @@ interface Props {
 }
 
 const { lang, slug, entry, isPreview } = Astro.props;
-const str = viewTexts.news[lang];
+// The blog's texts are the shared form's. The layout's reads start here too, so all go to the database in one trip.
+const [studio, shared, addresses] = await Promise.all([
+	getStudio(lang),
+	pageEntry("page_site", "shared", lang),
+	// Where the post lives in each language it is written in. A draft has no address to tell anyone of.
+	entry && !isPreview && (entry.data as { id?: string }).id ? newsAddresses((entry.data as { id: string }).id) : {},
+	getLists(lang),
+]);
+const str = {
+	title: shared.data.title_2 ?? "",
+	back: shared.data.back ?? "",
+	preview: shared.data.preview ?? "",
+	otherLanguage: shared.data.other_language ?? "",
+};
+const strEdit = { title: shared.edit.title_2, back: shared.edit.back, preview: shared.edit.preview, otherLanguage: shared.edit.other_language };
 
 const post = entry?.data as
 	| { id?: string; title: string; summary?: string | null; body?: unknown; cover?: Parameters<typeof coverOf>[0]["cover"]; publishedAt?: Date | null; updatedAt?: Date | null; date?: Date | string | null; locale?: string }
@@ -32,15 +47,7 @@ const date = post ? dateOf(post) : undefined;
 const iso = (value?: Date | string | null) => (value ? new Date(value).toISOString() : undefined);
 // A draft shown through a preview link is not an article yet.
 const article = post && !isPreview ? { published: iso(post.publishedAt) ?? date, modified: iso(post.updatedAt) } : undefined;
-const accounts = {
-	instagramHandle: site.instagram.handle,
-	instagramUrl: site.instagram.url,
-	facebookUrl: site.facebook.url,
-	youtubeUrl: site.youtube.url,
-};
 const written: Lang = post?.locale === "en" ? "en" : post?.locale === "ja" ? "ja" : lang;
-// Where the post lives in each language it is written in. A draft has no address to tell anyone of.
-const addresses = post?.id && !isPreview ? await newsAddresses(post.id) : {};
 const languages = Object.keys(addresses).length ? addresses : undefined;
 const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 ---
@@ -49,21 +56,21 @@ const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 	entry && post ? (
 		<Site lang={lang} path={`/news/${slug}`} title={post.title} description={post.summary ?? undefined} image={cover?.src} article={article} languages={languages}>
 			{isPreview ? (
-				<p role="status" class="bg-cream text-background px-5 py-3 text-center text-sm font-medium" {...editOf(lang, str, "preview")}>
+				<p role="status" class="bg-cream text-background px-5 py-3 text-center text-sm font-medium" {...strEdit.preview}>
 					{str.preview}
 				</p>
 			) : null}
 			<PageHead
 				lang={lang}
 				title={str.title}
-				titleEdit={editOf(lang, str, "title")}
+				titleEdit={strEdit.title}
 				titleAs="p"
 				crumbs={[{ label: str.title, href: href("/news", lang) }, { label: post.title }]}
-				accounts={accounts}
+				accounts={studio.social}
 			/>
 			<article class="shell pt-10 pb-2" lang={written}>
 				<p class="m-0 mb-[22px]" lang={lang}>
-					<a href={href("/news", lang)} class={ghostButton}><span aria-hidden="true">←&nbsp;</span><span {...editOf(lang, str, "back")}>{str.back}</span></a>
+					<a href={href("/news", lang)} class={ghostButton}><span aria-hidden="true">←&nbsp;</span><span {...strEdit.back}>{str.back}</span></a>
 				</p>
 				{/* Its width comes from its shape (`--ratio`), up to 600px tall and 800px wide (as `sizes` says): sized by the picture itself, it took no room
 				    until the file came in, then pushed the post down. The height limit stays, should the saved size be wrong. */}
@@ -99,7 +106,7 @@ const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 						</p>
 					) : null}
 					{written !== lang ? (
-						<p class="text-muted-foreground mt-2.5 mb-0 text-sm" lang={lang} {...editOf(lang, str, "otherLanguage")}>
+						<p class="text-muted-foreground mt-2.5 mb-0 text-sm" lang={lang} {...strEdit.otherLanguage}>
 							{str.otherLanguage}
 						</p>
 					) : null}
@@ -108,7 +115,7 @@ const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 					<PortableText value={(post.body ?? []) as never} />
 				</div>
 				<p class="m-0 mt-7" lang={lang}>
-					<a href={href("/news", lang)} class={ghostButton}><span aria-hidden="true">←&nbsp;</span><span {...editOf(lang, str, "back")}>{str.back}</span></a>
+					<a href={href("/news", lang)} class={ghostButton}><span aria-hidden="true">←&nbsp;</span><span {...strEdit.back}>{str.back}</span></a>
 				</p>
 			</article>
 		</Site>

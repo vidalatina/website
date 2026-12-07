@@ -1,6 +1,6 @@
 /**
  * This oracle owns the studio's opening hours and price range that search engines read, checked on the lines
- * `openingHours(regular)` returns and the text `priceRange(regular)` returns. It owns
+ * `openingHours(regular)` returns and the text `priceRange(regular, prices)` returns. It owns
  * `src/lib/structured-data.ts#openingHours` and `#priceRange`, with what they call.
  *
  * ```ts
@@ -8,7 +8,7 @@
  * openingHours([tuesday("19:00–23:00"), wednesday("19:00–23:00")]) // → one line, dayOfWeek ["Tuesday", "Wednesday"]
  * openingHours([thursday("19:00"), hotelFriday("19:00–23:00")]) // → []: no end at the studio, no hours
  * openingHours(the same nights on other weeks, or with other nights away) // → the same lines
- * priceRange([studio("barTime"), studio("twoClasses")]) // → "¥1500-¥3500"; undefined when no studio night has prices
+ * priceRange([studio("barTime"), studio("twoClasses")], prices) // → "¥1500-¥3500" with the dashboard's prices; undefined when no studio night has prices
  * ```
  *
  * A timetable writes a night that goes past midnight either way: "25:00", or "01:00" after "20:00". Taking
@@ -30,7 +30,8 @@
  * (weeks of the month), and nor do nights away from the studio, added, changed or removed (nights away); no
  * schedule of 00:00–29:59 times with known price groups throws (no throw); and the price range is
  * `¥min-¥max` over the tiers of the studio nights' price groups, undefined when they have none (price range);
- * decision by melkir (GitHub melkir), 2026-12-06: every studio night's group counts, with hours or not.
+ * decision by melkir (GitHub melkir), 2026-12-06: every studio night's group counts, with hours or not;
+ * decision by melkir (GitHub melkir), 2026-12-07: the tiers are those of the price list it is given (the dashboard's).
  * Decision by melkir (GitHub melkir), 2026-12-06: a night whose first start is 24:00 or later belongs to the
  * next weekday, neither dropped nor kept on its own; an end equal to its night's first start is the same day,
  * so `[20:00–20:00, 21:00–23:00]` closes at 23:00, not after 24 hours. Decision by melkir (GitHub melkir),
@@ -40,14 +41,14 @@
  *
  * The model reads the generated nights, never production: it keeps the readable rows, places each on its night's day, takes the
  * weekday's span, and for each weekday predicts closed, or open with the allowed hours. The price
- * model reads the amounts the history installs in `tiers`. The histories draw times over the whole 00:00–29:59
+ * model reads the amounts the history draws for each group. The histories draw times over the whole 00:00–29:59
  * range with a bias to the edges (00:00, 23:59, 24:00, 29:59, the usual evening hours), and one time in seven not a time at all, up to eight nights,
  * and nights away added at any place; a constructed history enters each edge: an early-written row after
  * midnight, a row past 24:00, an end before and at the first start, ends at 23:59, 24:00 and 29:59, a full
  * day, an early-morning first start, a late night alone and beside the next weekday's own night, shared hours, a start-only night that opens the
  * weekday, two nights whose readings differ, prices, a free tier, a priced night without hours. The driver
- * installs the amounts, calls both functions on the schedule, on it with each night's other weeks, and on it
- * with the nights away replaced, records every return or throw, and restores `tiers`. The checks compare
+ * calls both functions on the schedule, on it with each night's other weeks, and on it with the nights away
+ * replaced, `priceRange` with a price list of the drawn amounts, and records every return or throw. The checks compare
  * every field of every line and the price text.
  *
  * Limits, each held open as an allowed set or a free choice rather than decided: a full day 00:00–24:00
@@ -58,10 +59,9 @@
  */
 import { differs, type Observation, oracleProperty, pass, type Verdict } from "@tanstack/oracles";
 import fc from "fast-check";
-import { tiers } from "@/data/prices";
 import type { PriceGroup, RegularNight } from "@/data/schedule";
 import type { VenueId } from "@/data/types";
-import { openingHours, priceRange } from "@/lib/structured-data";
+import { openingHours, type Prices, priceRange } from "@/lib/structured-data";
 
 /* The histories: a weekly schedule as editors can save it */
 
@@ -383,27 +383,11 @@ const attempt = (call: () => unknown) => {
 const runs = { "": (s: Schedule) => s.nights, " on other weeks": onOtherWeeks, " with other nights away": withOtherAway };
 
 function driver(s: Schedule, observe: (checkpoint: string, value: unknown) => void) {
-	const saved = groups.map((group) => tiers[group].map((tier) => tier.amount));
-	try {
-		for (const group of groups) {
-			const rows: { amount: number }[] = tiers[group];
-			if (rows.length !== s.amounts[group].length) throw new Error(`prices.ts has ${rows.length} ${group} rows; the oracle draws ${s.amounts[group].length}`);
-			rows.forEach((tier, i) => {
-				tier.amount = s.amounts[group][i]!;
-			});
-		}
-		for (const [suffix, nightsOf] of Object.entries(runs)) {
-			const list = regular(nightsOf(s));
-			observe(`hours${suffix}`, attempt(() => openingHours(list)));
-			observe(`price${suffix}`, attempt(() => priceRange(list)));
-		}
-	} finally {
-		groups.forEach((group, g) => {
-			const rows: { amount: number }[] = tiers[group];
-			rows.forEach((tier, i) => {
-				tier.amount = saved[g]![i]!;
-			});
-		});
+	const prices = Object.fromEntries(groups.map((group) => [group, s.amounts[group].map((amount) => ({ amount }))])) as Prices;
+	for (const [suffix, nightsOf] of Object.entries(runs)) {
+		const list = regular(nightsOf(s));
+		observe(`hours${suffix}`, attempt(() => openingHours(list)));
+		observe(`price${suffix}`, attempt(() => priceRange(list, prices)));
 	}
 }
 
@@ -511,10 +495,10 @@ const lawText: Record<keyof typeof laws, string> = {
 	weeks: "For every weekly schedule, changing which weeks of the month a night runs on changes neither the lines nor the price range.",
 	away: "For every weekly schedule, adding, changing or removing nights away from the studio changes neither the lines nor the price range.",
 	noThrow: "For every weekly schedule whose times are 00:00–29:59, two-digit, or text that is not a time, and whose price groups are known, openingHours and priceRange return.",
-	price: "For every weekly schedule, priceRange is \"¥min-¥max\" over the amounts of the tiers of every studio night's price group, whether or not its weekday has hours, and undefined when there are none.",
+	price: "For every weekly schedule and price list, priceRange is \"¥min-¥max\" over the amounts of the list's tiers of every studio night's price group, whether or not its weekday has hours, and undefined when there are none.",
 };
 const authority =
-	"Decision by melkir (GitHub melkir), 2026-12-05: the comments of openingHours and priceRange in src/lib/structured-data.ts, spanOf's next-day rule, and src/lib/structured-data.test.ts (opening hours). Decision by melkir (GitHub melkir), 2026-12-06: a night whose first start is 24:00 or later belongs to the next weekday, and an end equal to its night's first start is the same day. Decision by melkir (GitHub melkir), 2026-12-06: a night is read from its rows whose start is a time, as toSlots drops an unreadable row and keeps the rest. Decision by melkir (GitHub melkir), 2026-12-06: the price range counts every studio night's price group, with hours or not (structured-data.test.ts, the price range).";
+	"Decision by melkir (GitHub melkir), 2026-12-05: the comments of openingHours and priceRange in src/lib/structured-data.ts, spanOf's next-day rule, and src/lib/structured-data.test.ts (opening hours). Decision by melkir (GitHub melkir), 2026-12-06: a night whose first start is 24:00 or later belongs to the next weekday, and an end equal to its night's first start is the same day. Decision by melkir (GitHub melkir), 2026-12-06: a night is read from its rows whose start is a time, as toSlots drops an unreadable row and keeps the rest. Decision by melkir (GitHub melkir), 2026-12-06: the price range counts every studio night's price group, with hours or not (structured-data.test.ts, the price range). Decision by melkir (GitHub melkir), 2026-12-07: the price range reads the price list it is given, the dashboard's.";
 const sharedLimits =
 	"Undecided, held as allowed sets: a full day 00:00–24:00 closes 00:00 or 23:59; with two studio nights on a weekday an end is read against its night's first start or the weekday's opening; line order, day order in a line, and the order of the input list are free. Text that is not a time is drawn from a fixed list (one-digit hours, empty, 30:00, letters, 24:60, 7:5, a trailing space, full-width digits), not from every string. Not generated: weekdays outside 0–6, unknown price groups, added or removed tier rows.";
 

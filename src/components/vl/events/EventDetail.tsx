@@ -1,20 +1,20 @@
 import { StyleTag } from "@/components/vl/common";
 import { card, ghostButton, tag } from "@/components/vl/home/styles";
-import type { L10n, Lang, Photo, Venue, VLEvent } from "@/data/types";
+import type { Contact, L10n, Lang, Photo, Shown, Venue, VLEvent } from "@/data/types";
 import { t } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { DateBadge, Poster } from "./PosterCard";
 import { s } from "./strings";
-import { type TicketContact, TicketPanel, type TicketTexts } from "./TicketPanel";
+import { TicketPanel, type TicketTexts } from "./TicketPanel";
 import { bySlotTime, paragraphs, timesLine } from "./utils";
 
-/** The page's headings and notes, from the Events page's form (`copy.events.event`, through `shown()`). */
+/** The page's headings and notes, from the Events page's form in the page's language. */
 export interface EventPageTexts extends TicketTexts {
-	programme: L10n;
-	bring: L10n;
-	performer: L10n;
-	organizer: L10n;
-	awayFromStudio: L10n;
+	programme: Shown;
+	bring: Shown;
+	performer: Shown;
+	organizer: Shown;
+	awayFromStudio: Shown;
 }
 
 export interface EventDetailProps {
@@ -25,7 +25,7 @@ export interface EventDetailProps {
 	photo?: Photo;
 	backHref: string;
 	/** Passed to the ticket panel for the reserve-by-message actions. */
-	contact: TicketContact;
+	contact: Contact;
 	className?: string;
 }
 
@@ -102,7 +102,7 @@ export function EventDetail({ event, lang, texts, venue, photo, backHref, contac
 					{slots.length ? (
 						<section>
 							<h2 {...texts.programme.edit} className={cardTitle}>
-								{t(texts.programme, lang)}
+								{texts.programme.text}
 							</h2>
 							<ol data-vl-edit={`events:${event.slug}:slots`} className="m-0 list-none p-0">
 								{slots.map((slot) => (
@@ -128,7 +128,7 @@ export function EventDetail({ event, lang, texts, venue, photo, backHref, contac
 					{event.bring ? (
 						<section>
 							<h2 {...texts.bring.edit} className={cardTitle}>
-								{t(texts.bring, lang)}
+								{texts.bring.text}
 							</h2>
 							<p {...event.bring.edit} className="m-0">
 								{t(event.bring, lang)}
@@ -139,7 +139,7 @@ export function EventDetail({ event, lang, texts, venue, photo, backHref, contac
 					{event.performer ? (
 						<section>
 							<h2 {...texts.performer.edit} className={cardTitle}>
-								{t(texts.performer, lang)}
+								{texts.performer.text}
 							</h2>
 							<p {...event.performer.edit} className="m-0">{t(event.performer, lang)}</p>
 						</section>
@@ -148,7 +148,7 @@ export function EventDetail({ event, lang, texts, venue, photo, backHref, contac
 					{event.organizer ? (
 						<section>
 							<h2 {...texts.organizer.edit} className={cardTitle}>
-								{t(texts.organizer, lang)}
+								{texts.organizer.text}
 							</h2>
 							<p {...event.organizer.edit} className="m-0">
 								{t(event.organizer, lang)}
@@ -164,7 +164,7 @@ export function EventDetail({ event, lang, texts, venue, photo, backHref, contac
 					</h2>
 					{!venue.isHome ? (
 						<p {...texts.awayFromStudio.edit} className="my-1.5 font-bold">
-							{t(texts.awayFromStudio, lang)}
+							{texts.awayFromStudio.text}
 						</p>
 					) : null}
 					<a

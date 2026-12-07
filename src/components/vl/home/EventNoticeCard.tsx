@@ -1,20 +1,10 @@
 import { s as eventStrings } from "@/components/vl/events/strings";
 import { timesLine } from "@/components/vl/events/utils";
-import type { ContactEdit, Lang, VLEvent } from "@/data/types";
+import type { Contact, Lang, VLEvent } from "@/data/types";
 import { dayOfMonth, formatYen, parseDay, t, weekday } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { strings } from "./strings";
 import { card, dateBadge } from "./styles";
-
-export interface BookingContact {
-	instagramHandle: string;
-	instagramUrl: string;
-	phone: string;
-	phoneHref: string;
-	email: string;
-	/** In edit mode, the dashboard fields of the phone number and the email address (`contactEdit()`). */
-	edit?: ContactEdit;
-}
 
 const link =
 	"text-highlight font-bold underline underline-offset-2 outline-none focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring";
@@ -33,7 +23,7 @@ export function EventNoticeCard({
 	event: VLEvent;
 	lang: Lang;
 	href: string;
-	contact: BookingContact;
+	contact: Contact;
 	className?: string;
 }) {
 	const str = eventStrings(lang);
@@ -86,8 +76,8 @@ export function EventNoticeCard({
 			{event.booking === "walk-in" ? null : (
 				<p className="border-border text-muted-foreground mt-auto border-t border-dashed pt-3 text-[14.5px]">
 					<span>{own.bookings}</span> Instagram DM{" "}
-					<a href={contact.instagramUrl} rel="noopener" className={link}>
-						{contact.instagramHandle}
+					<a href={contact.social.instagramUrl} rel="noopener" className={link}>
+						{contact.social.instagramHandle}
 					</a>
 					<span aria-hidden="true"> ／ </span>
 					<a {...contact.edit?.phone} href={contact.phoneHref} className={cn(link, "whitespace-nowrap")}>

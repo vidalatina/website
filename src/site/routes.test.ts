@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { siteMenu } from "@/components/vl/shell/strings";
-import { registry } from "@/content/registry";
+import seed from "../../seed/seed.json";
 import { entryPages, lists, publicPages } from "./routes";
 
 // Only the names of the route files are read; none is loaded.
@@ -20,5 +20,5 @@ test("every page in the menu is a page of the site", () => {
 });
 
 test("a stored page is cleared when any page's form is published", () => {
-	for (const form of registry.forms) expect(lists, form.collection).toContain(form.collection);
+	for (const { slug } of seed.collections) expect(lists, slug).toContain(slug);
 });

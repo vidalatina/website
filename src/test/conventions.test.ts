@@ -119,12 +119,12 @@ describe("pages", () => {
 		}
 	});
 
-	test("dashboard lists are read by sync.ts, not through getEmDashCollection()", () => {
-		// sync.ts reads the content tables in plain SQL before every page (about 2 ms, against 27 ms through EmDash).
-		// News posts (rich text, paged) are the one list read through EmDash.
+	test("dashboard lists are read in src/content/, once per request", () => {
+		// getLists() starts every list's read at once, so EmDash sends them to the database as one batch; a list read
+		// on its own, later in the render, is another trip (about 80 ms). News posts (rich text, paged) are read in news.ts.
 		for (const [path, text] of files) {
-			if (path === "/src/lib/news.ts" || path === "/src/live.config.ts") continue;
-			expect(text, `${path}: add the list to src/content/sync.ts instead`).not.toMatch(/getEmDashCollection\(/);
+			if (path.startsWith("/src/content/") || path === "/src/lib/news.ts" || path === "/src/live.config.ts") continue;
+			expect(text, `${path}: read the list in src/content/lists.ts instead`).not.toMatch(/getEmDashCollection\(/);
 		}
 	});
 
@@ -137,11 +137,11 @@ describe("pages", () => {
 });
 
 describe("modules", () => {
-	test("code that runs in the browser does not import the content sync", () => {
-		// sync.ts loads EmDash ("astro:content is only available server-side"). Components get edit attributes as
-		// props (`text.edit` from shown()), never by calling editOf() themselves.
+	test("code that runs in the browser does not import the dashboard's readers", () => {
+		// src/content/ loads EmDash ("astro:content is only available server-side"). Components get edit attributes as
+		// props (`text.edit`), never by reading entries themselves.
 		const browser = [...under("/src/components/", "/src/site/islands/"), ...under("/src/site/shared.ts")];
-		for (const [path, text] of browser) expect(text, path).not.toMatch(/from\s+["'](@\/content\/sync|[./]+content\/sync)["']/);
+		for (const [path, text] of browser) expect(text, path).not.toMatch(/from\s+["'](@\/content\/|[./]+content\/)/);
 	});
 
 	test("hand-kept shadcn files keep their changes after an add --overwrite", () => {

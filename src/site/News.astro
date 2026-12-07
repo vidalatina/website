@@ -1,10 +1,10 @@
 ---
+import { getStudio } from "@/content/studio";
 import { PageHead } from "@/components/vl/events/PageHead";
 import { NewsBoard } from "@/components/vl/news/NewsBoard";
-import { site } from "@/data/site";
 import type { Lang } from "@/data/types";
-import { viewTexts } from "@/data/view-texts";
-import { editOf } from "@/content/sync";
+import { getLists } from "@/content/lists";
+import { pageEntry } from "@/content/page";
 import { href } from "@/lib/format";
 import { loadNews } from "@/lib/news";
 import Site from "@/layouts/Site.astro";
@@ -14,56 +14,53 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const str = viewTexts.news[lang];
-/** The edit attribute of one of the page's own texts. */
-const edit = (name: keyof typeof str) => editOf(lang, str, name);
-const posts = (await loadNews(lang)).map((post) => ({ ...post, href: href(`/news/${post.slug}`, lang) }));
-const accounts = {
-	instagramHandle: site.instagram.handle,
-	instagramUrl: site.instagram.url,
-	facebookUrl: site.facebook.url,
-	youtubeUrl: site.youtube.url,
-};
+// The blog's texts are the shared form's. The layout's reads start here too, so all go to the database in one trip.
+const [studio, entry, news] = await Promise.all([getStudio(lang), pageEntry("page_site", "shared", lang), loadNews(lang), getLists(lang)]);
+const text = entry.data;
+const edit = entry.edit;
+const posts = news.map((post) => ({ ...post, href: href(`/news/${post.slug}`, lang) }));
+const title = text.title_2 ?? "";
+const lead = text.lead_2 ?? "";
 const texts = {
-	listTitle: str.listTitle,
-	empty: str.empty,
-	readMore: str.readMore,
-	recent: str.recent,
-	archives: str.archives,
-	search: str.search,
-	searchPlaceholder: str.searchPlaceholder,
-	showAll: str.showAll,
-	showingMonth: str.showingMonth,
-	showingSearch: str.showingSearch,
-	noMatch: str.noMatch,
-	categories: str.categories,
-	showingCategory: str.showingCategory,
-	categoryNames: { announcement: str.categoryAnnouncement, report: str.categoryReport },
+	listTitle: text.list_title ?? "",
+	empty: text.empty ?? "",
+	readMore: text.read_more ?? "",
+	recent: text.recent ?? "",
+	archives: text.archives ?? "",
+	search: text.search ?? "",
+	searchPlaceholder: text.search_placeholder ?? "",
+	showAll: text.show_all ?? "",
+	showingMonth: text.showing_month ?? "",
+	showingSearch: text.showing_search ?? "",
+	noMatch: text.no_match ?? "",
+	categories: text.categories ?? "",
+	showingCategory: text.showing_category ?? "",
+	categoryNames: { announcement: text.category_announcement ?? "", report: text.category_report ?? "" },
 	edit: {
-		listTitle: edit("listTitle"),
-		empty: edit("empty"),
-		readMore: edit("readMore"),
-		showAll: edit("showAll"),
-		noMatch: edit("noMatch"),
-		recent: edit("recent"),
-		archives: edit("archives"),
-		search: edit("search"),
-		categories: edit("categories"),
-		"category:announcement": edit("categoryAnnouncement"),
-		"category:report": edit("categoryReport"),
+		listTitle: edit.list_title,
+		empty: edit.empty,
+		readMore: edit.read_more,
+		showAll: edit.show_all,
+		noMatch: edit.no_match,
+		recent: edit.recent,
+		archives: edit.archives,
+		search: edit.search,
+		categories: edit.categories,
+		"category:announcement": edit.category_announcement,
+		"category:report": edit.category_report,
 	},
 };
 ---
 
-<Site lang={lang} path="/news" title={str.title} description={str.lead}>
+<Site lang={lang} path="/news" title={title} searchTitle={text.seo_title} description={lead}>
 	<PageHead
 		lang={lang}
-		title={str.title}
-		lead={str.lead}
-		titleEdit={edit("title")}
-		leadEdit={edit("lead")}
-		crumbs={[{ label: str.title }]}
-		accounts={accounts}
+		title={title}
+		lead={lead}
+		titleEdit={edit.title_2}
+		leadEdit={edit.lead_2}
+		crumbs={[{ label: title }]}
+		accounts={studio.social}
 	/>
 	<section class="shell pt-10 pb-2">
 		<NewsBoard client:load lang={lang} posts={posts} texts={texts} />

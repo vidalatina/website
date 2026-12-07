@@ -2,8 +2,8 @@ export type Lang = "ja" | "en";
 
 /** A string in both site languages. */
 /**
- * A text in both languages. In edit mode, a dashboard text handed to a component through `shown()`
- * (content/sync.ts) also carries EmDash's edit attribute: spread `{...text.edit}` on the element showing it.
+ * A text in both languages. In edit mode, a text read from a dashboard list (`getLists()`) also carries EmDash's
+ * edit attribute for the page's language: spread `{...text.edit}` on the element showing it.
  */
 export type L10n = Record<Lang, string> & { edit?: EditAttrs };
 
@@ -103,10 +103,72 @@ export interface VLEvent {
 	photoId?: string;
 }
 
-/** EmDash's edit attribute for one text, in edit mode only (`editOf()` in content/sync.ts): spread it on the element showing the text. */
+/** EmDash's edit attribute for one text, in edit mode only (`entry.edit.field`): spread it on the element showing the text. */
 export interface EditAttrs {
 	"data-emdash-ref"?: string;
 }
 
-/** The edit attributes of the phone number and the email address, which are plain strings (`contactEdit()` in content/sync.ts). */
+/** A text in the page's language, read from its EmDash entry, with the entry's edit attribute (`{...entry.edit.field}`). */
+export interface Shown {
+	text: string;
+	edit?: EditAttrs;
+}
+
+/** The edit attributes of the phone number and the email address, which are plain strings. */
 export type ContactEdit = Partial<Record<"phone" | "email", EditAttrs>>;
+
+/** The studio's accounts, from Settings › Social or the code's. */
+export interface Social {
+	/** With the @, such as "@vidalatinajapan". */
+	instagramHandle: string;
+	instagramUrl: string;
+	/** Opens a direct message to the studio. */
+	dmUrl: string;
+	facebookUrl: string;
+	youtubeUrl: string;
+}
+
+/** How to reach the studio, as the components take it (`getStudio()` in content/studio.ts). */
+export interface Contact {
+	/** As people read it, such as "090-8574-3272". */
+	phone: string;
+	/** Such as "tel:+819085743272". */
+	phoneHref: string;
+	email: string;
+	social: Social;
+	/** In edit mode, the dashboard fields of the phone number and the email address. */
+	edit: ContactEdit;
+}
+
+/**
+ * The schedule's words for a closed or private night and for how to book, from the shared form, in the page's
+ * language, each with its edit attribute so it can be typed over in edit mode.
+ */
+export interface NightTexts {
+	closedTonight: Shown;
+	closedOnDay: Shown;
+	privateTonight: Shown;
+	privateOnDay: Shown;
+	privateNote: Shown;
+	closedNote: Shown;
+	booking: Record<Booking, Shown>;
+	chooseDay: Shown;
+}
+
+/** The studio as every page shows it: how to reach it, and the texts of the shared form. */
+export interface Studio extends Contact {
+	mapUrl: string;
+	spacemarketUrl: string;
+	address: Shown;
+	access: Shown;
+	hours: Shown;
+	/** The line under the name in the header. */
+	headerTagline: Shown;
+	/** The line after the studio's name in a search result for the home page. */
+	tagline: string;
+	/** What a search result says of a page without a description of its own. */
+	description: string;
+	/** Home and Events, when no event is announced. */
+	eventsEmpty: Shown;
+	nights: NightTexts;
+}

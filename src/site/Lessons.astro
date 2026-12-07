@@ -1,7 +1,8 @@
 ---
-import { contactEdit, editOf, getRegularNights, shown } from "@/content/sync";
+import { pageEntry } from "@/content/page";
+import { getStudio } from "@/content/studio";
+import { getLists } from "@/content/lists";
 import { scheduleRows, startingRegularNights } from "@/data/schedule";
-import { viewTexts } from "@/data/view-texts";
 import { ZoomablePhoto } from "@/components/vl/content/PhotoViewer";
 import { PageHead } from "@/components/vl/events/PageHead";
 import { SectionHead } from "@/components/vl/home/SectionHead";
@@ -13,20 +14,11 @@ import {
 	type PrivateLessonPrice,
 	PrivateLessons,
 } from "@/components/vl/pricing/PrivateLessons";
-import { copy } from "@/data/copy";
-import { getPhoto } from "@/data/photos";
-import {
-	groupPrices,
-	lessonPacks,
-	privateLessonPrices,
-	privateLessonReasons,
-	privateLessonRules,
-	privateStyles,
-} from "@/data/prices";
-import { site } from "@/data/site";
-import type { L10n, Lang } from "@/data/types";
+import { type GroupPriceRow, groupPrices, privateLessonPrices } from "@/data/prices";
+import type { EditAttrs, L10n, Lang, Shown } from "@/data/types";
 import Site from "@/layouts/Site.astro";
-import { href, scheduleHref, t } from "@/lib/format";
+import { href, scheduleHref } from "@/lib/format";
+import { rowTexts, shownIn } from "@/lib/rows";
 import { mockupOrder, nightCard } from "./night-cards";
 
 interface Props {
@@ -34,94 +26,117 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const c = copy.lessons;
-const own = viewTexts.lessons[lang];
-const text = { ...own, privateLead: c.private.intro[lang] };
-/** The edit attribute of one of the page's own texts. */
-const edit = (name: keyof typeof own) => editOf(lang, own, name);
-const contact = contactEdit(lang);
+const [studio, lists, entry] = await Promise.all([getStudio(lang), getLists(lang), pageEntry("page_lessons", "lessons", lang)]);
+const { photo: getPhoto, priced } = lists;
+const text = entry.data;
+const edit = entry.edit;
+const title = text.title ?? "";
+const intro = text.intro ?? "";
+/** One of the page's own texts with its edit attribute. */
+const own = (value: string | undefined, attrs: EditAttrs | undefined): Shown => ({ text: value ?? "", edit: attrs });
 
 // The line above the cards says every price includes a drink, so the tiers need not repeat it.
 const drinkOnly = "Includes one drink";
-// The cards' hours and weeks come from the weekly schedule: the dashboard's, or the one in code while it has none.
-const regular = getRegularNights();
-const rows = shown(lang, mockupOrder(scheduleRows(groupPrices, regular.length ? regular : startingRegularNights())).map((row) =>
+/**
+ * A row's day, name and note as this page's form holds them ("group_prices_w_osaka_title"), with their edit
+ * attributes. A text the form does not hold is the code's.
+ */
+const worded = (row: GroupPriceRow): GroupPriceRow => {
+	const own = (part: "day" | "title" | "note", code: L10n | undefined): L10n | undefined => {
+		const field = `group_prices_${row.id.replace(/-/g, "_")}_${part}`;
+		const value: unknown = Reflect.get(text, field);
+		if (typeof value !== "string" || !code) return code;
+		const attrs = Reflect.get(edit, field) as EditAttrs | undefined;
+		return { ...code, [lang]: value.trim(), ...(attrs?.["data-emdash-ref"] ? { edit: { ...attrs } } : {}) };
+	};
+	const note = own("note", row.note);
+	return { ...row, day: own("day", row.day)!, title: own("title", row.title)!, ...(note ? { note } : {}) };
+};
+// The night cards are the price list and the weekly schedule. Their hours and weeks come from the weekly schedule:
+// the dashboard's, or the one in code while it has none.
+const regular = lists.regular;
+const rows = mockupOrder(priced(scheduleRows(groupPrices.map(worded), regular.length ? regular : startingRegularNights()))).map((row) =>
 	nightCard(row, {
 		poster: row.id === "tuesday" ? getPhoto("tuesday-bar-time") : undefined,
 		tiers: row.tiers.map((tier) => (tier.note?.en === drinkOnly ? { ...tier, note: undefined } : tier)),
+		venues: lists.venues,
 	}),
-));
+);
 const isHotel = (id: string) => groupPrices.find((row) => row.id === id)?.venue !== "studio";
 const studioRows = rows.filter((row) => !isHotel(row.id));
 const hotelRows = rows.filter((row) => isHotel(row.id));
 
 const lessonPrices: PrivateLessonPrice[] = [
 	// The name of a row is the price's own name from the dashboard, so typing over it on the page sticks.
-	...privateLessonPrices.map((tier) => ({ people: Number(tier.id), amount: tier.amount, edit: tier.edit, label: tier.label })),
-	{ people: 5, orMore: true, label: c.private.largeGroup, ask: c.private.largeGroupPrice },
+	...priced(privateLessonPrices).map((tier) => ({ people: Number(tier.id), amount: tier.amount, edit: tier.edit, label: shownIn(tier.label, lang) })),
+	{
+		people: 5,
+		orMore: true,
+		label: own(text.private_large_group, edit.private_large_group),
+		ask: own(text.private_large_group_price, edit.private_large_group_price),
+	},
 ];
 
-const packs: LessonPack[] = lessonPacks.map((pack) => ({
-	id: pack.id,
-	label: pack.label,
-	lessons: pack.lessons,
-	saving: pack.saving,
-	validity: pack.validity,
-}));
-
-const terms: L10n = privateLessonRules;
+const packs: LessonPack[] = [
+	{
+		id: "pack-5",
+		lessons: 5,
+		label: own(text.lesson_packs_pack_5_label, edit.lesson_packs_pack_5_label),
+		validity: own(text.lesson_packs_pack_5_validity, edit.lesson_packs_pack_5_validity),
+		saving: own(text.lesson_packs_pack_5_saving, edit.lesson_packs_pack_5_saving),
+	},
+	{
+		id: "pack-10",
+		lessons: 10,
+		label: own(text.lesson_packs_pack_10_label, edit.lesson_packs_pack_10_label),
+		validity: own(text.lesson_packs_pack_10_validity, edit.lesson_packs_pack_10_validity),
+		saving: own(text.lesson_packs_pack_10_saving, edit.lesson_packs_pack_10_saving),
+	},
+];
 
 const introPhoto = getPhoto("lesson-mio-teaching");
 const painting = getPhoto("lesson-floor-painting");
-const accounts = {
-	instagramHandle: site.instagram.handle,
-	instagramUrl: site.instagram.url,
-	facebookUrl: site.facebook.url,
-	youtubeUrl: site.youtube.url,
-};
 const section = "pt-10 pb-2";
 ---
 
-<Site lang={lang} path="/lessons" title={t(c.title, lang)} description={t(c.intro, lang)} image={introPhoto.src}>
+<Site lang={lang} path="/lessons" title={title} searchTitle={text.seo_title} description={intro} image={introPhoto.src}>
 	<PageHead
 		lang={lang}
-		title={t(c.title, lang)}
-		lead={t(c.intro, lang)}
-		titleEdit={editOf(lang, c.title)}
-		leadEdit={editOf(lang, c.intro)}
-		crumbs={[{ label: t(c.title, lang) }]}
-		accounts={accounts}
+		title={title}
+		lead={intro}
+		titleEdit={edit.title}
+		leadEdit={edit.intro}
+		crumbs={[{ label: title }]}
+		accounts={studio.social}
 	/>
 
 	<!-- Group classes: one card per night, as the mockup's lessons page. -->
 	<section id="group" aria-labelledby="group-title" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} id="group-title" title={t(c.group.title, lang)} titleEdit={editOf(lang, c.group.title)} />
-			<p class="text-highlight -mt-2 mb-2 text-[17.5px] font-black" {...edit("taughtBy")}>{text.taughtBy}</p>
-			<p class="mt-0 mb-5 max-w-[46rem]" {...editOf(lang, c.group.intro)}>{t(c.group.intro, lang)}</p>
+			<SectionHead lang={lang} id="group-title" title={text.group_title ?? ""} titleEdit={edit.group_title} />
+			<p class="text-highlight -mt-2 mb-2 text-[17.5px] font-black" {...edit.taught_by}>{text.taught_by}</p>
+			<p class="mt-0 mb-5 max-w-[46rem]" {...edit.group_intro}>{text.group_intro}</p>
 			{/* In the browser, so that Tuesday's flyer opens full size. */}
 			<GroupPrices
 				client:visible
 				lang={lang}
 				rows={studioRows}
-				note={{ ja: text.priceNote, en: text.priceNote }}
-				noteEdit={edit("priceNote")}
-				caption={{ ja: text.caption, en: text.caption }}
+				note={own(text.price_note, edit.price_note)}
+				caption={text.caption}
 			/>
 			<GroupPrices
 				lang={lang}
 				rows={hotelRows}
-				note={{ ja: text.hotelNote, en: text.hotelNote }}
-				noteEdit={edit("hotelNote")}
-				caption={{ ja: text.hotelCaption, en: text.hotelCaption }}
+				note={own(text.hotel_note, edit.hotel_note)}
+				caption={text.hotel_caption}
 				className="mt-8"
 			/>
 			<div class="bg-muted border-gold mt-[22px] rounded-lg border-[1.5px] border-dashed px-5 py-4">
-				<p class="m-0 font-bold" {...edit("noBookingTitle")}>{text.noBookingTitle}</p>
-				<p class="m-0 mt-1" {...edit("noBookingBody")}>{text.noBookingBody}</p>
+				<p class="m-0 font-bold" {...edit.no_booking_title}>{text.no_booking_title}</p>
+				<p class="m-0 mt-1" {...edit.no_booking_body}>{text.no_booking_body}</p>
 			</div>
 			<div class="mt-4 flex flex-wrap gap-3">
-				{text.schedule && <a href={scheduleHref(lang)} class={button} {...edit("schedule")}>{text.schedule}</a>}
+				{text.schedule && <a href={scheduleHref(lang)} class={button} {...edit.schedule}>{text.schedule}</a>}
 			</div>
 		</div>
 	</section>
@@ -139,29 +154,29 @@ const section = "pt-10 pb-2";
 					<span aria-hidden="true" class:list={[enlargeChip, "end-2.5 bottom-2.5"]}>{cardStrings[lang].enlarge}</span>
 				</div>
 				<div>
-					<SectionHead lang={lang} id="private-title" title={t(c.private.title, lang)} titleEdit={editOf(lang, c.private.title)} />
-					<p class="mt-0" {...editOf(lang, c.private.intro)}>{text.privateLead}</p>
+					<SectionHead lang={lang} id="private-title" title={text.private_title ?? ""} titleEdit={edit.private_title} />
+					<p class="mt-0" {...edit.private_intro}>{text.private_intro}</p>
 					<div class="mt-4 flex flex-wrap gap-3">
-						<a href={site.phoneHref} class={button} {...contact.phone}>{site.phone}</a>
-						<a href={`mailto:${site.email}`} class:list={[ghostButton, "max-w-full [overflow-wrap:anywhere]"]} {...contact.email}>{site.email}</a>
+						<a href={studio.phoneHref} class={button} {...studio.edit.phone}>{studio.phone}</a>
+						<a href={`mailto:${studio.email}`} class:list={[ghostButton, "max-w-full [overflow-wrap:anywhere]"]} {...studio.edit.email}>{studio.email}</a>
 					</div>
 				</div>
 			</div>
 			<PrivateLessons
 				lang={lang}
-				texts={shown(lang, {
-					perPersonHour: c.private.perPersonHour,
-					packsTitle: c.private.packsTitle,
-					stylesTitle: c.private.stylesTitle,
-					reasonsTitle: c.private.reasonsTitle,
-					askDate: c.private.askDate,
-				})}
-				prices={shown(lang, lessonPrices)}
-				packs={shown(lang, packs)}
-				styles={shown(lang, privateStyles)}
-				reasons={shown(lang, privateLessonReasons)}
+				texts={{
+					perPersonHour: own(text.private_per_person_hour, edit.private_per_person_hour),
+					packsTitle: own(text.private_packs_title, edit.private_packs_title),
+					stylesTitle: own(text.private_styles_title, edit.private_styles_title),
+					reasonsTitle: own(text.private_reasons_title, edit.private_reasons_title),
+					askDate: own(text.private_ask_date, edit.private_ask_date),
+				}}
+				prices={lessonPrices}
+				packs={packs}
+				styles={rowTexts(text.private_styles, lang).map((style) => ({ text: style, edit: edit.private_styles }))}
+				reasons={rowTexts(text.private_lesson_reasons, lang).map((reason) => ({ text: reason, edit: edit.private_lesson_reasons }))}
 				requestHref={`${href("/access", lang)}#message`}
-				note={shown(lang, terms)}
+				note={own(text.private_lesson_rules, edit.private_lesson_rules)}
 				className="mt-[22px]"
 			/>
 		</div>

@@ -3665,743 +3665,6 @@
 				}
 			}
 		],
-		"prices": [
-			{
-				"id": "price-prices-tiers-bar-time-entry",
-				"slug": "prices-tiers-bar-time-entry",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "入場(バータイム)",
-					"amount": 1500,
-					"note": "1ドリンク付き",
-					"page": "lessons",
-					"place": "Bar time",
-					"key": "prices.tiers.barTime.entry"
-				}
-			},
-			{
-				"id": "price-prices-tiers-bar-time-entry-en",
-				"slug": "prices-tiers-bar-time-entry",
-				"locale": "en",
-				"translationOf": "price-prices-tiers-bar-time-entry",
-				"status": "published",
-				"data": {
-					"name": "Entry (bar time)",
-					"amount": 1500,
-					"note": "Includes one drink",
-					"page": "lessons",
-					"place": "Bar time",
-					"key": "prices.tiers.barTime.entry"
-				}
-			},
-			{
-				"id": "price-prices-tiers-two-classes-two-classes",
-				"slug": "prices-tiers-two-classes-two-classes",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "2レッスン+パーティー",
-					"amount": 3500,
-					"note": "1ドリンク付き",
-					"page": "lessons",
-					"place": "Nights with two classes",
-					"key": "prices.tiers.twoClasses.two-classes"
-				}
-			},
-			{
-				"id": "price-prices-tiers-two-classes-two-classes-en",
-				"slug": "prices-tiers-two-classes-two-classes",
-				"locale": "en",
-				"translationOf": "price-prices-tiers-two-classes-two-classes",
-				"status": "published",
-				"data": {
-					"name": "Two classes and party",
-					"amount": 3500,
-					"note": "Includes one drink",
-					"page": "lessons",
-					"place": "Nights with two classes",
-					"key": "prices.tiers.twoClasses.two-classes"
-				}
-			},
-			{
-				"id": "price-prices-tiers-two-classes-one-class",
-				"slug": "prices-tiers-two-classes-one-class",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "1レッスン+パーティー",
-					"amount": 3000,
-					"note": "1ドリンク付き",
-					"page": "lessons",
-					"place": "Nights with two classes",
-					"key": "prices.tiers.twoClasses.one-class"
-				}
-			},
-			{
-				"id": "price-prices-tiers-two-classes-one-class-en",
-				"slug": "prices-tiers-two-classes-one-class",
-				"locale": "en",
-				"translationOf": "price-prices-tiers-two-classes-one-class",
-				"status": "published",
-				"data": {
-					"name": "One class and party",
-					"amount": 3000,
-					"note": "Includes one drink",
-					"page": "lessons",
-					"place": "Nights with two classes",
-					"key": "prices.tiers.twoClasses.one-class"
-				}
-			},
-			{
-				"id": "price-prices-tiers-two-classes-party",
-				"slug": "prices-tiers-two-classes-party",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "パーティーのみ",
-					"amount": 2000,
-					"note": "1ドリンク付き",
-					"page": "lessons",
-					"place": "Nights with two classes",
-					"key": "prices.tiers.twoClasses.party"
-				}
-			},
-			{
-				"id": "price-prices-tiers-two-classes-party-en",
-				"slug": "prices-tiers-two-classes-party",
-				"locale": "en",
-				"translationOf": "price-prices-tiers-two-classes-party",
-				"status": "published",
-				"data": {
-					"name": "Party only",
-					"amount": 2000,
-					"note": "Includes one drink",
-					"page": "lessons",
-					"place": "Nights with two classes",
-					"key": "prices.tiers.twoClasses.party"
-				}
-			},
-			{
-				"id": "price-prices-tiers-one-class-class-party",
-				"slug": "prices-tiers-one-class-class-party",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "レッスン+パーティー",
-					"amount": 3000,
-					"note": "1ドリンク付き",
-					"page": "lessons",
-					"place": "Nights with one class",
-					"key": "prices.tiers.oneClass.class-party"
-				}
-			},
-			{
-				"id": "price-prices-tiers-one-class-class-party-en",
-				"slug": "prices-tiers-one-class-class-party",
-				"locale": "en",
-				"translationOf": "price-prices-tiers-one-class-class-party",
-				"status": "published",
-				"data": {
-					"name": "Class and party",
-					"amount": 3000,
-					"note": "Includes one drink",
-					"page": "lessons",
-					"place": "Nights with one class",
-					"key": "prices.tiers.oneClass.class-party"
-				}
-			},
-			{
-				"id": "price-prices-tiers-one-class-party",
-				"slug": "prices-tiers-one-class-party",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "パーティーのみ",
-					"amount": 2000,
-					"note": "1ドリンク付き",
-					"page": "lessons",
-					"place": "Nights with one class",
-					"key": "prices.tiers.oneClass.party"
-				}
-			},
-			{
-				"id": "price-prices-tiers-one-class-party-en",
-				"slug": "prices-tiers-one-class-party",
-				"locale": "en",
-				"translationOf": "price-prices-tiers-one-class-party",
-				"status": "published",
-				"data": {
-					"name": "Party only",
-					"amount": 2000,
-					"note": "Includes one drink",
-					"page": "lessons",
-					"place": "Nights with one class",
-					"key": "prices.tiers.oneClass.party"
-				}
-			},
-			{
-				"id": "price-prices-tiers-w-osaka-general",
-				"slug": "prices-tiers-w-osaka-general",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "一般",
-					"amount": 3000,
-					"note": "レッスン、パーティー、1ドリンク、税・サービス料15%込み",
-					"page": "lessons",
-					"place": "W Osaka night",
-					"key": "prices.tiers.wOsaka.general"
-				}
-			},
-			{
-				"id": "price-prices-tiers-w-osaka-general-en",
-				"slug": "prices-tiers-w-osaka-general",
-				"locale": "en",
-				"translationOf": "price-prices-tiers-w-osaka-general",
-				"status": "published",
-				"data": {
-					"name": "General",
-					"amount": 3000,
-					"note": "Lesson, party and one drink, with tax and the 15% service charge",
-					"page": "lessons",
-					"place": "W Osaka night",
-					"key": "prices.tiers.wOsaka.general"
-				}
-			},
-			{
-				"id": "price-prices-tiers-w-osaka-sofa",
-				"slug": "prices-tiers-w-osaka-sofa",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "ソファ席",
-					"amount": 4000,
-					"note": "レッスン、パーティー、1ドリンク、税・サービス料15%込み",
-					"page": "lessons",
-					"place": "W Osaka night",
-					"key": "prices.tiers.wOsaka.sofa"
-				}
-			},
-			{
-				"id": "price-prices-tiers-w-osaka-sofa-en",
-				"slug": "prices-tiers-w-osaka-sofa",
-				"locale": "en",
-				"translationOf": "price-prices-tiers-w-osaka-sofa",
-				"status": "published",
-				"data": {
-					"name": "Seat in the sofa area",
-					"amount": 4000,
-					"note": "Lesson, party and one drink, with tax and the 15% service charge",
-					"page": "lessons",
-					"place": "W Osaka night",
-					"key": "prices.tiers.wOsaka.sofa"
-				}
-			},
-			{
-				"id": "price-prices-tiers-moxy-general",
-				"slug": "prices-tiers-moxy-general",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "レッスン+パーティー",
-					"amount": 2500,
-					"note": "1ドリンク付き。お食事は別料金でご注文いただけます。",
-					"page": "lessons",
-					"place": "Moxy night",
-					"key": "prices.tiers.moxy.general"
-				}
-			},
-			{
-				"id": "price-prices-tiers-moxy-general-en",
-				"slug": "prices-tiers-moxy-general",
-				"locale": "en",
-				"translationOf": "price-prices-tiers-moxy-general",
-				"status": "published",
-				"data": {
-					"name": "Lesson and party",
-					"amount": 2500,
-					"note": "Includes one drink. Food is available at extra cost.",
-					"page": "lessons",
-					"place": "Moxy night",
-					"key": "prices.tiers.moxy.general"
-				}
-			},
-			{
-				"id": "price-prices-hire-rates-tiers-2h",
-				"slug": "prices-hire-rates-tiers-2h",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "2時間",
-					"amount": 24000,
-					"note": "ご利用は2時間からです。",
-					"page": "rental",
-					"place": "Studio rental",
-					"key": "prices.hireRates.tiers.2h"
-				}
-			},
-			{
-				"id": "price-prices-hire-rates-tiers-2h-en",
-				"slug": "prices-hire-rates-tiers-2h",
-				"locale": "en",
-				"translationOf": "price-prices-hire-rates-tiers-2h",
-				"status": "published",
-				"data": {
-					"name": "2 hours",
-					"amount": 24000,
-					"note": "The minimum rental is 2 hours.",
-					"page": "rental",
-					"place": "Studio rental",
-					"key": "prices.hireRates.tiers.2h"
-				}
-			},
-			{
-				"id": "price-prices-hire-rates-tiers-3h",
-				"slug": "prices-hire-rates-tiers-3h",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "3時間",
-					"amount": 36000,
-					"page": "rental",
-					"place": "Studio rental",
-					"key": "prices.hireRates.tiers.3h"
-				}
-			},
-			{
-				"id": "price-prices-hire-rates-tiers-3h-en",
-				"slug": "prices-hire-rates-tiers-3h",
-				"locale": "en",
-				"translationOf": "price-prices-hire-rates-tiers-3h",
-				"status": "published",
-				"data": {
-					"name": "3 hours",
-					"amount": 36000,
-					"page": "rental",
-					"place": "Studio rental",
-					"key": "prices.hireRates.tiers.3h"
-				}
-			},
-			{
-				"id": "price-prices-hire-rates-tiers-half-day",
-				"slug": "prices-hire-rates-tiers-half-day",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "6時間",
-					"amount": 60000,
-					"page": "rental",
-					"place": "Studio rental",
-					"key": "prices.hireRates.tiers.half-day"
-				}
-			},
-			{
-				"id": "price-prices-hire-rates-tiers-half-day-en",
-				"slug": "prices-hire-rates-tiers-half-day",
-				"locale": "en",
-				"translationOf": "price-prices-hire-rates-tiers-half-day",
-				"status": "published",
-				"data": {
-					"name": "6 hours",
-					"amount": 60000,
-					"page": "rental",
-					"place": "Studio rental",
-					"key": "prices.hireRates.tiers.half-day"
-				}
-			},
-			{
-				"id": "price-prices-hire-rates-tiers-full-day",
-				"slug": "prices-hire-rates-tiers-full-day",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "12時間",
-					"amount": 90000,
-					"page": "rental",
-					"place": "Studio rental",
-					"key": "prices.hireRates.tiers.full-day"
-				}
-			},
-			{
-				"id": "price-prices-hire-rates-tiers-full-day-en",
-				"slug": "prices-hire-rates-tiers-full-day",
-				"locale": "en",
-				"translationOf": "price-prices-hire-rates-tiers-full-day",
-				"status": "published",
-				"data": {
-					"name": "12 hours",
-					"amount": 90000,
-					"page": "rental",
-					"place": "Studio rental",
-					"key": "prices.hireRates.tiers.full-day"
-				}
-			},
-			{
-				"id": "price-prices-private-lesson-prices-1",
-				"slug": "prices-private-lesson-prices-1",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "1名",
-					"amount": 15000,
-					"note": "1名あたり・1時間",
-					"page": "lessons",
-					"place": "Private lessons, per person per hour",
-					"key": "prices.privateLessonPrices.1"
-				}
-			},
-			{
-				"id": "price-prices-private-lesson-prices-1-en",
-				"slug": "prices-private-lesson-prices-1",
-				"locale": "en",
-				"translationOf": "price-prices-private-lesson-prices-1",
-				"status": "published",
-				"data": {
-					"name": "1 person",
-					"amount": 15000,
-					"note": "Per person, per hour",
-					"page": "lessons",
-					"place": "Private lessons, per person per hour",
-					"key": "prices.privateLessonPrices.1"
-				}
-			},
-			{
-				"id": "price-prices-private-lesson-prices-2",
-				"slug": "prices-private-lesson-prices-2",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "2名",
-					"amount": 10000,
-					"note": "1名あたり・1時間",
-					"page": "lessons",
-					"place": "Private lessons, per person per hour",
-					"key": "prices.privateLessonPrices.2"
-				}
-			},
-			{
-				"id": "price-prices-private-lesson-prices-2-en",
-				"slug": "prices-private-lesson-prices-2",
-				"locale": "en",
-				"translationOf": "price-prices-private-lesson-prices-2",
-				"status": "published",
-				"data": {
-					"name": "2 people",
-					"amount": 10000,
-					"note": "Per person, per hour",
-					"page": "lessons",
-					"place": "Private lessons, per person per hour",
-					"key": "prices.privateLessonPrices.2"
-				}
-			},
-			{
-				"id": "price-prices-private-lesson-prices-3",
-				"slug": "prices-private-lesson-prices-3",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "3名",
-					"amount": 9000,
-					"note": "1名あたり・1時間",
-					"page": "lessons",
-					"place": "Private lessons, per person per hour",
-					"key": "prices.privateLessonPrices.3"
-				}
-			},
-			{
-				"id": "price-prices-private-lesson-prices-3-en",
-				"slug": "prices-private-lesson-prices-3",
-				"locale": "en",
-				"translationOf": "price-prices-private-lesson-prices-3",
-				"status": "published",
-				"data": {
-					"name": "3 people",
-					"amount": 9000,
-					"note": "Per person, per hour",
-					"page": "lessons",
-					"place": "Private lessons, per person per hour",
-					"key": "prices.privateLessonPrices.3"
-				}
-			},
-			{
-				"id": "price-prices-private-lesson-prices-4",
-				"slug": "prices-private-lesson-prices-4",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "4名",
-					"amount": 8000,
-					"note": "1名あたり・1時間",
-					"page": "lessons",
-					"place": "Private lessons, per person per hour",
-					"key": "prices.privateLessonPrices.4"
-				}
-			},
-			{
-				"id": "price-prices-private-lesson-prices-4-en",
-				"slug": "prices-private-lesson-prices-4",
-				"locale": "en",
-				"translationOf": "price-prices-private-lesson-prices-4",
-				"status": "published",
-				"data": {
-					"name": "4 people",
-					"amount": 8000,
-					"note": "Per person, per hour",
-					"page": "lessons",
-					"place": "Private lessons, per person per hour",
-					"key": "prices.privateLessonPrices.4"
-				}
-			}
-		],
-		"faq": [
-			{
-				"id": "faq-first-visit-booking",
-				"slug": "first-visit-booking",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"question": "予約は必要ですか?",
-					"answer": "通常のレッスンの夜は予約不要です。営業時間内に7階まで上がってきてください。特別イベントは予約が必要だったり、満席になったりすることがあるので、各イベントのページをご確認ください。",
-					"section": "first-visit",
-					"order": 10
-				}
-			},
-			{
-				"id": "faq-first-visit-booking-en",
-				"slug": "first-visit-booking",
-				"locale": "en",
-				"translationOf": "faq-first-visit-booking",
-				"status": "published",
-				"data": {
-					"question": "Do I need to book?",
-					"answer": "Not for a regular class night: just come up to the 7th floor. Special events are different. Some need a booking and some fill up, so check the event's page before you come.",
-					"section": "first-visit",
-					"order": 10
-				}
-			},
-			{
-				"id": "faq-first-visit-alone",
-				"slug": "first-visit-alone",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"question": "ひとりで行っても大丈夫ですか?",
-					"answer": "もちろんです。おひとりで来る方はたくさんいます。レッスンからパーティーまで同じフロアで過ごすので、自然と知り合いができます。",
-					"section": "first-visit",
-					"order": 20
-				}
-			},
-			{
-				"id": "faq-first-visit-alone-en",
-				"slug": "first-visit-alone",
-				"locale": "en",
-				"translationOf": "faq-first-visit-alone",
-				"status": "published",
-				"data": {
-					"question": "Can I come on my own?",
-					"answer": "Yes. Lots of people come on their own. The class and the party happen on the same floor, so by the end of the night you will know a few faces.",
-					"section": "first-visit",
-					"order": 20
-				}
-			},
-			{
-				"id": "faq-first-visit-beginners",
-				"slug": "first-visit-beginners",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"question": "まったくの初心者でも参加できますか?",
-					"answer": "はい、初心者の方も大歓迎です。まずはレッスンから参加して、そのままパーティーで踊ってみてください。",
-					"section": "first-visit",
-					"order": 30
-				}
-			},
-			{
-				"id": "faq-first-visit-beginners-en",
-				"slug": "first-visit-beginners",
-				"locale": "en",
-				"translationOf": "faq-first-visit-beginners",
-				"status": "published",
-				"data": {
-					"question": "I have never danced. Can I still join?",
-					"answer": "Yes, beginners are welcome. Take the class first, then try it out at the party straight after.",
-					"section": "first-visit",
-					"order": 30
-				}
-			},
-			{
-				"id": "faq-first-visit-trial",
-				"slug": "first-visit-trial",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"question": "体験レッスンはありますか?",
-					"answer": "体験料金はありません。初回も通常料金で、どのレッスンにも参加できます。料金には1ドリンクが含まれます。",
-					"section": "first-visit",
-					"order": 40
-				}
-			},
-			{
-				"id": "faq-first-visit-trial-en",
-				"slug": "first-visit-trial",
-				"locale": "en",
-				"translationOf": "faq-first-visit-trial",
-				"status": "published",
-				"data": {
-					"question": "Is there a trial lesson?",
-					"answer": "There is no trial price. Your first night is at the normal price, and you can join any class. Every price includes a drink.",
-					"section": "first-visit",
-					"order": 40
-				}
-			},
-			{
-				"id": "faq-first-visit-payment",
-				"slug": "first-visit-payment",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"question": "支払い方法は?",
-					"answer": "お支払いは現金のみです。当日、受付でお支払いください。",
-					"section": "first-visit",
-					"order": 50
-				}
-			},
-			{
-				"id": "faq-first-visit-payment-en",
-				"slug": "first-visit-payment",
-				"locale": "en",
-				"translationOf": "faq-first-visit-payment",
-				"status": "published",
-				"data": {
-					"question": "How do I pay?",
-					"answer": "Cash only, at the door on the night.",
-					"section": "first-visit",
-					"order": 50
-				}
-			},
-			{
-				"id": "faq-first-visit-wear",
-				"slug": "first-visit-wear",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"question": "どんな服装で行けばいいですか?",
-					"answer": "スタジオでは決まりはありません。ダンスの夜なので、おしゃれをして来てくださるとうれしいですが、ジーンズとTシャツでも大丈夫です。W大阪では、男性は長ズボンときちんとした靴でお越しください(ショートパンツとランニングシューズは不可、きれいなスニーカーは可)。",
-					"section": "first-visit",
-					"order": 60
-				}
-			},
-			{
-				"id": "faq-first-visit-wear-en",
-				"slug": "first-visit-wear",
-				"locale": "en",
-				"translationOf": "faq-first-visit-wear",
-				"status": "published",
-				"data": {
-					"question": "What should I wear?",
-					"answer": "At the studio there are no rules. It is a dance night, so dressing up is appreciated, but jeans and a T-shirt are fine too. W Osaka is stricter: men should wear long trousers and proper shoes. No shorts and no running shoes; clean sneakers are fine.",
-					"section": "first-visit",
-					"order": 60
-				}
-			},
-			{
-				"id": "faq-first-visit-find",
-				"slug": "first-visit-find",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"question": "スタジオはどこですか?",
-					"answer": "大阪メトロ阿波座駅の2番出口から徒歩2分、ピオーニビルの7階です。",
-					"section": "first-visit",
-					"order": 70
-				}
-			},
-			{
-				"id": "faq-first-visit-find-en",
-				"slug": "first-visit-find",
-				"locale": "en",
-				"translationOf": "faq-first-visit-find",
-				"status": "published",
-				"data": {
-					"question": "Where is the studio?",
-					"answer": "On the 7th floor of the Peony Building, 2 minutes on foot from exit 2 of Awaza Station on the Osaka Metro.",
-					"section": "first-visit",
-					"order": 70
-				}
-			},
-			{
-				"id": "faq-first-visit-language",
-				"slug": "first-visit-language",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"question": "レッスンは何語ですか?",
-					"answer": "日本語と英語です。バータイムには、ネイティブスピーカーと英語やスペイン語で話すこともできます。",
-					"section": "first-visit",
-					"order": 80
-				}
-			},
-			{
-				"id": "faq-first-visit-language-en",
-				"slug": "first-visit-language",
-				"locale": "en",
-				"translationOf": "faq-first-visit-language",
-				"status": "published",
-				"data": {
-					"question": "What language are classes taught in?",
-					"answer": "English and Japanese. At bar time you can also chat in English or Spanish with native speakers.",
-					"section": "first-visit",
-					"order": 80
-				}
-			}
-		],
-		"details": [
-			{
-				"id": "detail-site-phone",
-				"slug": "site-phone",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "電話番号 / Phone number",
-					"value": "090-8574-3272",
-					"key": "site.phone"
-				}
-			},
-			{
-				"id": "detail-site-email",
-				"slug": "site-email",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "メールアドレス / Email address",
-					"value": "vidalatinajapan@hotmail.com",
-					"key": "site.email"
-				}
-			},
-			{
-				"id": "detail-site-map-url",
-				"slug": "site-map-url",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "スタジオのGoogleマップのリンク / Google Maps link to the studio",
-					"value": "https://maps.app.goo.gl/z4k4pq2cYW6G7FsY7",
-					"key": "site.mapUrl"
-				}
-			},
-			{
-				"id": "detail-site-spacemarket-url",
-				"slug": "site-spacemarket-url",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"name": "スペースマーケットのリンク(会場貸出) / Spacemarket link (Venue hire)",
-					"value": "https://www.spacemarket.com/p/BKRe87NGw-Mhzy_p",
-					"key": "site.spacemarketUrl"
-				}
-			}
-		],
 		"regular_nights": [
 			{
 				"id": "regular-tuesday-every",
@@ -5231,6 +4494,767 @@
 					],
 					"price_group": "one-class",
 					"booking": "walk-in"
+				}
+			}
+		],
+		"month_calendars": [
+			{
+				"id": "calendar-2026-12",
+				"slug": "2026-12",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"title": "2026年12月",
+					"month": "2026-12-01T12:00:00+09:00",
+					"image": {
+						"src": "/flyers/calendar-2026-12-v2.jpg",
+						"width": 1144,
+						"height": 1430
+					},
+					"alt": "Vida Latina 2026年12月のスケジュールカレンダー。レッスン、パーティー、W大阪、モクシー、12日（土）のバータイム、パペットショー、Gozaloのライブ、大晦日パーティーなど12月の全日程。"
+				}
+			},
+			{
+				"id": "calendar-2026-12-en",
+				"slug": "2026-12",
+				"locale": "en",
+				"translationOf": "calendar-2026-12",
+				"status": "published",
+				"data": {
+					"title": "December 2026",
+					"month": "2026-12-01T12:00:00+09:00",
+					"image": {
+						"src": "/flyers/calendar-2026-12-v2.jpg",
+						"width": 1144,
+						"height": 1430
+					},
+					"alt": "Vida Latina's schedule calendar for December 2026: every class and party, the hotel nights, bar time only on Saturday the 12th, the puppet show, Gozalo live and the New Year's Eve party."
+				}
+			}
+		],
+		"prices": [
+			{
+				"id": "price-prices-tiers-bar-time-entry",
+				"slug": "prices-tiers-bar-time-entry",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "入場(バータイム)",
+					"amount": 1500,
+					"note": "1ドリンク付き",
+					"page": "lessons",
+					"place": "Bar time",
+					"key": "prices.tiers.barTime.entry"
+				}
+			},
+			{
+				"id": "price-prices-tiers-bar-time-entry-en",
+				"slug": "prices-tiers-bar-time-entry",
+				"locale": "en",
+				"translationOf": "price-prices-tiers-bar-time-entry",
+				"status": "published",
+				"data": {
+					"name": "Entry (bar time)",
+					"amount": 1500,
+					"note": "Includes one drink",
+					"page": "lessons",
+					"place": "Bar time",
+					"key": "prices.tiers.barTime.entry"
+				}
+			},
+			{
+				"id": "price-prices-tiers-two-classes-two-classes",
+				"slug": "prices-tiers-two-classes-two-classes",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "2レッスン+パーティー",
+					"amount": 3500,
+					"note": "1ドリンク付き",
+					"page": "lessons",
+					"place": "Nights with two classes",
+					"key": "prices.tiers.twoClasses.two-classes"
+				}
+			},
+			{
+				"id": "price-prices-tiers-two-classes-two-classes-en",
+				"slug": "prices-tiers-two-classes-two-classes",
+				"locale": "en",
+				"translationOf": "price-prices-tiers-two-classes-two-classes",
+				"status": "published",
+				"data": {
+					"name": "Two classes and party",
+					"amount": 3500,
+					"note": "Includes one drink",
+					"page": "lessons",
+					"place": "Nights with two classes",
+					"key": "prices.tiers.twoClasses.two-classes"
+				}
+			},
+			{
+				"id": "price-prices-tiers-two-classes-one-class",
+				"slug": "prices-tiers-two-classes-one-class",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "1レッスン+パーティー",
+					"amount": 3000,
+					"note": "1ドリンク付き",
+					"page": "lessons",
+					"place": "Nights with two classes",
+					"key": "prices.tiers.twoClasses.one-class"
+				}
+			},
+			{
+				"id": "price-prices-tiers-two-classes-one-class-en",
+				"slug": "prices-tiers-two-classes-one-class",
+				"locale": "en",
+				"translationOf": "price-prices-tiers-two-classes-one-class",
+				"status": "published",
+				"data": {
+					"name": "One class and party",
+					"amount": 3000,
+					"note": "Includes one drink",
+					"page": "lessons",
+					"place": "Nights with two classes",
+					"key": "prices.tiers.twoClasses.one-class"
+				}
+			},
+			{
+				"id": "price-prices-tiers-two-classes-party",
+				"slug": "prices-tiers-two-classes-party",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "パーティーのみ",
+					"amount": 2000,
+					"note": "1ドリンク付き",
+					"page": "lessons",
+					"place": "Nights with two classes",
+					"key": "prices.tiers.twoClasses.party"
+				}
+			},
+			{
+				"id": "price-prices-tiers-two-classes-party-en",
+				"slug": "prices-tiers-two-classes-party",
+				"locale": "en",
+				"translationOf": "price-prices-tiers-two-classes-party",
+				"status": "published",
+				"data": {
+					"name": "Party only",
+					"amount": 2000,
+					"note": "Includes one drink",
+					"page": "lessons",
+					"place": "Nights with two classes",
+					"key": "prices.tiers.twoClasses.party"
+				}
+			},
+			{
+				"id": "price-prices-tiers-one-class-class-party",
+				"slug": "prices-tiers-one-class-class-party",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "レッスン+パーティー",
+					"amount": 3000,
+					"note": "1ドリンク付き",
+					"page": "lessons",
+					"place": "Nights with one class",
+					"key": "prices.tiers.oneClass.class-party"
+				}
+			},
+			{
+				"id": "price-prices-tiers-one-class-class-party-en",
+				"slug": "prices-tiers-one-class-class-party",
+				"locale": "en",
+				"translationOf": "price-prices-tiers-one-class-class-party",
+				"status": "published",
+				"data": {
+					"name": "Class and party",
+					"amount": 3000,
+					"note": "Includes one drink",
+					"page": "lessons",
+					"place": "Nights with one class",
+					"key": "prices.tiers.oneClass.class-party"
+				}
+			},
+			{
+				"id": "price-prices-tiers-one-class-party",
+				"slug": "prices-tiers-one-class-party",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "パーティーのみ",
+					"amount": 2000,
+					"note": "1ドリンク付き",
+					"page": "lessons",
+					"place": "Nights with one class",
+					"key": "prices.tiers.oneClass.party"
+				}
+			},
+			{
+				"id": "price-prices-tiers-one-class-party-en",
+				"slug": "prices-tiers-one-class-party",
+				"locale": "en",
+				"translationOf": "price-prices-tiers-one-class-party",
+				"status": "published",
+				"data": {
+					"name": "Party only",
+					"amount": 2000,
+					"note": "Includes one drink",
+					"page": "lessons",
+					"place": "Nights with one class",
+					"key": "prices.tiers.oneClass.party"
+				}
+			},
+			{
+				"id": "price-prices-tiers-w-osaka-general",
+				"slug": "prices-tiers-w-osaka-general",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "一般",
+					"amount": 3000,
+					"note": "レッスン、パーティー、1ドリンク、税・サービス料15%込み",
+					"page": "lessons",
+					"place": "W Osaka night",
+					"key": "prices.tiers.wOsaka.general"
+				}
+			},
+			{
+				"id": "price-prices-tiers-w-osaka-general-en",
+				"slug": "prices-tiers-w-osaka-general",
+				"locale": "en",
+				"translationOf": "price-prices-tiers-w-osaka-general",
+				"status": "published",
+				"data": {
+					"name": "General",
+					"amount": 3000,
+					"note": "Lesson, party and one drink, with tax and the 15% service charge",
+					"page": "lessons",
+					"place": "W Osaka night",
+					"key": "prices.tiers.wOsaka.general"
+				}
+			},
+			{
+				"id": "price-prices-tiers-w-osaka-sofa",
+				"slug": "prices-tiers-w-osaka-sofa",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "ソファ席",
+					"amount": 4000,
+					"note": "レッスン、パーティー、1ドリンク、税・サービス料15%込み",
+					"page": "lessons",
+					"place": "W Osaka night",
+					"key": "prices.tiers.wOsaka.sofa"
+				}
+			},
+			{
+				"id": "price-prices-tiers-w-osaka-sofa-en",
+				"slug": "prices-tiers-w-osaka-sofa",
+				"locale": "en",
+				"translationOf": "price-prices-tiers-w-osaka-sofa",
+				"status": "published",
+				"data": {
+					"name": "Seat in the sofa area",
+					"amount": 4000,
+					"note": "Lesson, party and one drink, with tax and the 15% service charge",
+					"page": "lessons",
+					"place": "W Osaka night",
+					"key": "prices.tiers.wOsaka.sofa"
+				}
+			},
+			{
+				"id": "price-prices-tiers-moxy-general",
+				"slug": "prices-tiers-moxy-general",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "レッスン+パーティー",
+					"amount": 2500,
+					"note": "1ドリンク付き。お食事は別料金でご注文いただけます。",
+					"page": "lessons",
+					"place": "Moxy night",
+					"key": "prices.tiers.moxy.general"
+				}
+			},
+			{
+				"id": "price-prices-tiers-moxy-general-en",
+				"slug": "prices-tiers-moxy-general",
+				"locale": "en",
+				"translationOf": "price-prices-tiers-moxy-general",
+				"status": "published",
+				"data": {
+					"name": "Lesson and party",
+					"amount": 2500,
+					"note": "Includes one drink. Food is available at extra cost.",
+					"page": "lessons",
+					"place": "Moxy night",
+					"key": "prices.tiers.moxy.general"
+				}
+			},
+			{
+				"id": "price-prices-hire-rates-tiers-2h",
+				"slug": "prices-hire-rates-tiers-2h",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "2時間",
+					"amount": 24000,
+					"note": "ご利用は2時間からです。",
+					"page": "rental",
+					"place": "Studio rental",
+					"key": "prices.hireRates.tiers.2h"
+				}
+			},
+			{
+				"id": "price-prices-hire-rates-tiers-2h-en",
+				"slug": "prices-hire-rates-tiers-2h",
+				"locale": "en",
+				"translationOf": "price-prices-hire-rates-tiers-2h",
+				"status": "published",
+				"data": {
+					"name": "2 hours",
+					"amount": 24000,
+					"note": "The minimum rental is 2 hours.",
+					"page": "rental",
+					"place": "Studio rental",
+					"key": "prices.hireRates.tiers.2h"
+				}
+			},
+			{
+				"id": "price-prices-hire-rates-tiers-3h",
+				"slug": "prices-hire-rates-tiers-3h",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "3時間",
+					"amount": 36000,
+					"page": "rental",
+					"place": "Studio rental",
+					"key": "prices.hireRates.tiers.3h"
+				}
+			},
+			{
+				"id": "price-prices-hire-rates-tiers-3h-en",
+				"slug": "prices-hire-rates-tiers-3h",
+				"locale": "en",
+				"translationOf": "price-prices-hire-rates-tiers-3h",
+				"status": "published",
+				"data": {
+					"name": "3 hours",
+					"amount": 36000,
+					"page": "rental",
+					"place": "Studio rental",
+					"key": "prices.hireRates.tiers.3h"
+				}
+			},
+			{
+				"id": "price-prices-hire-rates-tiers-half-day",
+				"slug": "prices-hire-rates-tiers-half-day",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "6時間",
+					"amount": 60000,
+					"page": "rental",
+					"place": "Studio rental",
+					"key": "prices.hireRates.tiers.half-day"
+				}
+			},
+			{
+				"id": "price-prices-hire-rates-tiers-half-day-en",
+				"slug": "prices-hire-rates-tiers-half-day",
+				"locale": "en",
+				"translationOf": "price-prices-hire-rates-tiers-half-day",
+				"status": "published",
+				"data": {
+					"name": "6 hours",
+					"amount": 60000,
+					"page": "rental",
+					"place": "Studio rental",
+					"key": "prices.hireRates.tiers.half-day"
+				}
+			},
+			{
+				"id": "price-prices-hire-rates-tiers-full-day",
+				"slug": "prices-hire-rates-tiers-full-day",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "12時間",
+					"amount": 90000,
+					"page": "rental",
+					"place": "Studio rental",
+					"key": "prices.hireRates.tiers.full-day"
+				}
+			},
+			{
+				"id": "price-prices-hire-rates-tiers-full-day-en",
+				"slug": "prices-hire-rates-tiers-full-day",
+				"locale": "en",
+				"translationOf": "price-prices-hire-rates-tiers-full-day",
+				"status": "published",
+				"data": {
+					"name": "12 hours",
+					"amount": 90000,
+					"page": "rental",
+					"place": "Studio rental",
+					"key": "prices.hireRates.tiers.full-day"
+				}
+			},
+			{
+				"id": "price-prices-private-lesson-prices-1",
+				"slug": "prices-private-lesson-prices-1",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "1名",
+					"amount": 15000,
+					"note": "1名あたり・1時間",
+					"page": "lessons",
+					"place": "Private lessons, per person per hour",
+					"key": "prices.privateLessonPrices.1"
+				}
+			},
+			{
+				"id": "price-prices-private-lesson-prices-1-en",
+				"slug": "prices-private-lesson-prices-1",
+				"locale": "en",
+				"translationOf": "price-prices-private-lesson-prices-1",
+				"status": "published",
+				"data": {
+					"name": "1 person",
+					"amount": 15000,
+					"note": "Per person, per hour",
+					"page": "lessons",
+					"place": "Private lessons, per person per hour",
+					"key": "prices.privateLessonPrices.1"
+				}
+			},
+			{
+				"id": "price-prices-private-lesson-prices-2",
+				"slug": "prices-private-lesson-prices-2",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "2名",
+					"amount": 10000,
+					"note": "1名あたり・1時間",
+					"page": "lessons",
+					"place": "Private lessons, per person per hour",
+					"key": "prices.privateLessonPrices.2"
+				}
+			},
+			{
+				"id": "price-prices-private-lesson-prices-2-en",
+				"slug": "prices-private-lesson-prices-2",
+				"locale": "en",
+				"translationOf": "price-prices-private-lesson-prices-2",
+				"status": "published",
+				"data": {
+					"name": "2 people",
+					"amount": 10000,
+					"note": "Per person, per hour",
+					"page": "lessons",
+					"place": "Private lessons, per person per hour",
+					"key": "prices.privateLessonPrices.2"
+				}
+			},
+			{
+				"id": "price-prices-private-lesson-prices-3",
+				"slug": "prices-private-lesson-prices-3",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "3名",
+					"amount": 9000,
+					"note": "1名あたり・1時間",
+					"page": "lessons",
+					"place": "Private lessons, per person per hour",
+					"key": "prices.privateLessonPrices.3"
+				}
+			},
+			{
+				"id": "price-prices-private-lesson-prices-3-en",
+				"slug": "prices-private-lesson-prices-3",
+				"locale": "en",
+				"translationOf": "price-prices-private-lesson-prices-3",
+				"status": "published",
+				"data": {
+					"name": "3 people",
+					"amount": 9000,
+					"note": "Per person, per hour",
+					"page": "lessons",
+					"place": "Private lessons, per person per hour",
+					"key": "prices.privateLessonPrices.3"
+				}
+			},
+			{
+				"id": "price-prices-private-lesson-prices-4",
+				"slug": "prices-private-lesson-prices-4",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "4名",
+					"amount": 8000,
+					"note": "1名あたり・1時間",
+					"page": "lessons",
+					"place": "Private lessons, per person per hour",
+					"key": "prices.privateLessonPrices.4"
+				}
+			},
+			{
+				"id": "price-prices-private-lesson-prices-4-en",
+				"slug": "prices-private-lesson-prices-4",
+				"locale": "en",
+				"translationOf": "price-prices-private-lesson-prices-4",
+				"status": "published",
+				"data": {
+					"name": "4 people",
+					"amount": 8000,
+					"note": "Per person, per hour",
+					"page": "lessons",
+					"place": "Private lessons, per person per hour",
+					"key": "prices.privateLessonPrices.4"
+				}
+			}
+		],
+		"news": [
+			{
+				"id": "post-w-osaka-salsa-latin-dance-night-2026-12",
+				"slug": "w-osaka-salsa-latin-dance-night-2026-12",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"title": "W Osaka SALSA & LATIN DANCE NIGHT のお知らせ",
+					"cover": {
+						"src": "/flyers/w-osaka-vol-22.jpg",
+						"width": 1080,
+						"height": 1920,
+						"alt": "W Osaka SALSA & LATIN DANCE NIGHT のお知らせ"
+					},
+					"category": "announcement",
+					"date": "2026-11-23T03:00:00.000Z",
+					"summary": "12月11日(金)、W Osaka でサルサ＆ラテンダンスナイトを開催します。",
+					"body": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "12月11日(金)、W Osaka でサルサ＆ラテンダンスナイトを開催します。19:00から初心者向けサルサレッスン、20:00〜23:00はDJパーティーです。",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "post-w-osaka-salsa-latin-dance-night-2026-12-en",
+				"slug": "w-osaka-salsa-latin-dance-night-2026-12",
+				"locale": "en",
+				"translationOf": "post-w-osaka-salsa-latin-dance-night-2026-12",
+				"status": "published",
+				"data": {
+					"title": "W Osaka Salsa & Latin Dance Night: announcement",
+					"cover": {
+						"src": "/flyers/w-osaka-vol-22.jpg",
+						"width": 1080,
+						"height": 1920,
+						"alt": "W Osaka Salsa & Latin Dance Night: announcement"
+					},
+					"category": "announcement",
+					"date": "2026-11-23T03:00:00.000Z",
+					"summary": "On Friday December 11, join us at W Osaka for the Salsa & Latin Dance Night.",
+					"body": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "On Friday December 11, join us at W Osaka for the Salsa & Latin Dance Night. Beginner salsa lesson from 19:00, then the DJ party from 20:00 to 23:00.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "post-24th-anniversary-party-thank-you",
+				"slug": "24th-anniversary-party-thank-you",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"title": "24周年パーティー、ありがとうございました",
+					"cover": {
+						"src": "/photos/anniversary-party.jpg",
+						"width": 1279,
+						"height": 1600,
+						"alt": "24周年パーティー、ありがとうございました"
+					},
+					"category": "report",
+					"date": "2026-10-23T03:00:00.000Z",
+					"summary": "10月23日の24周年パーティーにお越しくださった皆さま、ありがとうございました。",
+					"body": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "10月23日の24周年パーティーにお越しくださった皆さま、ありがとうございました。たくさんの方と一緒にお祝いできたこと、心より感謝しています。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p2s",
+									"text": "これからも VIDA LATINA をよろしくお願いいたします。",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "post-24th-anniversary-party-thank-you-en",
+				"slug": "24th-anniversary-party-thank-you",
+				"locale": "en",
+				"translationOf": "post-24th-anniversary-party-thank-you",
+				"status": "published",
+				"data": {
+					"title": "Thank you: our 24th Anniversary Party",
+					"cover": {
+						"src": "/photos/anniversary-party.jpg",
+						"width": 1279,
+						"height": 1600,
+						"alt": "Thank you: our 24th Anniversary Party"
+					},
+					"category": "report",
+					"date": "2026-10-23T03:00:00.000Z",
+					"summary": "Thank you to everyone who joined our 24th Anniversary Party on October 23.",
+					"body": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "Thank you to everyone who joined our 24th Anniversary Party on October 23. We are truly grateful to have celebrated together with so many of you.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p2s",
+									"text": "We look forward to welcoming you at VIDA LATINA.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "post-welcome-first-time-visitors-and-beginners",
+				"slug": "welcome-first-time-visitors-and-beginners",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"title": "初めての方、初心者の方へようこそ",
+					"cover": {
+						"src": "/photos/lesson-floor-painting.jpg",
+						"width": 2000,
+						"height": 1120,
+						"alt": "初めての方、初心者の方へようこそ"
+					},
+					"category": "announcement",
+					"date": "2026-09-22T03:00:00.000Z",
+					"summary": "パートナー不要、経験不要です。お一人でのご来店も大歓迎。",
+					"body": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "パートナー不要、経験不要です。お一人でのご来店も大歓迎。まずはパーティーの見学からでも大丈夫です。",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "post-welcome-first-time-visitors-and-beginners-en",
+				"slug": "welcome-first-time-visitors-and-beginners",
+				"locale": "en",
+				"translationOf": "post-welcome-first-time-visitors-and-beginners",
+				"status": "published",
+				"data": {
+					"title": "Welcome, first-time visitors and beginners",
+					"cover": {
+						"src": "/photos/lesson-floor-painting.jpg",
+						"width": 2000,
+						"height": 1120,
+						"alt": "Welcome, first-time visitors and beginners"
+					},
+					"category": "announcement",
+					"date": "2026-09-22T03:00:00.000Z",
+					"summary": "No partner needed, no experience needed. Coming on your own is very welcome.",
+					"body": [
+						{
+							"_type": "block",
+							"_key": "p1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p1s",
+									"text": "No partner needed, no experience needed. Coming on your own is very welcome, and you can start by just watching a party night.",
+									"marks": []
+								}
+							]
+						}
+					]
 				}
 			}
 		],
@@ -6813,85 +6837,6 @@
 				}
 			}
 		],
-		"page_schedule": [
-			{
-				"id": "page_schedule",
-				"slug": "schedule",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"title": "スケジュール",
-					"lead": "今週と今月の営業日、時間、料金です。火曜から土曜の夜に営業し、月に2回の金曜日はホテルで踊ります。",
-					"seo_title": "サルサ・バチャータのスケジュール｜Vida Latina 大阪",
-					"hotel_note": "この日、阿波座のスタジオはお休みです。",
-					"calendar_title": "今週と今月",
-					"legend": "色はダンスの種類を表しています。",
-					"prices_title": "レッスンの夜の料金",
-					"prices_lead": "通常のレッスンの夜は予約不要です。7階まで上がって、受付で現金でお支払いください。",
-					"events_title": "特別なイベントは予約が必要なことがあります",
-					"events_body": "ライブやショー、ホテルでのパーティーは、それぞれのページで予約の要否をご確認ください。",
-					"events_link": "イベント一覧を見る",
-					"lessons_link": "レッスンと料金の詳細",
-					"prices_note": "料金にはすべて1ドリンクが含まれます。",
-					"prices_caption": "曜日ごとのグループレッスン料金",
-					"group_prices_tuesday_day": "火曜日",
-					"group_prices_tuesday_title": "バータイム&ラテンダンス・ソーシャル",
-					"group_prices_tuesday_note": "レッスンはありません。予約不要です。",
-					"group_prices_wednesday_day": "水曜日",
-					"group_prices_wednesday_note": "20:00のレッスンはサルサとバチャータが週替わりです。",
-					"group_prices_thursday_day": "木曜日",
-					"group_prices_thursday_note": "第1・3・5木曜はサルサ、第2・4木曜はバチャータです。",
-					"group_prices_friday_day": "金曜日(スタジオ)",
-					"group_prices_friday_note": "月に2回の金曜日はホテルでのパーティーとなり、スタジオはお休みです。",
-					"group_prices_saturday_day": "土曜日",
-					"group_prices_saturday_note": "バチャータとサルサが週替わりです。特別イベントになる土曜日もあります。",
-					"group_prices_w_osaka_day": "毎月1回の金曜日",
-					"group_prices_w_osaka_title": "W大阪 サルサ&ラテンダンスナイト",
-					"group_prices_w_osaka_note": "通常は第1金曜日ですが、ホテルの都合で変わる月があります。",
-					"group_prices_moxy_day": "第3金曜日",
-					"group_prices_moxy_title": "モクシー ラテンダンスパーティー"
-				}
-			},
-			{
-				"id": "page_schedule-en",
-				"slug": "schedule",
-				"locale": "en",
-				"translationOf": "page_schedule",
-				"status": "published",
-				"data": {
-					"title": "Schedule",
-					"lead": "What is on this week and this month, with times and prices. We are open Tuesday to Saturday evenings, and two Fridays a month the night moves to a hotel.",
-					"seo_title": "Salsa and bachata schedule in Osaka — Vida Latina",
-					"hotel_note": "The Awaza studio is closed tonight.",
-					"calendar_title": "This week and this month",
-					"legend": "The colours mark the dance styles.",
-					"prices_title": "Prices for class nights",
-					"prices_lead": "Regular class nights need no booking. Come up to the 7th floor and pay in cash at the door.",
-					"events_title": "Special events may need a booking",
-					"events_body": "For concerts, shows and the hotel nights, check each event's page to see whether you need to book.",
-					"events_link": "See all events",
-					"lessons_link": "More about lessons and prices",
-					"prices_note": "Every price includes one drink.",
-					"prices_caption": "Group class prices by night",
-					"group_prices_tuesday_day": "Tuesday",
-					"group_prices_tuesday_title": "Bar time and social dancing",
-					"group_prices_tuesday_note": "No class. No booking needed.",
-					"group_prices_wednesday_day": "Wednesday",
-					"group_prices_wednesday_note": "The 20:00 class alternates between salsa and bachata each week.",
-					"group_prices_thursday_day": "Thursday",
-					"group_prices_thursday_note": "Salsa on the 1st, 3rd and 5th Thursdays, bachata on the 2nd and 4th.",
-					"group_prices_friday_day": "Friday at the studio",
-					"group_prices_friday_note": "On two Fridays a month the night moves to a hotel and the studio is closed.",
-					"group_prices_saturday_day": "Saturday",
-					"group_prices_saturday_note": "Bachata and salsa alternate each week. Some Saturdays are special events instead.",
-					"group_prices_w_osaka_day": "One Friday a month",
-					"group_prices_w_osaka_title": "W Osaka Salsa & Latin Dance Night",
-					"group_prices_w_osaka_note": "Usually the 1st Friday, though the hotel sometimes moves it.",
-					"group_prices_moxy_day": "3rd Friday",
-					"group_prices_moxy_title": "Moxy Latin Dance Party"
-				}
-			}
-		],
 		"page_lessons": [
 			{
 				"id": "page_lessons",
@@ -7655,109 +7600,6 @@
 				}
 			}
 		],
-		"page_first_time": [
-			{
-				"id": "page_first_time",
-				"slug": "first-time",
-				"locale": "ja",
-				"status": "published",
-				"data": {
-					"headline": "はじめてのラテンダンス",
-					"lead": "踊ったことがなくても、ひとりでも大丈夫です。レッスンの夜は予約不要。7階に上がって、レッスンを受けて、そのままパーティーで踊ってみてください。",
-					"seo_title": "はじめてのサルサ・ラテンダンス（初心者歓迎）｜Vida Latina 大阪",
-					"evening_title": "ある木曜日の夜",
-					"evening_steps": [
-						{
-							"time": "19:15",
-							"title_ja": "到着",
-							"title_en": "Arrive",
-							"body_ja": "受付で料金を現金で払い、ドリンクを受け取ります。少し早めに来ると、落ち着いて準備できます。",
-							"body_en": "Pay at the door in cash and get your drink. Coming a little early gives you time to settle in."
-						},
-						{
-							"time": "19:30",
-							"title_ja": "レッスン",
-							"title_en": "The class",
-							"body_ja": "1時間のレッスン。基本のステップから始めるので、初めてでもついていけます。",
-							"body_en": "An hour of class, starting from the basic step, so you can follow it on your first night."
-						},
-						{
-							"time": "20:30",
-							"title_ja": "パーティー",
-							"title_en": "The party",
-							"body_ja": "23:00まで同じフロアでパーティー。誘い合って踊ったり、バーで話したり。帰りたい時間に帰ってかまいません。",
-							"body_en": "The party runs on the same floor until 23:00. Dance, or talk at the bar. Leave whenever you like."
-						}
-					],
-					"wear_title": "服装",
-					"wear_body": "スタジオでは決まりはありません。ダンスの夜なので、おしゃれをして来てくださるとうれしいですが、ジーンズとTシャツでも大丈夫です。W大阪の夜は少しきちんと。男性は長ズボンと、きちんとした靴でお越しください(ランニングシューズは不可、きれいなスニーカーは可)。",
-					"languages_title": "言葉",
-					"languages_body": "レッスンは日本語と英語で行います。バータイムには、ネイティブスピーカーと英語やスペイン語でおしゃべりもできます。",
-					"paying_title": "お支払い",
-					"paying_body": "お支払いは現金のみです。当日、受付でお支払いください。料金にはすべて1ドリンクが含まれます。",
-					"evening_lead": "木曜日のサルサやバチャータの夜を例にすると、こんな流れです。水曜と金曜は19:00からレッスンが2つ続きます。",
-					"practical_title": "知っておくと安心なこと",
-					"faq_title": "よくある質問",
-					"cta_title": "今週の夜を見てみる",
-					"cta_body": "どの夜も、はじめての方向けに基本から教えます。予約はいりません。気になることがあれば、先にメッセージをどうぞ。",
-					"cta_primary": "今週のスケジュール",
-					"cta_secondary": "Instagramでメッセージ",
-					"faq_first_visit_title": "はじめての方へ",
-					"faq_classes_title": "レッスンについて"
-				}
-			},
-			{
-				"id": "page_first_time-en",
-				"slug": "first-time",
-				"locale": "en",
-				"translationOf": "page_first_time",
-				"status": "published",
-				"data": {
-					"headline": "Your first time",
-					"lead": "You don't need any experience, and you don't need to bring anyone. Class nights need no booking: come up to the 7th floor, take the class, and stay for the party.",
-					"seo_title": "Your first salsa class in Osaka — Vida Latina",
-					"evening_title": "What an evening looks like",
-					"evening_steps": [
-						{
-							"time": "19:15",
-							"title_ja": "到着",
-							"title_en": "Arrive",
-							"body_ja": "受付で料金を現金で払い、ドリンクを受け取ります。少し早めに来ると、落ち着いて準備できます。",
-							"body_en": "Pay at the door in cash and get your drink. Coming a little early gives you time to settle in."
-						},
-						{
-							"time": "19:30",
-							"title_ja": "レッスン",
-							"title_en": "The class",
-							"body_ja": "1時間のレッスン。基本のステップから始めるので、初めてでもついていけます。",
-							"body_en": "An hour of class, starting from the basic step, so you can follow it on your first night."
-						},
-						{
-							"time": "20:30",
-							"title_ja": "パーティー",
-							"title_en": "The party",
-							"body_ja": "23:00まで同じフロアでパーティー。誘い合って踊ったり、バーで話したり。帰りたい時間に帰ってかまいません。",
-							"body_en": "The party runs on the same floor until 23:00. Dance, or talk at the bar. Leave whenever you like."
-						}
-					],
-					"wear_title": "What to wear",
-					"wear_body": "At the studio there are no rules. It is a dance night, so dressing up is lovely, but jeans and a T-shirt are fine. W Osaka is a little smarter: men should wear long trousers and proper shoes. No running shoes; clean sneakers are fine.",
-					"languages_title": "Languages",
-					"languages_body": "Classes are taught in English and Japanese. At the bar you can chat in English or Spanish with native speakers.",
-					"paying_title": "Paying",
-					"paying_body": "Cash only, at the door on the night. Every price includes a drink.",
-					"evening_lead": "Take a Thursday salsa or bachata night as an example. On Wednesdays and Fridays there are two classes in a row from 19:00.",
-					"practical_title": "Good to know",
-					"faq_title": "Questions",
-					"cta_title": "Pick a night this week",
-					"cta_body": "Every class starts from the basics, and there is nothing to book. If you want to ask something first, send us a message.",
-					"cta_primary": "See this week",
-					"cta_secondary": "Message us on Instagram",
-					"faq_first_visit_title": "Your first visit",
-					"faq_classes_title": "Classes"
-				}
-			}
-		],
 		"page_site": [
 			{
 				"id": "page_site",
@@ -7867,275 +7709,49 @@
 				}
 			}
 		],
-		"news": [
+		"details": [
 			{
-				"id": "post-w-osaka-salsa-latin-dance-night-2026-12",
-				"slug": "w-osaka-salsa-latin-dance-night-2026-12",
+				"id": "detail-site-phone",
+				"slug": "site-phone",
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"title": "W Osaka SALSA & LATIN DANCE NIGHT のお知らせ",
-					"cover": {
-						"src": "/flyers/w-osaka-vol-22.jpg",
-						"width": 1080,
-						"height": 1920,
-						"alt": "W Osaka SALSA & LATIN DANCE NIGHT のお知らせ"
-					},
-					"category": "announcement",
-					"date": "2026-11-23T03:00:00.000Z",
-					"summary": "12月11日(金)、W Osaka でサルサ＆ラテンダンスナイトを開催します。",
-					"body": [
-						{
-							"_type": "block",
-							"_key": "p1",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "p1s",
-									"text": "12月11日(金)、W Osaka でサルサ＆ラテンダンスナイトを開催します。19:00から初心者向けサルサレッスン、20:00〜23:00はDJパーティーです。",
-									"marks": []
-								}
-							]
-						}
-					]
+					"name": "電話番号 / Phone number",
+					"value": "090-8574-3272",
+					"key": "site.phone"
 				}
 			},
 			{
-				"id": "post-w-osaka-salsa-latin-dance-night-2026-12-en",
-				"slug": "w-osaka-salsa-latin-dance-night-2026-12",
-				"locale": "en",
-				"translationOf": "post-w-osaka-salsa-latin-dance-night-2026-12",
-				"status": "published",
-				"data": {
-					"title": "W Osaka Salsa & Latin Dance Night: announcement",
-					"cover": {
-						"src": "/flyers/w-osaka-vol-22.jpg",
-						"width": 1080,
-						"height": 1920,
-						"alt": "W Osaka Salsa & Latin Dance Night: announcement"
-					},
-					"category": "announcement",
-					"date": "2026-11-23T03:00:00.000Z",
-					"summary": "On Friday December 11, join us at W Osaka for the Salsa & Latin Dance Night.",
-					"body": [
-						{
-							"_type": "block",
-							"_key": "p1",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "p1s",
-									"text": "On Friday December 11, join us at W Osaka for the Salsa & Latin Dance Night. Beginner salsa lesson from 19:00, then the DJ party from 20:00 to 23:00.",
-									"marks": []
-								}
-							]
-						}
-					]
-				}
-			},
-			{
-				"id": "post-24th-anniversary-party-thank-you",
-				"slug": "24th-anniversary-party-thank-you",
+				"id": "detail-site-email",
+				"slug": "site-email",
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"title": "24周年パーティー、ありがとうございました",
-					"cover": {
-						"src": "/photos/anniversary-party.jpg",
-						"width": 1279,
-						"height": 1600,
-						"alt": "24周年パーティー、ありがとうございました"
-					},
-					"category": "report",
-					"date": "2026-10-23T03:00:00.000Z",
-					"summary": "10月23日の24周年パーティーにお越しくださった皆さま、ありがとうございました。",
-					"body": [
-						{
-							"_type": "block",
-							"_key": "p1",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "p1s",
-									"text": "10月23日の24周年パーティーにお越しくださった皆さま、ありがとうございました。たくさんの方と一緒にお祝いできたこと、心より感謝しています。",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "p2",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "p2s",
-									"text": "これからも VIDA LATINA をよろしくお願いいたします。",
-									"marks": []
-								}
-							]
-						}
-					]
+					"name": "メールアドレス / Email address",
+					"value": "vidalatinajapan@hotmail.com",
+					"key": "site.email"
 				}
 			},
 			{
-				"id": "post-24th-anniversary-party-thank-you-en",
-				"slug": "24th-anniversary-party-thank-you",
-				"locale": "en",
-				"translationOf": "post-24th-anniversary-party-thank-you",
-				"status": "published",
-				"data": {
-					"title": "Thank you: our 24th Anniversary Party",
-					"cover": {
-						"src": "/photos/anniversary-party.jpg",
-						"width": 1279,
-						"height": 1600,
-						"alt": "Thank you: our 24th Anniversary Party"
-					},
-					"category": "report",
-					"date": "2026-10-23T03:00:00.000Z",
-					"summary": "Thank you to everyone who joined our 24th Anniversary Party on October 23.",
-					"body": [
-						{
-							"_type": "block",
-							"_key": "p1",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "p1s",
-									"text": "Thank you to everyone who joined our 24th Anniversary Party on October 23. We are truly grateful to have celebrated together with so many of you.",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "p2",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "p2s",
-									"text": "We look forward to welcoming you at VIDA LATINA.",
-									"marks": []
-								}
-							]
-						}
-					]
-				}
-			},
-			{
-				"id": "post-welcome-first-time-visitors-and-beginners",
-				"slug": "welcome-first-time-visitors-and-beginners",
+				"id": "detail-site-map-url",
+				"slug": "site-map-url",
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"title": "初めての方、初心者の方へようこそ",
-					"cover": {
-						"src": "/photos/lesson-floor-painting.jpg",
-						"width": 2000,
-						"height": 1120,
-						"alt": "初めての方、初心者の方へようこそ"
-					},
-					"category": "announcement",
-					"date": "2026-09-22T03:00:00.000Z",
-					"summary": "パートナー不要、経験不要です。お一人でのご来店も大歓迎。",
-					"body": [
-						{
-							"_type": "block",
-							"_key": "p1",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "p1s",
-									"text": "パートナー不要、経験不要です。お一人でのご来店も大歓迎。まずはパーティーの見学からでも大丈夫です。",
-									"marks": []
-								}
-							]
-						}
-					]
+					"name": "スタジオのGoogleマップのリンク / Google Maps link to the studio",
+					"value": "https://maps.app.goo.gl/z4k4pq2cYW6G7FsY7",
+					"key": "site.mapUrl"
 				}
 			},
 			{
-				"id": "post-welcome-first-time-visitors-and-beginners-en",
-				"slug": "welcome-first-time-visitors-and-beginners",
-				"locale": "en",
-				"translationOf": "post-welcome-first-time-visitors-and-beginners",
-				"status": "published",
-				"data": {
-					"title": "Welcome, first-time visitors and beginners",
-					"cover": {
-						"src": "/photos/lesson-floor-painting.jpg",
-						"width": 2000,
-						"height": 1120,
-						"alt": "Welcome, first-time visitors and beginners"
-					},
-					"category": "announcement",
-					"date": "2026-09-22T03:00:00.000Z",
-					"summary": "No partner needed, no experience needed. Coming on your own is very welcome.",
-					"body": [
-						{
-							"_type": "block",
-							"_key": "p1",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "p1s",
-									"text": "No partner needed, no experience needed. Coming on your own is very welcome, and you can start by just watching a party night.",
-									"marks": []
-								}
-							]
-						}
-					]
-				}
-			}
-		],
-		"month_calendars": [
-			{
-				"id": "calendar-2026-12",
-				"slug": "2026-12",
+				"id": "detail-site-spacemarket-url",
+				"slug": "site-spacemarket-url",
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"title": "2026年12月",
-					"month": "2026-12-01T12:00:00+09:00",
-					"image": {
-						"src": "/flyers/calendar-2026-12-v2.jpg",
-						"width": 1144,
-						"height": 1430
-					},
-					"alt": "Vida Latina 2026年12月のスケジュールカレンダー。レッスン、パーティー、W大阪、モクシー、12日（土）のバータイム、パペットショー、Gozaloのライブ、大晦日パーティーなど12月の全日程。"
-				}
-			},
-			{
-				"id": "calendar-2026-12-en",
-				"slug": "2026-12",
-				"locale": "en",
-				"translationOf": "calendar-2026-12",
-				"status": "published",
-				"data": {
-					"title": "December 2026",
-					"month": "2026-12-01T12:00:00+09:00",
-					"image": {
-						"src": "/flyers/calendar-2026-12-v2.jpg",
-						"width": 1144,
-						"height": 1430
-					},
-					"alt": "Vida Latina's schedule calendar for December 2026: every class and party, the hotel nights, bar time only on Saturday the 12th, the puppet show, Gozalo live and the New Year's Eve party."
+					"name": "スペースマーケットのリンク(会場貸出) / Spacemarket link (Venue hire)",
+					"value": "https://www.spacemarket.com/p/BKRe87NGw-Mhzy_p",
+					"key": "site.spacemarketUrl"
 				}
 			}
 		]
