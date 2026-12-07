@@ -1,19 +1,6 @@
-import type { Booking, L10n, Lang } from "@/data/types";
+import type { Lang } from "@/data/types";
 
-/**
- * The schedule's words for a closed or private night and for how to book, from the shared form
- * (`copy.shared.nights`): the page hands them over through `shown()`, so they can be typed over in edit mode.
- */
-export interface NightTexts {
-	closedTonight: L10n;
-	closedOnDay: L10n;
-	privateTonight: L10n;
-	privateOnDay: L10n;
-	privateNote: L10n;
-	closedNote: L10n;
-	booking: Record<Booking, L10n>;
-	chooseDay: L10n;
-}
+export type { NightTexts } from "@/data/types";
 
 interface ScheduleStrings {
 	tonight: string;

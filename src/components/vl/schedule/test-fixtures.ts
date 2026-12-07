@@ -1,5 +1,7 @@
 // Test data modelled on the November 2026 calendar in docs/content-inventory.md.
-import type { Night, PriceTier, Slot, Venue } from "@/data/types";
+import { copy } from "@/data/copy";
+import type { L10n, Lang, Night, PriceTier, Slot, Venue } from "@/data/types";
+import type { NightTexts } from "./strings";
 import { addDays, parseDay } from "@/lib/format";
 
 export const venues: Venue[] = [
@@ -241,3 +243,19 @@ export const nightOn = (date: string) => novemberNights.find((n) => n.date === d
 export const weekNights = novemberNights.slice(22, 29);
 
 export const TODAY = "2026-11-25";
+
+/** The schedule's words in one language, as the shared form starts them. */
+export function nightTexts(lang: Lang): NightTexts {
+	const n = copy.shared.nights;
+	const one = (text: L10n) => ({ text: text[lang] });
+	return {
+		closedTonight: one(n.closedTonight),
+		closedOnDay: one(n.closedOnDay),
+		privateTonight: one(n.privateTonight),
+		privateOnDay: one(n.privateOnDay),
+		privateNote: one(n.privateNote),
+		closedNote: one(n.closedNote),
+		booking: { required: one(n.booking.required), recommended: one(n.booking.recommended), "walk-in": one(n.booking["walk-in"]) },
+		chooseDay: one(n.chooseDay),
+	};
+}

@@ -1,5 +1,6 @@
 import { copy } from "@/data/copy";
 import { site } from "@/data/site";
+import { nightTexts } from "@/components/vl/schedule/test-fixtures";
 import type { Contact, Lang, Studio } from "@/data/types";
 
 /** How to reach the studio, as `getStudio()` gives it outside edit mode. */
@@ -29,4 +30,5 @@ export const studioIn = (lang: Lang): Studio => ({
 	tagline: site.tagline[lang],
 	description: site.description[lang],
 	eventsEmpty: { text: copy.shared.events.empty[lang] },
+	nights: nightTexts(lang),
 });

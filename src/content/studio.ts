@@ -39,5 +39,19 @@ export async function getStudio(lang: Lang): Promise<Studio> {
 		tagline: texts?.tagline?.trim() || site.tagline[lang],
 		description: texts?.description?.trim() || site.description[lang],
 		eventsEmpty: shownOf(texts?.events_empty, edits?.events_empty),
+		nights: {
+			closedTonight: shownOf(texts?.nights_closed_tonight, edits?.nights_closed_tonight),
+			closedOnDay: shownOf(texts?.nights_closed_on_day, edits?.nights_closed_on_day),
+			privateTonight: shownOf(texts?.nights_private_tonight, edits?.nights_private_tonight),
+			privateOnDay: shownOf(texts?.nights_private_on_day, edits?.nights_private_on_day),
+			privateNote: shownOf(texts?.nights_private_note, edits?.nights_private_note),
+			closedNote: shownOf(texts?.nights_closed_note, edits?.nights_closed_note),
+			booking: {
+				required: shownOf(texts?.nights_booking_required, edits?.nights_booking_required),
+				recommended: shownOf(texts?.nights_booking_recommended, edits?.nights_booking_recommended),
+				"walk-in": shownOf(texts?.nights_booking_walk_in, edits?.nights_booking_walk_in),
+			},
+			chooseDay: shownOf(texts?.nights_choose_day, edits?.nights_choose_day),
+		},
 	};
 }

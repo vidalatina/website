@@ -140,6 +140,21 @@ export interface Contact {
 	edit: ContactEdit;
 }
 
+/**
+ * The schedule's words for a closed or private night and for how to book, from the shared form, in the page's
+ * language, each with its edit attribute so it can be typed over in edit mode.
+ */
+export interface NightTexts {
+	closedTonight: Shown;
+	closedOnDay: Shown;
+	privateTonight: Shown;
+	privateOnDay: Shown;
+	privateNote: Shown;
+	closedNote: Shown;
+	booking: Record<Booking, Shown>;
+	chooseDay: Shown;
+}
+
 /** The studio as every page shows it: how to reach it, and the texts of the shared form. */
 export interface Studio extends Contact {
 	mapUrl: string;
@@ -155,4 +170,5 @@ export interface Studio extends Contact {
 	description: string;
 	/** Home and Events, when no event is announced. */
 	eventsEmpty: Shown;
+	nights: NightTexts;
 }

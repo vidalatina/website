@@ -47,12 +47,12 @@ export function NightDetail({
 					)}
 				>
 					{open ? <span data-vl-edit={night.edit ? `${night.edit}:title` : undefined}>{t(night.title, lang)}</span> : (
-						<span {...heading?.edit}>{heading ? t(heading, lang) : null}</span>
+						<span {...heading?.edit}>{heading ? heading.text : null}</span>
 					)}
 				</Heading>
 				{night.status === "private" ? (
 					<p {...texts.privateNote.edit} className="text-muted-foreground text-pretty">
-						{t(texts.privateNote, lang)}
+						{texts.privateNote.text}
 					</p>
 				) : null}
 				{night.status === "closed" && night.note ? (
@@ -117,7 +117,7 @@ export function NightDetail({
 					{night.note ? <p className="text-muted-foreground -mt-2 text-[14.5px] text-pretty">{t(night.note, lang)}</p> : null}
 
 					<p {...texts.booking[night.booking].edit} className="m-0 font-bold">
-						{t(texts.booking[night.booking], lang)}
+						{texts.booking[night.booking].text}
 					</p>
 
 					{venue ? (

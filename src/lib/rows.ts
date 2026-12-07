@@ -21,3 +21,17 @@ export const rowTexts = (value: unknown, lang: Lang, column = "text"): string[] 
 
 /** A text kept in both languages (a price's name, a venue's), in one, with its edit attribute. */
 export const shownIn = (value: L10n, lang: Lang): Shown => ({ text: value[lang], edit: value.edit });
+
+/**
+ * The rows of a list field with several columns (each kept as `<column>_ja` and `<column>_en`), in one language.
+ * A cell left empty in that language shows the other language's words; a row with every cell empty is left out.
+ */
+export function rowsIn<C extends string>(value: unknown, lang: Lang, columns: readonly C[]): Record<C, string>[] {
+	const other: Lang = lang === "ja" ? "en" : "ja";
+	const rows: unknown[] = Array.isArray(value) ? value : [];
+	return rows.flatMap((row) => {
+		if (typeof row !== "object" || row === null) return [];
+		const cells = columns.map((column) => [column, cell(row, `${column}_${lang}`) || cell(row, `${column}_${other}`)] as const);
+		return cells.some(([, text]) => text) ? [Object.fromEntries(cells) as Record<C, string>] : [];
+	});
+}
