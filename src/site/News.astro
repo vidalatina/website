@@ -1,4 +1,5 @@
 ---
+import { getStudio } from "@/content/studio";
 import { PageHead } from "@/components/vl/events/PageHead";
 import { NewsBoard } from "@/components/vl/news/NewsBoard";
 import { site } from "@/data/site";
@@ -14,16 +15,11 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const studio = await getStudio(lang);
 const str = viewTexts.news[lang];
 /** The edit attribute of one of the page's own texts. */
 const edit = (name: keyof typeof str) => editOf(lang, str, name);
 const posts = (await loadNews(lang)).map((post) => ({ ...post, href: href(`/news/${post.slug}`, lang) }));
-const accounts = {
-	instagramHandle: site.instagram.handle,
-	instagramUrl: site.instagram.url,
-	facebookUrl: site.facebook.url,
-	youtubeUrl: site.youtube.url,
-};
 const texts = {
 	listTitle: str.listTitle,
 	empty: str.empty,
@@ -63,7 +59,7 @@ const texts = {
 		titleEdit={edit("title")}
 		leadEdit={edit("lead")}
 		crumbs={[{ label: str.title }]}
-		accounts={accounts}
+		accounts={studio.social}
 	/>
 	<section class="shell pt-10 pb-2">
 		<NewsBoard client:load lang={lang} posts={posts} texts={texts} />

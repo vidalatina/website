@@ -11,7 +11,6 @@ import { bookings, clock, danceStyles, type EventRecord, type EventSet, imageSrc
 import { site } from "@/data/site";
 import { osakaDay, textOf } from "@/lib/format";
 import { syncedLists } from "@/site/routes";
-import { refreshContact } from "@/site/shared";
 
 type Row = Record<string, unknown> & { slug: string | null; locale: string; translationGroup: string };
 
@@ -137,9 +136,6 @@ export function editOf(lang: Lang, text: object | undefined, name?: string): Edi
 	const target = edits && text ? targetIn(edits, lang, text, name) : undefined;
 	return target ? { ...createEditable(target.collection, target.id)[target.field] } : {};
 }
-
-/** In edit mode, the edit attributes of the phone number and the email address; nothing otherwise. */
-export const contactEdit = (lang: Lang): ContactEdit => ({ phone: editOf(lang, site, "phone"), email: editOf(lang, site, "email") });
 
 /**
  * What a page hands a component, for an editor in edit mode: a copy of `value` in which every dashboard text
@@ -543,7 +539,6 @@ function show(loaded: Loaded) {
 	eventSet = loaded.events;
 	branding = loaded.brand;
 	photoEntries = loaded.photoIds;
-	refreshContact();
 	showing = loaded;
 }
 

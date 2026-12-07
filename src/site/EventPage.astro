@@ -1,4 +1,5 @@
 ---
+import { getStudio } from "@/content/studio";
 import { EventDetail } from "@/components/vl/events/EventDetail";
 import { PageHead } from "@/components/vl/events/PageHead";
 import { copy } from "@/data/copy";
@@ -10,8 +11,7 @@ import { eventData } from "@/lib/structured-data";
 import { originOf } from "@/lib/site-origin";
 import Site from "@/layouts/Site.astro";
 import NotFound from "@/site/NotFound.astro";
-import { ticketContact } from "@/site/shared";
-import { contactEdit, editOf, shown } from "@/content/sync";
+import { editOf, shown } from "@/content/sync";
 
 interface Props {
 	lang: Lang;
@@ -20,6 +20,7 @@ interface Props {
 }
 
 const { lang, page } = Astro.props;
+const studio = await getStudio(lang);
 const { event, photo, isPreview } = page;
 const sellsOnline = event?.prices.some((tier) => tier.payUrl) ?? false;
 
@@ -34,17 +35,11 @@ const booking =
 	event && !sellsOnline && event.booking !== "walk-in" && !event.organizer
 		? {
 				label: str.reserve,
-				href: site.instagram.dmUrl,
+				href: studio.social.dmUrl,
 				secondaryLabel: str.call,
-				secondaryHref: site.phoneHref,
+				secondaryHref: studio.phoneHref,
 			}
 		: undefined;
-const accounts = {
-	instagramHandle: site.instagram.handle,
-	instagramUrl: site.instagram.url,
-	facebookUrl: site.facebook.url,
-	youtubeUrl: site.youtube.url,
-};
 ---
 
 {
@@ -68,7 +63,7 @@ const accounts = {
 				title={t(event.title, lang)}
 				titleEdit={editOf(lang, event.title)}
 				crumbs={[{ label: t(copy.events.title, lang), href: href("/events", lang) }, { label: t(event.title, lang) }]}
-				accounts={accounts}
+				accounts={studio.social}
 			/>
 			<div class="shell pt-10 pb-2">
 				<EventDetail
@@ -79,7 +74,7 @@ const accounts = {
 					venue={shown(lang, venues[event.venue])}
 					photo={photo}
 					backHref={href("/events", lang)}
-					contact={{ ...ticketContact, edit: contactEdit(lang) }}
+					contact={studio}
 				/>
 			</div>
 		</Site>

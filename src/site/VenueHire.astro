@@ -1,4 +1,5 @@
 ---
+import { getStudio } from "@/content/studio";
 import { ContactChannels } from "@/components/vl/contact/ContactChannels";
 import { HireSlideshow } from "@/components/vl/content/HireSlideshow";
 import { type VenueSpec, VenueFacilities, VenueSpecs } from "@/components/vl/content/VenueSpecs";
@@ -14,14 +15,14 @@ import { site } from "@/data/site";
 import type { L10n, Lang, PriceTier } from "@/data/types";
 import Site from "@/layouts/Site.astro";
 import { href, t } from "@/lib/format";
-import { contactInfo } from "./shared";
-import { contactEdit, editOf, shown } from "@/content/sync";
+import { editOf, shown } from "@/content/sync";
 
 interface Props {
 	lang: Lang;
 }
 
 const { lang } = Astro.props;
+const studio = await getStudio(lang);
 const c = copy.hire;
 
 const text = viewTexts.venueHire;
@@ -65,15 +66,9 @@ const rates: HireRate[] = shown(lang, hireRates.tiers).map((tier) => ({
 const slides = hireSlideshow.map(getPhoto);
 const introPhoto = getPhoto(slides[0]?.id ?? photoRoles.room[0]);
 
-const accounts = {
-	instagramHandle: site.instagram.handle,
-	instagramUrl: site.instagram.url,
-	facebookUrl: site.facebook.url,
-	youtubeUrl: site.youtube.url,
-};
 
 // Lenny asked for the listing three times down the page, so nobody misses it.
-const spacemarket = { href: site.spacemarketUrl, target: "_blank", rel: "noopener noreferrer", class: button };
+const spacemarket = { href: studio.spacemarketUrl, target: "_blank", rel: "noopener noreferrer", class: button };
 
 const section = "scroll-mt-4 pt-10 pb-2 sm:scroll-mt-40";
 const bullet =
@@ -95,7 +90,7 @@ const bullet =
 		titleEdit={edit("title")}
 		leadEdit={editOf(lang, c.lead)}
 		crumbs={[{ label: s.title }]}
-		accounts={accounts}
+		accounts={studio.social}
 	/>
 
 	<section aria-labelledby="rates-title" id="rates" class={section}>
@@ -156,7 +151,7 @@ const bullet =
 					{c.enquire.checklist.map((item) => <li class={bullet} {...editOf(lang, item)}>{t(item, lang)}</li>)}
 				</ul>
 				<p class="text-muted-foreground mt-4 mb-0 text-[14.5px]" {...edit("directly")}>{s.directly}</p>
-				<ContactChannels lang={lang} contact={{ ...contactInfo, edit: contactEdit(lang) }} variant="buttons" className="mt-3" />
+				<ContactChannels lang={lang} contact={studio} variant="buttons" className="mt-3" />
 				<p class="mt-4 mb-0">
 					{s.formLink && <a href={`${href("/access", lang)}#message`} class={ghostButton} {...edit("formLink")}>{s.formLink}</a>}
 				</p>

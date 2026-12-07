@@ -1,9 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import { ZoomablePhoto } from "@/components/vl/content/PhotoViewer";
-import type { BookingContact } from "@/components/vl/home/EventNoticeCard";
 import { strings as cardStrings } from "@/components/vl/home/strings";
 import { card, dateBadge, enlargeChip } from "@/components/vl/home/styles";
-import type { Lang, Photo, Venue, VLEvent } from "@/data/types";
+import type { Contact, Lang, Photo, Venue, VLEvent } from "@/data/types";
 import { dayOfMonth, formatYen, parseDay, t, weekday } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { s } from "./strings";
@@ -71,7 +70,7 @@ export function BookLine({
 	className,
 }: {
 	lang: Lang;
-	contact: BookingContact;
+	contact: Contact;
 	label: string;
 	className?: string;
 }) {
@@ -81,8 +80,8 @@ export function BookLine({
 			className={cn("border-border text-muted-foreground mt-auto border-t border-dashed pt-3 text-[14.5px]", className)}
 		>
 			<span>{label}</span> Instagram DM{" "}
-			<a href={contact.instagramUrl} rel="noopener" className={inlineLink}>
-				{contact.instagramHandle}
+			<a href={contact.social.instagramUrl} rel="noopener" className={inlineLink}>
+				{contact.social.instagramHandle}
 			</a>
 			<span aria-hidden="true"> ／ </span>
 			<a {...contact.edit?.phone} href={contact.phoneHref} className={cn(inlineLink, "whitespace-nowrap")}>
@@ -123,7 +122,7 @@ export interface PosterDetailsProps {
 	href: string;
 	/** Named on the card when the event is away from the studio. */
 	venue?: Venue;
-	contact: BookingContact;
+	contact: Contact;
 	children?: ReactNode;
 }
 

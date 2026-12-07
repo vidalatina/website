@@ -26,7 +26,7 @@ for (const lang of ["en", "ja"] as Lang[]) {
 			</div>,
 		);
 		const ig = screen.getByRole("link", { name: lang === "en" ? /Message us on Instagram/ : /Instagramでメッセージ/ }).first();
-		await expect.element(ig).toHaveAttribute("href", contact.dmUrl);
+		await expect.element(ig).toHaveAttribute("href", contact.social.dmUrl);
 		await expect.element(ig).toHaveAttribute("target", "_blank");
 		await expect
 			.element(screen.getByRole("link", { name: lang === "en" ? /Call us/ : /電話する/ }).first())

@@ -114,5 +114,45 @@ export interface Shown {
 	edit?: EditAttrs;
 }
 
-/** The edit attributes of the phone number and the email address, which are plain strings (`contactEdit()` in content/sync.ts). */
+/** The edit attributes of the phone number and the email address, which are plain strings. */
 export type ContactEdit = Partial<Record<"phone" | "email", EditAttrs>>;
+
+/** The studio's accounts, from Settings › Social or the code's. */
+export interface Social {
+	/** With the @, such as "@vidalatinajapan". */
+	instagramHandle: string;
+	instagramUrl: string;
+	/** Opens a direct message to the studio. */
+	dmUrl: string;
+	facebookUrl: string;
+	youtubeUrl: string;
+}
+
+/** How to reach the studio, as the components take it (`getStudio()` in content/studio.ts). */
+export interface Contact {
+	/** As people read it, such as "090-8574-3272". */
+	phone: string;
+	/** Such as "tel:+819085743272". */
+	phoneHref: string;
+	email: string;
+	social: Social;
+	/** In edit mode, the dashboard fields of the phone number and the email address. */
+	edit: ContactEdit;
+}
+
+/** The studio as every page shows it: how to reach it, and the texts of the shared form. */
+export interface Studio extends Contact {
+	mapUrl: string;
+	spacemarketUrl: string;
+	address: Shown;
+	access: Shown;
+	hours: Shown;
+	/** The line under the name in the header. */
+	headerTagline: Shown;
+	/** The line after the studio's name in a search result for the home page. */
+	tagline: string;
+	/** What a search result says of a page without a description of its own. */
+	description: string;
+	/** Home and Events, when no event is announced. */
+	eventsEmpty: Shown;
+}

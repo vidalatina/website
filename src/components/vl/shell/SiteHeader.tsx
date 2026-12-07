@@ -1,5 +1,5 @@
-import type { L10n, Lang } from "@/data/types";
-import { href, t } from "@/lib/format";
+import type { Lang, Shown } from "@/data/types";
+import { href } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { siteMenu, strings } from "./strings";
 
@@ -87,8 +87,8 @@ export function SiteHeader({
 	altHref,
 }: {
 	lang: Lang;
-	/** The line under the name, from the shared form (`copy.shared.header.tagline`, through `shown()`). */
-	tagline: L10n;
+	/** The line under the name, from the shared form. */
+	tagline: Shown;
 	currentPath: string;
 	altHref: string;
 }) {
@@ -100,12 +100,12 @@ export function SiteHeader({
 					<a
 						href={href("/", lang)}
 						// Starts with the words on screen, so someone who speaks to their device can say what they see.
-						aria-label={`VIDA LATINA ${t(tagline, lang)}, ${s.home}`}
+						aria-label={`VIDA LATINA ${tagline.text}, ${s.home}`}
 						className={cn("font-wordmark text-on-wine block py-1 text-[30px] leading-[1.1] no-underline", goldFocus)}
 					>
 						VIDA LATINA
 						<small {...tagline.edit} className="font-sans text-gold-soft mt-[3px] block text-[11.5px] font-bold tracking-[0.3em]">
-							{t(tagline, lang)}
+							{tagline.text}
 						</small>
 					</a>
 					<div className="ms-auto flex flex-wrap items-center justify-end gap-x-3.5 gap-y-2.5 max-[560px]:gap-x-2.5 max-[560px]:gap-y-2">

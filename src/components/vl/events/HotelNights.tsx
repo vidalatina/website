@@ -1,6 +1,5 @@
-import type { BookingContact } from "@/components/vl/home/EventNoticeCard";
 import { card, dateBadge } from "@/components/vl/home/styles";
-import type { L10n, Lang, Photo, PriceTier, Slot, Venue } from "@/data/types";
+import type { Contact, L10n, Lang, Photo, PriceTier, Slot, Venue } from "@/data/types";
 import { formatDay, formatYen, t } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { BookLine, inlineLink, Poster, titleLink } from "./PosterCard";
@@ -35,7 +34,7 @@ export interface HotelNightsProps {
 	items: HotelNightItem[];
 	lang: Lang;
 	/** For the "Enquiries" line at the foot of each card. */
-	contact?: BookingContact;
+	contact?: Contact;
 	className?: string;
 }
 

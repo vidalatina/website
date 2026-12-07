@@ -25,14 +25,6 @@ import { PosterCard } from "./PosterCard";
 import { TicketPanel } from "./TicketPanel";
 import { bySlotTime, timesLine } from "./utils";
 
-const bookingContact = {
-	instagramHandle: "@vidalatinajapan",
-	instagramUrl: "https://www.instagram.com/vidalatinajapan/",
-	phone: "090-8574-3272",
-	phoneHref: "tel:+819085743272",
-	email: "vidalatinajapan@hotmail.com",
-};
-
 const shot = (name: string) => `../../../../.screenshots/events/${name}.png`;
 const langs: Lang[] = ["en", "ja"];
 const widths = [
@@ -205,7 +197,7 @@ describe("HotelNights", () => {
 describe("PosterCard", () => {
 	test("links the title to the event page and shows date, times, prices and how to book", async () => {
 		const screen = await render(
-			<PosterCard event={palatchi} lang="en" href="/en/events/palatchi" photo={flyer} venue={studio} contact={bookingContact} />,
+			<PosterCard event={palatchi} lang="en" href="/en/events/palatchi" photo={flyer} venue={studio} contact={contact} />,
 		);
 		await expect.element(screen.getByRole("link", { name: "Gabriel Palatchi, solo piano" })).toHaveAttribute("href", "/en/events/palatchi");
 		expect(screen.container.querySelector("time[datetime='2026-11-27']")?.textContent).toBe("11/27 (Fri)");
@@ -219,7 +211,7 @@ describe("PosterCard", () => {
 
 	test("an event at a hotel names the venue", async () => {
 		const screen = await render(
-			<PosterCard event={wNight} lang="ja" href="/events/w" venue={venues["w-osaka"]} contact={bookingContact} />,
+			<PosterCard event={wNight} lang="ja" href="/events/w" venue={venues["w-osaka"]} contact={contact} />,
 		);
 		expect(screen.container.textContent).toContain(`会場: ${venues["w-osaka"].name.ja}`);
 	});
@@ -269,10 +261,10 @@ describe("FeaturedEvent", () => {
 					href={`/en/events/${nye}`}
 					banner={getPhoto(featured.bannerId)}
 					venue={siteVenues[featured.event.venue]}
-					contact={bookingContact}
+					contact={contact}
 				/>
 				{rest.map((event) => (
-					<PosterCard key={event.slug} event={event} lang="en" href={`/en/events/${event.slug}`} contact={bookingContact} />
+					<PosterCard key={event.slug} event={event} lang="en" href={`/en/events/${event.slug}`} contact={contact} />
 				))}
 			</div>,
 		);
@@ -296,7 +288,7 @@ describe("FeaturedEvent", () => {
 		const banner = getPhoto(featuredBanners[nye]);
 		await screenshots("featured", (lang) => (
 			<div className="shell py-6">
-				<FeaturedEvent heading="FEATURED EVENT" event={event} lang={lang} href={`/events/${nye}`} banner={banner} venue={siteVenues[event.venue]} contact={bookingContact} />
+				<FeaturedEvent heading="FEATURED EVENT" event={event} lang={lang} href={`/events/${nye}`} banner={banner} venue={siteVenues[event.venue]} contact={contact} />
 			</div>
 		));
 		for (const [width, beside] of [
@@ -307,7 +299,7 @@ describe("FeaturedEvent", () => {
 			await page.viewport(width, 900);
 			const screen = await render(
 				<div className="shell">
-					<FeaturedEvent heading="FEATURED EVENT" event={event} lang="en" href={`/events/${nye}`} banner={banner} venue={siteVenues[event.venue]} contact={bookingContact} />
+					<FeaturedEvent heading="FEATURED EVENT" event={event} lang="en" href={`/events/${nye}`} banner={banner} venue={siteVenues[event.venue]} contact={contact} />
 				</div>,
 			);
 			const img = screen.getByRole("img").element() as HTMLImageElement;

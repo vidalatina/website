@@ -121,9 +121,9 @@ describe("pages", () => {
 
 	test("dashboard lists are read by sync.ts, not through getEmDashCollection()", () => {
 		// sync.ts reads the content tables in plain SQL before every page (about 2 ms, against 27 ms through EmDash).
-		// News posts (rich text, paged) are the one list read through EmDash.
+		// News posts (rich text, paged) and the four contact details (src/content/studio.ts) are read through EmDash.
 		for (const [path, text] of files) {
-			if (path === "/src/lib/news.ts" || path === "/src/live.config.ts") continue;
+			if (path === "/src/lib/news.ts" || path === "/src/live.config.ts" || path === "/src/content/studio.ts") continue;
 			expect(text, `${path}: add the list to src/content/sync.ts instead`).not.toMatch(/getEmDashCollection\(/);
 		}
 	});

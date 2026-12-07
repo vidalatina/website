@@ -1,14 +1,7 @@
 // Test fixtures modelled on real events in docs/content-inventory.md.
 import type { Photo, Venue, VLEvent } from "@/data/types";
 import type { HotelNightItem } from "./HotelNights";
-import type { TicketContact } from "./TicketPanel";
-
-export const contact: TicketContact = {
-	dmUrl: "https://ig.me/m/vidalatinajapan",
-	email: "vidalatinajapan@hotmail.com",
-	phoneHref: "tel:+819085743272",
-	phone: "090-8574-3272",
-};
+export { contact } from "@/test/studio";
 
 export const studio: Venue = {
 	id: "studio",

@@ -1,6 +1,7 @@
 ---
 import { isEditing } from "@/content/editing";
-import { contactEdit, getBranding, getEntryIds, getPendingEntries, getPhotoEntries, getRegularNights, shown } from "@/content/sync";
+import { getBranding, getEntryIds, getPendingEntries, getPhotoEntries, getRegularNights } from "@/content/sync";
+import { getStudio } from "@/content/studio";
 import { ClientRouter } from "astro:transitions";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
@@ -8,7 +9,6 @@ import { BookingBar, BookingBarSpacer } from "@/components/vl/shell/BookingBar";
 import { SiteFooter } from "@/components/vl/shell/SiteFooter";
 import { SiteHeader } from "@/components/vl/shell/SiteHeader";
 import { SkipLink } from "@/components/vl/shell/SkipLink";
-import type { SiteContact } from "@/components/vl/shell/strings";
 import { copy } from "@/data/copy";
 import { flyers, photos } from "@/data/photos";
 import { site } from "@/data/site";
@@ -54,6 +54,7 @@ interface Props {
 const { lang, path, title, description, image, booking, noindex, jsonLd = [], article, missing, languages } = Astro.props;
 const otherLang: Lang = lang === "ja" ? "en" : "ja";
 const origin = originOf(Astro.url);
+const studio = await getStudio(lang);
 
 // A page's title in a search result and the browser's tab is its own text in the page's form, with the words
 // people search for. Emptied, or on a page without one (an event, a post), it is the page's title and the
@@ -68,9 +69,9 @@ const searchTitles: Record<string, keyof typeof viewTexts> = {
 };
 const view = missing ? undefined : searchTitles[path];
 const searchTitle = view ? (viewTexts[view][lang] as { seoTitle?: string }).seoTitle : undefined;
-const fullTitle = (searchTitle && searchTitle.trim()) || (title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline[lang]}`);
+const fullTitle = (searchTitle && searchTitle.trim()) || (title ? `${title} — ${site.name}` : `${site.name} — ${studio.tagline}`);
 // A search result prints about 155 letters: the description is the page's intro up to its last whole sentence.
-const metaDescription = snippet(description ?? site.description[lang], lang);
+const metaDescription = snippet(description ?? studio.description, lang);
 const written = languages ?? { ja: href(path, "ja"), en: href(path, "en") };
 const canonical = `${origin}${written[lang] ?? written[otherLang] ?? href(path, lang)}`;
 // The language button always leads somewhere: a post in one language only is shown on both sites.
@@ -109,21 +110,6 @@ const structured = JSON.stringify(
 		],
 	}),
 ).replace(/</g, "\\u003c");
-
-const contact: SiteContact = shown(lang, {
-	phone: site.phone,
-	phoneHref: site.phoneHref,
-	email: site.email,
-	instagramHandle: site.instagram.handle,
-	instagramUrl: site.instagram.url,
-	facebookUrl: site.facebook.url,
-	youtubeUrl: site.youtube.url,
-	address: site.address,
-	access: site.access,
-	mapUrl: site.mapUrl,
-	hours: site.hours,
-	edit: contactEdit(lang),
-});
 
 // Only pages with their own action (an event to book, the hire form) get the phone bar.
 const bar = booking ?? null;
@@ -239,11 +225,11 @@ const pendingJson = editing ? JSON.stringify(getPendingEntries(lang)).replace(/<
 	<body class="flex min-h-dvh flex-col">
 		<EmDashBodyStart page={pageCtx} />
 		<SkipLink lang={lang} />
-		<SiteHeader lang={lang} tagline={shown(lang, copy.shared.header.tagline)} currentPath={path} altHref={altHref} />
+		<SiteHeader lang={lang} tagline={studio.headerTagline} currentPath={path} altHref={altHref} />
 		<main id="main" tabindex="-1" class="flex-1 outline-none">
 			<slot />
 		</main>
-		<SiteFooter lang={lang} site={contact} />
+		<SiteFooter lang={lang} studio={studio} />
 		{
 			bar && (
 				<>

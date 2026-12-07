@@ -1,5 +1,6 @@
 ---
-import { contactEdit, editOf, getRegularNights, shown } from "@/content/sync";
+import { getStudio } from "@/content/studio";
+import { editOf, getRegularNights, shown } from "@/content/sync";
 import { scheduleRows, startingRegularNights } from "@/data/schedule";
 import { viewTexts } from "@/data/view-texts";
 import { ZoomablePhoto } from "@/components/vl/content/PhotoViewer";
@@ -34,12 +35,12 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const studio = await getStudio(lang);
 const c = copy.lessons;
 const own = viewTexts.lessons[lang];
 const text = { ...own, privateLead: c.private.intro[lang] };
 /** The edit attribute of one of the page's own texts. */
 const edit = (name: keyof typeof own) => editOf(lang, own, name);
-const contact = contactEdit(lang);
 
 // The line above the cards says every price includes a drink, so the tiers need not repeat it.
 const drinkOnly = "Includes one drink";
@@ -73,12 +74,6 @@ const terms: L10n = privateLessonRules;
 
 const introPhoto = getPhoto("lesson-mio-teaching");
 const painting = getPhoto("lesson-floor-painting");
-const accounts = {
-	instagramHandle: site.instagram.handle,
-	instagramUrl: site.instagram.url,
-	facebookUrl: site.facebook.url,
-	youtubeUrl: site.youtube.url,
-};
 const section = "pt-10 pb-2";
 ---
 
@@ -90,7 +85,7 @@ const section = "pt-10 pb-2";
 		titleEdit={editOf(lang, c.title)}
 		leadEdit={editOf(lang, c.intro)}
 		crumbs={[{ label: t(c.title, lang) }]}
-		accounts={accounts}
+		accounts={studio.social}
 	/>
 
 	<!-- Group classes: one card per night, as the mockup's lessons page. -->
@@ -142,8 +137,8 @@ const section = "pt-10 pb-2";
 					<SectionHead lang={lang} id="private-title" title={t(c.private.title, lang)} titleEdit={editOf(lang, c.private.title)} />
 					<p class="mt-0" {...editOf(lang, c.private.intro)}>{text.privateLead}</p>
 					<div class="mt-4 flex flex-wrap gap-3">
-						<a href={site.phoneHref} class={button} {...contact.phone}>{site.phone}</a>
-						<a href={`mailto:${site.email}`} class:list={[ghostButton, "max-w-full [overflow-wrap:anywhere]"]} {...contact.email}>{site.email}</a>
+						<a href={studio.phoneHref} class={button} {...studio.edit.phone}>{studio.phone}</a>
+						<a href={`mailto:${studio.email}`} class:list={[ghostButton, "max-w-full [overflow-wrap:anywhere]"]} {...studio.edit.email}>{studio.email}</a>
 					</div>
 				</div>
 			</div>

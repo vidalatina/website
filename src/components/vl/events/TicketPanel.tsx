@@ -2,22 +2,10 @@ import { useId } from "react";
 import { Price } from "@/components/vl/common";
 import { card, goldButton } from "@/components/vl/home/styles";
 import { inlineLink as link } from "./PosterCard";
-import type { Booking, ContactEdit, L10n, Lang, VLEvent } from "@/data/types";
+import type { Booking, Contact, L10n, Lang, VLEvent } from "@/data/types";
 import { t } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { s } from "./strings";
-
-export interface TicketContact {
-	/** Instagram DM thread, such as https://ig.me/m/vidalatinajapan. */
-	dmUrl: string;
-	email: string;
-	/** tel: link, such as "tel:+819085743272". */
-	phoneHref: string;
-	/** The number as people read it, such as "090-8574-3272". */
-	phone: string;
-	/** In edit mode, the dashboard fields of the phone number and the email address (`contactEdit()`). */
-	edit?: ContactEdit;
-}
 
 /** The panel's texts, from the Events page's form (`copy.events.event`, through `shown()`). */
 export interface TicketTexts {
@@ -32,7 +20,7 @@ export interface TicketPanelProps {
 	event: VLEvent;
 	lang: Lang;
 	texts: TicketTexts;
-	contact: TicketContact;
+	contact: Contact;
 	className?: string;
 }
 
@@ -101,7 +89,7 @@ export function TicketPanel({ event, lang, texts, contact, className }: TicketPa
 				<p className="text-muted-foreground m-0 text-[14.5px]">
 					<span {...texts.questions.edit}>{t(texts.questions, lang)}</span>
 					{lang === "ja" ? "" : " "}
-					<a href={contact.dmUrl} className={link}>
+					<a href={contact.social.dmUrl} className={link}>
 						Instagram
 					</a>
 					{lang === "ja" ? "、" : ", "}
@@ -115,7 +103,7 @@ export function TicketPanel({ event, lang, texts, contact, className }: TicketPa
 				</p>
 			) : (
 				<div className="flex flex-col gap-3">
-					<a href={contact.dmUrl} className={action}>
+					<a href={contact.social.dmUrl} className={action}>
 						{str.reserveDm}
 					</a>
 					<p {...texts.payAtDoor.edit} className="m-0 text-[14.5px] font-bold">

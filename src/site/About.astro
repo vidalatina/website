@@ -1,4 +1,5 @@
 ---
+import { getStudio } from "@/content/studio";
 import { isEditing } from "@/content/editing";
 import { editOf } from "@/content/sync";
 import { viewTexts } from "@/data/view-texts";
@@ -20,6 +21,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const studio = await getStudio(lang);
 const c = copy.about;
 // The story and the profile are one text each. Visitors get it as paragraphs. An editor in edit mode gets it
 // as one element of plain text, which is the only shape EmDash lets someone type over on the page; there a
@@ -29,12 +31,6 @@ const editing = isEditing(Astro);
 const text = viewTexts.about[lang];
 /** The edit attribute of one of the page's own texts. */
 const edit = (name: keyof typeof text) => editOf(lang, text, name);
-const social = {
-	instagramHandle: site.instagram.handle,
-	instagramUrl: site.instagram.url,
-	facebookUrl: site.facebook.url,
-	youtubeUrl: site.youtube.url,
-};
 
 const introPhoto = getPhoto(photoRoles.about[0]);
 const painting = getPhoto(photoRoles.heroPainting);
@@ -52,7 +48,7 @@ const h3 = "font-display m-0 mb-1.5 text-xl leading-[1.45]";
 		titleEdit={editOf(lang, c.title)}
 		leadEdit={edit("lead")}
 		crumbs={[{ label: t(c.title, lang) }]}
-		accounts={social}
+		accounts={studio.social}
 	/>
 
 	<section aria-labelledby="story-title" id="story" class={section}>

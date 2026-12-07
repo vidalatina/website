@@ -1,20 +1,4 @@
-import type { ContactEdit, L10n, Lang } from "@/data/types";
-
-export interface SiteContact {
-	phone: string;
-	phoneHref: string;
-	email: string;
-	instagramHandle: string;
-	instagramUrl: string;
-	facebookUrl: string;
-	youtubeUrl: string;
-	address: L10n;
-	access: L10n;
-	mapUrl: string;
-	hours: L10n;
-	/** In edit mode, the dashboard fields of the phone number and the email address (`contactEdit()`). */
-	edit?: ContactEdit;
-}
+import type { L10n, Lang } from "@/data/types";
 
 export interface NavItem {
 	path: string;

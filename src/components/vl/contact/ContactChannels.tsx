@@ -2,16 +2,13 @@ import { MailIcon, PhoneIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { button, ghostButton, goldButton } from "@/components/vl/home/styles";
 import { iconLink, InstagramIcon } from "@/components/vl/shell/SocialIcons";
-import type { EditAttrs, Lang, Shown } from "@/data/types";
+import type { Contact, EditAttrs, Lang, Shown } from "@/data/types";
 import { cn } from "@/lib/utils";
 import { strings } from "./strings";
-import type { ContactInfo } from "./types";
-
-export type { ContactInfo } from "./types";
 
 export interface ContactChannelsProps {
 	lang: Lang;
-	contact: ContactInfo;
+	contact: Contact;
 	/** A single row of three round icon links, for the ends of pages. */
 	compact?: boolean;
 	/** "list": the mockup's contact rows with a note under each. "buttons": its row of three buttons. */
@@ -38,7 +35,7 @@ export function ContactChannels({ lang, contact, compact = false, variant = "lis
 			<ul className={cn("flex flex-wrap gap-3", className)}>
 				<li>
 					<a
-						href={contact.dmUrl}
+						href={contact.social.dmUrl}
 						target="_blank"
 						rel="noopener noreferrer"
 						aria-label={`${s.instagram}${newTab}`}
@@ -71,8 +68,8 @@ export function ContactChannels({ lang, contact, compact = false, variant = "lis
 		return (
 			<ul className={cn("m-0 flex list-none flex-wrap gap-3 p-0", className)}>
 				<li>
-					<a href={contact.dmUrl} target="_blank" rel="noopener noreferrer" className={button}>
-						Instagram DM @{contact.instagramHandle}
+					<a href={contact.social.dmUrl} target="_blank" rel="noopener noreferrer" className={button}>
+						Instagram DM {contact.social.instagramHandle}
 						<span className="sr-only">{newTab}</span>
 					</a>
 				</li>
@@ -94,11 +91,11 @@ export function ContactChannels({ lang, contact, compact = false, variant = "lis
 	return (
 		<ul className={cn("m-0 list-none p-0", className)}>
 			<Channel
-				href={contact.dmUrl}
+				href={contact.social.dmUrl}
 				external
 				icon={<InstagramIcon />}
 				title={s.instagram}
-				value={`@${contact.instagramHandle}`}
+				value={contact.social.instagramHandle}
 				note={notes?.instagramNote}
 				srSuffix={newTab}
 			/>

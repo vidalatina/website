@@ -1,4 +1,5 @@
 ---
+import { getStudio } from "@/content/studio";
 import { sizedPhotoAttrs } from "@/lib/photo-sizes";
 import { viewTexts } from "@/data/view-texts";
 import { PhotoGallery } from "@/components/vl/content/PhotoGallery";
@@ -16,7 +17,7 @@ import { copy } from "@/data/copy";
 import { upcomingEvents } from "@/data/events";
 import { getPhoto, photoRoles } from "@/data/photos";
 import { hireRates, hireSpecs } from "@/data/prices";
-import { contactEdit, editOf, getCalendarChanges, getMonthCalendars, getRegularNights, shown } from "@/content/sync";
+import { editOf, getCalendarChanges, getMonthCalendars, getRegularNights, shown } from "@/content/sync";
 import { createSchedule } from "@/data/schedule";
 import { site, venues } from "@/data/site";
 import type { DanceStyle, Lang, Night, Photo, PriceTier, VLEvent } from "@/data/types";
@@ -33,6 +34,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const studio = await getStudio(lang);
 const h = (path: string) => href(path, lang);
 const today = todayInOsaka();
 // Only shortens a page that is being kept: one opted out earlier in the request stays out.
@@ -64,7 +66,6 @@ const calendars = getMonthCalendars(today.slice(0, 7));
 const str = viewTexts.home[lang];
 /** The edit attribute of one of the page's own texts. */
 const edit = (name: keyof typeof str) => editOf(lang, str, name);
-const contactEdits = contactEdit(lang);
 const shell = shellStrings[lang];
 const evStr = eventStrings(lang);
 const evText = viewTexts.events[lang];
@@ -107,14 +108,6 @@ const hotels = [
 const hotelSlugs = new Set(hotels.flatMap((hotel) => (hotel.next ? [hotel.next.slug] : [])));
 const comingUp = upcoming.filter((event) => !hotelSlugs.has(event.slug)).slice(0, 3);
 
-const contact = {
-	instagramHandle: site.instagram.handle,
-	instagramUrl: site.instagram.url,
-	phone: site.phone,
-	phoneHref: site.phoneHref,
-	email: site.email,
-	edit: contactEdits,
-};
 
 // The newest posts, once the studio has written any.
 const news = await loadNews(lang, 3);
@@ -124,7 +117,7 @@ const newsText = viewTexts.news[lang];
 const walkIn = !featured || featured.booking === "walk-in";
 const eventAction = featured?.eventSlug ? { label: str.eventDetails, href: toEvent(featured.eventSlug), edit: edit("eventDetails") } : undefined;
 const accessAction = { label: str.howToGet, href: h("/access"), edit: edit("howToGet") };
-const primaryAction = walkIn ? accessAction : { label: str.messageUs, href: site.instagram.dmUrl, edit: edit("messageUs") };
+const primaryAction = walkIn ? accessAction : { label: str.messageUs, href: studio.social.dmUrl, edit: edit("messageUs") };
 const secondaryAction = eventAction ?? (walkIn ? undefined : accessAction);
 
 const steps = copy.home.firstNight.steps.map((step) => ({
@@ -192,9 +185,9 @@ const inlineLink =
 				<p class="font-display mt-2.5 mb-0.5 text-[clamp(19px,4.4vw,28px)] tracking-[0.06em]" {...edit("heroLine")}>{str.heroLine}</p>
 				<p
 					class="mt-4 rounded-full border border-[rgba(232,207,154,0.65)] bg-[rgba(67,11,22,0.45)] px-3.5 lift-[5px] text-[13.5px] font-bold"
-					{...editOf(lang, site.access)}
+					{...studio.access.edit}
 				>
-					{site.access[lang]}
+					{studio.access.text}
 				</p>
 			</div>
 		</div>
@@ -218,12 +211,7 @@ const inlineLink =
 	<div class="shell pt-3.5">
 		<SocialLinks
 			lang={lang}
-			accounts={{
-				instagramHandle: site.instagram.handle,
-				instagramUrl: site.instagram.url,
-				facebookUrl: site.facebook.url,
-				youtubeUrl: site.youtube.url,
-			}}
+			accounts={studio.social}
 		/>
 	</div>
 
@@ -275,11 +263,11 @@ const inlineLink =
 				comingUp.length ? (
 					<div class={grid3}>
 						{comingUp.map((event) => (
-							<EventNoticeCard event={shown(lang, event)} lang={lang} href={toEvent(event.slug)} contact={contact} />
+							<EventNoticeCard event={shown(lang, event)} lang={lang} href={toEvent(event.slug)} contact={studio} />
 						))}
 					</div>
 				) : (
-					<p class={card} {...editOf(lang, copy.shared.events.empty)}>{t(copy.shared.events.empty, lang)}</p>
+					<p class={card} {...studio.eventsEmpty.edit}>{studio.eventsEmpty.text}</p>
 				)
 			}
 			<div class="mt-4 flex flex-wrap gap-3">
@@ -494,13 +482,13 @@ const inlineLink =
 				<div class={card}>
 					<h3 class="font-display m-0 mb-1.5 text-xl leading-[1.45]" {...edit("visitTitle")}>{str.visitTitle}</h3>
 					<p class="mt-2.5 mb-1.5"><b class="font-wordmark tracking-[0.12em]">VIDA LATINA</b></p>
-					<p class="my-1.5" {...editOf(lang, site.address)}>{site.address[lang]}</p>
-					<p class="my-1.5" {...editOf(lang, site.access)}>{site.access[lang]}</p>
+					<p class="my-1.5" {...studio.address.edit}>{studio.address.text}</p>
+					<p class="my-1.5" {...studio.access.edit}>{studio.access.text}</p>
 					<h4 class="mt-4 mb-1 text-base font-bold" {...edit("hoursTitle")}>{str.hoursTitle}</h4>
-					<p class="my-1.5" {...editOf(lang, site.hours)}>{site.hours[lang]}</p>
+					<p class="my-1.5" {...studio.hours.edit}>{studio.hours.text}</p>
 					<p class="text-muted-foreground my-1.5 text-[14.5px]" {...edit("studioBody")}>{str.studioBody}</p>
 					<a
-						href={site.mapUrl}
+						href={studio.mapUrl}
 						rel="noopener"
 						class="border-gold bg-muted text-foreground hover:bg-background mt-[18px] flex flex-col items-center gap-[5px] rounded-[10px] border-[1.5px] px-[18px] pt-[26px] pb-6 text-center leading-[1.55] no-underline outline-none focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
 					>
@@ -514,7 +502,7 @@ const inlineLink =
 							>
 						</span>
 						<span class="font-wordmark text-wine dark:text-gold-soft text-[21px] font-bold tracking-[0.12em]">VIDA LATINA</span>
-						<span class="text-[15px] font-bold" {...editOf(lang, site.address)}>{site.address[lang]}</span>
+						<span class="text-[15px] font-bold" {...studio.address.edit}>{studio.address.text}</span>
 						<span class="bg-wine text-on-wine mt-3 inline-block rounded-full px-[22px] lift-[11px] text-[15px] leading-[1.35] font-black">
 							{shell.map}
 						</span>
@@ -523,23 +511,18 @@ const inlineLink =
 				<div class={card}>
 					<h3 class="font-display m-0 mb-1.5 text-xl leading-[1.45]" {...edit("contactCardTitle")}>{str.contactCardTitle}</h3>
 					<p class="mt-2.5 mb-1.5">
-						<span>{evStr.phone}</span>: <a href={site.phoneHref} class={inlineLink} {...contactEdits.phone}>{site.phone}</a>
+						<span>{evStr.phone}</span>: <a href={studio.phoneHref} class={inlineLink} {...studio.edit.phone}>{studio.phone}</a>
 					</p>
 					<p class="my-1.5">
-						<span>{evStr.email}</span>: <a href={`mailto:${site.email}`} class:list={[inlineLink, "break-all"]} {...contactEdits.email}>{site.email}</a>
+						<span>{evStr.email}</span>: <a href={`mailto:${studio.email}`} class:list={[inlineLink, "break-all"]} {...studio.edit.email}>{studio.email}</a>
 					</p>
 					<p class="my-1.5">
-						{str.messageUs && <a href={site.instagram.dmUrl} rel="noopener" class={inlineLink} {...edit("messageUs")}>{str.messageUs}</a>}
+						{str.messageUs && <a href={studio.social.dmUrl} rel="noopener" class={inlineLink} {...edit("messageUs")}>{str.messageUs}</a>}
 					</p>
 					<SocialLinks
 						lang={lang}
 						className="mt-4"
-						accounts={{
-							instagramHandle: site.instagram.handle,
-							instagramUrl: site.instagram.url,
-							facebookUrl: site.facebook.url,
-							youtubeUrl: site.youtube.url,
-						}}
+						accounts={studio.social}
 					/>
 					<div class="mt-5 flex flex-wrap gap-3">
 						{str.howToGet && <a href={h("/access")} class={button} {...edit("howToGet")}>{str.howToGet}</a>}

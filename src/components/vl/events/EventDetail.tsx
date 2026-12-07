@@ -1,11 +1,11 @@
 import { StyleTag } from "@/components/vl/common";
 import { card, ghostButton, tag } from "@/components/vl/home/styles";
-import type { L10n, Lang, Photo, Venue, VLEvent } from "@/data/types";
+import type { Contact, L10n, Lang, Photo, Venue, VLEvent } from "@/data/types";
 import { t } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { DateBadge, Poster } from "./PosterCard";
 import { s } from "./strings";
-import { type TicketContact, TicketPanel, type TicketTexts } from "./TicketPanel";
+import { TicketPanel, type TicketTexts } from "./TicketPanel";
 import { bySlotTime, paragraphs, timesLine } from "./utils";
 
 /** The page's headings and notes, from the Events page's form (`copy.events.event`, through `shown()`). */
@@ -25,7 +25,7 @@ export interface EventDetailProps {
 	photo?: Photo;
 	backHref: string;
 	/** Passed to the ticket panel for the reserve-by-message actions. */
-	contact: TicketContact;
+	contact: Contact;
 	className?: string;
 }
 

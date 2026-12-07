@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { BookingBar, BookingBarSpacer } from "./BookingBar";
-import { contactFixture } from "./fixtures";
+import { studioIn } from "@/test/studio";
 import { SiteFooter } from "./SiteFooter";
 import { SkipLink } from "./SkipLink";
 
@@ -18,18 +18,18 @@ afterEach(async () => {
 
 test("footer lists contact channels and page links in English", async () => {
 	await page.viewport(1440, 900);
-	const screen = await render(<SiteFooter lang="en" site={contactFixture} />);
+	const screen = await render(<SiteFooter lang="en" studio={studioIn("en")} />);
 
 	await expect.element(screen.getByRole("link", { name: "090-8574-3272" })).toHaveAttribute("href", "tel:+819085743272");
 	await expect
 		.element(screen.getByRole("link", { name: "vidalatinajapan@hotmail.com" }))
 		.toHaveAttribute("href", "mailto:vidalatinajapan@hotmail.com");
-	await expect.element(screen.getByRole("link", { name: "@vidalatinajapan" })).toHaveAttribute("href", contactFixture.instagramUrl);
-	await expect.element(screen.getByRole("link", { name: "Vida Latina on Facebook" })).toHaveAttribute("href", contactFixture.facebookUrl);
-	await expect.element(screen.getByRole("link", { name: "YouTube Vida Latina Live" })).toHaveAttribute("href", contactFixture.youtubeUrl);
-	await expect.element(screen.getByText(contactFixture.address.en)).toBeVisible();
-	await expect.element(screen.getByRole("link", { name: "Open the map" })).toHaveAttribute("href", contactFixture.mapUrl);
-	await expect.element(screen.getByText(contactFixture.hours.en)).toBeVisible();
+	await expect.element(screen.getByRole("link", { name: "@vidalatinajapan" })).toHaveAttribute("href", studioIn("en").social.instagramUrl);
+	await expect.element(screen.getByRole("link", { name: "Vida Latina on Facebook" })).toHaveAttribute("href", studioIn("en").social.facebookUrl);
+	await expect.element(screen.getByRole("link", { name: "YouTube Vida Latina Live" })).toHaveAttribute("href", studioIn("en").social.youtubeUrl);
+	await expect.element(screen.getByText(studioIn("en").address.text)).toBeVisible();
+	await expect.element(screen.getByRole("link", { name: "Open the map" })).toHaveAttribute("href", studioIn("en").mapUrl);
+	await expect.element(screen.getByText(studioIn("en").hours.text)).toBeVisible();
 
 	const nav = screen.getByRole("navigation", { name: "Footer" });
 	await expect.element(nav.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/en");
@@ -43,12 +43,12 @@ test("footer lists contact channels and page links in English", async () => {
 
 test("footer in Japanese on a phone", async () => {
 	await page.viewport(390, 1400);
-	const screen = await render(<SiteFooter lang="ja" site={contactFixture} />);
+	const screen = await render(<SiteFooter lang="ja" studio={studioIn("ja")} />);
 	const nav = screen.getByRole("navigation", { name: "フッターメニュー" });
 	await expect.element(nav.getByRole("link", { name: "ホーム" })).toHaveAttribute("href", "/");
 	await expect.element(nav.getByRole("link", { name: "レッスンと料金" })).toHaveAttribute("href", "/lessons");
 	await expect.element(nav.getByRole("link", { name: "アクセス・お問い合わせ" })).toHaveAttribute("href", "/access");
-	await expect.element(screen.getByText(contactFixture.address.ja)).toBeVisible();
+	await expect.element(screen.getByText(studioIn("ja").address.text)).toBeVisible();
 	expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(390);
 	await page.screenshot({ path: `${shots}/footer-ja-phone.png`, element: screen.container.firstElementChild as HTMLElement });
 });

@@ -1,4 +1,5 @@
 ---
+import { getStudio } from "@/content/studio";
 import { viewTexts } from "@/data/view-texts";
 import { HotelNights, type HotelNightItem } from "@/components/vl/events/HotelNights";
 import { PageHead } from "@/components/vl/events/PageHead";
@@ -9,7 +10,7 @@ import { card } from "@/components/vl/home/styles";
 import { copy } from "@/data/copy";
 import { splitFeatured, upcomingEvents } from "@/data/events";
 import { getPhoto } from "@/data/photos";
-import { contactEdit, editOf, getCalendarChanges, getRegularNights, shown } from "@/content/sync";
+import { editOf, getCalendarChanges, getRegularNights, shown } from "@/content/sync";
 import { createSchedule } from "@/data/schedule";
 import { site, venues } from "@/data/site";
 import type { EditAttrs, L10n, Lang, VenueId } from "@/data/types";
@@ -23,6 +24,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const studio = await getStudio(lang);
 const today = todayInOsaka();
 // Only shortens a page that is being kept: one opted out earlier in the request stays out.
 if (Astro.cache?.enabled && Astro.cache.options.maxAge !== undefined) Astro.cache.set(keepUntilMidnight());
@@ -96,20 +98,6 @@ const { featured, rest: special } = splitFeatured(list.filter((event) => !hotelS
 
 const str = viewTexts.events[lang];
 const title = t(copy.events.title, lang);
-const contact = {
-	instagramHandle: site.instagram.handle,
-	instagramUrl: site.instagram.url,
-	phone: site.phone,
-	phoneHref: site.phoneHref,
-	email: site.email,
-	edit: contactEdit(lang),
-};
-const accounts = {
-	instagramHandle: site.instagram.handle,
-	instagramUrl: site.instagram.url,
-	facebookUrl: site.facebook.url,
-	youtubeUrl: site.youtube.url,
-};
 const section = "pt-10 pb-2";
 ---
 
@@ -121,7 +109,7 @@ const section = "pt-10 pb-2";
 		titleEdit={editOf(lang, copy.events.title)}
 		leadEdit={editOf(lang, copy.events.intro)}
 		crumbs={[{ label: title }]}
-		accounts={accounts}
+		accounts={studio.social}
 	/>
 
 	<section aria-labelledby="special-title" class={section}>
@@ -139,7 +127,7 @@ const section = "pt-10 pb-2";
 							href={toEvent(featured.event.slug)}
 							banner={getPhoto(featured.bannerId)}
 							venue={venues[featured.event.venue]}
-							contact={contact}
+							contact={studio}
 						/>
 					</div>
 				) : null
@@ -156,14 +144,14 @@ const section = "pt-10 pb-2";
 									href={toEvent(event.slug)}
 									photo={photoFor(event)}
 									venue={venues[event.venue]}
-									contact={contact}
+									contact={studio}
 									className="w-full"
 								/>
 							</li>
 						))}
 					</ul>
 				) : featured ? null : (
-					<p class={card} {...editOf(lang, copy.shared.events.empty)}>{t(copy.shared.events.empty, lang)}</p>
+					<p class={card} {...studio.eventsEmpty.edit}>{studio.eventsEmpty.text}</p>
 				)
 			}
 		</div>
@@ -182,7 +170,7 @@ const section = "pt-10 pb-2";
 					<p class="-mt-1.5 mb-[18px] max-w-[720px]" {...editOf(lang, copy.events.hotelNights.intro)}>
 						{t(copy.events.hotelNights.intro, lang)}
 					</p>
-					<HotelNights client:visible items={hotelItems} lang={lang} contact={contact} />
+					<HotelNights client:visible items={hotelItems} lang={lang} contact={studio} />
 				</div>
 			</section>
 		) : null

@@ -14,6 +14,7 @@ import { copy } from "@/data/copy";
 import { flyers, photos, sizeOf } from "@/data/photos";
 import * as prices from "@/data/prices";
 import { site, venues } from "@/data/site";
+import { emailOf, phoneOf, socialOf, webAddress } from "@/lib/contact";
 import type { L10n, Lang, Photo } from "@/data/types";
 import { viewTexts } from "@/data/view-texts";
 import { formCollection, pageForms } from "@/site/routes";
@@ -541,8 +542,6 @@ function build(): Registry {
 	return { texts, lists, forms, prices: priceLeaves, details, photos: photoLeaves };
 }
 
-const instagramName = (value: string) => /^@?([A-Za-z0-9._]{1,30})$/.exec(value.trim())?.[1];
-const webAddress = (value: string) => (/^https:\/\/\S+$/.test(value.trim()) ? value.trim() : undefined);
 
 function buildDetails(): DetailLeaf[] {
 	return [
@@ -553,10 +552,9 @@ function buildDetails(): DetailLeaf[] {
 			label: { ja: "電話番号", en: "Phone number" },
 			initial: site.phone,
 			set: (value) => {
-				const digits = value.replace(/\D/g, "");
-				if (!/^0\d{9,10}$/.test(digits)) return false;
-				site.phone = value.trim();
-				site.phoneHref = `tel:+81${digits.slice(1)}`;
+				const found = phoneOf(value);
+				if (!found) return false;
+				Object.assign(site, found);
 				return true;
 			},
 			at: { holder: site, name: "phone" },
@@ -568,8 +566,8 @@ function buildDetails(): DetailLeaf[] {
 			label: { ja: "メールアドレス", en: "Email address" },
 			initial: site.email,
 			set: (value) => {
-				const email = value.trim();
-				if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return false;
+				const email = emailOf(value);
+				if (!email) return false;
 				site.email = email;
 				return true;
 			},
@@ -605,29 +603,14 @@ function buildDetails(): DetailLeaf[] {
 	];
 }
 
-const startingSocial = { instagram: { ...site.instagram }, facebook: site.facebook.url, youtube: site.youtube.url };
-
-/** A full link, or the account name turned into one. */
-const socialLink = (value: string | undefined, base: string) => {
-	const given = value?.trim();
-	if (!given) return undefined;
-	if (webAddress(given)) return webAddress(given);
-	return /^@?[A-Za-z0-9._-]{1,60}$/.test(given) ? `${base}${given}` : undefined;
-};
-
-/**
- * The social accounts, from Settings › Social in the dashboard. Instagram may be given as a link or as
- * an account name; the profile link and the direct-message link both follow it. An account that is not
- * set, or cannot be read, keeps the one in the code.
- */
+/** The social accounts from Settings › Social, written into `site` (structured data reads them there). */
 export function applySocial(social: { instagram?: string; facebook?: string; youtube?: string } = {}) {
-	const given = social.instagram?.trim() ?? "";
-	const name = instagramName(given) ?? /^https:\/\/(?:www\.)?instagram\.com\/([A-Za-z0-9._]{1,30})\/?(?:\?.*)?$/.exec(given)?.[1];
-	site.instagram.handle = name ? `@${name}` : startingSocial.instagram.handle;
-	site.instagram.url = name ? `https://www.instagram.com/${name}/` : startingSocial.instagram.url;
-	site.instagram.dmUrl = name ? `https://ig.me/m/${name}` : startingSocial.instagram.dmUrl;
-	site.facebook.url = socialLink(social.facebook, "https://www.facebook.com/") ?? startingSocial.facebook;
-	site.youtube.url = socialLink(social.youtube, "https://www.youtube.com/") ?? startingSocial.youtube;
+	const found = socialOf(social);
+	site.instagram.handle = found.instagramHandle;
+	site.instagram.url = found.instagramUrl;
+	site.instagram.dmUrl = found.dmUrl;
+	site.facebook.url = found.facebookUrl;
+	site.youtube.url = found.youtubeUrl;
 }
 
 export const registry: Registry = build();
