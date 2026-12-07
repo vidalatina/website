@@ -11,6 +11,7 @@ import { BookingBar, BookingBarSpacer } from "@/components/vl/shell/BookingBar";
 import { SiteFooter } from "@/components/vl/shell/SiteFooter";
 import { SiteHeader } from "@/components/vl/shell/SiteHeader";
 import { SkipLink } from "@/components/vl/shell/SkipLink";
+import { tiers } from "@/data/prices";
 import { site } from "@/data/site";
 import type { EditAttrs, Lang } from "@/data/types";
 import { href, snippet } from "@/lib/format";
@@ -102,6 +103,7 @@ const structured = JSON.stringify(
 		image: ogImage,
 		trail,
 		regular: lists.regular,
+		prices: lists.priced(tiers),
 		studio,
 		nodes: [
 			...(article && !missing

@@ -4,6 +4,7 @@
  */
 import { generateBaseSeoContributions } from "emdash/page";
 import { describe, expect, test } from "vitest";
+import { tiers } from "@/data/prices";
 import { type RegularNight, startingRegularNights } from "@/data/schedule";
 import type { Slot, VLEvent } from "@/data/types";
 import seed from "../../seed/seed.json";
@@ -75,13 +76,13 @@ describe("opening hours", () => {
 	});
 
 	test("the price range runs from the cheapest way into a studio night to the dearest", () => {
-		expect(priceRange([night(2, [], { prices: "barTime" }), night(3, [], { prices: "twoClasses" })])).toBe("¥1500-¥3500");
-		expect(priceRange([night(2, [])])).toBeUndefined();
+		expect(priceRange([night(2, [], { prices: "barTime" }), night(3, [], { prices: "twoClasses" })], tiers)).toBe("¥1500-¥3500");
+		expect(priceRange([night(2, [])], tiers)).toBeUndefined();
 	});
 });
 
 describe("the page's graph", () => {
-	const page = { lang: "en" as const, origin: siteOrigin, url: `${siteOrigin}/en/events/night`, name: "Night" };
+	const page = { lang: "en" as const, origin: siteOrigin, url: `${siteOrigin}/en/events/night`, name: "Night", prices: tiers };
 	const trail = [
 		{ name: "Vida Latina", path: "/" },
 		{ name: "Night", path: "/events/night" },
