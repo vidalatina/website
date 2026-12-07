@@ -295,10 +295,10 @@ const inlineLink =
 							<li class:list={[card, "flex flex-col gap-2"]}>
 								<h3 class="font-display m-0 text-xl leading-[1.45]" lang={post.lang}>
 									<a href={h(`/news/${post.slug}`)} class="hover:text-highlight underline-offset-4 outline-none hover:underline focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring">
-										{post.title}
+										<span {...post.edit?.title}>{post.title}</span>
 									</a>
 								</h3>
-								{post.summary ? <p class="m-0" lang={post.lang}>{post.summary}</p> : null}
+								{post.summary ? <p class="m-0" lang={post.lang} {...post.edit?.summary}>{post.summary}</p> : null}
 							</li>
 						))}
 					</ul>
