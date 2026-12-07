@@ -29,6 +29,8 @@
  * melkir (GitHub melkir), 2026-12-06): `?a=1&&b=2&utm_source=x` strips to `?a=1&&b=2`, a direct visit's key. L2 identity (cache-key.ts:32 "The same
  * `url` when it had none"). L3 split: tracking is exactly the pairs whose decoded name starts with `utm_` or is
  * listed (case-sensitive, cache-key.test.ts:20), in order with decoded values; the stripped URL holds the others.
+ * `photo` is listed though it is no campaign's (decision by melkir (GitHub melkir), 2026-12-08: the open photo of a
+ * gallery is kept in the address, `?photo=<id>`, which only the browser reads, so it stays out of the store key).
  * L4 round trip: on a same-site Location (a path that starts with `/` but not `//` or `/\`, or a `scheme://` address
  * at `origin`) the result, parsed against `origin`, has the Location's params followed by the list, and the same
  * origin, pathname and hash; a path stays a path. L5: any other Location, and any Location with an empty list, comes
@@ -64,8 +66,9 @@ const DECISION = "Decision by melkir (GitHub melkir), 2026-12-05";
 // ---------------------------------------------------------------------------------------------------------------
 // The model. It reads the inputs only: the query of the URL handed in (as the platform parsed it) and the Location.
 
-/** The named tracking parameters, as cache-key.test.ts:20 lists them; every `utm_` name tracks too (:16). */
-const LISTED = ["fbclid", "igshid", "gclid", "gbraid", "wbraid", "srsltid", "dclid", "mc_cid", "mc_eid", "msclkid", "ttclid", "twclid", "yclid", "li_fat_id", "_gl", "gad_source", "gad_campaignid"];
+/** The named tracking parameters, as cache-key.test.ts:20 lists them; every `utm_` name tracks too (:16). `photo`, the
+ * open photo of a gallery, by decision of melkir (GitHub melkir), 2026-12-08. */
+const LISTED = ["photo", "fbclid", "igshid", "gclid", "gbraid", "wbraid", "srsltid", "dclid", "mc_cid", "mc_eid", "msclkid", "ttclid", "twclid", "yclid", "li_fat_id", "_gl", "gad_source", "gad_campaignid"];
 
 /** cache-key.ts:1-6 and the test's near-misses (:38): a name tracks when it begins `utm_` or is listed, case counted. */
 function tracks(name: string) {
@@ -157,7 +160,7 @@ const UTM_HEADS = ["utm_", "utm_source", "utm_campaign", "utm%5F", "utm%5f", "%7
 const ENCODED_LISTED = ["%66bclid", "gcl%69d", "_g%6C"];
 // Heads no unit can complete into a tracking name; the lookalikes take no units after them.
 const SAFE_HEADS = ["a", "x", "q", "page", "_edit", "UTM_", "Utm_", "%55tm_", "Fbclid", "GCLID", "?", "%3F", "utm-", " utm_", "+utm_"];
-const LOOKALIKES = ["utm", "fbclid_x", "gclid2", "xutm_source", "fbclid%00", "li_fat", "mc_", "_g", "igsh", "mibextid", "_ga", "si", "UTM_source"];
+const LOOKALIKES = ["utm", "fbclid_x", "gclid2", "xutm_source", "fbclid%00", "li_fat", "mc_", "_g", "igsh", "mibextid", "_ga", "si", "UTM_source", "photos", "Photo", "photo_id"];
 
 const units = (max: number) => fc.array(fc.constantFrom(...UNITS), { maxLength: max });
 const none = fc.array(fc.constantFrom(...UNITS), { maxLength: 0 });
@@ -209,7 +212,7 @@ function visitStates(href: string) {
 	if (trackedAt.some((i) => pieces.slice(0, i).some((p) => p.pair && !p.tracking) && pieces.slice(i + 1).some((p) => p.pair && !p.tracking))) states.add("tracking between kept");
 	if (pieces.some((p) => p.tracking && p.raw.split("=")[0]?.includes("%"))) states.add("encoded tracking name");
 	if (LISTED.every((name) => pieces.some((p) => p.pair?.[0] === name))) states.add("every listed name");
-	if (kept.some((p) => p.pair && /^(utm|UTM_|igsh|_ga|si|fbclid_x|gclid2)/.test(p.pair[0]))) states.add("lookalike name");
+	if (kept.some((p) => p.pair && /^(utm|UTM_|igsh|_ga|si|fbclid_x|gclid2|photos|Photo|photo_)/.test(p.pair[0]))) states.add("lookalike name");
 	return [...states];
 }
 
@@ -366,7 +369,7 @@ oracleProperty({
 	law: {
 		statement:
 			"For every URL, the tracking list is exactly the pairs whose decoded name starts with utm_ or is listed (case-sensitive), in their order, with decoded values; the stripped URL's params are the other pairs, decoded, in their order.",
-		authority: "cache-key.ts:1-6 and :32; cache-key.test.ts:7-34 (the list at :20, near-misses at :36-41).",
+		authority: "cache-key.ts:1-6 and :32; cache-key.test.ts:7-34 (the list at :20, near-misses at :36-41). Decision by melkir (GitHub melkir), 2026-12-08: photo, the open photo of a gallery, is listed.",
 		limits: "The names igsh, mibextid, _ga and si are not tracking parameters; whether they should be is not decided.",
 	},
 	owns: ["src/lib/cache-key.ts#withoutTrackingParams", "src/lib/cache-key.ts#isTrackingParam"],

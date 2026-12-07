@@ -15,7 +15,7 @@ describe("withoutTrackingParams", () => {
 
 	it("drops every utm_ parameter and each named one", () => {
 		const names = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id", "utm_whatever"];
-		const named = ["fbclid", "igshid", "gclid", "gbraid", "wbraid", "srsltid", "dclid", "mc_cid", "mc_eid", "msclkid", "ttclid", "twclid", "yclid", "li_fat_id", "_gl", "gad_source", "gad_campaignid"];
+		const named = ["fbclid", "igshid", "gclid", "gbraid", "wbraid", "srsltid", "dclid", "mc_cid", "mc_eid", "msclkid", "ttclid", "twclid", "yclid", "li_fat_id", "_gl", "gad_source", "gad_campaignid", "photo"];
 		const query = [...names, ...named].map((name, i) => `${name}=${i}`).join("&");
 		const { url, tracking } = withoutTrackingParams(new URL(`${site}/?${query}`));
 		expect(url.href).toBe(`${site}/`);
@@ -35,7 +35,7 @@ describe("withoutTrackingParams", () => {
 	});
 
 	it("keeps parameters whose names only look like tracking ones", () => {
-		for (const name of ["utm", "UTM_source", "xutm_source", "fbclid_x", "gclid2", "ref", "_edit", "code", "state"]) {
+		for (const name of ["utm", "UTM_source", "xutm_source", "fbclid_x", "gclid2", "ref", "_edit", "code", "state", "photos", "Photo", "photo_id"]) {
 			expect(isTrackingParam(name), name).toBe(false);
 		}
 	});

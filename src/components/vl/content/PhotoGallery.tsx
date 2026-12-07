@@ -2,6 +2,7 @@ import { sizedPhoto } from "@/lib/photo-sizes";
 import * as Lightbox from "@ramka/react/lightbox";
 import type { CSSProperties } from "react";
 import type { Lang, Photo } from "@/data/types";
+import { usePhotoInUrl } from "@/lib/photo-in-url";
 import { cn } from "@/lib/utils";
 import { PhotoViewer } from "./PhotoViewer";
 import { strings } from "./strings";
@@ -85,13 +86,15 @@ export function PhotoGallery({ lang, photos, title, id, limit = 12, morph = true
 	const heights = shown.map((p) => 1 / tileRatio(p));
 	const narrow = placeTiles(heights, 3);
 	const wide = placeTiles(heights, 4);
+	const inUrl = usePhotoInUrl(photos.map((p) => p.id));
 
 	return (
-		<section id={id} lang={lang} aria-label={title ? undefined : s.galleryLabel} className={cn("shell py-16 sm:py-24", className)}>
+		<section id={id} lang={lang} data-photos={photos.map((p) => p.id).join(" ")} aria-label={title ? undefined : s.galleryLabel} className={cn("shell py-16 sm:py-24", className)}>
 			{title ? (
 				<h2 className="font-display mb-10 text-4xl leading-[1.05] text-balance sm:text-6xl">{title}</h2>
 			) : null}
 			<Lightbox.Root
+				{...inUrl}
 				loop
 				morphTo="closest"
 				viewTransition={morph}

@@ -4,6 +4,10 @@
  * reads them. Cloudflare stores a page by its path and query string, so each campaign click, with its own
  * value, would miss the store and render the page again. src/worker.ts asks itself for the page without
  * them, so they are neither in the store's key nor in the rendered page.
+ *
+ * `photo` goes with them, though no campaign adds it: a gallery keeps its open photo in the address
+ * (`?photo=<id>`, src/lib/photo-in-url.ts) so it is still open after EmDash's toolbar loads the page again,
+ * and only the browser reads it. The page is the same with any photo open, so it is stored once.
  */
 const TRACKING_PARAMS = new Set([
 	"_gl",
@@ -18,6 +22,7 @@ const TRACKING_PARAMS = new Set([
 	"mc_cid",
 	"mc_eid",
 	"msclkid",
+	"photo",
 	"srsltid",
 	"ttclid",
 	"twclid",
