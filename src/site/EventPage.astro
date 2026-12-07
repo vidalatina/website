@@ -1,10 +1,11 @@
 ---
+import { pageEntry } from "@/content/page";
 import { getStudio } from "@/content/studio";
+import type { EventPageTexts } from "@/components/vl/events/EventDetail";
 import { EventDetail } from "@/components/vl/events/EventDetail";
 import { PageHead } from "@/components/vl/events/PageHead";
-import { copy } from "@/data/copy";
-import { site, venues } from "@/data/site";
-import type { Lang } from "@/data/types";
+import { venues } from "@/data/site";
+import type { EditAttrs, Lang, Shown } from "@/data/types";
 import type { EventPageData } from "@/lib/events";
 import { href, t } from "@/lib/format";
 import { eventData } from "@/lib/structured-data";
@@ -20,7 +21,27 @@ interface Props {
 }
 
 const { lang, page } = Astro.props;
-const studio = await getStudio(lang);
+const [studio, entry] = await Promise.all([getStudio(lang), pageEntry("page_events", "events", lang)]);
+const text = entry.data;
+const edit = entry.edit;
+/** One of the Events form's texts with its edit attribute. */
+const own = (value: string | undefined, attrs: EditAttrs | undefined): Shown => ({ text: value ?? "", edit: attrs });
+const texts: EventPageTexts = {
+	tickets: own(text.event_tickets, edit.event_tickets),
+	booking: {
+		required: own(text.event_booking_required, edit.event_booking_required),
+		recommended: own(text.event_booking_recommended, edit.event_booking_recommended),
+		"walk-in": own(text.event_booking_walk_in, edit.event_booking_walk_in),
+	},
+	payAtDoor: own(text.event_pay_at_door, edit.event_pay_at_door),
+	orContact: own(text.event_or_contact, edit.event_or_contact),
+	questions: own(text.event_questions, edit.event_questions),
+	programme: own(text.event_programme, edit.event_programme),
+	bring: own(text.event_bring, edit.event_bring),
+	performer: own(text.event_performer, edit.event_performer),
+	organizer: own(text.event_organizer, edit.event_organizer),
+	awayFromStudio: own(text.event_away_from_studio, edit.event_away_from_studio),
+};
 const { event, photo, isPreview } = page;
 const sellsOnline = event?.prices.some((tier) => tier.payUrl) ?? false;
 
@@ -62,7 +83,7 @@ const booking =
 				lang={lang}
 				title={t(event.title, lang)}
 				titleEdit={editOf(lang, event.title)}
-				crumbs={[{ label: t(copy.events.title, lang), href: href("/events", lang) }, { label: t(event.title, lang) }]}
+				crumbs={[{ label: text.title ?? "", href: href("/events", lang) }, { label: t(event.title, lang) }]}
 				accounts={studio.social}
 			/>
 			<div class="shell pt-10 pb-2">
@@ -70,7 +91,7 @@ const booking =
 					client:load
 					event={shown(lang, event)}
 					lang={lang}
-					texts={shown(lang, copy.events.event)}
+					texts={texts}
 					venue={shown(lang, venues[event.venue])}
 					photo={photo}
 					backHref={href("/events", lang)}

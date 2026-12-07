@@ -1,5 +1,7 @@
 // Test fixtures modelled on real events in docs/content-inventory.md.
-import type { Photo, Venue, VLEvent } from "@/data/types";
+import { copy } from "@/data/copy";
+import type { L10n, Lang, Photo, Venue, VLEvent } from "@/data/types";
+import type { EventPageTexts } from "./EventDetail";
 import type { HotelNightItem } from "./HotelNights";
 export { contact } from "@/test/studio";
 
@@ -157,7 +159,7 @@ export const wNight: VLEvent = {
 	booking: "recommended",
 };
 
-export const hotelNights: HotelNightItem[] = [
+const hotelNightsInBoth: (Omit<HotelNightItem, "title" | "when" | "note"> & { title: L10n; when: L10n; note?: L10n })[] = [
 	{
 		id: "w-osaka",
 		title: { ja: "W大阪 サルサ＆ラテンダンスナイト", en: "W Osaka Salsa & Latin Dance Night" },
@@ -208,3 +210,30 @@ export const hotelNights: HotelNightItem[] = [
 		nextDate: "2026-12-18",
 	},
 ];
+
+/** The two hotel nights in one language. */
+export const hotelNights = (lang: Lang): HotelNightItem[] =>
+	hotelNightsInBoth.map(({ title, when, note, ...night }) => ({
+		...night,
+		title: { text: title[lang] },
+		when: { text: when[lang] },
+		...(note ? { note: { text: note[lang] } } : {}),
+	}));
+
+/** The event page's headings and notes in one language, as the Events form starts them. */
+export function eventTexts(lang: Lang): EventPageTexts {
+	const e = copy.events.event;
+	const one = (text: L10n) => ({ text: text[lang] });
+	return {
+		tickets: one(e.tickets),
+		booking: { required: one(e.booking.required), recommended: one(e.booking.recommended), "walk-in": one(e.booking["walk-in"]) },
+		payAtDoor: one(e.payAtDoor),
+		orContact: one(e.orContact),
+		questions: one(e.questions),
+		programme: one(e.programme),
+		bring: one(e.bring),
+		performer: one(e.performer),
+		organizer: one(e.organizer),
+		awayFromStudio: one(e.awayFromStudio),
+	};
+}
