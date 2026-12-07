@@ -162,11 +162,10 @@ const startingPhotos = Object.fromEntries(startingEvents.flatMap((event) => (eve
 const eventFields = ["title", "summary", "performer", "organizer", "bring"] as const;
 
 /**
- * The events of the dashboard's list, both languages joined, soonest first. A site with no events at all shows the
- * starting events: they are all dated 2026 and drop off the pages by date.
+ * The events of the dashboard's list, both languages joined, soonest first. A list with no events shows none:
+ * the pages say so with the shared form's "no events" text.
  */
 function toEventSet(pairs: Pair<"events">[], entries: Entry<"events">[], lang: Lang) {
-	if (!entries.length) return { events: [...startingEvents].sort((a, b) => a.date.localeCompare(b.date)), flyers: [] as Photo[] };
 	const set = toEvents(entries.map((entry) => entry.data as unknown as EventRecord), startingPhotos);
 	const mine = new Map(pairs.flatMap((pair) => (pair[lang] ? [[pair[lang].data.id, pair[lang]] as const] : [])));
 	const events = set.events.map((event) => {
