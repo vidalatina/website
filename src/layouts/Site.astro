@@ -153,26 +153,41 @@ const pendingJson = editing ? JSON.stringify([...lists.editing.pending, ...pendi
 		<script is:inline set:html={themeScript} />
 		<title>{fullTitle}</title>
 		{noindex || missing ? <meta name="robots" content="noindex, nofollow" /> : null}
-		{/* The font list is 130 KB. On a first visit it loads beside the page, so the page is drawn at once in the
-		    device's font and changes to the site's fonts a moment later, as it did anyway while the font files
-		    came in. Once the browser has the list, the script below makes the page wait for it again: it comes
-		    straight from the browser's store, and the page is drawn in the right fonts with no change to see. */}
+		{/* The font list is 130 KB, and the Japanese font files it names another 700 KB. On a first visit both wait
+		    until the page has loaded (its `load` event): on a slow phone they used to share the line with the
+		    opening picture, which came seven seconds late. The page is drawn in the stand-in fonts (global.css)
+		    and changes to the site's fonts once they come. Once the browser has the list, the script below makes
+		    the page wait for it instead: it comes straight from the browser's store, and the page is drawn in the
+		    right fonts with no change to see. The link names its list in `data-href` and gets its `href` from the
+		    script; links swap pages in place, and the script hands the `href` on to the next page's link, so the
+		    list is kept (Astro keeps a stylesheet the next page names too). */}
 		<link
 			id="vl-fonts"
 			rel="stylesheet"
-			href={fontsHref}
-			media="print"
-			onload="this.setAttribute('media','all');try{localStorage.setItem('vl-fonts',this.getAttribute('href'))}catch(e){}"
+			data-href={fontsHref}
+			onload="try{localStorage.setItem('vl-fonts',this.getAttribute('href'))}catch(e){}"
 		/>
 		<script is:inline>
 			(function () {
+				function load(list) {
+					if (list && !list.hasAttribute("href")) list.setAttribute("href", list.getAttribute("data-href"));
+				}
 				var list = document.getElementById("vl-fonts");
 				try {
-					if (list && localStorage.getItem("vl-fonts") === list.getAttribute("href")) {
+					if (list && localStorage.getItem("vl-fonts") === list.getAttribute("data-href")) {
 						list.setAttribute("blocking", "render");
-						list.media = "all";
+						load(list);
 					}
 				} catch (e) {}
+				function late() {
+					load(document.getElementById("vl-fonts"));
+				}
+				if (document.readyState === "complete") late();
+				else addEventListener("load", late);
+				document.addEventListener("astro:before-swap", function (event) {
+					var shown = document.getElementById("vl-fonts");
+					if (shown && shown.hasAttribute("href")) load(event.newDocument.getElementById("vl-fonts"));
+				});
 			})();
 		</script>
 		<noscript><link rel="stylesheet" href={fontsHref} /></noscript>

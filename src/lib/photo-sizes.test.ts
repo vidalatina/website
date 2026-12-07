@@ -1,5 +1,5 @@
 import { beforeAll, expect, test, vi } from "vitest";
-import { sizedPhoto, sizedPhotoAttrs } from "./photo-sizes";
+import { croppedPhoto, sizedPhoto, sizedPhotoAttrs } from "./photo-sizes";
 
 const upload = "/_emdash/api/media/file/01HXK5MZSN.jpg";
 
@@ -28,4 +28,14 @@ test("a small upload, one of unknown width and a picture from elsewhere load fro
 	expect(sizedPhoto(upload)).toEqual({});
 	expect(sizedPhoto("https://example.com/a.jpg", "100vw", 2000)).toEqual({});
 	expect(sizedPhoto(undefined)).toEqual({});
+});
+
+test("a part of the site's own or an uploaded picture is cut by Cloudflare; any other picture's is not", () => {
+	const crop = { left: 528, top: 257, width: 768, height: 999 };
+	expect(croppedPhoto("/photos/hero-painting.jpg", crop)).toBe(
+		"/cdn-cgi/image/trim.left=528,trim.top=257,trim.width=768,trim.height=999,quality=78,format=auto/photos/hero-painting.jpg",
+	);
+	expect(croppedPhoto(upload, crop)).toContain(`quality=78,format=auto${upload}`);
+	expect(croppedPhoto("https://example.com/a.jpg", crop)).toBeUndefined();
+	expect(croppedPhoto(undefined, crop)).toBeUndefined();
 });
