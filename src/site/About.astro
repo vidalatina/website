@@ -8,7 +8,8 @@ import { SectionHead } from "@/components/vl/home/SectionHead";
 import { strings as cardStrings } from "@/components/vl/home/strings";
 import { paragraphs } from "@/components/vl/content/strings";
 import { button, card, enlargeChip, ghostButton } from "@/components/vl/home/styles";
-import { getPhoto, photoRoles } from "@/data/photos";
+import { photoRoles } from "@/data/photos";
+import { getLists } from "@/content/lists";
 import type { Lang } from "@/data/types";
 import Site from "@/layouts/Site.astro";
 import { href, scheduleHref } from "@/lib/format";
@@ -18,7 +19,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const [studio, entry] = await Promise.all([getStudio(lang), pageEntry("page_about", "about", lang)]);
+const [studio, { photo: getPhoto }, entry] = await Promise.all([getStudio(lang), getLists(lang), pageEntry("page_about", "about", lang)]);
 const text = entry.data;
 const edit = entry.edit;
 const title = text.title ?? "";

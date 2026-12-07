@@ -143,7 +143,7 @@ if (typeof document !== "undefined") {
 }
 
 /**
- * Field widgets, named `page-forms:<name>` in a field's `widget` (scripts/seed-content.ts).
+ * Field widgets, named `page-forms:<name>` in a field's `widget` (see seed/seed.json).
  * - `hidden` draws nothing: for a value the code keeps and editors have no reason to see, such as the
  *   key a photo, a price or a contact detail is picked by. It is still saved, and the API and agents read it.
  */

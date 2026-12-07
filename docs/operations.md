@@ -44,11 +44,10 @@ A copy of the site at `preview.vidalatinajapan.com` (Worker `vidalatina-preview`
 - A deploy (a new secret included) empties the store. `bun run fill-store` calls a function in AWS Osaka (`aws/fill-store.yaml`, stack `vidalatina-fill-store` in `ap-northeast-3`): it waits until `/_version` answers the deployed version eight times in a row, asks for every page in the sitemap and reports how many are stored. It has to run from Japan: Osaka and Tokyo share an upper tier, the United States another.
 - After changing the template or the token: `aws login`, then `bun run fill-store:cfn`. Run `fill-store` by hand after a lot of publishing or a run of deploys.
 
-## Content scripts
+## Content
 
-- `bun scripts/seed-content.ts`, then `bun scripts/push-content.ts <site address>` for each site already set up, after adding a form or a text. A run cut off by a 503 can be run again.
-- `bun scripts/update-wording.ts <site address>` replaces saved wording that still equals the old text in code, after a fact changes in the code.
-- `bun scripts/emptied.ts <site address>` lists the texts editors emptied, with key and file.
+- The database is where the texts live. A new text is a field added to its form on each site (`bunx emdash schema add-field`, or Content Types in the dashboard), then typed in there.
+- `seed/seed.json` is what a new database starts from: `bunx emdash export-seed --database <the local D1 .sqlite file under .wrangler/state> --with-content=all > seed/seed.json` writes it from the local database (best a copy of live).
 
 ## Contact form
 

@@ -1,7 +1,7 @@
 // Edit mode on the public pages, for a signed-in editor: pasted at the end of <body> by Site.astro, only in
 // edit mode, as plain JavaScript loaded as text. A test runs the same text (edit-mode.test.ts).
 //
-// The texts carry EmDash's own `data-emdash-ref` from the server (`editOf()` in content/sync.ts). This script
+// The texts carry EmDash's own `data-emdash-ref` from the server (`entry.edit.field`). This script
 // does what the server cannot: it gives an entry's id to the elements that name an entry by its slug, and to
 // the site's photos. The page gives it three lists as JSON: "vl-entries" (collection and slug to entry id),
 // "vl-photos" (a picture's address to its entry) and "vl-pending" (entries with an unpublished edit).

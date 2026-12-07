@@ -7,7 +7,7 @@
  */
 import type { APIRoute } from "astro";
 import type { Lang } from "@/data/types";
-import { loadEvents } from "@/lib/events";
+import { getLists } from "@/content/lists";
 import { href } from "@/lib/format";
 import { loadNews } from "@/lib/news";
 import { originOf } from "@/lib/site-origin";
@@ -18,8 +18,7 @@ const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;
 
 export const GET: APIRoute = async ({ url }) => {
 	const origin = originOf(url);
-	const posts = await Promise.all(langs.map((lang) => loadNews(lang, 500)));
-	const { events } = loadEvents();
+	const [{ events }, ...posts] = await Promise.all([getLists("ja"), ...langs.map((lang) => loadNews(lang, 500))]);
 	// An event stays listed for three months after its date, then drops out.
 	const cutoff = new Date(Date.now() - 90 * 86_400_000).toISOString().slice(0, 10);
 	const current = events.filter((event) => event.date >= cutoff);

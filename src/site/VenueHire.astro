@@ -8,20 +8,20 @@ import { PageHead } from "@/components/vl/events/PageHead";
 import { SectionHead } from "@/components/vl/home/SectionHead";
 import { button, card, ghostButton } from "@/components/vl/home/styles";
 import { type HireRate, HireRates } from "@/components/vl/pricing/HireRates";
-import { getPhoto, hireSlideshow, photoRoles } from "@/data/photos";
+import { hireSlideshow, photoRoles } from "@/data/photos";
 import { hireRates } from "@/data/prices";
 import type { EditAttrs, Lang, PriceTier, Shown } from "@/data/types";
 import Site from "@/layouts/Site.astro";
 import { href } from "@/lib/format";
 import { rowTexts, shownIn } from "@/lib/rows";
-import { shown } from "@/content/sync";
+import { getLists } from "@/content/lists";
 
 interface Props {
 	lang: Lang;
 }
 
 const { lang } = Astro.props;
-const [studio, entry] = await Promise.all([getStudio(lang), pageEntry("page_rental", "venue-hire", lang)]);
+const [studio, { photo: getPhoto, priced }, entry] = await Promise.all([getStudio(lang), getLists(lang), pageEntry("page_rental", "venue-hire", lang)]);
 const text = entry.data;
 const edit = entry.edit;
 const title = text.title ?? "";
@@ -66,8 +66,8 @@ const rateLabels: Record<string, Shown> = {
 	"half-day": own(text.label_half_day, edit.label_half_day),
 	"full-day": own(text.label_full_day, edit.label_full_day),
 };
-// The rates themselves are the dashboard's price list, still read by content/sync.ts.
-const rates: HireRate[] = shown(lang, hireRates.tiers).map((tier) => ({
+// The rates themselves are the dashboard's price list (`priced()` lays it over the code's).
+const rates: HireRate[] = priced(hireRates.tiers).map((tier) => ({
 	id: tier.id,
 	name: shownIn(tier.label, lang),
 	label: rateLabels[tier.id] ?? { text: "" },
@@ -80,7 +80,7 @@ const equipment = rowTexts(text.hire_equipment, lang);
 const uses = rowTexts(text.hire_uses, lang);
 const rules = rowTexts(text.rules, lang);
 const checklist = rowTexts(text.enquire_checklist, lang);
-const slides = hireSlideshow.map(getPhoto);
+const slides = hireSlideshow.map((id) => getPhoto(id));
 const introPhoto = getPhoto(slides[0]?.id ?? photoRoles.room[0]);
 
 // Lenny asked for the listing three times down the page, so nobody misses it.

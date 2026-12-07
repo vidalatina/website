@@ -1,7 +1,7 @@
 ---
 import { pageEntry } from "@/content/page";
 import { getStudio } from "@/content/studio";
-import { getRegularNights, shown } from "@/content/sync";
+import { getLists } from "@/content/lists";
 import { scheduleRows, startingRegularNights } from "@/data/schedule";
 import { ZoomablePhoto } from "@/components/vl/content/PhotoViewer";
 import { PageHead } from "@/components/vl/events/PageHead";
@@ -14,9 +14,8 @@ import {
 	type PrivateLessonPrice,
 	PrivateLessons,
 } from "@/components/vl/pricing/PrivateLessons";
-import { getPhoto } from "@/data/photos";
-import { groupPrices, privateLessonPrices } from "@/data/prices";
-import type { EditAttrs, Lang, Shown } from "@/data/types";
+import { type GroupPriceRow, groupPrices, privateLessonPrices } from "@/data/prices";
+import type { EditAttrs, L10n, Lang, Shown } from "@/data/types";
 import Site from "@/layouts/Site.astro";
 import { href, scheduleHref } from "@/lib/format";
 import { rowTexts, shownIn } from "@/lib/rows";
@@ -27,7 +26,8 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const [studio, entry] = await Promise.all([getStudio(lang), pageEntry("page_lessons", "lessons", lang)]);
+const [studio, lists, entry] = await Promise.all([getStudio(lang), getLists(lang), pageEntry("page_lessons", "lessons", lang)]);
+const { photo: getPhoto, priced } = lists;
 const text = entry.data;
 const edit = entry.edit;
 const title = text.title ?? "";
@@ -37,22 +37,38 @@ const own = (value: string | undefined, attrs: EditAttrs | undefined): Shown => 
 
 // The line above the cards says every price includes a drink, so the tiers need not repeat it.
 const drinkOnly = "Includes one drink";
-// The night cards are the price list and the weekly schedule, still read by content/sync.ts. Their hours and weeks
-// come from the weekly schedule: the dashboard's, or the one in code while it has none.
-const regular = getRegularNights();
-const rows = shown(lang, mockupOrder(scheduleRows(groupPrices, regular.length ? regular : startingRegularNights())).map((row) =>
+/**
+ * A row's day, name and note as this page's form holds them ("group_prices_w_osaka_title"), with their edit
+ * attributes. A text the form does not hold is the code's.
+ */
+const worded = (row: GroupPriceRow): GroupPriceRow => {
+	const own = (part: "day" | "title" | "note", code: L10n | undefined): L10n | undefined => {
+		const field = `group_prices_${row.id.replace(/-/g, "_")}_${part}`;
+		const value: unknown = Reflect.get(text, field);
+		if (typeof value !== "string" || !code) return code;
+		const attrs = Reflect.get(edit, field) as EditAttrs | undefined;
+		return { ...code, [lang]: value.trim(), ...(attrs?.["data-emdash-ref"] ? { edit: { ...attrs } } : {}) };
+	};
+	const note = own("note", row.note);
+	return { ...row, day: own("day", row.day)!, title: own("title", row.title)!, ...(note ? { note } : {}) };
+};
+// The night cards are the price list and the weekly schedule. Their hours and weeks come from the weekly schedule:
+// the dashboard's, or the one in code while it has none.
+const regular = lists.regular;
+const rows = mockupOrder(priced(scheduleRows(groupPrices.map(worded), regular.length ? regular : startingRegularNights()))).map((row) =>
 	nightCard(row, {
 		poster: row.id === "tuesday" ? getPhoto("tuesday-bar-time") : undefined,
 		tiers: row.tiers.map((tier) => (tier.note?.en === drinkOnly ? { ...tier, note: undefined } : tier)),
+		venues: lists.venues,
 	}),
-));
+);
 const isHotel = (id: string) => groupPrices.find((row) => row.id === id)?.venue !== "studio";
 const studioRows = rows.filter((row) => !isHotel(row.id));
 const hotelRows = rows.filter((row) => isHotel(row.id));
 
 const lessonPrices: PrivateLessonPrice[] = [
 	// The name of a row is the price's own name from the dashboard, so typing over it on the page sticks.
-	...shown(lang, privateLessonPrices).map((tier) => ({ people: Number(tier.id), amount: tier.amount, edit: tier.edit, label: shownIn(tier.label, lang) })),
+	...priced(privateLessonPrices).map((tier) => ({ people: Number(tier.id), amount: tier.amount, edit: tier.edit, label: shownIn(tier.label, lang) })),
 	{
 		people: 5,
 		orMore: true,

@@ -1,14 +1,13 @@
 import type { GroupPriceGroup } from "@/components/vl/pricing/GroupPrices";
 import type { GroupPriceRow } from "@/data/prices";
-import { venues } from "@/data/site";
-import type { Photo } from "@/data/types";
+import type { Photo, Venue, VenueId } from "@/data/types";
 
 /**
  * One card per night, from a row of `scheduleRows()`: the day, what the night is called when it is not plain,
  * which weeks have which classes, its hours one per line with their start and end ("19:30–20:30 Salsa On1 or
  * Bachata"), and its prices. A night of one long session (Tuesday) is named, with its hours under the name.
  */
-export function nightCard(row: GroupPriceRow, options: { poster?: Photo; tiers?: GroupPriceRow["tiers"] } = {}): GroupPriceGroup {
+export function nightCard(row: GroupPriceRow, options: { poster?: Photo; tiers?: GroupPriceRow["tiers"]; venues: Record<VenueId, Venue> }): GroupPriceGroup {
 	const away = row.venue !== "studio";
 	const hours = row.hours ?? [];
 	const time = (hour: (typeof hours)[number]) => (hour.end ? `${hour.start}–${hour.end}` : hour.start);
@@ -17,7 +16,7 @@ export function nightCard(row: GroupPriceRow, options: { poster?: Photo; tiers?:
 		id: row.id,
 		title: row.day,
 		name: away || single ? row.title : undefined,
-		venue: away ? venues[row.venue].name : undefined,
+		venue: away ? options.venues[row.venue].name : undefined,
 		lines: row.lines,
 		note: row.note,
 		slots: single ? undefined : hours.map((hour) => ({ time: time(hour), label: hour.label })),

@@ -1,5 +1,5 @@
 // Test fixtures modelled on real events in docs/content-inventory.md.
-import { copy } from "@/data/copy";
+import { texts } from "@/test/texts";
 import type { L10n, Lang, Photo, Venue, VLEvent } from "@/data/types";
 import type { EventPageTexts } from "./EventDetail";
 import type { HotelNightItem } from "./HotelNights";
@@ -222,7 +222,7 @@ export const hotelNights = (lang: Lang): HotelNightItem[] =>
 
 /** The event page's headings and notes in one language, as the Events form starts them. */
 export function eventTexts(lang: Lang): EventPageTexts {
-	const e = copy.events.event;
+	const e = texts.event;
 	const one = (text: L10n) => ({ text: text[lang] });
 	return {
 		tickets: one(e.tickets),

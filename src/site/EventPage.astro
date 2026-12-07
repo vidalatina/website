@@ -4,7 +4,6 @@ import { getStudio } from "@/content/studio";
 import type { EventPageTexts } from "@/components/vl/events/EventDetail";
 import { EventDetail } from "@/components/vl/events/EventDetail";
 import { PageHead } from "@/components/vl/events/PageHead";
-import { venues } from "@/data/site";
 import type { EditAttrs, Lang, Shown } from "@/data/types";
 import type { EventPageData } from "@/lib/events";
 import { href, t } from "@/lib/format";
@@ -12,7 +11,7 @@ import { eventData } from "@/lib/structured-data";
 import { originOf } from "@/lib/site-origin";
 import Site from "@/layouts/Site.astro";
 import NotFound from "@/site/NotFound.astro";
-import { editOf, shown } from "@/content/sync";
+import { getLists } from "@/content/lists";
 
 interface Props {
 	lang: Lang;
@@ -21,7 +20,7 @@ interface Props {
 }
 
 const { lang, page } = Astro.props;
-const [studio, entry] = await Promise.all([getStudio(lang), pageEntry("page_events", "events", lang)]);
+const [studio, { venues }, entry] = await Promise.all([getStudio(lang), getLists(lang), pageEntry("page_events", "events", lang)]);
 const text = entry.data;
 const edit = entry.edit;
 /** One of the Events form's texts with its edit attribute. */
@@ -82,17 +81,17 @@ const booking =
 			<PageHead
 				lang={lang}
 				title={t(event.title, lang)}
-				titleEdit={editOf(lang, event.title)}
+				titleEdit={event.title.edit}
 				crumbs={[{ label: text.title ?? "", href: href("/events", lang) }, { label: t(event.title, lang) }]}
 				accounts={studio.social}
 			/>
 			<div class="shell pt-10 pb-2">
 				<EventDetail
 					client:load
-					event={shown(lang, event)}
+					event={event}
 					lang={lang}
 					texts={texts}
-					venue={shown(lang, venues[event.venue])}
+					venue={venues[event.venue]}
 					photo={photo}
 					backHref={href("/events", lang)}
 					contact={studio}

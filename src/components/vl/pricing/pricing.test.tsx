@@ -2,7 +2,6 @@ import { afterEach, describe, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { flyer } from "@/components/vl/events/fixtures";
-import { copy } from "@/data/copy";
 import type { Lang } from "@/data/types";
 import {
 	groupNote,

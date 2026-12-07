@@ -4,23 +4,22 @@ The Vida Latina website (a Latin dance studio and bar in Awaza, Osaka): Astro wi
 bun dev                          # Astro dev server, http://localhost:4321
 bun run test                     # browser tests (Vitest, Chromium); src/test/conventions.test.ts holds the project's code rules
 bun run typecheck                # astro check
-bun scripts/seed-content.ts      # after adding a form or a text: rewrites seed/seed.json
-bun scripts/push-content.ts <site address>   # then for each site already set up (local and live)
 bun scripts/measure-photos.ts    # after adding, replacing or removing a picture
 ```
 
 ## How content flows
 
-Content starts as typed modules in `src/data/` (`copy.ts`, `view-texts.ts`, `site.ts`, prices, schedule, photos). `src/content/registry.ts` turns them into the dashboard's forms; `src/content/sync.ts` writes what editors saved back into the same objects before each page, so views keep importing `copy`, `site` and the rest. A page is `src/site/<View>.astro`, rendered by thin route files in `src/pages/` and `src/pages/en/`, named once in `src/site/routes.ts`. Components are React in `src/components/vl/`, getting `lang` and data as props.
+EmDash's database holds every text editors can change: one form per page (`page_home`, …, `page_site` for the shared texts) and the lists (events, weekly nights, calendar changes, monthly calendars, prices, photos, contact details). A page is `src/site/<View>.astro`, rendered by thin route files in `src/pages/` and `src/pages/en/`, named once in `src/site/routes.ts`. It starts all its reads in one `Promise.all` (EmDash sends reads begun together as one batch; each trip costs ~80 ms): `getStudio(lang)` (contact details and shared texts), `getLists(lang)` (the lists, photos, prices and venues, `src/content/lists.ts`) and `pageEntry(form, slug, lang)` for its own form. Components are React in `src/components/vl/`, getting `lang` and texts in that language (`Shown`: `{ text, edit }`) as props. `src/data/` keeps what the code itself needs: the starting prices and weekly schedule the oracles check, the photos' files, the venues.
 
 - Facts (prices, dates, times, claims) come from `docs/content-inventory.md`. Do not invent any; open questions for the studio are GitHub issues labelled `question`.
 - Every form has one entry per language; a text is its entry's own field. A value both languages share is `translatable: false`. A list inside an entry is a `translatable: false` field whose rows keep `<column>_ja` and `<column>_en`. Never make a text a `json` field holding both languages: it can no longer be typed over on the page.
-- Labels in `src/components/vl/*/strings.ts` (buttons, form labels, errors) are not editable in the dashboard. To make one editable, move it into `src/data/`.
-- Agents editing content use EmDash's MCP server at `/_emdash/api/mcp`, and read the form descriptions in `scripts/seed-content.ts`: say there which values the languages share and which entries must not be added or removed.
+- A new text is a field added to its form (`bunx emdash schema add-field`, or Content Types in the dashboard) on each site (local, preview and live), typed in there in both languages, then read from `entry.data`. `bunx emdash export-seed --database <the local D1 .sqlite file> --with-content=all > seed/seed.json` refreshes the seed a new database starts from; a form's description says which values the languages share and which entries must not be added or removed.
+- Labels in `src/components/vl/*/strings.ts` (buttons, form labels, errors) are not editable in the dashboard. To make one editable, give it a field in its form.
+- Agents editing content use EmDash's MCP server at `/_emdash/api/mcp`, and read each form's description first.
 
 ## Edit mode (nothing fails when this is forgotten: check a new text in edit mode, `?_edit` while signed in)
 
-- Each dashboard text on a page needs EmDash's edit attribute on the element that shows it: `<h2 {...editOf(lang, copy.x.title)}>` in Astro; for a component, pass data through `shown(lang, data)` and spread `{...text.edit}` on the element. Texts are found by object, never by their words.
+- Each dashboard text on a page needs EmDash's edit attribute on the element that shows it: `<h2 {...entry.edit.title}>{entry.data.title}</h2>` in Astro; a component gets `{ text, edit }` and spreads `{...text.edit}` on the element. A list's text arrives with its `edit` already set (`getLists`).
 - Typing over replaces the element's whole text: give the attribute only to an element that shows that text whole and alone. Something worded from numbers or several entries (a timetable, an amount) carries `data-vl-edit="collection:slug:field"` instead, which opens the entry.
 - An emptied text (`""`) stays drawn, empty; only links and buttons are left out when their label is empty.
 

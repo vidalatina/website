@@ -8,12 +8,9 @@ import { PosterCard } from "@/components/vl/events/PosterCard";
 import { SectionHead } from "@/components/vl/home/SectionHead";
 import { card } from "@/components/vl/home/styles";
 import { splitFeatured, upcomingEvents } from "@/data/events";
-import { getPhoto } from "@/data/photos";
-import { getCalendarChanges, getRegularNights, shown } from "@/content/sync";
+import { getLists } from "@/content/lists";
 import { createSchedule } from "@/data/schedule";
-import { venues } from "@/data/site";
 import type { EditAttrs, Lang, Shown, VenueId } from "@/data/types";
-import { loadEvents } from "@/lib/events";
 import { dayOfMonth, parseDay, keepUntilMidnight, todayInOsaka } from "@/lib/format";
 import Site from "@/layouts/Site.astro";
 import { eventHref } from "@/site/shared";
@@ -23,8 +20,9 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const [studio, entry, home] = await Promise.all([
+const [studio, lists, entry, home] = await Promise.all([
 	getStudio(lang),
+	getLists(lang),
 	pageEntry("page_events", "events", lang),
 	// The hotel nights' one-line descriptions are the home page's.
 	pageEntry("page_home", "home", lang),
@@ -37,8 +35,8 @@ const today = todayInOsaka();
 // Only shortens a page that is being kept: one opted out earlier in the request stays out.
 if (Astro.cache?.enabled && Astro.cache.options.maxAge !== undefined) Astro.cache.set(keepUntilMidnight());
 const toEvent = eventHref(lang);
-const { events, photoFor } = loadEvents();
-const { getNights } = createSchedule(events, getCalendarChanges(), getRegularNights());
+const { events, photoFor, photo: getPhoto, venues, priced } = lists;
+const { getNights } = createSchedule(events, lists.changes, lists.regular);
 const list = upcomingEvents(events, today);
 
 // The next night at each hotel, read from the schedule (which knows the dates the hotels move).
@@ -73,7 +71,7 @@ function hotelItem(
 		body,
 		slots: next.slots,
 		edit: next.edit,
-		prices: next.prices,
+		prices: priced(next.prices),
 		nextDate: next.date,
 		moved:
 			week === usualWeek
@@ -91,7 +89,7 @@ function hotelItem(
 	};
 }
 
-const hotelItems = shown(lang, [
+const hotelItems = [
 	hotelItem(
 		"w-osaka",
 		"w-osaka",
@@ -111,7 +109,7 @@ const hotelItems = shown(lang, [
 		own(home.data.moxy_body, home.edit.moxy_body),
 		"hotel-moxy-dancers",
 	),
-].filter((item) => item !== undefined));
+].filter((item) => item !== undefined);
 
 // The first special event with a banner (set in code, in `featuredBanners`) is shown on its own above the
 // others, and not again in the list.
@@ -143,7 +141,7 @@ const section = "pt-10 pb-2";
 							client:visible
 							heading={text.featured_title ?? ""}
 							headingEdit={edit.featured_title}
-							event={shown(lang, featured.event)}
+							event={featured.event}
 							lang={lang}
 							href={toEvent(featured.event.slug)}
 							banner={getPhoto(featured.bannerId)}
@@ -160,7 +158,7 @@ const section = "pt-10 pb-2";
 							<li class="flex min-w-0">
 								<PosterCard
 									client:visible
-									event={shown(lang, event)}
+									event={event}
 									lang={lang}
 									href={toEvent(event.slug)}
 									photo={photoFor(event)}

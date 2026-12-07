@@ -521,22 +521,6 @@ export const flyers: Record<string, Photo> = {
 	},
 };
 
-/**
- * The printed calendar the dashboard's "Monthly calendars" list starts with (scripts/seed-content.ts). From
- * then on the list alone decides what the home page shows: editors add, replace and remove calendars there.
- */
-export const startingCalendars: { month: string; src: string; title: L10n; alt: L10n }[] = [
-	{
-		month: "2026-12",
-		src: "/flyers/calendar-2026-12-v2.jpg",
-		title: { ja: "2026年12月", en: "December 2026" },
-		alt: {
-			ja: "Vida Latina 2026年12月のスケジュールカレンダー。レッスン、パーティー、W大阪、モクシー、12日（土）のバータイム、パペットショー、Gozaloのライブ、大晦日パーティーなど12月の全日程。",
-			en: "Vida Latina's schedule calendar for December 2026: every class and party, the hotel nights, bar time only on Saturday the 12th, the puppet show, Gozalo live and the New Year's Eve party.",
-		},
-	},
-];
-
 /** Which photos to use where. */
 export const photoRoles: {
 	heroPainting: string;

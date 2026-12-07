@@ -8,7 +8,7 @@ import type { EventLeaf, OfferLeaf, Organization, PerformingGroupLeaf, PersonLea
 import { tiers } from "@/data/prices";
 import { type RegularNight, startingRegularNights } from "@/data/schedule";
 import { site, venues } from "@/data/site";
-import type { Lang, Photo, Slot, VLEvent } from "@/data/types";
+import type { Lang, Photo, Slot, Studio, VLEvent } from "@/data/types";
 import { addDays, href, t } from "@/lib/format";
 
 /** The address of `site.address`, in the parts search engines ask for. Change both when the studio moves. */
@@ -70,7 +70,7 @@ export function priceRange(regular: RegularNight[]) {
  * The studio as a local business: where it is, how to reach it and when it is open. `regular` is the weekly
  * schedule from the dashboard; while that list is empty, the one in the code.
  */
-export function studioData(lang: Lang, origin: string, regular: RegularNight[] = []) {
+export function studioData(lang: Lang, origin: string, regular: RegularNight[] = [], studio?: Studio) {
 	const nights = regular.length ? regular : startingRegularNights();
 	const hours = openingHours(nights);
 	const range = priceRange(nights);
@@ -80,19 +80,19 @@ export function studioData(lang: Lang, origin: string, regular: RegularNight[] =
 		"@id": businessId(origin),
 		name: site.name,
 		alternateName: site.fullName,
-		description: site.description[lang],
+		description: studio?.description ?? site.description[lang],
 		url: `${origin}${href("/", lang)}`,
 		image: `${origin}${sharePicture}`,
 		logo: `${origin}${logo}`,
-		telephone: site.phoneHref.replace("tel:", ""),
-		email: site.email,
+		telephone: (studio?.phoneHref ?? site.phoneHref).replace("tel:", ""),
+		email: studio?.email ?? site.email,
 		foundingDate: String(site.established),
 		address: { "@type": "PostalAddress", ...postal[lang], postalCode: "550-0012", addressCountry: "JP" },
 		...(geo ? { geo: { "@type": "GeoCoordinates", latitude: Number(geo[1]), longitude: Number(geo[2]) } } : {}),
-		hasMap: site.mapUrl,
+		hasMap: studio?.mapUrl ?? site.mapUrl,
 		...(hours.length ? { openingHoursSpecification: hours } : {}),
 		...(range ? { priceRange: range } : {}),
-		sameAs: [site.instagram.url, site.facebook.url, site.youtube.url],
+		sameAs: studio ? [studio.social.instagramUrl, studio.social.facebookUrl, studio.social.youtubeUrl] : [site.instagram.url, site.facebook.url, site.youtube.url],
 	};
 }
 
@@ -266,16 +266,18 @@ export interface GraphPage {
 	/** What the page is about: an event, a post. */
 	nodes?: object[];
 	regular?: RegularNight[];
+	/** How to reach the studio, from the dashboard. */
+	studio?: Studio;
 }
 
 /**
  * Everything a page tells search engines, as one graph: the site, the studio, the page, its breadcrumb and
  * what it is about. An event or a post names the page as the one written about it.
  */
-export function pageGraph({ lang, origin, url, name, description, image, trail = [], nodes = [], regular }: GraphPage) {
+export function pageGraph({ lang, origin, url, name, description, image, trail = [], nodes = [], regular, studio }: GraphPage) {
 	const graph: object[] = [
 		{ "@type": "WebSite", "@id": websiteId(origin), name: site.name, url: `${origin}/`, inLanguage: ["ja", "en"], publisher: { "@id": businessId(origin) } },
-		studioData(lang, origin, regular),
+		studioData(lang, origin, regular, studio),
 	];
 	if (url) {
 		const id = `${url}#webpage`;

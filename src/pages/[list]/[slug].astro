@@ -1,12 +1,12 @@
 ---
 // The dashboard's "View published" link for a text, a price, a question and the other lists points at
 // /<list>/<slug>. Those entries have no page of their own, so the link goes to the page they show on.
-import { whereShown } from "@/content/sync";
+import { whereShown } from "@/content/where-shown";
 import { href } from "@/lib/format";
 import NotFound from "@/site/NotFound.astro";
 
 const { list = "", slug = "" } = Astro.params;
-const path = whereShown(list, slug);
+const path = await whereShown(list, slug, "ja");
 if (path) return Astro.redirect(href(path, "ja"), 302);
 Astro.response.status = 404;
 // An unknown address one level under /en lands here too, with "en" as the list.

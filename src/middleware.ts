@@ -1,9 +1,6 @@
 import { env } from "cloudflare:workers";
 import type { APIContext, MiddlewareNext } from "astro";
 import { defineMiddleware } from "astro:middleware";
-import { isEditing } from "@/content/editing";
-import { syncContent } from "@/content/sync";
-import { turns } from "@/content/turns";
 import { refuseRequest } from "@/plugins/page-guard";
 
 const unavailable = {
@@ -54,14 +51,13 @@ export const onRequest = defineMiddleware(async (context, next) => {
 	return answer;
 });
 
-/** Pages read their texts, prices and contact details from the dashboard; the admin and files do not. */
+/** Pages are read to the end before they are kept or shown; the admin and files are not pages. */
 async function pages(context: APIContext, next: MiddlewareNext): Promise<Response> {
 	const path = context.url.pathname;
 	if (path.startsWith("/_emdash/api/")) {
 		const refused = await refusedRequest(context.request, path);
 		if (refused) return refused;
 	}
-	// The sitemap lists the events, which come with the rest of the dashboard's content.
 	const isPage =
 		context.request.method === "GET" && ((!path.startsWith("/_") && !/\.[a-z0-9]+$/i.test(path)) || path === "/sitemap.xml");
 	if (!isPage) return next();
@@ -73,51 +69,30 @@ async function pages(context: APIContext, next: MiddlewareNext): Promise<Respons
 		return new Response(null, { status: 301, headers: { Location: `${path.replace(/\/+$/, "")}${context.url.search}` } });
 	}
 
-	if (!isEditing(context)) {
-		// With the other visitors' pages, never while an editor's page has the drafts in the content (turns.ts).
-		return turns.together(async () => {
-			// Without the dashboard the page shows the wording in the code. That is fine to show, not to keep.
-			const synced = await syncContent();
-			if (!synced) context.cache?.set(false);
-			const response = await next();
-			if (response.status !== 200 || !response.headers.get("content-type")?.includes("text/html")) return response;
-			// Cloudflare keeps a rendered page for visitors (see `routeRules` in astro.config.mjs). A page whose
-			// rendering failed part way, say because the database refused a read, arrives cut off with status 200.
-			// It is read to the end here, so that such a page is neither kept nor shown.
-			let html = "";
-			try {
-				html = await response.text();
-			} catch (error) {
-				console.error("The page could not be rendered to the end.", error);
-			}
-			if (!html.trimEnd().endsWith("</html>")) {
-				context.cache?.set(false);
-				return unavailablePage(path === "/en" || path.startsWith("/en/") ? "en" : "ja");
-			}
-			const page = new Response(html, response);
-			// The browser may keep a visitor's page for five minutes. Links fetch the next page ahead
-			// (`prefetch` in astro.config.mjs), and without this the browser fetched it again on the tap.
-			// Browsers count Cloudflare's `Age` against the five minutes, so a page stored for longer is
-			// still fetched again on the tap (from the store, which is fast). `stale-while-revalidate`
-			// would cover it in Chrome only: WebKit ignores it.
-			// Cloudflare's own store follows its own header, set by `routeRules`. A visitor can see a
-			// page published in the last five minutes late; a reload asks for it afresh.
-			if (synced && !context.locals.user) page.headers.set("Cache-Control", "public, max-age=300");
-			return page;
-		});
+	const response = await next();
+	if (response.status !== 200 || !response.headers.get("content-type")?.includes("text/html")) return response;
+	// Cloudflare keeps a rendered page for visitors (see `routeRules` in astro.config.mjs). A page whose
+	// rendering failed part way, say because the database refused a read, arrives cut off with status 200.
+	// It is read to the end here, so that such a page is neither kept nor shown.
+	let html = "";
+	try {
+		html = await response.text();
+	} catch (error) {
+		console.error("The page could not be rendered to the end.", error);
 	}
-
-	// An editor in edit mode also sees edits that are not published yet. The content is shared by all
-	// requests, so the page is rendered alone and to the end, and the published content is put back
-	// straight after. EmDash keeps a page rendered for a signed-in editor out of the pages Cloudflare keeps.
-	return turns.alone(async () => {
-		await syncContent({ drafts: true });
-		try {
-			const response = await next();
-			const body = await response.arrayBuffer();
-			return new Response(body, response);
-		} finally {
-			await syncContent({ restore: true });
-		}
-	});
+	if (!html.trimEnd().endsWith("</html>")) {
+		context.cache?.set(false);
+		return unavailablePage(path === "/en" || path.startsWith("/en/") ? "en" : "ja");
+	}
+	const page = new Response(html, response);
+	// The browser may keep a visitor's page for five minutes. Links fetch the next page ahead
+	// (`prefetch` in astro.config.mjs), and without this the browser fetched it again on the tap.
+	// Browsers count Cloudflare's `Age` against the five minutes, so a page stored for longer is
+	// still fetched again on the tap (from the store, which is fast). `stale-while-revalidate`
+	// would cover it in Chrome only: WebKit ignores it.
+	// Cloudflare's own store follows its own header, set by `routeRules`. A visitor can see a
+	// page published in the last five minutes late; a reload asks for it afresh.
+	// An editor's page (EmDash keeps it out of the store) is never kept by the browser either.
+	if (!context.locals.user) page.headers.set("Cache-Control", "public, max-age=300");
+	return page;
 }

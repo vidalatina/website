@@ -1,4 +1,4 @@
-import { copy } from "@/data/copy";
+import { texts } from "@/test/texts";
 import { site } from "@/data/site";
 import { nightTexts } from "@/components/vl/schedule/test-fixtures";
 import type { Contact, Lang, Studio } from "@/data/types";
@@ -26,9 +26,9 @@ export const studioIn = (lang: Lang): Studio => ({
 	address: { text: site.address[lang] },
 	access: { text: site.access[lang] },
 	hours: { text: site.hours[lang] },
-	headerTagline: { text: copy.shared.header.tagline[lang] },
+	headerTagline: { text: texts.headerTagline[lang] },
 	tagline: site.tagline[lang],
 	description: site.description[lang],
-	eventsEmpty: { text: copy.shared.events.empty[lang] },
+	eventsEmpty: { text: texts.eventsEmpty[lang] },
 	nights: nightTexts(lang),
 });

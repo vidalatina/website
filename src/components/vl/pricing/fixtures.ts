@@ -1,5 +1,5 @@
 // Test fixtures from docs/content-inventory.md (sections 2.1, 2.2, 2.3, 2.5, 2.7).
-import { copy } from "@/data/copy";
+import { texts } from "@/test/texts";
 import type { L10n, Lang, Shown } from "@/data/types";
 import type { GroupPriceGroup } from "./GroupPrices";
 import type { HireRate } from "./HireRates";
@@ -107,7 +107,7 @@ export const hireNotes = (lang: Lang): Shown[] =>
 /** The private lesson cards' props in one language. */
 export function privateLessons(lang: Lang) {
 	const one = (text: L10n): Shown => ({ text: text[lang] });
-	const t = copy.lessons.private;
+	const t = texts.privateLesson;
 	return {
 		texts: {
 			perPersonHour: one(t.perPersonHour),

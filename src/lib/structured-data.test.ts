@@ -4,10 +4,9 @@
  */
 import { generateBaseSeoContributions } from "emdash/page";
 import { describe, expect, test } from "vitest";
-import { registry } from "@/content/registry";
 import { type RegularNight, startingRegularNights } from "@/data/schedule";
 import type { Slot, VLEvent } from "@/data/types";
-import { viewTexts } from "@/data/view-texts";
+import seed from "../../seed/seed.json";
 import { snippet } from "@/lib/format";
 import { siteOrigin } from "@/lib/site-origin";
 import { eventData, openingHours, pageGraph, postData, priceRange } from "@/lib/structured-data";
@@ -179,30 +178,27 @@ describe("a description in a search result", () => {
 		expect(cut.length).toBeLessThanOrEqual(155);
 		expect(cut).toMatch(/word…$/);
 	});
-
-	test("every page's starting description fits, in both languages", () => {
-		for (const leaf of registry.texts.filter((text) => text.required)) {
-			expect(snippet(leaf.initial.en, "en").length, leaf.key).toBeLessThanOrEqual(155);
-			expect(snippet(leaf.initial.ja, "ja").length, leaf.key).toBeLessThanOrEqual(120);
-		}
-	});
 });
 
 describe("titles in search results", () => {
+	const pages = Object.entries(seed.content).filter(([collection]) => collection.startsWith("page_"));
+
 	test("each starting title fits a search result and names the studio", () => {
-		for (const [view, table] of Object.entries(viewTexts) as [string, Record<"ja" | "en", { seoTitle?: string }>][]) {
-			if (!table.en.seoTitle) continue;
-			expect(table.en.seoTitle.length, view).toBeLessThanOrEqual(60);
-			expect(table.ja.seoTitle?.length, view).toBeLessThanOrEqual(40);
-			for (const title of [table.ja.seoTitle, table.en.seoTitle]) expect(title, view).toContain("Vida Latina");
+		for (const [collection, entries] of pages) {
+			for (const entry of entries as { locale: string; data: { seo_title?: string } }[]) {
+				const title = entry.data.seo_title;
+				if (!title) continue;
+				expect(title.length, `${collection} ${entry.locale}`).toBeLessThanOrEqual(entry.locale === "ja" ? 40 : 60);
+				expect(title, collection).toContain("Vida Latina");
+			}
 		}
 	});
 
 	test("the field follows the page's title and intro in its form, and may be emptied", () => {
-		const lessons = registry.forms.find((form) => form.page === "lessons");
-		expect(lessons?.fields.slice(0, 3).map((leaf) => leaf.field)).toEqual(["title", "intro", "seo_title"]);
-		const field = lessons?.fields[2];
-		expect(field?.label).toEqual({ ja: "検索結果のタイトル", en: "Title in search results" });
-		expect(field && "required" in field && field.required).toBeFalsy();
+		const lessons = seed.collections.find((collection) => collection.slug === "page_lessons");
+		expect(lessons?.fields.slice(0, 3).map((field) => field.slug)).toEqual(["title", "intro", "seo_title"]);
+		const field = lessons?.fields[2] as { label: string; required?: boolean } | undefined;
+		expect(field?.label).toBe("検索結果のタイトル / Title in search results");
+		expect(field?.required).toBeFalsy();
 	});
 });

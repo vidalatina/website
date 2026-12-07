@@ -1,5 +1,5 @@
 // Test data modelled on the November 2026 calendar in docs/content-inventory.md.
-import { copy } from "@/data/copy";
+import { texts } from "@/test/texts";
 import type { L10n, Lang, Night, PriceTier, Slot, Venue } from "@/data/types";
 import type { NightTexts } from "./strings";
 import { addDays, parseDay } from "@/lib/format";
@@ -246,7 +246,7 @@ export const TODAY = "2026-11-25";
 
 /** The schedule's words in one language, as the shared form starts them. */
 export function nightTexts(lang: Lang): NightTexts {
-	const n = copy.shared.nights;
+	const n = texts.nights;
 	const one = (text: L10n) => ({ text: text[lang] });
 	return {
 		closedTonight: one(n.closedTonight),

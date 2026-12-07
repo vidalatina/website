@@ -2,15 +2,15 @@ import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import type { Lang } from "@/data/types";
-import { copy } from "@/data/copy";
+import { texts } from "@/test/texts";
 import { ContactChannels } from "./ContactChannels";
 import { contact, shot } from "./test-fixtures";
 
 /** The notes as a page reads them from the Access page's entry. */
 const notes = (lang: Lang) => ({
-	instagramNote: { text: copy.access.channels.instagramNote[lang] },
-	phoneNote: { text: copy.access.channels.phoneNote[lang] },
-	emailNote: { text: copy.access.channels.emailNote[lang] },
+	instagramNote: { text: texts.channels.instagramNote[lang] },
+	phoneNote: { text: texts.channels.phoneNote[lang] },
+	emailNote: { text: texts.channels.emailNote[lang] },
 });
 
 afterEach(async () => {

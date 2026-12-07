@@ -2,8 +2,8 @@ export type Lang = "ja" | "en";
 
 /** A string in both site languages. */
 /**
- * A text in both languages. In edit mode, a dashboard text handed to a component through `shown()`
- * (content/sync.ts) also carries EmDash's edit attribute: spread `{...text.edit}` on the element showing it.
+ * A text in both languages. In edit mode, a text read from a dashboard list (`getLists()`) also carries EmDash's
+ * edit attribute for the page's language: spread `{...text.edit}` on the element showing it.
  */
 export type L10n = Record<Lang, string> & { edit?: EditAttrs };
 
@@ -103,7 +103,7 @@ export interface VLEvent {
 	photoId?: string;
 }
 
-/** EmDash's edit attribute for one text, in edit mode only (`editOf()` in content/sync.ts): spread it on the element showing the text. */
+/** EmDash's edit attribute for one text, in edit mode only (`entry.edit.field`): spread it on the element showing the text. */
 export interface EditAttrs {
 	"data-emdash-ref"?: string;
 }

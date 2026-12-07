@@ -7,7 +7,7 @@ import { PageHead } from "@/components/vl/events/PageHead";
 import { SectionHead } from "@/components/vl/home/SectionHead";
 import { card, focus } from "@/components/vl/home/styles";
 import { SocialLinks } from "@/components/vl/shell/SocialLinks";
-import { getPhoto } from "@/data/photos";
+import { getLists } from "@/content/lists";
 import { site } from "@/data/site";
 import type { Lang } from "@/data/types";
 import Site from "@/layouts/Site.astro";
@@ -21,8 +21,9 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const [studio, entry, turnstileSiteKey] = await Promise.all([
+const [studio, { photo: getPhoto }, entry, turnstileSiteKey] = await Promise.all([
 	getStudio(lang),
+	getLists(lang),
 	pageEntry("page_access", "access", lang),
 	contactSiteKey(Astro.locals, Astro.url, lang),
 ]);

@@ -14,28 +14,27 @@ import { LogoMark } from "@/components/vl/shell/SiteHeader";
 import { SocialLinks } from "@/components/vl/shell/SocialLinks";
 import { strings as shellStrings } from "@/components/vl/shell/strings";
 import { upcomingEvents } from "@/data/events";
-import { getPhoto, photoRoles } from "@/data/photos";
+import { photoRoles } from "@/data/photos";
 import { hireRates } from "@/data/prices";
-import { editOf, getCalendarChanges, getMonthCalendars, getRegularNights, shown } from "@/content/sync";
+import { getLists } from "@/content/lists";
 import { createSchedule } from "@/data/schedule";
-import { venues } from "@/data/site";
 import type { DanceStyle, EditAttrs, Lang, Night, Photo, PriceTier, VLEvent } from "@/data/types";
-import { loadEvents } from "@/lib/events";
 import { loadNews } from "@/lib/news";
 import { addDays, dayOfMonth, formatDay, formatYen, href, parseDay, t, keepUntilMidnight, todayInOsaka } from "@/lib/format";
 import { rowsIn } from "@/lib/rows";
 import Site from "@/layouts/Site.astro";
 import { StyleLegend } from "@/components/vl/schedule/StyleLegend";
 import { ScheduleView } from "@/site/islands/ScheduleView";
-import { eventHref, venueList } from "@/site/shared";
+import { eventHref } from "@/site/shared";
 
 interface Props {
 	lang: Lang;
 }
 
 const { lang } = Astro.props;
-const [studio, home, eventsPage, rental, shared, news] = await Promise.all([
+const [studio, lists, home, eventsPage, rental, shared, news] = await Promise.all([
 	getStudio(lang),
+	getLists(lang),
 	pageEntry("page_home", "home", lang),
 	// The hotel nights' names and days are the Events page's; the room's figures and the tax note, Venue Hire's;
 	// the blog's heading and link, the shared form's.
@@ -51,8 +50,8 @@ const h = (path: string) => href(path, lang);
 const today = todayInOsaka();
 // Only shortens a page that is being kept: one opted out earlier in the request stays out.
 if (Astro.cache?.enabled && Astro.cache.options.maxAge !== undefined) Astro.cache.set(keepUntilMidnight());
-const { events, photoFor } = loadEvents();
-const { getMonth, getNight, getNights } = createSchedule(events, getCalendarChanges(), getRegularNights());
+const { events, photoFor, photo: getPhoto, venues, priced } = lists;
+const { getMonth, getNight, getNights } = createSchedule(events, lists.changes, lists.regular);
 
 // Tonight, or the next open night when the studio is closed or booked out today.
 const tonight = getNight(today);
@@ -73,7 +72,7 @@ const styles = styleOrder.filter((style) => shownStyles.has(style));
 
 // The printed calendars from the dashboard's "Monthly calendars" list: this month's and any later one the
 // studio has published. The page is stored until midnight, so a month that is over drops off by itself.
-const calendars = getMonthCalendars(today.slice(0, 7));
+const calendars = lists.calendarsFrom(today.slice(0, 7));
 
 const shell = shellStrings[lang];
 const evStr = eventStrings(lang);
@@ -144,7 +143,7 @@ const partyNight = getPhoto(photoRoles.partyNight);
 const room = getPhoto(photoRoles.roomView);
 // The portrait the About page shows beside the instructors.
 const portrait = getPhoto("lenny-mio-club");
-const twoHours: PriceTier | undefined = hireRates.tiers[0];
+const twoHours: PriceTier | undefined = priced(hireRates.tiers[0]);
 const r = rental.data;
 const re = rental.edit;
 /** One of the room's figures from the Venue Hire form: its name and its value are two texts. */
@@ -231,14 +230,14 @@ const inlineLink =
 			<SectionHead lang={lang} id="schedule-title" title={text.schedule_title ?? ""} titleEdit={edit.schedule_title} />
 			<ScheduleView
 				client:visible
-				tonight={shown(lang, { night: tonight, isToday: true, nextOpen, primaryAction, secondaryAction })}
-				monthNights={shown(lang, monthNights)}
-				weekNights={shown(lang, week)}
+				tonight={priced({ night: tonight, isToday: true, nextOpen, primaryAction, secondaryAction })}
+				monthNights={priced(monthNights)}
+				weekNights={priced(week)}
 				year={year}
 				month={month}
 				lang={lang}
 				texts={studio.nights}
-				venues={shown(lang, venueList)}
+				venues={Object.values(venues)}
 				today={today}
 			/>
 			<div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -255,7 +254,7 @@ const inlineLink =
 									<div data-vl-edit={`month_calendars:${slug}:image`}>
 										<Poster client:visible photo={photo} lang={lang} className="-mt-1" />
 									</div>
-									<h3 class="font-display m-0 text-xl leading-[1.45]" {...editOf(lang, title)}>{title[lang]}</h3>
+									<h3 class="font-display m-0 text-xl leading-[1.45]" {...title.edit}>{title[lang]}</h3>
 								</article>
 							))}
 						</div>
@@ -273,7 +272,7 @@ const inlineLink =
 				comingUp.length ? (
 					<div class={grid3}>
 						{comingUp.map((event) => (
-							<EventNoticeCard event={shown(lang, event)} lang={lang} href={toEvent(event.slug)} contact={studio} />
+							<EventNoticeCard event={event} lang={lang} href={toEvent(event.slug)} contact={studio} />
 						))}
 					</div>
 				) : (
@@ -442,7 +441,7 @@ const inlineLink =
 							<h3 class="font-display m-0 mb-1.5 text-xl leading-[1.45]" {...hotel.edits.title}>{hotel.title}</h3>
 							<p class="my-1.5" {...hotel.edits.body}>{hotel.body}</p>
 							<p class="text-muted-foreground my-1.5 text-[14.5px] font-bold">
-								<span {...editOf(lang, hotel.venue.name)}>{t(hotel.venue.name, lang)}</span> ・ <span {...edit.hotel_hours}>{text.hotel_hours}</span>
+								<span {...hotel.venue.name.edit}>{t(hotel.venue.name, lang)}</span> ・ <span {...edit.hotel_hours}>{text.hotel_hours}</span>
 							</p>
 							<p class="border-border mt-auto flex flex-wrap gap-x-4 gap-y-1 border-t border-dashed pt-3 text-[14.5px]">
 								{hotel.next ? (

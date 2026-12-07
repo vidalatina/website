@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { render } from "vitest-browser-react";
-import { copy } from "@/data/copy";
 import { featuredBanners, splitFeatured, startingEvents, upcomingEvents } from "@/data/events";
 import { getPhoto } from "@/data/photos";
 import { venues as siteVenues } from "@/data/site";
