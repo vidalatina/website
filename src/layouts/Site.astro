@@ -197,18 +197,16 @@ const pendingJson = editing ? JSON.stringify([...lists.editing.pending, ...pendi
 		<link rel="preload" as="font" type="font/woff2" href={headingLatin} crossorigin />
 		<link rel="preload" as="font" type="font/woff2" href={bodyLatin} crossorigin />
 		{/* Search engines and older browsers ask for /favicon.ico; it holds the seal at 16, 32 and 48 pixels. Browsers that read
-			SVG take the icon after it. */}
-		<link rel="icon" href="/favicon.ico" sizes="48x48" />
-		{
-			brand.favicon ? (
-				<link rel="icon" href={brand.favicon.url} type={brand.favicon.type} />
-			) : (
-				<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-			)
-		}
+			SVG take the icon after it. The icons come from the code only, drawn for each size: a favicon chosen under
+			Settings › General is not read (an uploaded picture was a square, unlike the .ico and the phone icon).
+			Links swap pages in place, and Astro takes out and puts back every head tag it is not told to keep: the
+			browser then chose the icon again, and the tab's icon changed for a moment. The icon links are kept across
+			the swap. */}
+		<link rel="icon" href="/favicon.ico" sizes="48x48" transition:persist="/favicon.ico" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" transition:persist="/favicon.svg" />
 		{/* A logo chosen under Settings › General replaces the seal wherever it is drawn. */}
 		{brand.logo ? <style is:inline set:html={`:root{--vl-logo:url(${JSON.stringify(brand.logo)})}`} /> : null}
-		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" transition:persist="/apple-touch-icon.png" />
 		{
 			missing ? null : alternates.map(({ code, to }) => <link rel="alternate" hreflang={code} href={`${origin}${to}`} />)
 		}
