@@ -14,7 +14,8 @@ export const goldFocus = "outline-none focus-visible:outline-[3px] focus-visible
 
 /**
  * The round "Vida Latina, est. 2002" seal, drawn in the current text colour. When a logo is set in the
- * dashboard (`data-custom-logo` on the page), that image is shown as it is instead.
+ * dashboard (`data-custom-logo` on the page), that image is shown instead, cut to a circle: a seal uploaded on a
+ * square background would otherwise show the square's corners outside the round frame.
  */
 export function LogoMark({ className }: { className?: string }) {
 	return (
@@ -22,7 +23,7 @@ export function LogoMark({ className }: { className?: string }) {
 			aria-hidden="true"
 			className={cn(
 				"inline-block shrink-0 bg-current [mask:url(/logo.svg)_center/contain_no-repeat]",
-				"[html[data-custom-logo]_&]:[background:var(--vl-logo)_center/contain_no-repeat] [html[data-custom-logo]_&]:[mask:none]",
+				"[html[data-custom-logo]_&]:[background:var(--vl-logo)_center/contain_no-repeat] [html[data-custom-logo]_&]:[mask:none] [html[data-custom-logo]_&]:rounded-full",
 				className,
 			)}
 		/>
