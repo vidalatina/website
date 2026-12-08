@@ -264,8 +264,8 @@ export interface Lists {
 	/** A copy of `value` in which every price of the code is the dashboard's, with its edit attributes. */
 	priced: <T>(value: T) => T;
 	venues: Record<VenueId, Venue>;
-	/** The logo and favicon chosen in the dashboard's settings. */
-	brand: { logo?: string; favicon?: { url: string; type?: string } };
+	/** The logo chosen in the dashboard's settings. */
+	brand: { logo?: string };
 	/** For edit mode: what the page's marks and pictures open, and the entries with an unpublished edit. */
 	editing: {
 		entryIds: Record<string, Record<string, string>>;
@@ -330,7 +330,6 @@ export async function getLists(lang: Lang): Promise<Lists> {
 		venues: venuesIn(access.data as unknown as Record<string, unknown>, access.edit, lang),
 		brand: {
 			...(settings?.logo?.url ? { logo: settings.logo.url } : {}),
-			...(settings?.favicon?.url ? { favicon: { url: settings.favicon.url, type: settings.favicon.contentType } } : {}),
 		},
 		editing: {
 			// A page in a language the entry is not written in still opens the entry.
