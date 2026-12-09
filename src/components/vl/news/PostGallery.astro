@@ -1,13 +1,14 @@
 ---
 /**
  * A gallery block in a news post (EmDash's own block: "/gallery" in the editor, the photos picked in the media
- * library), drawn as a 2×2 block: four photos, a "+N" on the last, every photo in the viewer.
+ * library): every photo cropped square, in the columns set in the editor (two at most on a phone), as EmDash draws it;
+ * a photo opens the full-screen viewer.
  */
 import { PhotoGallery } from "@/components/vl/content/PhotoGallery";
 import type { Lang, Photo } from "@/data/types";
 
 interface Props {
-	node: { _key?: string; images?: unknown };
+	node: { _key?: string; images?: unknown; columns?: unknown };
 }
 
 const { node } = Astro.props;
@@ -41,6 +42,10 @@ const photos: Photo[] = (Array.isArray(node.images) ? node.images : []).flatMap(
 		},
 	];
 });
+// The editor's "Columns"; left unset, EmDash's own default of three.
+const columns = typeof node.columns === "number" && node.columns >= 1 ? Math.min(6, Math.round(node.columns)) : 3;
+// A post's column is 736px at most; below 640px, the gallery has two columns at most.
+const tileSizes = `(min-width: 800px) ${Math.ceil(736 / columns)}px, (min-width: 640px) ${Math.ceil(100 / columns)}vw, ${Math.ceil(100 / Math.min(2, columns))}vw`;
 ---
 
 {
@@ -49,8 +54,8 @@ const photos: Photo[] = (Array.isArray(node.images) ? node.images : []).flatMap(
 			client:visible
 			lang={lang}
 			photos={photos}
-			layout="quad"
-			tileSizes="(min-width: 800px) 736px, 100vw"
+			columns={columns}
+			tileSizes={tileSizes}
 			className="my-7"
 		/>
 	) : null
