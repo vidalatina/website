@@ -16,12 +16,11 @@ export interface PhotoGalleryProps {
 	/** Morph the thumbnail into the viewer. Tests turn it off: the morph crashes headless Chromium inside the Vitest frame. */
 	morph?: boolean;
 	/**
-	 * `masonry`: three or four columns of photos in their own shapes, ending level (the home page). `quad`: up to four
-	 * tiles in a 2×2 block, the last with "+N" (a news post); three are one tall and two, two are side by side.
+	 * Set for a news post's gallery: every photo, cropped square, in this many columns (two at most below 640px),
+	 * as EmDash draws its gallery block. Without it, the home page's masonry of three or four columns.
 	 */
-	layout?: "masonry" | "quad";
-	/** How wide a tile is on the page, in the form of the `sizes` attribute. For `quad`, the whole block's width: a
-	 * tile is half of it, but a screen with two pixels to the point wants that many. */
+	columns?: number;
+	/** How wide a tile is on the page, in the form of the `sizes` attribute. */
 	tileSizes?: string;
 	/** The block's own spacing and width: the home page sets it in the page column (`shell`). */
 	className?: string;
@@ -98,14 +97,6 @@ function placeTiles(heights: number[], count: number): Place[] {
 	return places;
 }
 
-/** The outer corners of a 2×2 block, by tile, for one to four tiles: only the block's own corners are rounded. */
-const quadCorners: Record<number, string[]> = {
-	1: ["rounded-xl"],
-	2: ["rounded-l-xl", "rounded-r-xl"],
-	3: ["rounded-l-xl", "rounded-tr-xl", "rounded-br-xl"],
-	4: ["rounded-tl-xl", "rounded-tr-xl", "rounded-bl-xl", "rounded-br-xl"],
-};
-
 interface TileProps {
 	photo: Photo;
 	lang: Lang;
@@ -163,20 +154,19 @@ export function PhotoGallery({
 	id,
 	limit = 12,
 	morph = true,
-	layout = "masonry",
+	columns,
 	tileSizes = "(min-width: 1060px) 250px, (min-width: 1024px) 25vw, 33vw",
 	className,
 }: PhotoGalleryProps) {
 	const s = strings[lang];
 	const total = photos.length;
-	const shown = photos.slice(0, Math.max(1, layout === "quad" ? Math.min(4, limit) : limit));
+	const shown = columns ? photos : photos.slice(0, Math.max(1, limit));
 	const more = total - shown.length;
 	const moreOn = (i: number) => (i === shown.length - 1 ? more : 0);
 	const heights = shown.map((p) => 1 / tileRatio(p));
 	const narrow = placeTiles(heights, 3);
 	const wide = placeTiles(heights, 4);
 	const inUrl = usePhotoInUrl(photos.map((p) => p.id));
-	const single = shown.length === 1 ? shown[0] : undefined;
 
 	return (
 		<section id={id} lang={lang} data-photos={photos.map((p) => p.id).join(" ")} aria-label={title ? undefined : s.galleryLabel} className={className}>
@@ -194,17 +184,16 @@ export function PhotoGallery({
 					{ type: "onClose", behavior: "instant", block: "nearest" },
 				]}
 			>
-				{layout === "quad" ? (
-					// A 3:2 block, a photo alone in its own shape (held between 3:4 and 3:2).
+				{columns ? (
 					<ul
 						role="list"
-						style={single ? { aspectRatio: tileRatio(single) } : undefined}
-						className={`m-0 grid list-none gap-0.5 p-0 ${single ? "max-h-[600px] grid-cols-1" : "aspect-[3/2] grid-cols-2 grid-rows-2"}`}
+						style={{ "--many": columns, "--few": Math.min(2, columns) } as CSSProperties}
+						className="m-0 grid list-none grid-cols-[repeat(var(--few),minmax(0,1fr))] gap-2 p-0 sm:grid-cols-[repeat(var(--many),minmax(0,1fr))]"
 					>
-						{shown.map((p, i) => (
-							<li key={p.id} // `mt-0`: a post's text puts space between list items (`.vl-prose li + li`).
-								className={`mt-0 min-h-0 min-w-0 ${shown.length === 2 || (shown.length === 3 && i === 0) ? "row-span-2" : ""}`}>
-								<Tile photo={p} lang={lang} more={moreOn(i)} sizes={tileSizes} className={quadCorners[shown.length]?.[i] ?? ""} />
+						{shown.map((p) => (
+							// `mt-0`: a post's text puts space between list items (`.vl-prose li + li`).
+							<li key={p.id} className="mt-0 aspect-square min-w-0">
+								<Tile photo={p} lang={lang} more={0} sizes={tileSizes} className="rounded-lg" />
 							</li>
 						))}
 					</ul>
