@@ -1,0 +1,57 @@
+---
+/**
+ * A gallery block in a news post (EmDash's own block: "/gallery" in the editor, the photos picked in the media
+ * library), drawn as a 2×2 block: four photos, a "+N" on the last, every photo in the viewer.
+ */
+import { PhotoGallery } from "@/components/vl/content/PhotoGallery";
+import type { Lang, Photo } from "@/data/types";
+
+interface Props {
+	node: { _key?: string; images?: unknown };
+}
+
+const { node } = Astro.props;
+// The rich text passes a block nothing but itself: the page's language comes from its path (/en/…).
+const lang: Lang = Astro.currentLocale === "en" ? "en" : "ja";
+
+const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null;
+const text = (value: unknown) => (typeof value === "string" && value ? value : undefined);
+const size = (value: unknown) => (typeof value === "number" && value > 0 ? value : undefined);
+
+const photos: Photo[] = (Array.isArray(node.images) ? node.images : []).flatMap((image: unknown, i): Photo[] => {
+	if (!isRecord(image) || !isRecord(image.asset)) return [];
+	const ref = text(image.asset._ref);
+	// A picture uploaded in the dashboard: `url` is its file with the extension; the id alone also finds it.
+	const src = text(image.asset.url) ?? (ref ? `/_emdash/api/media/file/${ref}` : undefined);
+	if (!src) return [];
+	const width = size(image.width);
+	const height = size(image.height);
+	const alt = text(image.alt) ?? "";
+	const caption = text(image.caption);
+	return [
+		{
+			// Unique on the page, should the same picture be in two galleries: it names the photo in the address (`?photo=`).
+			id: `${text(node._key) ?? "gallery"}-${text(image._key) ?? i}`,
+			src,
+			// The editor saves each photo's size from the media library. Without one, a landscape shape.
+			...(width && height ? { width, height } : { width: 1600, height: 1200 }),
+			// The post is written in one language: its descriptions serve either page.
+			alt: { ja: alt, en: alt },
+			...(caption ? { caption } : {}),
+		},
+	];
+});
+---
+
+{
+	photos.length ? (
+		<PhotoGallery
+			client:visible
+			lang={lang}
+			photos={photos}
+			layout="quad"
+			tileSizes="(min-width: 800px) 736px, 100vw"
+			className="my-7"
+		/>
+	) : null
+}

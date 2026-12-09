@@ -71,6 +71,8 @@ export interface Photo {
 	height: number;
 	alt: L10n;
 	credit?: string;
+	/** Shown under the photo in the viewer in place of its description, which stays on the picture (a gallery photo's caption in a post). */
+	caption?: string;
 }
 
 export interface VLEvent {

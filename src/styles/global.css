@@ -7,6 +7,7 @@
 @source "../site";
 @source "../pages";
 @source "../layouts/Site.astro";
+@source "../components/vl/news/PostGallery.astro";
 @source "../components/vl/home/styles.ts";
 @source "../components/ui/button-variants.ts";
 @import "tw-animate-css";

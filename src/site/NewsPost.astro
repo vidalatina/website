@@ -5,6 +5,7 @@ import { PortableText } from "emdash/ui";
 import { PageHead } from "@/components/vl/events/PageHead";
 import { ghostButton } from "@/components/vl/home/styles";
 import { CalendarMark, postDate } from "@/components/vl/news/parts";
+import PostGallery from "@/components/vl/news/PostGallery.astro";
 import { site } from "@/data/site";
 import type { Lang } from "@/data/types";
 import { getLists } from "@/content/lists";
@@ -112,7 +113,7 @@ const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 					) : null}
 				</header>
 				<div class="vl-prose mt-5 max-w-[46rem]" {...edit?.body}>
-					<PortableText value={(post.body ?? []) as never} />
+					<PortableText value={(post.body ?? []) as never} components={{ type: { gallery: PostGallery } }} />
 				</div>
 				<p class="m-0 mt-7" lang={lang}>
 					<a href={href("/news", lang)} class={ghostButton}><span aria-hidden="true">←&nbsp;</span><span {...strEdit.back}>{str.back}</span></a>
