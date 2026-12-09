@@ -27,14 +27,17 @@ const photos: Photo[] = (Array.isArray(node.images) ? node.images : []).flatMap(
 	const width = size(image.width);
 	const height = size(image.height);
 	const alt = text(image.alt) ?? "";
+	const caption = text(image.caption);
 	return [
 		{
-			id: text(image._key) ?? ref ?? `${node._key ?? "gallery"}-${i}`,
+			// Unique on the page, should the same picture be in two galleries: it names the photo in the address (`?photo=`).
+			id: `${text(node._key) ?? "gallery"}-${text(image._key) ?? i}`,
 			src,
 			// The editor saves each photo's size from the media library. Without one, a landscape shape.
 			...(width && height ? { width, height } : { width: 1600, height: 1200 }),
 			// The post is written in one language: its descriptions serve either page.
 			alt: { ja: alt, en: alt },
+			...(caption ? { caption } : {}),
 		},
 	];
 });

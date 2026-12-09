@@ -56,7 +56,11 @@ export function PhotoViewer({ lang, photos, label }: PhotoViewerProps) {
 								aria-label={s.photoCount(i + 1, total)}
 								caption={
 									<>
-										<span {...p.alt.edit} className="text-base leading-snug text-pretty">{p.alt[lang]}</span>
+										{p.caption ? (
+											<span className="text-base leading-snug text-pretty">{p.caption}</span>
+										) : (
+											<span {...p.alt.edit} className="text-base leading-snug text-pretty">{p.alt[lang]}</span>
+										)}
 										{p.credit ? <span className="text-cream/60 text-sm">{p.credit}</span> : null}
 									</>
 								}

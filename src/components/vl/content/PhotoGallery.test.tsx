@@ -224,3 +224,14 @@ test("PhotoGallery quad in a post's text: square inner corners, round outer ones
 	expect(third.getBoundingClientRect().top - a.bottom).toBeLessThanOrEqual(2);
 	expect(getComputedStyle(first).borderTopLeftRadius).not.toBe("0px");
 });
+
+test("PhotoGallery viewer shows a photo's caption, and keeps its description on the picture", async () => {
+	const first = set[0];
+	if (!first) throw new Error("no photo");
+	const captioned = [{ ...first, caption: "Open Stage finale" }, ...set.slice(1, 4)];
+	const screen = await render(<PhotoGallery morph={false} lang="en" photos={captioned} layout="quad" />);
+	await screen.getByRole("button", { name: first.alt.en }).click();
+	await expect.poll(caption).toContain("Open Stage finale");
+	expect(caption()).not.toContain(first.alt.en);
+	await expect.element(page.getByRole("dialog").getByRole("img", { name: first.alt.en }).first()).toBeInTheDocument();
+});
