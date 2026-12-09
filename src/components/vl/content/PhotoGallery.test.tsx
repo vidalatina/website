@@ -200,3 +200,27 @@ test("PhotoGallery quad with two photos: side by side; with one, the photo alone
 	const one = await render(<PhotoGallery morph={false} lang="en" photos={set.slice(0, 1)} layout="quad" />);
 	expect(one.getByRole("button").elements()).toHaveLength(1);
 });
+
+test("PhotoGallery quad in a post's text: square inner corners, round outer ones, a thin line between", async () => {
+	await page.viewport(1200, 900);
+	const screen = await render(
+		<div className="vl-prose">
+			<PhotoGallery morph={false} lang="en" photos={set} layout="quad" />
+		</div>,
+	);
+	const tiles = screen.getByRole("button").elements();
+	const [first, second, third] = tiles;
+	if (!first || !second || !third) throw new Error("no tiles");
+	const image = first.querySelector("img");
+	if (!image) throw new Error("no image");
+	const style = getComputedStyle(image);
+	expect(style.borderTopRightRadius).toBe("0px");
+	expect(style.borderBottomRightRadius).toBe("0px");
+	expect(style.borderBottomLeftRadius).toBe("0px");
+	expect(style.borderTopLeftRadius).not.toBe("0px");
+	const a = first.getBoundingClientRect();
+	expect(second.getBoundingClientRect().left - a.right).toBeLessThanOrEqual(2);
+	expect(second.getBoundingClientRect().top).toBeCloseTo(a.top, 0);
+	expect(third.getBoundingClientRect().top - a.bottom).toBeLessThanOrEqual(2);
+	expect(getComputedStyle(first).borderTopLeftRadius).not.toBe("0px");
+});

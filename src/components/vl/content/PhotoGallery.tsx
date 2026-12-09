@@ -121,10 +121,10 @@ function placeTiles(heights: number[], count: number): Place[] {
 
 /** The outer corners of a 2×2 block, by tile, for one to four tiles: only the block's own corners are rounded. */
 const quadCorners: Record<number, string[]> = {
-	1: ["rounded-2xl"],
-	2: ["rounded-l-2xl", "rounded-r-2xl"],
-	3: ["rounded-l-2xl", "rounded-tr-2xl", "rounded-br-2xl"],
-	4: ["rounded-tl-2xl", "rounded-tr-2xl", "rounded-bl-2xl", "rounded-br-2xl"],
+	1: ["rounded-xl"],
+	2: ["rounded-l-xl", "rounded-r-xl"],
+	3: ["rounded-l-xl", "rounded-tr-xl", "rounded-br-xl"],
+	4: ["rounded-tl-xl", "rounded-tr-xl", "rounded-bl-xl", "rounded-br-xl"],
 };
 
 interface TileProps {
@@ -160,7 +160,8 @@ function Tile({ photo: p, lang, more, sizes, className }: TileProps) {
 						alt={p.alt[lang]}
 						loading="lazy"
 						draggable={false}
-						className="absolute inset-0 size-full object-cover"
+						// Its tile's corners, not the rounding a post's text gives every picture (`.vl-prose img`).
+						className="absolute inset-0 size-full rounded-[inherit] object-cover"
 					/>
 					{last ? (
 						<span
@@ -219,10 +220,11 @@ export function PhotoGallery({
 					<ul
 						role="list"
 						style={single ? { aspectRatio: tileRatio(single) } : undefined}
-						className={`m-0 grid list-none gap-1 p-0 ${single ? "max-h-[600px] grid-cols-1" : "aspect-[3/2] grid-cols-2 grid-rows-2"}`}
+						className={`m-0 grid list-none gap-0.5 p-0 ${single ? "max-h-[600px] grid-cols-1" : "aspect-[3/2] grid-cols-2 grid-rows-2"}`}
 					>
 						{shown.map((p, i) => (
-							<li key={p.id} className={`min-h-0 min-w-0 ${shown.length === 2 || (shown.length === 3 && i === 0) ? "row-span-2" : ""}`}>
+							<li key={p.id} // `mt-0`: a post's text puts space between list items (`.vl-prose li + li`).
+								className={`mt-0 min-h-0 min-w-0 ${shown.length === 2 || (shown.length === 3 && i === 0) ? "row-span-2" : ""}`}>
 								<Tile photo={p} lang={lang} more={moreOn(i)} sizes={tileSizes} className={quadCorners[shown.length]?.[i] ?? ""} />
 							</li>
 						))}
