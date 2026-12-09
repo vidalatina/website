@@ -1,7 +1,7 @@
 ---
 /**
  * A gallery block in a news post (EmDash's own block: "/gallery" in the editor, the photos picked in the media
- * library), drawn as the site's photo grid: a few tiles, a "+N" on the last, every photo in the viewer.
+ * library), drawn as a 2×2 block: four photos, a "+N" on the last, every photo in the viewer.
  */
 import { PhotoGallery } from "@/components/vl/content/PhotoGallery";
 import type { Lang, Photo } from "@/data/types";
@@ -46,7 +46,8 @@ const photos: Photo[] = (Array.isArray(node.images) ? node.images : []).flatMap(
 			client:visible
 			lang={lang}
 			photos={photos}
-			tileSizes="(min-width: 1024px) 184px, (min-width: 800px) 245px, 33vw"
+			layout="quad"
+			tileSizes="(min-width: 800px) 736px, 100vw"
 			className="my-7"
 		/>
 	) : null

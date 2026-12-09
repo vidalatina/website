@@ -153,3 +153,50 @@ for (const [width, columns] of [
 		});
 	}
 }
+
+// The 2×2 grid of a news post: four tiles of one size, the last with "+N" when more are left in the viewer.
+for (const width of [390, 1200]) {
+	test(`PhotoGallery quad at ${width}px: four equal tiles, "+N" on the last`, async () => {
+		await page.viewport(width, 900);
+		const screen = await render(<PhotoGallery morph={false} lang="en" photos={set} layout="quad" />);
+		const tiles = screen.getByRole("button").elements().map((tile) => tile.getBoundingClientRect());
+		expect(tiles).toHaveLength(4);
+		const [first, second, third, last] = tiles;
+		if (!first || !second || !third || !last) throw new Error("no tiles");
+		for (const t of tiles) {
+			expect(t.width).toBeCloseTo(first.width, 0);
+			expect(t.height).toBeCloseTo(first.height, 0);
+		}
+		expect(second.top).toBeCloseTo(first.top, 0);
+		expect(second.left).toBeGreaterThan(first.right - 1);
+		expect(third.left).toBeCloseTo(first.left, 0);
+		expect(third.top).toBeGreaterThan(first.bottom - 1);
+		expect(last.left).toBeCloseTo(second.left, 0);
+		expect(last.top).toBeCloseTo(third.top, 0);
+		await expect.element(screen.getByRole("button", { name: `${set[3]!.alt.en} (5 more photos)` })).toHaveTextContent("+5");
+		await shoot(`gallery-quad-${width}`, screen.container);
+	});
+}
+
+test("PhotoGallery quad with three photos: the first tall on the left, two on the right", async () => {
+	await page.viewport(1200, 900);
+	const screen = await render(<PhotoGallery morph={false} lang="en" photos={set.slice(0, 3)} layout="quad" />);
+	const [first, second, third] = screen.getByRole("button").elements().map((tile) => tile.getBoundingClientRect());
+	if (!first || !second || !third) throw new Error("no tiles");
+	expect(first.height).toBeGreaterThan(1.9 * second.height);
+	expect(second.left).toBeGreaterThan(first.right - 1);
+	expect(third.left).toBeCloseTo(second.left, 0);
+	expect(screen.getByRole("button").elements().some((tile) => /\+\d/.test(tile.textContent))).toBe(false);
+});
+
+test("PhotoGallery quad with two photos: side by side; with one, the photo alone", async () => {
+	await page.viewport(1200, 900);
+	const two = await render(<PhotoGallery morph={false} lang="en" photos={set.slice(0, 2)} layout="quad" />);
+	const [a, b] = two.getByRole("button").elements().map((tile) => tile.getBoundingClientRect());
+	if (!a || !b) throw new Error("no tiles");
+	expect(b.top).toBeCloseTo(a.top, 0);
+	expect(b.height).toBeCloseTo(a.height, 0);
+	await two.unmount();
+	const one = await render(<PhotoGallery morph={false} lang="en" photos={set.slice(0, 1)} layout="quad" />);
+	expect(one.getByRole("button").elements()).toHaveLength(1);
+});
