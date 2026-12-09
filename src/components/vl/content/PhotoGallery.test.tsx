@@ -235,3 +235,27 @@ test("PhotoGallery viewer shows a photo's caption, and keeps its description on 
 	expect(caption()).not.toContain(first.alt.en);
 	await expect.element(page.getByRole("dialog").getByRole("img", { name: first.alt.en }).first()).toBeInTheDocument();
 });
+
+// The masonry reads down each column, then on to the top of the next: photo 1 at the top left, the last at the bottom right.
+for (const [width, columns] of [
+	[390, 3],
+	[1200, 4],
+] as const) {
+	test(`PhotoGallery at ${width}px reads down each column, left to right`, async () => {
+		await page.viewport(width, 900);
+		const screen = await render(<PhotoGallery morph={false} lang="en" photos={set} />);
+		const tiles = screen.getByRole("button").elements().map((tile) => tile.getBoundingClientRect());
+		const lefts = [...new Set(tiles.map((t) => Math.round(t.left)))].sort((a, b) => a - b);
+		expect(lefts).toHaveLength(columns);
+		const column = (t: DOMRect) => lefts.indexOf(Math.round(t.left));
+		tiles.slice(1).forEach((tile, i) => {
+			const before = tiles[i];
+			if (!before) throw new Error("no tile");
+			if (column(tile) === column(before)) expect(tile.top).toBeGreaterThan(before.top);
+			else {
+				expect(column(tile)).toBe(column(before) + 1);
+				expect(tile.top).toBeCloseTo(Math.min(...tiles.map((t) => t.top)), 0);
+			}
+		});
+	});
+}
