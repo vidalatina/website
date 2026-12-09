@@ -124,3 +124,32 @@ test("PhotoGallery keeps the open photo in the address, and opens on it when the
 	expect(photo()).toBeNull();
 	expect(history.length).toBe(back);
 });
+
+// The photos run from the top left to the bottom right: the first tile opens the grid, the last (the "+N" when
+// there is one) closes it, and every column ends on the same line.
+for (const [width, columns] of [
+	[390, 3],
+	[1200, 4],
+] as const) {
+	for (const limit of [4, 5, 6, 7, 8, 9]) {
+		test(`PhotoGallery at ${width}px with ${limit} tiles starts top left and ends bottom right`, async () => {
+			await page.viewport(width, 900);
+			const screen = await render(<PhotoGallery morph={false} lang="en" photos={set} limit={limit} />);
+			const tiles = screen.getByRole("button").elements().map((tile) => tile.getBoundingClientRect());
+			const first = tiles[0];
+			const last = tiles.at(-1);
+			if (!first || !last) throw new Error("no tiles");
+			const lefts = [...new Set(tiles.map((t) => Math.round(t.left)))];
+			expect(lefts).toHaveLength(Math.min(columns, limit));
+			expect(first.left).toBeCloseTo(Math.min(...tiles.map((t) => t.left)), 0);
+			expect(first.top).toBeCloseTo(Math.min(...tiles.map((t) => t.top)), 0);
+			expect(last.right).toBeCloseTo(Math.max(...tiles.map((t) => t.right)), 0);
+			expect(last.bottom).toBeCloseTo(Math.max(...tiles.map((t) => t.bottom)), 0);
+			// Every column ends level.
+			for (const left of lefts) {
+				const column = tiles.filter((t) => Math.round(t.left) === left);
+				expect(Math.max(...column.map((t) => t.bottom))).toBeCloseTo(last.bottom, 0);
+			}
+		});
+	}
+}

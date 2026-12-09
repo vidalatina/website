@@ -36,17 +36,23 @@ interface Place {
 /**
  * Where each tile goes in a masonry of `count` columns whose columns all end level.
  *
- * The tiles are shared out so the columns come as close in height as they can (tallest first into the
- * shortest column, then moved between columns while that helps). What difference is left is spread over
- * every tile of a column, each a little taller or shorter than its photo, so no single tile is stretched.
- * A tile keeps its place among the photos; only its column and its rows are worked out here.
+ * The photos run from the top left to the bottom right: the first row is the first photos, in order, and the last
+ * tile (the one that shows "+N" when some are left out) ends the last column. Each photo between goes to the
+ * shortest column, the room for the last tile held in the last column from the start; then a tile is moved from
+ * the tallest column to the shortest while that brings the two closer (never one of the first row or the last).
+ * What difference is left is spread over every tile of a column, each a little taller or shorter than its photo,
+ * so no single tile is stretched. Within a column the tiles keep the photos' order.
  */
 function placeTiles(heights: number[], count: number): Place[] {
 	const columns = Math.max(1, Math.min(count, heights.length));
-	const owner = new Array<number>(heights.length).fill(0);
+	const last = heights.length - 1;
+	const fixed = (i: number) => i < columns || i === last;
+	const owner = heights.map((_, i) => (i < columns ? i : columns - 1));
 	const sums = new Array<number>(columns).fill(0);
-	const byHeight = heights.map((_, i) => i).sort((x, y) => (heights[y] ?? 0) - (heights[x] ?? 0));
-	for (const i of byHeight) {
+	heights.forEach((h, i) => {
+		if (fixed(i)) sums[owner[i] ?? 0] = (sums[owner[i] ?? 0] ?? 0) + h;
+	});
+	for (let i = columns; i < last; i++) {
 		const shortest = sums.indexOf(Math.min(...sums));
 		owner[i] = shortest;
 		sums[shortest] = (sums[shortest] ?? 0) + (heights[i] ?? 0);
@@ -56,7 +62,7 @@ function placeTiles(heights: number[], count: number): Place[] {
 		const tall = sums.indexOf(Math.max(...sums));
 		const short = sums.indexOf(Math.min(...sums));
 		const gap = (sums[tall] ?? 0) - (sums[short] ?? 0);
-		const movable = heights.map((h, i) => ({ h, i })).filter(({ h, i }) => owner[i] === tall && h < gap);
+		const movable = heights.map((h, i) => ({ h, i })).filter(({ h, i }) => !fixed(i) && owner[i] === tall && h < gap);
 		const best = movable.sort((x, y) => Math.abs(gap - 2 * x.h) - Math.abs(gap - 2 * y.h))[0];
 		if (!best || Math.abs(gap - 2 * best.h) >= gap - 1e-9) break;
 		owner[best.i] = short;
