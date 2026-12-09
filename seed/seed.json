@@ -700,7 +700,7 @@
 			"slug": "news",
 			"label": "Blog",
 			"labelSingular": "Post",
-			"description": "ブログ記事やお知らせです。見出し、写真、リンクを自由に入れられます。日本語で作成し、右の「Translations」から英語版を追加します。日時・会場・フライヤー・料金など日英共通の項目は、公開すると他方の言語にもコピーされます。スラッグ（URL）は日本語版と英語版で同じ英語にしてください（例：christmas-party-2026）。公開すると /news に並びます。 / Blog posts and announcements, with headings, photos and links as you like. Write in Japanese, then add English from the Translations panel: the two are separate entries. Give both the same slug, in English words joined by hyphens (christmas-party-2026): the language button links a post to the other language by its slug. A published post appears under /news.",
+			"description": "ブログ記事やお知らせです。見出し、写真、リンクを自由に入れられます。日本語で作成し、右の「Translations」から英語版を追加します。日時・会場・フライヤー・料金など日英共通の項目は、公開すると他方の言語にもコピーされます。スラッグ（URL）は日本語版と英語版で同じ英語にしてください（例：christmas-party-2026）。公開すると /news に並びます。写真を何枚も載せるときは、本文で「/gallery」と入力し、メディアライブラリからまとめて選んでください（記事では4枚が2×2で並び、残りは「+N」から見られます）。 / Blog posts and announcements, with headings, photos and links as you like. Write in Japanese, then add English from the Translations panel: the two are separate entries. Give both the same slug, in English words joined by hyphens (christmas-party-2026): the language button links a post to the other language by its slug. A published post appears under /news. For several photos, type /gallery in the body and pick them all at once in the media library: the post shows four in a 2×2 grid, the rest behind \"+N\".",
 			"icon": "newspaper",
 			"urlPattern": "/news/{slug}",
 			"supports": [
