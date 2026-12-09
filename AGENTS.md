@@ -28,7 +28,7 @@ EmDash's database holds every text editors can change: one form per page (`page_
 
 Hosting, email, secrets, CI and the page store in detail: `docs/operations.md`.
 
-- Visitors get pages stored by Cloudflare (keyed by path, cleared by tag on publish). A new public route or dashboard list is named in `src/site/routes.ts`. Put nothing in front of the store in `src/worker.ts` or `wrangler.jsonc` (no `placement`, no extra entrypoint).
+- Visitors get pages stored by Cloudflare (keyed by path, cleared by tag on publish). A new public route or dashboard list is named in `src/site/routes.ts`. Put nothing in front of the store in `src/worker.ts` or `wrangler.jsonc` (no extra entrypoint): `placement` keeps the Worker in Japan, near Tokyo, so code that ran before the store would send every visitor there first.
 - `main` deploys itself (Workers Builds, `bun run deploy:live`); changes go through a pull request. After a deploy the store is refilled from AWS Osaka (`bun run fill-store`): it has to run from Japan.
 - The Worker's `EMDASH_ENCRYPTION_KEY` (encrypts plugin secrets such as Turnstile's) is in no database backup; a copy is in `.env` as `LIVE_EMDASH_ENCRYPTION_KEY`. To rotate it, put the new key first and keep the old one after a comma.
 - A page that moves needs a 301 line in `redirects` in `astro.config.mjs`.
@@ -37,7 +37,7 @@ Hosting, email, secrets, CI and the page store in detail: `docs/operations.md`.
 
 The design is Lenny's mockup, in `src/styles/global.css`. Light by default, dark through the `dark:` variant. Text accents use `text-highlight` (gold text is too pale on the light page). `bg-wine`, `bg-wine-deep` and `bg-wine-soft` panels set light text for everything inside. Headings `font-display`; page column `shell`. A new font weight needs its own fallback face in `global.css`, fitted to the font's metrics, or text jumps when the font arrives. A script that must run on every page listens for `astro:page-load` (links swap pages in place). React components hydrated from Astro cannot take function props: wrap them in `src/site/islands/`.
 
-Interactive pieces use ui-sdk (`@ui-sdk/react`; read `node_modules/@ui-sdk/react/docs/llms.txt`) through shadcn components in `src/components/ui/` (`bunx --bun shadcn@latest add <name>`; never `add carousel`).
+Interactive pieces use ui-sdk (`@ui-sdk/react`; read `node_modules/@ui-sdk/react/docs/llms.txt`) through shadcn components in `src/components/ui/` (`bunx --bun shadcn@latest add <name>`; never `add carousel`: `carousel.tsx` stays on Embla, because ui-sdk's carousel sprang trackpad swipes back).
 
 <!-- BEGIN @tanstack/oracles (template 4, shortened) -->
 ## Oracle tests
