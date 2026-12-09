@@ -70,24 +70,24 @@ const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 				accounts={studio.social}
 			/>
 			<article class="shell pt-10 pb-2" lang={written}>
-				<p class="m-0 mb-[22px]" lang={lang}>
+				<p class="mx-auto mt-0 mb-[22px] max-w-[46rem]" lang={lang}>
 					<a href={href("/news", lang)} class={ghostButton}><span aria-hidden="true">←&nbsp;</span><span {...strEdit.back}>{str.back}</span></a>
 				</p>
-				{/* Its width comes from its shape (`--ratio`), up to 600px tall and 800px wide (as `sizes` says): sized by the picture itself, it took no room
+				{/* Its width comes from its shape (`--ratio`), up to 600px tall and as wide as the text (736px, as `sizes` says): sized by the picture itself, it took no room
 				    until the file came in, then pushed the post down. The height limit stays, should the saved size be wrong. */}
 				{cover ? (
 					<img
 						src={cover.src}
-						{...sizedPhotoAttrs(cover.src, "(min-width: 840px) 800px, 100vw", cover.width)}
+						{...sizedPhotoAttrs(cover.src, "(min-width: 784px) 736px, 100vw", cover.width)}
 						width={cover.width}
 						height={cover.height}
 						alt={cover.alt}
 						style={`--ratio:${cover.width / cover.height}`}
 						{...edit?.cover}
-						class="mx-auto mb-5 block h-auto max-h-[600px] w-[min(100%,calc(600px*var(--ratio)))] rounded-lg object-contain shadow-(--shadow-card) min-[840px]:w-[min(100%,800px,calc(600px*var(--ratio)))]"
+						class="mx-auto mb-5 block h-auto max-h-[600px] w-[min(100%,46rem,calc(600px*var(--ratio)))] rounded-lg object-contain shadow-(--shadow-card)"
 					/>
 				) : null}
-				<header class="max-w-[46rem]">
+				<header class="mx-auto max-w-[46rem]">
 					<h1
 						class="font-display text-wine dark:text-gold-soft m-0 text-[clamp(24px,5.4vw,32px)] leading-[1.4] [word-break:auto-phrase]"
 						{...edit?.title}
@@ -112,10 +112,10 @@ const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 						</p>
 					) : null}
 				</header>
-				<div class="vl-prose mt-5 max-w-[46rem]" {...edit?.body}>
+				<div class="vl-prose mx-auto mt-5 max-w-[46rem]" {...edit?.body}>
 					<PortableText value={(post.body ?? []) as never} components={{ type: { gallery: PostGallery } }} />
 				</div>
-				<p class="m-0 mt-7" lang={lang}>
+				<p class="mx-auto mt-7 mb-0 max-w-[46rem]" lang={lang}>
 					<a href={href("/news", lang)} class={ghostButton}><span aria-hidden="true">←&nbsp;</span><span {...strEdit.back}>{str.back}</span></a>
 				</p>
 			</article>
