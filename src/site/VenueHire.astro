@@ -83,7 +83,7 @@ const checklist = rowTexts(text.enquire_checklist, lang);
 const slides = hireSlideshow.map((id) => getPhoto(id));
 const introPhoto = getPhoto(slides[0]?.id ?? photoRoles.room[0]);
 
-// Lenny asked for the listing three times down the page, so nobody misses it.
+// The listing appears once, at the bottom of the page.
 const spacemarket = { href: studio.spacemarketUrl, target: "_blank", rel: "noopener noreferrer", class: button };
 
 const section = "scroll-mt-4 pt-10 pb-2 sm:scroll-mt-40";
@@ -116,7 +116,6 @@ const bullet =
 			<p class="-mt-1.5 mb-[18px]" {...edit.rates_lead}>{text.rates_lead}</p>
 			<HireRates lang={lang} rates={rates} notes={notes} />
 			<p class="m-0 mt-1.5 font-bold" {...edit.cash_only}>{text.cash_only}</p>
-			<p class="m-0 mt-[18px]">{text.spacemarket_link && <a {...spacemarket} {...edit.spacemarket_link}>{text.spacemarket_link}</a>}</p>
 		</div>
 	</section>
 
@@ -125,7 +124,6 @@ const bullet =
 			<SectionHead lang={lang} id="space-title" title={text.specs_title ?? ""} titleEdit={edit.specs_title} />
 			<VenueSpecs lang={lang} specs={specs} />
 			<HireSlideshow client:visible lang={lang} photos={slides} label={text.slideshow_label ?? ""} className="mt-[18px]" />
-			<p class="m-0 mt-[18px]">{text.spacemarket_link && <a {...spacemarket} {...edit.spacemarket_link}>{text.spacemarket_link}</a>}</p>
 		</div>
 	</section>
 
