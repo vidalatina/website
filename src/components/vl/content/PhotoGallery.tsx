@@ -40,67 +40,46 @@ interface Place {
 }
 
 /**
- * Of moving one of `movable` to another column, or swapping it with one in another column, the change that brings
- * the columns' heights closest together (the least sum of their squares), if any does. `shift` is the height that
- * leaves tile `a`'s column for column `to`.
- */
-function bestChange(heights: number[], owner: number[], sums: number[], movable: number[]) {
-	const square = (x: number) => x * x;
-	const changes = movable.flatMap((a) => {
-		const from = owner[a] ?? 0;
-		const ha = heights[a] ?? 0;
-		return sums.flatMap((sumTo, to) => {
-			if (to === from) return [];
-			const others = movable.filter((b) => owner[b] === to);
-			return [
-				{ a, to, b: undefined, shift: ha },
-				...others.map((b) => ({ a, to, b, shift: ha - (heights[b] ?? 0) })),
-			].map((change) => {
-				const sumFrom = sums[from] ?? 0;
-				const gain = square(sumFrom) + square(sumTo) - square(sumFrom - change.shift) - square(sumTo + change.shift);
-				return { ...change, gain };
-			});
-		});
-	});
-	const best = changes.reduce<(typeof changes)[number] | undefined>((x, y) => (y.gain > (x?.gain ?? 1e-9) ? y : x), undefined);
-	return best;
-}
-
-/**
  * Where each tile goes in a masonry of `count` columns whose columns all end level.
  *
- * The photos run from the top left to the bottom right: the first row is the first photos, in order, and the last
- * tile (the one that shows "+N" when some are left out) ends the last column. Each photo between goes to the
- * shortest column, the room for the last tile held in the last column from the start; then tiles are moved or
- * swapped between columns while that evens them out (never one of the first row or the last).
- * What difference is left is spread over every tile of a column, each a little taller or shorter than its photo,
- * so no single tile is stretched. Within a column the tiles keep the photos' order.
+ * The photos read down each column, then on to the top of the next: the first column holds the first photos, the
+ * last column ends with the last one (the one that shows "+N" when some are left out). Where one column ends and
+ * the next begins is chosen to bring the columns' heights closest together (the least sum of their squares). What
+ * difference is left is spread over every tile of a column, each a little taller or shorter than its photo, so no
+ * single tile is stretched.
  */
 function placeTiles(heights: number[], count: number): Place[] {
 	const columns = Math.max(1, Math.min(count, heights.length));
-	const last = heights.length - 1;
-	const fixed = (i: number) => i < columns || i === last;
-	const owner = heights.map((_, i) => (i < columns ? i : columns - 1));
-	const sums = new Array<number>(columns).fill(0);
-	heights.forEach((h, i) => {
-		if (fixed(i)) sums[owner[i] ?? 0] = (sums[owner[i] ?? 0] ?? 0) + h;
-	});
-	for (let i = columns; i < last; i++) {
-		const shortest = sums.indexOf(Math.min(...sums));
-		owner[i] = shortest;
-		sums[shortest] = (sums[shortest] ?? 0) + (heights[i] ?? 0);
+	const n = heights.length;
+	const prefix = heights.reduce<number[]>((sums, h) => [...sums, (sums.at(-1) ?? 0) + h], [0]);
+	const run = (from: number, to: number) => (prefix[to] ?? 0) - (prefix[from] ?? 0);
+	// best[k][j]: the least cost of the first j photos in k columns; start[k][j]: where its last column starts.
+	const best = Array.from({ length: columns + 1 }, () => new Array<number>(n + 1).fill(Infinity));
+	const start = Array.from({ length: columns + 1 }, () => new Array<number>(n + 1).fill(0));
+	(best[0] ?? [])[0] = 0;
+	// The cheapest place for the last of k columns, ending before photo j, to start.
+	const cheapest = (k: number, j: number) => {
+		let found = { cost: Infinity, at: k - 1 };
+		for (let i = k - 1; i < j; i++) {
+			const cost = (best[k - 1]?.[i] ?? Infinity) + run(i, j) ** 2;
+			if (cost < found.cost) found = { cost, at: i };
+		}
+		return found;
+	};
+	for (let k = 1; k <= columns; k++) {
+		for (let j = k; j <= n; j++) {
+			const { cost, at } = cheapest(k, j);
+			(best[k] ?? [])[j] = cost;
+			(start[k] ?? [])[j] = at;
+		}
 	}
-	// Then even the columns out: move one tile to another column, or swap two between columns, whichever brings
-	// the columns' heights closest together (the least sum of their squares), until nothing helps.
-	const movable = heights.map((_, i) => i).filter((i) => !fixed(i));
-	for (let pass = 0; pass < 100; pass++) {
-		const change = bestChange(heights, owner, sums, movable);
-		if (!change) break;
-		const from = owner[change.a] ?? 0;
-		owner[change.a] = change.to;
-		if (change.b !== undefined) owner[change.b] = from;
-		sums[from] = (sums[from] ?? 0) - change.shift;
-		sums[change.to] = (sums[change.to] ?? 0) + change.shift;
+	const owner = new Array<number>(n).fill(0);
+	const sums = new Array<number>(columns).fill(0);
+	for (let k = columns, j = n; k > 0; k--) {
+		const i = start[k]?.[j] ?? 0;
+		for (let t = i; t < j; t++) owner[t] = k - 1;
+		sums[k - 1] = run(i, j);
+		j = i;
 	}
 	const total = Math.max(1, Math.round((sums.reduce((sum, h) => sum + h, 0) / columns) * ROWS));
 	const places: Place[] = heights.map(() => ({ column: 1, start: 1, end: 2 }));

@@ -126,7 +126,7 @@ const primaryAction = walkIn ? accessAction : { label: text.message_us ?? "", hr
 const secondaryAction = eventAction ?? (walkIn ? undefined : accessAction);
 
 const steps = rowsIn(text.first_night_steps, lang, ["title", "body"]);
-// In this order across the grid: the first photos make its first row and the last ends it, bottom right.
+// In this order down each column of the grid, left to right: the first at the top left, the last at the bottom right.
 const floor = [
 	"floor-social-bar",
 	"stage-latin-flamenco-band",
