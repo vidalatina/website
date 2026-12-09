@@ -74,7 +74,7 @@ describe("styles", () => {
 				return path === source || path.startsWith(`${source}/`);
 			});
 		const writesClasses = (path: string, text: string) =>
-			path.endsWith(".tsx") || (path.endsWith(".astro") && /\bclass(:list)?=/.test(text)) || (/\.(ts|js)$/.test(path) && (/\bcva\(/.test(text) || literals(text).some((l) => classy(l) && /(^|\s)((hover|focus|md|sm|lg|dark):|(bg|text|px|py|rounded|gap|font|border)-)/.test(l))));
+			path.endsWith(".tsx") || (path.endsWith(".astro") && /\bclass(Name|:list)?=/.test(text)) || (/\.(ts|js)$/.test(path) && (/\bcva\(/.test(text) || literals(text).some((l) => classy(l) && /(^|\s)((hover|focus|md|sm|lg|dark):|(bg|text|px|py|rounded|gap|font|border)-)/.test(l))));
 		for (const [path, text] of files) {
 			if (writesClasses(path, text)) expect(scanned(path), `${path}: add an @source line for it to src/styles/global.css`).toBe(true);
 		}

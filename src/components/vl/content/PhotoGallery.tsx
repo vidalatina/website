@@ -3,7 +3,6 @@ import * as Lightbox from "@ramka/react/lightbox";
 import type { CSSProperties } from "react";
 import type { Lang, Photo } from "@/data/types";
 import { usePhotoInUrl } from "@/lib/photo-in-url";
-import { cn } from "@/lib/utils";
 import { PhotoViewer } from "./PhotoViewer";
 import { strings } from "./strings";
 
@@ -16,6 +15,9 @@ export interface PhotoGalleryProps {
 	limit?: number;
 	/** Morph the thumbnail into the viewer. Tests turn it off: the morph crashes headless Chromium inside the Vitest frame. */
 	morph?: boolean;
+	/** How wide a tile is on the page, in the form of the `sizes` attribute. */
+	tileSizes?: string;
+	/** The block's own spacing and width: the home page sets it in the page column (`shell`). */
 	className?: string;
 }
 
@@ -78,7 +80,7 @@ function placeTiles(heights: number[], count: number): Place[] {
 	return places;
 }
 
-export function PhotoGallery({ lang, photos, title, id, limit = 12, morph = true, className }: PhotoGalleryProps) {
+export function PhotoGallery({ lang, photos, title, id, limit = 12, morph = true, tileSizes = "(min-width: 1060px) 250px, (min-width: 1024px) 25vw, 33vw", className }: PhotoGalleryProps) {
 	const s = strings[lang];
 	const total = photos.length;
 	const shown = photos.slice(0, Math.max(1, limit));
@@ -89,7 +91,7 @@ export function PhotoGallery({ lang, photos, title, id, limit = 12, morph = true
 	const inUrl = usePhotoInUrl(photos.map((p) => p.id));
 
 	return (
-		<section id={id} lang={lang} data-photos={photos.map((p) => p.id).join(" ")} aria-label={title ? undefined : s.galleryLabel} className={cn("shell py-16 sm:py-24", className)}>
+		<section id={id} lang={lang} data-photos={photos.map((p) => p.id).join(" ")} aria-label={title ? undefined : s.galleryLabel} className={className}>
 			{title ? (
 				<h2 className="font-display mb-10 text-4xl leading-[1.05] text-balance sm:text-6xl">{title}</h2>
 			) : null}
@@ -147,7 +149,7 @@ export function PhotoGallery({ lang, photos, title, id, limit = 12, morph = true
 												<img
 													ref={imageRef}
 													src={p.src}
-													{...sizedPhoto(p.src, "(min-width: 1060px) 250px, (min-width: 1024px) 25vw, 33vw", p.width)}
+													{...sizedPhoto(p.src, tileSizes, p.width)}
 													width={p.width}
 													height={p.height}
 													alt={p.alt[lang]}
