@@ -128,9 +128,9 @@ export default defineConfig({
 			// Visitors get kept pages, the same for everyone. An editor gets an "Edit" button on them, which
 			// reloads the page fresh with the editing toolbar.
 			toolbar: "client",
-			// Areas of the dashboard the site does not use: its menu is in code, it has no sidebar boxes and no comments,
-			// and nothing is imported. Hiding only takes the link out of the sidebar; to bring one back, remove its name.
-			admin: { hiddenNavItems: ["comments", "menus", "widgets", "import"] },
+			// Areas of the dashboard the site does not use: it has no sidebar boxes and no comments, and nothing is
+			// imported. Hiding only takes the link out of the sidebar; to bring one back, remove its name.
+			admin: { hiddenNavItems: ["comments", "widgets", "import"] },
 			// Updating EmDash is the developer's job; editors do not need the notice.
 			updateCheck: false,
 		}),
