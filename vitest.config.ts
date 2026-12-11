@@ -3,6 +3,8 @@ import react from "@vitejs/plugin-react";
 import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
 
+const timed = "src/components/vl/content/HireSlideshow.test.tsx";
+
 // Component tests run in a real browser, separate from the Astro and
 // Cloudflare build, so a component can be iterated on without the dev server.
 export default defineConfig({
@@ -35,12 +37,18 @@ export default defineConfig({
 		],
 	},
 	test: {
-		include: ["src/**/*.test.{ts,tsx}"],
 		setupFiles: ["./src/test/setup.ts"],
 		browser: {
 			enabled: true,
 			provider: playwright(),
 			instances: [{ browser: "chromium", viewport: { width: 1280, height: 800 } }],
 		},
+		// Test files run side by side in one browser page and share its thread. The slideshow's swipe test sends
+		// wheel events a frame apart and the carousel reads a swipe from their timing: beside other files a late
+		// event made a swipe turn no photo, or two. It runs after the others, alone.
+		projects: [
+			{ extends: true, test: { name: "components", include: ["src/**/*.test.{ts,tsx}"], exclude: [timed] } },
+			{ extends: true, test: { name: "timed", include: [timed], sequence: { groupOrder: 1 } } },
+		],
 	},
 });
