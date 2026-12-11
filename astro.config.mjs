@@ -8,7 +8,7 @@ import { formsPlugin } from "@emdash-cms/plugin-forms";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import emdash from "emdash/astro";
-import { entryPages, lists, publicPages } from "./src/site/routes.ts";
+import { entryPages, lists, publicPages, siteMenuName } from "./src/site/routes.ts";
 
 // Cloudflare keeps each rendered page and serves it to visitors without running the site or reading the
 // database. EmDash clears the kept pages when something is published: it clears by the name of the list
@@ -20,7 +20,8 @@ import { entryPages, lists, publicPages } from "./src/site/routes.ts";
 // run out at midnight (see `keepUntilMidnight`). "all" is ours, to clear everything by hand. A deploy
 // empties the store, so `bun run deploy` ends by asking for every page from Osaka (aws/fill-store.yaml).
 // The pages and the lists are named in src/site/routes.ts.
-const kept = { maxAge: 86_400, swr: 86_400, tags: [...lists, "emdash:settings", "all"] };
+// "emdash:menu:<name>" is the name EmDash clears by when the menu is changed in the dashboard.
+const kept = { maxAge: 86_400, swr: 86_400, tags: [...lists, "emdash:settings", `emdash:menu:${siteMenuName}`, "all"] };
 const pages = [...publicPages, ...entryPages].map((page) => (page === "/" ? "" : page));
 const routeRules = {
 	...Object.fromEntries(pages.flatMap((page) => [[page || "/", kept], [`/en${page}`, kept]])),

@@ -245,7 +245,7 @@ const pendingJson = editing ? JSON.stringify([...lists.editing.pending, ...pendi
 	<body class="flex min-h-dvh flex-col">
 		<EmDashBodyStart page={pageCtx} />
 		<SkipLink lang={lang} />
-		<SiteHeader lang={lang} tagline={studio.headerTagline} currentPath={path} altHref={altHref} />
+		<SiteHeader lang={lang} tagline={studio.headerTagline} menu={studio.menu} currentPath={path} altHref={altHref} />
 		<main id="main" tabindex="-1" class="flex-1 outline-none">
 			<slot />
 		</main>

@@ -1,12 +1,16 @@
-import type { Lang, Shown } from "@/data/types";
+import type { Lang, MenuLink, Shown } from "@/data/types";
 import { href } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { siteMenu, strings } from "./strings";
+import { strings } from "./strings";
 
-/** "page" on the page itself, "true" on a page inside its section (an event under /events). */
-const currentState = (path: string, currentPath: string) => {
-	if (currentPath === path) return "page" as const;
-	if (path !== "/" && currentPath.startsWith(`${path}/`)) return "true" as const;
+/**
+ * "page" on the page itself, "true" on a page inside its section (an event under /events). Both are addresses
+ * with their language ("/en/events"); the home page is not a section every page is inside.
+ */
+const currentState = (link: string, current: string, home: string) => {
+	const to = link.length > 1 ? link.replace(/\/$/, "") : link;
+	if (current === to) return "page" as const;
+	if (to !== home && current.startsWith(`${to}/`)) return "true" as const;
 	return undefined;
 };
 
@@ -84,16 +88,21 @@ function ThemeToggle({ lang }: { lang: Lang }) {
 export function SiteHeader({
 	lang,
 	tagline,
+	menu,
 	currentPath,
 	altHref,
 }: {
 	lang: Lang;
+	/** The row of pills, in the page's language (`getStudio().menu`). */
+	menu: MenuLink[];
 	/** The line under the name, from the shared form. */
 	tagline: Shown;
 	currentPath: string;
 	altHref: string;
 }) {
 	const s = strings[lang];
+	const home = href("/", lang);
+	const current = href(currentPath, lang);
 	return (
 		<header className="bg-wine text-on-wine z-40 shadow-[0_4px_18px_rgba(43,5,12,0.35)] sm:sticky sm:top-0">
 			<div className="mx-auto max-w-[1060px] ps-[max(1.25rem,env(safe-area-inset-left,0px))] pe-[max(1.25rem,env(safe-area-inset-right,0px))] pt-3.5 pb-3">
@@ -135,12 +144,13 @@ export function SiteHeader({
 				</div>
 				<nav aria-label={s.primaryNav} className="mt-3">
 					<ul className="m-0 flex list-none flex-wrap gap-2 p-0">
-						{siteMenu.map((item) => {
-							const state = currentState(item.path, currentPath);
+						{menu.map((item) => {
+							const state = currentState(item.href, current, home);
 							return (
-								<li key={item.path} className="flex-auto">
+								<li key={item.href} className="flex-auto">
 									<a
-										href={href(item.path, lang)}
+										href={item.href}
+										{...(item.newTab ? { target: "_blank", rel: "noreferrer" } : {})}
 										aria-current={state}
 										className={cn(
 											"group/pill flex min-h-11 w-full flex-col items-center justify-center rounded-full border-[1.5px] border-on-wine/35 px-2.5 lift-[7px] text-center text-[14.5px] leading-[1.25] font-bold text-on-wine no-underline transition-[color,background-color,border-color,scale] duration-150 ease-out hover:border-gold-soft motion-safe:active:scale-[0.97] motion-reduce:transition-none",
@@ -148,7 +158,7 @@ export function SiteHeader({
 											goldFocus,
 										)}
 									>
-										<span lang={lang}>{item.label[lang]}</span>
+										<span lang={lang}>{item.label}</span>
 									</a>
 								</li>
 							);

@@ -1,6 +1,7 @@
 import { texts } from "@/test/texts";
 import { site } from "@/data/site";
 import { nightTexts } from "@/components/vl/schedule/test-fixtures";
+import { menuIn } from "@/components/vl/shell/strings";
 import type { Contact, Lang, Studio } from "@/data/types";
 
 /** How to reach the studio, as `getStudio()` gives it outside edit mode. */
@@ -21,6 +22,7 @@ export const contact: Contact = {
 /** The studio in one language, as `getStudio()` gives it outside edit mode. */
 export const studioIn = (lang: Lang): Studio => ({
 	...contact,
+	menu: menuIn(lang),
 	mapUrl: site.mapUrl,
 	spacemarketUrl: site.spacemarketUrl,
 	address: { text: site.address[lang] },

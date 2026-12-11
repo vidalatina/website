@@ -17,6 +17,12 @@ export const formCollection = (page: string) => `page_${page.replace(/-/g, "_")}
 /** Every list a public page can show something of: a stored page is cleared when one of them is published. */
 export const lists = ["prices", "details", "calendar_changes", "events", "regular_nights", "photos", "month_calendars", "news", ...pageForms.map(formCollection)];
 
+/**
+ * The menu of the header and the footer, in the dashboard's Menus: one per language under this name.
+ * A stored page is cleared when it changes.
+ */
+export const siteMenuName = "primary";
+
 /** The pages a visitor can open, as language-neutral paths, in the order the sitemap lists them. */
 export const publicPages = ["/", "/lessons", "/events", "/venue-hire", "/about", "/news", "/access"];
 

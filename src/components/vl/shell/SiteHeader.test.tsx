@@ -3,6 +3,7 @@ import { page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { texts } from "@/test/texts";
 import { SiteHeader } from "./SiteHeader";
+import { menuIn } from "./strings";
 
 const shots = "../../../../.screenshots/shell";
 
@@ -17,7 +18,7 @@ afterEach(async () => {
 function Page({ lang, path, alt }: { lang: "ja" | "en"; path: string; alt: string }) {
 	return (
 		<div lang={lang}>
-			<SiteHeader tagline={{ text: texts.headerTagline[lang] }} lang={lang} currentPath={path} altHref={alt} />
+			<SiteHeader tagline={{ text: texts.headerTagline[lang] }} menu={menuIn(lang)} lang={lang} currentPath={path} altHref={alt} />
 			<div className="shell py-16">
 				<p className="font-display text-5xl">11.27 Fri</p>
 				<p className="text-muted-foreground mt-4 max-w-prose">
@@ -109,4 +110,27 @@ test("a pill shows a gold outline when focused from the keyboard", async () => {
 	expect(document.activeElement).toBe(pill);
 	await expect.poll(() => getComputedStyle(pill).outlineStyle).toBe("solid");
 	expect(getComputedStyle(pill).outlineWidth).toBe("3px");
+});
+
+test("a menu from the dashboard: its own words and order, an outside link in a new tab", async () => {
+	await page.viewport(1024, 768);
+	const menu = [
+		{ href: "/en/lessons", label: "Classes" },
+		{ href: "/en/events/", label: "What's on" },
+		{ href: "https://www.instagram.com/vidalatinajapan/", label: "Instagram", newTab: true },
+	];
+	const screen = await render(
+		<div lang="en">
+			<SiteHeader tagline={{ text: texts.headerTagline.en }} menu={menu} lang="en" currentPath="/events/open-stage-4" altHref="/events/open-stage-4" />
+		</div>,
+	);
+	const nav = screen.getByRole("navigation", { name: "Main" });
+	expect(nav.getByRole("link").elements().map((link) => link.textContent)).toEqual(["Classes", "What's on", "Instagram"]);
+	// An address typed with a closing slash still marks its section.
+	await expect.element(nav.getByRole("link", { name: "What's on" })).toHaveAttribute("aria-current", "true");
+	await expect.element(nav.getByRole("link", { name: "Classes" })).not.toHaveAttribute("aria-current");
+	const outside = nav.getByRole("link", { name: "Instagram" });
+	await expect.element(outside).toHaveAttribute("target", "_blank");
+	await expect.element(outside).toHaveAttribute("rel", "noreferrer");
+	await expect.element(outside).not.toHaveAttribute("aria-current");
 });
