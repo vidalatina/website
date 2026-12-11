@@ -1,9 +1,8 @@
 import type { Lang, Studio } from "@/data/types";
-import { href } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { goldFocus } from "./SiteHeader";
 import { SocialLinks } from "./SocialLinks";
-import { siteMenu, strings } from "./strings";
+import { strings } from "./strings";
 
 /** The mockup's footer: the wordmark, address, email and phone, the social pills and a row of page pills. */
 export function SiteFooter({ lang, studio }: { lang: Lang; studio: Studio }) {
@@ -41,16 +40,17 @@ export function SiteFooter({ lang, studio }: { lang: Lang; studio: Studio }) {
 				/>
 				<nav aria-label={s.footerNav}>
 					<ul className="mx-0 mt-4 mb-1.5 flex list-none flex-wrap justify-center gap-2 p-0">
-						{siteMenu.map((item) => (
-							<li key={item.path}>
+						{studio.menu.map((item) => (
+							<li key={item.href}>
 								<a
-									href={href(item.path, lang)}
+									href={item.href}
+									{...(item.newTab ? { target: "_blank", rel: "noreferrer" } : {})}
 									className={cn(
 										"text-on-wine hover:border-gold-soft inline-flex min-h-10 items-center rounded-full border border-[rgba(232,207,154,0.5)] px-[18px] lift-2 text-sm font-bold no-underline",
 										goldFocus,
 									)}
 								>
-									{item.label[lang]}
+									{item.label}
 								</a>
 							</li>
 						))}

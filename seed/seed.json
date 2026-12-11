@@ -2746,6 +2746,95 @@
 			]
 		}
 	],
+	"menus": [
+		{
+			"id": "menu-primary",
+			"name": "primary",
+			"label": "Primary",
+			"locale": "ja",
+			"items": [
+				{
+					"type": "custom",
+					"label": "ホーム",
+					"url": "/"
+				},
+				{
+					"type": "custom",
+					"label": "レッスンと料金",
+					"url": "/lessons"
+				},
+				{
+					"type": "custom",
+					"label": "イベント",
+					"url": "/events"
+				},
+				{
+					"type": "custom",
+					"label": "会場貸出",
+					"url": "/venue-hire"
+				},
+				{
+					"type": "custom",
+					"label": "私たちについて",
+					"url": "/about"
+				},
+				{
+					"type": "custom",
+					"label": "ブログ",
+					"url": "/news"
+				},
+				{
+					"type": "custom",
+					"label": "アクセス・お問い合わせ",
+					"url": "/access"
+				}
+			]
+		},
+		{
+			"id": "menu-primary-en",
+			"name": "primary",
+			"label": "Primary",
+			"locale": "en",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Home",
+					"url": "/en"
+				},
+				{
+					"type": "custom",
+					"label": "Lessons & Prices",
+					"url": "/en/lessons"
+				},
+				{
+					"type": "custom",
+					"label": "Events",
+					"url": "/en/events"
+				},
+				{
+					"type": "custom",
+					"label": "Venue Hire",
+					"url": "/en/venue-hire"
+				},
+				{
+					"type": "custom",
+					"label": "About",
+					"url": "/en/about"
+				},
+				{
+					"type": "custom",
+					"label": "Blog",
+					"url": "/en/news"
+				},
+				{
+					"type": "custom",
+					"label": "Contact & Access",
+					"url": "/en/access"
+				}
+			],
+			"translationOf": "menu-primary"
+		}
+	],
 	"content": {
 		"events": [
 			{

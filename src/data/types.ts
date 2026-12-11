@@ -157,8 +157,19 @@ export interface NightTexts {
 	chooseDay: Shown;
 }
 
+/** One link of the header's and footer's menu, in the page's language. */
+export interface MenuLink {
+	/** A page of the site ("/lessons", "/en/lessons") or a full address elsewhere. */
+	href: string;
+	label: string;
+	/** Set in the dashboard to open the link in a new tab. */
+	newTab?: boolean;
+}
+
 /** The studio as every page shows it: how to reach it, and the texts of the shared form. */
 export interface Studio extends Contact {
+	/** The menu of the header and the footer (the dashboard's Menus). */
+	menu: MenuLink[];
 	mapUrl: string;
 	spacemarketUrl: string;
 	address: Shown;

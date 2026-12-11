@@ -1,4 +1,5 @@
-import type { L10n, Lang } from "@/data/types";
+import type { L10n, Lang, MenuLink } from "@/data/types";
+import { href } from "@/lib/format";
 
 export interface NavItem {
 	path: string;
@@ -6,7 +7,8 @@ export interface NavItem {
 }
 
 /**
- * The row of buttons in the header, with the wording of Lenny's mockup. The footer repeats it.
+ * The row of buttons in the header, with the wording of Lenny's mockup. The footer repeats it. The studio
+ * changes it in the dashboard's Menus; this one is shown while a site has no menu there, or an empty one.
  */
 export const siteMenu: NavItem[] = [
 	{ path: "/", label: { ja: "ホーム", en: "Home" } },
@@ -17,6 +19,9 @@ export const siteMenu: NavItem[] = [
 	{ path: "/news", label: { ja: "ブログ", en: "Blog" } },
 	{ path: "/access", label: { ja: "アクセス・お問い合わせ", en: "Contact & Access" } },
 ];
+
+/** The code's menu in one language, as the dashboard's would arrive. */
+export const menuIn = (lang: Lang): MenuLink[] => siteMenu.map((item) => ({ href: href(item.path, lang), label: item.label[lang] }));
 
 export const strings = {
 	ja: {
