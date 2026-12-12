@@ -1,4 +1,3 @@
-import { env } from "cloudflare:workers";
 import type { APIContext, MiddlewareNext } from "astro";
 import { defineMiddleware } from "astro:middleware";
 import { refuseRequest } from "@/plugins/page-guard";
@@ -38,18 +37,7 @@ async function refusedRequest(request: Request, path: string): Promise<Response 
 	return new Response(JSON.stringify({ error: { code: "PAGE_FORM_DUPLICATE", message: reason } }), { status: 409, headers });
 }
 
-/**
- * The preview copy (`env.preview` in wrangler.jsonc) sets `ROBOTS` to "noindex": every answer then tells search
- * engines to leave it out, so they only ever list the live site.
- */
-export const onRequest = defineMiddleware(async (context, next) => {
-	const response = await pages(context, next);
-	const robots: unknown = Reflect.get(env, "ROBOTS");
-	if (typeof robots !== "string" || !robots) return response;
-	const answer = new Response(response.body, response);
-	answer.headers.set("X-Robots-Tag", robots);
-	return answer;
-});
+export const onRequest = defineMiddleware(pages);
 
 /** Pages are read to the end before they are kept or shown; the admin and files are not pages. */
 async function pages(context: APIContext, next: MiddlewareNext): Promise<Response> {

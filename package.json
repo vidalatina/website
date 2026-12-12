@@ -13,8 +13,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "deploy": "bun run build && bun run deploy:live",
-    "deploy:live": "emdash migrate --wrangler-config wrangler.jsonc --expected-target-fingerprint 5f64959cfd8b0ad0f11568d39a1f4dd48976062937175e849141c771167aca87 && wrangler deploy && bun run fill-store",
-    "deploy:preview": "CLOUDFLARE_ENV=preview astro build && wrangler deploy",
+    "deploy:live": "emdash migrate --d1 a953c6b1-b173-4f03-bf5c-0d90ae1eae21 --account-id 3093595b67d33d40e2cde2a13fcf5b97 --expected-target-fingerprint 5f64959cfd8b0ad0f11568d39a1f4dd48976062937175e849141c771167aca87 && cf deploy --prebuilt && bun run fill-store",
     "fill-store": "bun --env-file=.env run fill-store:request",
     "fill-store:request": "bun scripts/fill-store.ts",
     "fill-store:cfn": "bun --env-file=.env run fill-store:stack",
@@ -27,7 +26,7 @@
     "lint:oracles": "eslint oracles src"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.10",
+    "@astrojs/cloudflare": "^15.0.0",
     "@astrojs/react": "^7.1.9",
     "@emdash-cms/cloudflare": "1.7.1",
     "@emdash-cms/plugin-field-kit": "0.1.4",
@@ -38,7 +37,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-form": "^1.33.6",
     "@ui-sdk/react": "^0.1.0-beta.24",
-    "astro": "^7.4.14",
+    "astro": "^7.5.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "embla-carousel-react": "^8.6.0",
@@ -54,6 +53,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@cloudflare/vite-plugin": "^2.0.0",
     "@cloudflare/workers-types": "^5.20261207.1",
     "@tanstack/eslint-plugin-oracles": "0.0.1",
     "@tanstack/oracles": "0.0.1",
@@ -63,13 +63,13 @@
     "@ui-sdk/core": "^0.1.0-beta.24",
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/browser-playwright": "^5.1.2",
+    "cf": "^1.1.0",
     "eslint": "^10.16.0",
     "fast-check": "^4.11.0",
     "playwright": "^1.65.2",
     "schema-dts": "^2.1.0",
     "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2",
-    "vitest-browser-react": "^2.3.0",
-    "wrangler": "^4.171.1"
+    "vitest-browser-react": "^2.3.0"
   }
 }
