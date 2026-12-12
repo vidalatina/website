@@ -109,9 +109,7 @@ export default defineConfig({
 		react(),
 		emdash({
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),
-			// R2 is not enabled on the preview account yet. Building with EMDASH_NO_MEDIA=1 leaves out the media
-			// library (and the bucket binding) so the site can still be deployed; the pages do not use it.
-			...(process.env.EMDASH_NO_MEDIA ? {} : { storage: r2({ binding: "MEDIA" }) }),
+			storage: r2({ binding: "MEDIA" }),
 			// Row editors for the event times and prices, and the page forms' rule: one entry per language, opened
 			// straight from the sidebar (src/plugins/page-forms.ts).
 			plugins: [

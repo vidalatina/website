@@ -1,7 +1,7 @@
 /**
- * The Worker's entry (`main` in wrangler.jsonc): EmDash's Worker, as its Cloudflare guide sets it up, with the
- * cache on (`exports` in wrangler.jsonc). Workers Cache answers a stored page before the Worker runs, in the
- * data centre the visitor reached. That matters: `placement` runs the Worker near Tokyo, so anything that ran
+ * The Worker's entry (`entrypoint` in cloudflare.config.ts): EmDash's Worker, as its Cloudflare guide sets it up,
+ * with the cache on (`exports` in cloudflare.config.ts). Workers Cache answers a stored page before the Worker runs,
+ * in the data centre the visitor reached. That matters: `placement` runs the Worker near Tokyo, so anything that ran
  * code before the store (the gateway entrypoint this file had in December 2026) sent every visitor from Osaka
  * to Tokyo and back first, about 25 ms on every stored page.
  *

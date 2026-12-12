@@ -12,6 +12,8 @@ dist/
 data.db
 data.db-*
 uploads/
+# cf's build output, generated types and local state (the local database is under .cloudflare/state)
+.cloudflare/
 .wrangler/
 
 # Environment
@@ -19,7 +21,7 @@ uploads/
 .env.*
 !.env.example
 
-# Wrangler local secrets
+# Local secrets
 .dev.vars
 .dev.vars.*
 

@@ -1,7 +1,7 @@
 {
 	// The oracle tests are checked as they were written: without the stricter index access the site's code has.
 	"extends": "../tsconfig.json",
-	"include": ["./**/*", "../.astro/types.d.ts", "../worker-configuration.d.ts", "../emdash-env.d.ts"],
+	"include": ["./**/*", "../.astro/types.d.ts", "../.cloudflare/types/index.d.ts", "../emdash-env.d.ts"],
 	"exclude": [],
 	"compilerOptions": { "noUncheckedIndexedAccess": false, "noEmit": true }
 }

@@ -18,7 +18,6 @@ reviews:
     - "!bun.lock"
     - "!seed/seed.json"
     - "!emdash-env.d.ts"
-    - "!worker-configuration.d.ts"
     - "!src/data/photo-sizes.json"
     - "!src/data/photo-dimensions.json"
   # The rules code can check are tests (src/test/conventions.test.ts); these are the ones it cannot.
