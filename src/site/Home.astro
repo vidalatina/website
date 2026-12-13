@@ -113,6 +113,7 @@ const hotels = [
 		poster: (next && photoFor(next)) ?? (hotel.fallback as Photo),
 	};
 });
+hotels.sort((a, b) => (a.next?.date ?? "9999").localeCompare(b.next?.date ?? "9999"));
 const hotelSlugs = new Set(hotels.flatMap((hotel) => (hotel.next ? [hotel.next.slug] : [])));
 const comingUp = upcoming.filter((event) => !hotelSlugs.has(event.slug)).slice(0, 3);
 
