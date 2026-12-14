@@ -383,7 +383,7 @@
     @apply border-border outline-ring/50;
   }
   html {
-    @apply font-sans scroll-smooth;
+    @apply font-sans scroll-smooth overscroll-none;
     /* The header scrolls away on a phone and stays in place from 640px: in-page links land below it there. */
     scroll-padding-top: 1rem;
   }
