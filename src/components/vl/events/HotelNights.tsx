@@ -16,7 +16,7 @@ export interface HotelNightItem {
 	edit?: string;
 	prices: PriceTier[];
 	/** ISO date of the next one. */
-	nextDate?: string;
+	nextDate: string;
 	/** Said in red when the next one is off its usual Friday. */
 	moved?: Shown;
 	note?: Shown;
@@ -66,12 +66,10 @@ export function HotelNights({ items, lang, contact, className }: HotelNightsProp
 						)}
 					</h3>
 					{item.body ? <p {...item.body.edit} className="my-1.5">{item.body.text}</p> : null}
-					{item.nextDate ? (
-						<p className="my-1.5 font-black">
-							<span>{str.nextDate}</span>{" "}
-							<time dateTime={item.nextDate}>{formatDay(item.nextDate, lang, true)}</time>
-						</p>
-					) : null}
+					<p className="my-1.5 font-black">
+						<span>{str.nextDate}</span>{" "}
+						<time dateTime={item.nextDate}>{formatDay(item.nextDate, lang, true)}</time>
+					</p>
 
 					<h4 className="text-muted-foreground mt-3 mb-0 text-sm font-bold">{str.times}</h4>
 					<ul data-vl-edit={item.edit ? `${item.edit}:slots` : undefined} className="m-0 list-none p-0">
