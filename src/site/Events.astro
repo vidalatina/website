@@ -109,7 +109,7 @@ const hotelItems = [
 		own(home.data.moxy_body, home.edit.moxy_body),
 		"hotel-moxy-dancers",
 	),
-].filter((item) => item !== undefined).sort((a, b) => (a.nextDate ?? "").localeCompare(b.nextDate ?? ""));
+].filter((item) => item !== undefined).sort((a, b) => a.nextDate.localeCompare(b.nextDate));
 
 // The first special event with a banner (set in code, in `featuredBanners`) is shown on its own above the
 // others, and not again in the list.
