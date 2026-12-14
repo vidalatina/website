@@ -19,6 +19,13 @@ EmDash's database holds every text editors can change: one form per page (`page_
 - Labels in `src/components/vl/*/strings.ts` (buttons, form labels, errors) are not editable in the dashboard. To make one editable, give it a field in its form.
 - Agents editing content use EmDash's MCP server at `/_emdash/api/mcp`, and read each form's description first.
 
+## Adding a photo or flyer
+
+- For a permanent page image, save the original in `public/photos/` or `public/flyers/`, run `bun scripts/measure-photos.ts`, and register it in `src/data/photos.ts` with a stable ID, measured dimensions and Japanese and English alt text. Keep EmDash upload URLs out of page templates.
+- Read the image through `getLists(lang).photo` after awaiting the page's existing batch (see `getPhoto("bonenkai")` in `src/site/VenueHire.astro`). For a new ID, provision matching linked Japanese and English Photos entries with key `photos.<id>` and slug `photos-<id>` locally and on live through EmDash MCP, then refresh the seed. The seed only initializes new databases. For a replacement, use Replace on the existing entry and keep its key.
+- For flyers and photos visitors should enlarge, use `<ZoomablePhoto client:visible lang={lang} photo={getPhoto(id)} sizes="…" />` with the actual displayed sizes and the localized `enlargeChip` as in VenueHire. The component supplies responsive images and the fullscreen controls. A plain `<img>` with `sizedPhotoAttrs` only handles responsive loading.
+- Check both languages, open the image by click and keyboard, zoom and close it. Verify the dashboard replacement and alt text in edit mode.
+
 ## Edit mode (nothing fails when this is forgotten: check a new text in edit mode, `?_edit` while signed in)
 
 - Each dashboard text on a page needs EmDash's edit attribute on the element that shows it: `<h2 {...entry.edit.title}>{entry.data.title}</h2>` in Astro; a component gets `{ text, edit }` and spreads `{...text.edit}` on the element. A list's text arrives with its `edit` already set (`getLists`).

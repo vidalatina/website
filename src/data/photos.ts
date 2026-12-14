@@ -509,6 +509,16 @@ export const flyers: Record<string, Photo> = {
 			en: "Poster for Salsa Night at Moxy Osaka Honmachi on Friday 18 December: a beginner salsa and bachata lesson, then a salsa night with DJ Mio.",
 		},
 	},
+	bonenkai: {
+		id: "bonenkai",
+		src: "/flyers/bonenkai.jpg",
+		width: 1080,
+		height: 1350,
+		alt: {
+			ja: "忘年会・新年会のためのVIDA LATINA会場貸出案内。",
+			en: "Vida Latina venue hire flyer for year-end and New Year parties.",
+		},
+	},
 	"venue-hire": {
 		id: "venue-hire",
 		src: "/flyers/venue-hire.jpg",

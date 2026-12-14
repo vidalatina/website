@@ -6768,6 +6768,39 @@
 				}
 			},
 			{
+				"id": "photo-photos-bonenkai",
+				"slug": "photos-bonenkai",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Year-end and New Year parties",
+					"image": {
+						"src": "/flyers/bonenkai.jpg",
+						"width": 1080,
+						"height": 1350
+					},
+					"alt": "忘年会・新年会のためのVIDA LATINA会場貸出案内。",
+					"key": "photos.bonenkai"
+				}
+			},
+			{
+				"id": "photo-photos-bonenkai-en",
+				"slug": "photos-bonenkai",
+				"locale": "en",
+				"translationOf": "photo-photos-bonenkai",
+				"status": "published",
+				"data": {
+					"name": "Year-end and New Year parties",
+					"image": {
+						"src": "/flyers/bonenkai.jpg",
+						"width": 1080,
+						"height": 1350
+					},
+					"alt": "Vida Latina venue hire flyer for year-end and New Year parties.",
+					"key": "photos.bonenkai"
+				}
+			},
+			{
 				"id": "photo-photos-venue-hire",
 				"slug": "photos-venue-hire",
 				"locale": "ja",
