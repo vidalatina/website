@@ -10,9 +10,10 @@ import { card } from "@/components/vl/home/styles";
 import { splitFeatured, upcomingEvents } from "@/data/events";
 import { getLists } from "@/content/lists";
 import { createSchedule } from "@/data/schedule";
-import type { EditAttrs, Lang, Shown, VenueId } from "@/data/types";
+import type { EditAttrs, Lang, Shown } from "@/data/types";
 import { dayOfMonth, parseDay, keepUntilMidnight, todayInOsaka } from "@/lib/format";
 import Site from "@/layouts/Site.astro";
+import { hotelNights, type Hotel } from "@/site/hotel-nights";
 import { eventHref } from "@/site/shared";
 
 interface Props {
@@ -36,11 +37,11 @@ const today = todayInOsaka();
 if (Astro.cache?.enabled && Astro.cache.options.maxAge !== undefined) Astro.cache.set(keepUntilMidnight());
 const toEvent = eventHref(lang);
 const { events, photoFor, photo: getPhoto, venues, priced } = lists;
-const { getNights } = createSchedule(events, lists.changes, lists.regular);
+const schedule = createSchedule(events, lists.changes, lists.regular);
 const list = upcomingEvents(events, today);
 
 // The next night at each hotel, read from the schedule (which knows the dates the hotels move).
-const ahead = getNights(today, 90);
+const nextAt = hotelNights(schedule, lists.regular, today);
 const ordinal = (n: number) => (["1st", "2nd", "3rd", "4th", "5th"] as const)[n - 1];
 
 // The next night at each hotel has its card under the hotel nights; the special events are the rest.
@@ -48,17 +49,16 @@ const hotelSlugs = new Set<string>();
 
 function hotelItem(
 	id: string,
-	venue: VenueId,
+	venue: Hotel,
 	title: HotelNightItem["title"],
-	usualWeek: number,
 	when: HotelNightItem["when"],
 	body: HotelNightItem["body"],
 	fallback: string,
 	note?: HotelNightItem["note"],
 ): HotelNightItem | undefined {
-	const next = ahead.find((n) => n.venue === venue && n.status === "open" && parseDay(n.date).getUTCDay() === 5);
-	if (!next) return undefined;
-	const week = Math.ceil(dayOfMonth(next.date) / 7);
+	const scheduled = nextAt(venue);
+	if (!scheduled) return undefined;
+	const { next, week, moved } = scheduled;
 	const month = parseDay(next.date).getUTCMonth() + 1;
 	const monthEn = new Intl.DateTimeFormat("en-GB", { month: "long", timeZone: "UTC" }).format(parseDay(next.date));
 	const event = next.eventSlug ? events.find((e) => e.slug === next.eventSlug) : undefined;
@@ -74,7 +74,7 @@ function hotelItem(
 		prices: priced(next.prices),
 		nextDate: next.date,
 		moved:
-			week === usualWeek
+			!moved
 				? undefined
 				: {
 						text: {
@@ -94,7 +94,6 @@ const hotelItems = [
 		"w-osaka",
 		"w-osaka",
 		own(text.w_osaka_title, edit.w_osaka_title),
-		1,
 		own(text.w_osaka_when, edit.w_osaka_when),
 		own(home.data.w_osaka_body, home.edit.w_osaka_body),
 		"hotel-w-osaka-night",
@@ -104,7 +103,6 @@ const hotelItems = [
 		"moxy",
 		"moxy-honmachi",
 		own(text.moxy_title, edit.moxy_title),
-		3,
 		own(text.moxy_when, edit.moxy_when),
 		own(home.data.moxy_body, home.edit.moxy_body),
 		"hotel-moxy-dancers",
