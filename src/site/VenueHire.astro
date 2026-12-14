@@ -13,6 +13,7 @@ import { hireRates } from "@/data/prices";
 import type { EditAttrs, Lang, PriceTier, Shown } from "@/data/types";
 import Site from "@/layouts/Site.astro";
 import { href } from "@/lib/format";
+import { sizedPhotoAttrs } from "@/lib/photo-sizes";
 import { rowTexts, shownIn } from "@/lib/rows";
 import { getLists } from "@/content/lists";
 
@@ -109,6 +110,10 @@ const bullet =
 		crumbs={[{ label: title }]}
 		accounts={studio.social}
 	/>
+
+	<div class="shell pt-6">
+		<img src="/_emdash/api/media/file/01M9SRGV8EZYKB2S4ZRJ2N39WQ.jpg" {...sizedPhotoAttrs("/_emdash/api/media/file/01M9SRGV8EZYKB2S4ZRJ2N39WQ.jpg", "(min-width: 640px) 560px, 100vw", 1080)} alt="忘年会・新年会 VIDA LATINA 会場貸出" width="1080" height="1350" class="mx-auto block h-auto w-full max-w-[560px] rounded-2xl" />
+	</div>
 
 	<section aria-labelledby="rates-title" id="rates" class={section}>
 		<div class="shell">
