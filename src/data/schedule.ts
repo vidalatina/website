@@ -527,8 +527,6 @@ export const createSchedule = (
 	for (const event of events) if (!byDate.has(event.date)) byDate.set(event.date, event);
 	const byChange = new Map(changes.map((change) => [change.date, change]));
 	const usual = (date: string): Night => {
-		// January 2027 Thursday change lives in code until dashboard entries catch up.
-		if (date >= "2027-01-01" && parseDay(date).getUTCDay() === 4) return patternNight(date);
 		if (!regular.length) return patternNight(date);
 		const night = regularFor(regular, date);
 		return night ? fromRegular(night, date) : closed(date);
