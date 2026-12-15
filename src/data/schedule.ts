@@ -527,6 +527,8 @@ export const createSchedule = (
 	for (const event of events) if (!byDate.has(event.date)) byDate.set(event.date, event);
 	const byChange = new Map(changes.map((change) => [change.date, change]));
 	const usual = (date: string): Night => {
+		// December 2026 Thursdays keep the old schedule; Kizomba starts in January.
+		if (date < "2027-01-01" && parseDay(date).getUTCDay() === 4) return patternNight(date);
 		if (!regular.length) return patternNight(date);
 		const night = regularFor(regular, date);
 		return night ? fromRegular(night, date) : closed(date);
