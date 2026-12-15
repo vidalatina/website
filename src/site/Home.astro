@@ -18,11 +18,10 @@ import { upcomingEvents } from "@/data/events";
 import { photoRoles } from "@/data/photos";
 import { hireRates } from "@/data/prices";
 import { getLists } from "@/content/lists";
-import { hotelNights } from "@/site/hotel-nights";
 import { createSchedule } from "@/data/schedule";
-import type { DanceStyle, EditAttrs, Lang, Night, PriceTier } from "@/data/types";
+import type { DanceStyle, EditAttrs, Lang, Night, Photo, PriceTier, VLEvent } from "@/data/types";
 import { loadNews } from "@/lib/news";
-import { addDays, formatDay, formatYen, href, parseDay, t, keepUntilMidnight, todayInOsaka } from "@/lib/format";
+import { addDays, dayOfMonth, formatDay, formatYen, href, parseDay, t, keepUntilMidnight, todayInOsaka } from "@/lib/format";
 import { rowsIn } from "@/lib/rows";
 import Site from "@/layouts/Site.astro";
 import { StyleLegend } from "@/components/vl/schedule/StyleLegend";
@@ -53,8 +52,7 @@ const today = todayInOsaka();
 // Only shortens a page that is being kept: one opted out earlier in the request stays out.
 if (Astro.cache?.enabled && Astro.cache.options.maxAge !== undefined) Astro.cache.set(keepUntilMidnight());
 const { events, photoFor, photo: getPhoto, venues, priced } = lists;
-const schedule = createSchedule(events, lists.changes, lists.regular);
-const { getMonth, getNight, getNights } = schedule;
+const { getMonth, getNight, getNights } = createSchedule(events, lists.changes, lists.regular);
 
 // Tonight, or the next open night when the studio is closed or booked out today.
 const tonight = getNight(today);
@@ -71,7 +69,7 @@ const monthNights = getMonth(year, month);
 // The colour key under the calendar names the styles this week and this month show, in this order.
 const styleOrder: DanceStyle[] = ["salsa", "bachata", "zouk", "kizomba", "social", "show"];
 const shownStyles = new Set([...monthNights, ...week].flatMap((night) => night.styles));
-const styles = styleOrder.filter((style) => shownStyles.has(style));
+const styles = styleOrder.filter((style) => style === "kizomba" || shownStyles.has(style));
 
 // The printed calendars from the dashboard's "Monthly calendars" list: this month's and any later one the
 // studio has published. The page is stored until midnight, so a month that is over drops off by itself.
@@ -83,14 +81,16 @@ const toEvent = eventHref(lang);
 
 // The next night at each hotel has its own card under "Hotel Nights"; "Coming up" shows the rest.
 const upcoming = upcomingEvents(events, today);
-const nextAt = hotelNights(schedule, lists.regular, today);
-const hotels = ([
+const nextAt = (venue: VLEvent["venue"]) => upcoming.find((event) => event.venue === venue);
+const nthWeekday = (date: string) => Math.ceil(dayOfMonth(date) / 7);
+const hotels = [
 	{
 		id: "w-osaka",
 		title: eventsPage.data.w_osaka_title,
 		when: eventsPage.data.w_osaka_when,
 		body: text.w_osaka_body,
 		edits: { title: eventsPage.edit.w_osaka_title, when: eventsPage.edit.w_osaka_when, body: edit.w_osaka_body },
+		usualWeek: 1,
 		fallback: getPhoto("hotel-w-osaka-night"),
 	},
 	{
@@ -99,22 +99,22 @@ const hotels = ([
 		when: eventsPage.data.moxy_when,
 		body: text.moxy_body,
 		edits: { title: eventsPage.edit.moxy_title, when: eventsPage.edit.moxy_when, body: edit.moxy_body },
+		usualWeek: 3,
 		fallback: getPhoto("hotel-moxy-dancers"),
 	},
-] as const).map((hotel) => {
-	const scheduled = nextAt(hotel.id);
-	const next = scheduled?.next;
-	const event = events.find((item) => item.slug === next?.eventSlug);
+].map((hotel) => {
+	const next = nextAt(hotel.id as VLEvent["venue"]);
 	return {
 		...hotel,
-		venue: venues[hotel.id],
+		venue: venues[hotel.id as VLEvent["venue"]],
 		next,
-		moved: scheduled?.moved,
-		poster: (event && photoFor(event)) ?? hotel.fallback,
+		// A date off the usual Friday is called out in red, as the mockup does for December.
+		moved: next ? nthWeekday(next.date) !== hotel.usualWeek : false,
+		poster: (next && photoFor(next)) ?? (hotel.fallback as Photo),
 	};
 });
 hotels.sort((a, b) => (a.next?.date ?? "9999").localeCompare(b.next?.date ?? "9999"));
-const hotelSlugs = new Set(hotels.flatMap((hotel) => (hotel.next?.eventSlug ? [hotel.next.eventSlug] : [])));
+const hotelSlugs = new Set(hotels.flatMap((hotel) => (hotel.next ? [hotel.next.slug] : [])));
 const comingUp = upcoming.filter((event) => !hotelSlugs.has(event.slug)).slice(0, 3);
 
 
@@ -462,8 +462,8 @@ const inlineLink =
 								<span {...hotel.venue.name.edit}>{t(hotel.venue.name, lang)}</span> ・ <span {...edit.hotel_hours}>{text.hotel_hours}</span>
 							</p>
 							<p class="border-border mt-auto flex flex-wrap gap-x-4 gap-y-1 border-t border-dashed pt-3 text-[14.5px]">
-								{hotel.next?.eventSlug ? (
-									<a href={toEvent(hotel.next.eventSlug)} class={inlineLink}>
+								{hotel.next ? (
+									<a href={toEvent(hotel.next.slug)} class={inlineLink}>
 										{evStr.nextDetails}
 									</a>
 								) : null}

@@ -281,7 +281,7 @@
     --style-salsa: oklch(0.56 0.17 35);
     --style-bachata: oklch(0.55 0.17 350);
     --style-zouk: oklch(0.52 0.14 285);
-    --style-kizomba: oklch(0.52 0.1 200);
+    --style-kizomba: oklch(0.52 0.14 150);
     --style-social: var(--gold);
     --style-show: var(--wine);
 }
@@ -310,7 +310,7 @@
         --style-salsa: oklch(0.72 0.17 35);
         --style-bachata: oklch(0.76 0.14 350);
         --style-zouk: oklch(0.76 0.11 285);
-        --style-kizomba: oklch(0.78 0.11 190);
+        --style-kizomba: oklch(0.78 0.14 150);
         --style-show: #f6ead6;
     }
 }
@@ -337,7 +337,7 @@
     --style-salsa: oklch(0.72 0.17 35);
     --style-bachata: oklch(0.76 0.14 350);
     --style-zouk: oklch(0.76 0.11 285);
-    --style-kizomba: oklch(0.78 0.11 190);
+    --style-kizomba: oklch(0.78 0.14 150);
     --style-show: var(--on-wine);
 }
 }
@@ -356,7 +356,7 @@
         --style-salsa: oklch(0.72 0.17 35);
         --style-bachata: oklch(0.76 0.14 350);
         --style-zouk: oklch(0.76 0.11 285);
-        --style-kizomba: oklch(0.78 0.11 190);
+        --style-kizomba: oklch(0.78 0.14 150);
         --style-show: var(--on-wine);
     }
 }
@@ -383,7 +383,7 @@
     @apply border-border outline-ring/50;
   }
   html {
-    @apply font-sans scroll-smooth overscroll-y-none;
+    @apply font-sans scroll-smooth;
     /* The header scrolls away on a phone and stays in place from 640px: in-page links land below it there. */
     scroll-padding-top: 1rem;
   }
