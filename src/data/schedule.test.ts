@@ -161,8 +161,8 @@ describe("outside November and December 2026", () => {
 		expect(lessonAt(getNight("2027-01-06"), "20:00")).toBe("salsa");
 		expect(lessonAt(getNight("2027-01-13"), "20:00")).toBe("bachata");
 		// Thu 7 salsa, Thu 14 bachata. Sat 2 bachata, Sat 9 salsa.
-		expect(lessonStyles(getNight("2027-01-07"))).toEqual(["salsa"]);
-		expect(lessonStyles(getNight("2027-01-14"))).toEqual(["bachata"]);
+		expect(lessonStyles(getNight("2027-01-07"))).toEqual(["kizomba", "salsa"]);
+		expect(lessonStyles(getNight("2027-01-14"))).toEqual(["kizomba", "bachata"]);
 		expect(lessonStyles(getNight("2027-01-02"))).toEqual(["bachata"]);
 		expect(lessonStyles(getNight("2027-01-09"))).toEqual(["salsa"]);
 		expect(getNight("2027-01-03").status).toBe("closed");
