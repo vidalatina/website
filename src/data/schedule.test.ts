@@ -254,13 +254,14 @@ describe("outside November and December 2026", () => {
 		// Each hour has its own end, so the rows line up.
 		expect(rows.tuesday?.hours).toEqual([{ start: "19:00", end: "23:00", label: expect.any(Object) }]);
 		expect(rows.thursday?.hours?.map(({ start, end }) => [start, end])).toEqual([
-			["19:30", "20:30"],
-			["20:30", "23:00"],
+			["19:00", "20:00"],
+			["20:00", "21:00"],
+			["21:00", "23:00"],
 		]);
 		// Which weeks have which class, named from the nights' weeks.
 		expect(rows.thursday?.lines).toEqual([
-			{ ja: "サルサ(On1)（第1・第3・第5週）", en: "Salsa On1 (1st, 3rd and 5th weeks)" },
-			{ ja: "バチャータ（第2・第4週）", en: "Bachata (2nd and 4th weeks)" },
+			{ ja: "キゾンバ ＋ サルサ(On1)（第1・第3・第5週）", en: "Kizomba + Salsa On1 (1st, 3rd and 5th weeks)" },
+			{ ja: "キゾンバ ＋ バチャータ（第2・第4週）", en: "Kizomba + Bachata (2nd and 4th weeks)" },
 		]);
 		expect(rows.wednesday?.lines?.map((line) => line.en)).toEqual([
 			"Zouk + Salsa On1 (1st, 3rd and 5th weeks)",
