@@ -290,7 +290,7 @@ const fromRegular = (night: RegularNight, date: string, note?: L10n): Night => (
 	status: "open",
 	title: night.title,
 	venue: night.venue,
-	styles: night.styles,
+	styles: [...new Set(night.slots.map((s)=>s.style).filter(Boolean))] as Night["styles"],
 	slots: night.slots,
 	prices: night.prices ? tiers[night.prices] : [],
 	booking: night.booking,

@@ -279,7 +279,7 @@
 
     /* One colour per dance style, for the dots and tags in the schedule. */
     --style-salsa: oklch(0.56 0.17 35);
-    --style-bachata: oklch(0.55 0.17 350);
+    --style-bachata: oklch(0.62 0.13 220);
     --style-zouk: oklch(0.52 0.14 285);
     --style-kizomba: oklch(0.52 0.14 150);
     --style-social: var(--gold);
@@ -308,7 +308,7 @@
         --cream: #f6ead6;
         --highlight: var(--gold-soft);
         --style-salsa: oklch(0.72 0.17 35);
-        --style-bachata: oklch(0.76 0.14 350);
+        --style-bachata: oklch(0.80 0.11 220);
         --style-zouk: oklch(0.76 0.11 285);
         --style-kizomba: oklch(0.78 0.14 150);
         --style-show: #f6ead6;
@@ -335,7 +335,7 @@
     --cream: var(--on-wine);
     --highlight: var(--gold-soft);
     --style-salsa: oklch(0.72 0.17 35);
-    --style-bachata: oklch(0.76 0.14 350);
+    --style-bachata: oklch(0.80 0.11 220);
     --style-zouk: oklch(0.76 0.11 285);
     --style-kizomba: oklch(0.78 0.14 150);
     --style-show: var(--on-wine);
@@ -354,7 +354,7 @@
         --wine: var(--gold-soft);
         --highlight: var(--gold-soft);
         --style-salsa: oklch(0.72 0.17 35);
-        --style-bachata: oklch(0.76 0.14 350);
+        --style-bachata: oklch(0.80 0.11 220);
         --style-zouk: oklch(0.76 0.11 285);
         --style-kizomba: oklch(0.78 0.14 150);
         --style-show: var(--on-wine);
