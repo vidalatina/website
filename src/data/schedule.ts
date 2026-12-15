@@ -4,13 +4,14 @@ import { addDays, parseDay } from "@/lib/format";
 
 /* Building blocks */
 
-const styleName: Record<"salsa" | "bachata" | "zouk", L10n> = {
+const styleName: Record<"salsa" | "bachata" | "zouk" | "kizomba", L10n> = {
 	salsa: { ja: "サルサ", en: "Salsa" },
 	bachata: { ja: "バチャータ", en: "Bachata" },
 	zouk: { ja: "ズーク", en: "Zouk" },
+	kizomba: { ja: "キゾンバ", en: "Kizomba" },
 };
 
-const lesson = (start: string, end: string, style: "salsa" | "bachata" | "zouk"): Slot => ({
+const lesson = (start: string, end: string, style: "salsa" | "bachata" | "zouk" | "kizomba"): Slot => ({
 	start,
 	end,
 	label: style === "salsa" ? { ja: "サルサ(On1)", en: "Salsa On1" } : styleName[style],
@@ -82,17 +83,32 @@ const wednesday = (date: string, second: "salsa" | "bachata"): Night => ({
 	prices: tiers.twoClasses,
 });
 
-const thursday = (date: string, style: "salsa" | "bachata"): Night => ({
-	...base(date),
-	status: "open",
-	title: {
-		ja: `${style === "salsa" ? "サルサ(On1)" : "バチャータ"}レッスン&パーティー`,
-		en: `${style === "salsa" ? "Salsa On1" : "Bachata"} class and party`,
-	},
-	styles: [style],
-	slots: [lesson("19:30", "20:30", style), party("20:30", "23:00")],
-	prices: tiers.oneClass,
-});
+const thursday = (date: string, style: "salsa" | "bachata"): Night => {
+	// From January 2027 Thursdays are Kizomba plus Salsa On1 or Bachata, two classes.
+	if (date >= "2027-01-01")
+		return {
+			...base(date),
+			status: "open",
+			title: {
+				ja: `キゾンバ&${style === "salsa" ? "サルサ(On1)" : "バチャータ"}、パーティー`,
+				en: `Kizomba and ${style === "salsa" ? "salsa On1" : "bachata"}, then party`,
+			},
+			styles: ["kizomba", style],
+			slots: [lesson("19:00", "20:00", "kizomba"), lesson("20:00", "21:00", style), party("21:00", "23:00")],
+			prices: tiers.twoClasses,
+		};
+	return {
+		...base(date),
+		status: "open",
+		title: {
+			ja: `${style === "salsa" ? "サルサ(On1)" : "バチャータ"}レッスン&パーティー`,
+			en: `${style === "salsa" ? "Salsa On1" : "Bachata"} class and party`,
+		},
+		styles: [style],
+		slots: [lesson("19:30", "20:30", style), party("20:30", "23:00")],
+		prices: tiers.oneClass,
+	};
+};
 
 const fridayStudio = (date: string, note?: L10n): Night => ({
 	...base(date),
@@ -511,6 +527,8 @@ export const createSchedule = (
 	for (const event of events) if (!byDate.has(event.date)) byDate.set(event.date, event);
 	const byChange = new Map(changes.map((change) => [change.date, change]));
 	const usual = (date: string): Night => {
+		// December 2026 Thursdays keep the old schedule; Kizomba starts in January.
+		if (date < "2027-01-01" && parseDay(date).getUTCDay() === 4) return patternNight(date);
 		if (!regular.length) return patternNight(date);
 		const night = regularFor(regular, date);
 		return night ? fromRegular(night, date) : closed(date);
