@@ -4808,6 +4808,7 @@
 					"title": "2026年12月",
 					"month": "2026-12-01T12:00:00+09:00",
 					"image": {
+						"id": "",
 						"src": "/flyers/calendar-2026-12-v2.jpg",
 						"width": 1144,
 						"height": 1430
@@ -4825,6 +4826,7 @@
 					"title": "December 2026",
 					"month": "2026-12-01T12:00:00+09:00",
 					"image": {
+						"id": "",
 						"src": "/flyers/calendar-2026-12-v2.jpg",
 						"width": 1144,
 						"height": 1430
@@ -5331,6 +5333,7 @@
 				"data": {
 					"title": "W Osaka SALSA & LATIN DANCE NIGHT のお知らせ",
 					"cover": {
+						"id": "",
 						"src": "/flyers/w-osaka-vol-22.jpg",
 						"width": 1080,
 						"height": 1920,
@@ -5366,6 +5369,7 @@
 				"data": {
 					"title": "W Osaka Salsa & Latin Dance Night: announcement",
 					"cover": {
+						"id": "",
 						"src": "/flyers/w-osaka-vol-22.jpg",
 						"width": 1080,
 						"height": 1920,
@@ -5400,6 +5404,7 @@
 				"data": {
 					"title": "24周年パーティー、ありがとうございました",
 					"cover": {
+						"id": "",
 						"src": "/photos/anniversary-party.jpg",
 						"width": 1279,
 						"height": 1600,
@@ -5449,6 +5454,7 @@
 				"data": {
 					"title": "Thank you: our 24th Anniversary Party",
 					"cover": {
+						"id": "",
 						"src": "/photos/anniversary-party.jpg",
 						"width": 1279,
 						"height": 1600,
@@ -5497,6 +5503,7 @@
 				"data": {
 					"title": "初めての方、初心者の方へようこそ",
 					"cover": {
+						"id": "",
 						"src": "/photos/lesson-floor-painting.jpg",
 						"width": 2000,
 						"height": 1120,
@@ -5532,6 +5539,7 @@
 				"data": {
 					"title": "Welcome, first-time visitors and beginners",
 					"cover": {
+						"id": "",
 						"src": "/photos/lesson-floor-painting.jpg",
 						"width": 2000,
 						"height": 1120,
@@ -5568,6 +5576,7 @@
 				"data": {
 					"name": "Lenny mio w osaka",
 					"image": {
+						"id": "",
 						"src": "/photos/lenny-mio-w-osaka.jpg",
 						"width": 1440,
 						"height": 1788
@@ -5585,6 +5594,7 @@
 				"data": {
 					"name": "Lenny mio w osaka",
 					"image": {
+						"id": "",
 						"src": "/photos/lenny-mio-w-osaka.jpg",
 						"width": 1440,
 						"height": 1788
@@ -5601,6 +5611,7 @@
 				"data": {
 					"name": "Lenny mio moxy",
 					"image": {
+						"id": "",
 						"src": "/photos/lenny-mio-moxy.jpg",
 						"width": 1500,
 						"height": 2000
@@ -5618,6 +5629,7 @@
 				"data": {
 					"name": "Lenny mio moxy",
 					"image": {
+						"id": "",
 						"src": "/photos/lenny-mio-moxy.jpg",
 						"width": 1500,
 						"height": 2000
@@ -5634,6 +5646,7 @@
 				"data": {
 					"name": "Floor social bar",
 					"image": {
+						"id": "",
 						"src": "/photos/floor-social-bar.jpg",
 						"width": 1500,
 						"height": 2000
@@ -5651,6 +5664,7 @@
 				"data": {
 					"name": "Floor social bar",
 					"image": {
+						"id": "",
 						"src": "/photos/floor-social-bar.jpg",
 						"width": 1500,
 						"height": 2000
@@ -5667,6 +5681,7 @@
 				"data": {
 					"name": "Floor social couples",
 					"image": {
+						"id": "",
 						"src": "/photos/floor-social-couples.jpg",
 						"width": 1500,
 						"height": 2000
@@ -5684,6 +5699,7 @@
 				"data": {
 					"name": "Floor social couples",
 					"image": {
+						"id": "",
 						"src": "/photos/floor-social-couples.jpg",
 						"width": 1500,
 						"height": 2000
@@ -5700,6 +5716,7 @@
 				"data": {
 					"name": "Floor w osaka couples",
 					"image": {
+						"id": "",
 						"src": "/photos/floor-w-osaka-couples.jpg",
 						"width": 1350,
 						"height": 1800
@@ -5717,6 +5734,7 @@
 				"data": {
 					"name": "Floor w osaka couples",
 					"image": {
+						"id": "",
 						"src": "/photos/floor-w-osaka-couples.jpg",
 						"width": 1350,
 						"height": 1800
@@ -5733,6 +5751,7 @@
 				"data": {
 					"name": "Floor moxy honmachi",
 					"image": {
+						"id": "",
 						"src": "/photos/floor-moxy-honmachi.jpg",
 						"width": 1500,
 						"height": 2000
@@ -5750,6 +5769,7 @@
 				"data": {
 					"name": "Floor moxy honmachi",
 					"image": {
+						"id": "",
 						"src": "/photos/floor-moxy-honmachi.jpg",
 						"width": 1500,
 						"height": 2000
@@ -5766,6 +5786,7 @@
 				"data": {
 					"name": "Lesson floor painting",
 					"image": {
+						"id": "",
 						"src": "/photos/lesson-floor-painting.jpg",
 						"width": 2000,
 						"height": 1120
@@ -5783,6 +5804,7 @@
 				"data": {
 					"name": "Lesson floor painting",
 					"image": {
+						"id": "",
 						"src": "/photos/lesson-floor-painting.jpg",
 						"width": 2000,
 						"height": 1120
@@ -5799,6 +5821,7 @@
 				"data": {
 					"name": "Lesson mio teaching",
 					"image": {
+						"id": "",
 						"src": "/photos/lesson-mio-teaching.jpg",
 						"width": 1350,
 						"height": 1800
@@ -5816,6 +5839,7 @@
 				"data": {
 					"name": "Lesson mio teaching",
 					"image": {
+						"id": "",
 						"src": "/photos/lesson-mio-teaching.jpg",
 						"width": 1350,
 						"height": 1800
@@ -5832,6 +5856,7 @@
 				"data": {
 					"name": "Room stage red curtain",
 					"image": {
+						"id": "",
 						"src": "/photos/room-stage-red-curtain.jpg",
 						"width": 1999,
 						"height": 1332
@@ -5849,6 +5874,7 @@
 				"data": {
 					"name": "Room stage red curtain",
 					"image": {
+						"id": "",
 						"src": "/photos/room-stage-red-curtain.jpg",
 						"width": 1999,
 						"height": 1332
@@ -5865,6 +5891,7 @@
 				"data": {
 					"name": "Room stage piano concert",
 					"image": {
+						"id": "",
 						"src": "/photos/room-stage-piano-concert.jpg",
 						"width": 1140,
 						"height": 1520
@@ -5882,6 +5909,7 @@
 				"data": {
 					"name": "Room stage piano concert",
 					"image": {
+						"id": "",
 						"src": "/photos/room-stage-piano-concert.jpg",
 						"width": 1140,
 						"height": 1520
@@ -5898,6 +5926,7 @@
 				"data": {
 					"name": "Room bar counter",
 					"image": {
+						"id": "",
 						"src": "/photos/room-bar-counter.jpg",
 						"width": 1799,
 						"height": 1198
@@ -5915,6 +5944,7 @@
 				"data": {
 					"name": "Room bar counter",
 					"image": {
+						"id": "",
 						"src": "/photos/room-bar-counter.jpg",
 						"width": 1799,
 						"height": 1198
@@ -5931,6 +5961,7 @@
 				"data": {
 					"name": "Mio grand piano",
 					"image": {
+						"id": "",
 						"src": "/photos/mio-grand-piano.jpg",
 						"width": 1333,
 						"height": 1777
@@ -5948,6 +5979,7 @@
 				"data": {
 					"name": "Mio grand piano",
 					"image": {
+						"id": "",
 						"src": "/photos/mio-grand-piano.jpg",
 						"width": 1333,
 						"height": 1777
@@ -5964,6 +5996,7 @@
 				"data": {
 					"name": "Stage latin flamenco band",
 					"image": {
+						"id": "",
 						"src": "/photos/stage-latin-flamenco-band.jpg",
 						"width": 1474,
 						"height": 1107
@@ -5981,6 +6014,7 @@
 				"data": {
 					"name": "Stage latin flamenco band",
 					"image": {
+						"id": "",
 						"src": "/photos/stage-latin-flamenco-band.jpg",
 						"width": 1474,
 						"height": 1107
@@ -5997,6 +6031,7 @@
 				"data": {
 					"name": "Stage samba show",
 					"image": {
+						"id": "",
 						"src": "/photos/stage-samba-show.jpg",
 						"width": 1279,
 						"height": 1600
@@ -6014,6 +6049,7 @@
 				"data": {
 					"name": "Stage samba show",
 					"image": {
+						"id": "",
 						"src": "/photos/stage-samba-show.jpg",
 						"width": 1279,
 						"height": 1600
@@ -6030,6 +6066,7 @@
 				"data": {
 					"name": "Stage dance show floor",
 					"image": {
+						"id": "",
 						"src": "/photos/stage-dance-show-floor.jpg",
 						"width": 1999,
 						"height": 1332
@@ -6047,6 +6084,7 @@
 				"data": {
 					"name": "Stage dance show floor",
 					"image": {
+						"id": "",
 						"src": "/photos/stage-dance-show-floor.jpg",
 						"width": 1999,
 						"height": 1332
@@ -6063,6 +6101,7 @@
 				"data": {
 					"name": "Hotel w osaka night",
 					"image": {
+						"id": "",
 						"src": "/photos/hotel-w-osaka-night.jpg",
 						"width": 2000,
 						"height": 1500
@@ -6080,6 +6119,7 @@
 				"data": {
 					"name": "Hotel w osaka night",
 					"image": {
+						"id": "",
 						"src": "/photos/hotel-w-osaka-night.jpg",
 						"width": 2000,
 						"height": 1500
@@ -6096,6 +6136,7 @@
 				"data": {
 					"name": "Hotel moxy dancers",
 					"image": {
+						"id": "",
 						"src": "/photos/hotel-moxy-dancers.jpg",
 						"width": 1440,
 						"height": 1080
@@ -6113,6 +6154,7 @@
 				"data": {
 					"name": "Hotel moxy dancers",
 					"image": {
+						"id": "",
 						"src": "/photos/hotel-moxy-dancers.jpg",
 						"width": 1440,
 						"height": 1080
@@ -6129,6 +6171,7 @@
 				"data": {
 					"name": "Rooftop sunset",
 					"image": {
+						"id": "",
 						"src": "/photos/rooftop-sunset.jpg",
 						"width": 1440,
 						"height": 1920
@@ -6146,6 +6189,7 @@
 				"data": {
 					"name": "Rooftop sunset",
 					"image": {
+						"id": "",
 						"src": "/photos/rooftop-sunset.jpg",
 						"width": 1440,
 						"height": 1920
@@ -6162,6 +6206,7 @@
 				"data": {
 					"name": "Hero painting",
 					"image": {
+						"id": "",
 						"src": "/photos/hero-painting.jpg",
 						"width": 1824,
 						"height": 1376
@@ -6179,6 +6224,7 @@
 				"data": {
 					"name": "Hero painting",
 					"image": {
+						"id": "",
 						"src": "/photos/hero-painting.jpg",
 						"width": 1824,
 						"height": 1376
@@ -6195,6 +6241,7 @@
 				"data": {
 					"name": "Party night floor",
 					"image": {
+						"id": "",
 						"src": "/photos/party-night-floor.jpg",
 						"width": 1206,
 						"height": 506
@@ -6212,6 +6259,7 @@
 				"data": {
 					"name": "Party night floor",
 					"image": {
+						"id": "",
 						"src": "/photos/party-night-floor.jpg",
 						"width": 1206,
 						"height": 506
@@ -6228,6 +6276,7 @@
 				"data": {
 					"name": "Room stage view",
 					"image": {
+						"id": "",
 						"src": "/photos/room-stage-view.jpg",
 						"width": 1600,
 						"height": 1200
@@ -6245,6 +6294,7 @@
 				"data": {
 					"name": "Room stage view",
 					"image": {
+						"id": "",
 						"src": "/photos/room-stage-view.jpg",
 						"width": 1600,
 						"height": 1200
@@ -6261,6 +6311,7 @@
 				"data": {
 					"name": "Room stage piano",
 					"image": {
+						"id": "",
 						"src": "/photos/room-stage-piano.jpg",
 						"width": 1600,
 						"height": 1200
@@ -6278,6 +6329,7 @@
 				"data": {
 					"name": "Room stage piano",
 					"image": {
+						"id": "",
 						"src": "/photos/room-stage-piano.jpg",
 						"width": 1600,
 						"height": 1200
@@ -6294,6 +6346,7 @@
 				"data": {
 					"name": "Room bar side",
 					"image": {
+						"id": "",
 						"src": "/photos/room-bar-side.jpg",
 						"width": 1600,
 						"height": 1200
@@ -6311,6 +6364,7 @@
 				"data": {
 					"name": "Room bar side",
 					"image": {
+						"id": "",
 						"src": "/photos/room-bar-side.jpg",
 						"width": 1600,
 						"height": 1200
@@ -6327,6 +6381,7 @@
 				"data": {
 					"name": "Room night tables",
 					"image": {
+						"id": "",
 						"src": "/photos/room-night-tables.jpg",
 						"width": 1600,
 						"height": 1200
@@ -6344,6 +6399,7 @@
 				"data": {
 					"name": "Room night tables",
 					"image": {
+						"id": "",
 						"src": "/photos/room-night-tables.jpg",
 						"width": 1600,
 						"height": 1200
@@ -6360,6 +6416,7 @@
 				"data": {
 					"name": "Room piano view",
 					"image": {
+						"id": "",
 						"src": "/photos/room-piano-view.jpg",
 						"width": 1600,
 						"height": 1200
@@ -6377,6 +6434,7 @@
 				"data": {
 					"name": "Room piano view",
 					"image": {
+						"id": "",
 						"src": "/photos/room-piano-view.jpg",
 						"width": 1600,
 						"height": 1200
@@ -6393,6 +6451,7 @@
 				"data": {
 					"name": "Room bar front",
 					"image": {
+						"id": "",
 						"src": "/photos/room-bar-front.jpg",
 						"width": 1600,
 						"height": 1200
@@ -6410,6 +6469,7 @@
 				"data": {
 					"name": "Room bar front",
 					"image": {
+						"id": "",
 						"src": "/photos/room-bar-front.jpg",
 						"width": 1600,
 						"height": 1200
@@ -6426,6 +6486,7 @@
 				"data": {
 					"name": "Room dressing room",
 					"image": {
+						"id": "",
 						"src": "/photos/room-dressing-room.jpg",
 						"width": 1600,
 						"height": 1200
@@ -6443,6 +6504,7 @@
 				"data": {
 					"name": "Room dressing room",
 					"image": {
+						"id": "",
 						"src": "/photos/room-dressing-room.jpg",
 						"width": 1600,
 						"height": 1200
@@ -6459,6 +6521,7 @@
 				"data": {
 					"name": "Room sound desk",
 					"image": {
+						"id": "",
 						"src": "/photos/room-sound-desk.jpg",
 						"width": 1600,
 						"height": 1200
@@ -6476,6 +6539,7 @@
 				"data": {
 					"name": "Room sound desk",
 					"image": {
+						"id": "",
 						"src": "/photos/room-sound-desk.jpg",
 						"width": 1600,
 						"height": 1200
@@ -6492,6 +6556,7 @@
 				"data": {
 					"name": "Room speaker",
 					"image": {
+						"id": "",
 						"src": "/photos/room-speaker.jpg",
 						"width": 1600,
 						"height": 1200
@@ -6509,6 +6574,7 @@
 				"data": {
 					"name": "Room speaker",
 					"image": {
+						"id": "",
 						"src": "/photos/room-speaker.jpg",
 						"width": 1600,
 						"height": 1200
@@ -6525,6 +6591,7 @@
 				"data": {
 					"name": "Room party crowd",
 					"image": {
+						"id": "",
 						"src": "/photos/room-party-crowd.jpg",
 						"width": 2400,
 						"height": 1800
@@ -6542,6 +6609,7 @@
 				"data": {
 					"name": "Room party crowd",
 					"image": {
+						"id": "",
 						"src": "/photos/room-party-crowd.jpg",
 						"width": 2400,
 						"height": 1800
@@ -6558,6 +6626,7 @@
 				"data": {
 					"name": "Room dinner concert",
 					"image": {
+						"id": "",
 						"src": "/photos/room-dinner-concert.jpg",
 						"width": 2400,
 						"height": 1800
@@ -6575,6 +6644,7 @@
 				"data": {
 					"name": "Room dinner concert",
 					"image": {
+						"id": "",
 						"src": "/photos/room-dinner-concert.jpg",
 						"width": 2400,
 						"height": 1800
@@ -6591,6 +6661,7 @@
 				"data": {
 					"name": "Lenny mio club",
 					"image": {
+						"id": "",
 						"src": "/photos/lenny-mio-club.jpg",
 						"width": 1280,
 						"height": 1904
@@ -6608,6 +6679,7 @@
 				"data": {
 					"name": "Lenny mio club",
 					"image": {
+						"id": "",
 						"src": "/photos/lenny-mio-club.jpg",
 						"width": 1280,
 						"height": 1904
@@ -6624,6 +6696,7 @@
 				"data": {
 					"name": "Tuesday bar time",
 					"image": {
+						"id": "",
 						"src": "/flyers/tuesday-bar-time.jpg",
 						"width": 1206,
 						"height": 1507
@@ -6641,6 +6714,7 @@
 				"data": {
 					"name": "Tuesday bar time",
 					"image": {
+						"id": "",
 						"src": "/flyers/tuesday-bar-time.jpg",
 						"width": 1206,
 						"height": 1507
@@ -6657,6 +6731,7 @@
 				"data": {
 					"name": "Gabriel palatchi",
 					"image": {
+						"id": "",
 						"src": "/flyers/gabriel-palatchi.jpg",
 						"width": 960,
 						"height": 1200
@@ -6674,6 +6749,7 @@
 				"data": {
 					"name": "Gabriel palatchi",
 					"image": {
+						"id": "",
 						"src": "/flyers/gabriel-palatchi.jpg",
 						"width": 960,
 						"height": 1200
@@ -6690,6 +6766,7 @@
 				"data": {
 					"name": "Gozalo",
 					"image": {
+						"id": "",
 						"src": "/flyers/gozalo.jpg",
 						"width": 850,
 						"height": 1200
@@ -6707,6 +6784,7 @@
 				"data": {
 					"name": "Gozalo",
 					"image": {
+						"id": "",
 						"src": "/flyers/gozalo.jpg",
 						"width": 850,
 						"height": 1200
@@ -6723,6 +6801,7 @@
 				"data": {
 					"name": "Nye moxy",
 					"image": {
+						"id": "",
 						"src": "/flyers/nye-moxy.jpg",
 						"width": 847,
 						"height": 1200
@@ -6740,6 +6819,7 @@
 				"data": {
 					"name": "Nye moxy",
 					"image": {
+						"id": "",
 						"src": "/flyers/nye-moxy.jpg",
 						"width": 847,
 						"height": 1200
@@ -6756,6 +6836,7 @@
 				"data": {
 					"name": "Nye moxy banner",
 					"image": {
+						"id": "",
 						"src": "/flyers/nye-moxy-banner.jpg",
 						"width": 1536,
 						"height": 1024
@@ -6773,6 +6854,7 @@
 				"data": {
 					"name": "Nye moxy banner",
 					"image": {
+						"id": "",
 						"src": "/flyers/nye-moxy-banner.jpg",
 						"width": 1536,
 						"height": 1024
@@ -6789,6 +6871,7 @@
 				"data": {
 					"name": "Potluck",
 					"image": {
+						"id": "",
 						"src": "/flyers/potluck.jpg",
 						"width": 959,
 						"height": 1200
@@ -6806,6 +6889,7 @@
 				"data": {
 					"name": "Potluck",
 					"image": {
+						"id": "",
 						"src": "/flyers/potluck.jpg",
 						"width": 959,
 						"height": 1200
@@ -6822,6 +6906,7 @@
 				"data": {
 					"name": "Holiday night",
 					"image": {
+						"id": "",
 						"src": "/flyers/holiday-night.jpg",
 						"width": 960,
 						"height": 1200
@@ -6839,6 +6924,7 @@
 				"data": {
 					"name": "Holiday night",
 					"image": {
+						"id": "",
 						"src": "/flyers/holiday-night.jpg",
 						"width": 960,
 						"height": 1200
@@ -6855,6 +6941,7 @@
 				"data": {
 					"name": "Open stage",
 					"image": {
+						"id": "",
 						"src": "/flyers/open-stage.jpg",
 						"width": 960,
 						"height": 1200
@@ -6872,6 +6959,7 @@
 				"data": {
 					"name": "Open stage",
 					"image": {
+						"id": "",
 						"src": "/flyers/open-stage.jpg",
 						"width": 960,
 						"height": 1200
@@ -6888,6 +6976,7 @@
 				"data": {
 					"name": "W osaka vol 22",
 					"image": {
+						"id": "",
 						"src": "/flyers/w-osaka-vol-22.jpg",
 						"width": 1080,
 						"height": 1920
@@ -6905,6 +6994,7 @@
 				"data": {
 					"name": "W osaka vol 22",
 					"image": {
+						"id": "",
 						"src": "/flyers/w-osaka-vol-22.jpg",
 						"width": 1080,
 						"height": 1920
@@ -6921,6 +7011,7 @@
 				"data": {
 					"name": "Puppet show vol 25",
 					"image": {
+						"id": "",
 						"src": "/flyers/puppet-show-vol-25.jpg",
 						"width": 1080,
 						"height": 1350
@@ -6938,6 +7029,7 @@
 				"data": {
 					"name": "Puppet show vol 25",
 					"image": {
+						"id": "",
 						"src": "/flyers/puppet-show-vol-25.jpg",
 						"width": 1080,
 						"height": 1350
@@ -6954,6 +7046,7 @@
 				"data": {
 					"name": "Moxy vol 7",
 					"image": {
+						"id": "",
 						"src": "/flyers/moxy-vol-7.jpg",
 						"width": 1206,
 						"height": 1508
@@ -6971,6 +7064,7 @@
 				"data": {
 					"name": "Moxy vol 7",
 					"image": {
+						"id": "",
 						"src": "/flyers/moxy-vol-7.jpg",
 						"width": 1206,
 						"height": 1508
@@ -6987,6 +7081,7 @@
 				"data": {
 					"name": "Year-end and New Year parties",
 					"image": {
+						"id": "",
 						"src": "/flyers/bonenkai.jpg",
 						"width": 1080,
 						"height": 1350
@@ -7004,6 +7099,7 @@
 				"data": {
 					"name": "Year-end and New Year parties",
 					"image": {
+						"id": "",
 						"src": "/flyers/bonenkai.jpg",
 						"width": 1080,
 						"height": 1350
@@ -7020,6 +7116,7 @@
 				"data": {
 					"name": "Venue hire",
 					"image": {
+						"id": "",
 						"src": "/flyers/venue-hire.jpg",
 						"width": 1200,
 						"height": 1200
@@ -7037,6 +7134,7 @@
 				"data": {
 					"name": "Venue hire",
 					"image": {
+						"id": "",
 						"src": "/flyers/venue-hire.jpg",
 						"width": 1200,
 						"height": 1200

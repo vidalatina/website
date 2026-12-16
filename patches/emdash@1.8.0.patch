@@ -1,0 +1,51 @@
+diff --git a/dist/fts-manager-CN8eY5XV.mjs b/dist/fts-manager-CN8eY5XV.mjs
+index 70be0e81dffa329ad4d1f5ee9cf672999b7e523a..5bff9ca00fdcec5d7f4770f1342fbd273049a989 100644
+--- a/dist/fts-manager-CN8eY5XV.mjs
++++ b/dist/fts-manager-CN8eY5XV.mjs
+@@ -95,7 +95,7 @@ var FTSManager = class {
+ 		const columns = [
+ 			"id UNINDEXED",
+ 			"locale UNINDEXED",
+-			...searchableFields
++			...searchableFields.map((f) => `"${f}"`)
+ 		].join(", ");
+ 		await sql.raw(`
+ 			CREATE VIRTUAL TABLE IF NOT EXISTS "${ftsTable}" USING fts5(
+@@ -168,8 +168,8 @@ var FTSManager = class {
+ 		const ftsTable = this.getFtsTableName(collectionSlug);
+ 		const contentTable = this.getContentTableName(collectionSlug);
+ 		const fieldTypes = await this.getFieldTypes(collectionSlug);
+-		const fieldList = searchableFields.join(", ");
+-		const newValueList = searchableFields.map((f) => this.searchValueExpr(`NEW.${f}`, fieldTypes.get(f))).join(", ");
++		const fieldList = searchableFields.map((f) => `"${f}"`).join(", ");
++		const newValueList = searchableFields.map((f) => this.searchValueExpr(`NEW."${f}"`, fieldTypes.get(f))).join(", ");
+ 		await sql.raw(`
+ 			CREATE TRIGGER IF NOT EXISTS "${ftsTable}_insert"
+ 			AFTER INSERT ON "${contentTable}"
+@@ -183,7 +183,7 @@ var FTSManager = class {
+ 			"deleted_at",
+ 			"locale",
+ 			...searchableFields
+-		].map((f) => `OLD.${f} IS NOT NEW.${f}`).join(" OR ");
++		].map((f) => `OLD."${f}" IS NOT NEW."${f}"`).join(" OR ");
+ 		await sql.raw(`
+ 			CREATE TRIGGER IF NOT EXISTS "${ftsTable}_update"
+ 			AFTER UPDATE ON "${contentTable}"
+@@ -251,7 +251,7 @@ var FTSManager = class {
+ 		const ftsTable = this.getFtsTableName(collectionSlug);
+ 		const contentTable = this.getContentTableName(collectionSlug);
+ 		const fieldTypes = await this.getFieldTypes(collectionSlug);
+-		const fieldList = searchableFields.join(", ");
++		const fieldList = searchableFields.map((f) => `"${f}"`).join(", ");
+ 		const valueList = searchableFields.map((f) => this.searchValueExpr(`"${contentTable}"."${f}"`, fieldTypes.get(f))).join(", ");
+ 		await sql.raw(`
+ 			INSERT OR REPLACE INTO "${ftsTable}"(rowid, id, locale, ${fieldList})
+@@ -280,7 +280,7 @@ var FTSManager = class {
+ 		`.execute(this.db)).rows[0]?.last ?? null;
+ 		if (last === null) return null;
+ 		const fieldTypes = await this.getFieldTypes(collectionSlug);
+-		const fieldList = searchableFields.join(", ");
++		const fieldList = searchableFields.map((f) => `"${f}"`).join(", ");
+ 		const valueList = searchableFields.map((f) => this.searchValueExpr(`"${contentTable}"."${f}"`, fieldTypes.get(f))).join(", ");
+ 		await sql`
+ 			INSERT OR REPLACE INTO ${sql.ref(ftsTable)}(rowid, id, locale, ${sql.raw(fieldList)})
