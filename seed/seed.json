@@ -297,7 +297,7 @@
 			"slug": "regular_nights",
 			"label": "Weekly schedule",
 			"labelSingular": "Regular night",
-			"description": "毎週のレッスンとパーティーです。曜日と第何週かで決まります。登録のない曜日は定休日になります。料金は Prices の一覧から選びます。英語は右の Translations から EN を開き、それぞれ公開します。日英共通の項目は、公開すると英語にも写ります。 / The classes and parties that come back every week, by weekday and week of the month. A weekday with no entry is closed. Prices are picked from the Prices list. For English, open EN under Translations on the right, and publish each. Values both languages share are copied to the other language on publish. A night with no English shows its Japanese on the English pages.",
+			"description": "毎週のレッスンとパーティーです。曜日と第何週かで決まります。登録のない曜日は定休日になります。料金は Prices の一覧から選びます。英語は右の Translations から EN を開き、それぞれ公開します。日英共通の項目は、公開すると英語にも写ります。 / The classes and parties that come back every week, by weekday and week of the month. A weekday with no entry is closed. Prices are picked from the Prices list. For English, open EN under Translations on the right, and publish each. Values both languages share are copied to the other language on publish. A night with no English shows its Japanese on the English pages. 開始日・終了日は大阪時間で当日を含みます。空欄は制限なし。変更時は旧日程の終了日を新日程の開始日の前日に設定してください。 / Both dates include the selected day in Osaka. Leave blank for no limit. End the previous schedule the day before the new one starts.",
 			"icon": "calendar-dots",
 			"supports": [
 				"drafts",
@@ -486,6 +486,18 @@
 					"slug": "note",
 					"label": "お知らせ / Note",
 					"type": "text"
+				},
+				{
+					"slug": "valid_from",
+					"label": "適用開始日 / Valid from",
+					"type": "datetime",
+					"translatable": false
+				},
+				{
+					"slug": "valid_until",
+					"label": "適用終了日 / Valid until",
+					"type": "datetime",
+					"translatable": false
 				}
 			]
 		},
@@ -4005,12 +4017,11 @@
 				}
 			},
 			{
-				"id": "regular-thursday-135",
-				"slug": "thursday-135",
+				"id": "regular-thursday-135-until-2026",
+				"slug": "thursday-135-until-2026",
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"title": "サルサ(On1)レッスン&パーティー",
 					"weekday": "thursday",
 					"weeks": [
 						"1",
@@ -4040,7 +4051,99 @@
 						}
 					],
 					"price_group": "one-class",
-					"booking": "walk-in"
+					"booking": "walk-in",
+					"title": "サルサ(On1)レッスン&パーティー",
+					"valid_until": "2026-12-31T03:00:00.000Z"
+				}
+			},
+			{
+				"id": "regular-thursday-135",
+				"slug": "thursday-135",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"title": "キゾンバ&サルサ(On1)、パーティー",
+					"weekday": "thursday",
+					"weeks": [
+						"1",
+						"3",
+						"5"
+					],
+					"venue": "studio",
+					"styles": [
+						"kizomba",
+						"salsa"
+					],
+					"slots": [
+						{
+							"start": "19:00",
+							"end": "20:00",
+							"label": "キゾンバ",
+							"label_en": "Kizomba",
+							"kind": "lesson",
+							"style": "kizomba"
+						},
+						{
+							"start": "20:00",
+							"end": "21:00",
+							"label": "サルサ(On1)",
+							"label_en": "Salsa On1",
+							"kind": "lesson",
+							"style": "salsa"
+						},
+						{
+							"start": "21:00",
+							"end": "23:00",
+							"label": "パーティー",
+							"label_en": "Party",
+							"kind": "party",
+							"style": "social"
+						}
+					],
+					"price_group": "two-classes",
+					"booking": "walk-in",
+					"valid_from": "2027-01-01T03:00:00.000Z"
+				}
+			},
+			{
+				"id": "regular-thursday-135-until-2026-en",
+				"slug": "thursday-135-until-2026",
+				"locale": "en",
+				"translationOf": "regular-thursday-135-until-2026",
+				"status": "published",
+				"data": {
+					"weekday": "thursday",
+					"weeks": [
+						"1",
+						"3",
+						"5"
+					],
+					"venue": "studio",
+					"styles": [
+						"salsa"
+					],
+					"slots": [
+						{
+							"start": "19:30",
+							"end": "20:30",
+							"label": "サルサ(On1)",
+							"label_en": "Salsa On1",
+							"kind": "lesson",
+							"style": "salsa"
+						},
+						{
+							"start": "20:30",
+							"end": "23:00",
+							"label": "パーティー",
+							"label_en": "Party",
+							"kind": "party",
+							"style": "social"
+						}
+					],
+					"price_group": "one-class",
+					"booking": "walk-in",
+					"title": "Salsa On1 class and party",
+					"valid_until": "2026-12-31T03:00:00.000Z"
 				}
 			},
 			{
@@ -4050,7 +4153,7 @@
 				"translationOf": "regular-thursday-135",
 				"status": "published",
 				"data": {
-					"title": "Salsa On1 class and party",
+					"title": "Kizomba and salsa On1, then party",
 					"weekday": "thursday",
 					"weeks": [
 						"1",
@@ -4059,19 +4162,28 @@
 					],
 					"venue": "studio",
 					"styles": [
+						"kizomba",
 						"salsa"
 					],
 					"slots": [
 						{
-							"start": "19:30",
-							"end": "20:30",
+							"start": "19:00",
+							"end": "20:00",
+							"label": "キゾンバ",
+							"label_en": "Kizomba",
+							"kind": "lesson",
+							"style": "kizomba"
+						},
+						{
+							"start": "20:00",
+							"end": "21:00",
 							"label": "サルサ(On1)",
 							"label_en": "Salsa On1",
 							"kind": "lesson",
 							"style": "salsa"
 						},
 						{
-							"start": "20:30",
+							"start": "21:00",
 							"end": "23:00",
 							"label": "パーティー",
 							"label_en": "Party",
@@ -4079,17 +4191,17 @@
 							"style": "social"
 						}
 					],
-					"price_group": "one-class",
-					"booking": "walk-in"
+					"price_group": "two-classes",
+					"booking": "walk-in",
+					"valid_from": "2027-01-01T03:00:00.000Z"
 				}
 			},
 			{
-				"id": "regular-thursday-24",
-				"slug": "thursday-24",
+				"id": "regular-thursday-24-until-2026",
+				"slug": "thursday-24-until-2026",
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"title": "バチャータレッスン&パーティー",
 					"weekday": "thursday",
 					"weeks": [
 						"2",
@@ -4118,7 +4230,97 @@
 						}
 					],
 					"price_group": "one-class",
-					"booking": "walk-in"
+					"booking": "walk-in",
+					"title": "バチャータレッスン&パーティー",
+					"valid_until": "2026-12-31T03:00:00.000Z"
+				}
+			},
+			{
+				"id": "regular-thursday-24",
+				"slug": "thursday-24",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"title": "キゾンバ&バチャータ、パーティー",
+					"weekday": "thursday",
+					"weeks": [
+						"2",
+						"4"
+					],
+					"venue": "studio",
+					"styles": [
+						"kizomba",
+						"bachata"
+					],
+					"slots": [
+						{
+							"start": "19:00",
+							"end": "20:00",
+							"label": "キゾンバ",
+							"label_en": "Kizomba",
+							"kind": "lesson",
+							"style": "kizomba"
+						},
+						{
+							"start": "20:00",
+							"end": "21:00",
+							"label": "バチャータ",
+							"label_en": "Bachata",
+							"kind": "lesson",
+							"style": "bachata"
+						},
+						{
+							"start": "21:00",
+							"end": "23:00",
+							"label": "パーティー",
+							"label_en": "Party",
+							"kind": "party",
+							"style": "social"
+						}
+					],
+					"price_group": "two-classes",
+					"booking": "walk-in",
+					"valid_from": "2027-01-01T03:00:00.000Z"
+				}
+			},
+			{
+				"id": "regular-thursday-24-until-2026-en",
+				"slug": "thursday-24-until-2026",
+				"locale": "en",
+				"translationOf": "regular-thursday-24-until-2026",
+				"status": "published",
+				"data": {
+					"weekday": "thursday",
+					"weeks": [
+						"2",
+						"4"
+					],
+					"venue": "studio",
+					"styles": [
+						"bachata"
+					],
+					"slots": [
+						{
+							"start": "19:30",
+							"end": "20:30",
+							"label": "バチャータ",
+							"label_en": "Bachata",
+							"kind": "lesson",
+							"style": "bachata"
+						},
+						{
+							"start": "20:30",
+							"end": "23:00",
+							"label": "パーティー",
+							"label_en": "Party",
+							"kind": "party",
+							"style": "social"
+						}
+					],
+					"price_group": "one-class",
+					"booking": "walk-in",
+					"title": "Bachata class and party",
+					"valid_until": "2026-12-31T03:00:00.000Z"
 				}
 			},
 			{
@@ -4128,7 +4330,7 @@
 				"translationOf": "regular-thursday-24",
 				"status": "published",
 				"data": {
-					"title": "Bachata class and party",
+					"title": "Kizomba and bachata, then party",
 					"weekday": "thursday",
 					"weeks": [
 						"2",
@@ -4136,19 +4338,28 @@
 					],
 					"venue": "studio",
 					"styles": [
+						"kizomba",
 						"bachata"
 					],
 					"slots": [
 						{
-							"start": "19:30",
-							"end": "20:30",
+							"start": "19:00",
+							"end": "20:00",
+							"label": "キゾンバ",
+							"label_en": "Kizomba",
+							"kind": "lesson",
+							"style": "kizomba"
+						},
+						{
+							"start": "20:00",
+							"end": "21:00",
 							"label": "バチャータ",
 							"label_en": "Bachata",
 							"kind": "lesson",
 							"style": "bachata"
 						},
 						{
-							"start": "20:30",
+							"start": "21:00",
 							"end": "23:00",
 							"label": "パーティー",
 							"label_en": "Party",
@@ -4156,8 +4367,9 @@
 							"style": "social"
 						}
 					],
-					"price_group": "one-class",
-					"booking": "walk-in"
+					"price_group": "two-classes",
+					"booking": "walk-in",
+					"valid_from": "2027-01-01T03:00:00.000Z"
 				}
 			},
 			{

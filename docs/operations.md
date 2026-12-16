@@ -8,6 +8,27 @@ How the live site is hosted, deployed and kept running. For people and agents do
 - The bare domain must have no address record (A, AAAA, CNAME) but the Worker's: a deploy does not replace one. `www` is a proxied `AAAA 100::` record that a Redirect Rule sends to the bare domain.
 - Cloudflare Web Analytics (no cookies) is set to manual setup in the dashboard; the script is in the layout's head.
 
+## Scheduling a recurring change
+
+In EmDash → Weekly schedule, **Valid from** and **Valid until** include the selected Osaka calendar day. The time of day is ignored. Leave a boundary empty for no limit.
+
+1. Set **Valid until** on the outgoing entry to the day before the change.
+2. Create a new entry with its own slug, the same weekday and weeks, and the new lesson slots and price group. Set **Valid from** to the first day of the new schedule.
+3. Link the English translation and publish both languages. The dates are shared. Repeat for each alternating set of weeks. Avoid overlapping versions of the same night.
+4. Check the calendar on both sides of the change. Lessons and the studio opening hours follow today's Osaka date. Use Calendar changes for one-off exceptions.
+
+A price group selects an existing set of prices. Editing amounts in Prices affects every entry using that group immediately.
+
+### Rolling back after a timetable change
+
+The schedule lives in EmDash independently of Worker deployments. Keep a Worker that reads both validity fields when reverting unrelated changes. A Worker from before PR #129 ignores the dates, so it can pick the wrong version and combine opening hours from different periods.
+
+Do not deploy the immediate predecessor of PR #129 unchanged during December 2026. Its Lessons view expects Kizomba in the first slot and can turn a one-class Thursday into two party slots. Backport the date-aware reader and views for that rollback.
+
+For an older Worker that can render a single active version, first verify it with a copy of the current entries. Record the published entries, dates and translation links. Before switching, unpublish inactive versions in both languages and keep only the current timetable published. That release cannot switch versions automatically or show both periods correctly. If the rollback spans a boundary, switch the published versions manually at Osaka midnight.
+
+Restore the date-aware Worker before republishing the recorded versions. Verify both languages on Lessons and Home, the calendar across the boundary and the structured opening hours. Clear and refill the page store from Japan after each switch. A refill alone cannot fix an incompatible reader.
+
 ## Email
 
 - Outgoing mail (sign-in links, invitations, form notifications) goes through Resend's SMTP server, from `noreply@vidalatinajapan.com`: the Worker's `EMAIL_SMTP_*` secrets, and Resend's records `resend._domainkey`, `send` and `rsend` in the zone.
@@ -30,7 +51,7 @@ How the live site is hosted, deployed and kept running. For people and agents do
 
 ## The page store
 
-- Visitors get pages stored by Cloudflare's Workers Cache for a day, tagged with every list the site reads; EmDash clears them by tag on publish. `astro dev` never stores pages: check `cf-cache-status` with `curl -I` on the live site.
+- Visitors get pages stored by Cloudflare's Workers Cache until Osaka midnight at the latest, tagged with every list the site reads; EmDash clears them by tag on publish. `astro dev` never stores pages: check `cf-cache-status` with `curl -I` on the live site.
 - A deploy (a new secret included) empties the store. `bun run fill-store` calls a function in AWS Osaka (`aws/fill-store.yaml`, stack `vidalatina-fill-store` in `ap-northeast-3`): it waits until `/_version` answers the deployed version eight times in a row, asks for every page in the sitemap and reports how many are stored. It has to run from Japan: Osaka and Tokyo share an upper tier, the United States another.
 - After changing the template or the token: `aws login`, then `bun run fill-store:cfn`. Run `fill-store` by hand after a lot of publishing or a run of deploys.
 

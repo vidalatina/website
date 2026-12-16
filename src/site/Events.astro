@@ -11,7 +11,8 @@ import { splitFeatured, upcomingEvents } from "@/data/events";
 import { getLists } from "@/content/lists";
 import { createSchedule } from "@/data/schedule";
 import type { EditAttrs, Lang, Shown } from "@/data/types";
-import { dayOfMonth, parseDay, keepUntilMidnight, todayInOsaka } from "@/lib/format";
+import { dayOfMonth, parseDay } from "@/lib/format";
+import { pageDay } from "@/lib/page-day";
 import Site from "@/layouts/Site.astro";
 import { hotelNights, type Hotel } from "@/site/hotel-nights";
 import { eventHref } from "@/site/shared";
@@ -32,9 +33,7 @@ const text = entry.data;
 const edit = entry.edit;
 /** A text with its edit attribute. */
 const own = (value: string | undefined, attrs: EditAttrs | undefined): Shown => ({ text: value ?? "", edit: attrs });
-const today = todayInOsaka();
-// Only shortens a page that is being kept: one opted out earlier in the request stays out.
-if (Astro.cache?.enabled && Astro.cache.options.maxAge !== undefined) Astro.cache.set(keepUntilMidnight());
+const today = pageDay(Astro.locals);
 const toEvent = eventHref(lang);
 const { events, photoFor, photo: getPhoto, venues, priced } = lists;
 const schedule = createSchedule(events, lists.changes, lists.regular);

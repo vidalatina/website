@@ -10,7 +10,7 @@ import type { Slot, VLEvent } from "@/data/types";
 import seed from "../../seed/seed.json";
 import { snippet } from "@/lib/format";
 import { siteOrigin } from "@/lib/site-origin";
-import { eventData, openingHours, pageGraph, postData, priceRange } from "@/lib/structured-data";
+import { eventData, openingHours, pageGraph, postData, priceRange, studioData } from "@/lib/structured-data";
 
 const label = { ja: "パーティー", en: "Party" };
 const slot = (start: string, end?: string): Slot => ({ start, ...(end ? { end } : {}), label, kind: "party" });
@@ -87,6 +87,12 @@ describe("the page's graph", () => {
 		{ name: "Vida Latina", path: "/" },
 		{ name: "Night", path: "/events/night" },
 	];
+
+	test("a gap between weekly schedules has no opening hours or price range", () => {
+		const studio = studioData("en", siteOrigin, tiers, []);
+		expect(studio).not.toHaveProperty("openingHoursSpecification");
+		expect(studio).not.toHaveProperty("priceRange");
+	});
 
 	test("every node a node points at is in the graph, on each kind of page", () => {
 		const post = postData({ url: page.url, title: "Post", published: "2026-11-27T12:00:00.000Z" }, "en", siteOrigin);

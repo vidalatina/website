@@ -42,8 +42,10 @@ export const formatMonth = (year: number, month: number, lang: Lang) =>
 				new Date(Date.UTC(year, month - 1, 1)),
 			);
 
+const osakaDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo" });
+
 /** The calendar day in Osaka for an instant (a stored date, or now), whatever time zone the server or browser is in. */
-export const osakaDay = (value: Date | string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo" }).format(new Date(value));
+export const osakaDay = (value: Date | string) => osakaDate.format(new Date(value));
 
 /** Today's date in Osaka. */
 export const todayInOsaka = (now: Date = new Date()) => osakaDay(now);
