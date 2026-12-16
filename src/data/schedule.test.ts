@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { findEvent, startingEvents } from "@/data/events";
 import { groupPrices } from "@/data/prices";
-import { createSchedule, monthlyDay, scheduleRows, startingRegularNights, weeksOf } from "@/data/schedule";
+import { createSchedule, monthlyDay, scheduleRows, startingRegularNights, weeklySchedule, weeksOf } from "@/data/schedule";
 import type { Night } from "@/data/types";
 
 const { getMonth, getNight, getNights } = createSchedule(startingEvents);
@@ -301,5 +301,35 @@ describe("outside November and December 2026", () => {
 			"2026-12-01",
 		]);
 		expect(getMonth(2028, 2)).toHaveLength(29);
+	});
+});
+
+describe("Thursday lessons across New Year", () => {
+	const regular = startingRegularNights().map((night) => ({ ...night, slug: night.weekday === 4 ? `thursday-${night.weeks.join("")}` : "" }));
+
+	test("Lessons and the calendar agree before and after the switch, with and without dashboard entries", () => {
+		for (const source of [[], regular]) {
+			const calendar = createSchedule([], [], source);
+			for (const date of ["2026-12-03", "2026-12-10", "2027-01-07", "2027-01-14"]) {
+				const expected = getNight(date);
+				const night = calendar.getNight(date);
+				expect(night.slots).toEqual(expected.slots);
+				expect(night.prices).toEqual(expected.prices);
+				const row = scheduleRows(groupPrices, weeklySchedule(source, date)).find((entry) => entry.id === "thursday");
+				expect(row?.hours).toMatchObject(expected.slots.map(({ start, end }) => ({ start, end })));
+				expect(row?.tiers).toEqual(expected.prices);
+				expect(row?.hours?.[0]?.label.en).toBe(date.startsWith("2026") ? "Salsa On1 or Bachata" : "Kizomba");
+			}
+		}
+	});
+
+	test("December leaves a one-class entry, custom Thursdays and closed weekdays alone", () => {
+		const date = "2026-12-03";
+		const december = weeklySchedule(regular, date);
+		expect(weeklySchedule(december, date)).toEqual(december);
+		const custom = regular.filter((night) => night.weekday === 4).map((night) => ({ ...night, slug: "special" }));
+		expect(weeklySchedule(custom, date)).toEqual(custom);
+		expect(lessonStyles(createSchedule([], [], custom).getNight(date))).toEqual(["kizomba", "salsa"]);
+		expect(createSchedule([], [], regular.filter((night) => night.weekday !== 4)).getNight(date).status).toBe("closed");
 	});
 });

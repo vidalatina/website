@@ -4010,7 +4010,7 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"title": "サルサ(On1)レッスン&パーティー",
+					"title": "キゾンバ&サルサ(On1)、パーティー",
 					"weekday": "thursday",
 					"weeks": [
 						"1",
@@ -4019,19 +4019,28 @@
 					],
 					"venue": "studio",
 					"styles": [
+						"kizomba",
 						"salsa"
 					],
 					"slots": [
 						{
-							"start": "19:30",
-							"end": "20:30",
+							"start": "19:00",
+							"end": "20:00",
+							"label": "キゾンバ",
+							"label_en": "Kizomba",
+							"kind": "lesson",
+							"style": "kizomba"
+						},
+						{
+							"start": "20:00",
+							"end": "21:00",
 							"label": "サルサ(On1)",
 							"label_en": "Salsa On1",
 							"kind": "lesson",
 							"style": "salsa"
 						},
 						{
-							"start": "20:30",
+							"start": "21:00",
 							"end": "23:00",
 							"label": "パーティー",
 							"label_en": "Party",
@@ -4039,7 +4048,7 @@
 							"style": "social"
 						}
 					],
-					"price_group": "one-class",
+					"price_group": "two-classes",
 					"booking": "walk-in"
 				}
 			},
@@ -4050,7 +4059,7 @@
 				"translationOf": "regular-thursday-135",
 				"status": "published",
 				"data": {
-					"title": "Salsa On1 class and party",
+					"title": "Kizomba and salsa On1, then party",
 					"weekday": "thursday",
 					"weeks": [
 						"1",
@@ -4059,19 +4068,28 @@
 					],
 					"venue": "studio",
 					"styles": [
+						"kizomba",
 						"salsa"
 					],
 					"slots": [
 						{
-							"start": "19:30",
-							"end": "20:30",
+							"start": "19:00",
+							"end": "20:00",
+							"label": "キゾンバ",
+							"label_en": "Kizomba",
+							"kind": "lesson",
+							"style": "kizomba"
+						},
+						{
+							"start": "20:00",
+							"end": "21:00",
 							"label": "サルサ(On1)",
 							"label_en": "Salsa On1",
 							"kind": "lesson",
 							"style": "salsa"
 						},
 						{
-							"start": "20:30",
+							"start": "21:00",
 							"end": "23:00",
 							"label": "パーティー",
 							"label_en": "Party",
@@ -4079,7 +4097,7 @@
 							"style": "social"
 						}
 					],
-					"price_group": "one-class",
+					"price_group": "two-classes",
 					"booking": "walk-in"
 				}
 			},
@@ -4089,7 +4107,7 @@
 				"locale": "ja",
 				"status": "published",
 				"data": {
-					"title": "バチャータレッスン&パーティー",
+					"title": "キゾンバ&バチャータ、パーティー",
 					"weekday": "thursday",
 					"weeks": [
 						"2",
@@ -4097,19 +4115,28 @@
 					],
 					"venue": "studio",
 					"styles": [
+						"kizomba",
 						"bachata"
 					],
 					"slots": [
 						{
-							"start": "19:30",
-							"end": "20:30",
+							"start": "19:00",
+							"end": "20:00",
+							"label": "キゾンバ",
+							"label_en": "Kizomba",
+							"kind": "lesson",
+							"style": "kizomba"
+						},
+						{
+							"start": "20:00",
+							"end": "21:00",
 							"label": "バチャータ",
 							"label_en": "Bachata",
 							"kind": "lesson",
 							"style": "bachata"
 						},
 						{
-							"start": "20:30",
+							"start": "21:00",
 							"end": "23:00",
 							"label": "パーティー",
 							"label_en": "Party",
@@ -4117,7 +4144,7 @@
 							"style": "social"
 						}
 					],
-					"price_group": "one-class",
+					"price_group": "two-classes",
 					"booking": "walk-in"
 				}
 			},
@@ -4128,7 +4155,7 @@
 				"translationOf": "regular-thursday-24",
 				"status": "published",
 				"data": {
-					"title": "Bachata class and party",
+					"title": "Kizomba and bachata, then party",
 					"weekday": "thursday",
 					"weeks": [
 						"2",
@@ -4136,19 +4163,28 @@
 					],
 					"venue": "studio",
 					"styles": [
+						"kizomba",
 						"bachata"
 					],
 					"slots": [
 						{
-							"start": "19:30",
-							"end": "20:30",
+							"start": "19:00",
+							"end": "20:00",
+							"label": "キゾンバ",
+							"label_en": "Kizomba",
+							"kind": "lesson",
+							"style": "kizomba"
+						},
+						{
+							"start": "20:00",
+							"end": "21:00",
 							"label": "バチャータ",
 							"label_en": "Bachata",
 							"kind": "lesson",
 							"style": "bachata"
 						},
 						{
-							"start": "20:30",
+							"start": "21:00",
 							"end": "23:00",
 							"label": "パーティー",
 							"label_en": "Party",
@@ -4156,7 +4192,7 @@
 							"style": "social"
 						}
 					],
-					"price_group": "one-class",
+					"price_group": "two-classes",
 					"booking": "walk-in"
 				}
 			},

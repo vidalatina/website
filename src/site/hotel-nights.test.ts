@@ -1,4 +1,5 @@
 import { expect, test } from "vitest";
+import { startingEvents } from "@/data/events";
 import { createSchedule, startingRegularNights } from "@/data/schedule";
 import { hotelNights } from "./hotel-nights";
 
@@ -14,4 +15,10 @@ test("a moved hotel night without an event listing rolls back to the regular Fri
 	expect(hotelNights(schedule, regular, "2027-01-09")("w-osaka")).toMatchObject({
 		next: { date: "2027-02-05" }, moved: false,
 	});
+});
+
+test("the New Year's Eve party at Moxy does not replace its next Friday", () => {
+	const schedule = createSchedule(startingEvents);
+	expect(schedule.getNight("2026-12-31").venue).toBe("moxy-honmachi");
+	expect(hotelNights(schedule, [], "2026-12-19")("moxy-honmachi")?.next.date).toBe("2027-01-15");
 });

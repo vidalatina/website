@@ -83,9 +83,10 @@ const wednesday = (date: string, second: "salsa" | "bachata"): Night => ({
 	prices: tiers.twoClasses,
 });
 
+export const kizombaStart = "2027-01-01";
 const thursday = (date: string, style: "salsa" | "bachata"): Night => {
 	// From January 2027 Thursdays are Kizomba plus Salsa On1 or Bachata, two classes.
-	if (date >= "2027-01-01")
+	if (date >= kizombaStart)
 		return {
 			...base(date),
 			status: "open",
@@ -285,12 +286,39 @@ const nightOn = (regular: RegularNight[], weekday: number, week: number) => {
 const regularFor = (regular: RegularNight[], date: string, wanted?: (night: RegularNight) => boolean) =>
 	nightOn(wanted ? regular.filter(wanted) : regular, parseDay(date).getUTCDay(), weekOfMonth(date));
 
+// The two standard studio entries already contain January's timetable in EmDash.
+// Keep other nights, including custom Thursdays and the previous one-class entries, as edited.
+function regularNightOn(night: RegularNight, date: string): RegularNight {
+	if (date >= kizombaStart || night.weekday !== 4 || night.venue !== "studio") return night;
+	const [first, second, last] = night.slots;
+	if (
+		night.slots.length !== 3 ||
+		first?.kind !== "lesson" || first.style !== "kizomba" ||
+		second?.kind !== "lesson" || (second.style !== "salsa" && second.style !== "bachata") ||
+		last?.kind !== "party"
+	) return night;
+	const slug = second.style === "salsa" ? "thursday-135" : "thursday-24";
+	if (night.slug && night.slug !== slug) return night;
+	const { title, styles, slots } = thursday(date, second.style);
+	return { ...night, title, styles, slots, prices: "oneClass" };
+}
+
+export function weeklySchedule(regular: RegularNight[], date: string) {
+	const nights = regular.length ? regular : startingRegularNights();
+	return nights.map((night) => regularNightOn(night, date));
+}
+
+function lessonStyles(night: RegularNight) {
+	const styles = new Set(night.slots.flatMap((slot) => slot.kind === "lesson" && slot.style ? [slot.style] : []));
+	return styles.size ? [...styles] : night.styles;
+}
+
 const fromRegular = (night: RegularNight, date: string, note?: L10n): Night => ({
 	...base(date),
 	status: "open",
 	title: night.title,
 	venue: night.venue,
-	styles: (() => { const lesson = [...new Set(night.slots.filter((s) => s.kind === "lesson").map((s) => s.style).filter(Boolean))]; return (lesson.length ? lesson : night.styles) as Night["styles"]; })(),
+	styles: lessonStyles(night),
 	slots: night.slots,
 	prices: night.prices ? tiers[night.prices] : [],
 	booking: night.booking,
@@ -527,11 +555,9 @@ export const createSchedule = (
 	for (const event of events) if (!byDate.has(event.date)) byDate.set(event.date, event);
 	const byChange = new Map(changes.map((change) => [change.date, change]));
 	const usual = (date: string): Night => {
-		// December 2026 Thursdays keep the old schedule; Kizomba starts in January.
-		if (date < "2027-01-01" && parseDay(date).getUTCDay() === 4) return patternNight(date);
 		if (!regular.length) return patternNight(date);
 		const night = regularFor(regular, date);
-		return night ? fromRegular(night, date) : closed(date);
+		return night ? fromRegular(regularNightOn(night, date), date) : closed(date);
 	};
 
 	const getNight = (date: string): Night => {
