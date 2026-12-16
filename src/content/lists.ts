@@ -77,9 +77,13 @@ function toRegularNights(pairs: Pair<"regular_nights">[], lang: Lang): RegularNi
 		if (!main || !title || weekday < 0) return [];
 		const note = bothOf(pair, "note");
 		const prices = priceGroupNames[textOf(main.price_group)];
+		const validFrom = main.valid_from && parsedDate(main.valid_from);
+		const validUntil = main.valid_until && parsedDate(main.valid_until);
 		return [
 			{
 				weekday,
+				...(validFrom ? { validFrom } : {}),
+				...(validUntil ? { validUntil } : {}),
 				weeks: (main.weeks ?? []).map(Number).filter((week) => week >= 1 && week <= 5),
 				title,
 				venue: oneOf(venueIds, main.venue, "studio"),

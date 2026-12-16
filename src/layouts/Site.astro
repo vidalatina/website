@@ -12,7 +12,7 @@ import { SiteFooter } from "@/components/vl/shell/SiteFooter";
 import { SiteHeader } from "@/components/vl/shell/SiteHeader";
 import { SkipLink } from "@/components/vl/shell/SkipLink";
 import { tiers } from "@/data/prices";
-import { kizombaStart, weeklySchedule } from "@/data/schedule";
+import { weeklySchedule } from "@/data/schedule";
 import { site } from "@/data/site";
 import type { EditAttrs, Lang } from "@/data/types";
 import { href, keepUntilMidnight, snippet, todayInOsaka } from "@/lib/format";
@@ -94,9 +94,9 @@ const trail =
 	missing || path === "/" || !title
 		? []
 		: [{ name: site.name, path: "/" }, ...parents.filter((parent) => path.startsWith(parent.under)), { name: title, path }];
-// Every page publishes the studio hours. Until the timetable switches, expire them at Osaka midnight.
+// Every page publishes the current studio hours, which can change at Osaka midnight.
 const today = todayInOsaka();
-if (today < kizombaStart && Astro.cache?.enabled && Astro.cache.options.maxAge !== undefined) Astro.cache.set(keepUntilMidnight());
+if (Astro.cache?.enabled && Astro.cache.options.maxAge !== undefined) Astro.cache.set(keepUntilMidnight());
 // One graph for the page: the site, the studio, the page, its breadcrumb and what it is about, linked by id.
 const structured = JSON.stringify(
 	pageGraph({

@@ -2,7 +2,7 @@
 import { pageEntry } from "@/content/page";
 import { getStudio } from "@/content/studio";
 import { getLists } from "@/content/lists";
-import { scheduleRows, weeklySchedule } from "@/data/schedule";
+import { currentRows } from "@/data/schedule";
 import { ZoomablePhoto } from "@/components/vl/content/PhotoViewer";
 import { PageHead } from "@/components/vl/events/PageHead";
 import { SectionHead } from "@/components/vl/home/SectionHead";
@@ -55,8 +55,8 @@ const worded = (row: GroupPriceRow): GroupPriceRow => {
 // The night cards are the price list and the weekly schedule. Their hours and weeks come from the weekly schedule:
 // the dashboard's, or the one in code while it has none.
 if (Astro.cache?.enabled && Astro.cache.options.maxAge !== undefined) Astro.cache.set(keepUntilMidnight());
-const regular = weeklySchedule(lists.regular, todayInOsaka());
-const rows = mockupOrder(priced(scheduleRows(groupPrices.map(worded), regular))).map((row) =>
+const today = todayInOsaka();
+const rows = mockupOrder(priced(currentRows(groupPrices.map(worded), lists.regular, today))).map((row) =>
 	nightCard(row, {
 		poster: row.id === "tuesday" ? getPhoto("tuesday-bar-time") : undefined,
 		tiers: row.tiers.map((tier) => (tier.note?.en === drinkOnly ? { ...tier, note: undefined } : tier)),

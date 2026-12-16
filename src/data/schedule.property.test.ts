@@ -43,6 +43,8 @@ const change = fc.record(
 const regularNight = fc
 	.record({
 		weekday: fc.integer({ min: 0, max: 6 }),
+		validFrom: fc.option(anyDay, { nil: undefined }),
+		validUntil: fc.option(anyDay, { nil: undefined }),
 		weeks: fc.uniqueArray(fc.integer({ min: 1, max: 5 }), { maxLength: 4 }),
 		title: l10n,
 		venue,
@@ -135,7 +137,11 @@ describe("the weekly schedule from the dashboard", () => {
 		fc.assert(
 			fc.property(regular.filter((r) => r.length > 0), plainDay, (r, day) => {
 				const night = createSchedule([], [], r).getNight(day);
-				const runs = r.filter((n) => n.weekday === weekdayOf(day) && (n.weeks.length === 0 || n.weeks.includes(weekOfMonth(day))));
+				const runs = r.filter((n) =>
+					Date.parse(n.validFrom ?? "2000-01-01") <= Date.parse(day) &&
+					Date.parse(day) <= Date.parse(n.validUntil ?? "2100-01-01") &&
+					n.weekday === weekdayOf(day) && (n.weeks.length === 0 || n.weeks.includes(weekOfMonth(day))),
+				);
 				if (!runs.length) return night.status === "closed";
 				const kind = runs.some((n) => n.weeks.length) ? runs.filter((n) => n.weeks.length) : runs;
 				const expected = kind.map((n) => n.slug ?? "").sort()[0];

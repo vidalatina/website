@@ -22,3 +22,14 @@ test("the New Year's Eve party at Moxy does not replace its next Friday", () => 
 	expect(schedule.getNight("2026-12-31").venue).toBe("moxy-honmachi");
 	expect(hotelNights(schedule, [], "2026-12-19")("moxy-honmachi")?.next.date).toBe("2027-01-15");
 });
+
+test("an expired Friday does not hide a move on the next hotel's schedule", () => {
+	const hotel = startingRegularNights().find((night) => night.venue === "w-osaka");
+	if (!hotel) throw new Error("Missing W Osaka");
+	const regular = [
+		{ ...hotel, weeks: [2], validUntil: "2026-12-31" },
+		{ ...hotel, weeks: [3], validFrom: "2027-01-01" },
+	];
+	const schedule = createSchedule([], [{ date: "2027-01-08", kind: "w-osaka" }], regular);
+	expect(hotelNights(schedule, regular, "2026-12-30")("w-osaka")).toMatchObject({ week: 2, moved: true });
+});

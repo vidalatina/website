@@ -46,6 +46,8 @@ export interface RegularNight {
   price_group: "bar-time" | "two-classes" | "one-class" | "w-osaka" | "moxy" | "none";
   booking: "walk-in" | "recommended" | "required";
   note?: string;
+  valid_from?: string;
+  valid_until?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;

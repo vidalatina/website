@@ -8,6 +8,17 @@ How the live site is hosted, deployed and kept running. For people and agents do
 - The bare domain must have no address record (A, AAAA, CNAME) but the Worker's: a deploy does not replace one. `www` is a proxied `AAAA 100::` record that a Redirect Rule sends to the bare domain.
 - Cloudflare Web Analytics (no cookies) is set to manual setup in the dashboard; the script is in the layout's head.
 
+## Scheduling a recurring change
+
+In EmDash → Weekly schedule, **Valid from** and **Valid until** include the selected Osaka calendar day. The time of day is ignored. Leave a boundary empty for no limit.
+
+1. Set **Valid until** on the outgoing entry to the day before the change.
+2. Create a new entry with its own slug, the same weekday and weeks, and the new lesson slots and price group. Set **Valid from** to the first day of the new schedule.
+3. Link the English translation and publish both languages. The dates are shared. Repeat for each alternating set of weeks. Avoid overlapping versions of the same night.
+4. Check the calendar on both sides of the change. Lessons and the studio opening hours follow today's Osaka date. Use Calendar changes for one-off exceptions.
+
+A price group selects an existing set of prices. Editing amounts in Prices affects every entry using that group immediately.
+
 ## Email
 
 - Outgoing mail (sign-in links, invitations, form notifications) goes through Resend's SMTP server, from `noreply@vidalatinajapan.com`: the Worker's `EMAIL_SMTP_*` secrets, and Resend's records `resend._domainkey`, `send` and `rsend` in the zone.

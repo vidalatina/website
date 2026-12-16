@@ -83,33 +83,29 @@ const wednesday = (date: string, second: "salsa" | "bachata"): Night => ({
 	prices: tiers.twoClasses,
 });
 
-export const kizombaStart = "2027-01-01";
-const thursday = (date: string, style: "salsa" | "bachata"): Night => {
-	// From January 2027 Thursdays are Kizomba plus Salsa On1 or Bachata, two classes.
-	if (date >= kizombaStart)
-		return {
-			...base(date),
-			status: "open",
-			title: {
-				ja: `キゾンバ&${style === "salsa" ? "サルサ(On1)" : "バチャータ"}、パーティー`,
-				en: `Kizomba and ${style === "salsa" ? "salsa On1" : "bachata"}, then party`,
-			},
-			styles: ["kizomba", style],
-			slots: [lesson("19:00", "20:00", "kizomba"), lesson("20:00", "21:00", style), party("21:00", "23:00")],
-			prices: tiers.twoClasses,
-		};
-	return {
-		...base(date),
-		status: "open",
-		title: {
-			ja: `${style === "salsa" ? "サルサ(On1)" : "バチャータ"}レッスン&パーティー`,
-			en: `${style === "salsa" ? "Salsa On1" : "Bachata"} class and party`,
-		},
-		styles: [style],
-		slots: [lesson("19:30", "20:30", style), party("20:30", "23:00")],
-		prices: tiers.oneClass,
-	};
-};
+const kizombaNight = (date: string, style: "salsa" | "bachata"): Night => ({
+	...base(date),
+	status: "open",
+	title: {
+		ja: `キゾンバ&${style === "salsa" ? "サルサ(On1)" : "バチャータ"}、パーティー`,
+		en: `Kizomba and ${style === "salsa" ? "salsa On1" : "bachata"}, then party`,
+	},
+	styles: ["kizomba", style],
+	slots: [lesson("19:00", "20:00", "kizomba"), lesson("20:00", "21:00", style), party("21:00", "23:00")],
+	prices: tiers.twoClasses,
+});
+
+const singleClass = (date: string, style: "salsa" | "bachata"): Night => ({
+	...base(date),
+	status: "open",
+	title: {
+		ja: `${style === "salsa" ? "サルサ(On1)" : "バチャータ"}レッスン&パーティー`,
+		en: `${style === "salsa" ? "Salsa On1" : "Bachata"} class and party`,
+	},
+	styles: [style],
+	slots: [lesson("19:30", "20:30", style), party("20:30", "23:00")],
+	prices: tiers.oneClass,
+});
 
 const fridayStudio = (date: string, note?: L10n): Night => ({
 	...base(date),
@@ -218,28 +214,6 @@ const fromEvent = (event: VLEvent): Night => {
 /** 1 for days 1-7, 2 for 8-14, and so on. */
 const weekOfMonth = (date: string) => Math.ceil(parseDay(date).getUTCDate() / 7);
 
-const patternNight = (date: string): Night => {
-	const day = parseDay(date).getUTCDay();
-	const week = weekOfMonth(date);
-	const odd = week % 2 === 1;
-	switch (day) {
-		case 2:
-			return barTime(date);
-		case 3:
-			return wednesday(date, odd ? "salsa" : "bachata");
-		case 4:
-			return thursday(date, odd ? "salsa" : "bachata");
-		case 5:
-			if (week === 1) return wOsaka(date);
-			if (week === 3) return moxy(date);
-			return fridayStudio(date);
-		case 6:
-			return saturday(date, odd ? "bachata" : "salsa");
-		default:
-			return closed(date);
-	}
-};
-
 /* The weekly schedule as the dashboard holds it */
 
 const priceGroups = ["barTime", "twoClasses", "oneClass", "wOsaka", "moxy"] as const;
@@ -257,6 +231,9 @@ export const priceGroupNames: Record<string, PriceGroup> = {
 
 /** A night that comes back every week, or on some weeks of the month. A weekday without one is closed. */
 export interface RegularNight {
+	/** Inclusive Osaka calendar dates. An omitted bound is open. */
+	validFrom?: string;
+	validUntil?: string;
 	/** 0 is Sunday, as in `Date.getUTCDay()`. */
 	weekday: number;
 	/** Weeks of the month it runs on, 1 to 5. Empty means every week. */
@@ -283,29 +260,10 @@ const nightOn = (regular: RegularNight[], weekday: number, week: number) => {
 	return (some.length ? some : runs).reduce<RegularNight | undefined>((first, night) => (first && (first.slug ?? "") <= (night.slug ?? "") ? first : night), undefined);
 };
 
-const regularFor = (regular: RegularNight[], date: string, wanted?: (night: RegularNight) => boolean) =>
-	nightOn(wanted ? regular.filter(wanted) : regular, parseDay(date).getUTCDay(), weekOfMonth(date));
-
-// The two standard studio entries already contain January's timetable in EmDash.
-// Keep other nights, including custom Thursdays and the previous one-class entries, as edited.
-function regularNightOn(night: RegularNight, date: string): RegularNight {
-	if (date >= kizombaStart || night.weekday !== 4 || night.venue !== "studio") return night;
-	const [first, second, last] = night.slots;
-	if (
-		night.slots.length !== 3 ||
-		first?.kind !== "lesson" || first.style !== "kizomba" ||
-		second?.kind !== "lesson" || (second.style !== "salsa" && second.style !== "bachata") ||
-		last?.kind !== "party"
-	) return night;
-	const slug = second.style === "salsa" ? "thursday-135" : "thursday-24";
-	if (night.slug && night.slug !== slug) return night;
-	const { title, styles, slots } = thursday(date, second.style);
-	return { ...night, title, styles, slots, prices: "oneClass" };
-}
-
+/** Select the versions in effect on this Osaka day before choosing a weekday or week. */
 export function weeklySchedule(regular: RegularNight[], date: string) {
 	const nights = regular.length ? regular : startingRegularNights();
-	return nights.map((night) => regularNightOn(night, date));
+	return nights.filter((night) => (!night.validFrom || night.validFrom <= date) && (!night.validUntil || date <= night.validUntil));
 }
 
 function lessonStyles(night: RegularNight) {
@@ -331,27 +289,25 @@ const fromRegular = (night: RegularNight, date: string, note?: L10n): Night => (
  * distinct night, with the weeks of the month it falls on.
  */
 export function startingRegularNights(): RegularNight[] {
-	const nights: (RegularNight & { key: string })[] = [];
-	// Any year gives each weekday in each week of some month.
-	const seen = new Set<string>();
-	for (let day = 0; day < 365; day++) {
-		const date = addDays("2027-01-01", day);
-		const weekday = parseDay(date).getUTCDay();
-		const week = weekOfMonth(date);
-		if (seen.has(`${weekday}/${week}`)) continue;
-		seen.add(`${weekday}/${week}`);
-		const night = patternNight(date);
-		if (night.status !== "open") continue;
+	const entry = (weekday: number, weeks: number[], night: Night): RegularNight => {
 		const prices = priceGroups.find((group) => tiers[group] === night.prices);
 		const { date: _date, status: _status, prices: _prices, ...rest } = night;
-		const key = JSON.stringify({ weekday, ...rest, prices });
-		const same = nights.find((n) => n.key === key);
-		if (same) same.weeks.push(week);
-		else nights.push({ key, weekday, weeks: [week], ...rest, ...(prices ? { prices } : {}) });
-	}
-	return nights
-		.map(({ key: _key, ...night }) => ({ ...night, weeks: night.weeks.length === 5 ? [] : [...night.weeks].sort() }))
-		.sort((a, b) => ((a.weekday + 6) % 7) - ((b.weekday + 6) % 7) || (a.weeks[0] ?? 0) - (b.weeks[0] ?? 0));
+		return { weekday, weeks, ...rest, ...(prices ? { prices } : {}) };
+	};
+	return [
+		entry(2, [], barTime("")),
+		entry(3, [1, 3, 5], wednesday("", "salsa")),
+		entry(3, [2, 4], wednesday("", "bachata")),
+		{ ...entry(4, [1, 3, 5], singleClass("", "salsa")), validUntil: "2026-12-31" },
+		{ ...entry(4, [2, 4], singleClass("", "bachata")), validUntil: "2026-12-31" },
+		{ ...entry(4, [1, 3, 5], kizombaNight("", "salsa")), validFrom: "2027-01-01" },
+		{ ...entry(4, [2, 4], kizombaNight("", "bachata")), validFrom: "2027-01-01" },
+		entry(5, [1], wOsaka("")),
+		entry(5, [2, 4, 5], fridayStudio("")),
+		entry(5, [3], moxy("")),
+		entry(6, [1, 3, 5], saturday("", "bachata")),
+		entry(6, [2, 4], saturday("", "salsa")),
+	];
 }
 
 /** Which weekday and place each row of the price tables stands for. */
@@ -365,6 +321,18 @@ const rowNights: Record<string, { weekday?: number; venue: Night["venue"] }> = {
 	"w-osaka": { venue: "w-osaka" },
 	moxy: { venue: "moxy-honmachi" },
 };
+
+/** Keep the usual price-only rows, but hide a dated night outside its published period. */
+export function currentRows(rows: GroupPriceRow[], regular: RegularNight[], date: string) {
+	const active = weeklySchedule(regular, date);
+	const visible = rows.filter((row) => {
+		const match = rowNights[row.id];
+		if (!match) return true;
+		const belongs = (night: RegularNight) => night.venue === match.venue && (match.weekday === undefined || night.weekday === match.weekday);
+		return active.some(belongs) || !regular.some(belongs);
+	});
+	return scheduleRows(visible, active);
+}
 
 /** "1st", "2nd", "3rd", "4th", "5th". */
 const ordinal = (n: number) => `${n}${n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th"}`;
@@ -492,7 +460,7 @@ const withHours = (night: Night, start?: string, end?: string): Night => ({
 	})),
 });
 
-const changed = (change: CalendarChange, usual: (date: string) => Night, regular: RegularNight[]): Night => {
+const changed = (change: CalendarChange, usual: () => Night, regular: RegularNight[]): Night => {
 	const { date, note } = change;
 	// With the weekly schedule in the dashboard, a moved night takes its times and prices from there.
 	const moved = (venue: Night["venue"]) => {
@@ -517,7 +485,7 @@ const changed = (change: CalendarChange, usual: (date: string) => Night, regular
 			// A studio night on a Friday that would usually be at a hotel.
 			const night = moved("studio");
 			if (night) return night;
-			return parseDay(date).getUTCDay() === 5 ? fridayStudio(date, note) : { ...usual(date), ...(note ? { note } : {}) };
+			return parseDay(date).getUTCDay() === 5 ? fridayStudio(date, note) : { ...usual(), ...(note ? { note } : {}) };
 		}
 		case "w-osaka": {
 			const night = moved("w-osaka");
@@ -528,7 +496,7 @@ const changed = (change: CalendarChange, usual: (date: string) => Night, regular
 			return night ? volume(night, night.title) : { ...moxy(date, change.volume), ...(note ? { note } : {}) };
 		}
 		default:
-			return { ...usual(date), ...(note ? { note } : {}) };
+			return { ...usual(), ...(note ? { note } : {}) };
 	}
 };
 
@@ -554,19 +522,25 @@ export const createSchedule = (
 	const byDate = new Map<string, VLEvent>();
 	for (const event of events) if (!byDate.has(event.date)) byDate.set(event.date, event);
 	const byChange = new Map(changes.map((change) => [change.date, change]));
-	const usual = (date: string): Night => {
-		if (!regular.length) return patternNight(date);
-		const night = regularFor(regular, date);
-		return night ? fromRegular(regularNightOn(night, date), date) : closed(date);
-	};
-
+	const source = regular.length ? regular : startingRegularNights();
 	const getNight = (date: string): Night => {
 		const event = byDate.get(date);
 		if (event) return fromEvent(event);
+		const active = weeklySchedule(source, date);
+		const usual = () => {
+			const weekday = parseDay(date).getUTCDay();
+			const week = weekOfMonth(date);
+			// The starting timetable has exactly one match per open day. Only dashboard
+			// entries can overlap and need the week-specific and slug tie breakers.
+			const night = regular.length
+				? nightOn(active, weekday, week)
+				: active.find((entry) => entry.weekday === weekday && (!entry.weeks.length || entry.weeks.includes(week)));
+			return night ? fromRegular(night, date) : closed(date);
+		};
 		const change = byChange.get(date);
-		if (!change) return usual(date);
+		if (!change) return usual();
 		// In edit mode a changed day opens its calendar change, not the regular night it replaces.
-		return { ...changed(change, usual, regular), ...(change.slug ? { edit: `calendar_changes:${change.slug}` } : {}) };
+		return { ...changed(change, usual, regular.length ? active : []), ...(change.slug ? { edit: `calendar_changes:${change.slug}` } : {}) };
 	};
 	const getNights = (from: string, days: number) => Array.from({ length: days }, (_, i) => getNight(addDays(from, i)));
 	const getMonth = (year: number, month: number) => {

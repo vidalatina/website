@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { findEvent, startingEvents } from "@/data/events";
-import { groupPrices } from "@/data/prices";
-import { createSchedule, monthlyDay, scheduleRows, startingRegularNights, weeklySchedule, weeksOf } from "@/data/schedule";
+import { groupPrices, tiers } from "@/data/prices";
+import { createSchedule, currentRows, monthlyDay, scheduleRows, startingRegularNights, weeklySchedule, weeksOf } from "@/data/schedule";
 import type { Night } from "@/data/types";
 
 const { getMonth, getNight, getNights } = createSchedule(startingEvents);
@@ -195,7 +195,7 @@ describe("outside November and December 2026", () => {
 
 	test("the weekly schedule as dashboard entries gives the same calendar as the code", () => {
 		const regular = startingRegularNights();
-		expect(regular.map((n) => [n.weekday, n.weeks.join("")])).toEqual([
+		expect(weeklySchedule(regular, "2027-01-01").map((n) => [n.weekday, n.weeks.join("")])).toEqual([
 			[2, ""],
 			[3, "135"],
 			[3, "24"],
@@ -249,7 +249,7 @@ describe("outside November and December 2026", () => {
 	});
 
 	test("the class nights take their hours, weeks and days from the weekly schedule", () => {
-		const regular = startingRegularNights();
+		const regular = weeklySchedule(startingRegularNights(), "2027-01-01");
 		const rows = Object.fromEntries(scheduleRows(groupPrices, regular).map((row) => [row.id, row]));
 		// Each hour has its own end, so the rows line up.
 		expect(rows.tuesday?.hours).toEqual([{ start: "19:00", end: "23:00", label: expect.any(Object) }]);
@@ -305,7 +305,7 @@ describe("outside November and December 2026", () => {
 });
 
 describe("Thursday lessons across New Year", () => {
-	const regular = startingRegularNights().map((night) => ({ ...night, slug: night.weekday === 4 ? `thursday-${night.weeks.join("")}` : "" }));
+	const regular = startingRegularNights().map((night, index) => ({ ...night, slug: `night-${index}` }));
 
 	test("Lessons and the calendar agree before and after the switch, with and without dashboard entries", () => {
 		for (const source of [[], regular]) {
@@ -314,8 +314,8 @@ describe("Thursday lessons across New Year", () => {
 				const expected = getNight(date);
 				const night = calendar.getNight(date);
 				expect(night.slots).toEqual(expected.slots);
-				expect(night.prices).toEqual(expected.prices);
-				const row = scheduleRows(groupPrices, weeklySchedule(source, date)).find((entry) => entry.id === "thursday");
+				expect(night.prices).toEqual(date.startsWith("2026") ? tiers.oneClass : tiers.twoClasses);
+				const row = currentRows(groupPrices, source, date).find((entry) => entry.id === "thursday");
 				expect(row?.hours).toMatchObject(expected.slots.map(({ start, end }) => ({ start, end })));
 				expect(row?.tiers).toEqual(expected.prices);
 				expect(row?.hours?.[0]?.label.en).toBe(date.startsWith("2026") ? "Salsa On1 or Bachata" : "Kizomba");
@@ -323,13 +323,33 @@ describe("Thursday lessons across New Year", () => {
 		}
 	});
 
-	test("December leaves a one-class entry, custom Thursdays and closed weekdays alone", () => {
-		const date = "2026-12-03";
-		const december = weeklySchedule(regular, date);
-		expect(weeklySchedule(december, date)).toEqual(december);
-		const custom = regular.filter((night) => night.weekday === 4).map((night) => ({ ...night, slug: "special" }));
-		expect(weeklySchedule(custom, date)).toEqual(custom);
-		expect(lessonStyles(createSchedule([], [], custom).getNight(date))).toEqual(["kizomba", "salsa"]);
-		expect(createSchedule([], [], regular.filter((night) => night.weekday !== 4)).getNight(date).status).toBe("closed");
+	test("a custom Thursday has no implicit cutoff", () => {
+		const custom = weeklySchedule(regular, "2027-01-01").filter((night) => night.weekday === 4)
+			.map(({ validFrom: _from, ...night }) => ({ ...night, slug: "special" }));
+		expect(lessonStyles(createSchedule([], [], custom).getNight("2026-12-03"))).toEqual(["kizomba", "salsa"]);
+	});
+
+	test("both bounds include the selected day, with no fallback in a gap", () => {
+		const [bar] = regular;
+		if (!bar) throw new Error("Missing Tuesday");
+		const limited = [{ ...bar, validFrom: "2028-02-22", validUntil: "2028-02-29" }];
+		const calendar = createSchedule([], [], limited);
+		for (const date of ["2028-02-15", "2028-02-22", "2028-02-29", "2028-03-07"]) {
+			const active = date === "2028-02-22" || date === "2028-02-29";
+			expect(calendar.getNight(date).status).toBe(active ? "open" : "closed");
+			expect(currentRows(groupPrices, limited, date).some((row) => row.id === "tuesday")).toBe(active);
+		}
+	});
+
+	test("a change borrows hours from the version active on its own date", () => {
+		const [bar] = regular;
+		if (!bar) throw new Error("Missing Tuesday");
+		const versions = [
+			{ ...bar, validUntil: "2028-02-29" },
+			{ ...bar, validFrom: "2028-03-01", slots: bar.slots.map((slot) => ({ ...slot, start: "18:00" })) },
+		];
+		const calendar = createSchedule([], [{ date: "2028-03-02", kind: "bar-time" }], versions);
+		expect(calendar.getNight("2028-02-29").slots[0]?.start).toBe("19:00");
+		expect(calendar.getNight("2028-03-02").slots[0]?.start).toBe("18:00");
 	});
 });

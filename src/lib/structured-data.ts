@@ -5,10 +5,10 @@
  * night at the studio are all the one studio. A page hands its own nodes through the layout's `jsonLd` prop.
  */
 import type { EventLeaf, OfferLeaf, Organization, PerformingGroupLeaf, PersonLeaf } from "schema-dts";
-import { type PriceGroup, type RegularNight, startingRegularNights } from "@/data/schedule";
+import { type PriceGroup, type RegularNight, weeklySchedule } from "@/data/schedule";
 import { site, venues } from "@/data/site";
 import type { Lang, Photo, Slot, Studio, VLEvent } from "@/data/types";
-import { addDays, href, t } from "@/lib/format";
+import { addDays, href, t, todayInOsaka } from "@/lib/format";
 
 /** The address of `site.address`, in the parts search engines ask for. Change both when the studio moves. */
 const postal = {
@@ -70,12 +70,11 @@ export function priceRange(regular: RegularNight[], prices: Prices) {
 
 /**
  * The studio as a local business: where it is, how to reach it and when it is open. `regular` is the weekly
- * schedule from the dashboard; while that list is empty, the one in the code. `prices` is the dashboard's price list.
+ * schedule from the dashboard; an explicitly empty list means no nights are currently active. `prices` is the dashboard's price list.
  */
-export function studioData(lang: Lang, origin: string, prices: Prices, regular: RegularNight[] = [], studio?: Studio) {
-	const nights = regular.length ? regular : startingRegularNights();
-	const hours = openingHours(nights);
-	const range = priceRange(nights, prices);
+export function studioData(lang: Lang, origin: string, prices: Prices, regular: RegularNight[] = weeklySchedule([], todayInOsaka()), studio?: Studio) {
+	const hours = openingHours(regular);
+	const range = priceRange(regular, prices);
 	return {
 		// A kind of local business: a place people go out to, which the studio is on every night it opens.
 		"@type": "EntertainmentBusiness",
