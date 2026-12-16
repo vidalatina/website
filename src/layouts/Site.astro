@@ -15,7 +15,8 @@ import { tiers } from "@/data/prices";
 import { weeklySchedule } from "@/data/schedule";
 import { site } from "@/data/site";
 import type { EditAttrs, Lang } from "@/data/types";
-import { href, keepUntilMidnight, snippet, todayInOsaka } from "@/lib/format";
+import { href, snippet } from "@/lib/format";
+import { pageDay } from "@/lib/page-day";
 import { originOf } from "@/lib/site-origin";
 import { pageGraph, postData, sharePicture } from "@/lib/structured-data";
 import "../styles/global.css";
@@ -95,8 +96,7 @@ const trail =
 		? []
 		: [{ name: site.name, path: "/" }, ...parents.filter((parent) => path.startsWith(parent.under)), { name: title, path }];
 // Every page publishes the current studio hours, which can change at Osaka midnight.
-const today = todayInOsaka();
-if (Astro.cache?.enabled && Astro.cache.options.maxAge !== undefined) Astro.cache.set(keepUntilMidnight());
+const today = pageDay(Astro.locals);
 // One graph for the page: the site, the studio, the page, its breadcrumb and what it is about, linked by id.
 const structured = JSON.stringify(
 	pageGraph({

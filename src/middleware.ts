@@ -1,5 +1,6 @@
 import type { APIContext, MiddlewareNext } from "astro";
 import { defineMiddleware } from "astro:middleware";
+import { pageLifetime } from "@/lib/page-day";
 import { refuseRequest } from "@/plugins/page-guard";
 
 const unavailable = {
@@ -78,6 +79,18 @@ async function wholePage(context: APIContext, response: Response): Promise<Respo
 		return unavailablePage(path === "/en" || path.startsWith("/en/") ? "en" : "ja");
 	}
 	const page = new Response(html, response);
+	// Set the deadline once, after rendering. Never re-enable a page that opted out.
+	const day = context.locals.scheduleDay;
+	const left = day ? pageLifetime(day) : undefined;
+	if (left === 0) {
+		context.cache.set(false);
+		page.headers.set("Cache-Control", "no-store");
+		return page;
+	}
+	const maxAge = context.cache.options.maxAge;
+	if (left !== undefined && context.cache.enabled && maxAge !== undefined) {
+		context.cache.set({ maxAge: Math.min(maxAge, left), swr: 0 });
+	}
 	// The browser may keep a visitor's page for five minutes. Links fetch the next page ahead
 	// (`prefetch` in astro.config.mjs), and without this the browser fetched it again on the tap.
 	// Browsers count Cloudflare's `Age` against the five minutes, so a page stored for longer is
@@ -86,6 +99,6 @@ async function wholePage(context: APIContext, response: Response): Promise<Respo
 	// Cloudflare's own store follows its own header, set by `routeRules`. A visitor can see a
 	// page published in the last five minutes late; a reload asks for it afresh.
 	// An editor's page (EmDash keeps it out of the store) is never kept by the browser either.
-	if (!context.locals.user) page.headers.set("Cache-Control", "public, max-age=300");
+	if (!context.locals.user) page.headers.set("Cache-Control", `public, max-age=${Math.min(300, left ?? 300)}`);
 	return page;
 }

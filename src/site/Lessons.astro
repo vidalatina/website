@@ -17,7 +17,8 @@ import {
 import { type GroupPriceRow, groupPrices, privateLessonPrices } from "@/data/prices";
 import type { EditAttrs, L10n, Lang, Shown } from "@/data/types";
 import Site from "@/layouts/Site.astro";
-import { href, keepUntilMidnight, scheduleHref, todayInOsaka } from "@/lib/format";
+import { href, scheduleHref } from "@/lib/format";
+import { pageDay } from "@/lib/page-day";
 import { rowTexts, shownIn } from "@/lib/rows";
 import { mockupOrder, nightCard } from "./night-cards";
 
@@ -54,8 +55,7 @@ const worded = (row: GroupPriceRow): GroupPriceRow => {
 };
 // The night cards are the price list and the weekly schedule. Their hours and weeks come from the weekly schedule:
 // the dashboard's, or the one in code while it has none.
-if (Astro.cache?.enabled && Astro.cache.options.maxAge !== undefined) Astro.cache.set(keepUntilMidnight());
-const today = todayInOsaka();
+const today = pageDay(Astro.locals);
 const rows = mockupOrder(priced(currentRows(groupPrices.map(worded), lists.regular, today))).map((row) =>
 	nightCard(row, {
 		poster: row.id === "tuesday" ? getPhoto("tuesday-bar-time") : undefined,

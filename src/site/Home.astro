@@ -22,7 +22,8 @@ import { hotelNights } from "@/site/hotel-nights";
 import { createSchedule } from "@/data/schedule";
 import type { DanceStyle, EditAttrs, Lang, Night, PriceTier } from "@/data/types";
 import { loadNews } from "@/lib/news";
-import { addDays, formatDay, formatYen, href, parseDay, t, keepUntilMidnight, todayInOsaka } from "@/lib/format";
+import { addDays, formatDay, formatYen, href, parseDay, t } from "@/lib/format";
+import { pageDay } from "@/lib/page-day";
 import { rowsIn } from "@/lib/rows";
 import Site from "@/layouts/Site.astro";
 import { StyleLegend } from "@/components/vl/schedule/StyleLegend";
@@ -49,9 +50,7 @@ const [studio, lists, home, eventsPage, rental, shared, news] = await Promise.al
 const text = home.data;
 const edit = home.edit;
 const h = (path: string) => href(path, lang);
-const today = todayInOsaka();
-// Only shortens a page that is being kept: one opted out earlier in the request stays out.
-if (Astro.cache?.enabled && Astro.cache.options.maxAge !== undefined) Astro.cache.set(keepUntilMidnight());
+const today = pageDay(Astro.locals);
 const { events, photoFor, photo: getPhoto, venues, priced } = lists;
 const schedule = createSchedule(events, lists.changes, lists.regular);
 const { getMonth, getNight, getNights } = schedule;

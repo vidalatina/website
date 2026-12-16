@@ -112,11 +112,14 @@ describe("pages", () => {
 		}
 	});
 
-	test("a page that shows today's date is stored only until midnight", () => {
-		// Stored pages are kept for a day; without this, yesterday's "tonight" is served until the next publish.
+	test("the view and layout share the Osaka day whose deadline middleware enforces", () => {
 		for (const [path, text] of under("/src/site/", "/src/layouts/")) {
-			if (/todayInOsaka\(/.test(text)) expect(text, `${path}: Astro.cache.set(keepUntilMidnight())`).toMatch(/Astro\.cache\.set\(keepUntilMidnight\(\)\)/);
+			expect(text, `${path}: use pageDay(Astro.locals) and let middleware expire the page`).not.toMatch(/(?:todayInOsaka|keepUntilMidnight)\(/);
 		}
+		for (const name of ["site/Home", "site/Events", "site/Lessons", "layouts/Site"]) {
+			expect(sources[`/src/${name}.astro`]).toContain("pageDay(Astro.locals)");
+		}
+		expect(sources["/src/middleware.ts"]).toContain("pageLifetime(day)");
 	});
 
 	test("dashboard lists are read in src/content/, once per request", () => {
