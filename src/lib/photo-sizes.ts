@@ -5,7 +5,9 @@ const measured: Record<string, number[] | undefined> = dimensions;
  * The widths of the smaller copies, below each picture's own width. Each different copy is one of the 5,000 a
  * month Cloudflare makes for free, so they are few.
  */
-const steps = [480, 800, 1200, 1600];
+// The wider steps are for small print in the viewer (a calendar at 6008px): without them a phone
+// asking for ~3900px of picture is sent the full 6008px file, and pinching past 3004px stretches.
+const steps = [480, 800, 1200, 1600, 2400, 3600, 4800];
 
 /** A picture uploaded in the dashboard is served from here. */
 const uploaded = /^\/_emdash\/api\/media\/file\/[A-Za-z0-9._-]+$/;

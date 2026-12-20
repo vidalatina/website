@@ -45,3 +45,10 @@ test("small print in the viewer gets its own width at quality 90", () => {
 	expect(sizes).toBe("300vw");
 	expect(srcSet).toContain(`/cdn-cgi/image/width=3004,quality=90,format=auto${upload} 3004w`);
 });
+
+test("a 6008px calendar offers copies between 1600px and its own width", () => {
+	const { srcSet } = sizedPhoto(upload, "300vw", 6008, 90);
+	for (const w of [2400, 3600, 4800, 6008]) {
+		expect(srcSet).toContain(`/cdn-cgi/image/width=${w},quality=90,format=auto${upload} ${w}w`);
+	}
+});
