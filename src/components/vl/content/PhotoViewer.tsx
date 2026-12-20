@@ -8,12 +8,7 @@ import { strings } from "./strings";
 
 export interface PhotoViewerProps {
 	lang: Lang;
-	/** For small print (a calendar, a flyer): in the viewer, load the original file itself, with no smaller
-	 *  copies offered, so pinching in stays sharp. Offered copies, a phone picks a narrower one (3600px of a
-	 *  6008px calendar) and zooming only stretches that copy. ZoomablePhoto also waits for that original to
-	 *  decode and skips the morph from the small on-page copy: on iPad Safari the morph snapshot (and the
-	 *  zoom layer's will-change) is composited once and pinch-zoom stretches that raster instead of
-	 *  re-rasterising the original, so the calendar stayed blurred even at full size. */
+	/** Keep poster text sharp when zooming by loading the original and skipping the thumbnail morph. */
 	smallPrint?: boolean;
 	/** Each one opened by the `Lightbox.Trigger` with its `id` as `itemId`. */
 	photos: Photo[];
@@ -30,14 +25,6 @@ const chrome =
 const fade =
 	"opacity-0 transition-opacity duration-(--lightbox-vt-duration,360ms) ease-out data-open:opacity-100 starting:data-open:opacity-0 motion-reduce:transition-none";
 
-/** Small print drops the zoom layer's will-change so Safari repaints at the zoom scale. */
-const viewerClass = (smallPrint?: boolean) =>
-	cn(
-		"group/viewer text-cream fixed inset-0 flex flex-col overscroll-contain outline-none",
-		smallPrint && "vl-small-print [&_[style*='will-change']]:will-change-auto!",
-		fade,
-	);
-
 /** The fullscreen viewer. Place it inside a `Lightbox.Root`, next to the triggers. */
 export function PhotoViewer({ lang, photos, label, smallPrint }: PhotoViewerProps) {
 	const s = strings[lang];
@@ -53,7 +40,7 @@ export function PhotoViewer({ lang, photos, label, smallPrint }: PhotoViewerProp
 			<Lightbox.Content
 				lang={lang}
 				aria-label={label}
-className={viewerClass(smallPrint)}
+				className={cn("group/viewer text-cream fixed inset-0 flex flex-col overscroll-contain outline-none", fade)}
 			>
 				<Lightbox.Slides
 					aria-label={s.galleryLabel}
@@ -66,6 +53,8 @@ className={viewerClass(smallPrint)}
 							className="h-full min-w-full flex-[0_0_100%] px-3 pt-[calc(4rem+env(safe-area-inset-top,0px))] pb-[calc(7rem+env(safe-area-inset-bottom,0px))] md:px-20"
 						>
 							<Lightbox.Item
+								// Let Safari repaint the pull and zoom layers at the enlarged scale.
+								className={smallPrint ? "will-change-auto!" : undefined}
 								itemId={p.id}
 								index={i}
 								aria-label={s.photoCount(i + 1, total)}
@@ -80,11 +69,11 @@ className={viewerClass(smallPrint)}
 									</>
 								}
 							>
-								<Lightbox.Zoom>
+								<Lightbox.Zoom className={smallPrint ? "[&>div]:will-change-auto!" : undefined}>
 									<Lightbox.Media width={p.width} height={p.height} className="overflow-hidden rounded-xl">
 										<img
 											src={p.src}
-											{...sizedPhoto(p.src, undefined, p.width, undefined, smallPrint)}
+											{...sizedPhoto(smallPrint ? undefined : p.src, undefined, p.width)}
 											width={p.width}
 											height={p.height}
 											alt={p.alt[lang]}
@@ -179,8 +168,8 @@ export function ZoomablePhoto({
 	return (
 		<Lightbox.Root
 			{...inUrl}
-			awaitImageDecode={smallPrint}
-			viewTransition={smallPrint ? false : viewTransition}
+			awaitImageDecode={false}
+			viewTransition={!smallPrint && viewTransition}
 			// As in the photo gallery: a picture that is partly off the screen (or under the top bar) is brought
 			// fully into view when it opens and closes, so it grows from and shrinks back to where it is seen.
 			scrollTriggerIntoView={[
