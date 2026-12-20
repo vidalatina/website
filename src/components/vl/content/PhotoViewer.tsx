@@ -73,7 +73,7 @@ export function PhotoViewer({ lang, photos, label, smallPrint }: PhotoViewerProp
 									<Lightbox.Media width={p.width} height={p.height} className="overflow-hidden rounded-xl">
 										<img
 											src={p.src}
-											{...(smallPrint ? sizedPhoto(p.src, "300vw", p.width, 90) : sizedPhoto(p.src, undefined, p.width))}
+											{...sizedPhoto(p.src, smallPrint ? "300vw" : undefined, p.width, smallPrint ? 90 : undefined)}
 											width={p.width}
 											height={p.height}
 											alt={p.alt[lang]}
