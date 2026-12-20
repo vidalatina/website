@@ -30,6 +30,14 @@ const chrome =
 const fade =
 	"opacity-0 transition-opacity duration-(--lightbox-vt-duration,360ms) ease-out data-open:opacity-100 starting:data-open:opacity-0 motion-reduce:transition-none";
 
+/** Small print drops the zoom layer's will-change so Safari repaints at the zoom scale. */
+const viewerClass = (smallPrint?: boolean) =>
+	cn(
+		"group/viewer text-cream fixed inset-0 flex flex-col overscroll-contain outline-none",
+		smallPrint && "vl-small-print [&_[style*='will-change']]:will-change-auto!",
+		fade,
+	);
+
 /** The fullscreen viewer. Place it inside a `Lightbox.Root`, next to the triggers. */
 export function PhotoViewer({ lang, photos, label, smallPrint }: PhotoViewerProps) {
 	const s = strings[lang];
@@ -45,12 +53,7 @@ export function PhotoViewer({ lang, photos, label, smallPrint }: PhotoViewerProp
 			<Lightbox.Content
 				lang={lang}
 				aria-label={label}
-				className={cn(
-					"group/viewer text-cream fixed inset-0 flex flex-col overscroll-contain outline-none",
-					// Small print: drop the zoom layer's will-change so Safari repaints at the zoom scale.
-					smallPrint && "vl-small-print [&_[style*='will-change']]:will-change-auto!",
-					fade,
-				)}
+className={viewerClass(smallPrint)}
 			>
 				<Lightbox.Slides
 					aria-label={s.galleryLabel}
@@ -176,7 +179,7 @@ export function ZoomablePhoto({
 	return (
 		<Lightbox.Root
 			{...inUrl}
-			awaitImageDecode={smallPrint ?? false}
+			awaitImageDecode={smallPrint}
 			viewTransition={smallPrint ? false : viewTransition}
 			// As in the photo gallery: a picture that is partly off the screen (or under the top bar) is brought
 			// fully into view when it opens and closes, so it grows from and shrinks back to where it is seen.

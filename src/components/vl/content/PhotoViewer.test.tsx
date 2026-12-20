@@ -35,8 +35,8 @@ test("ZoomablePhoto with smallPrint opens the original with no smaller copies of
 
 	const dialog = page.getByRole("dialog");
 	await expect.element(dialog).toBeVisible();
-	const img = dialog.getByRole("img", { name: photo.alt.en }).element() as HTMLImageElement;
+	const img = dialog.getByRole("img", { name: photo.alt.en }).element();
 	expect(img.getAttribute("srcset")).toBeNull();
-	expect(img.decoding).toBe("sync");
+	expect(img.getAttribute("decoding")).toBe("sync");
 	expect(dialog.element().className).toContain("vl-small-print");
 });
