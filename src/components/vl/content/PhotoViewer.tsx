@@ -8,6 +8,10 @@ import { strings } from "./strings";
 
 export interface PhotoViewerProps {
 	lang: Lang;
+	/** For small print (a calendar, a flyer): in the viewer, load the picture at its own width and quality 90,
+	 *  so pinching in stays sharp. Without it the viewer asks for 100vw, a phone picks a ~1600px copy, and
+	 *  zooming only stretches that copy. */
+	smallPrint?: boolean;
 	/** Each one opened by the `Lightbox.Trigger` with its `id` as `itemId`. */
 	photos: Photo[];
 	/** Names the dialog. */
@@ -24,7 +28,7 @@ const fade =
 	"opacity-0 transition-opacity duration-(--lightbox-vt-duration,360ms) ease-out data-open:opacity-100 starting:data-open:opacity-0 motion-reduce:transition-none";
 
 /** The fullscreen viewer. Place it inside a `Lightbox.Root`, next to the triggers. */
-export function PhotoViewer({ lang, photos, label }: PhotoViewerProps) {
+export function PhotoViewer({ lang, photos, label, smallPrint }: PhotoViewerProps) {
 	const s = strings[lang];
 	const total = photos.length;
 	const many = total > 1;
@@ -69,7 +73,7 @@ export function PhotoViewer({ lang, photos, label }: PhotoViewerProps) {
 									<Lightbox.Media width={p.width} height={p.height} className="overflow-hidden rounded-xl">
 										<img
 											src={p.src}
-											{...sizedPhoto(p.src, undefined, p.width)}
+											{...sizedPhoto(p.src, smallPrint ? "300vw" : undefined, p.width, smallPrint ? 90 : undefined)}
 											width={p.width}
 											height={p.height}
 											alt={p.alt[lang]}
@@ -141,6 +145,8 @@ export interface ZoomablePhotoProps {
 	loading?: "lazy" | "eager";
 	/** The width the photo takes on the page, as an `<img sizes>` value. Without it: the page's column, or the screen on a phone. */
 	sizes?: string;
+	/** See PhotoViewerProps.smallPrint. */
+	smallPrint?: boolean;
 	/** Tests turn the morph off: it crashes headless Chromium inside the Vitest frame. */
 	viewTransition?: boolean;
 }
@@ -153,6 +159,7 @@ export function ZoomablePhoto({
 	imgClassName,
 	loading,
 	sizes = "(min-width: 1060px) 1020px, 100vw",
+	smallPrint,
 	viewTransition = true,
 }: ZoomablePhotoProps) {
 	const s = strings[lang];
@@ -192,7 +199,7 @@ export function ZoomablePhoto({
 					/>
 				)}
 			</Lightbox.Trigger>
-			<PhotoViewer lang={lang} photos={[photo]} label={photo.alt[lang]} />
+			<PhotoViewer lang={lang} photos={[photo]} label={photo.alt[lang]} smallPrint={smallPrint} />
 		</Lightbox.Root>
 	);
 }

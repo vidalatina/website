@@ -42,6 +42,7 @@ export function Poster({ photo, lang, className }: { photo: Photo; lang: Lang; c
 				photo={photo}
 				loading="lazy"
 				sizes="(min-width: 760px) 490px, 100vw"
+				smallPrint
 				className="rounded-[10px] bg-[#111]"
 				imgClassName="max-h-[max(20rem,calc(100svh-3rem))] object-contain sm:max-h-[max(20rem,calc(100svh-12rem))]"
 			/>
