@@ -37,7 +37,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-form": "^1.33.6",
     "@ui-sdk/react": "^0.1.0-beta.25",
-    "astro": "^7.5.1",
+    "astro": "^7.5.2",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "embla-carousel-react": "^8.6.0",
