@@ -23,3 +23,5 @@ test("ZoomablePhoto opens one image full size, with zoom controls and no paging,
 	await expect.element(dialog).not.toBeInTheDocument();
 	await expect.element(trigger).toHaveFocus();
 });
+
+// probe
