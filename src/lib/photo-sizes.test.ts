@@ -39,3 +39,9 @@ test("a part of the site's own or an uploaded picture is cut by Cloudflare; any 
 	expect(croppedPhoto("https://example.com/a.jpg", crop)).toBeUndefined();
 	expect(croppedPhoto(undefined, crop)).toBeUndefined();
 });
+
+test("small print in the viewer gets its own width at quality 90", () => {
+	const { srcSet, sizes } = sizedPhoto(upload, "300vw", 3004, 90);
+	expect(sizes).toBe("300vw");
+	expect(srcSet).toContain(`/cdn-cgi/image/width=3004,quality=90,format=auto${upload} 3004w`);
+});

@@ -10,7 +10,7 @@ const steps = [480, 800, 1200, 1600];
 /** A picture uploaded in the dashboard is served from here. */
 const uploaded = /^\/_emdash\/api\/media\/file\/[A-Za-z0-9._-]+$/;
 /** A copy of a picture on the site, `width` pixels wide, from Cloudflare's Image Transformations. */
-const transformed = (src: string, width: number) => `/cdn-cgi/image/width=${width},quality=78,format=auto${src}`;
+const transformed = (src: string, width: number, quality = 78) => `/cdn-cgi/image/width=${width},quality=${quality},format=auto${src}`;
 
 /**
  * The smaller copies of a picture, for an `<img>`: spread the result next to `src`. `shown` is the width the
@@ -27,13 +27,13 @@ const transformed = (src: string, width: number) => `/cdn-cgi/image/width=${widt
  * EmDash, through Astro's image service, which the adapter points at the same Image Transformations
  * (`imageService: "cloudflare"` in astro.config.mjs).
  */
-export function sizedPhoto(src: string | undefined, shown = "100vw", width?: number): { srcSet?: string; sizes?: string } {
+export function sizedPhoto(src: string | undefined, shown = "100vw", width?: number, quality?: number): { srcSet?: string; sizes?: string } {
 	const full = !src ? undefined : uploaded.test(src) ? width : measured[src]?.[0];
 	if (!src || !full || import.meta.env.DEV) return {};
 	const widths = [...steps.filter((step) => step <= full * 0.9), full];
 	// A picture too narrow for any smaller copy loads from its `src`.
 	if (widths.length < 2) return {};
-	return { srcSet: widths.map((width) => `${transformed(src, width)} ${width}w`).join(", "), sizes: shown };
+	return { srcSet: widths.map((width) => `${transformed(src, width, quality)} ${width}w`).join(", "), sizes: shown };
 }
 
 /** A part of a picture, in the picture's own pixels. */
