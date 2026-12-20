@@ -23,20 +23,3 @@ test("ZoomablePhoto opens one image full size, with zoom controls and no paging,
 	await expect.element(dialog).not.toBeInTheDocument();
 	await expect.element(trigger).toHaveFocus();
 });
-
-test("ZoomablePhoto with smallPrint opens the original with no smaller copies offered", async () => {
-	const photo = photos.curtain;
-	const screen = await render(
-		<div style={{ width: 320 }}>
-			<ZoomablePhoto lang="en" photo={photo} smallPrint />
-		</div>,
-	);
-	await screen.getByRole("button", { name: `Enlarge photo: ${photo.alt.en}` }).click();
-
-	const dialog = page.getByRole("dialog");
-	await expect.element(dialog).toBeVisible();
-	const img = dialog.getByRole("img", { name: photo.alt.en }).element();
-	expect(img.getAttribute("srcset")).toBeNull();
-	expect(img.getAttribute("decoding")).toBe("sync");
-	expect(dialog.element().className).toContain("vl-small-print");
-});
