@@ -52,3 +52,7 @@ test("a 6008px calendar offers copies between 1600px and its own width", () => {
 		expect(srcSet).toContain(`/cdn-cgi/image/width=${w},quality=90,format=auto${upload} ${w}w`);
 	}
 });
+
+test("small print in the viewer loads the original file, with no smaller copies offered", () => {
+	expect(sizedPhoto(upload, undefined, 6008, undefined, true)).toEqual({});
+});

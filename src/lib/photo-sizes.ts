@@ -29,7 +29,15 @@ const transformed = (src: string, width: number, quality = 78) => `/cdn-cgi/imag
  * EmDash, through Astro's image service, which the adapter points at the same Image Transformations
  * (`imageService: "cloudflare"` in astro.config.mjs).
  */
-export function sizedPhoto(src: string | undefined, shown = "100vw", width?: number, quality?: number): { srcSet?: string; sizes?: string } {
+export function sizedPhoto(
+	src: string | undefined,
+	shown = "100vw",
+	width?: number,
+	quality?: number,
+	/** Load the original file itself: offer no smaller copies for the browser to pick instead. */
+	original?: boolean,
+): { srcSet?: string; sizes?: string } {
+	if (original) return {};
 	const full = !src ? undefined : uploaded.test(src) ? width : measured[src]?.[0];
 	if (!src || !full || import.meta.env.DEV) return {};
 	const widths = [...steps.filter((step) => step <= full * 0.9), full];

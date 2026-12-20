@@ -8,9 +8,9 @@ import { strings } from "./strings";
 
 export interface PhotoViewerProps {
 	lang: Lang;
-	/** For small print (a calendar, a flyer): in the viewer, load the picture at its own width and quality 90,
-	 *  so pinching in stays sharp. Without it the viewer asks for 100vw, a phone picks a ~1600px copy, and
-	 *  zooming only stretches that copy. */
+	/** For small print (a calendar, a flyer): in the viewer, load the original file itself, with no smaller
+	 *  copies offered, so pinching in stays sharp. Offered copies, a phone picks a narrower one (3600px of a
+	 *  6008px calendar) and zooming only stretches that copy. */
 	smallPrint?: boolean;
 	/** Each one opened by the `Lightbox.Trigger` with its `id` as `itemId`. */
 	photos: Photo[];
@@ -73,10 +73,11 @@ export function PhotoViewer({ lang, photos, label, smallPrint }: PhotoViewerProp
 									<Lightbox.Media width={p.width} height={p.height} className="overflow-hidden rounded-xl">
 										<img
 											src={p.src}
-											{...sizedPhoto(p.src, smallPrint ? "300vw" : undefined, p.width, smallPrint ? 90 : undefined)}
+											{...sizedPhoto(p.src, undefined, p.width, undefined, smallPrint)}
 											width={p.width}
 											height={p.height}
 											alt={p.alt[lang]}
+											decoding={smallPrint ? "sync" : undefined}
 											draggable={false}
 											className="select-none"
 										/>
