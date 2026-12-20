@@ -10,7 +10,10 @@ export interface PhotoViewerProps {
 	lang: Lang;
 	/** For small print (a calendar, a flyer): in the viewer, load the original file itself, with no smaller
 	 *  copies offered, so pinching in stays sharp. Offered copies, a phone picks a narrower one (3600px of a
-	 *  6008px calendar) and zooming only stretches that copy. */
+	 *  6008px calendar) and zooming only stretches that copy. ZoomablePhoto also waits for that original to
+	 *  decode and skips the morph from the small on-page copy: on iPad Safari the morph snapshot (and the
+	 *  zoom layer's will-change) is composited once and pinch-zoom stretches that raster instead of
+	 *  re-rasterising the original, so the calendar stayed blurred even at full size. */
 	smallPrint?: boolean;
 	/** Each one opened by the `Lightbox.Trigger` with its `id` as `itemId`. */
 	photos: Photo[];
@@ -27,6 +30,14 @@ const chrome =
 const fade =
 	"opacity-0 transition-opacity duration-(--lightbox-vt-duration,360ms) ease-out data-open:opacity-100 starting:data-open:opacity-0 motion-reduce:transition-none";
 
+/** Small print drops the zoom layer's will-change so Safari repaints at the zoom scale. */
+const viewerClass = (smallPrint?: boolean) =>
+	cn(
+		"group/viewer text-cream fixed inset-0 flex flex-col overscroll-contain outline-none",
+		smallPrint && "vl-small-print [&_[style*='will-change']]:will-change-auto!",
+		fade,
+	);
+
 /** The fullscreen viewer. Place it inside a `Lightbox.Root`, next to the triggers. */
 export function PhotoViewer({ lang, photos, label, smallPrint }: PhotoViewerProps) {
 	const s = strings[lang];
@@ -42,7 +53,7 @@ export function PhotoViewer({ lang, photos, label, smallPrint }: PhotoViewerProp
 			<Lightbox.Content
 				lang={lang}
 				aria-label={label}
-				className={cn("group/viewer text-cream fixed inset-0 flex flex-col overscroll-contain outline-none", fade)}
+className={viewerClass(smallPrint)}
 			>
 				<Lightbox.Slides
 					aria-label={s.galleryLabel}
@@ -168,8 +179,8 @@ export function ZoomablePhoto({
 	return (
 		<Lightbox.Root
 			{...inUrl}
-			awaitImageDecode={false}
-			viewTransition={viewTransition}
+			awaitImageDecode={smallPrint}
+			viewTransition={smallPrint ? false : viewTransition}
 			// As in the photo gallery: a picture that is partly off the screen (or under the top bar) is brought
 			// fully into view when it opens and closes, so it grows from and shrinks back to where it is seen.
 			scrollTriggerIntoView={[
