@@ -1,0 +1,58 @@
+---
+/**
+ * A blog video with its poster thumbnail. EmDash's built-in video block
+ * ignores `poster`, so a local video shows black until it plays; this
+ * reads the poster saved on the block and hands it to the player.
+ */
+interface Props {
+	node: {
+		_type: "video";
+		_key: string;
+		asset?: { _ref: string; url?: string };
+		poster?: { _ref?: string; url?: string } | string;
+		caption?: string;
+		width?: number;
+		height?: number;
+	};
+}
+
+const { node } = Astro.props;
+const src = node.asset?.url;
+const poster = typeof node.poster === "string" ? node.poster : node.poster?.url;
+---
+
+{
+	src ? (
+		<figure class="emdash-video">
+			<video
+				src={src}
+				poster={poster}
+				width={node.width}
+				height={node.height}
+				controls
+				playsinline
+				preload="metadata"
+			/>
+			{node.caption && <figcaption>{node.caption}</figcaption>}
+		</figure>
+	) : null
+}
+
+<style>
+	.emdash-video {
+		margin: 1.5rem 0;
+	}
+	.emdash-video video {
+		display: block;
+		width: 100%;
+		height: auto;
+		max-height: 70vh;
+		border-radius: 8px;
+	}
+	.emdash-video figcaption {
+		font-size: 0.875rem;
+		color: var(--emdash-caption-color, var(--color-muted, #666));
+		margin-top: 0.5rem;
+		text-align: center;
+	}
+</style>
