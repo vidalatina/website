@@ -75,6 +75,18 @@ export interface Photo {
 	caption?: string;
 }
 
+/** A video shown among photos: its still picture on the page, the video itself in the viewer. */
+export interface Clip {
+	id: string;
+	/** The video file's address. */
+	video: string;
+	/** The still picture. Without one the tile shows the play button alone. */
+	poster?: string;
+	width: number;
+	height: number;
+	caption?: string;
+}
+
 export interface VLEvent {
 	slug: string;
 	/** Other slugs that lead to this event, when a translation has its own. */

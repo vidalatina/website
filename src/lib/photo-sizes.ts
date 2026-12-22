@@ -1,4 +1,5 @@
 import dimensions from "@/data/photo-dimensions.json";
+import { siteOrigin } from "@/lib/site-origin";
 
 const measured: Record<string, number[] | undefined> = dimensions;
 /**
@@ -55,7 +56,17 @@ export function croppedPhoto(src: string | undefined, crop: Crop): string | unde
 	return `/cdn-cgi/image/trim.left=${left},trim.top=${top},trim.width=${width},trim.height=${height},quality=78,format=auto${src}`;
 }
 
-/** The same for an Astro template, where the attribute is spelled `srcset`. */
+/**
+ * A still picture of a video uploaded in the dashboard, taken one second in (the first frame is often black) by
+ * Cloudflare's Media Transformations. It counts as one of the month's 5,000 free copies. Cloudflare takes videos
+ * under 100 MB and 10 minutes. Nothing under `astro dev`, which has no such service, or for any other address.
+ */
+export function videoStill(src: string): string | undefined {
+	if (import.meta.env.DEV || !uploaded.test(src)) return undefined;
+	return `/cdn-cgi/media/mode=frame,time=1s,width=1280,fit=scale-down,format=jpg/${siteOrigin}${src}`;
+}
+
+/** `sizedPhoto` for an Astro template, where the attribute is spelled `srcset`. */
 export function sizedPhotoAttrs(src: string | undefined, shown?: string, width?: number): { srcset?: string; sizes?: string } {
 	const { srcSet, sizes: value } = sizedPhoto(src, shown, width);
 	return srcSet ? { srcset: srcSet, sizes: value } : {};

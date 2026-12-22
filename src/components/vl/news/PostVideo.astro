@@ -1,0 +1,54 @@
+---
+/**
+ * A video block in a news post (EmDash's own block: "/video" in the editor, the file picked in the media library):
+ * its still picture with a play button, which opens the full-screen viewer and plays there. Nothing of the video
+ * loads before that.
+ *
+ * The still is one Cloudflare takes from the video, so an editor only adds the video. Do not add fields of our own
+ * (a `poster`) to the block: EmDash then takes it for a plugin's, cannot edit it, and does not count its files as used.
+ */
+import { Video } from "emdash/ui";
+import { VideoTile } from "@/components/vl/content/PhotoViewer";
+import type { Lang } from "@/data/types";
+import { videoStill } from "@/lib/photo-sizes";
+import { size, text } from "./block";
+
+interface Props {
+	node: { _type: "video"; _key: string; asset?: { _ref: string; url?: string; provider?: string }; caption?: string; width?: number; height?: number };
+}
+
+const { node } = Astro.props;
+// The rich text passes a block nothing but itself: the page's language comes from its path (/en/…).
+const lang: Lang = Astro.currentLocale === "en" ? "en" : "ja";
+
+const provider = text(node.asset?.provider);
+// A video of a provider (Cloudflare Stream) plays from the provider's address, which EmDash's own block works out.
+const hosted = provider !== undefined && provider !== "local";
+const src = text(node.asset?.url);
+const caption = text(node.caption);
+const width = size(node.width);
+const height = size(node.height);
+---
+
+{
+	hosted ? (
+		<Video node={node} />
+	) : src ? (
+		<figure class="my-7">
+			<VideoTile
+				client:visible
+				lang={lang}
+				clip={{
+					// Unique on the page: it names the video in the address (`?photo=`).
+					id: node._key,
+					video: src,
+					poster: videoStill(src),
+					// The editor saves the video's size from the media library. Without one, a landscape shape.
+					...(width && height ? { width, height } : { width: 1280, height: 720 }),
+					caption,
+				}}
+			/>
+			{caption ? <figcaption class="text-center">{caption}</figcaption> : null}
+		</figure>
+	) : null
+}

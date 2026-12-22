@@ -6,6 +6,7 @@
  */
 import { PhotoGallery } from "@/components/vl/content/PhotoGallery";
 import type { Lang, Photo } from "@/data/types";
+import { isRecord, size, text } from "./block";
 
 interface Props {
 	node: { _key?: string; images?: unknown; columns?: unknown };
@@ -14,10 +15,6 @@ interface Props {
 const { node } = Astro.props;
 // The rich text passes a block nothing but itself: the page's language comes from its path (/en/…).
 const lang: Lang = Astro.currentLocale === "en" ? "en" : "ja";
-
-const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null;
-const text = (value: unknown) => (typeof value === "string" && value ? value : undefined);
-const size = (value: unknown) => (typeof value === "number" && value > 0 ? value : undefined);
 
 const photos: Photo[] = (Array.isArray(node.images) ? node.images : []).flatMap((image: unknown, i): Photo[] => {
 	if (!isRecord(image) || !isRecord(image.asset)) return [];
