@@ -1,10 +1,12 @@
 ---
 import { getStudio } from "@/content/studio";
 import { sizedPhotoAttrs } from "@/lib/photo-sizes";
+import { getEditMeta } from "emdash";
 import { PortableText } from "emdash/ui";
 import { PageHead } from "@/components/vl/events/PageHead";
 import { ghostButton } from "@/components/vl/home/styles";
 import { CalendarMark, postDate } from "@/components/vl/news/parts";
+import { groupMedia } from "@/components/vl/news/block";
 import PostGallery from "@/components/vl/news/PostGallery.astro";
 import PostVideo from "@/components/vl/news/PostVideo.astro";
 import { site } from "@/data/site";
@@ -51,6 +53,8 @@ const iso = (value?: Date | string | null) => (value ? new Date(value).toISOStri
 const article = post && !isPreview ? { published: iso(post.publishedAt) ?? date, modified: iso(post.updatedAt) } : undefined;
 const written: Lang = post?.locale === "en" ? "en" : post?.locale === "ja" ? "ja" : lang;
 const languages = Object.keys(addresses).length ? addresses : undefined;
+// In edit mode EmDash edits the body in place, and knows it by a mark on the list itself: it gets the list as it is saved.
+const body = Array.isArray(post?.body) ? (getEditMeta(post.body) ? post.body : groupMedia(post.body)) : [];
 const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 ---
 
@@ -114,7 +118,7 @@ const edit = entry?.edit as Record<string, Record<string, string>> | undefined;
 					) : null}
 				</header>
 				<div class="vl-prose mx-auto mt-5 max-w-[46rem]" {...edit?.body}>
-					<PortableText value={(post.body ?? []) as never} components={{ type: { gallery: PostGallery, video: PostVideo } }} />
+					<PortableText value={body as never} components={{ type: { gallery: PostGallery, mediaGroup: PostGallery, video: PostVideo } }} />
 				</div>
 				<p class="mx-auto mt-7 mb-0 max-w-[46rem]" lang={lang}>
 					<a href={href("/news", lang)} class={ghostButton}><span aria-hidden="true">←&nbsp;</span><span {...strEdit.back}>{str.back}</span></a>

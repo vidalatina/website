@@ -1,46 +1,24 @@
 ---
 /**
  * A gallery block in a news post (EmDash's own block: "/gallery" in the editor, the photos picked in the media
- * library): every photo cropped square, in the columns set in the editor (two at most on a phone), as EmDash draws it;
- * a photo opens the full-screen viewer.
+ * library), or photos and videos that follow each other (`groupMedia`): every one cropped square, in the columns set in
+ * the editor (two at most on a phone), as EmDash draws a gallery; each opens the full-screen viewer.
  */
 import { PhotoGallery } from "@/components/vl/content/PhotoGallery";
-import type { Lang, Photo } from "@/data/types";
-import { isRecord, size, text } from "./block";
+import type { Lang } from "@/data/types";
+import { columnsOf, mediaOf, type MediaGroup } from "./block";
 
 interface Props {
-	node: { _key?: string; images?: unknown; columns?: unknown };
+	node: MediaGroup | { _type: "gallery"; _key?: string; images?: unknown; columns?: unknown };
 }
 
 const { node } = Astro.props;
 // The rich text passes a block nothing but itself: the page's language comes from its path (/en/…).
 const lang: Lang = Astro.currentLocale === "en" ? "en" : "ja";
 
-const photos: Photo[] = (Array.isArray(node.images) ? node.images : []).flatMap((image: unknown, i): Photo[] => {
-	if (!isRecord(image) || !isRecord(image.asset)) return [];
-	const ref = text(image.asset._ref);
-	// A picture uploaded in the dashboard: `url` is its file with the extension; the id alone also finds it.
-	const src = text(image.asset.url) ?? (ref ? `/_emdash/api/media/file/${ref}` : undefined);
-	if (!src) return [];
-	const width = size(image.width);
-	const height = size(image.height);
-	const alt = text(image.alt) ?? "";
-	const caption = text(image.caption);
-	return [
-		{
-			// Unique on the page, should the same picture be in two galleries: it names the photo in the address (`?photo=`).
-			id: `${text(node._key) ?? "gallery"}-${text(image._key) ?? i}`,
-			src,
-			// The editor saves each photo's size from the media library. Without one, a landscape shape.
-			...(width && height ? { width, height } : { width: 1600, height: 1200 }),
-			// The post is written in one language: its descriptions serve either page.
-			alt: { ja: alt, en: alt },
-			...(caption ? { caption } : {}),
-		},
-	];
-});
+const photos = node._type === "mediaGroup" ? node.media : mediaOf(node);
 // The editor's "Columns"; left unset, EmDash's own default of three.
-const columns = typeof node.columns === "number" && node.columns >= 1 ? Math.min(6, Math.round(node.columns)) : 3;
+const columns = columnsOf(node) ?? 3;
 // A post's column is 736px at most; below 640px, the gallery has two columns at most.
 const tileSizes = `(min-width: 800px) ${Math.ceil(736 / columns)}px, (min-width: 640px) ${Math.ceil(100 / columns)}vw, ${Math.ceil(100 / Math.min(2, columns))}vw`;
 ---
