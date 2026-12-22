@@ -1,7 +1,7 @@
 import { sizedPhoto } from "@/lib/photo-sizes";
 import * as Lightbox from "@ramka/react/lightbox";
 import { ChevronLeftIcon, ChevronRightIcon, PlayIcon, XIcon, ZoomInIcon, ZoomOutIcon } from "lucide-react";
-import type { ComponentProps, CSSProperties } from "react";
+import { type ComponentProps, type CSSProperties, useEffect, useRef, useState } from "react";
 import type { Clip, Lang, Photo } from "@/data/types";
 import { usePhotoInUrl } from "@/lib/photo-in-url";
 import { cn } from "@/lib/utils";
@@ -26,7 +26,7 @@ const chrome =
 const fade =
 	"opacity-0 transition-opacity duration-(--lightbox-vt-duration,360ms) ease-out data-open:opacity-100 starting:data-open:opacity-0 motion-reduce:transition-none";
 
-const isClip = (item: Photo | Clip): item is Clip => "video" in item;
+export const isClip = (item: Photo | Clip): item is Clip => "video" in item;
 
 // A picture that is partly off the screen (or under the top bar) is brought fully into view when it opens and
 // closes, so it grows from and shrinks back to where it is seen.
@@ -56,15 +56,22 @@ function PhotoSlide({ photo: p, lang, smallPrint }: { photo: Photo; lang: Lang; 
 }
 
 /**
- * A video in the viewer, in the browser's own player. It starts by itself, as pressing its tile asked for; a browser
- * that refuses shows its play button. Dragging on it moves its timeline and does not pull the viewer closed.
+ * A video in the viewer, in the browser's own player. The one whose tile was pressed starts by itself (a browser that
+ * refuses shows its play button). One reached by going through the photos waits for its play button, so no sound comes
+ * unasked, and loads nothing before it is shown; leaving a video pauses it. Dragging on it moves its timeline and does not pull the viewer closed.
  */
-function ClipSlide({ clip, label }: { clip: Clip; label: string }) {
+function ClipSlide({ clip, label, active }: { clip: Clip; label: string; active: boolean }) {
+	const video = useRef<HTMLVideoElement>(null);
+	const [pressed] = useState(active);
+	useEffect(() => {
+		if (!active) video.current?.pause();
+	}, [active]);
 	return (
 		// Media measures itself against a size container, which Zoom is for a photo.
 		<div className="@container-size grid size-full place-items-center">
 			<Lightbox.Media width={clip.width} height={clip.height} className="overflow-hidden rounded-xl">
 				<video
+					ref={video}
 					data-ramka-no-pull=""
 					src={clip.video}
 					poster={clip.poster}
@@ -73,7 +80,8 @@ function ClipSlide({ clip, label }: { clip: Clip; label: string }) {
 					aria-label={label}
 					// Ramka keeps Tab among the elements it finds by selector, which a player's own controls are not.
 					tabIndex={0}
-					autoPlay
+					autoPlay={pressed}
+					preload={active ? "metadata" : "none"}
 					controls
 					playsInline
 					className="bg-black object-contain"
@@ -88,6 +96,8 @@ export function PhotoViewer({ lang, photos, label, smallPrint }: PhotoViewerProp
 	const s = strings[lang];
 	const total = photos.length;
 	const many = total > 1;
+	const mixed = photos.some(isClip);
+	const count = mixed ? s.itemCount : s.photoCount;
 	return (
 		<Lightbox.Portal className="relative z-50">
 			<Lightbox.Backdrop
@@ -101,7 +111,7 @@ export function PhotoViewer({ lang, photos, label, smallPrint }: PhotoViewerProp
 				className={cn("group/viewer text-cream fixed inset-0 flex flex-col overscroll-contain outline-none", fade)}
 			>
 				<Lightbox.Slides
-					aria-label={s.galleryLabel}
+					aria-label={mixed ? s.mixedLabel : s.galleryLabel}
 					preload={1}
 					className="min-h-0 flex-1 gap-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
 				>
@@ -115,7 +125,7 @@ export function PhotoViewer({ lang, photos, label, smallPrint }: PhotoViewerProp
 								className={smallPrint ? "will-change-auto!" : undefined}
 								itemId={p.id}
 								index={i}
-								aria-label={s.photoCount(i + 1, total)}
+								aria-label={count(i + 1, total)}
 								caption={
 									<>
 										{p.caption ? (
@@ -127,11 +137,13 @@ export function PhotoViewer({ lang, photos, label, smallPrint }: PhotoViewerProp
 									</>
 								}
 							>
-								{isClip(p) ? (
-									<ClipSlide clip={p} label={p.caption ?? s.video} />
-								) : (
-									<PhotoSlide photo={p} lang={lang} smallPrint={smallPrint} />
-								)}
+								{({ active }) =>
+									isClip(p) ? (
+										<ClipSlide clip={p} label={p.caption ?? s.video} active={active} />
+									) : (
+										<PhotoSlide photo={p} lang={lang} smallPrint={smallPrint} />
+									)
+								}
 							</Lightbox.Item>
 						</Lightbox.Slide>
 					))}
@@ -145,7 +157,7 @@ export function PhotoViewer({ lang, photos, label, smallPrint }: PhotoViewerProp
 				>
 					{many ? (
 						<Lightbox.Counter className="font-display text-cream/80 flex-1 ps-2 text-xl tabular-nums">
-							{({ current, total: all }) => s.photoCount(current, all)}
+							{({ current, total: all }) => count(current, all)}
 						</Lightbox.Counter>
 					) : (
 						<span className="flex-1" />
@@ -167,10 +179,10 @@ export function PhotoViewer({ lang, photos, label, smallPrint }: PhotoViewerProp
 
 				{many ? (
 					<>
-						<Lightbox.Previous aria-label={s.previous} className={cn(control, chrome, edge, "start-4")}>
+						<Lightbox.Previous aria-label={mixed ? s.previousItem : s.previous} className={cn(control, chrome, edge, "start-4")}>
 							<ChevronLeftIcon aria-hidden="true" className="size-6" />
 						</Lightbox.Previous>
-						<Lightbox.Next aria-label={s.next} className={cn(control, chrome, edge, "end-4")}>
+						<Lightbox.Next aria-label={mixed ? s.nextItem : s.next} className={cn(control, chrome, edge, "end-4")}>
 							<ChevronRightIcon aria-hidden="true" className="size-6" />
 						</Lightbox.Next>
 					</>
@@ -253,6 +265,21 @@ export function ZoomablePhoto({
 	);
 }
 
+/** The play button drawn over a video's still picture, in a tile that is a `group`. */
+export function PlayMark({ className }: { className?: string }) {
+	return (
+		<span
+			aria-hidden="true"
+			className={cn(
+				"absolute inset-0 m-auto grid bg-black/50 text-white place-items-center rounded-full transition-transform duration-200 group-hover:scale-105 group-active:scale-95 motion-reduce:transition-none",
+				className,
+			)}
+		>
+			<PlayIcon className="ms-[6%] size-[44%] fill-current" />
+		</span>
+	);
+}
+
 export interface VideoTileProps {
 	lang: Lang;
 	clip: Clip;
@@ -293,12 +320,7 @@ export function VideoTile({ lang, clip, viewTransition = true }: VideoTileProps)
 								className="absolute inset-0 size-full rounded-[inherit] object-cover"
 							/>
 						) : null}
-						<span
-							aria-hidden="true"
-							className="bg-background/60 text-cream absolute inset-0 m-auto grid size-16 place-items-center rounded-full transition-transform duration-200 group-hover:scale-105 group-active:scale-95 motion-reduce:transition-none"
-						>
-							<PlayIcon className="ms-1 size-7 fill-current" />
-						</span>
+						<PlayMark className="size-16" />
 					</>
 				)}
 			</Lightbox.Trigger>

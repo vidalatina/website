@@ -1,14 +1,15 @@
 import { sizedPhoto } from "@/lib/photo-sizes";
 import * as Lightbox from "@ramka/react/lightbox";
 import type { CSSProperties } from "react";
-import type { Lang, Photo } from "@/data/types";
+import type { Clip, Lang, Photo } from "@/data/types";
 import { usePhotoInUrl } from "@/lib/photo-in-url";
-import { PhotoViewer } from "./PhotoViewer";
+import { isClip, PhotoViewer, PlayMark } from "./PhotoViewer";
 import { strings } from "./strings";
 
 export interface PhotoGalleryProps {
 	lang: Lang;
-	photos: Photo[];
+	/** Videos among them show their still picture with a play button. */
+	photos: (Photo | Clip)[];
 	title?: string;
 	id?: string;
 	/** Tiles shown in the grid. Photos past it stay in the viewer, behind a "+N" on the last tile. */
@@ -27,7 +28,7 @@ export interface PhotoGalleryProps {
 }
 
 // Tiles keep the photo's own shape, held between 3:4 and 3:2 so one very tall or wide photo cannot dominate a column.
-const tileRatio = (p: Photo) => Math.min(1.5, Math.max(0.75, p.width / p.height));
+const tileRatio = (p: Photo | Clip) => Math.min(1.5, Math.max(0.75, p.width / p.height));
 
 /** A column's width is this many rows of the grid, so a tile's height is a whole number of rows. */
 const ROWS = 60;
@@ -98,7 +99,7 @@ function placeTiles(heights: number[], count: number): Place[] {
 }
 
 interface TileProps {
-	photo: Photo;
+	photo: Photo | Clip;
 	lang: Lang;
 	/** Photos left out of the grid: shown as "+N" over this tile, which then is the last. */
 	more: number;
@@ -110,29 +111,36 @@ interface TileProps {
 function Tile({ photo: p, lang, more, sizes, className }: TileProps) {
 	const s = strings[lang];
 	const last = more > 0;
+	const clip = isClip(p);
+	const src = clip ? p.poster : p.src;
+	const name = clip ? (p.caption ? `${s.playVideo}: ${p.caption}` : s.playVideo) : p.alt[lang];
 	return (
 		<Lightbox.Trigger
 			itemId={p.id}
 			// Closing the viewer on a photo that has no tile shrinks it into this one, which shows a
 			// different photo under the "+N": the two are dissolved into each other.
-			crossfade={last ? "both" : undefined}
-			aria-label={last ? `${p.alt[lang]} (${s.morePhotos(more)})` : undefined}
-			className={`focus-visible:ring-ring bg-card relative block size-full scroll-my-24 overflow-hidden focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${className}`}
+			// A video has moved on from its still picture by then.
+			crossfade={last ? "both" : clip ? "close" : undefined}
+			aria-label={last ? `${name} (${s.morePhotos(more)})` : clip ? name : undefined}
+			className={`group focus-visible:ring-ring bg-card relative block size-full scroll-my-24 overflow-hidden focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${className}`}
 		>
 			{({ imageRef }) => (
 				<>
-					<img
-						ref={imageRef}
-						src={p.src}
-						{...sizedPhoto(p.src, sizes, p.width)}
-						width={p.width}
-						height={p.height}
-						alt={p.alt[lang]}
-						loading="lazy"
-						draggable={false}
-						// Its tile's corners, not the rounding a post's text gives every picture (`.vl-prose img`).
-						className="absolute inset-0 size-full rounded-[inherit] object-cover"
-					/>
+					{src ? (
+						<img
+							ref={imageRef}
+							src={src}
+							{...sizedPhoto(src, sizes, p.width)}
+							width={p.width}
+							height={p.height}
+							alt={clip ? "" : p.alt[lang]}
+							loading="lazy"
+							draggable={false}
+							// Its tile's corners, not the rounding a post's text gives every picture (`.vl-prose img`).
+							className="absolute inset-0 size-full rounded-[inherit] object-cover"
+						/>
+					) : null}
+					{clip && !last ? <PlayMark className="size-12 sm:size-14" /> : null}
 					{last ? (
 						<span
 							aria-hidden="true"
@@ -160,6 +168,7 @@ export function PhotoGallery({
 }: PhotoGalleryProps) {
 	const s = strings[lang];
 	const total = photos.length;
+	const label = photos.some(isClip) ? s.mixedLabel : s.galleryLabel;
 	const shown = columns ? photos : photos.slice(0, Math.max(1, limit));
 	const more = total - shown.length;
 	const moreOn = (i: number) => (i === shown.length - 1 ? more : 0);
@@ -169,7 +178,7 @@ export function PhotoGallery({
 	const inUrl = usePhotoInUrl(photos.map((p) => p.id));
 
 	return (
-		<section id={id} lang={lang} data-photos={photos.map((p) => p.id).join(" ")} aria-label={title ? undefined : s.galleryLabel} className={className}>
+		<section id={id} lang={lang} data-photos={photos.map((p) => p.id).join(" ")} aria-label={title ? undefined : label} className={className}>
 			{title ? (
 				<h2 className="font-display mb-10 text-4xl leading-[1.05] text-balance sm:text-6xl">{title}</h2>
 			) : null}
@@ -237,7 +246,7 @@ export function PhotoGallery({
 					</>
 				)}
 
-				<PhotoViewer lang={lang} photos={photos} label={title ?? s.galleryLabel} />
+				<PhotoViewer lang={lang} photos={photos} label={title ?? label} />
 			</Lightbox.Root>
 		</section>
 	);
