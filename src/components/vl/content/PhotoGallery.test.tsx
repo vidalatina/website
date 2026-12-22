@@ -1,4 +1,4 @@
-import { beforeEach, expect, test } from "vitest";
+import { beforeEach, expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { PhotoGallery } from "./PhotoGallery";
@@ -225,7 +225,16 @@ for (const [width, columns] of [
 	});
 }
 
-test("a gallery goes from a video to a photo and back: only the pressed video starts by itself, and only a photo zooms", async () => {
+test("a gallery goes from a video to a photo and back: the video shown plays, the one left pauses, and only a photo zooms", async () => {
+	const calls: string[] = [];
+	const note = (what: string, video: HTMLMediaElement) => calls.push(`${what} ${video.getAttribute("src")}`);
+	const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(function (this: HTMLMediaElement) {
+		note("play", this);
+		return Promise.resolve();
+	});
+	const pause = vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(function (this: HTMLMediaElement) {
+		note("pause", this);
+	});
 	const clip = (id: string) => ({ id, video: `/${id}.mp4`, poster: photos.room.src, width: 1920, height: 1080, caption: id });
 	const screen = await render(<PhotoGallery morph={false} lang="en" columns={3} photos={[clip("one"), photos.bar, clip("two")]} />);
 	await expect.element(screen.getByRole("region", { name: "Photos and videos" })).toBeInTheDocument();
@@ -235,20 +244,22 @@ test("a gallery goes from a video to a photo and back: only the pressed video st
 	const dialog = page.getByRole("dialog");
 	const player = (id: string) => document.querySelector<HTMLVideoElement>(`video[src="/${id}.mp4"]`);
 	await expect.poll(caption).toBe("one");
-	expect(player("one")?.autoplay).toBe(true);
+	expect(calls).toContain("play /one.mp4");
 	// The neighbour in the wings neither starts nor loads.
-	expect(player("two")?.autoplay).toBe(false);
+	expect(calls).not.toContain("play /two.mp4");
 	expect(player("two")?.preload).toBe("none");
 	await expect.element(dialog.getByRole("button", { name: "Zoom in" })).toBeDisabled();
 
 	await dialog.getByRole("button", { name: "Next" }).click();
 	await expect.poll(caption).toContain(photos.bar.alt.en);
 	await expect.element(dialog.getByRole("button", { name: "Zoom in" })).toBeEnabled();
-	expect(player("one")?.paused ?? true).toBe(true);
+	expect(calls.at(-1)).toBe("pause /one.mp4");
 	await dialog.getByRole("button", { name: "Next" }).click();
 	await expect.poll(caption).toBe("two");
 	await expect.element(dialog.getByText("3 of 3", { exact: true })).toBeVisible();
-	expect(player("two")?.autoplay).toBe(false);
+	await expect.poll(() => calls.at(-1)).toBe("play /two.mp4");
 	await userEvent.keyboard("{Escape}");
 	await expect.element(dialog).not.toBeInTheDocument();
+	play.mockRestore();
+	pause.mockRestore();
 });

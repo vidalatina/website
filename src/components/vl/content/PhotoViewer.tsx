@@ -1,7 +1,7 @@
 import { sizedPhoto } from "@/lib/photo-sizes";
 import * as Lightbox from "@ramka/react/lightbox";
 import { ChevronLeftIcon, ChevronRightIcon, PlayIcon, XIcon, ZoomInIcon, ZoomOutIcon } from "lucide-react";
-import { type ComponentProps, type CSSProperties, useEffect, useRef, useState } from "react";
+import { type ComponentProps, type CSSProperties, useEffect, useRef } from "react";
 import type { Clip, Lang, Photo } from "@/data/types";
 import { usePhotoInUrl } from "@/lib/photo-in-url";
 import { cn } from "@/lib/utils";
@@ -56,15 +56,15 @@ function PhotoSlide({ photo: p, lang, smallPrint }: { photo: Photo; lang: Lang; 
 }
 
 /**
- * A video in the viewer, in the browser's own player. The one whose tile was pressed starts by itself (a browser that
- * refuses shows its play button). One reached by going through the photos waits for its play button, so no sound comes
- * unasked, and loads nothing before it is shown; leaving a video pauses it. Dragging on it moves its timeline and does not pull the viewer closed.
+ * A video in the viewer, in the browser's own player. It plays when it is shown, opened from its tile or reached
+ * from its neighbour, and pauses when it is left; its neighbours load nothing. Dragging on it moves its timeline and does not pull the viewer closed.
  */
 function ClipSlide({ clip, label, active }: { clip: Clip; label: string; active: boolean }) {
 	const video = useRef<HTMLVideoElement>(null);
-	const [pressed] = useState(active);
 	useEffect(() => {
-		if (!active) video.current?.pause();
+		// A browser that refuses to start it (an iPhone may, after a swipe) leaves its play button.
+		if (active) video.current?.play().catch(() => undefined);
+		else video.current?.pause();
 	}, [active]);
 	return (
 		// Media measures itself against a size container, which Zoom is for a photo.
@@ -80,7 +80,6 @@ function ClipSlide({ clip, label, active }: { clip: Clip; label: string; active:
 					aria-label={label}
 					// Ramka keeps Tab among the elements it finds by selector, which a player's own controls are not.
 					tabIndex={0}
-					autoPlay={pressed}
 					preload={active ? "metadata" : "none"}
 					controls
 					playsInline
