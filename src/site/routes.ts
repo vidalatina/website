@@ -24,7 +24,7 @@ export const lists = ["prices", "details", "calendar_changes", "events", "regula
 export const siteMenuName = "primary";
 
 /** The pages a visitor can open, as language-neutral paths, in the order the sitemap lists them. */
-export const publicPages = ["/", "/lessons", "/events", "/venue-hire", "/about", "/news", "/access"];
+export const publicPages = ["/", "/lessons", "/events", "/venue-hire", "/corporate", "/about", "/news", "/access"];
 
 /** The pages that show one entry: an event, a news post. */
 export const entryPages = ["/events/[slug]", "/news/[slug]"];

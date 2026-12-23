@@ -15,6 +15,7 @@ export const siteMenu: NavItem[] = [
 	{ path: "/lessons", label: { ja: "レッスンと料金", en: "Lessons & Prices" } },
 	{ path: "/events", label: { ja: "イベント", en: "Events" } },
 	{ path: "/venue-hire", label: { ja: "会場貸出", en: "Venue Hire" } },
+	{ path: "/corporate", label: { ja: "法人・団体様", en: "Corporate" } },
 	{ path: "/about", label: { ja: "私たちについて", en: "About" } },
 	{ path: "/news", label: { ja: "ブログ", en: "Blog" } },
 	{ path: "/access", label: { ja: "アクセス・お問い合わせ", en: "Contact & Access" } },

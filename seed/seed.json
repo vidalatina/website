@@ -2787,6 +2787,11 @@
 				},
 				{
 					"type": "custom",
+					"label": "法人・団体様",
+					"url": "/corporate"
+				},
+				{
+					"type": "custom",
 					"label": "私たちについて",
 					"url": "/about"
 				},
@@ -2827,6 +2832,11 @@
 					"type": "custom",
 					"label": "Venue Hire",
 					"url": "/en/venue-hire"
+				},
+				{
+					"type": "custom",
+					"label": "Corporate",
+					"url": "/en/corporate"
 				},
 				{
 					"type": "custom",

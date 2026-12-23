@@ -29,7 +29,7 @@ function Page({ lang, path, alt }: { lang: "ja" | "en"; path: string; alt: strin
 	);
 }
 
-test("English header: the mockup's seven pills under /en, the current one marked", async () => {
+test("English header: the mockup's eight pills under /en, the current one marked", async () => {
 	await page.viewport(1440, 900);
 	const screen = await render(<Page lang="en" path="/events" alt="/events" />);
 	const nav = screen.getByRole("navigation", { name: "Main" });
@@ -39,6 +39,7 @@ test("English header: the mockup's seven pills under /en, the current one marked
 		["Lessons & Prices", "/en/lessons"],
 		["Events", "/en/events"],
 		["Venue Hire", "/en/venue-hire"],
+		["Corporate", "/en/corporate"],
 		["About", "/en/about"],
 		["Blog", "/en/news"],
 		["Contact & Access", "/en/access"],
