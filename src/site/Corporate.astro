@@ -92,7 +92,7 @@ const t = ja
 			trademark: "VIDA LATINA® — Registered Trademark No. 6860118 ・ English / Spanish / Italian spoken",
 		};
 const section = "scroll-mt-4 pt-10 pb-2 sm:scroll-mt-40";
-const imgClass = "border-gold/70 h-full w-full border object-cover";
+const imgClass = "border-gold/70 aspect-[4/3] w-full border object-cover";
 ---
 
 <Site lang={lang} path="/corporate" title={t.title} description={t.lead[0]} image="/_emdash/api/media/file/01MAG9YX5N6BT8HQGDM5VH3ATF.jpg">
@@ -107,7 +107,7 @@ const imgClass = "border-gold/70 h-full w-full border object-cover";
 		</div>
 		{t.lead.map((line) => <p class="mb-0">{line}</p>)}
 		<hr class="border-gold mt-6" />
-		<div class="mt-6 grid grid-cols-[1.55fr_1fr] gap-3">
+		<div class="mt-6 grid grid-cols-2 gap-3">
 			<img {...sizedPhotoAttrs("/_emdash/api/media/file/01MAG9YX5N6BT8HQGDM5VH3ATF.jpg", "(max-width: 640px) 100vw, 560px", 960)} src="/_emdash/api/media/file/01MAG9YX5N6BT8HQGDM5VH3ATF.jpg" alt={t.caption} class={imgClass} />
 			<img {...sizedPhotoAttrs("/_emdash/api/media/file/01MAG9YZPQGVCVD47Z4DM4YRZA.jpg", "(max-width: 640px) 100vw, 560px", 960)} src="/_emdash/api/media/file/01MAG9YZPQGVCVD47Z4DM4YRZA.jpg" alt={t.caption} class={imgClass} />
 		</div>
