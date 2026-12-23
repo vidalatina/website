@@ -20,9 +20,9 @@ const t = ja
 			caption: "オルケスタ・デ・ラ・ルス30周年記念コンサート（東京・マウントレーニアホール、2014年10月3日）タモリさん コンガで共演",
 			creditsTitle: "出演実績",
 			credits: [
-				{ img: "/corporate/victor-manuelle.jpg", name: "Víctor Manuelle", detail: "なんばHatch・大阪 — 2014.6.13" },
-				{ img: "/corporate/orquesta-lift.jpg", name: "Orquesta de la Luz", detail: "マウントレーニアホール・東京 — 2014.10.3" },
-				{ img: "/corporate/maykel-blanco.jpg", name: "Maykel Blanco y su Salsa Mayor", detail: "梅田クラブクアトロ・大阪 — 2015.8.12" },
+				{ img: "/_emdash/api/media/file/01MAG9Z2VN1F6X9BEHNXC3DFMN.jpg", name: "Víctor Manuelle", detail: "なんばHatch・大阪 — 2014.6.13" },
+				{ img: "/_emdash/api/media/file/01MAG9YS6R55MG61S149JR0XWQ.jpg", name: "Orquesta de la Luz", detail: "マウントレーニアホール・東京 — 2014.10.3" },
+				{ img: "/_emdash/api/media/file/01MAG9YND776P735H4FW19A8P2.jpg", name: "Maykel Blanco y su Salsa Mayor", detail: "梅田クラブクアトロ・大阪 — 2015.8.12" },
 			],
 			hotelsTitle: "ホテル実績",
 			quote: "「彼らのエンターテイメントを自信を持って推薦いたします…」",
@@ -60,9 +60,9 @@ const t = ja
 			caption: "Orquesta de la Luz 30th Anniversary Concert, Mt. Rainier Hall, Tokyo — 3 Oct 2014. Tamori on congas.",
 			creditsTitle: "Stage Credits",
 			credits: [
-				{ img: "/corporate/victor-manuelle.jpg", name: "Víctor Manuelle", detail: "Namba Hatch, Osaka — 13 Jun 2014" },
-				{ img: "/corporate/orquesta-lift.jpg", name: "Orquesta de la Luz", detail: "Mt. Rainier Hall, Tokyo — 3 Oct 2014" },
-				{ img: "/corporate/maykel-blanco.jpg", name: "Maykel Blanco y su Salsa Mayor", detail: "Umeda Club Quattro, Osaka — 12 Aug 2015" },
+				{ img: "/_emdash/api/media/file/01MAG9Z2VN1F6X9BEHNXC3DFMN.jpg", name: "Víctor Manuelle", detail: "Namba Hatch, Osaka — 13 Jun 2014" },
+				{ img: "/_emdash/api/media/file/01MAG9YS6R55MG61S149JR0XWQ.jpg", name: "Orquesta de la Luz", detail: "Mt. Rainier Hall, Tokyo — 3 Oct 2014" },
+				{ img: "/_emdash/api/media/file/01MAG9YND776P735H4FW19A8P2.jpg", name: "Maykel Blanco y su Salsa Mayor", detail: "Umeda Club Quattro, Osaka — 12 Aug 2015" },
 			],
 			hotelsTitle: "Hotel Partners",
 			quote: "“I have no hesitation in recommending their entertainment services...”",
@@ -94,7 +94,7 @@ const section = "scroll-mt-4 pt-10 pb-2 sm:scroll-mt-40";
 const imgClass = "border-gold/70 h-full w-full border object-cover";
 ---
 
-<Site lang={lang} path="/corporate" title={t.title} description={t.lead[0]} image="/corporate/orquesta-stage.jpg">
+<Site lang={lang} path="/corporate" title={t.title} description={t.lead[0]} image="/_emdash/api/media/file/01MAG9YX5N6BT8HQGDM5VH3ATF.jpg">
 	<div class="shell pt-8">
 		<div class="flex items-center gap-4">
 			<img src="/logo.svg" alt="" class="size-16 shrink-0 rounded-full bg-white p-1 sm:size-20" />
@@ -107,8 +107,8 @@ const imgClass = "border-gold/70 h-full w-full border object-cover";
 		{t.lead.map((line) => <p class="mb-0">{line}</p>)}
 		<hr class="border-gold mt-6" />
 		<div class="mt-6 grid grid-cols-[1.55fr_1fr] gap-3">
-			<img src="/corporate/orquesta-stage.jpg" alt={t.caption} class={imgClass} />
-			<img src="/corporate/tamori.jpg" alt={t.caption} class={imgClass} />
+			<img src="/_emdash/api/media/file/01MAG9YX5N6BT8HQGDM5VH3ATF.jpg" alt={t.caption} class={imgClass} />
+			<img src="/_emdash/api/media/file/01MAG9YZPQGVCVD47Z4DM4YRZA.jpg" alt={t.caption} class={imgClass} />
 		</div>
 		<p class="text-muted-foreground mt-2 text-center text-sm">{t.caption}</p>
 	</div>
@@ -145,7 +145,7 @@ const imgClass = "border-gold/70 h-full w-full border object-cover";
 						<footer class="mt-1 text-base">{t.quoteBy}</footer>
 					</blockquote>
 					<p class="mb-0 mt-3">
-						<a href="/corporate/w-osaka-recommendation-peter-lucas.pdf" target="_blank" rel="noopener" class="text-highlight font-bold underline underline-offset-4">{t.recommendation}</a>
+						<a href="/_emdash/api/media/file/01MAG9ZECQT2CD33HDEQ96T5A4.pdf" target="_blank" rel="noopener" class="text-highlight font-bold underline underline-offset-4">{t.recommendation}</a>
 					</p>
 				</article>
 				<article class="border-gold/70 rounded-2xl border-2 p-4">
@@ -172,7 +172,7 @@ const imgClass = "border-gold/70 h-full w-full border object-cover";
 				}
 			</ul>
 			<p class="font-display text-wine dark:text-gold-soft mt-6 text-center text-xl font-bold">{t.pricing}</p>
-			<a href={ja ? "/corporate/vida-latina-corporate-ja.pdf" : "/corporate/vida-latina-corporate-en.pdf"} download class="bg-wine text-on-wine border-gold mx-auto mt-4 flex max-w-[560px] items-center gap-4 rounded-xl border-2 px-6 py-4 no-underline">
+			<a href={ja ? "/_emdash/api/media/file/01MAG9ZAYZ2ZJRQBE9THWKP3FS.pdf" : "/_emdash/api/media/file/01MAG9Z7CNECH5JN5Y0ZY92EDG.pdf"} download class="bg-wine text-on-wine border-gold mx-auto mt-4 flex max-w-[560px] items-center gap-4 rounded-xl border-2 px-6 py-4 no-underline">
 				<span aria-hidden="true" class="border-gold text-gold-soft flex size-11 shrink-0 items-center justify-center rounded-full border-2 text-xl">↓</span>
 				<span>
 					<strong class="font-display block text-xl">{t.pdf}</strong>
