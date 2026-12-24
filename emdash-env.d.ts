@@ -280,6 +280,49 @@ export interface PageEvent {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface PageCorporate {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  subtitle?: string;
+  lead: string;
+  lead_more?: string;
+  photos_caption?: string;
+  credits_title?: string;
+  victor_manuelle_name?: string;
+  victor_manuelle_detail?: string;
+  orquesta_name?: string;
+  orquesta_detail?: string;
+  maykel_blanco_name?: string;
+  maykel_blanco_detail?: string;
+  hotels_title?: string;
+  w_osaka_name?: string;
+  w_osaka_detail?: string;
+  quote?: string;
+  quote_by?: string;
+  letter_link?: string;
+  letter_file?: { id: string; url?: string; src?: string; filename?: string; mimeType?: string; size?: number; provider?: string; meta?: Record<string, unknown> };
+  moxy_name?: string;
+  moxy_detail?: string;
+  hotels_note?: string;
+  packages_title?: string;
+  packages?: unknown;
+  pricing?: string;
+  brochure_link?: string;
+  brochure_note?: string;
+  brochure_file?: { id: string; url?: string; src?: string; filename?: string; mimeType?: string; size?: number; provider?: string; meta?: Record<string, unknown> };
+  enquire_title?: string;
+  contact_name?: string;
+  trademark?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface PageRental {
   id: string;
   slug: string | null;
@@ -491,6 +534,7 @@ declare module "emdash" {
     page_home: PageHome;
     page_lessons: PageLesson;
     page_events: PageEvent;
+    page_corporate: PageCorporate;
     page_rental: PageRental;
     page_about: PageAbout;
     page_access: PageAccess;

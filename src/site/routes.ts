@@ -9,7 +9,7 @@
  */
 
 /** The pages that have a form in the dashboard ("site" holds the texts several pages share). */
-export const pageForms = ["home", "lessons", "events", "rental", "about", "access", "site"] as const;
+export const pageForms = ["home", "lessons", "events", "rental", "corporate", "about", "access", "site"] as const;
 
 /** The collection a page's form is saved in: "venue-hire" would be `page_venue_hire`. */
 export const formCollection = (page: string) => `page_${page.replace(/-/g, "_")}`;

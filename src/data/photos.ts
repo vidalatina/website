@@ -378,6 +378,59 @@ export const photos: Photo[] = [
 			en: "Mio and Lenny smiling hand in hand against a club with green lights, Mio in a black sequinned dress and pearls, Lenny in a black suit.",
 		},
 	},
+
+	// On stage with visiting bands (the Corporate page), from the studio
+	{
+		id: "stage-orquesta-tamori",
+		src: "/photos/stage-orquesta-tamori.jpg",
+		width: 960,
+		height: 640,
+		alt: {
+			ja: "オルケスタ・デ・ラ・ルスの30周年記念コンサート。サングラスと帽子のタモリさんがコンガを演奏し、紫の衣装のレニーとミオがステージの左に立っています。",
+			en: "Orquesta de la Luz's 30th anniversary concert: Tamori playing congas in a hat and sunglasses, with Lenny and Mio in purple at the left of the stage.",
+		},
+		credit: "© Maria Golomidova",
+	},
+	{
+		id: "lenny-mio-tamori",
+		src: "/photos/lenny-mio-tamori.jpg",
+		width: 960,
+		height: 720,
+		alt: {
+			ja: "タモリさんを真ん中に、紫の衣装で笑顔を見せるミオとレニー。",
+			en: "Mio and Lenny in purple costumes, smiling on either side of Tamori.",
+		},
+	},
+	{
+		id: "stage-victor-manuelle",
+		src: "/photos/stage-victor-manuelle.jpg",
+		width: 1206,
+		height: 804,
+		alt: {
+			ja: "赤と黄色の照明のステージで、レニーがミオを高く持ち上げています。右でVíctor Manuelleが、後ろでバンドが見守っています。",
+			en: "Lenny lifting Mio high on a stage lit in red and yellow, with Víctor Manuelle at the right and the band behind them.",
+		},
+	},
+	{
+		id: "stage-orquesta-lift",
+		src: "/photos/stage-orquesta-lift.jpg",
+		width: 960,
+		height: 638,
+		alt: {
+			ja: "オルケスタ・デ・ラ・ルスの演奏の前で、レニーが紫の衣装のミオを頭上に持ち上げています。",
+			en: "Lenny lifting Mio, in purple, above his head in front of Orquesta de la Luz.",
+		},
+	},
+	{
+		id: "stage-maykel-blanco",
+		src: "/photos/stage-maykel-blanco.jpg",
+		width: 960,
+		height: 540,
+		alt: {
+			ja: "Maykel Blanco y su Salsa Mayorのステージで踊るレニーとミオ。",
+			en: "Lenny and Mio dancing on stage with Maykel Blanco y su Salsa Mayor.",
+		},
+	},
 ];
 
 /** The room, in the order the venue hire slideshow shows it: the empty room first, then the room in use. */
