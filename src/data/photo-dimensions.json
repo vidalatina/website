@@ -39,6 +39,10 @@
 		1500,
 		2000
 	],
+	"/photos/lenny-mio-tamori.jpg": [
+		960,
+		720
+	],
 	"/photos/lenny-mio-w-osaka.jpg": [
 		1440,
 		1788
@@ -127,9 +131,25 @@
 		1474,
 		1107
 	],
+	"/photos/stage-maykel-blanco.jpg": [
+		960,
+		540
+	],
+	"/photos/stage-orquesta-lift.jpg": [
+		960,
+		638
+	],
+	"/photos/stage-orquesta-tamori.jpg": [
+		960,
+		640
+	],
 	"/photos/stage-samba-show.jpg": [
 		1279,
 		1600
+	],
+	"/photos/stage-victor-manuelle.jpg": [
+		1206,
+		804
 	],
 	"/flyers/bonenkai.jpg": [
 		1080,

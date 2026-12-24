@@ -140,6 +140,17 @@ Found only on Instagram (November 2025), not on the old website. It sits between
 - **Guest teachers use the room on a schedule.** In October 2025 a Cuban dance company from Nagoya taught Cuban casino there every Tuesday, with its own prices.
 - **Walk-in visitors from abroad.** A steady stream of "thank you for visiting" posts with travelling dancers from other countries. Tourists and visiting dancers are a real audience.
 
+### 2.9 Corporate entertainment
+
+From the Corporate page and its PDFs, written by the studio and approved by Mio (23 December 2026).
+
+- **Packages:** a 15-minute show, a 30-minute show, a full night (show, beginner lesson and party hosting), a staff-party or team-building lesson, live music with dancers as an add-on, and the studio itself with entertainment (80 standing, 40 seated). Prices by consultation.
+- **Stage credits:** Víctor Manuelle, Namba Hatch, Osaka, 13 June 2014. Orquesta de la Luz's 30th anniversary concert, Mt. Rainier Hall, Tokyo, 3 October 2014, with Tamori on congas. Maykel Blanco y su Salsa Mayor, Umeda Club Quattro, Osaka, 12 August 2015.
+- **Recommendation:** a letter from Peter Lucas, General Manager of W Osaka. It carries Marriott's confidentiality notice; the studio has permission to publish it (confirmed 24 December 2026).
+- **Contact:** Mio Takagi (髙木美緒).
+- **Trademark:** VIDA LATINA®, No. 6860118.
+- **Languages:** English, Spanish and Italian.
+
 ## 3. Practical information
 
 - **Address:** Peony Building 7F, 4-3-16 Itachibori, Nishi-ku, Osaka 550-0012 (〒550-0012 大阪市西区立売堀4丁目3−16 ピオーニビル7F)

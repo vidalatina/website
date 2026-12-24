@@ -97,6 +97,16 @@ describe("pictures", () => {
 	});
 });
 
+describe("uploads", () => {
+	test("no page or component names an uploaded file by its address", () => {
+		// An address written in the code cannot be replaced in the dashboard: a picture is a Photos entry read with
+		// getPhoto(id), a PDF a file field of the page's form.
+		for (const [path, text] of markup) {
+			expect(text, `${path}: use getPhoto(id) for a picture, a file field of the form for a PDF`).not.toMatch(/\/_emdash\/api\/media\/file\/[A-Za-z0-9]/);
+		}
+	});
+});
+
 describe("pages", () => {
 	test("no page is prerendered", () => {
 		// Content comes from the dashboard on each request; EmDash needs output: "server".

@@ -1,130 +1,78 @@
 ---
+import { getLists } from "@/content/lists";
+import { pageEntry } from "@/content/page";
+import { getStudio } from "@/content/studio";
+import { ZoomablePhoto } from "@/components/vl/content/PhotoViewer";
 import { SectionHead } from "@/components/vl/home/SectionHead";
 import type { Lang } from "@/data/types";
 import Site from "@/layouts/Site.astro";
+import { imageSrc } from "@/lib/event-records";
 import { sizedPhotoAttrs } from "@/lib/photo-sizes";
+import { rowsIn } from "@/lib/rows";
 
 interface Props {
 	lang: Lang;
 }
-const { lang } = Astro.props;
-const ja = lang === "ja";
 
-const t = ja
-	? {
-			title: "企業・団体様向けエンターテイメント",
-			sub: "Corporate Entertainment",
-			lead: [
-				"企業イベント・ホテル・各種パーティー向けに、ラテンダンスショー、レッスン、ホスティングをご提供します。",
-				"短いステージショーから一晩のパーティーホスティングまで、イベントに合わせてご提案いたします。",
-			],
-			caption: "オルケスタ・デ・ラ・ルス30周年記念コンサート（東京・マウントレーニアホール、2014年10月3日）タモリさん コンガで共演",
-			creditsTitle: "出演実績",
-			credits: [
-				{ img: "/_emdash/api/media/file/01MAG9Z2VN1F6X9BEHNXC3DFMN.jpg", name: "Víctor Manuelle", detail: "なんばHatch・大阪 — 2014.6.13" },
-				{ img: "/_emdash/api/media/file/01MAG9YS6R55MG61S149JR0XWQ.jpg", name: "Orquesta de la Luz", detail: "マウントレーニアホール・東京 — 2014.10.3" },
-				{ img: "/_emdash/api/media/file/01MAG9YND776P735H4FW19A8P2.jpg", name: "Maykel Blanco y su Salsa Mayor", detail: "梅田クラブクアトロ・大阪 — 2015.8.12" },
-			],
-			hotelsTitle: "ホテル実績",
-			quote: "「彼らのエンターテイメントを自信を持って推薦いたします…」",
-			quoteBy: "— W Osaka 総支配人 Peter Lucas",
-			wName: "W Osaka",
-			wDetail: "毎月開催「Salsa & Latin Dance Night」（Living Room）",
-			recommendation: "推薦状PDFを見る",
-			moxyName: "Moxy Osaka Honmachi",
-			moxyDetail: "毎月のラテンダンスパーティー＆大晦日ラテンパーティー",
-			hotelsNote: "毎月の提携イベントとして継続開催しています（単発の貸切ではありません）。フライヤーの料金は各イベントの入場料です。",
-			packagesTitle: "パッケージ",
-			packages: [
-				["15分ショー", "短時間のステージショー"],
-				["30分ショー", "じっくり楽しめるステージショー"],
-				["ショー＋初心者レッスン＋パーティーホスティング", "一晩を通してのエンターテイメント"],
-				["社員パーティー参加型レッスン", "チームビルディングにも最適"],
-				["ライブミュージック追加（ダンサー付き）", "生演奏・歌とダンサーの共演"],
-				["会場＋エンターテイメント（Vida Latina 阿波座）", "立食80名／着席40名"],
-			],
-			pricing: "料金はご相談ください",
-			pdf: "法人向け資料PDF",
-			pdfSub: "ダウンロードはこちら ・ VIDA LATINA",
-			enquire: "お問い合わせ",
-			name: "髙木美緒",
-			address: "〒550-0012 大阪市西区立売堀4丁目3-16 ピオーニビル7F（阿波座駅2番出口から徒歩2分）",
-			trademark: "VIDA LATINA® — 登録商標 No. 6860118 ・ 英語・スペイン語・イタリア語対応",
-		}
-	: {
-			title: "Corporate Entertainment",
-			sub: "Corporate events, hotels & celebrations",
-			lead: [
-				"Latin dance shows, lessons and party hosting for corporate events, hotels and private celebrations.",
-				"From a short stage show to a full hosted party night, tailored to your event and your guests.",
-			],
-			caption: "Orquesta de la Luz 30th Anniversary Concert, Mt. Rainier Hall, Tokyo — 3 Oct 2014. Tamori on congas.",
-			creditsTitle: "Stage Credits",
-			credits: [
-				{ img: "/_emdash/api/media/file/01MAG9Z2VN1F6X9BEHNXC3DFMN.jpg", name: "Víctor Manuelle", detail: "Namba Hatch, Osaka — 13 Jun 2014" },
-				{ img: "/_emdash/api/media/file/01MAG9YS6R55MG61S149JR0XWQ.jpg", name: "Orquesta de la Luz", detail: "Mt. Rainier Hall, Tokyo — 3 Oct 2014" },
-				{ img: "/_emdash/api/media/file/01MAG9YND776P735H4FW19A8P2.jpg", name: "Maykel Blanco y su Salsa Mayor", detail: "Umeda Club Quattro, Osaka — 12 Aug 2015" },
-			],
-			hotelsTitle: "Hotel Partners",
-			quote: "“I have no hesitation in recommending their entertainment services...”",
-			quoteBy: "— Peter Lucas, General Manager, W Osaka",
-			wName: "W Osaka",
-			wDetail: "Monthly Salsa & Latin Dance Night, Living Room",
-			recommendation: "View recommendation letter (PDF)",
-			moxyName: "Moxy Osaka Honmachi",
-			moxyDetail: "Monthly Latin Dance Party & New Year's Eve Latin Party",
-			hotelsNote: "Monthly partnership nights — long-running residencies, not one-off hires. Flyer prices are guest admission for those partnership nights.",
-			packagesTitle: "Packages",
-			packages: [
-				["15-minute show", "Short stage performance"],
-				["30-minute show", "Extended stage performance"],
-				["Show + beginner lesson + party hosting (full night)", "Full-night entertainment, hosted for your guests"],
-				["Interactive staff-party / team-building lesson", "Participation lesson everyone can join"],
-				["Live-music add-on with dancers", "Dancers performing with live musicians and singers"],
-				["In-house venue + entertainment, Vida Latina Awaza", "Our venue in Awaza — 80 standing / 40 seated"],
-			],
-			pricing: "Pricing via consultation",
-			pdf: "Download Corporate PDF",
-			pdfSub: "VIDA LATINA • Corporate Entertainment",
-			enquire: "Enquiries",
-			name: "Mio Takagi",
-			address: "Peony Building 7F, 4-3-16 Itachibori, Nishi-ku, Osaka — 2 min from Awaza Station Exit 2",
-			trademark: "VIDA LATINA® — Registered Trademark No. 6860118 ・ English / Spanish / Italian spoken",
-		};
+const { lang } = Astro.props;
+const [studio, { photo: getPhoto }, entry] = await Promise.all([getStudio(lang), getLists(lang), pageEntry("page_corporate", "corporate", lang)]);
+const text = entry.data;
+const edit = entry.edit;
+
+const concert = getPhoto("stage-orquesta-tamori");
+const topPhotos = [concert, getPhoto("lenny-mio-tamori")];
+const credits = [
+	{ photo: getPhoto("stage-victor-manuelle"), name: text.victor_manuelle_name, nameEdit: edit.victor_manuelle_name, detail: text.victor_manuelle_detail, detailEdit: edit.victor_manuelle_detail },
+	{ photo: getPhoto("stage-orquesta-lift"), name: text.orquesta_name, nameEdit: edit.orquesta_name, detail: text.orquesta_detail, detailEdit: edit.orquesta_detail },
+	{ photo: getPhoto("stage-maykel-blanco"), name: text.maykel_blanco_name, nameEdit: edit.maykel_blanco_name, detail: text.maykel_blanco_detail, detailEdit: edit.maykel_blanco_detail },
+];
+const packages = rowsIn(text.packages, lang, ["name", "detail"]);
+// A file picked in the dashboard is saved the way a picture is.
+const letter = imageSrc(text.letter_file);
+const brochure = imageSrc(text.brochure_file);
+
 const section = "scroll-mt-4 pt-10 pb-2 sm:scroll-mt-40";
-const imgClass = "border-gold/70 aspect-[4/3] w-full border object-cover";
+const frame = "border-gold/70 rounded-none border";
+const cropped = "aspect-[4/3] object-cover";
+const hotelCard = "border-gold/70 rounded-2xl border-2 p-4";
+const hotelName = "font-display text-wine dark:text-gold-soft m-0 text-2xl";
+const flyerSizes = "(min-width: 1060px) 460px, (min-width: 640px) 45vw, 90vw";
 ---
 
-<Site lang={lang} path="/corporate" title={t.title} description={t.lead[0]} image="/_emdash/api/media/file/01MAG9YX5N6BT8HQGDM5VH3ATF.jpg">
+<Site lang={lang} path="/corporate" title={text.title} description={text.lead} image={concert.src}>
 	<div class="shell pt-8">
 		<div class="flex items-center gap-4">
-			<img {...sizedPhotoAttrs("/logo.svg", "80px")} src="/logo.svg" alt="" class="size-16 shrink-0 rounded-full bg-white p-1 sm:size-20" />
+			<img {...sizedPhotoAttrs("/logo.svg", "80px")} src="/logo.svg" alt="" width="80" height="80" class="size-16 shrink-0 rounded-full bg-white p-1 sm:size-20" />
 			<div class="min-w-0">
 				<p class="text-highlight m-0 text-sm font-bold tracking-[0.25em]">VIDA LATINA</p>
-				<h1 class="font-display text-wine dark:text-gold-soft m-0 text-[clamp(21px,5.2vw,36px)] leading-[1.3]">{t.title}</h1>
-				<p class="text-muted-foreground m-0 mt-1">{t.sub}</p>
+				<h1 class="font-display text-wine dark:text-gold-soft m-0 text-[clamp(21px,5.2vw,36px)] leading-[1.3]" {...edit.title}>{text.title}</h1>
+				<p class="text-muted-foreground m-0 mt-1" {...edit.subtitle}>{text.subtitle}</p>
 			</div>
 		</div>
-		{t.lead.map((line) => <p class="mb-0">{line}</p>)}
+		<p class="mb-0" {...edit.lead}>{text.lead}</p>
+		<p class="mb-0" {...edit.lead_more}>{text.lead_more}</p>
 		<hr class="border-gold mt-6" />
 		<div class="mt-6 grid grid-cols-2 gap-3">
-			<img {...sizedPhotoAttrs("/_emdash/api/media/file/01MAG9YX5N6BT8HQGDM5VH3ATF.jpg", "(max-width: 640px) 100vw, 560px", 960)} src="/_emdash/api/media/file/01MAG9YX5N6BT8HQGDM5VH3ATF.jpg" alt={t.caption} class={imgClass} />
-			<img {...sizedPhotoAttrs("/_emdash/api/media/file/01MAG9YZPQGVCVD47Z4DM4YRZA.jpg", "(max-width: 640px) 100vw, 560px", 960)} src="/_emdash/api/media/file/01MAG9YZPQGVCVD47Z4DM4YRZA.jpg" alt={t.caption} class={imgClass} />
+			{
+				topPhotos.map((photo) => (
+					<ZoomablePhoto client:visible lang={lang} photo={photo} sizes="(min-width: 1060px) 504px, 50vw" className={frame} imgClassName={cropped} />
+				))
+			}
 		</div>
-		<p class="text-muted-foreground mt-2 text-center text-sm">{t.caption}</p>
+		<p class="text-muted-foreground mt-2 text-center text-sm" {...edit.photos_caption}>{text.photos_caption}</p>
 	</div>
 
-	<section class={section}>
+	<section aria-labelledby="credits-title" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} title={t.creditsTitle} />
+			<SectionHead lang={lang} id="credits-title" title={text.credits_title ?? ""} titleEdit={edit.credits_title} />
 			<div class="grid grid-cols-3 gap-3">
 				{
-					t.credits.map((credit) => (
+					credits.map((credit) => (
 						<figure class="m-0">
-							<img {...sizedPhotoAttrs(credit.img, "(max-width: 640px) 33vw, 240px", 960)} src={credit.img} alt={credit.name} class="border-gold/70 aspect-[4/3] w-full border object-cover" loading="lazy" />
+							<ZoomablePhoto client:visible lang={lang} photo={credit.photo} loading="lazy" sizes="(min-width: 1060px) 332px, 33vw" className={frame} imgClassName={cropped} />
 							<figcaption class="mt-2">
-								<strong class="block leading-snug">{credit.name}</strong>
-								<span class="text-muted-foreground text-sm">{credit.detail}</span>
+								<strong class="block leading-snug" {...credit.nameEdit}>{credit.name}</strong>
+								<span class="text-muted-foreground text-sm" {...credit.detailEdit}>{credit.detail}</span>
 							</figcaption>
 						</figure>
 					))
@@ -133,68 +81,77 @@ const imgClass = "border-gold/70 aspect-[4/3] w-full border object-cover";
 		</div>
 	</section>
 
-	<section class={section}>
+	<section aria-labelledby="hotels-title" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} title={t.hotelsTitle} />
-			<div class="grid gap-6 sm:grid-cols-2">
-				<article class="border-gold/70 rounded-2xl border-2 p-4">
-					<h3 class="font-display text-wine dark:text-gold-soft m-0 text-2xl">{t.wName}</h3>
-					<img {...sizedPhotoAttrs("/flyers/w-osaka-vol-22.jpg", "(max-width: 640px) 100vw, 560px")} src="/flyers/w-osaka-vol-22.jpg" alt="W Osaka Salsa & Latin Dance Night flyer" class="border-gold/70 mt-3 w-full border" loading="lazy" />
-					<p class="mb-0 font-bold">{t.wDetail}</p>
+			<SectionHead lang={lang} id="hotels-title" title={text.hotels_title ?? ""} titleEdit={edit.hotels_title} />
+			<div class="grid items-start gap-6 sm:grid-cols-2">
+				<article class={hotelCard}>
+					<h3 class={hotelName} {...edit.w_osaka_name}>{text.w_osaka_name}</h3>
+					<ZoomablePhoto client:visible lang={lang} photo={getPhoto("w-osaka-vol-22")} loading="lazy" smallPrint sizes={flyerSizes} className={`mt-3 ${frame}`} />
+					<p class="mb-0 font-bold" {...edit.w_osaka_detail}>{text.w_osaka_detail}</p>
 					<blockquote class="font-display m-0 mt-4 text-lg">
-						{t.quote}
-						<footer class="mt-1 text-base">{t.quoteBy}</footer>
+						<p class="m-0" {...edit.quote}>{text.quote}</p>
+						<footer class="mt-1 text-base" {...edit.quote_by}>{text.quote_by}</footer>
 					</blockquote>
-					<p class="mb-0 mt-3">
-						<a href="/_emdash/api/media/file/01MAG9ZECQT2CD33HDEQ96T5A4.pdf" target="_blank" rel="noopener" class="text-highlight font-bold underline underline-offset-4">{t.recommendation}</a>
-					</p>
+					{
+						letter && text.letter_link && (
+							<p class="mt-3 mb-0">
+								<a href={letter} download class="text-highlight font-bold underline underline-offset-4" {...edit.letter_link}>{text.letter_link}</a>
+							</p>
+						)
+					}
 				</article>
-				<article class="border-gold/70 rounded-2xl border-2 p-4">
-					<h3 class="font-display text-wine dark:text-gold-soft m-0 text-2xl">{t.moxyName}</h3>
-					<img {...sizedPhotoAttrs("/flyers/moxy-vol-7.jpg", "(max-width: 640px) 100vw, 560px")} src="/flyers/moxy-vol-7.jpg" alt="Moxy Osaka Honmachi Salsa Night flyer" class="border-gold/70 mt-3 w-full border" loading="lazy" />
-					<p class="mb-0 font-bold">{t.moxyDetail}</p>
+				<article class={hotelCard}>
+					<h3 class={hotelName} {...edit.moxy_name}>{text.moxy_name}</h3>
+					<ZoomablePhoto client:visible lang={lang} photo={getPhoto("moxy-vol-7")} loading="lazy" smallPrint sizes={flyerSizes} className={`mt-3 ${frame}`} />
+					<p class="mb-0 font-bold" {...edit.moxy_detail}>{text.moxy_detail}</p>
 				</article>
 			</div>
-			<p class="text-muted-foreground mt-6">{t.hotelsNote}</p>
+			<p class="text-muted-foreground mt-6" {...edit.hotels_note}>{text.hotels_note}</p>
 		</div>
 	</section>
 
-	<section class={section}>
+	<section aria-labelledby="packages-title" class={section}>
 		<div class="shell">
-			<SectionHead lang={lang} title={t.packagesTitle} />
-			<ul class="m-0 list-none p-0">
+			<SectionHead lang={lang} id="packages-title" title={text.packages_title ?? ""} titleEdit={edit.packages_title} />
+			<ul role="list" class="m-0 list-none p-0">
 				{
-					t.packages.map(([name, detail]) => (
+					packages.map((item) => (
 						<li class="relative py-2 ps-7 before:absolute before:start-1 before:top-4 before:size-2 before:rounded-full before:bg-gold">
-							<strong class="block">{name}</strong>
-							<span class="text-muted-foreground">{detail}</span>
+							<strong class="block" {...edit.packages}>{item.name}</strong>
+							<span class="text-muted-foreground" {...edit.packages}>{item.detail}</span>
 						</li>
 					))
 				}
 			</ul>
-			<p class="font-display text-wine dark:text-gold-soft mt-6 text-center text-xl font-bold">{t.pricing}</p>
-			<a href={ja ? "/_emdash/api/media/file/01MAG9ZAYZ2ZJRQBE9THWKP3FS.pdf" : "/_emdash/api/media/file/01MAG9Z7CNECH5JN5Y0ZY92EDG.pdf"} download class="bg-wine text-on-wine border-gold mx-auto mt-4 flex max-w-[560px] items-center gap-4 rounded-xl border-2 px-6 py-4 no-underline">
-				<span aria-hidden="true" class="border-gold text-gold-soft flex size-11 shrink-0 items-center justify-center rounded-full border-2 text-xl">↓</span>
-				<span>
-					<strong class="font-display block text-xl">{t.pdf}</strong>
-					<span class="text-gold-soft text-sm font-bold tracking-wide">{t.pdfSub}</span>
-				</span>
-			</a>
+			<p class="font-display text-wine dark:text-gold-soft mt-6 text-center text-xl font-bold" {...edit.pricing}>{text.pricing}</p>
+			{
+				brochure && text.brochure_link && (
+					<a href={brochure} download class="bg-wine text-on-wine border-gold mx-auto mt-4 flex max-w-[560px] items-center gap-4 rounded-xl border-2 px-6 py-4 no-underline">
+						<span aria-hidden="true" class="border-gold text-gold-soft flex size-11 shrink-0 items-center justify-center rounded-full border-2 text-xl">↓</span>
+						<span>
+							<strong class="font-display block text-xl" {...edit.brochure_link}>{text.brochure_link}</strong>
+							<span class="text-gold-soft text-sm font-bold tracking-wide" {...edit.brochure_note}>{text.brochure_note}</span>
+						</span>
+					</a>
+				)
+			}
 		</div>
 	</section>
 
-	<section id="enquire" class={section}>
+	<section aria-labelledby="enquire-title" id="enquire" class={section}>
 		<div class="shell pb-4">
 			<div class="bg-wine text-on-wine rounded-2xl px-6 py-8 text-center [overflow-wrap:anywhere]">
-				<h2 class="font-display m-0 text-2xl">{t.enquire}</h2>
-				<p class="mb-0 font-bold">{t.name}</p>
+				<h2 id="enquire-title" class="font-display m-0 text-2xl" {...edit.enquire_title}>{text.enquire_title}</h2>
+				<p class="mb-0 font-bold" {...edit.contact_name}>{text.contact_name}</p>
 				<p class="mb-0">
-					<a class="text-on-wine" href="mailto:vidalatinajapan@hotmail.com">vidalatinajapan@hotmail.com</a> ・
-					<a class="text-on-wine" href="tel:+819085743272">090-8574-3272</a> ・ vidalatinajapan.com
+					<a class="text-on-wine" href={`mailto:${studio.email}`} {...studio.edit.email}>{studio.email}</a> ・
+					<a class="text-on-wine whitespace-nowrap" href={studio.phoneHref} {...studio.edit.phone}>{studio.phone}</a>
 				</p>
-				<p class="mb-0 text-sm">{t.address}</p>
+				<p class="mb-0 text-sm" {...studio.address.edit}>{studio.address.text}</p>
+				<p class="m-0 text-sm" {...studio.access.edit}>{studio.access.text}</p>
 			</div>
-			<p class="text-muted-foreground mt-6 text-center text-sm">{t.trademark}</p>
+			<p class="text-muted-foreground mt-6 text-center text-sm" {...edit.trademark}>{text.trademark}</p>
 		</div>
 	</section>
 </Site>

@@ -1989,6 +1989,273 @@
 			]
 		},
 		{
+			"slug": "page_corporate",
+			"label": "Corporate",
+			"labelSingular": "Corporate",
+			"description": "このページの文章です。サイトのページ上で文章をクリックして書きかえることもできます。英語は右の Translations から EN を開きます。 / The texts of this page. You can also click a text on the site's page and type over it. For English, open EN under Translations on the right. Japanese and English are separate entries: change both and publish each. A list (steps, bullets) is shared by both entries and holds both languages in each row. Do not add or remove entries.",
+			"icon": "file-text",
+			"group": "Pages",
+			"hidden": false,
+			"admin": {
+				"quickCreate": false
+			},
+			"urlPattern": "/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"search"
+			],
+			"titleField": "title",
+			"sortOrder": 13,
+			"fields": [
+				{
+					"slug": "title",
+					"label": "ページタイトル / Page title",
+					"searchable": true,
+					"type": "string",
+					"required": true,
+					"validation": {
+						"minLength": 1
+					}
+				},
+				{
+					"slug": "subtitle",
+					"label": "タイトルの下の一行 / Line under the title",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "lead",
+					"label": "リード文(検索結果にも表示) / Intro (also in search results)",
+					"searchable": true,
+					"type": "text",
+					"options": {
+						"rows": 3
+					},
+					"required": true,
+					"validation": {
+						"minLength": 1
+					}
+				},
+				{
+					"slug": "lead_more",
+					"label": "リード文の続き / Intro, second paragraph",
+					"searchable": true,
+					"type": "text",
+					"options": {
+						"rows": 3
+					}
+				},
+				{
+					"slug": "photos_caption",
+					"label": "上の写真2枚の説明 / Caption of the two top photos",
+					"searchable": true,
+					"type": "text",
+					"options": {
+						"rows": 3
+					}
+				},
+				{
+					"slug": "credits_title",
+					"label": "出演実績の見出し / Stage credits: heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "victor_manuelle_name",
+					"label": "出演実績1：名前 / Stage credit 1: name",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "victor_manuelle_detail",
+					"label": "出演実績1：会場と日付 / Stage credit 1: venue and date",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "orquesta_name",
+					"label": "出演実績2：名前 / Stage credit 2: name",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "orquesta_detail",
+					"label": "出演実績2：会場と日付 / Stage credit 2: venue and date",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "maykel_blanco_name",
+					"label": "出演実績3：名前 / Stage credit 3: name",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "maykel_blanco_detail",
+					"label": "出演実績3：会場と日付 / Stage credit 3: venue and date",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "hotels_title",
+					"label": "ホテル実績の見出し / Hotels: heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "w_osaka_name",
+					"label": "W Osaka：名前 / W Osaka: name",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "w_osaka_detail",
+					"label": "W Osaka：説明 / W Osaka: description",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "quote",
+					"label": "推薦の言葉 / Recommendation: quote",
+					"searchable": true,
+					"type": "text",
+					"options": {
+						"rows": 3
+					}
+				},
+				{
+					"slug": "quote_by",
+					"label": "推薦者 / Recommendation: who said it",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "letter_link",
+					"label": "推薦状のリンク / Recommendation letter: link",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "letter_file",
+					"label": "推薦状のPDF(日英共通) / Recommendation letter: PDF (both languages)",
+					"type": "file",
+					"validation": {
+						"allowedMimeTypes": [
+							"application/pdf"
+						]
+					},
+					"translatable": false
+				},
+				{
+					"slug": "moxy_name",
+					"label": "Moxy：名前 / Moxy: name",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "moxy_detail",
+					"label": "Moxy：説明 / Moxy: description",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "hotels_note",
+					"label": "ホテル実績の補足 / Hotels: note",
+					"searchable": true,
+					"type": "text",
+					"options": {
+						"rows": 3
+					}
+				},
+				{
+					"slug": "packages_title",
+					"label": "パッケージの見出し / Packages: heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "packages",
+					"label": "パッケージ(日英共通) / Packages (both languages)",
+					"type": "json",
+					"widget": "field-kit:list",
+					"translatable": false,
+					"options": {
+						"itemLabel": "row",
+						"summary": "{{name_ja}}",
+						"fields": [
+							{
+								"key": "name_ja",
+								"label": "名前(日本語) / Name (Japanese)",
+								"type": "text"
+							},
+							{
+								"key": "name_en",
+								"label": "名前(英語) / Name (English)",
+								"type": "text"
+							},
+							{
+								"key": "detail_ja",
+								"label": "説明(日本語) / Description (Japanese)",
+								"type": "text"
+							},
+							{
+								"key": "detail_en",
+								"label": "説明(英語) / Description (English)",
+								"type": "text"
+							}
+						]
+					}
+				},
+				{
+					"slug": "pricing",
+					"label": "料金の案内 / Pricing note",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "brochure_link",
+					"label": "資料のボタン / Brochure: button",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "brochure_note",
+					"label": "資料のボタンの2行目 / Brochure: second line of the button",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "brochure_file",
+					"label": "資料のPDF(言語ごと) / Brochure: PDF (one per language)",
+					"type": "file",
+					"validation": {
+						"allowedMimeTypes": [
+							"application/pdf"
+						]
+					}
+				},
+				{
+					"slug": "enquire_title",
+					"label": "お問い合わせの見出し / Enquiries: heading",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "contact_name",
+					"label": "担当者名 / Enquiries: contact person",
+					"searchable": true,
+					"type": "string"
+				},
+				{
+					"slug": "trademark",
+					"label": "商標と対応言語 / Trademark and languages spoken",
+					"searchable": true,
+					"type": "string"
+				}
+			]
+		},
+		{
 			"slug": "page_about",
 			"label": "About",
 			"labelSingular": "About",
@@ -7152,6 +7419,181 @@
 					"alt": "Vida Latina venue rental collage: photos of dance parties, live music, an aerial show and the stage with the grand piano.",
 					"key": "photos.venue-hire"
 				}
+			},
+			{
+				"id": "photo-photos-stage-orquesta-tamori",
+				"slug": "photos-stage-orquesta-tamori",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Orquesta de la Luz with Tamori",
+					"image": {
+						"id": "",
+						"src": "/photos/stage-orquesta-tamori.jpg",
+						"width": 960,
+						"height": 640
+					},
+					"alt": "オルケスタ・デ・ラ・ルスの30周年記念コンサート。サングラスと帽子のタモリさんがコンガを演奏し、紫の衣装のレニーとミオがステージの左に立っています。",
+					"key": "photos.stage-orquesta-tamori"
+				}
+			},
+			{
+				"id": "photo-photos-stage-orquesta-tamori-en",
+				"slug": "photos-stage-orquesta-tamori",
+				"locale": "en",
+				"translationOf": "photo-photos-stage-orquesta-tamori",
+				"status": "published",
+				"data": {
+					"name": "Orquesta de la Luz with Tamori",
+					"image": {
+						"id": "",
+						"src": "/photos/stage-orquesta-tamori.jpg",
+						"width": 960,
+						"height": 640
+					},
+					"alt": "Orquesta de la Luz's 30th anniversary concert: Tamori playing congas in a hat and sunglasses, with Lenny and Mio in purple at the left of the stage.",
+					"key": "photos.stage-orquesta-tamori"
+				}
+			},
+			{
+				"id": "photo-photos-lenny-mio-tamori",
+				"slug": "photos-lenny-mio-tamori",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Lenny and Mio with Tamori",
+					"image": {
+						"id": "",
+						"src": "/photos/lenny-mio-tamori.jpg",
+						"width": 960,
+						"height": 720
+					},
+					"alt": "タモリさんを真ん中に、紫の衣装で笑顔を見せるミオとレニー。",
+					"key": "photos.lenny-mio-tamori"
+				}
+			},
+			{
+				"id": "photo-photos-lenny-mio-tamori-en",
+				"slug": "photos-lenny-mio-tamori",
+				"locale": "en",
+				"translationOf": "photo-photos-lenny-mio-tamori",
+				"status": "published",
+				"data": {
+					"name": "Lenny and Mio with Tamori",
+					"image": {
+						"id": "",
+						"src": "/photos/lenny-mio-tamori.jpg",
+						"width": 960,
+						"height": 720
+					},
+					"alt": "Mio and Lenny in purple costumes, smiling on either side of Tamori.",
+					"key": "photos.lenny-mio-tamori"
+				}
+			},
+			{
+				"id": "photo-photos-stage-victor-manuelle",
+				"slug": "photos-stage-victor-manuelle",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Stage: Víctor Manuelle",
+					"image": {
+						"id": "",
+						"src": "/photos/stage-victor-manuelle.jpg",
+						"width": 1206,
+						"height": 804
+					},
+					"alt": "赤と黄色の照明のステージで、レニーがミオを高く持ち上げています。右でVíctor Manuelleが、後ろでバンドが見守っています。",
+					"key": "photos.stage-victor-manuelle"
+				}
+			},
+			{
+				"id": "photo-photos-stage-victor-manuelle-en",
+				"slug": "photos-stage-victor-manuelle",
+				"locale": "en",
+				"translationOf": "photo-photos-stage-victor-manuelle",
+				"status": "published",
+				"data": {
+					"name": "Stage: Víctor Manuelle",
+					"image": {
+						"id": "",
+						"src": "/photos/stage-victor-manuelle.jpg",
+						"width": 1206,
+						"height": 804
+					},
+					"alt": "Lenny lifting Mio high on a stage lit in red and yellow, with Víctor Manuelle at the right and the band behind them.",
+					"key": "photos.stage-victor-manuelle"
+				}
+			},
+			{
+				"id": "photo-photos-stage-orquesta-lift",
+				"slug": "photos-stage-orquesta-lift",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Stage: Orquesta de la Luz",
+					"image": {
+						"id": "",
+						"src": "/photos/stage-orquesta-lift.jpg",
+						"width": 960,
+						"height": 638
+					},
+					"alt": "オルケスタ・デ・ラ・ルスの演奏の前で、レニーが紫の衣装のミオを頭上に持ち上げています。",
+					"key": "photos.stage-orquesta-lift"
+				}
+			},
+			{
+				"id": "photo-photos-stage-orquesta-lift-en",
+				"slug": "photos-stage-orquesta-lift",
+				"locale": "en",
+				"translationOf": "photo-photos-stage-orquesta-lift",
+				"status": "published",
+				"data": {
+					"name": "Stage: Orquesta de la Luz",
+					"image": {
+						"id": "",
+						"src": "/photos/stage-orquesta-lift.jpg",
+						"width": 960,
+						"height": 638
+					},
+					"alt": "Lenny lifting Mio, in purple, above his head in front of Orquesta de la Luz.",
+					"key": "photos.stage-orquesta-lift"
+				}
+			},
+			{
+				"id": "photo-photos-stage-maykel-blanco",
+				"slug": "photos-stage-maykel-blanco",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"name": "Stage: Maykel Blanco",
+					"image": {
+						"id": "",
+						"src": "/photos/stage-maykel-blanco.jpg",
+						"width": 960,
+						"height": 540
+					},
+					"alt": "Maykel Blanco y su Salsa Mayorのステージで踊るレニーとミオ。",
+					"key": "photos.stage-maykel-blanco"
+				}
+			},
+			{
+				"id": "photo-photos-stage-maykel-blanco-en",
+				"slug": "photos-stage-maykel-blanco",
+				"locale": "en",
+				"translationOf": "photo-photos-stage-maykel-blanco",
+				"status": "published",
+				"data": {
+					"name": "Stage: Maykel Blanco",
+					"image": {
+						"id": "",
+						"src": "/photos/stage-maykel-blanco.jpg",
+						"width": 960,
+						"height": 540
+					},
+					"alt": "Lenny and Mio dancing on stage with Maykel Blanco y su Salsa Mayor.",
+					"key": "photos.stage-maykel-blanco"
+				}
 			}
 		],
 		"page_home": [
@@ -7877,6 +8319,185 @@
 							"text_en": "Aerial shows"
 						}
 					]
+				}
+			}
+		],
+		"page_corporate": [
+			{
+				"id": "page_corporate",
+				"slug": "corporate",
+				"locale": "ja",
+				"status": "published",
+				"data": {
+					"title": "企業・団体様向けエンターテイメント",
+					"subtitle": "Corporate Entertainment",
+					"lead": "企業イベント・ホテル・各種パーティー向けに、ラテンダンスショー、レッスン、ホスティングをご提供します。",
+					"lead_more": "短いステージショーから一晩のパーティーホスティングまで、イベントに合わせてご提案いたします。",
+					"photos_caption": "オルケスタ・デ・ラ・ルス30周年記念コンサート（東京・マウントレーニアホール、2014年10月3日）タモリさん コンガで共演",
+					"credits_title": "出演実績",
+					"victor_manuelle_detail": "なんばHatch・大阪 — 2014.6.13",
+					"orquesta_detail": "マウントレーニアホール・東京 — 2014.10.3",
+					"maykel_blanco_detail": "梅田クラブクアトロ・大阪 — 2015.8.12",
+					"hotels_title": "ホテル実績",
+					"w_osaka_detail": "毎月開催「Salsa & Latin Dance Night」（Living Room）",
+					"quote": "「彼らのエンターテイメントを自信を持って推薦いたします…」",
+					"quote_by": "— W Osaka 総支配人 Peter Lucas",
+					"letter_link": "推薦状PDFをダウンロード",
+					"moxy_detail": "毎月のラテンダンスパーティー＆大晦日ラテンパーティー",
+					"hotels_note": "毎月の提携イベントとして継続開催しています（単発の貸切ではありません）。フライヤーの料金は各イベントの入場料です。",
+					"packages_title": "パッケージ",
+					"pricing": "料金はご相談ください",
+					"brochure_link": "法人向け資料PDF",
+					"brochure_note": "ダウンロードはこちら ・ VIDA LATINA",
+					"brochure_file": {
+						"id": "01MAG9ZBDPWMETBB9PXE9VRNTQ",
+						"src": "/_emdash/api/media/file/01MAG9ZAYZ2ZJRQBE9THWKP3FS.pdf",
+						"filename": "vida-latina-corporate-ja.pdf",
+						"mimeType": "application/pdf",
+						"size": 1473360
+					},
+					"enquire_title": "お問い合わせ",
+					"contact_name": "髙木美緒",
+					"trademark": "VIDA LATINA® — 登録商標 No. 6860118 ・ 英語・スペイン語・イタリア語対応",
+					"victor_manuelle_name": "Víctor Manuelle",
+					"orquesta_name": "Orquesta de la Luz",
+					"maykel_blanco_name": "Maykel Blanco y su Salsa Mayor",
+					"w_osaka_name": "W Osaka",
+					"moxy_name": "Moxy Osaka Honmachi",
+					"packages": [
+						{
+							"name_ja": "15分ショー",
+							"name_en": "15-minute show",
+							"detail_ja": "短時間のステージショー",
+							"detail_en": "Short stage performance"
+						},
+						{
+							"name_ja": "30分ショー",
+							"name_en": "30-minute show",
+							"detail_ja": "じっくり楽しめるステージショー",
+							"detail_en": "Extended stage performance"
+						},
+						{
+							"name_ja": "ショー＋初心者レッスン＋パーティーホスティング",
+							"name_en": "Show + beginner lesson + party hosting (full night)",
+							"detail_ja": "一晩を通してのエンターテイメント",
+							"detail_en": "Full-night entertainment, hosted for your guests"
+						},
+						{
+							"name_ja": "社員パーティー参加型レッスン",
+							"name_en": "Interactive staff-party / team-building lesson",
+							"detail_ja": "チームビルディングにも最適",
+							"detail_en": "Participation lesson everyone can join"
+						},
+						{
+							"name_ja": "ライブミュージック追加（ダンサー付き）",
+							"name_en": "Live-music add-on with dancers",
+							"detail_ja": "生演奏・歌とダンサーの共演",
+							"detail_en": "Dancers performing with live musicians and singers"
+						},
+						{
+							"name_ja": "会場＋エンターテイメント（Vida Latina 阿波座）",
+							"name_en": "In-house venue + entertainment, Vida Latina Awaza",
+							"detail_ja": "立食80名／着席40名",
+							"detail_en": "Our venue in Awaza — 80 standing / 40 seated"
+						}
+					],
+					"letter_file": {
+						"id": "01MAG9ZEPKQ9CSWH0P2EZ8KM1Q",
+						"src": "/_emdash/api/media/file/01MAG9ZECQT2CD33HDEQ96T5A4.pdf",
+						"filename": "w-osaka-recommendation-peter-lucas.pdf",
+						"mimeType": "application/pdf",
+						"size": 42680
+					}
+				}
+			},
+			{
+				"id": "page_corporate-en",
+				"slug": "corporate",
+				"locale": "en",
+				"translationOf": "page_corporate",
+				"status": "published",
+				"data": {
+					"title": "Corporate Entertainment",
+					"subtitle": "Corporate events, hotels & celebrations",
+					"lead": "Latin dance shows, lessons and party hosting for corporate events, hotels and private celebrations.",
+					"lead_more": "From a short stage show to a full hosted party night, tailored to your event and your guests.",
+					"photos_caption": "Orquesta de la Luz 30th Anniversary Concert, Mt. Rainier Hall, Tokyo — 3 Oct 2014. Tamori on congas.",
+					"credits_title": "Stage Credits",
+					"victor_manuelle_detail": "Namba Hatch, Osaka — 13 Jun 2014",
+					"orquesta_detail": "Mt. Rainier Hall, Tokyo — 3 Oct 2014",
+					"maykel_blanco_detail": "Umeda Club Quattro, Osaka — 12 Aug 2015",
+					"hotels_title": "Hotel Partners",
+					"w_osaka_detail": "Monthly Salsa & Latin Dance Night, Living Room",
+					"quote": "“I have no hesitation in recommending their entertainment services...”",
+					"quote_by": "— Peter Lucas, General Manager, W Osaka",
+					"letter_link": "Download recommendation letter (PDF)",
+					"moxy_detail": "Monthly Latin Dance Party & New Year's Eve Latin Party",
+					"hotels_note": "Monthly partnership nights — long-running residencies, not one-off hires. Flyer prices are guest admission for those partnership nights.",
+					"packages_title": "Packages",
+					"pricing": "Pricing via consultation",
+					"brochure_link": "Download Corporate PDF",
+					"brochure_note": "VIDA LATINA • Corporate Entertainment",
+					"brochure_file": {
+						"id": "01MAG9Z7VCW21V29XE90VSTV64",
+						"src": "/_emdash/api/media/file/01MAG9Z7CNECH5JN5Y0ZY92EDG.pdf",
+						"filename": "vida-latina-corporate-en.pdf",
+						"mimeType": "application/pdf",
+						"size": 1427962
+					},
+					"enquire_title": "Enquiries",
+					"contact_name": "Mio Takagi",
+					"trademark": "VIDA LATINA® — Registered Trademark No. 6860118 ・ English / Spanish / Italian spoken",
+					"victor_manuelle_name": "Víctor Manuelle",
+					"orquesta_name": "Orquesta de la Luz",
+					"maykel_blanco_name": "Maykel Blanco y su Salsa Mayor",
+					"w_osaka_name": "W Osaka",
+					"moxy_name": "Moxy Osaka Honmachi",
+					"packages": [
+						{
+							"name_ja": "15分ショー",
+							"name_en": "15-minute show",
+							"detail_ja": "短時間のステージショー",
+							"detail_en": "Short stage performance"
+						},
+						{
+							"name_ja": "30分ショー",
+							"name_en": "30-minute show",
+							"detail_ja": "じっくり楽しめるステージショー",
+							"detail_en": "Extended stage performance"
+						},
+						{
+							"name_ja": "ショー＋初心者レッスン＋パーティーホスティング",
+							"name_en": "Show + beginner lesson + party hosting (full night)",
+							"detail_ja": "一晩を通してのエンターテイメント",
+							"detail_en": "Full-night entertainment, hosted for your guests"
+						},
+						{
+							"name_ja": "社員パーティー参加型レッスン",
+							"name_en": "Interactive staff-party / team-building lesson",
+							"detail_ja": "チームビルディングにも最適",
+							"detail_en": "Participation lesson everyone can join"
+						},
+						{
+							"name_ja": "ライブミュージック追加（ダンサー付き）",
+							"name_en": "Live-music add-on with dancers",
+							"detail_ja": "生演奏・歌とダンサーの共演",
+							"detail_en": "Dancers performing with live musicians and singers"
+						},
+						{
+							"name_ja": "会場＋エンターテイメント（Vida Latina 阿波座）",
+							"name_en": "In-house venue + entertainment, Vida Latina Awaza",
+							"detail_ja": "立食80名／着席40名",
+							"detail_en": "Our venue in Awaza — 80 standing / 40 seated"
+						}
+					],
+					"letter_file": {
+						"id": "01MAG9ZEPKQ9CSWH0P2EZ8KM1Q",
+						"src": "/_emdash/api/media/file/01MAG9ZECQT2CD33HDEQ96T5A4.pdf",
+						"filename": "w-osaka-recommendation-peter-lucas.pdf",
+						"mimeType": "application/pdf",
+						"size": 42680
+					}
 				}
 			}
 		],
