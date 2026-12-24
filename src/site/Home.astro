@@ -113,6 +113,8 @@ const hotels = ([
 	};
 });
 hotels.sort((a, b) => (a.next?.date ?? "9999").localeCompare(b.next?.date ?? "9999"));
+// A hotel with no night coming up (its run has ended) has no card.
+const shownHotels = hotels.filter((hotel) => hotel.next);
 const hotelSlugs = new Set(hotels.flatMap((hotel) => (hotel.next?.eventSlug ? [hotel.next.eventSlug] : [])));
 const comingUp = upcoming.filter((event) => !hotelSlugs.has(event.slug)).slice(0, 3);
 
@@ -436,7 +438,7 @@ const inlineLink =
 			<SectionHead lang={lang} id="hotels-title" title={text.hotels_title ?? ""} titleEdit={edit.hotels_title} />
 			<div class={grid2}>
 				{
-					hotels.map((hotel) => (
+					shownHotels.map((hotel) => (
 						<article class:list={[card, "flex flex-col"]}>
 							{/* The same flyer as on the events page: held to the window's height, so it opens and closes in view. */}
 							<Poster client:visible photo={hotel.poster} lang={lang} className="-mt-1" />
