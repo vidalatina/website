@@ -12,3 +12,5 @@ bun run deploy   # build and deploy to Cloudflare
 ```
 
 The rules for changing the code are tests (`src/test/conventions.test.ts` and the tests beside each module). The facts on the site come from [docs/content-inventory.md](docs/content-inventory.md).
+
+<!-- Corporate history deploy retrigger -->
