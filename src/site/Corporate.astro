@@ -27,6 +27,35 @@ const credits = [
 	{ photo: getPhoto("stage-maykel-blanco"), name: text.maykel_blanco_name, nameEdit: edit.maykel_blanco_name, detail: text.maykel_blanco_detail, detailEdit: edit.maykel_blanco_detail },
 ];
 const packages = rowsIn(text.packages, lang, ["name", "detail"]);
+// Shown until the history fields are typed into the dashboard; then those take over.
+const historyHotelsFallback = [
+	{ name_ja: "Moxy Osaka Honmachi（モクシー大阪本町）", name_en: "Moxy Osaka Honmachi", detail_ja: "2026年6月～現在、毎月開催", detail_en: "Monthly, June 2026 – present" },
+	{ name_ja: "W Osaka", name_en: "W Osaka", detail_ja: "2025年3月～2026年12月、毎月開催", detail_en: "Monthly, March 2025 – December 2026" },
+	{ name_ja: "Moxy Osaka Umeda（モクシー大阪梅田）", name_en: "Moxy Osaka Umeda", detail_ja: "2021年11月～2026年8月、毎月開催", detail_en: "Monthly, November 2021 – August 2026" },
+	{ name_ja: "Swissotel（スイスホテル）", name_en: "Swissôtel", detail_ja: "2024年9月～2025年4月、毎月開催", detail_en: "Monthly, September 2024 – April 2025" },
+];
+const historyOtherFallback = [
+	{ name_ja: "尼崎都ホテル　ビアガーデン AMA GARDEN", name_en: "Amagasaki Miyako Hotel — Beer Garden AMA GARDEN", detail_ja: "2024年8月3日", detail_en: "3 August 2024" },
+	{ name_ja: "神戸ポートピアホテル　六甲友会総会・懇親会", name_en: "Kobe Portopia Hotel — Rokko-yukai General Meeting & Reception", detail_ja: "2024年4月14日", detail_en: "14 April 2024" },
+	{ name_ja: "Cinco de Mayo festival", name_en: "Cinco de Mayo Festival", detail_ja: "大阪城公園、翌年は長居公園", detail_en: "Osaka Castle Park; the following year at Nagai Park" },
+	{ name_ja: "くずはモール　ビアマルシェ", name_en: "Kuzuha Mall Beer Marché", detail_ja: "", detail_en: "" },
+];
+const historyHotels = rowsIn(text.history_hotels, lang, ["name", "detail"]);
+const historyOther = rowsIn(text.history_other, lang, ["name", "detail"]);
+const history = [
+	{
+		title: text.history_hotels_title || (lang === "ja" ? "ホテル定期開催" : "Monthly Hotel Events"),
+		titleEdit: edit.history_hotels_title,
+		rows: historyHotels.length ? historyHotels : rowsIn(historyHotelsFallback, lang, ["name", "detail"]),
+		rowsEdit: edit.history_hotels,
+	},
+	{
+		title: text.history_other_title || (lang === "ja" ? "その他出演" : "Other Performances"),
+		titleEdit: edit.history_other_title,
+		rows: historyOther.length ? historyOther : rowsIn(historyOtherFallback, lang, ["name", "detail"]),
+		rowsEdit: edit.history_other,
+	},
+];
 // A file picked in the dashboard is saved the way a picture is.
 const letter = imageSrc(text.letter_file);
 const brochure = imageSrc(text.brochure_file);
@@ -108,6 +137,35 @@ const flyerSizes = "(min-width: 1060px) 460px, (min-width: 640px) 45vw, 90vw";
 				</article>
 			</div>
 			<p class="text-muted-foreground mt-6" {...edit.hotels_note}>{text.hotels_note}</p>
+		</div>
+	</section>
+
+	<section aria-labelledby="history-title" class={section}>
+		<div class="shell">
+			<SectionHead lang={lang} id="history-title" title={text.history_title || (lang === "ja" ? "出演・開催実績" : "Performance & Event History")} titleEdit={edit.history_title} />
+			{
+				history.map((group) => (
+					<>
+						<h3 class="font-display text-wine dark:text-gold-soft mt-6 mb-2 text-xl" {...group.titleEdit}>
+							{group.title}
+						</h3>
+						<ul role="list" class="m-0 list-none p-0">
+							{group.rows.map((item) => (
+								<li class="relative py-2 ps-7 before:absolute before:start-1 before:top-4 before:size-2 before:rounded-full before:bg-gold">
+									<strong class="block" {...group.rowsEdit}>
+										{item.name}
+									</strong>
+									{item.detail && (
+										<span class="text-muted-foreground" {...group.rowsEdit}>
+											{item.detail}
+										</span>
+									)}
+								</li>
+							))}
+						</ul>
+					</>
+				))
+			}
 		</div>
 	</section>
 
