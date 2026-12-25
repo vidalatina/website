@@ -26,9 +26,6 @@ export default defineConfig({
 		// for visitors in Japan, and every query then crossed the Pacific: an admin read took 590 ms instead
 		// of 90 ms. Tokyo measured slightly faster than Osaka.
 		placement: { region: "aws:ap-northeast-1" },
-		// Workers Paid allows up to 30 s of CPU per request. The heaviest request seen uses about 0.3 s, so this
-		// stops a runaway one well before it costs anything.
-		limits: { cpuMs: 2000 },
 		// Logs and traces (with D1 queries) are kept for a few days; Issues groups the errors.
 		observability: {
 			enabled: true,
