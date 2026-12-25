@@ -2169,90 +2169,6 @@
 					}
 				},
 				{
-					"slug": "history_title",
-					"label": "出演・開催実績の見出し / Performance & event history: heading",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "history_hotels_title",
-					"label": "ホテル定期開催の見出し / Monthly hotel events: heading",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "history_hotels",
-					"label": "ホテル定期開催(日英共通) / Monthly hotel events (both languages)",
-					"type": "json",
-					"widget": "field-kit:list",
-					"translatable": false,
-					"options": {
-						"itemLabel": "row",
-						"summary": "{{name_ja}}",
-						"fields": [
-							{
-								"key": "name_ja",
-								"label": "名前(日本語) / Name (Japanese)",
-								"type": "text"
-							},
-							{
-								"key": "name_en",
-								"label": "名前(英語) / Name (English)",
-								"type": "text"
-							},
-							{
-								"key": "detail_ja",
-								"label": "説明(日本語) / Description (Japanese)",
-								"type": "text"
-							},
-							{
-								"key": "detail_en",
-								"label": "説明(英語) / Description (English)",
-								"type": "text"
-							}
-						]
-					}
-				},
-				{
-					"slug": "history_other_title",
-					"label": "その他出演の見出し / Other performances: heading",
-					"searchable": true,
-					"type": "string"
-				},
-				{
-					"slug": "history_other",
-					"label": "その他出演(日英共通) / Other performances (both languages)",
-					"type": "json",
-					"widget": "field-kit:list",
-					"translatable": false,
-					"options": {
-						"itemLabel": "row",
-						"summary": "{{name_ja}}",
-						"fields": [
-							{
-								"key": "name_ja",
-								"label": "名前(日本語) / Name (Japanese)",
-								"type": "text"
-							},
-							{
-								"key": "name_en",
-								"label": "名前(英語) / Name (English)",
-								"type": "text"
-							},
-							{
-								"key": "detail_ja",
-								"label": "説明(日本語) / Description (Japanese)",
-								"type": "text"
-							},
-							{
-								"key": "detail_en",
-								"label": "説明(英語) / Description (English)",
-								"type": "text"
-							}
-						]
-					}
-				},
-				{
 					"slug": "packages_title",
 					"label": "パッケージの見出し / Packages: heading",
 					"searchable": true,
@@ -8492,62 +8408,7 @@
 						"filename": "w-osaka-recommendation-peter-lucas.pdf",
 						"mimeType": "application/pdf",
 						"size": 42680
-					},
-					"history_title": "出演・開催実績",
-					"history_hotels_title": "ホテル定期開催",
-					"history_hotels": [
-						{
-							"name_ja": "Moxy Osaka Honmachi（モクシー大阪本町）",
-							"name_en": "Moxy Osaka Honmachi",
-							"detail_ja": "2026年6月～現在、毎月開催",
-							"detail_en": "Monthly, June 2026 – present"
-						},
-						{
-							"name_ja": "W Osaka",
-							"name_en": "W Osaka",
-							"detail_ja": "2025年3月～2026年12月、毎月開催",
-							"detail_en": "Monthly, March 2025 – December 2026"
-						},
-						{
-							"name_ja": "Moxy Osaka Umeda（モクシー大阪梅田）",
-							"name_en": "Moxy Osaka Umeda",
-							"detail_ja": "2021年11月～2026年8月、毎月開催",
-							"detail_en": "Monthly, November 2021 – August 2026"
-						},
-						{
-							"name_ja": "Swissotel（スイスホテル）",
-							"name_en": "Swissôtel",
-							"detail_ja": "2024年9月～2025年4月、毎月開催",
-							"detail_en": "Monthly, September 2024 – April 2025"
-						}
-					],
-					"history_other_title": "その他出演",
-					"history_other": [
-						{
-							"name_ja": "尼崎都ホテル　ビアガーデン AMA GARDEN",
-							"name_en": "Amagasaki Miyako Hotel — Beer Garden AMA GARDEN",
-							"detail_ja": "2024年8月3日",
-							"detail_en": "3 August 2024"
-						},
-						{
-							"name_ja": "神戸ポートピアホテル　六甲友会総会・懇親会",
-							"name_en": "Kobe Portopia Hotel — Rokko-yukai General Meeting & Reception",
-							"detail_ja": "2024年4月14日",
-							"detail_en": "14 April 2024"
-						},
-						{
-							"name_ja": "Cinco de Mayo festival",
-							"name_en": "Cinco de Mayo Festival",
-							"detail_ja": "大阪城公園、翌年は長居公園",
-							"detail_en": "Osaka Castle Park; the following year at Nagai Park"
-						},
-						{
-							"name_ja": "くずはモール　ビアマルシェ",
-							"name_en": "Kuzuha Mall Beer Marché",
-							"detail_ja": "",
-							"detail_en": ""
-						}
-					]
+					}
 				}
 			},
 			{
@@ -8636,62 +8497,7 @@
 						"filename": "w-osaka-recommendation-peter-lucas.pdf",
 						"mimeType": "application/pdf",
 						"size": 42680
-					},
-					"history_title": "Performance & Event History",
-					"history_hotels_title": "Monthly Hotel Events",
-					"history_hotels": [
-						{
-							"name_ja": "Moxy Osaka Honmachi（モクシー大阪本町）",
-							"name_en": "Moxy Osaka Honmachi",
-							"detail_ja": "2026年6月～現在、毎月開催",
-							"detail_en": "Monthly, June 2026 – present"
-						},
-						{
-							"name_ja": "W Osaka",
-							"name_en": "W Osaka",
-							"detail_ja": "2025年3月～2026年12月、毎月開催",
-							"detail_en": "Monthly, March 2025 – December 2026"
-						},
-						{
-							"name_ja": "Moxy Osaka Umeda（モクシー大阪梅田）",
-							"name_en": "Moxy Osaka Umeda",
-							"detail_ja": "2021年11月～2026年8月、毎月開催",
-							"detail_en": "Monthly, November 2021 – August 2026"
-						},
-						{
-							"name_ja": "Swissotel（スイスホテル）",
-							"name_en": "Swissôtel",
-							"detail_ja": "2024年9月～2025年4月、毎月開催",
-							"detail_en": "Monthly, September 2024 – April 2025"
-						}
-					],
-					"history_other_title": "Other Performances",
-					"history_other": [
-						{
-							"name_ja": "尼崎都ホテル　ビアガーデン AMA GARDEN",
-							"name_en": "Amagasaki Miyako Hotel — Beer Garden AMA GARDEN",
-							"detail_ja": "2024年8月3日",
-							"detail_en": "3 August 2024"
-						},
-						{
-							"name_ja": "神戸ポートピアホテル　六甲友会総会・懇親会",
-							"name_en": "Kobe Portopia Hotel — Rokko-yukai General Meeting & Reception",
-							"detail_ja": "2024年4月14日",
-							"detail_en": "14 April 2024"
-						},
-						{
-							"name_ja": "Cinco de Mayo festival",
-							"name_en": "Cinco de Mayo Festival",
-							"detail_ja": "大阪城公園、翌年は長居公園",
-							"detail_en": "Osaka Castle Park; the following year at Nagai Park"
-						},
-						{
-							"name_ja": "くずはモール　ビアマルシェ",
-							"name_en": "Kuzuha Mall Beer Marché",
-							"detail_ja": "",
-							"detail_en": ""
-						}
-					]
+					}
 				}
 			}
 		],
