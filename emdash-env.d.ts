@@ -306,6 +306,11 @@ export interface PageCorporate {
   moxy_name?: string;
   moxy_detail?: string;
   hotels_note?: string;
+  history_title?: string;
+  history_hotels_title?: string;
+  history_hotels?: unknown;
+  history_other_title?: string;
+  history_other?: unknown;
   packages_title?: string;
   packages?: unknown;
   pricing?: string;
