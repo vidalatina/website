@@ -147,6 +147,8 @@ From the Corporate page and its PDFs, written by the studio and approved by Mio 
 - **Packages:** a 15-minute show, a 30-minute show, a full night (show, beginner lesson and party hosting), a staff-party or team-building lesson, live music with dancers as an add-on, and the studio itself with entertainment (80 standing, 40 seated). Prices by consultation.
 - **Stage credits:** Víctor Manuelle, Namba Hatch, Osaka, 13 June 2014. Orquesta de la Luz's 30th anniversary concert, Mt. Rainier Hall, Tokyo, 3 October 2014, with Tamori on congas. Maykel Blanco y su Salsa Mayor, Umeda Club Quattro, Osaka, 12 August 2015.
 - **Recommendation:** a letter from Peter Lucas, General Manager of W Osaka. It carries Marriott's confidentiality notice; the studio has permission to publish it (confirmed 24 December 2026).
+- **Monthly hotel events** (added by the studio, 25 December 2026): Moxy Osaka Honmachi, June 2026 to present. W Osaka, March 2025 to December 2026. Moxy Osaka Umeda, November 2021 to August 2026. Swissôtel, September 2024 to April 2025.
+- **Other performances** (added by the studio, 25 December 2026): Amagasaki Miyako Hotel, Beer Garden AMA GARDEN, 3 August 2024. Kobe Portopia Hotel, Rokko-yukai general meeting and reception, 14 April 2024. Cinco de Mayo Festival, Osaka Castle Park, and Nagai Park the following year (years not given). Kuzuha Mall Beer Marché (date not given).
 - **Contact:** Mio Takagi (髙木美緒).
 - **Trademark:** VIDA LATINA®, No. 6860118.
 - **Languages:** English, Spanish and Italian.
