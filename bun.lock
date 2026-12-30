@@ -10,8 +10,8 @@
         "@emdash-cms/cloudflare": "1.8.0",
         "@emdash-cms/plugin-field-kit": "0.1.4",
         "@emdash-cms/plugin-forms": "0.2.17",
-        "@fontsource/shippori-mincho-b1": "^5.3.1",
-        "@fontsource/zen-kaku-gothic-new": "^5.3.2",
+        "@fontsource/shippori-mincho-b1": "^6.0.1",
+        "@fontsource/zen-kaku-gothic-new": "^6.0.1",
         "@ramka/react": "^0.2.0",
         "@tailwindcss/vite": "^4.3.5",
         "@tanstack/react-form": "^1.33.6",
@@ -369,9 +369,9 @@
 
     "@floating-ui/utils": ["@floating-ui/utils@0.2.13", "", {}, "sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg=="],
 
-    "@fontsource/shippori-mincho-b1": ["@fontsource/shippori-mincho-b1@5.3.1", "", {}, "sha512-HRvqfLtTINk3Ufg6x4bGUZ+L9ydJD9b1Tmdmr8dBzsuYFU8whMH0avNcQmmsq7yYFGzU5IvPagjhfGNJPGaBcQ=="],
+    "@fontsource/shippori-mincho-b1": ["@fontsource/shippori-mincho-b1@6.0.1", "", {}, "sha512-Cm0GwD+pZl4Z28uSKXg22ZdHWVVJHRUDsjkBT9rYMTFi1dQM+mifa1g+9IrIGIigycuhpq+n4DOiyPEoNIgLcg=="],
 
-    "@fontsource/zen-kaku-gothic-new": ["@fontsource/zen-kaku-gothic-new@5.3.2", "", {}, "sha512-D4UUDvElaDcuuMmVooVkwfYOOsEl56T/W2DG7hj0YhM8telEXJVULVIzAg3ZEMkTHfN4QOVEvfrn47GOeSsmpQ=="],
+    "@fontsource/zen-kaku-gothic-new": ["@fontsource/zen-kaku-gothic-new@6.0.1", "", {}, "sha512-eAr0Y0UogCFRX2UONIsncfvwOFup8F5cJbgfzfA03S8hmxX4q5rc+HgFb5WNVM3kO3HLDui27eZ/ODT6Y88Z6w=="],
 
     "@hono/node-server": ["@hono/node-server@2.2.0", "", { "peerDependencies": { "hono": "^4 || ^5.0.0-0" } }, "sha512-eRiJ2DMgLE5RPSUmU/MApJpXf5TqK3RnGdqXldPExzX/90FdXN4o92r4TDSXowMSEJ6HSNJB6XfBiuiGsqdP4g=="],
 
