@@ -26,7 +26,7 @@
     "lint:oracles": "eslint oracles src"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^15.0.0",
+    "@astrojs/cloudflare": "^15.0.1",
     "@astrojs/react": "^7.1.11",
     "@emdash-cms/cloudflare": "1.8.0",
     "@emdash-cms/plugin-field-kit": "0.1.4",
@@ -37,7 +37,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-form": "^1.33.6",
     "@ui-sdk/react": "^0.1.0-beta.26",
-    "astro": "^7.5.3",
+    "astro": "^7.5.5",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "embla-carousel-react": "^8.6.0",
